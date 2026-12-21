@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel protocol</title>
+<meta name="claude:search" content="A whole food nutrition planner. Set up a profile once (age, height, weight, activity or known daily burn and main goal), set a weekly training schedule with session times, choose what to eat for and a diet style (balanced, animal-based or low carb), and get carb-cycled calorie and macro targets for each day, meals timed around training with higher-carb pre and post-training meals, a shopping list an import from Claude for your own targets, meals and foods, and a field guide to foods like full-cream milk, pasture-raised eggs, steak tartare and kangaroo. Dark, refined look: near-black, graphite panels, bone text and a brass accent, like a private dossier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0b0d;--pan:#121418;--pan2:#181b20;--line:#262a31;--ink:#e8e6e1;--soft:#8b919a;--gold:#c8a24a;--blood:#a3423a;--p:#c8a24a;--c:#6f7f92;--f:#a3423a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,64px)}h2{font-size:clamp(26px,3.6vw,34px)}h3{font-size:21px;font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header{border-bottom:1px solid var(--line);padding-block:30px 24px;background:linear-gradient(180deg,#121418,#0a0b0d)}
+header .k{color:var(--gold);font-weight:600;font-size:14px;margin:0 0 6px}
+header p{margin:8px 0 0;max-width:62ch;color:var(--soft)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input,select{font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+label,.lab{font-size:13px;font-weight:600;color:var(--soft);display:block;margin-bottom:4px}
+.layout{display:grid;gap:24px;grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start;padding-block:28px 44px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.side{display:grid;gap:16px}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:18px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.ph h2{font-size:24px}
+.ph span{font-size:13px;color:var(--soft)}
+.panel fieldset{border:0;margin:0 0 14px;padding:0}
+.panel fieldset:last-child{margin:0}
+.panel legend{font-size:13px;font-weight:600;color:var(--soft);margin-bottom:6px;padding:0}
+.grid2{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}
+.seg.col{grid-template-columns:minmax(0,1fr)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;display:block;border:1px solid var(--line);background:var(--pan2);color:var(--ink);border-radius:6px;padding:9px 12px;min-height:44px;font-size:15px;font-weight:500;cursor:pointer}
+.seg label small{display:block;color:var(--soft);font-weight:400;font-size:13px;line-height:1.35}
+.seg input:checked+label{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.seg input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+.hide{display:none!important}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+.board{background:var(--pan);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:18px 20px}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:12px 0 14px}
+.big b{display:block;font:700 clamp(32px,5vw,52px)/1 "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+.big small{color:var(--soft);font-size:13px}
+.big .k b{color:var(--gold)}
+@media(max-width:480px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sub{margin:12px 0 0;font-size:15px;color:var(--soft)}
+.sub b{color:var(--ink)}
+.warn{border-left:3px solid var(--blood);background:#1a1112;padding:8px 12px;margin-top:10px;font-size:14px}
+.mbar{display:flex;height:8px;overflow:hidden;background:var(--line);border-radius:2px}
+.mbar i{display:block}
+.p{background:var(--p)}.c{background:var(--c)}.f{background:var(--f)}
+.key{display:flex;gap:14px;font-size:13px;color:var(--soft);margin:6px 0 0;flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--k)}
+.dayhead{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:28px 0 12px}
+.meals{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.meal{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.meal .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.meal .slot{font-size:13px;color:var(--gold);font-weight:600}
+.meal ul{list-style:none;margin:0;padding:0;font-size:15px}
+.meal li{padding:4px 0;border-bottom:1px solid var(--line)}
+.meal li b{font-variant-numeric:tabular-nums;display:inline-block;min-width:4.8em;font-weight:600}
+.meal .m{font-size:13px;color:var(--soft);margin-top:auto}
+.btn{background:var(--gold);color:#0a0b0d;border:0;border-radius:6px;padding:10px 18px;min-height:44px;font-weight:600}
+.btn.ghost{background:var(--pan2);color:var(--ink);border:1px solid var(--line)}
+.swap{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 14px;min-height:40px;font-size:14px}
+.swap:hover,.btn.ghost:hover{border-color:var(--gold)}
+.hit{display:grid;gap:8px;margin-top:16px;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.hit div{display:grid;grid-template-columns:70px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:14px}
+.hit .tr{height:8px;background:var(--line);border-radius:2px;overflow:hidden}
+.hit .tr i{display:block;height:100%}
+.hit span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.band2{background:var(--pan);border-block:1px solid var(--line);padding-block:36px}
+.cols{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.shop h3{font-size:18px;margin:16px 0 4px;color:var(--gold)}
+.shop ul{margin:0;padding:0;list-style:none}
+.shop li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
+.shop li b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px}
+.row select{width:auto}
+.how ol{padding-left:20px;margin:12px 0 0;color:var(--soft)}
+.how li{margin-bottom:10px}
+.how b{color:var(--ink)}
+.foods{padding-block:40px}
+.fgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:18px}
+.fc{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:16px}
+.fc p{margin:6px 0 0;font-size:15px}
+.fc .src{color:var(--soft)}
+.fc .care{font-size:14px;border-top:1px solid var(--line);padding-top:8px;margin-top:10px;color:var(--soft)}
+.fc .care b{color:var(--blood)}
+footer{padding-block:20px;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+.muted{color:var(--soft)}.small{font-size:14px}
+.wrow{display:grid;grid-template-columns:2.4em minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,1fr);gap:6px;align-items:center;margin-bottom:6px;font-size:14px}
+.wrow select,.wrow input{padding:8px 6px}
+.wrow :disabled{opacity:.35}
+.wh span{font-size:12px;color:var(--soft)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.week button{background:var(--pan);border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.week button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.week b{font:700 17px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.week .on b{color:var(--gold)}
+.week small{font-size:12px;color:var(--soft);white-space:nowrap}
+.week .cb{width:50%;height:36px;background:var(--line);display:flex;align-items:flex-end;border-radius:2px;overflow:hidden}
+.week .cb i{display:block;width:100%;background:var(--c)}
+.meal.tr{border-color:#4a3f22}
+.tip2{font-size:13px;color:var(--gold);margin:0}
+.imp{padding-block:36px;border-top:1px solid var(--line)}
+.imphead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;margin-bottom:16px}
+.imphead p{max-width:70ch;margin:6px 0 0}
+textarea{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px;resize:vertical}
+#impPaste{font-size:16px}
+textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row button[disabled]{opacity:.4;cursor:not-allowed}
+.err{color:#ff8a7a;font-size:14px;margin:8px 0 0}.ok{color:var(--gold);font-size:14px;margin:10px 0 0}
+ul.err{padding-left:18px}
+.prev h4{margin:12px 0 4px;font-size:15px}.prev ul{margin:0;padding-left:18px;font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.meal,.btn,.swap{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="k">Nutrition</p>
+<h1>Fuel protocol</h1>
+<p>Set your profile once. Choose what you're eating for. Get your daily numbers and a full day of whole food in grams: beef, eggs, full-fat dairy, fruit and honey.</p>
+</div></header>
+
+<main class="wrap layout">
+<div class="side">
+<form class="panel" id="prof" autocomplete="off">
+  <div class="ph"><h2>Profile</h2><span>Shared with your other tools</span></div>
+  <fieldset>
+    <div class="grid2">
+      <div><label for="sex">Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+      <div><label for="age">Age</label><input id="age" type="number" inputmode="numeric" min="14" max="90"></div>
+      <div><label for="cm">Height (cm)</label><input id="cm" type="number" inputmode="numeric" min="120" max="230"></div>
+      <div><label for="kg">Weight (kg)</label><input id="kg" type="number" inputmode="decimal" min="35" max="250" step="0.1"></div>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Daily burn</legend>
+    <div class="seg">
+      <input type="radio" name="burnMode" id="m-est" value="est"><label for="m-est">Estimate it</label>
+      <input type="radio" name="burnMode" id="m-known" value="known"><label for="m-known">I know it</label>
+    </div>
+    <div id="estBox" style="margin-top:10px"><label for="activity">Activity</label><select id="activity">
+      <option value="1.2">Desk job, little training</option>
+      <option value="1.375">Train 1–3 days</option>
+      <option value="1.55">Train 3–5 days</option>
+      <option value="1.725">Train 6–7 days</option>
+      <option value="1.9">Physical job + training</option>
+    </select></div>
+    <div id="knownBox" style="margin-top:10px"><label for="burn">Calories burnt a day (from your watch)</label>
+      <input id="burn" type="number" inputmode="numeric" min="1000" max="7000" step="10"></div>
+  </fieldset>
+  <fieldset>
+    <legend>Main goal</legend>
+    <div class="seg">
+      <input type="radio" name="goal" id="g-lose" value="lose"><label for="g-lose">Lose fat</label>
+      <input type="radio" name="goal" id="g-recomp" value="recomp"><label for="g-recomp">Recomp</label>
+      <input type="radio" name="goal" id="g-maint" value="maint"><label for="g-maint">Maintain</label>
+      <input type="radio" name="goal" id="g-build" value="build"><label for="g-build">Build muscle</label>
+    </div>
+  </fieldset>
+</form>
+
+<form class="panel" id="wk" autocomplete="off">
+  <div class="ph"><h2>Training week</h2><span>Shared with your other tools</span></div>
+  <div class="wrow wh"><span>Day</span><span>Session</span><span>Start</span><span>Length</span></div>
+  <div id="wrows"></div>
+  <button type="button" class="btn ghost" id="sameTime" style="margin-top:8px;width:100%">Same start time for every session</button>
+</form>
+
+<form class="panel" id="nut" autocomplete="off">
+  <div class="ph"><h2>Nutrition</h2><span>This tool only</span></div>
+  <fieldset>
+    <legend>Eat for</legend>
+    <div class="seg">
+      <input type="radio" name="eatFor" id="e-follow" value=""><label for="e-follow">Main goal<small id="followTxt"></small></label>
+      <input type="radio" name="eatFor" id="e-lose" value="lose"><label for="e-lose">Lose fat<small>20% under burn</small></label>
+      <input type="radio" name="eatFor" id="e-recomp" value="recomp"><label for="e-recomp">Recomp<small>10% under burn</small></label>
+      <input type="radio" name="eatFor" id="e-maint" value="maint"><label for="e-maint">Maintain<small>At burn</small></label>
+      <input type="radio" name="eatFor" id="e-build" value="build"><label for="e-build">Build muscle<small>10% over burn</small></label>
+    </div>
+    <p class="note">Training for size but cutting for summer? Keep your main goal and pick a different one here.</p>
+  </fieldset>
+  <fieldset>
+    <legend>Diet style</legend>
+    <div class="seg col">
+      <input type="radio" name="style" id="s-bal" value="bal"><label for="s-bal">Balanced whole food<small>Meat, fish, eggs, dairy, fruit, potatoes, rice, oats, sourdough</small></label>
+      <input type="radio" name="style" id="s-ani" value="ani"><label for="s-ani">Animal-based<small>Meat, organs, eggs, full-fat dairy, fruit and honey. No grains</small></label>
+      <input type="radio" name="style" id="s-low" value="low"><label for="s-low">Low carb<small>Meat, fish, eggs, dairy, greens, butter. Carbs 75–110 g, more on training days</small></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Meals a day</legend>
+    <div class="seg">
+      <input type="radio" name="meals" id="n3" value="3"><label for="n3">3 meals</label>
+      <input type="radio" name="meals" id="n4" value="4"><label for="n4">3 + snack</label>
+    </div>
+  </fieldset>
+  <button type="button" class="btn ghost" id="openImp" style="width:100%;margin-top:14px">Import your own plan from Claude</button>
+</form>
+</div>
+
+<section aria-live="polite">
+  <div class="week" id="week" aria-label="Pick a day. Bars show carbs"></div>
+  <div class="board">
+    <h2 id="dayTitle">Daily targets</h2>
+    <div class="big" id="big"></div>
+    <div class="mbar" id="split"></div>
+    <div class="key"><span style="--k:var(--p)">Protein</span><span style="--k:var(--c)">Carbs</span><span style="--k:var(--f)">Fat</span></div>
+    <p class="sub" id="sub"></p>
+    <div id="warn"></div>
+  </div>
+
+  <div class="dayhead">
+    <div><h2>The day</h2><p class="muted small" style="margin:4px 0 0" id="dayNote"></p></div>
+    <button class="btn" id="shuffle" type="button">New day</button>
+  </div>
+  <div class="meals" id="meals"></div>
+  <div class="hit" id="hit"></div>
+</section>
+</main>
+
+<section class="imp" id="import" aria-labelledby="impH"><div class="wrap">
+  <div class="imphead"><div><h2 id="impH">Import your own plan from Claude</h2>
+  <p class="muted">Got a plan from a coach, a spreadsheet or your own notes? Copy the prompt, paste it into Claude along with your plan, then paste Claude's reply here. You can bring in daily targets (one set, or training days and rest days), your own meals, foods with values per 100 g, and your training week.</p></div>
+  <p class="muted small" id="impNow"></p></div>
+  <div class="cols">
+    <div><label for="impPrompt">1. Prompt for Claude</label><textarea id="impPrompt" readonly rows="11"></textarea>
+      <div class="row"><button type="button" class="btn" id="impCopy">Copy prompt</button><span class="muted small" id="impCopied" role="status"></span></div></div>
+    <div><label for="impPaste">2. Paste Claude's reply</label><textarea id="impPaste" rows="11" placeholder="Paste the JSON Claude gives you here" spellcheck="false"></textarea>
+      <div class="row"><button type="button" class="btn ghost" id="impCheck">Check</button><button type="button" class="btn" id="impApply" disabled>Apply</button><button type="button" class="btn ghost" id="impUndo" hidden>Undo</button><button type="button" class="btn ghost" id="impClear">Remove imported plan</button></div>
+      <div id="impStatus" role="status" aria-live="polite"></div><div id="impPreview" class="prev"></div></div>
+  </div>
+</div></section>
+
+<section class="band2"><div class="wrap cols">
+  <div class="shop">
+    <h2>Shopping list</h2>
+    <div class="row">
+      <div><label for="weeks">Shop for</label>
+        <select id="weeks"><option value="1">1 week</option><option value="2">2 weeks</option></select></div>
+      <button class="btn ghost" type="button" id="copy">Copy list</button>
+      <span class="muted small" id="copied"></span>
+    </div>
+    <div id="shop"></div>
+  </div>
+  <div class="how">
+    <h2>How the numbers work</h2>
+    <ol>
+      <li><b>Burn.</b> Your watch's daily total, or the Mifflin-St Jeor formula times your activity. Both are estimates. Weigh in for two weeks and adjust by 150 kcal if the scale isn't doing what you want.</li>
+      <li><b>Goal.</b> Lose fat runs 20% under your burn, recomp 10% under, build muscle 10% over. Roughly 7,700 kcal is 1 kg of body fat.</li>
+      <li><b>Protein first.</b> 2.2 g per kg when cutting or recomping, 2.0 g building, 1.8 g maintaining. Carrying a lot of fat? Put your goal weight in your profile.</li>
+      <li><b>Fat and carbs.</b> Balanced puts 35% of calories into fat, animal-based 40%, low carb holds carbs at 75–110 g. Carbs take the rest. Fat never drops below 0.6 g per kg.</li>
+      <li><b>Training days.</b> Training days eat about 8% more and rest days less, so the week still averages your target. The extra goes into carbs, loaded into a pre-training meal 60–90 minutes before (or a quick snack 30 minutes before early sessions) and a big post-training meal within 1–2 hours after. Rest days drop carbs to about 70%.</li>
+      <li><b>Food.</b> Each meal gets its share of the day's protein, carbs and fat, and its foods are scaled to match, then rounded to whole eggs, slices and sensible grams.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="foods"><div class="wrap">
+  <h2>Field guide</h2>
+  <p class="muted" style="margin:6px 0 0;max-width:70ch">What goes in the plan, why, and where to get it in Australia. Find a good butcher and a farm you trust.</p>
+  <div class="fgrid" id="fgrid"></div>
+</div></section>
+
+<footer><div class="wrap">Nutrition figures are typical values per 100 g raw, close enough to plan with but not exact. For exact figures, see FSANZ's Australian Food Composition Database or the nutrition panel on the pack. General guidance, not medical advice. See your GP before changing how you eat if you have a health condition or are under 18. Your profile and settings stay in this browser.</div></footer>
+
+<script>
+{
+const F={
+milk:{n:'Full-cream milk',k:66,p:3.3,c:4.7,f:3.9,cat:'d',ml:1},
+egg:{n:'Pasture-raised eggs',k:143,p:12.6,c:.7,f:9.5,cat:'d',u:['egg','eggs',55]},
+yolk:{n:'Egg yolks (pasture-raised)',k:322,p:15.9,c:3.6,f:26.5,cat:'d',u:['yolk','yolks',17]},
+rump:{n:'Eye fillet or rump, minced fresh for tartare',k:150,p:22,c:0,f:7,cat:'m'},
+steak:{n:'Sirloin (porterhouse) steak',k:165,p:21,c:0,f:9,cat:'m'},
+ribeye:{n:'Scotch fillet (ribeye)',k:230,p:19,c:0,f:17,cat:'m'},
+mince:{n:'Grass-fed beef mince (15% fat)',k:215,p:18.6,c:0,f:15,cat:'m'},
+lmince:{n:'Lean beef mince (5% fat)',k:137,p:21,c:0,f:5.5,cat:'m'},
+roo:{n:'Kangaroo steak',k:98,p:22,c:0,f:1,cat:'m'},
+liver:{n:'Beef or lamb liver',k:135,p:20.4,c:3.9,f:3.6,cat:'m'},
+chicken:{n:'Chicken thighs, skinless',k:121,p:19.7,c:0,f:4.1,cat:'m'},
+salmon:{n:'Salmon',k:142,p:19.8,c:0,f:6.3,cat:'m'},
+barra:{n:'Barramundi',k:92,p:19.5,c:0,f:1.5,cat:'m'},
+sardine:{n:'Sardines in olive oil (tinned)',k:208,p:24.6,c:0,f:11.5,cat:'x'},
+yog:{n:'Full-fat Greek yoghurt',k:95,p:9,c:4,f:5,cat:'d'},
+kefir:{n:'Kefir',k:64,p:3.5,c:4.5,f:3.5,cat:'d',ml:1},
+cottage:{n:'Cottage cheese',k:98,p:11,c:3.4,f:4.3,cat:'d'},
+cheddar:{n:'Vintage cheddar',k:416,p:25,c:.1,f:34.9,cat:'d'},
+butter:{n:'Grass-fed butter',k:717,p:.9,c:.1,f:81,cat:'d'},
+tallow:{n:'Beef tallow',k:900,p:0,c:0,f:100,cat:'x'},
+oil:{n:'Extra virgin olive oil',k:884,p:0,c:0,f:100,cat:'x',ml:1},
+honey:{n:'Raw honey',k:304,p:.3,c:82,f:0,cat:'x'},
+banana:{n:'Bananas',k:89,p:1.1,c:22.8,f:.3,cat:'v',u:['banana','bananas',120]},
+mango:{n:'Mango',k:60,p:.8,c:15,f:.4,cat:'v'},
+berries:{n:'Berries',k:57,p:.7,c:14.5,f:.3,cat:'v'},
+orange:{n:'Oranges',k:47,p:.9,c:11.8,f:.1,cat:'v',u:['orange','oranges',140]},
+apple:{n:'Apples',k:52,p:.3,c:13.8,f:.2,cat:'v',u:['apple','apples',180]},
+dates:{n:'Medjool dates',k:277,p:1.8,c:75,f:.2,cat:'x',u:['date','dates',24]},
+potato:{n:'Potatoes',k:77,p:2,c:17.5,f:.1,cat:'v'},
+sweet:{n:'Sweet potato',k:86,p:1.6,c:20.1,f:.1,cat:'v'},
+rice:{n:'White rice (dry weight)',k:360,p:6.6,c:79,f:.6,cat:'x'},
+oats:{n:'Rolled oats',k:375,p:12,c:60,f:8,cat:'x'},
+bread:{n:'Sourdough bread',k:260,p:9,c:50,f:2,cat:'x',u:['slice','slices',40]},
+avo:{n:'Avocado',k:160,p:2,c:9,f:14.7,cat:'v'},
+broc:{n:'Broccoli',k:34,p:2.8,c:6.6,f:.4,cat:'v'},
+leaves:{n:'Salad leaves',k:17,p:1.2,c:3,f:.2,cat:'v'},
+spinach:{n:'Spinach',k:23,p:2.9,c:3.6,f:.4,cat:'v'},
+onion:{n:'Onion',k:40,p:1.1,c:9.3,f:.1,cat:'v'},
+walnut:{n:'Walnuts',k:654,p:15.2,c:7,f:65,cat:'x'}
+};
+const CAT={m:'Meat and fish',d:'Dairy and eggs',v:'Fruit and veg',x:'Pantry'};
+/* meal: [name, [[food, grams, role]]]  role p/c/f scales, x stays fixed */
+const T={
+bal:{
+ b:[['Eggs on sourdough with avocado',[['egg',165,'p'],['bread',80,'c'],['avo',60,'f'],['spinach',40,'x']]],
+    ['Milk oats, yoghurt, berries and honey',[['oats',60,'c'],['milk',200,'c'],['yog',170,'p'],['berries',80,'x'],['honey',10,'c']]],
+    ['Steak and eggs with potatoes',[['steak',150,'p'],['egg',110,'p'],['potato',200,'c'],['butter',10,'f']]]],
+ l:[['Salmon, rice and broccoli',[['salmon',150,'p'],['rice',75,'c'],['broc',120,'x'],['oil',10,'f']]],
+    ['Beef mince and potato bowl with cheddar',[['mince',150,'p'],['potato',250,'c'],['broc',100,'x'],['cheddar',20,'f']]],
+    ['Kangaroo, sweet potato and greens',[['roo',200,'p'],['sweet',250,'c'],['spinach',80,'x'],['butter',15,'f']]],
+    ['Sardines on buttered sourdough',[['sardine',120,'p'],['bread',80,'c'],['leaves',50,'x'],['butter',10,'f']]]],
+ s:[['Greek yoghurt, berries and honey',[['yog',200,'p'],['berries',100,'x'],['honey',15,'c']]],
+    ['Glass of milk and a banana',[['milk',400,'p'],['banana',120,'c']]],
+    ['Cottage cheese and an apple',[['cottage',200,'p'],['apple',180,'c']]],
+    ['Kefir and dates',[['kefir',300,'p'],['dates',48,'c']]]],
+ d:[['Steak tartare with egg yolk and sourdough',[['rump',180,'p'],['yolk',17,'x'],['bread',80,'c'],['leaves',50,'x'],['oil',10,'f']]],
+    ['Scotch fillet, buttered potatoes and broccoli',[['ribeye',220,'p'],['potato',300,'c'],['butter',10,'f'],['broc',100,'x']]],
+    ['Liver and onions with mash',[['liver',120,'x'],['mince',100,'p'],['onion',100,'x'],['potato',300,'c'],['butter',15,'f']]],
+    ['Barramundi, rice and greens',[['barra',220,'p'],['rice',80,'c'],['spinach',80,'x'],['butter',15,'f']]]]
+},
+ani:{
+ b:[['Eggs, milk and a banana with honey',[['egg',165,'p'],['milk',300,'c'],['banana',120,'c'],['honey',10,'c'],['butter',5,'f']]],
+    ['Steak and eggs with an orange',[['steak',150,'p'],['egg',110,'p'],['orange',140,'c'],['tallow',5,'f']]],
+    ['Kefir bowl with berries, honey and yolks',[['kefir',300,'p'],['yog',150,'p'],['berries',150,'c'],['honey',15,'c'],['yolk',34,'f']]]],
+ l:[['Beef mince, cheddar and fruit',[['mince',200,'p'],['cheddar',30,'f'],['apple',180,'c'],['honey',10,'c']]],
+    ['Salmon, mango and milk',[['salmon',180,'p'],['mango',200,'c'],['milk',250,'c'],['butter',10,'f']]],
+    ['Sardines with dates and yoghurt',[['sardine',120,'p'],['yog',150,'p'],['dates',48,'c'],['butter',5,'f']]]],
+ s:[['Milk and honey',[['milk',400,'p'],['honey',20,'c']]],
+    ['Greek yoghurt and berries',[['yog',200,'p'],['berries',120,'c']]],
+    ['Cheddar and dates',[['cheddar',40,'p'],['dates',72,'c']]]],
+ d:[['Steak tartare with egg yolks and fruit',[['rump',200,'p'],['yolk',34,'f'],['berries',150,'c'],['orange',140,'c']]],
+    ['Scotch fillet in tallow, banana and honey',[['ribeye',250,'p'],['tallow',5,'f'],['banana',120,'c'],['honey',15,'c']]],
+    ['Kangaroo with mango and butter',[['roo',250,'p'],['butter',20,'f'],['mango',250,'c']]],
+    ['Liver and mince with an orange',[['liver',60,'x'],['mince',200,'p'],['orange',280,'c'],['butter',5,'f']]]]
+},
+low:{
+ b:[['Eggs in butter with avocado and spinach',[['egg',165,'p'],['butter',10,'f'],['avo',80,'f'],['spinach',60,'c'],['berries',50,'c']]],
+    ['Greek yoghurt, berries and walnuts',[['yog',250,'p'],['berries',80,'c'],['walnut',20,'f']]],
+    ['Steak and eggs with cheddar',[['steak',150,'p'],['egg',110,'p'],['butter',10,'f'],['cheddar',20,'f'],['spinach',60,'c'],['berries',40,'c']]]],
+ l:[['Salmon and greens with olive oil and avocado',[['salmon',180,'p'],['leaves',80,'c'],['broc',120,'c'],['oil',15,'f'],['avo',60,'f'],['sweet',80,'c']]],
+    ['Mince bowl with cheddar, avocado and salad',[['mince',180,'p'],['cheddar',30,'f'],['avo',60,'f'],['leaves',80,'c'],['onion',50,'c']]],
+    ['Sardines, avocado and leaves',[['sardine',120,'p'],['avo',100,'f'],['leaves',60,'c'],['apple',90,'c']]]],
+ s:[['Cottage cheese, berries and walnuts',[['cottage',200,'p'],['berries',80,'c'],['walnut',15,'f']]],
+    ['Cheddar and walnuts',[['cheddar',40,'p'],['walnut',20,'f'],['apple',90,'c']]],
+    ['Kefir and walnuts',[['kefir',300,'p'],['berries',50,'c'],['walnut',15,'f']]]],
+ d:[['Steak tartare with egg yolk and salad',[['rump',200,'p'],['yolk',17,'f'],['leaves',80,'c'],['oil',10,'f'],['onion',40,'c']]],
+    ['Scotch fillet with broccoli, butter and cheddar',[['ribeye',250,'p'],['broc',200,'c'],['butter',10,'f'],['cheddar',20,'f']]],
+    ['Barramundi with greens, butter and olive oil',[['barra',250,'p'],['spinach',100,'c'],['broc',150,'c'],['butter',20,'f'],['oil',10,'f']]],
+    ['Kangaroo with salad and olive oil',[['roo',250,'p'],['leaves',100,'c'],['avo',80,'f'],['oil',10,'f']]]]
+}};
+/* most of one food in a single meal */
+const MAXG={bread:160,rice:150,oats:120,honey:40,dates:120,butter:50,oil:40,tallow:40,walnut:50,cheddar:80,avo:200,milk:600,kefir:500,yog:350,cottage:300,potato:500,sweet:450,egg:330,banana:240,mango:350,berries:300};
+const SLOTN={b:'Breakfast',l:'Lunch',s:'Snack',d:'Dinner'};
+const GOALN={lose:'Lose fat',recomp:'Recomp',maint:'Maintain',build:'Build muscle'};
+const FOODS=[
+['Full-cream milk','Cheap, complete protein with calcium, potassium and the fat-soluble vitamins in the cream. A glass with a meal is the easiest 8 g of protein you\'ll get.','Any full-cream pasteurised milk works. For the best taste, look for unhomogenised (cream-top) milk from small dairies at farmers\' markets and independent grocers. Lactose-free full-cream is fine if regular milk bothers you.','Raw (unpasteurised) cow\'s milk can\'t legally be sold for drinking anywhere in Australia, and it carries a real risk of serious food poisoning, so this plan doesn\'t use it.'],
+['Pasture-raised eggs','Hens on open pasture lay eggs with deeper yolks and more omega-3 and vitamin D. About 7 g of protein each, and the cheapest quality protein you can buy.','Most supermarkets stock them. Check the stocking density on the carton: genuine pasture-raised is around 1,500 hens per hectare or fewer, against 10,000 for standard free range.','Raw eggs carry a salmonella risk in Australia. For raw yolks, use clean, uncracked eggs kept in the fridge and eat them fresh.'],
+['Steak tartare','Raw, hand-chopped lean beef with egg yolk, shallot, capers and mustard. Clean protein plus iron, zinc and B12 that cooking doesn\'t touch.','Get eye fillet or rump from your butcher and chop or mince it yourself on the day.','Never eat pre-packed mince raw. Keep the beef cold and eat it straight away. Skip raw meat if you\'re pregnant, older or have weak immunity.'],
+['Kangaroo','The leanest red meat there is: wild-harvested, high in iron and zinc, and cheap per gram of protein.','Sold in most supermarkets and by butchers. Cook it rare to medium-rare. It dries out fast because there is almost no fat.',''],
+['Liver','The most nutrient-dense food you can eat: huge amounts of vitamin A, B12, copper, folate and iron.','Beef or lamb liver from a butcher costs very little. If you don\'t like the taste, mix 10–20% into mince.','About 100 g a week is plenty, since vitamin A builds up. Avoid it if you\'re pregnant.'],
+['Grass-fed beef','The core of the plan: complete protein, creatine, iron, zinc and B12. Mince is the cheapest option, steak the best.','Most Australian beef is raised on grass. Look for "grass-fed" on the label, or ask your butcher where it comes from.',''],
+['Fish','Salmon and sardines give you omega-3 fats (EPA and DHA) plus vitamin D. Barramundi is a lean local alternative.','Tinned sardines and salmon in olive oil are cheap, keep for years and need no cooking. Aim for two serves a week.',''],
+['Butter, tallow and olive oil','Cook in stable, traditional fats, not seed oils. Grass-fed butter has vitamin K2, and tallow is made for searing steak.','Most Australian and New Zealand butter comes from pasture-fed cows. Butchers will sell or give you beef fat to render into tallow.',''],
+['Raw honey and fruit','Your carbs on the animal-based plan. Easy to digest, and they refill glycogen around training.','Buy raw local honey from markets. Eat fruit in season: mangoes and stone fruit in summer, citrus in winter.',''],
+['Kefir and Greek yoghurt','Fermented dairy: protein plus live cultures for your gut. Kefir carries far more strains than yoghurt.','Buy full-fat, plain and unsweetened. Kefir is easy to brew at home with grains.','']
+];
+/* ---------- training-day meals: q = quick pre (early sessions), pre = 60-90 min before, post = after ---------- */
+Object.assign(T.bal,{
+ q:[['Banana and honey',[['banana',120,'c'],['honey',15,'c']]],['Dates and a glass of milk',[['dates',48,'c'],['milk',200,'p']]]],
+ pre:[['Chicken, rice and honey',[['chicken',120,'p'],['rice',70,'c'],['honey',10,'c']]],
+      ['Sourdough with honey and Greek yoghurt',[['bread',80,'c'],['honey',20,'c'],['yog',150,'p']]],
+      ['Oats with milk and banana',[['oats',60,'c'],['milk',250,'p'],['banana',120,'c']]]],
+ post:[['Steak, rice and greens',[['steak',180,'p'],['rice',90,'c'],['spinach',60,'x'],['butter',5,'f']]],
+       ['Salmon, potatoes and broccoli',[['salmon',180,'p'],['potato',350,'c'],['broc',100,'x'],['oil',5,'f']]],
+       ['Beef mince and rice bowl',[['mince',170,'p'],['rice',90,'c'],['onion',60,'x']]],
+       ['Kangaroo, sweet potato and mango',[['roo',200,'p'],['sweet',300,'c'],['mango',150,'c'],['butter',5,'f']]],
+       ['Eggs, sourdough, honey and milk',[['egg',165,'p'],['bread',120,'c'],['honey',20,'c'],['milk',250,'c']]]]
+});
+Object.assign(T.ani,{
+ q:[['Banana and honey',[['banana',120,'c'],['honey',15,'c']]],['Dates and a glass of milk',[['dates',48,'c'],['milk',200,'p']]]],
+ pre:[['Yoghurt, honey and berries',[['yog',200,'p'],['honey',25,'c'],['berries',120,'c']]],
+      ['Milk, banana and honey',[['milk',300,'p'],['banana',120,'c'],['honey',15,'c']]],
+      ['Lean steak, oranges and honey',[['steak',120,'p'],['orange',280,'c'],['honey',10,'c']]]],
+ post:[['Steak, mango and honey',[['steak',200,'p'],['mango',250,'c'],['honey',20,'c'],['butter',5,'f']]],
+       ['Mince, dates and milk',[['mince',180,'p'],['dates',72,'c'],['milk',300,'c']]],
+       ['Kangaroo, mango and berries',[['roo',220,'p'],['mango',250,'c'],['berries',150,'c'],['butter',10,'f']]],
+       ['Salmon, oranges and honey',[['salmon',180,'p'],['orange',280,'c'],['honey',20,'c']]]]
+});
+Object.assign(T.low,{
+ q:[['Banana',[['banana',120,'c']]],['Yoghurt and berries',[['yog',150,'p'],['berries',100,'c']]]],
+ pre:[['Greek yoghurt and berries',[['yog',200,'p'],['berries',120,'c']]],['Eggs and an apple',[['egg',110,'p'],['apple',180,'c']]]],
+ post:[['Steak with sweet potato',[['steak',200,'p'],['sweet',200,'c'],['butter',5,'f']]],
+       ['Salmon with potatoes and leaves',[['salmon',200,'p'],['potato',200,'c'],['leaves',60,'c'],['oil',10,'f']]],
+       ['Kangaroo with berries and avocado',[['roo',220,'p'],['berries',150,'c'],['avo',50,'f']]]]
+});
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],DAYL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const TYPES={rest:'Rest',strength:'Strength',cardio:'Conditioning',sport:'Sport'};
+const BASE={b:[450,'Breakfast'],l:[750,'Lunch'],s:[930,'Snack'],d:[1140,'Dinner']};
+/* macro weights per meal: protein, carbs, fat */
+const SH={b:[1,1,1],l:[1,1,1],d:[1,1,1],s:[.6,.5,.6],pre:[.7,1.4,.25],q:[.3,.6,.05],post:[1.2,2,.5]};
+const TIP={q:'30 min before. Fast carbs only, nothing heavy.',pre:'60–90 min before. Easy carbs and some protein, low fat and fibre so it digests in time.',post:'Within 1–2 hours after. Big carbs to refill glycogen and 30–50 g protein to rebuild.'};
+
+/* ---------- shared keys (see hub spec) ---------- */
+const PK='hub.profile.v1',WK='hub.week.v1',AK='hub.food.v1';
+const PDEF={v:1,sex:'m',age:24,cm:180,kg:80,activity:'1.55',burnMode:'est',burn:2700,goal:'lose'};
+const WDEF=()=>({v:1,days:[['strength','17:30','60'],['strength','17:30','60'],['rest','17:30','60'],['strength','17:30','60'],['strength','17:30','60'],['cardio','08:00','45'],['rest','17:30','60']].map(([type,time,dur])=>({type,time,dur}))});
+const ADEF={eatFor:'',style:'bal',meals:'4',weeks:'1',picks:{}};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let P,W,A,SEL=(new Date().getDay()+6)%7;
+function saveP(){P.updated=Date.now();put(PK,P);dispatchEvent(new CustomEvent('hub:profile',{detail:P}))}
+function saveW(){W.updated=Date.now();put(WK,W);dispatchEvent(new CustomEvent('hub:week',{detail:W}))}
+function saveA(){put(AK,A)}
+
+const $=i=>document.getElementById(i);
+const r5=x=>Math.round(x/5)*5;
+const fmt=x=>Math.round(x).toLocaleString('en-AU');
+const hm=s=>{const [h,m]=String(s||'17:30').split(':').map(Number);return (h||0)*60+(m||0)};
+const tm=x=>{x=((Math.round(x/15)*15)%1440+1440)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+const goal=()=>A.eatFor||P.goal;
+
+function targets(){
+  const g=goal(),kg=Math.max(35,+P.kg||80);
+  const bmr=10*kg+6.25*(+P.cm||178)-5*(+P.age||25)+(P.sex==='f'?-161:5);
+  const burn=P.burnMode==='known'?Math.max(1000,+P.burn||2500):bmr*(+P.activity||1.55);
+  const adj={lose:-.2,recomp:-.1,maint:0,build:.1}[g];
+  const floor=Math.max(1200,P.burnMode==='known'?kg*22:bmr);
+  let kcal=burn*(1+adj),floored=false;
+  if(kcal<floor){kcal=floor;floored=true}
+  kcal=Math.round(kcal/10)*10;
+  const p=r5(kg*{lose:2.2,recomp:2.2,maint:1.8,build:2}[g]);
+  let f,c;
+  if(A.style==='low'){c=g==='build'?110:g==='maint'?90:75;f=(kcal-4*p-4*c)/9}
+  else{f=kcal*(A.style==='ani'?.4:.35)/9;c=(kcal-4*p-9*f)/4}
+  if(c<40&&A.style!=='low'){c=40;f=(kcal-4*p-4*c)/9}
+  f=Math.max(f,kg*.6);
+  return{g,burn,kcal,p,c:Math.max(r5(c),20),f:r5(f),floored,kg}
+}
+/* carb cycling: training days eat more (mostly carbs), rest days less (carbs down, fat steady); the week averages out */
+function weekTargets(t){
+  const ct=A.custom&&A.custom.targets;
+  if(ct&&(ct.all||ct.training))return W.days.map(w=>{const on=w.type!=='rest',x=(on?ct.training:ct.rest)||ct.all;return{on,w,kcal:x.kcal,p:x.p,c:x.c,f:x.f}});
+  const on=W.days.map(d=>d.type!=='rest'),n=on.filter(Boolean).length;
+  let up=0,down=0;
+  if(n>0&&n<7){up=.08*t.kcal;down=up*n/(7-n);if(down>.15*t.kcal){down=.15*t.kcal;up=down*(7-n)/n}}
+  return W.days.map((w,i)=>{
+    const kcal=Math.round((t.kcal+(on[i]?up:-down))/10)*10;
+    let c=(n===0||n===7)?t.c:A.style==='low'?(on[i]?t.c+up/4:t.c):on[i]?t.c*1.1+up/4:t.c*.7,f=(kcal-4*t.p-4*c)/9;
+    if(f<t.kg*.6){f=t.kg*.6;c=(kcal-4*t.p-9*f)/4}
+    return{on:on[i],w,kcal,p:t.p,c:Math.max(20,r5(c)),f:r5(f)}
+  })
+}
+function daySlots(i){
+  const w=W.days[i],base=(A.meals==='3'?['b','l','d']:['b','l','s','d']).map(k=>({k,t:BASE[k][0],name:BASE[k][1]}));
+  if(w.type==='rest')return base;
+  const s=hm(w.time),e=s+(+w.dur||60),early=s-90<360;
+  const pre={k:early?'q':'pre',t:early?s-30:s-90,name:early?'Quick pre-training':'Pre-training'};
+  const post={k:'post',t:e+30,name:'Post-training'};
+  const keep=base.filter(m=>m.t<pre.t-60||m.t>post.t+60);
+  const gone=base.filter(m=>!keep.includes(m)&&m.k!=='s');
+  const before=gone.filter(m=>m.t<s),after=gone.filter(m=>m.t>=s);
+  if(before.length&&!early)pre.name=before[0].name+', pre-training';
+  if(after.length)post.name=after[after.length-1].name+', post-training';
+  else if(before.length>1||(early&&before.length))post.name=before[before.length-1].name+', post-training';
+  return[...keep,pre,post].sort((a,b)=>a.t-b.t);
+}
+function pickIdx(i,k){
+  const list=T[A.style][k],p=((A.picks[A.style]||{})[i]||{})[k];
+  return p>=0&&p<list.length?p:(i+'blsdqpre'.indexOf(k[0]))%list.length;
+}
+function setPick(i,k,v){const s=A.picks[A.style]=A.picks[A.style]||{};(s[i]=s[i]||{})[k]=v}
+
+function solve(M,b){const n=b.length,a=M.map((r,i)=>[...r,b[i]]);
+  for(let i=0;i<n;i++){let m=i;for(let j=i+1;j<n;j++)if(Math.abs(a[j][i])>Math.abs(a[m][i]))m=j;[a[i],a[m]]=[a[m],a[i]];
+    const d=a[i][i]||1e-9;for(let j=0;j<n;j++)if(j!==i){const q=a[j][i]/d;for(let k=i;k<=n;k++)a[j][k]-=q*a[i][k]}}
+  return a.map((r,i)=>r[n]/(r[i]||1e-9))}
+function roundG(id,g){
+  const fd=F[id];
+  if(fd.u)return Math.max(1,Math.round(g/fd.u[2]))*fd.u[2];
+  if(fd.ml&&g>=50)return Math.round(g/(g<200?25:50))*(g<200?25:50);
+  if(g<30)return Math.max(5,r5(g));
+  return g<200?Math.round(g/10)*10:Math.round(g/25)*25;
+}
+/* least squares with box limits, by coordinate descent: rows = [{c:[per var], b, w}], vars pulled gently towards 1 */
+function lsq(V,rows){
+  const n=V.length,x=V.map(()=>1),lam=.004;
+  const res=rows.map(r=>r.c.reduce((s,c,i)=>s+c*x[i],0)-r.b);
+  const H=V.map((_,j)=>rows.reduce((s,r)=>s+r.c[j]*r.c[j]*r.w*r.w,0)+lam);
+  for(let it=0;it<400;it++){
+    let moved=0;
+    for(let j=0;j<n;j++){
+      const g=rows.reduce((s,r,ri)=>s+r.c[j]*r.w*r.w*res[ri],0)+lam*(x[j]-1);
+      const nx=Math.min(V[j].hi,Math.max(V[j].lo,x[j]-g/H[j])),d=nx-x[j];
+      if(d){rows.forEach((r,ri)=>res[ri]+=r.c[j]*d);x[j]=nx;moved+=Math.abs(d)}
+    }
+    if(moved<1e-5)break;
+  }
+  return x
+}
+/* one solve per day: hit the day's protein, carbs and fat closely, and each meal's share of them loosely */
+function buildDay(i,dt){
+  const slots=daySlots(i),sum=[0,1,2].map(k=>slots.reduce((s,m)=>s+SH[m.k][k],0)),tg=[dt.p,dt.c,dt.f];
+  const mult=[3,A.style==='low'?2:1,1],cut=goal()==='lose'||goal()==='recomp',fatHi=A.style==='low'?6:4;
+  const meals=slots.map(m=>{const pi=pickIdx(i,m.k),tpl=T[A.style][m.k][pi];return{...m,pi,title:tpl[0],tpl:tpl[1],mt:[0,1,2].map(k=>tg[k]*SH[m.k][k]/sum[k]),X:[0,0,0]}});
+  const V=[],Xd=[0,0,0,0];meals.forEach(m=>{m.X=[0,0,0,0];m.mt.push(4*m.mt[0]+4*m.mt[1]+9*m.mt[2])});tg.push(dt.kcal);
+  meals.forEach(m=>{if(cut)m.tpl=m.tpl.map(([id,g,r])=>[id==='mince'?'lmince':id,g,r])});
+  meals.forEach((m,mi)=>m.tpl.forEach(([id,g,role],ii)=>{const fd=F[id],v=[fd.p,fd.c,fd.f].map(x=>x*g/100);
+    v.push(fd.k*g/100);
+    if(role==='x')v.forEach((x,k)=>{m.X[k]+=x;Xd[k]+=x});else V.push({mi,ii,v,lo:role==='f'?0:.3,hi:Math.min(role==='f'?fatHi:4,(MAXG[id]||9e9)/g)})}));
+  const rows=[];
+  mult.push(1.5);
+  for(let k=0;k<4;k++){
+    rows.push({c:V.map(o=>o.v[k]),b:tg[k]-Xd[k],w:3*mult[k]/Math.max(tg[k],10)});
+    meals.forEach((m,mi)=>rows.push({c:V.map(o=>o.mi===mi?o.v[k]:0),b:m.mt[k]-m.X[k],w:1.2*mult[k]/Math.max(m.mt[k],8)}));
+  }
+  const sc=lsq(V,rows),S={};V.forEach((o,j)=>S[o.mi+'_'+o.ii]=sc[j]);
+  return meals.map((m,mi)=>{
+    const items=m.tpl.map(([id,g,role],ii)=>{const gg=role==='x'?g:g*S[mi+'_'+ii];return{id,g:gg<3?0:roundG(id,gg)}}).filter(x=>x.g);
+    const tot=items.reduce((a,{id,g})=>{const fd=F[id];a.k+=fd.k*g/100;a.p+=fd.p*g/100;a.c+=fd.c*g/100;a.f+=fd.f*g/100;return a},{k:0,p:0,c:0,f:0});
+    return{...m,items,tot}
+  })
+}
+function itemText({id,g}){
+  const fd=F[id];
+  if(fd.u){const n=Math.round(g/fd.u[2]);return`<b>${n} ${esc(n===1?fd.u[0]:fd.u[1])}</b>${esc(fd.n)} <span class="muted">(${g} g)</span>`}
+  return`<b>${g} ${fd.ml?'ml':'g'}</b>${esc(fd.n)}`
+}
+function qty(id,g){
+  const fd=F[id];
+  if(fd.u){const n=Math.ceil(g/fd.u[2]-.01);return`${n} ${n===1?fd.u[0]:fd.u[1]}`}
+  if(fd.ml)return g>950?`${(Math.ceil(g/100)/10).toFixed(1)} L`:`${Math.ceil(g/50)*50} ml`;
+  return g>950?`${(Math.ceil(g/100)/10).toFixed(1)} kg`:`${Math.ceil(g/50)*50} g`;
+}
+const sess=w=>w.type==='rest'?'Rest day':`${TYPES[w.type]} at ${w.time} for ${w.dur} min`;
+
+let WEEK=[],WT=[];
+function render(){
+  const t=targets();
+  WT=weekTargets(t);
+  WEEK=WT.map((dt,i)=>buildDay(i,dt));
+  $('followTxt').textContent=GOALN[P.goal];
+  const maxC=Math.max(...WT.map(d=>d.c));
+  $('week').innerHTML=WT.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===SEL}" class="${d.on?'on':''}" aria-label="${DAYL[i]}, ${sess(d.w)}, ${d.c} g carbs"><small>${DAYS[i]}</small><b>${d.on?d.w.time:'Rest'}</b><span class="cb"><i style="height:${d.c/maxC*100}%"></i></span><small>${d.c} g</small></button>`).join('');
+  const dt=WT[SEL];
+  $('dayTitle').textContent=`${DAYL[SEL]}: ${dt.on?TYPES[dt.w.type].toLowerCase()+' day':'rest day'}`;
+  $('big').innerHTML=[['k',fmt(dt.kcal),'kcal'],['',dt.p+' g','protein'],['',dt.c+' g','carbs'],['',dt.f+' g','fat']].map(([c,b,s])=>`<div class="${c}"><b>${b}</b><small>${s}</small></div>`).join('');
+  const pk=dt.p*4,ck=dt.c*4,fk=dt.f*9,sum=pk+ck+fk;
+  $('split').innerHTML=`<i class="p" style="width:${pk/sum*100}%"></i><i class="c" style="width:${ck/sum*100}%"></i><i class="f" style="width:${fk/sum*100}%"></i>`;
+  const avg=WT.reduce((s,d)=>s+d.kcal,0)/7,diff=avg-t.burn,wk=diff*7/7700,n=WT.filter(d=>d.on).length;
+  $('sub').innerHTML=`Eating for <b>${GOALN[t.g].toLowerCase()}</b>${A.eatFor&&A.eatFor!==P.goal?` (main goal: ${GOALN[P.goal].toLowerCase()})`:''}. Week average <b>${fmt(avg)} kcal</b> against a burn of about ${fmt(t.burn)}${t.g==='maint'?', so your weight should hold.':`, roughly <b>${wk>0?'+':'−'}${Math.abs(wk).toFixed(2)} kg a week</b>.`}${n>0&&n<7?' Training days get more carbs, rest days fewer.':''}`;
+  let w='';
+  if(t.floored)w+=`<div class="warn">Target raised so you don't eat below your resting burn. Move more instead of eating less.</div>`;
+  if(wk<0&&Math.abs(wk)>t.kg*.01)w+=`<div class="warn">That's more than 1% of your bodyweight a week, which costs muscle. Recomp is the gentler option.</div>`;
+  if(A.custom&&A.custom.targets){w='';$('sub').innerHTML+=' <b>Using your imported targets.</b>'}
+  $('warn').innerHTML=w;
+  impSummary();
+
+  const day=WEEK[SEL];
+  $('dayNote').textContent=dt.on?`${sess(dt.w)}. Carbs are loaded either side of the session.`:'No session today. Carbs are lower and spread evenly.';
+  $('meals').innerHTML=day.map((m,j)=>`<article class="meal${SH[m.k][1]>1?' tr':''}"><div class="top"><span class="slot">${tm(m.t)} · ${m.name}</span><button type="button" class="swap" data-j="${j}" aria-label="Swap ${m.name.toLowerCase()}">Swap</button></div>
+    <h3>${esc(m.title)}</h3>${TIP[m.k]?`<p class="tip2">${TIP[m.k]}</p>`:''}<ul>${m.items.map(i=>`<li>${itemText(i)}</li>`).join('')}</ul>
+    <div class="m">${fmt(m.tot.k)} kcal · ${Math.round(m.tot.p)} g protein · ${Math.round(m.tot.c)} g carbs · ${Math.round(m.tot.f)} g fat</div></article>`).join('');
+  const D=day.reduce((a,m)=>{for(const k in a)a[k]+=m.tot[k];return a},{k:0,p:0,c:0,f:0});
+  $('hit').innerHTML=`<p class="lab" style="margin:0">${DAYL[SEL]} against its targets</p>`+[['Calories','k',dt.kcal,'kcal','var(--ink)'],['Protein','p',dt.p,'g','var(--p)'],['Carbs','c',dt.c,'g','var(--c)'],['Fat','f',dt.f,'g','var(--f)']].map(([nm,k,tg,u,col])=>`<div><span>${nm}</span><span class="tr"><i style="width:${Math.min(100,D[k]/tg*100)}%;background:${col}"></i></span><span>${fmt(D[k])} / ${fmt(tg)} ${u}</span></div>`).join('');
+  renderShop();
+}
+function shopList(){
+  const n=+A.weeks||1,tot={};
+  WEEK.forEach(day=>day.forEach(m=>m.items.forEach(({id,g})=>{let k=id,v=g;if(id==='yolk'){k='egg';v=g/17*55}tot[k]=(tot[k]||0)+v*n})));
+  const groups={};
+  for(const id in tot)(groups[F[id].cat]=groups[F[id].cat]||[]).push([F[id].n,qty(id,tot[id])]);
+  return Object.keys(CAT).filter(c=>groups[c]).map(c=>[CAT[c],groups[c]]);
+}
+function renderShop(){
+  $('shop').innerHTML=shopList().map(([h,rows])=>`<h3>${h}</h3><ul>${rows.map(([n,q])=>`<li><span>${esc(n)}</span><b>${esc(q)}</b></li>`).join('')}</ul>`).join('')+`<p class="muted small">Everything for ${A.weeks==='2'?'two weeks':'one week'} of the plan, training days and rest days included. It updates as you swap meals.</p>`;
+}
+$('fgrid').innerHTML=FOODS.map(([n,why,src,care])=>`<article class="fc"><h3>${n}</h3><p>${why}</p><p class="src">${src}</p>${care?`<p class="care"><b>Risk:</b> ${care}</p>`:''}</article>`).join('');
+
+$('wrows').innerHTML=DAYS.map((d,i)=>`<div class="wrow"><span>${d}</span>
+  <select id="w${i}type" aria-label="${DAYL[i]} session">${Object.entries(TYPES).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>
+  <input id="w${i}time" type="time" step="900" aria-label="${DAYL[i]} start time">
+  <select id="w${i}dur" aria-label="${DAYL[i]} length"><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="90">90 min</option><option value="120">2 hr</option></select></div>`).join('');
+
+const PF=['sex','age','cm','kg','activity','burn'];
+function sync(){
+  for(const k of PF)$(k).value=P[k];
+  $('weeks').value=A.weeks;
+  W.days.forEach((d,i)=>{$(`w${i}type`).value=d.type;$(`w${i}time`).value=d.time;$(`w${i}dur`).value=d.dur;$(`w${i}time`).disabled=$(`w${i}dur`).disabled=d.type==='rest'});
+  for(const [k,o] of[['burnMode',P],['goal',P],['eatFor',A],['style',A],['meals',A]]){const e=document.querySelector(`input[name=${k}][value="${o[k]}"]`);if(e)e.checked=true}
+  $('knownBox').classList.toggle('hide',P.burnMode!=='known');
+  $('estBox').classList.toggle('hide',P.burnMode==='known');
+}
+function onField(e){
+  const el=e.target,k=el.type==='radio'?el.name:el.id,wm=/^w(\d)(type|time|dur)$/.exec(k);
+  if(wm){if(wm[2]==='time'&&!el.value)return;W.days[+wm[1]][wm[2]]=el.value;saveW();if(wm[2]==='type'){SEL=+wm[1];sync()}}
+  else if(k in PDEF){P[k]=el.value;saveP();if(k==='burnMode')sync()}
+  else if(k in ADEF){A[k]=el.value;saveA()}
+  else return;
+  render();
+}
+document.addEventListener('input',onField);
+document.addEventListener('change',onField);
+for(const f of document.forms)f.addEventListener('submit',e=>e.preventDefault());
+$('week').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SEL=+b.dataset.d;render();$('week').querySelector(`[data-d="${SEL}"]`)?.focus()});
+$('sameTime').addEventListener('click',()=>{const f=W.days.find(d=>d.type!=='rest');if(!f)return;W.days.forEach(d=>{if(d.type!=='rest'){d.time=f.time;d.dur=f.dur}});saveW();sync();render()});
+$('meals').addEventListener('click',e=>{const b=e.target.closest('.swap');if(!b)return;const m=WEEK[SEL][+b.dataset.j];setPick(SEL,m.k,(m.pi+1)%T[A.style][m.k].length);saveA();render();document.querySelector(`.swap[data-j="${b.dataset.j}"]`)?.focus()});
+$('shuffle').addEventListener('click',()=>{for(const m of WEEK[SEL]){const n=T[A.style][m.k].length;let r=Math.floor(Math.random()*n);if(n>1&&r===m.pi)r=(r+1)%n;setPick(SEL,m.k,r)}saveA();render()});
+$('copy').addEventListener('click',async()=>{
+  const txt='Shopping list ('+(A.weeks==='2'?'2 weeks':'1 week')+')\n'+shopList().map(([h,rows])=>'\n'+h+'\n'+rows.map(([n,q])=>'- '+n+': '+q).join('\n')).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied'}catch(e){$('copied').textContent='Copy blocked here. Select the list and copy it.'}
+  setTimeout(()=>$('copied').textContent='',2500);
+});
+/* another tab (or, once merged, another tool) changed the shared profile or week */
+addEventListener('storage',e=>{if(e.key===PK)P={...PDEF,...load(PK)};else if(e.key===WK)W=load(WK)||WDEF();else return;sync();render()});
+
+/* ---------- Import from Claude (see import-lab.md) ---------- */
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BASE_T=JSON.parse(JSON.stringify(T)),BASE_F=new Set(Object.keys(F));
+const ICAT={meat:'m',fish:'m',dairy:'d',eggs:'d',produce:'v',fruit:'v',veg:'v',pantry:'x'};
+const ISLOT={breakfast:'b',lunch:'l',snack:'s',dinner:'d',pre:'pre',post:'post',quick:'q'};
+const IROLE={protein:'p',carbs:'c',fat:'f',fixed:'x'};
+const DAYN=['mon','tue','wed','thu','fri','sat','sun'];
+function inferRole(fd){if(fd.k<45)return'x';const a=[fd.p*4,fd.c*4,fd.f*9],m=Math.max(...a);return'pcf'[a.indexOf(m)]}
+/* put imported foods and meals into the live food table and meal lists */
+function rebuildCustom(){
+  for(const id of Object.keys(F))if(!BASE_F.has(id))delete F[id];
+  for(const st in BASE_T)for(const k in BASE_T[st])T[st][k]=JSON.parse(JSON.stringify(BASE_T[st][k]));
+  const cu=A.custom||{};
+  for(const f of cu.foods||[])F['u_'+f.id]={n:f.name,k:f.k,p:f.p,c:f.c,f:f.f,cat:f.cat,...(f.u?{u:f.u}:{}),...(f.ml?{ml:1}:{})};
+  const mine={};
+  for(const m of cu.meals||[]){const tpl=[m.name,m.items.map(it=>[it.food,it.grams,it.role||inferRole(F[it.food])])];(mine[m.slot]=mine[m.slot]||[]).push(tpl)}
+  for(const st in T)for(const k in mine)T[st][k]=cu.only?mine[k].slice():[...mine[k],...T[st][k]];
+}
+const IMP_PROMPT=()=>`You are helping me load my own nutrition plan into Fuel protocol ("the Lab"), a whole-food meal planner. It plans every day of the week in grams from daily targets, a set of meals and a food table, and scales each portion so the day lands on its targets. Training days and rest days can have different targets, and meals can be timed before and after training.
+
+Turn my plan (at the end) into ONE JSON object in exactly this shape. Include only the parts my plan actually covers and leave the rest out:
+
+{
+  "app": "lab",
+  "v": 1,
+  "targets": {
+    "training": {"kcal": 2700, "protein": 180, "carbs": 320, "fat": 75},
+    "rest":     {"kcal": 2300, "protein": 180, "carbs": 200, "fat": 85}
+  },
+  "settings": {"eatFor": "build", "style": "bal", "mealsPerDay": 4},
+  "week": [
+    {"day": "Mon", "type": "strength", "time": "06:00", "minutes": 60},
+    {"day": "Tue", "type": "cardio", "time": "17:30", "minutes": 45},
+    {"day": "Wed", "type": "rest"},
+    {"day": "Thu", "type": "strength", "time": "06:00", "minutes": 60},
+    {"day": "Fri", "type": "cardio", "time": "17:30", "minutes": 90},
+    {"day": "Sat", "type": "sport", "time": "08:00", "minutes": 120},
+    {"day": "Sun", "type": "rest"}
+  ],
+  "foods": [
+    {"id": "protein_oats", "name": "Protein oats", "category": "pantry",
+     "per100g": {"kcal": 390, "protein": 25, "carbs": 55, "fat": 7}},
+    {"id": "wrap", "name": "Wholemeal wrap", "category": "pantry",
+     "per100g": {"kcal": 290, "protein": 9, "carbs": 48, "fat": 6},
+     "unit": {"name": "wrap", "plural": "wraps", "grams": 60}}
+  ],
+  "meals": [
+    {"name": "Chicken burrito bowl", "slot": "lunch",
+     "items": [{"food": "chicken", "grams": 180}, {"food": "rice", "grams": 80}, {"food": "avo", "grams": 50}, {"food": "leaves", "grams": 60, "role": "fixed"}]},
+    {"name": "Protein oats with banana", "slot": "pre",
+     "items": [{"food": "protein_oats", "grams": 70}, {"food": "banana", "grams": 120}]}
+  ],
+  "onlyMyMeals": false
+}
+
+Rules:
+- "app" must be "lab" and "v" must be 1.
+- targets: grams per day. Either one set for every day, {"kcal", "protein", "carbs", "fat"}, or a "training" set and a "rest" set. kcal may be left out if all three macros are given.
+- settings.eatFor: lose | recomp | maint | build. settings.style: bal (balanced whole food) | ani (animal-based) | low (low carb). settings.mealsPerDay: 3 or 4 (4 adds an afternoon snack).
+- week (optional, shared with the training part of the app): exactly 7 entries, Mon to Sun. type: rest | strength | cardio | sport. time: 24-hour HH:MM start time. minutes: 30, 45, 60, 90 or 120.
+- meals.slot: breakfast | lunch | snack | dinner | pre (eaten 60–90 min before training) | post (within 1–2 hours after training) | quick (small carb snack 30 min before an early session).
+- meals.items.food: one of the built-in food ids below, or the "id" of a food you add under "foods". grams: raw weight (ml for liquids). Optional "role": protein | carbs | fat | fixed. "fixed" keeps that amount and never rescales it (use it for veg and sauces). Leave role out to let the app decide.
+- foods: values per 100 g raw (per 100 ml if "liquid": true). category: meat | dairy | produce | pantry. "unit" is optional, for things counted in pieces. Use the person's labels or a standard food database if they give none, and estimate sensibly.
+- onlyMyMeals: true = plan only from my meals in the slots I gave (built-in meals still fill other slots). false = add mine alongside the built-in meals.
+- Metric units only. Australian foods and names are fine.
+- If something essential is missing (for example a meal with no amounts, or targets that don't add up), ask me about it before you answer.
+- When you have everything, reply with the JSON object only: no commentary, no code fences.
+
+Built-in food ids:
+${Object.keys(F).filter(id=>BASE_F.has(id)).map(id=>`${id} (${F[id].n})`).join(', ')}
+
+My plan:
+`;
+function parseReply(txt){
+  let s=String(txt||'').replace(/```(?:json)?/gi,'').trim();
+  const a=s.indexOf('{'),b=s.lastIndexOf('}');
+  if(a<0||b<a)throw new Error("Couldn't find a JSON object. Paste Claude's whole reply, starting with {.");
+  s=s.slice(a,b+1);
+  try{return JSON.parse(s)}catch(e){}
+  try{return JSON.parse(s.replace(/,\s*([}\]])/g,'$1').replace(/[“”]/g,'"').replace(/[‘’]/g,"'"))}catch(e){throw new Error("The reply isn't valid JSON ("+e.message+"). Ask Claude to resend it as plain JSON only.")}
+}
+const num=v=>{const n=typeof v==='number'?v:parseFloat(String(v??'').replace(/[^\d.\-]/g,''));return isFinite(n)?n:NaN};
+function checkImport(o){
+  const errs=[],out={},preview=[];
+  if(!o||typeof o!=='object'||Array.isArray(o))return{errs:['The reply must be one JSON object.']};
+  if(o.app&&o.app!=='lab'){const where={forge:'the Forge (training)',dojo:'the Dojo (habits)',vault:'the Vault (money)'}[o.app]||'another tool';return{errs:[`This plan is for ${where}, not the Lab. Paste it there instead.`]}}
+  if(!o.app)errs.push('"app" is missing. It should be "lab".');
+  if(o.v!==undefined&&+o.v!==1)errs.push(`"v" should be 1 (got ${esc(o.v)}).`);
+  const tset=(x,label)=>{
+    if(!x||typeof x!=='object'){errs.push(`targets.${label} must be an object with kcal, protein, carbs and fat.`);return null}
+    let k=num(x.kcal),p=num(x.protein??x.p),c=num(x.carbs??x.c),f=num(x.fat??x.f);
+    if(!(p>0))errs.push(`targets.${label}.protein must be a number of grams.`);
+    if(isNaN(c)&&isNaN(f)&&!(k>0))errs.push(`targets.${label} needs carbs and fat, or kcal.`);
+    if(!(k>0)){if(c>=0&&f>=0)k=4*p+4*c+9*f;else{errs.push(`targets.${label}.kcal is missing.`);return null}}
+    if(isNaN(c)&&isNaN(f)){c=(k-4*p)*.5/4;f=(k-4*p)*.5/9}else if(isNaN(c))c=(k-4*p-9*f)/4;else if(isNaN(f))f=(k-4*p-4*c)/9;
+    if(k<1000||k>7000)errs.push(`targets.${label}.kcal of ${Math.round(k)} looks wrong (expected 1,000–7,000).`);
+    if(c<0||f<0)errs.push(`targets.${label}: the macros add up to more than the kcal.`);
+    return{kcal:Math.round(k),p:Math.round(p),c:Math.round(Math.max(c,0)),f:Math.round(Math.max(f,0))}
+  };
+  const tline=(l,x)=>`${l}: ${fmt(x.kcal)} kcal, ${x.p} g protein, ${x.c} g carbs, ${x.f} g fat`;
+  if(o.targets!==undefined){
+    const t=o.targets,r={};
+    if(t&&(t.training||t.rest)){
+      if(!t.training||!t.rest)errs.push('targets: give both "training" and "rest", or one set for every day.');
+      else{r.training=tset(t.training,'training');r.rest=tset(t.rest,'rest');if(r.training&&r.rest)preview.push(['Targets',[tline('Training days',r.training),tline('Rest days',r.rest)]])}
+    }else{r.all=tset(t,'all');if(r.all)preview.push(['Targets',[tline('Every day',r.all)]])}
+    out.targets=r;
+  }
+  if(o.settings!==undefined){
+    const s=o.settings||{},r={},lines=[];
+    if(s.eatFor!==undefined){if(GOALN[s.eatFor]){r.eatFor=s.eatFor;lines.push('Eat for: '+GOALN[s.eatFor].toLowerCase())}else errs.push('settings.eatFor must be lose, recomp, maint or build.')}
+    if(s.style!==undefined){const SN={bal:'balanced whole food',ani:'animal-based',low:'low carb'};if(SN[s.style]){r.style=s.style;lines.push('Diet style: '+SN[s.style])}else errs.push('settings.style must be bal, ani or low.')}
+    if(s.mealsPerDay!==undefined){const n=+s.mealsPerDay;if(n===3||n===4){r.meals=String(n);lines.push(n===4?'3 meals and a snack':'3 meals a day')}else errs.push('settings.mealsPerDay must be 3 or 4.')}
+    out.settings=r;if(lines.length)preview.push(['Settings',lines]);
+  }
+  if(o.week!==undefined){
+    if(!Array.isArray(o.week)||o.week.length!==7)errs.push('week must list exactly 7 days, Monday to Sunday.');
+    else{
+      const days=[];
+      o.week.forEach((d,i)=>{
+        const di=d&&d.day?DAYN.indexOf(String(d.day).slice(0,3).toLowerCase()):i;
+        if(di<0){errs.push(`week[${i}].day "${esc(d.day)}" isn't a day name.`);return}
+        const type=String(d&&d.type||'rest').toLowerCase().replace('conditioning','cardio');
+        if(!TYPES[type]){errs.push(`week ${DAYS[di]}: type must be rest, strength, cardio or sport.`);return}
+        const time=String(d.time||'17:30').trim().replace('.',':'),m=/^(\d{1,2}):(\d{2})$/.exec(time);
+        if(type!=='rest'&&(!m||+m[1]>23||+m[2]>59)){errs.push(`week ${DAYS[di]}: time must be 24-hour HH:MM, like 06:30.`);return}
+        let min=num(d.minutes??d.dur??60);const ok=[30,45,60,90,120];min=ok.reduce((a,b)=>Math.abs(b-min)<Math.abs(a-min)?b:a,60);
+        days[di]={type,time:m?String(+m[1]).padStart(2,'0')+':'+m[2]:'17:30',dur:String(min)};
+      });
+      if(days.filter(Boolean).length===7){out.week=days;preview.push(['Training week (shared with your other tools)',days.map((d,i)=>`${DAYS[i]}: ${d.type==='rest'?'rest':`${TYPES[d.type].toLowerCase()} at ${d.time} for ${d.dur} min`}`)])}
+      else if(!errs.length)errs.push('week must cover each day from Monday to Sunday once.');
+    }
+  }
+  const newFoods={};
+  if(o.foods!==undefined){
+    if(!Array.isArray(o.foods))errs.push('foods must be a list.');
+    else{
+      out.foods=[];
+      o.foods.forEach((f,i)=>{
+        const at=`foods[${i}]${f&&f.name?` (${esc(f.name)})`:''}`;
+        if(!f||typeof f!=='object'){errs.push(at+' must be an object.');return}
+        const id=String(f.id||f.name||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40);
+        if(!id){errs.push(at+' needs an "id".');return}
+        const per=f.per100g||f.per100||f,k=num(per.kcal),p=num(per.protein),c=num(per.carbs),fa=num(per.fat);
+        if([p,c,fa].some(isNaN)){errs.push(at+': per100g needs protein, carbs and fat in grams.');return}
+        const kc=k>0?k:4*p+4*c+9*fa;
+        if(kc>950||p+c+fa>101){errs.push(at+': those values are more than 100 g of food can hold. Check they are per 100 g.');return}
+        const cat=ICAT[String(f.category||'pantry').toLowerCase()]||'x';
+        let u=null;if(f.unit&&num(f.unit.grams)>0)u=[String(f.unit.name||'piece').slice(0,20),String(f.unit.plural||(f.unit.name||'piece')+'s').slice(0,20),num(f.unit.grams)];
+        const food={id,name:String(f.name||id).slice(0,60),k:Math.round(kc),p,c,f:fa,cat,u,ml:!!f.liquid};
+        out.foods.push(food);newFoods[id]=food;
+      });
+      if(out.foods.length)preview.push([`Your foods (${out.foods.length})`,out.foods.map(f=>`${f.name}: ${f.k} kcal, ${f.p} g protein, ${f.c} g carbs, ${f.f} g fat per 100 ${f.ml?'ml':'g'}`)]);
+    }
+  }
+  const known=id=>BASE_F.has(id)?id:newFoods[id]?'u_'+id:(A.custom&&A.custom.foods||[]).some(f=>f.id===id)?'u_'+id:null;
+  if(o.meals!==undefined){
+    if(!Array.isArray(o.meals))errs.push('meals must be a list.');
+    else{
+      out.meals=[];
+      o.meals.forEach((m,i)=>{
+        const at=`meals[${i}]${m&&m.name?` (${esc(m.name)})`:''}`;
+        if(!m||typeof m!=='object'){errs.push(at+' must be an object.');return}
+        const slot=ISLOT[String(m.slot||'').toLowerCase().replace(/[^a-z]/g,'').replace(/^pretraining$/,'pre').replace(/^posttraining$/,'post')];
+        if(!slot){errs.push(at+': slot must be breakfast, lunch, snack, dinner, pre, post or quick.');return}
+        if(!Array.isArray(m.items)||!m.items.length){errs.push(at+' needs a list of items.');return}
+        const items=[];
+        for(const [j,it] of m.items.entries()){
+          const fid=String(it&&it.food||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,''),id=known(fid),g=num(it&&it.grams);
+          if(!id){errs.push(`${at}, item ${j+1}: unknown food "${esc(it&&it.food)}". Use a built-in id or add it under "foods".`);return}
+          if(!(g>0&&g<=2000)){errs.push(`${at}, item ${j+1}: grams must be a number between 1 and 2,000.`);return}
+          let role;if(it.role!==undefined){role=IROLE[String(it.role).toLowerCase()];if(!role){errs.push(`${at}, item ${j+1}: role must be protein, carbs, fat or fixed.`);return}}
+          items.push({food:id,grams:g,...(role?{role}:{})});
+        }
+        out.meals.push({name:String(m.name||'My meal').slice(0,60),slot,items});
+      });
+      const SL={b:'breakfast',l:'lunch',s:'snack',d:'dinner',pre:'pre-training',post:'post-training',q:'quick pre-training'};
+      if(out.meals.length)preview.push([`Your meals (${out.meals.length})`,out.meals.map(m=>`${SL[m.slot]}: ${m.name}`)]);
+    }
+  }
+  if(o.onlyMyMeals!==undefined){out.only=!!o.onlyMyMeals;preview.push(['Meal mix',[out.only?'Only your meals in the slots you gave':'Your meals added alongside the built-in ones']])}
+  if(!errs.length&&!preview.length)errs.push('Nothing to import: the reply has no targets, settings, week, foods or meals.');
+  return{errs,out,preview}
+}
+let IMP=null,UNDO=null;
+function impStatus(html){$('impStatus').innerHTML=html}
+function impCheck(){
+  IMP=null;$('impApply').disabled=true;$('impPreview').innerHTML='';
+  let o;try{o=parseReply($('impPaste').value)}catch(e){impStatus(`<p class="err">${esc(e.message)}</p>`);return}
+  const r=checkImport(o);
+  if(r.errs.length){impStatus(`<p class="err">Fix ${r.errs.length===1?'this':'these'} and paste again, or ask Claude to correct ${r.errs.length===1?'it':'them'}:</p><ul class="err">${r.errs.slice(0,12).map(e=>`<li>${e}</li>`).join('')}</ul>`);return}
+  IMP=r.out;$('impApply').disabled=false;
+  impStatus('<p class="ok">Looks good. Check the preview, then press Apply.</p>');
+  $('impPreview').innerHTML=r.preview.map(([h,ls])=>`<h4>${esc(h)}</h4><ul>${ls.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`).join('');
+}
+function impApply(){
+  if(!IMP)return;
+  UNDO={A:JSON.stringify(A),W:JSON.stringify(W)};
+  const cu=A.custom=A.custom||{};
+  if(IMP.targets)cu.targets=IMP.targets;
+  if(IMP.settings)Object.assign(A,IMP.settings);
+  if(IMP.foods){const keep=(cu.foods||[]).filter(f=>!IMP.foods.some(n=>n.id===f.id));cu.foods=[...keep,...IMP.foods]}
+  if(IMP.meals){const keep=(cu.meals||[]).filter(m=>!IMP.meals.some(n=>n.name===m.name&&n.slot===m.slot));cu.meals=[...keep,...IMP.meals]}
+  if(IMP.only!==undefined)cu.only=IMP.only;
+  if(IMP.week){W.days=IMP.week;saveW()}
+  saveA();rebuildCustom();sync();render();
+  IMP=null;$('impApply').disabled=true;$('impPaste').value='';$('impPreview').innerHTML='';
+  impStatus('<p class="ok">Applied. Your plan is live above.</p>');$('impUndo').hidden=false;
+}
+function impUndo(){
+  if(!UNDO)return;
+  A=JSON.parse(UNDO.A);W=JSON.parse(UNDO.W);UNDO=null;
+  saveA();saveW();rebuildCustom();sync();render();
+  impStatus('<p class="ok">Undone. Your previous plan is back.</p>');$('impUndo').hidden=true;
+}
+function impClear(){
+  if(!A.custom){impStatus('<p class="muted">There is no imported plan to remove.</p>');return}
+  UNDO={A:JSON.stringify(A),W:JSON.stringify(W)};
+  delete A.custom;saveA();rebuildCustom();sync();render();
+  impStatus('<p class="ok">Imported targets, foods and meals removed. The app is back to its own plan.</p>');$('impUndo').hidden=false;
+}
+function impSummary(){
+  const cu=A.custom;
+  if(!cu){$('impNow').textContent='Nothing imported yet.';return}
+  const bits=[];if(cu.targets)bits.push('your targets');if(cu.foods&&cu.foods.length)bits.push(cu.foods.length+' foods');if(cu.meals&&cu.meals.length)bits.push(cu.meals.length+' meals'+(cu.only?' (only yours)':''));
+  $('impNow').textContent=bits.length?'Using '+bits.join(', ')+'.':'Nothing imported yet.';
+}
+window.openImport=()=>{const s=$('import');s.hidden=false;s.scrollIntoView({block:'start'});$('impCopy').focus({preventScroll:true})};
+$('openImp').addEventListener('click',()=>window.openImport());
+$('impCopy').addEventListener('click',async()=>{const ta=$('impPrompt');try{await navigator.clipboard.writeText(ta.value);$('impCopied').textContent='Copied. Paste it into Claude with your plan.'}catch(e){ta.focus();ta.select();$('impCopied').textContent='Copy blocked here. The prompt is selected: press Ctrl+C or Cmd+C.'}setTimeout(()=>$('impCopied').textContent='',4000)});
+$('impCheck').addEventListener('click',impCheck);
+$('impApply').addEventListener('click',impApply);
+$('impUndo').addEventListener('click',impUndo);
+$('impClear').addEventListener('click',impClear);
+
+function start(d){
+  const old=load('wfplan.v1')||{};/* carry over the first version's inputs */
+  P={...PDEF,...(old.kg?{sex:old.sex,age:old.age,cm:old.cm,kg:old.kg,activity:old.act||PDEF.activity,burnMode:old.mode||'est',burn:old.burn||PDEF.burn,goal:old.goal||'lose'}:{}),...load(PK),...(d&&d.P||{})};
+  W=(d&&d.W)||load(WK)||WDEF();
+  if(!Array.isArray(W.days)||W.days.length!==7)W=WDEF();
+  A={...ADEF,...load(AK),...(d&&d.A||{})};
+  if(!A.picks||typeof A.picks!=='object')A.picks={};
+  for(const s in A.picks)if(!A.picks[s]||A.picks[s].b!==undefined)A.picks[s]={};/* old per-slot picks: start fresh */
+  if(A.weeks!=='1'&&A.weeks!=='2')A.weeks='1';
+  if(d&&d.SEL>=0)SEL=d.SEL;
+  rebuildCustom();
+  $('impPrompt').value=IMP_PROMPT();
+  if(d&&d.paste)$('impPaste').value=d.paste;
+  sync();render();
+}
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({P,W,A,SEL,paste:$('impPaste').value}));
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>

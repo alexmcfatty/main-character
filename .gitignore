@@ -1,0 +1,5 @@
+# built by the Pages workflow from the source pages
+website/site/
+.DS_Store
+.claude/
+__pycache__/

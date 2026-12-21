@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siege</title>
+<style>
+:root{color-scheme:dark;--bg:#060607;--s1:#0e0f11;--s2:#16181b;--s3:#22252a;--line:#272a2f;--ink:#f5f2eb;--soft:#9b9fa7;--dim:#676c75;--brass:#d6b56d;--blood:#b23a3f;--good:#3fb584;--blue:#6f96ee;
+--metal:linear-gradient(180deg,#f6e7bd,#dcbf7c 38%,#b48d45 78%,#cfae69)}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f1ec;--s1:#faf9f6;--s2:#fff;--s3:#e6e2da;--line:#d8d3c9;--ink:#16171a;--soft:#5a5e66;--dim:#878b93;--brass:#9c7726}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3,b.n{font-family:"Archivo",Arial,sans-serif;font-weight:600;letter-spacing:-.01em;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:620px;margin:0 auto;padding:14px max(12px,3vw) 90px}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:10px}
+.hd h1{font-size:30px}.hd .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.stat{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.stat b{display:block;font:600 20px "Archivo",sans-serif}.stat span{font-size:12px;color:var(--soft)}
+.seg{display:flex;gap:6px;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:10px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:var(--soft);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--s3);color:var(--ink)}
+.btn{border:0;border-radius:11px;min-height:46px;padding:0 16px;font-weight:700;background:var(--metal);color:#171208;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.g{background:var(--s2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.45}
+.btn:active{transform:scale(.97)}
+.boost{font-size:13px;color:var(--soft);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px}
+.boost span{background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:3px 10px}.boost b{color:var(--brass)}
+canvas{display:block;width:100%;border-radius:14px;border:1px solid var(--line);touch-action:manipulation;background:#0b0c0e}
+.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.shop button{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:left;min-height:64px}
+.shop button[aria-pressed=true]{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 14%,var(--s1))}
+.shop button:disabled{opacity:.4}
+.shop b{display:block;font:600 15px "Archivo",sans-serif}.shop small{color:var(--soft);font-size:12px}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.panel h3{font-size:18px}.panel p{margin:4px 0;color:var(--soft);font-size:14px}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.row .btn{flex:1}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.map button{background:var(--s1);border:1px solid var(--line);border-radius:12px;min-height:76px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.map button:disabled{opacity:.35}
+.map button.nx{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}
+.map b{font:600 16px "Archivo",sans-serif}.map small{font-size:11px;color:var(--soft)}
+.stars{color:var(--brass);letter-spacing:1px;font-size:13px}.stars i{color:var(--s3);font-style:normal}
+.army{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.army button{background:var(--s1);border:1px solid var(--line);border-radius:12px;min-height:58px;padding:6px}
+.army button[aria-pressed=true]{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 14%,var(--s1))}
+.army b{display:block;font:600 15px "Archivo",sans-serif}.army small{font-size:12px;color:var(--soft)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:14px}
+.bar b{font:600 18px "Archivo",sans-serif}
+.res{text-align:center;padding:18px 10px}
+.res h2{font-size:30px}.res .bigstars{font-size:44px;letter-spacing:6px;color:var(--brass);margin:8px 0}.res .bigstars i{color:var(--s3);font-style:normal}
+.muted{color:var(--soft)}.small{font-size:13px}
+.how li{margin:6px 0;color:var(--soft)}.how b{color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.res .bigstars span{display:inline-block;animation:pop .45s cubic-bezier(.2,1.5,.3,1) backwards}.res .bigstars span:nth-child(2){animation-delay:.2s}.res .bigstars span:nth-child(3){animation-delay:.4s}}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+{
+// Siege: a Clash-style base and raid game fuelled by real life.
+// Credits come from your XP (1 per 10). Raids come from directives you complete today (1 free + 1 per directive, max 4).
+// Real stats boost you: streak = troop health, level = troop damage. Everything is local and pre-built: no API.
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{const t=(get('hub.game.v1')||{}).theme;if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}
+
+// ---------- rules ----------
+const N=11; // grid size
+const B={ // building types: name, colour, hp by level, upgrade cost by level (cost[0] = build cost), limit by town hall level
+ th:{n:'Town hall',c:'#d6b56d',hp:[1200,1700,2300],cost:[0,400,1000],sz:2,lim:[1,1,1],d:'Lose it and you lose a star.'},
+ cannon:{n:'Cannon',c:'#e0565b',hp:[420,560,720],cost:[60,180,420],lim:[1,2,3],rng:3.6,dmg:[11,15,20],rate:.8,d:'Heavy hits on anything close.'},
+ tower:{n:'Archer tower',c:'#6f96ee',hp:[360,480,620],cost:[80,220,480],lim:[1,2,3],rng:5,dmg:[7,9,12],rate:.6,d:'Long range, fast shots.'},
+ wall:{n:'Wall',c:'#7a7f88',hp:[260,450,700],cost:[6,16,40],lim:[12,20,30],d:'Slows raiders down.'},
+ vault:{n:'Vault',c:'#3fb584',hp:[520,720,950],cost:[50,150,350],lim:[1,1,2],d:'Each level adds 10% to raid loot.'},
+ barracks:{n:'Barracks',c:'#b184dc',hp:[420,560,720],cost:[90,280,650],lim:[1,1,1],d:'Bigger army: 20, 28, then 36 spaces.'}};
+const ARMY=[20,28,36];
+const T={ // troops: hp, damage per hit, hit rate (s), range (cells), speed (cells/s), space
+ brawler:{n:'Brawler',c:'#e0565b',hp:120,dmg:14,rate:.8,rng:.75,spd:1.15,sp:1,d:'Tough. Hits whatever is closest.'},
+ archer:{n:'Archer',c:'#6f96ee',hp:48,dmg:10,rate:.8,rng:3,spd:1.25,sp:1,d:'Fragile. Shoots from range.'},
+ breaker:{n:'Breaker',c:'#d6b56d',hp:70,dmg:12,rate:1,rng:.75,spd:1.6,sp:2,wallx:5,d:'Goes for walls and smashes them.'}};
+
+// ---------- save ----------
+const START={v:1,b:[{t:'th',x:4,y:4,l:1},{t:'cannon',x:3,y:3,l:1},{t:'barracks',x:7,y:7,l:1},{t:'wall',x:3,y:6,l:1},{t:'wall',x:4,y:6,l:1},{t:'wall',x:5,y:6,l:1},{t:'wall',x:6,y:6,l:1}],spent:0,loot:0,used:{d:'',n:0},best:{},raids:0,wins:0};
+let G=get('sg.v1');if(!G||!G.b)G=JSON.parse(JSON.stringify(START));
+const save=()=>put('sg.v1',G);
+// what the hub shares: today's completed directives, total XP, streak and level
+function life(){const h=get('hub.today.v1')||{},g=get('hub.game.v1')||{};const fresh=h.date===today();
+ return {done:fresh?h.done||0:0,tot:h.tot!=null?h.tot:g.tot||0,streak:h.streak||0,lv:h.lv||g.lv||1}}
+const credits=()=>Math.floor(life().tot/10)+G.loot-G.spent;
+const raidsMax=()=>Math.min(4,1+life().done);
+const raidsLeft=()=>Math.max(0,raidsMax()-(G.used.d===today()?G.used.n:0));
+const boosts=()=>{const L=life();return {hp:Math.min(20,L.streak),dmg:Math.min(15,Math.floor(L.lv/2))}};
+const thL=()=>(G.b.find(x=>x.t==='th')||{l:1}).l;
+const count=t=>G.b.filter(x=>x.t===t).length;
+const armySize=()=>ARMY[((G.b.find(x=>x.t==='barracks')||{l:1}).l)-1];
+
+// ---------- enemy bases: 20 pre-built, deterministic, getting harder ----------
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const NAMES=['Rookie camp','Dockside','Quarry','The yard','Old mill','Ridge post','Harbour fort','Iron gate','Copper keep','The bunker','Stone ring','Night market','Foundry','Signal hill','Black keep','The citadel','Steel crown','Kingsgate','The vault','Main character'];
+function enemy(i){const r=rng(9001+i*77),tl=i<6?1:i<13?2:3,lv=()=>Math.min(3,Math.max(1,tl-(r()<.4?1:0)+(i%7===6?1:0))),b=[{t:'th',x:4,y:4,l:tl}],used=new Set(['4,4','5,4','4,5','5,5']);
+ const place=(t,ring,l)=>{for(let k=0;k<60;k++){const a=r()*Math.PI*2,d=ring+r()*1.2,x=Math.round(4.5+Math.cos(a)*d),y=Math.round(4.5+Math.sin(a)*d);if(x<1||y<1||x>N-2||y>N-2||used.has(x+','+y))continue;used.add(x+','+y);b.push({t,x,y,l});return}};
+ const nc=1+Math.floor(i/5),nt=Math.floor((i+2)/5),nv=1+(i>14?1:0);
+ for(let k=0;k<nc;k++)place('cannon',2,lv());for(let k=0;k<nt;k++)place('tower',2.6,lv());for(let k=0;k<nv;k++)place('vault',3,lv());if(i>2)place('barracks',3.4,lv());
+ if(i>1){const wl=Math.min(3,tl),ring=i>9?2:3,need=Math.min(28,4+i*2);let n=0;for(let y=4.5-ring;y<=4.5+ring+.1;y++)for(let x=4.5-ring;x<=4.5+ring+.1;x++){const X=Math.round(x),Y=Math.round(y);if((Math.abs(x-4.5)>=ring-.01||Math.abs(y-4.5)>=ring-.01)&&!used.has(X+','+Y)&&X>=0&&Y>=0&&X<N&&Y<N&&n<need&&r()<.85){used.add(X+','+Y);b.push({t:'wall',x:X,y:Y,l:wl});n++}}}
+ return {id:i,name:NAMES[i],b,loot:60+i*35+i*i*3}}
+
+// ---------- drawing ----------
+let cv,cx,cs;
+function setupCanvas(el){cv=el;const w=Math.min(el.parentElement.clientWidth,620);const dpr=Math.min(2,devicePixelRatio||1);cs=w/N;el.width=w*dpr;el.height=w*dpr;el.style.height=w+'px';cx=el.getContext('2d');cx.setTransform(dpr,0,0,dpr,0,0)}
+function ground(){cx.fillStyle='#0b0c0e';cx.fillRect(0,0,N*cs,N*cs);for(let y=0;y<N;y++)for(let x=0;x<N;x++){cx.fillStyle=(x+y)%2?'#111316':'#0e1012';cx.fillRect(x*cs,y*cs,cs,cs)}}
+function drawB(o,alpha){const t=B[o.t],s=(t.sz||1)*cs,X=o.x*cs,Y=o.y*cs,p=cs*.08;cx.globalAlpha=alpha==null?1:alpha;
+ if(o.t==='wall'){cx.fillStyle='#565b63';cx.fillRect(X+p,Y+p,s-2*p,s-2*p);cx.fillStyle=o.l>1?(o.l>2?'#d6b56d':'#9aa1ab'):'#7a7f88';cx.fillRect(X+p,Y+p,s-2*p,(s-2*p)*.35)}
+ else{const g=cx.createLinearGradient(X,Y,X,Y+s);g.addColorStop(0,'#2a2d33');g.addColorStop(1,'#17191d');cx.fillStyle=g;rr(X+p,Y+p,s-2*p,s-2*p,cs*.18);cx.fill();cx.strokeStyle=t.c;cx.lineWidth=Math.max(1.5,cs*.06);cx.stroke();
+  cx.fillStyle=t.c;const m=X+s/2,n=Y+s/2,r=s*.2;cx.beginPath();
+  if(o.t==='th'){cx.moveTo(m-r*1.6,n+r);cx.lineTo(m-r*1.6,n-r*.3);cx.lineTo(m,n-r*1.6);cx.lineTo(m+r*1.6,n-r*.3);cx.lineTo(m+r*1.6,n+r);cx.closePath()}
+  else if(o.t==='cannon'){cx.arc(m,n+r*.3,r*.9,0,Math.PI*2);cx.rect(m-r*.25,n-r*1.4,r*.5,r*1.4)}
+  else if(o.t==='tower'){cx.moveTo(m,n-r*1.4);cx.lineTo(m+r,n+r);cx.lineTo(m-r,n+r);cx.closePath()}
+  else if(o.t==='vault'){cx.rect(m-r,n-r*.8,r*2,r*1.6)}
+  else{cx.moveTo(m-r,n+r);cx.lineTo(m-r,n-r*.4);cx.lineTo(m,n-r*1.2);cx.lineTo(m+r,n-r*.4);cx.lineTo(m+r,n+r);cx.closePath()}
+  cx.fill();
+  for(let i=0;i<o.l;i++){cx.fillStyle='#d6b56d';cx.beginPath();cx.arc(X+p+cs*.16+i*cs*.17,Y+s-p-cs*.14,cs*.055,0,Math.PI*2);cx.fill()}}
+ cx.globalAlpha=1}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+const cellsOf=o=>{const s=B[o.t].sz||1,a=[];for(let i=0;i<s;i++)for(let j=0;j<s;j++)a.push((o.x+i)+','+(o.y+j));return a};
+const occ=(list,skip)=>{const m=new Map();list.forEach(o=>{if(o!==skip&&!o.dead)cellsOf(o).forEach(c=>m.set(c,o))});return m};
+
+// ---------- screens ----------
+let TAB='base',SEL=null,PLACE=null,BATTLE=null,RESULT=null;
+function render(){const L=life(),bo=boosts(),app=$('app');
+ if(BATTLE){app.innerHTML=battleHTML();setupCanvas($('cv'));bindBattle();return}
+ if(RESULT){app.innerHTML=resultHTML();return}
+ app.innerHTML=`<div class="hd"><div><div class="k">Your estate</div><h1>Siege</h1></div><button class="btn g" data-act="how" style="min-height:38px">How it works</button></div>
+ <div class="stats"><div class="stat"><b>${credits().toLocaleString()}</b><span>Credits</span></div><div class="stat"><b>${raidsLeft()} / ${raidsMax()}</b><span>Raids today</span></div><div class="stat"><b>${Object.values(G.best).reduce((a,b)=>a+b,0)} ★</b><span>Stars won</span></div></div>
+ <div class="boost"><span>Streak ${L.streak} → troops <b>+${bo.hp}% health</b></span><span>Level ${L.lv} → <b>+${bo.dmg}% damage</b></span></div>
+ <div class="seg"><button data-tab="base" aria-pressed="${TAB==='base'}">Base</button><button data-tab="raid" aria-pressed="${TAB==='raid'}">Raid</button></div>
+ ${TAB==='base'?baseHTML():TAB==='raid'?raidHTML():howHTML()}`;
+ if(TAB==='base'){setupCanvas($('cv'));drawBase()}}
+function baseHTML(){const c=credits(),tl=thL();
+ return `<canvas id="cv" aria-label="Your base. Tap a building to upgrade or move it."></canvas>
+ ${SEL?selHTML():PLACE?`<div class="panel"><h3>Place ${esc(B[PLACE].n)}</h3><p>Tap an empty square. ${B[PLACE].cost[0]} credits.</p><div class="row"><button class="btn g" data-act="cancel">Cancel</button></div></div>`:`<p class="small muted" style="margin:8px 2px 0">Tap a building to upgrade or move it. Buy more below: town hall level ${tl} allows the limits shown.</p>`}
+ <div class="shop">${['cannon','tower','wall','vault','barracks'].map(t=>{const n=count(t),lim=B[t].lim[tl-1],cost=B[t].cost[0];return `<button data-buy="${t}" aria-pressed="${PLACE===t}" ${n>=lim||c<cost?'disabled':''}><b>${B[t].n}</b><small>${n}/${lim} · ${cost} cr</small></button>`}).join('')}</div>`}
+function selHTML(){const o=SEL,t=B[o.t],nx=o.l<3?t.cost[o.l]:null,c=credits(),thBlock=o.t!=='th'&&o.l>=thL();
+ return `<div class="panel"><h3>${esc(t.n)} · level ${o.l}</h3><p>${esc(t.d)} Health ${t.hp[o.l-1]}${t.dmg?`, damage ${t.dmg[o.l-1]}`:''}.</p>
+ <div class="row">${nx!=null?`<button class="btn" data-act="up" ${c<nx||thBlock?'disabled':''}>Upgrade · ${nx} cr</button>`:'<button class="btn" disabled>Max level</button>'}${o.t!=='th'?'<button class="btn g" data-act="move">Move</button>':''}<button class="btn g" data-act="cancel">Done</button></div>${thBlock&&nx!=null?'<p class="small">Upgrade your town hall first.</p>':''}</div>`}
+function raidHTML(){const left=raidsLeft(),nxt=[...Array(20)].findIndex((_,i)=>!G.best[i]);
+ return `<p class="small muted" style="margin:0 0 8px">${left?`You have ${left} raid${left===1?'':'s'} left today.`:'No raids left today. Each directive you complete earns another, up to 4 a day.'} Beat a base to unlock the next one. Better stars pay more loot.</p>
+ <div class="map">${[...Array(20)].map((_,i)=>{const s=G.best[i]||0,lock=i>0&&!G.best[i-1];return `<button data-raid="${i}" class="${i===nxt?'nx':''}" ${lock||!left?'disabled':''}><b>${i+1}</b><small>${esc(NAMES[i])}</small><span class="stars">${'★'.repeat(s)}<i>${'★'.repeat(3-s)}</i></span></button>`}).join('')}</div>`}
+function howHTML(){return `<div class="panel how"><h3>How Siege works</h3><ul>
+ <li><b>Credits</b> come from real XP: 1 credit for every 10 XP you've earned, plus loot from raids. Spend them on buildings and upgrades.</li>
+ <li><b>Raids</b>: 1 free a day, plus 1 for every directive you complete, up to 4. You can't grind it: you have to live it.</li>
+ <li><b>Your streak</b> gives troops up to +20% health. <b>Your level</b> gives up to +15% damage.</li>
+ <li><b>Stars</b>: destroy half the base for 1, the town hall for another, everything for all 3. Improving your best on a base pays its loot again.</li>
+ <li><b>Deploy</b> troops on any empty square at least 1 away from buildings. Breakers go for walls, so send them first.</li>
+ <li>Soon: raid your mates' real bases, and they raid yours.</li></ul><div class="row"><button class="btn" data-tab="base">Got it</button></div></div>`}
+function drawBase(){ground();const pl=PLACE&&!SEL;if(pl||SEL&&SEL.moving){const m=occ(G.b);for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!m.has(x+','+y)){cx.fillStyle='rgba(214,181,109,.07)';cx.fillRect(x*cs+1,y*cs+1,cs-2,cs-2)}}
+ G.b.forEach(o=>drawB(o,SEL&&SEL.moving&&SEL===o?.35:1));if(SEL){const s=(B[SEL.t].sz||1)*cs;cx.strokeStyle='#d6b56d';cx.lineWidth=2;cx.strokeRect(SEL.x*cs+1,SEL.y*cs+1,s-2,s-2)}}
+
+// ---------- base editing ----------
+function cellAt(e){const r=cv.getBoundingClientRect();return {x:Math.floor((e.clientX-r.left)/r.width*N),y:Math.floor((e.clientY-r.top)/r.height*N)}}
+function fits(t,x,y,skip){const s=B[t].sz||1,m=occ(G.b,skip);for(let i=0;i<s;i++)for(let j=0;j<s;j++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=N||Y>=N||m.has(X+','+Y))return false}return true}
+function baseTap(e){const{x,y}=cellAt(e);
+ if(SEL&&SEL.moving){if(fits(SEL.t,x,y,SEL)){SEL.x=x;SEL.y=y;delete SEL.moving;save()}render();return}
+ if(PLACE){const t=PLACE;if(fits(t,x,y)&&credits()>=B[t].cost[0]&&count(t)<B[t].lim[thL()-1]){G.b.push({t,x,y,l:1});G.spent+=B[t].cost[0];save();buzz();if(t!=='wall'||count('wall')>=B.wall.lim[thL()-1]||credits()<B.wall.cost[0])PLACE=null}render();return}
+ const o=occ(G.b).get(x+','+y);SEL=o||null;render()}
+
+// ---------- battle ----------
+function battleHTML(){const b=BATTLE;return `<div class="bar"><span><b>${esc(b.e.name)}</b> · base ${b.e.id+1}</span><span><b id="tm">60</b>s · <b id="pc">0</b>%</span></div>
+ <canvas id="cv" aria-label="Battle. Pick a troop below, then tap an empty square at the edge to deploy."></canvas>
+ <div class="army">${Object.keys(T).map(k=>`<button data-tr="${k}" aria-pressed="${b.pick===k}"><b>${T[k].n}</b><small>${T[k].sp} space · <span id="n-${k}">${Math.floor(b.space/T[k].sp)}</span> left</small></button>`).join('')}</div>
+ <p class="small muted" style="margin:8px 2px 0">Army space left: <b id="sp">${b.space}</b>. Tap a troop, then tap an empty square at least 1 away from buildings.</p>
+ <div class="row"><button class="btn g" data-act="end">End raid</button></div>`}
+function startRaid(i){if(!raidsLeft())return;const e=enemy(i),bo=boosts();
+ G.used=G.used.d===today()?{d:today(),n:G.used.n+1}:{d:today(),n:1};G.raids++;save();
+ const tough=1+i*.035; // later bases are sturdier, so the map gets harder as you go
+ BATTLE={e,b:e.b.map(o=>({...o,hp:Math.round(B[o.t].hp[o.l-1]*tough),max:Math.round(B[o.t].hp[o.l-1]*tough),cd:0})),tr:[],fx:[],t:60,space:armySize(),pick:'brawler',bo,started:false,over:false};
+ BATTLE.total=BATTLE.b.filter(o=>o.t!=='wall').length;render()}
+function bindBattle(){cv.addEventListener('pointerdown',deploy);last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);drawBattle()}
+let raf=0,last=0;
+function deploy(e){const b=BATTLE;if(!b||b.over)return;const k=b.pick,t=T[k];if(b.space<t.sp)return;const r=cv.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width*N,fy=(e.clientY-r.top)/r.height*N;
+ const m=occ(b.b);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(m.has((Math.floor(fx)+i)+','+(Math.floor(fy)+j))){b.fx.push({k:'no',x:fx,y:fy,t:.5});return}
+ b.space-=t.sp;b.started=true;const hp=Math.round(t.hp*(1+b.bo.hp/100));b.tr.push({k,x:fx,y:fy,hp,max:hp,cd:0,tg:null});buzz();updArmy()}
+function updArmy(){const b=BATTLE;$('sp')&&($('sp').textContent=b.space);Object.keys(T).forEach(k=>{const e=$('n-'+k);if(e)e.textContent=Math.floor(b.space/T[k].sp)})}
+const ctr=o=>{const s=B[o.t].sz||1;return {x:o.x+s/2,y:o.y+s/2}};
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function pickTarget(u,b){const alive=b.b.filter(o=>!o.dead);if(u.k==='breaker'){const w=alive.filter(o=>o.t==='wall');if(w.length)return w.reduce((a,o)=>dist(u,ctr(o))<dist(u,ctr(a))?o:a)}
+ const nw=alive.filter(o=>o.t!=='wall');const pool=nw.length?nw:alive;return pool.length?pool.reduce((a,o)=>dist(u,ctr(o))<dist(u,ctr(a))?o:a):null}
+function step(dt){const b=BATTLE;if(b.started)b.t-=dt;const m=occ(b.b);
+ b.tr.forEach(u=>{if(u.hp<=0)return;const t=T[u.k];if(!u.tg||u.tg.dead)u.tg=pickTarget(u,b);if(!u.tg)return;
+  const c=ctr(u.tg),reach=t.rng+(B[u.tg.t].sz||1)*.5;
+  if(dist(u,c)>reach){const d=dist(u,c),vx=(c.x-u.x)/d,vy=(c.y-u.y)/d,nx=u.x+vx*t.spd*dt,ny=u.y+vy*t.spd*dt,blk=m.get(Math.floor(nx)+','+Math.floor(ny));
+   if(blk&&blk!==u.tg&&blk.t==='wall'&&t.rng<1){u.tg=blk}else if(blk&&blk!==u.tg&&t.rng<1){u.x+=vy*t.spd*dt*.9;u.y+=-vx*t.spd*dt*.9}else{u.x=nx;u.y=ny}}
+  else{u.cd-=dt;if(u.cd<=0){u.cd=t.rate;let d=t.dmg*(1+b.bo.dmg/100);if(u.k==='breaker'&&u.tg.t==='wall')d*=t.wallx;u.tg.hp-=d;if(t.rng>1)b.fx.push({k:'shot',x:u.x,y:u.y,x2:c.x,y2:c.y,t:.12,c:t.c});
+    if(u.tg.hp<=0&&!u.tg.dead){u.tg.dead=true;b.fx.push({k:'boom',x:c.x,y:c.y,t:.5});if(u.k==='breaker'&&u.tg.t==='wall')u.hp=0}}}});
+ b.b.forEach(o=>{if(o.dead||!B[o.t].rng)return;o.cd-=dt;if(o.cd>0)return;const c=ctr(o),near=b.tr.filter(u=>u.hp>0&&dist(u,c)<=B[o.t].rng);if(!near.length)return;
+  const u=near.reduce((a,x)=>dist(x,c)<dist(a,c)?x:a);u.hp-=B[o.t].dmg[o.l-1];o.cd=B[o.t].rate;b.fx.push({k:'shot',x:c.x,y:c.y,x2:u.x,y2:u.y,t:.12,c:B[o.t].c})});
+ b.fx.forEach(f=>f.t-=dt);b.fx=b.fx.filter(f=>f.t>0);
+ const pct=pctOf(b),aliveT=b.tr.some(u=>u.hp>0);
+ if(b.t<=0||pct>=100||(b.started&&!aliveT&&b.space<Math.min(...Object.values(T).map(x=>x.sp))))finish()}
+const pctOf=b=>Math.round(b.b.filter(o=>o.t!=='wall'&&o.dead).length/b.total*100);
+function loop(now){const b=BATTLE;if(!b||b.over)return;const dt=Math.min(.05,(now-last)/1000);last=now;let k=dt;while(k>0){const s=Math.min(k,1/60);step(s);k-=s;if(b.over)return}drawBattle();raf=requestAnimationFrame(loop)}
+function drawBattle(){const b=BATTLE;if(!b)return;ground();const m=occ(b.b);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){let near=false;for(let i=-1;i<=1&&!near;i++)for(let j=-1;j<=1;j++)if(m.has((x+i)+','+(y+j))){near=true;break}if(near){cx.fillStyle='rgba(178,58,63,.08)';cx.fillRect(x*cs,y*cs,cs,cs)}}
+ b.b.forEach(o=>{if(o.dead){cx.fillStyle='#1d1f23';const s=(B[o.t].sz||1)*cs;cx.fillRect(o.x*cs+cs*.2,o.y*cs+cs*.2,s-cs*.4,s-cs*.4);return}drawB(o);if(o.hp<o.max)hpBar(ctr(o),o.hp/o.max,'#3fb584')});
+ b.tr.forEach(u=>{if(u.hp<=0)return;cx.fillStyle=T[u.k].c;cx.beginPath();cx.arc(u.x*cs,u.y*cs,cs*(u.k==='breaker'?.2:.17),0,Math.PI*2);cx.fill();cx.strokeStyle='#060607';cx.lineWidth=1.5;cx.stroke();if(u.hp<u.max)hpBar(u,u.hp/u.max,'#d6b56d',.5)});
+ b.fx.forEach(f=>{if(f.k==='shot'){cx.strokeStyle=f.c;cx.globalAlpha=Math.min(1,f.t*8);cx.lineWidth=2;cx.beginPath();cx.moveTo(f.x*cs,f.y*cs);cx.lineTo(f.x2*cs,f.y2*cs);cx.stroke();cx.globalAlpha=1}
+  else if(f.k==='boom'){cx.fillStyle='rgba(224,120,60,'+(f.t*1.6)+')';cx.beginPath();cx.arc(f.x*cs,f.y*cs,cs*(1.1-f.t),0,Math.PI*2);cx.fill()}
+  else if(f.k==='no'){cx.strokeStyle='rgba(224,86,91,'+f.t*2+')';cx.lineWidth=3;cx.beginPath();cx.arc(f.x*cs,f.y*cs,cs*.3,0,Math.PI*2);cx.stroke()}});
+ const tm=$('tm'),pc=$('pc');if(tm)tm.textContent=Math.max(0,Math.ceil(b.t));if(pc)pc.textContent=pctOf(b)}
+function hpBar(p,f,c,w){const W=cs*(w||.8);cx.fillStyle='#000a';cx.fillRect(p.x*cs-W/2,p.y*cs-cs*.62,W,4);cx.fillStyle=c;cx.fillRect(p.x*cs-W/2,p.y*cs-cs*.62,W*Math.max(0,f),4)}
+function finish(){const b=BATTLE;if(b.over)return;b.over=true;cancelAnimationFrame(raf);const pct=pctOf(b),th=b.b.find(o=>o.t==='th'),stars=(pct>=50?1:0)+(th&&th.dead?1:0)+(pct>=100?1:0);
+ const was=G.best[b.e.id]||0,vb=Math.min(3,count('vault')?Math.max(...G.b.filter(o=>o.t==='vault').map(o=>o.l)):0),mult=1+vb*.1;
+ const loot=Math.round((stars>was?b.e.loot*(stars-was)/3:b.e.loot*.08*stars/3)*mult);
+ if(stars>was)G.best[b.e.id]=stars;if(stars)G.wins++;G.loot+=loot;save();
+ RESULT={e:b.e,stars,pct,loot,better:stars>was};BATTLE=null;render();if(stars)buzz([20,40,20])}
+function resultHTML(){const r=RESULT;return `<div class="panel res"><div class="k" style="color:var(--brass);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600">${esc(r.e.name)}</div>
+ <h2>${r.stars===3?'Total victory':r.stars?'Victory':'Defeat'}</h2><div class="bigstars">${[0,1,2].map(i=>i<r.stars?'<span>★</span>':'<span><i>★</i></span>').join('')}</div>
+ <p>${r.pct}% destroyed · <b style="color:var(--brass)">+${r.loot} credits</b>${r.better?' · new best':''}</p>
+ <div class="row"><button class="btn" data-act="back">Back to the map</button><button class="btn g" data-act="home">My base</button></div></div>`}
+
+// ---------- input ----------
+const buzz=p=>{try{navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive&&navigator.vibrate(p||12)}catch(e){}};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const D=t.dataset;
+ if(D.tab){TAB=D.tab;SEL=null;PLACE=null;render();return}
+ if(D.act==='how'){TAB='how';SEL=null;PLACE=null;render();return}
+ if(D.buy){PLACE=PLACE===D.buy?null:D.buy;SEL=null;render();return}
+ if(D.act==='cancel'){if(SEL)delete SEL.moving;SEL=null;PLACE=null;render();return}
+ if(D.act==='move'&&SEL){SEL.moving=true;render();return}
+ if(D.act==='up'&&SEL){const nx=B[SEL.t].cost[SEL.l];if(SEL.l<3&&credits()>=nx&&(SEL.t==='th'||SEL.l<thL())){G.spent+=nx;SEL.l++;save();buzz([15,30,15])}render();return}
+ if(D.raid!=null){startRaid(+D.raid);return}
+ if(D.tr&&BATTLE){BATTLE.pick=D.tr;document.querySelectorAll('[data-tr]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tr===D.tr));return}
+ if(D.act==='end'&&BATTLE){finish();return}
+ if(D.act==='back'){RESULT=null;TAB='raid';render();return}
+ if(D.act==='home'){RESULT=null;TAB='base';render();return}});
+document.addEventListener('pointerdown',e=>{if(e.target.id==='cv'&&!BATTLE&&TAB==='base')baseTap(e)});
+addEventListener('resize',()=>{if(cv&&cv.isConnected){setupCanvas(cv);BATTLE?drawBattle():drawBase()}});
+addEventListener('storage',()=>{if(!BATTLE&&!RESULT)render()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!BATTLE&&!RESULT)render()});
+render();
+window.siegeRender=render;
+// test hook: run the battle simulation forward without waiting for frames
+window.siegeFast=secs=>{let n=Math.round(secs*60);while(BATTLE&&!BATTLE.over&&n-->0)step(1/60);if(BATTLE)drawBattle();return RESULT||BATTLE&&{t:BATTLE.t,pct:pctOf(BATTLE),alive:BATTLE.tr.filter(u=>u.hp>0).map(u=>[u.k,+u.x.toFixed(1),+u.y.toFixed(1),u.tg&&u.tg.t])}};
+}
+</script>
+</body>
+</html>

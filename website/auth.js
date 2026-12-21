@@ -1,0 +1,160 @@
+// Main character website: sign-in screen, account switching and connecting the app to Supabase.
+// Load order (build.py does this): config.js + auth-early.js in <head>; supabase-js, supabase-adapter.js, auth.js at the end.
+(function () {
+  const C = window.MC_CONFIG, $ = id => document.getElementById(id);
+  if (!window.supabase || !window.connectMainCharacter) {   // the sign-in library didn't load (offline or blocked)
+    const g = document.createElement('div'); g.id = 'mcgate';
+    g.style.cssText = 'position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#060607;color:#f5f2eb;text-align:center';
+    g.innerHTML = '<p>Can\'t reach the server right now.<br>Check your connection, then <a href="" style="color:#d6b56d">try again</a>.</p>';
+    document.body.appendChild(g); document.documentElement.classList.add('mc-gate'); return;
+  }
+  const SYNC_RX = /^(tb\.|ds\.|sn\.|ml\.|hub\.|wfplan|sg\.)/;
+  const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  window.MC_SB = sb;
+  const here = location.origin + location.pathname;
+  const hash = v => { let h = 2166136261; for (let i = 0; i < v.length; i++) { h ^= v.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + ':' + v.length; };
+  const appKeys = () => { const a = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (SYNC_RX.test(k)) a.push(k); } return a; };
+
+  // ---------- sign-in screen ----------
+  const css = `
+#mcgate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:var(--bg,#060607);color:var(--ink,#f5f2eb);overflow:auto}
+#mcgate .card{width:100%;max-width:380px}
+#mcgate .mark{width:44px;height:44px;border-radius:12px;background:var(--metal);margin-bottom:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#mcgate h1{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}
+#mcgate p{color:var(--soft,#9b9fa7);margin:0 0 20px;line-height:1.45}
+#mcgate label{display:block;font-size:13px;color:var(--soft);margin:12px 0 6px}
+#mcgate input{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line,#272a2f);background:var(--s1,#0e0f11);color:inherit;padding:0 14px;font:inherit;font-size:16px}
+#mcgate input:focus{outline:2px solid var(--brass,#d6b56d);outline-offset:1px}
+#mcgate .row{display:flex;gap:10px;margin-top:20px}
+#mcgate .row .btn{flex:1}
+#mcgate .link{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;padding:12px 0;text-decoration:underline;text-underline-offset:3px}
+#mcgate .msg{min-height:22px;margin-top:14px;font-size:14px;color:var(--brass)}
+#mcgate .msg.err{color:var(--risk,#e6a49c)}
+#mcacct{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+#mcacct .small{display:block;margin-bottom:10px}`;
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  let mode = localStorage.getItem('mc.known') ? 'in' : 'up';   // in | up | reset | newpw (new devices start on Create account)
+  function gate(show, note) {
+    let g = $('mcgate');
+    if (!show) { if (g) g.remove(); document.documentElement.classList.remove('mc-gate'); return; }
+    document.documentElement.classList.add('mc-gate');
+    if (!g) { g = document.createElement('div'); g.id = 'mcgate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Sign in'); document.body.appendChild(g); }
+    const T = {
+      in: ['Welcome back', 'Sign in to pick up where you left off.', 'Sign in'],
+      up: ['Main character', 'Your training, food, habits, money and faith in one place. Free.', 'Create account'],
+      reset: ['Reset password', "Enter your email and we'll send you a link.", 'Send link'],
+      newpw: ['New password', 'Choose a new password for your account.', 'Save password'],
+    }[mode];
+    g.innerHTML = `<form class="card" novalidate>
+      <div class="mark" aria-hidden="true"></div>
+      <h1>${T[0]}</h1><p>${T[1]}</p>
+      ${mode !== 'newpw' ? '<label for="mcem">Email</label><input id="mcem" type="email" autocomplete="email" inputmode="email" required>' : ''}
+      ${mode !== 'reset' ? `<label for="mcpw">Password</label><input id="mcpw" type="password" minlength="8" autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}" required>` : ''}
+      <div class="row"><button class="btn" type="submit">${T[2]}</button></div>
+      <div class="msg" id="mcmsg" role="status">${note || ''}</div>
+      ${mode === 'in' ? '<button class="link" type="button" data-m="up">New here? Create an account</button><br><button class="link" type="button" data-m="reset">Forgot password?</button>' : ''}
+      ${mode === 'up' || mode === 'reset' ? '<button class="link" type="button" data-m="in">Already have an account? Sign in</button>' : ''}
+      ${mode === 'up' ? '<p style="font-size:12px;margin:14px 0 0">Posts you make public can be seen by anyone signed in. Everything else stays yours. <a href="privacy.html" style="color:var(--brass)">Privacy</a></p>' : ''}
+    </form>`;
+    const f = g.querySelector('form');
+    f.addEventListener('submit', e => { e.preventDefault(); submit(f); });
+    g.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { const em = $('mcem') && $('mcem').value; mode = b.dataset.m; gate(true); if (em && $('mcem')) $('mcem').value = em; }));
+    const first = g.querySelector('input'); if (first) setTimeout(() => first.focus(), 50);
+  }
+  function say(t, err) { const m = $('mcmsg'); if (m) { m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); } }
+  const nice = e => {
+    const m = (e && e.message) || String(e);
+    if (/invalid login/i.test(m)) return 'Wrong email or password.';
+    if (/email not confirmed/i.test(m)) return 'Confirm your email first: check your inbox for the link.';
+    if (/already registered|already been registered/i.test(m)) return 'That email already has an account. Sign in instead.';
+    if (/password should be|at least/i.test(m)) return 'Use a password of at least 8 characters.';
+    if (/rate limit|too many/i.test(m)) return 'Too many tries. Wait a minute and try again.';
+    if (/failed to fetch|network/i.test(m)) return "Can't reach the server. Check your connection.";
+    return m;
+  };
+  async function submit(f) {
+    const b = f.querySelector('[type=submit]'), em = $('mcem') ? $('mcem').value.trim() : '', pw = $('mcpw') ? $('mcpw').value : '';
+    if (mode !== 'newpw' && !/^\S+@\S+\.\S+$/.test(em)) return say('Enter your email.', 1);
+    if (mode !== 'reset' && pw.length < 8) return say('Use a password of at least 8 characters.', 1);
+    b.disabled = true; say('');
+    try {
+      if (mode === 'in') {
+        const { error } = await sb.auth.signInWithPassword({ email: em, password: pw }); if (error) throw error;
+      } else if (mode === 'up') {
+        const { data, error } = await sb.auth.signUp({ email: em, password: pw, options: { emailRedirectTo: here } }); if (error) throw error;
+        if (!data.session) { mode = 'in'; gate(true, 'Nearly there: tap the link we emailed you, then sign in.'); if ($('mcem')) $('mcem').value = em; return; }
+      } else if (mode === 'reset') {
+        const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: here }); if (error) throw error;
+        say('If that email has an account, a reset link is on its way.');
+      } else if (mode === 'newpw') {
+        const { error } = await sb.auth.updateUser({ password: pw }); if (error) throw error;
+        mode = 'in'; const { data } = await sb.auth.getSession(); if (data.session) return start(data.session.user);
+      }
+    } catch (e) { say(nice(e), 1); }
+    b.disabled = false;
+  }
+
+  // ---------- account on this device ----------
+  // The app keeps everything on the device and syncs it. When a different account signs in here,
+  // the previous account's copy is cleared from this device first (it's safe in that account's cloud save).
+  async function adopt(user) {
+    const owner = localStorage.getItem('mc.owner');
+    const { data, error } = await sb.from('saves').select('key,value,at').eq('user_id', user.id);
+    if (error) throw error;
+    if (owner && owner !== user.id) appKeys().forEach(k => localStorage.removeItem(k));
+    const meta = {};
+    try { Object.assign(meta, JSON.parse(localStorage.getItem('hub.sync.v1') || '{}')); } catch (e) {}
+    // the cloud save wins for every key it has; anything only on this device gets uploaded after the reload
+    (data || []).forEach(r => {
+      if (!SYNC_RX.test(r.key) || r.key === 'hub.sync.v1') return;
+      if (r.value == null) { localStorage.removeItem(r.key); meta[r.key] = { h: null, at: Number(r.at), del: 1 }; }
+      else { localStorage.setItem(r.key, r.value); meta[r.key] = { h: hash(r.value), at: Number(r.at) }; }
+    });
+    localStorage.setItem('hub.sync.v1', JSON.stringify(meta));
+    localStorage.setItem('mc.owner', user.id);
+    localStorage.setItem('mc.known', '1');
+    location.reload();   // reload so the app reads the right account's save (replace() to the same URL + #hash doesn't reload)
+  }
+
+  let started = false;
+  async function start(user) {
+    if (started) return;
+    if (localStorage.getItem('mc.owner') !== user.id) { started = true; return adopt(user).catch(e => { started = false; gate(true, nice(e)); }); }
+    started = true;
+    gate(false);
+    try { await connectMainCharacter(sb); }
+    catch (e) { console.error('Main character: could not connect', e); }
+    addAccountRow(user);
+  }
+
+  async function signOut() {
+    try { await window.MainCharacterSync.push(); } catch (e) {}
+    await sb.auth.signOut();
+    appKeys().forEach(k => localStorage.removeItem(k));
+    localStorage.removeItem('mc.owner');
+    location.replace(here);
+  }
+  window.MCAuth = { signOut, sb };
+
+  // A small "Account" block at the bottom of Settings: who's signed in, and sign out.
+  function addAccountRow(user) {
+    const p = $('setp'); if (!p) return;
+    const put = () => {
+      if (!p.firstChild || $('mcacct')) return;
+      const d = document.createElement('div'); d.id = 'mcacct';
+      d.innerHTML = '<span class="small muted"></span><button class="btn g s" type="button">Sign out</button>';
+      d.querySelector('span').textContent = 'Signed in as ' + (user.email || 'you');
+      d.querySelector('button').addEventListener('click', () => { if (confirm('Sign out on this device?')) signOut(); });
+      p.appendChild(d);
+    };
+    new MutationObserver(put).observe(p, { childList: true }); put();
+  }
+
+  // ---------- go ----------
+  sb.auth.onAuthStateChange((ev, session) => {
+    if (ev === 'PASSWORD_RECOVERY') { mode = 'newpw'; started = false; gate(true); return; }
+    if (session && session.user && mode !== 'newpw' && (ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION')) setTimeout(() => start(session.user), 0);
+    if (ev === 'INITIAL_SESSION' && !session) gate(true);
+  });
+})();

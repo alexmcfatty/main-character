@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Training blocks</title>
+<meta name="claude:search" content="A free, evidence-based workout tracker with research-backed training programs split into blocks: strength, powerbuilding, muscle, aesthetic physique, fat loss, first 5K, hybrid athlete, athletic power, home bodyweight and calisthenics. Pick a program with the goal finder, see each program's full plan and the research behind it, then log sets with suggested weights, exercise swaps, warm-ups, a plate calculator and a rest timer, track strength trends, consistency, volume per muscle and bodyweight, train for an event (5 km to marathon, City2Surf, trail ultra, triathlon to Ironman, ocean swim, gran fondo, Hyrox, OCR, Kokoda, powerlifting meet, fight camp, ADF and police fitness tests) with pre-built plans by level or goal time, follow-on 12-week blocks for every program plus hybrid running-and-lifting tracks, and import your own program from a Claude prompt. Matte black and brass, like a private gym or a billionaire's training cave.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--s1:#111216;--s2:#17191e;--s3:#20232a;--line:#2a2d35;--ink:#eeeae2;--soft:#a1a5ae;--dim:#71757e;--gold:#c9a45c;--goldl:#e3c98f;--goldbg:rgba(201,164,92,.13);--good:#5cbb88;--goodbg:rgba(92,187,136,.13);--red:#e2705f;--redbg:rgba(226,112,95,.13)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num{font-family:"Saira Condensed",Impact,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(34px,6vw,52px)}h3{font-size:23px}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{background:linear-gradient(#000,#0b0b0d);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px 8px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:34px;height:34px;color:var(--gold);flex:none}
+.brand b{display:block;font:700 26px/1 "Saira Condensed",sans-serif}
+.brand span{font-size:13px;color:var(--soft)}
+.icon{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--s1);display:grid;place-items:center;color:var(--soft)}
+.icon svg{width:22px;height:22px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;background:none;border:0;border-bottom:2px solid transparent;color:var(--soft);font:700 19px "Saira Condensed",sans-serif;padding:10px 14px 9px;min-height:46px}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+main{padding-block:22px 130px;background:radial-gradient(1200px 500px at 70% -10%,var(--goldbg),transparent 70%)}
+.muted{color:var(--soft)}.small{font-size:14px}.dim{color:var(--dim)}
+.btn{background:var(--gold);color:#120f08;border:0;border-radius:12px;padding:10px 18px;min-height:46px;font-weight:700}
+.btn:hover{background:var(--goldl)}
+.btn.ghost{background:var(--s3);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--gold)}
+.btn.wide{width:100%;font-size:18px;min-height:56px}
+.btn.red{background:var(--redbg);color:var(--red);border:1px solid var(--red)}
+.link{background:none;border:0;color:var(--gold);font-weight:600;min-height:44px;padding:0 4px}
+.box{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.tag{display:inline-block;background:var(--s3);color:var(--soft);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}
+.tag.g{background:var(--goldbg);color:var(--goldl)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--s3);border:1px solid var(--line);border-radius:10px}
+select{width:100%;padding:10px;min-height:46px;margin-top:4px}
+textarea{width:100%;padding:10px;min-height:70px;margin-top:6px;resize:vertical}
+label{display:block;font-size:14px;font-weight:600;color:var(--soft)}
+/* today */
+.today{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.today{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}}
+.col>*+*{margin-top:14px}
+.hero{background:linear-gradient(135deg,#16181d,#0d0e11 60%);border-color:var(--line);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(var(--goldbg),transparent 70%);pointer-events:none}
+.hero-top{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.kick{font-size:14px;color:var(--goldl);font-weight:600}
+.hero h2{margin:4px 0 10px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--soft);font-size:15px}
+.stats b{color:var(--ink);font:700 22px "Saira Condensed",sans-serif;margin-right:3px}
+.ring{flex:none;width:96px;height:96px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1}
+.ring b{font:700 28px "Saira Condensed",sans-serif;display:block}.ring small{font-size:12px;color:var(--soft)}
+.rule{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;border-left:3px solid var(--gold);background:var(--goldbg);border-radius:0 10px 10px 0;padding:9px 14px;font-size:15px;margin-top:16px}
+.rule b{color:var(--goldl)}
+.days{display:flex;gap:6px;overflow-x:auto;margin:14px -4px 0;padding:2px 4px 4px;scrollbar-width:thin}
+.days button{flex:none;text-align:left;border:1px solid var(--line);background:var(--s2);border-radius:12px;padding:7px 13px;min-height:48px;line-height:1.2}
+.days button small{display:block;font-size:12px;color:var(--dim)}
+.days button.done small{color:var(--good);font-weight:700}
+.days button[aria-current=true]{border-color:var(--gold);background:var(--goldbg)}
+.ex-h{display:flex;justify-content:space-between;gap:6px 14px;align-items:start;flex-wrap:wrap}
+.ex-h .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tgt{text-align:right}.tgt b{display:block;font:700 26px/1 "Saira Condensed",sans-serif;color:var(--goldl)}.tgt span{font-size:13px;color:var(--soft)}
+.hint{font-size:14px;color:var(--soft);margin-top:10px;padding:7px 12px;background:var(--s2);border-radius:10px}
+.hint.up{color:var(--good);background:var(--goodbg);font-weight:600}.hint.down{color:var(--red);background:var(--redbg);font-weight:600}
+.tools{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.tools button{background:none;border:1px solid transparent;border-radius:99px;color:var(--soft);font-size:14px;font-weight:600;padding:4px 12px;min-height:38px}
+.tools button[aria-expanded=true]{border-color:var(--gold);color:var(--goldl)}
+.tool{background:var(--s2);border-radius:12px;padding:12px 14px;margin-top:6px;font-size:15px}
+.tool .alts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tool .alts button{background:var(--s3);border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:40px}
+.tool .alts button:hover{border-color:var(--gold)}
+.wu{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:6px}.wu b{font-family:"Saira Condensed",sans-serif;font-size:19px}
+.sr{display:grid;grid-template-columns:28px minmax(0,1fr) 80px 70px 48px;gap:8px;align-items:center;padding:5px 6px;border-radius:12px}
+.sr.head{font-size:12px;color:var(--dim);font-weight:600;padding-block:12px 0}
+.sr .n{font-weight:700;text-align:center;color:var(--soft)}
+.sr .prev{font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr input{width:100%;font-size:17px;font-weight:600;padding:9px 4px;text-align:center}
+.sr.done{background:var(--goodbg)}.sr.done .n{color:var(--good)}
+.sr.done input{border-color:transparent;background:transparent}
+.tick{width:46px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--s3);color:var(--dim);font-weight:800;font-size:18px}
+.tick[aria-pressed=true]{background:var(--good);border-color:var(--good);color:#07150d}
+.endrow{display:flex;justify-content:center;margin-top:6px}
+.side h3{margin-bottom:10px}
+.tl{display:grid;gap:12px}
+.tl .r{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:4px 12px;align-items:center}
+.tl .r b{font-size:15px;line-height:1.2}.tl .r b span{display:block;font-weight:500;font-size:13px;color:var(--dim)}
+.track{position:relative;height:12px;background:var(--s3);border-radius:8px}
+.track i{position:absolute;top:0;bottom:0;background:var(--gold);border-radius:8px}
+.track i.dl{background:#4a4d55}
+.track em{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px;box-shadow:0 0 0 2px var(--bg)}
+.tl .r p{grid-column:2;font-size:14px;color:var(--soft)}
+.li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.li:first-of-type{border-top:0}
+.li b{white-space:nowrap;font-weight:600}
+.ok{color:var(--good);font-weight:700}
+/* plan */
+.picker{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:thin}
+.picker button{flex:none;border:1px solid var(--line);background:var(--s1);border-radius:99px;padding:8px 15px;min-height:44px;font-weight:600;color:var(--soft)}
+.picker button[aria-pressed=true]{background:var(--gold);color:#120f08;border-color:var(--gold)}
+.ph-h{display:grid;gap:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.daygrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.dayc h3 span{color:var(--dim);font:600 14px Inter,sans-serif;display:block;margin-bottom:2px}
+.dayc h3{margin-bottom:8px}
+.li small{display:block;color:var(--dim);font-size:13px}
+.sec{margin-top:28px}.sec>h3{margin-bottom:12px;font-size:28px}
+.why{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.why li{padding-left:22px;position:relative}.why li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+.seg{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{border:1px solid var(--line);background:var(--s1);color:var(--soft);border-radius:10px;padding:6px 14px;min-height:42px;font-weight:600}
+.seg button[aria-pressed=true]{border-color:var(--gold);color:var(--goldl);background:var(--goldbg)}
+/* programs */
+.finder{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));align-items:end;margin-top:14px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{display:flex;flex-direction:column;gap:10px}
+.card.rec{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 20px 60px -30px var(--goldbg)}
+.card .acts{margin-top:auto}.card .acts .btn{flex:1}
+.mini{display:flex;gap:3px;height:8px}.mini i{border-radius:4px;background:var(--gold)}.mini i.dl{background:#4a4d55}
+/* progress */
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:16px}
+.kpi b{display:block;font:700 40px/1 "Saira Condensed",sans-serif;color:var(--goldl)}.kpi span{font-size:14px;color:var(--soft)}
+.cols2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));margin-top:16px}
+.heat{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;margin-top:12px}
+.heat i{aspect-ratio:1;border-radius:3px;background:var(--s3)}.heat i.on{background:var(--gold)}.heat i.fut{background:transparent}
+.hbar{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.hbar .t{position:relative;height:14px;background:var(--s3);border-radius:7px}
+.hbar .t i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--gold)}
+.hbar .t em{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--soft);opacity:.6}
+.hbar span:last-child{text-align:right;font-weight:600}
+.vbars{display:flex;align-items:end;gap:6px;height:150px;margin-top:14px;padding-bottom:22px}
+.vbars div{flex:1;background:linear-gradient(var(--goldl),var(--gold));border-radius:5px 5px 0 0;position:relative;min-height:2px}
+.vbars span{position:absolute;bottom:-22px;left:-10px;right:-10px;text-align:center;font-size:12px;color:var(--dim)}
+.chart{width:100%;height:220px;margin-top:10px}
+.chart svg{display:block;width:100%;height:100%}
+.big{font:700 34px/1 "Saira Condensed",sans-serif}
+.up{color:var(--good)}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.pr b{font:700 24px "Saira Condensed",sans-serif;white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.row .a{display:flex;gap:2px;align-items:center}
+.inl{display:flex;gap:8px;margin-top:10px}.inl input{width:110px;padding:10px;min-height:46px}
+.toast{position:fixed;left:50%;bottom:96px;z-index:8;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;display:none;font-weight:600;max-width:90vw}
+#rest{position:fixed;left:0;right:0;bottom:0;background:#000;border-top:1px solid var(--gold);display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+#rest[hidden]{display:none}#rest span{color:var(--soft)}#rest b{font:700 36px "Saira Condensed",sans-serif;min-width:84px;text-align:center;color:var(--goldl)}
+#rest button{background:var(--s3);border:1px solid var(--line);border-radius:10px;min-width:54px;min-height:44px;font-weight:700}
+dialog{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--s1);color:var(--ink);width:min(640px,94vw);max-height:88vh}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog textarea.mono{height:40vh;font:13px/1.45 ui-monospace,Menlo,monospace}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.es{display:grid;grid-template-columns:minmax(0,1fr) 80px 70px;gap:6px;align-items:center;margin-top:6px}.es input{padding:8px;text-align:center}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+
+.err{background:var(--redbg);color:var(--ink);border:1px solid var(--red);border-radius:12px;padding:12px 16px;margin-top:14px}.err b{color:var(--red)}.err ul{margin:6px 0;padding-left:20px}
+.steps{margin:10px 0 14px;padding-left:22px;color:var(--soft)}.steps li+li{margin-top:4px}
+.imp-cta{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.evcat{font-size:15px;color:var(--soft);margin:16px 0 8px;font-family:Inter,sans-serif;font-weight:600}
+.evg{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+.evt{text-align:left;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:56px}
+.evt b{display:block;font:700 19px/1.1 "Saira Condensed",sans-serif}.evt span{font-size:13px;color:var(--soft)}
+.evt:hover,.br:hover{border-color:var(--gold)}.evt[aria-pressed=true],.br[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg)}
+.evbox{margin-top:16px;border-color:var(--gold)}
+.brs{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));margin-top:8px}
+.br{text-align:left;background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:5px}
+.br b{font:700 22px/1.05 "Saira Condensed",sans-serif}.br .tag{align-self:start}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+@media(max-width:600px){#fbox .finder{grid-template-columns:repeat(2,minmax(0,1fr))}#fbox h2{font-size:32px}}
+#plist{margin-top:18px;display:grid;gap:14px}.note{padding:12px 16px}.note p{margin-top:6px}.note summary{cursor:pointer;min-height:28px}.err .link{padding:0 12px 0 0;min-height:36px}
+.bk{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}.bk span{color:var(--soft);font-weight:600}
+@media(max-width:600px){.bk{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding-block:18px}
+@media(max-width:560px){.brand span{display:none}.ring{width:80px;height:80px}.sr{grid-template-columns:22px minmax(0,1fr) 72px 60px 44px;gap:6px}.box{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap top"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 28.5 9.5v13L16 29.5 3.5 22.5v-13z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12.5h14M9 16h14M9 19.5h14" stroke="currentColor" stroke-width="2.2"/></svg><div><b>Training blocks</b><span>Research-backed programs. Every rep logged.</span></div></div>
+<button class="icon" id="gear" data-act="settings" aria-label="Settings and backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+<nav class="wrap" role="tablist">
+<button role="tab" id="t-today" data-v="today" aria-selected="true">Today</button>
+<button role="tab" id="t-plan" data-v="plan" aria-selected="false">Full plan</button>
+<button role="tab" id="t-programs" data-v="programs" aria-selected="false">Programs</button>
+<button role="tab" id="t-progress" data-v="progress" aria-selected="false">Progress</button>
+</nav></header>
+<main class="wrap">
+<section id="v-today"></section>
+<section id="v-plan" hidden></section>
+<section id="v-programs" hidden>
+<div id="imp" class="box" hidden style="margin-bottom:18px;border-color:var(--gold)"></div>
+<div id="mine"></div>
+<div class="box" id="fbox"><h2>Find your program</h2>
+<p class="muted" style="margin-top:6px">Four questions. You only see programs you can do with your kit, days and experience.</p>
+<div class="finder">
+<div><label for="f-goal">Main goal</label><select id="f-goal"><option value="strength">Get strong</option><option value="muscle">Build muscle</option><option value="physique">Look aesthetic (V-taper)</option><option value="lean">Lose fat, keep muscle</option><option value="hybrid">Strong and fit (lift + run)</option><option value="run">Run my first 5K</option><option value="athletic">Jump higher, sprint faster</option><option value="calisthenics">Bodyweight skills</option><option value="start">Just start training</option></select></div>
+<div><label for="f-days">Days a week</label><select id="f-days"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+<div><label for="f-kit">Equipment</label><select id="f-kit"><option value="gym">Full gym</option><option value="home">Home kit</option><option value="none">Nothing at all</option></select></div>
+<div><label for="f-lvl">Experience</label><select id="f-lvl"><option value="0">New to training</option><option value="1" selected>6 months to 2 years</option><option value="2">2 years or more</option></select></div>
+</div><div id="f-have" style="margin-top:12px" hidden></div></div>
+<div id="plist"></div>
+<div id="evs" class="box" style="margin-top:18px"></div>
+</section>
+<section id="v-progress" hidden></section>
+</main>
+<footer><div class="wrap small dim">General guidance, not medical advice. Start lighter than you think, and check with a doctor if you have an injury or health condition. Your logs stay in this browser only: use Settings to back them up.</div></footer>
+<div id="rest" hidden role="timer" aria-live="off"><span>Rest</span><b id="rest-t">2:00</b><button data-a="-15">−15s</button><button data-a="15">+15s</button><button data-a="skip">Skip</button></div>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="dlg"><div id="dlg-b"></div></dialog>
+<script>
+{

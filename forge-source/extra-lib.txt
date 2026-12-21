@@ -1,0 +1,26 @@
+Bent-over dumbbell row | Back | Hinge to near horizontal with a flat back, row both dumbbells to your lower ribs, lower slowly. | Single-arm dumbbell row ; Two-arm dumbbell row ; Backpack row
+Two-arm dumbbell row | Back | Hinge forward with a flat back, let the dumbbells hang, row with your elbows out to squeeze the upper back. | Bent-over dumbbell row ; Single-arm dumbbell row ; Backpack row
+Underhand dumbbell row | Back | Palms facing forward, hinge over, row to your belly button and squeeze your biceps and lats. | Single-arm dumbbell row ; Backpack row ; Hammer curl
+Single-arm backpack row | Back | One hand on a chair, flat back, row the loaded backpack to your hip, pause for a second. | Backpack row ; Single-arm dumbbell row ; Reverse snow angel
+Underhand backpack row | Back | Hold the bag underneath with palms up, hinge over, row to your belly button. | Backpack row ; Single-arm backpack row ; Reverse snow angel
+Backpack high row | Back | Hinge over, hold the bag by its sides, row to your chest with elbows wide. | Backpack row ; Single-arm backpack row ; Prone Y-T-W raise
+Dumbbell floor press | Chest | Lie on the floor, lower until your upper arms touch down, pause, press up. | Push-up ; Dumbbell bench press ; Feet-elevated push-up
+Dumbbell floor fly | Chest | Lie on the floor, soft elbows, open your arms until they touch down, squeeze back up. | Push-up ; Deficit push-up ; Dumbbell fly
+Bent-over dumbbell rear delt raise | Shoulders | Hinge over, light dumbbells, sweep your arms out wide without shrugging. | Prone Y-T-W raise ; Reverse snow angel ; Band pull-apart
+Standing dumbbell shoulder press | Shoulders | Squeeze your glutes, press straight up, finish with biceps by your ears. | Pike push-up ; Arnold press ; Backpack overhead press
+Dumbbell push press | Shoulders | Dip your knees a little, drive up and press the dumbbells overhead. | Standing dumbbell shoulder press ; Pike push-up ; Backpack overhead press
+Tempo bodyweight squat | Quads | Lower for 4 seconds, pause 2 seconds at the bottom, stand up strongly. | Split squat ; Reverse lunge ; Wall sit
+Walking lunge (bodyweight) | Quads | Long step, drop the back knee to just above the ground, drive through the front heel. | Reverse lunge ; Split squat ; Stair climb
+Squat to overhead reach | Full body | Squat to parallel, stand fast and reach both arms high, rise onto your toes. | Bodyweight squat ; Burpees ; Squat thrusts
+Prone Y-T-W raise | Back | Lie face down, lift your arms into a Y, then a T, then a W, thumbs up, pause in each. | Reverse snow angel ; Prone swimmer ; Bird dog
+Reverse snow angel | Back | Lie face down, hands off the floor, sweep your arms from your hips to overhead and back. | Prone Y-T-W raise ; Prone swimmer ; Bird dog
+Prone swimmer | Back | Lie face down, chest slightly up, sweep one arm at a time from overhead to your hip. | Reverse snow angel ; Prone Y-T-W raise ; Bird dog
+Bear crawl | Full body | Knees just off the ground, back flat, crawl forward with opposite hand and foot. | Reverse bear crawl ; Mountain climbers ; Hill sprints
+Reverse bear crawl | Full body | Knees just off the ground, back flat, push through your hands to crawl backwards. | Bear crawl ; Mountain climbers ; Plank
+Brisk uphill walk | Cardio | Walk fast up a hill or stairs, tall posture, full steps. | Stair climb ; Brisk walk ; Walking lunge (bodyweight)
+Backpack carry | Core | Hug or hold a heavy backpack at your chest, stand tall, walk with short steps. | Farmers carry ; Brisk uphill walk ; Bear crawl
+Backpack lunges | Quads | Wear or hug a loaded backpack, long steps, back knee to just above the ground. | Walking lunge (bodyweight) ; Split squat ; Reverse lunge
+Towel wring hold | Arms | Twist a rolled towel as hard as you can and hold, then swap direction. | Dead hang ; Plank ; Farmers carry
+Dumbbell strength circuit | Full body | Goblet squat, dumbbell Romanian deadlift, split squat, dumbbell row: one set of each, then repeat. | Bodyweight strength circuit ; Kettlebell circuit ; Bodyweight circuit
+Bodyweight strength circuit | Full body | Split squat, push-up, single-leg glute bridge, plank: one set of each, then repeat. | Bodyweight circuit ; Split squat ; Push-up
+Run and burpee simulation | Cardio | Alternate running with burpees, lunges and squats at race effort. | Compromised run ; Burpee intervals ; Intervals
