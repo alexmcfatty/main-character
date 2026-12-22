@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily standards</title>
+<meta name="claude:search" content="A free daily habit tracker for self-improvement: tick off your standards each day, see a score for the day, streaks and a four-week grid for every habit. Start from preset packs for fitness, sleep, focus, nutrition, money or discipline, or add your own. Clean black and white checklist with a bright orange accent, like a streak calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0f);--ink:light-dark(#0e0e0f,#f4f4f2);--soft:light-dark(#62625f,#a2a29d);--line:light-dark(#e6e6e3,#29292b);--card:light-dark(#f4f4f1,#19191b);--acc:#ff5a1f;--accs:light-dark(#ffe1d4,#4a2010)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(24px,3.5vw,32px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;padding-block:30px 20px;align-items:start}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.date{color:var(--soft);margin:6px 0 18px}
+.habit{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk{width:52px;height:52px;border-radius:14px;border:2.5px solid var(--ink);background:var(--bg);color:#fff;font-size:24px;font-weight:700}
+.chk[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.habit b{font-size:18px;display:block}
+.habit small{color:var(--soft)}
+.streak{font-weight:700;text-align:right;white-space:nowrap}
+.streak small{display:block;font-weight:500}
+.del{background:none;border:0;color:var(--soft);width:44px;height:44px;font-size:20px;display:none}
+.editing .del{display:inline-block}
+.score{background:var(--ink);color:var(--bg);border-radius:20px;padding:24px;display:grid;gap:16px}
+.ring{display:flex;align-items:center;gap:20px}
+.ring svg{width:140px;height:140px;flex:none}
+.ring b{font-size:46px;display:block;line-height:1}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.week div{text-align:center;font-size:13px}
+.week i{display:block;height:64px;border-radius:8px;background:color-mix(in srgb,var(--bg) 18%,transparent);position:relative;overflow:hidden;margin-bottom:4px}
+.week i span{position:absolute;left:0;right:0;bottom:0;background:var(--acc)}
+.add{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.add input{flex:1 1 200px;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.band{background:var(--card);padding-block:32px 40px}
+.grid{display:grid;gap:4px}
+.gl{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr);gap:10px;align-items:center;padding:4px 0}
+.cells{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:3px}
+.cells i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.cells i.on{background:var(--acc)}
+.cells i.t{outline:2px solid var(--ink);outline-offset:1px}
+.packs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:14px}
+.pack{background:var(--bg);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.pack ul{margin:0;padding-left:18px;font-size:15px}
+.muted{color:var(--soft)}.small{font-size:14px}
+footer{padding-block:18px}
+.habit.rest b{opacity:.55}.habit.rest .chk{opacity:.5}
+.dl{font-weight:700;color:var(--soft)}
+.days{display:none;gap:4px;flex-wrap:wrap;margin-top:6px}
+.editing .days{display:flex}
+.days button{min-width:44px;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px;font-weight:700}
+.days button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.cells i.off{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.cells i.off.on{background:var(--acc);box-shadow:none}
+.imp{padding-block:6px 30px}
+.impbox{border:2px solid var(--ink);border-radius:20px;padding:clamp(16px,3vw,28px);display:grid;gap:14px}
+.impbox h3{font-size:18px}
+.impbox textarea{width:100%;font:14px/1.45 ui-monospace,Menlo,monospace;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);resize:vertical}
+.impbox textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.modes{border:0;padding:0;margin:0;display:flex;gap:18px;flex-wrap:wrap}
+.modes label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.modes input{width:20px;height:20px;accent-color:var(--acc)}
+.err{background:var(--accs);border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px}
+.err:empty{display:none}
+.prev{display:grid;gap:10px}
+.prev ul{margin:4px 0 0;padding-left:18px}
+.prev li small{color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}
+.toast[hidden]{display:none}
+.toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast button{background:var(--acc);color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700;flex:none}
+.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap top">
+<div id="left">
+<h1>Daily standards</h1>
+<p class="date" id="date"></p>
+<div id="ssm" hidden style="margin:10px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(214,181,109,.07)"><b style="display:block">Start small, then stack</b><span class="small muted" id="ssmt"></span><div style="margin-top:8px"><button class="btn g" type="button" id="ssmok" style="min-height:36px">Got it</button></div></div>
+<div id="list"></div>
+<div class="add"><input id="new" placeholder="Add a standard, e.g. 10 minutes of stretching" aria-label="New habit"><button class="btn" id="addb">Add</button><button class="btn ghost" id="edit">Edit list</button><button class="btn ghost" id="impb">Import from Claude</button></div>
+</div>
+<aside class="score">
+<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="14"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="#ff5a1f" stroke-width="14" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg>
+<div><b id="pct">0%</b><span id="cnt"></span></div></div>
+<div><h3 style="margin-bottom:10px">Last 7 days</h3><div class="week" id="week"></div></div>
+<p class="small" id="msg" style="margin:0;opacity:.8"></p>
+</aside>
+</div>
+<section class="wrap imp" id="imp" hidden aria-labelledby="imph">
+<div class="impbox">
+<div class="row" style="justify-content:space-between"><h2 id="imph" tabindex="-1">Import from Claude</h2><button class="btn ghost" id="impx">Close</button></div>
+<p class="small muted" style="margin:0">Tell Claude your goals or routine (gym days, a study plan, Ironman prep) and it writes your standards: a name, a short note, and the days of the week each one applies to. Paste the reply here to load them.</p>
+<h3>1. Copy this prompt into Claude, then add your goals or routine after it</h3>
+<textarea id="prm" rows="9" readonly aria-label="Prompt for Claude"></textarea>
+<div class="row"><button class="btn" id="cpy">Copy prompt</button><span class="small muted" id="cpym" aria-live="polite"></span></div>
+<h3>2. Paste Claude's reply</h3>
+<textarea id="paste" rows="7" aria-label="Claude's reply" placeholder='{ "app": "dojo", "v": 1, "standards": [ ... ] }'></textarea>
+<fieldset class="modes"><legend class="small muted" style="padding:0;margin-bottom:2px">What should happen to your current list?</legend>
+<label><input type="radio" name="mode" value="add" checked> Add to my list</label>
+<label><input type="radio" name="mode" value="replace"> Replace my list</label></fieldset>
+<div class="row"><button class="btn" id="pvw">Preview</button></div>
+<div class="err" id="ierr" role="alert"></div>
+<div class="prev" id="prev"></div>
+<div class="row"><button class="btn" id="apl" hidden>Apply</button><button class="btn ghost" id="und" hidden>Undo import</button><span class="small" id="imsg" aria-live="polite"></span></div>
+</div>
+</section>
+<section class="band"><div class="wrap">
+<h2>Four-week view</h2>
+<p class="small muted" id="samp">Each square is a day, today on the right.</p>
+<div class="grid" id="grid" style="margin-top:12px"></div>
+<h2 style="margin-top:34px">Starter packs</h2>
+<p class="small muted">Add a ready-made set of standards. Habits you already have are skipped.</p>
+<div class="packs" id="packs"></div>
+</div></section>
+<div class="toast" id="toast" role="status" hidden><span id="tmsg"></span><button id="tund">Undo</button></div>
+<footer class="wrap small muted">Your ticks are saved in this browser only. Aim for consistency, not perfection: 80% of days is a great month.</footer>
+<script>
+{
+const PACKS=[
+['Fitness',[['Train or walk 30 min','Any movement counts'],['10,000 steps','Or your own step target'],['Hit protein target','About 1.6–2.2 g per kg'],['Stretch 10 minutes','After training or before bed']]],
+['Sleep',[['In bed by 11pm','Same time every night'],['No screens 30 min before bed','Read instead'],['Morning daylight 10 min','Sets your body clock'],['No caffeine after 2pm','Caffeine lasts hours']]],
+['Focus',[['No phone for first 30 min','Start the day on purpose'],['One deep-work block','90 minutes, notifications off'],['Read 10 pages','Any book'],['Plan tomorrow tonight','Write the top 3 tasks']]],
+['Nutrition',[['2 litres of water','More on training days'],['2 fruit and 5 veg serves','A veg serve is about 75 g'],['Cook at home','At least one meal'],['No sugary drinks','Swap for sparkling water']]],
+['Money',[['Log every dollar spent','Awareness first'],['One hour on a side hustle','Build income outside your job'],['No impulse buys','Wait 48 hours on anything over A$50'],['Learn one money skill','A video, a chapter, a course lesson']]],
+['Discipline',[['Up at the same time','Weekends too'],['Cold shower','Start uncomfortable on purpose'],['Do the hardest task first','Before checking messages'],['No porn, no doomscrolling','Protect your attention']]]];
+const td=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=i=>document.getElementById(i);
+let S;try{S=JSON.parse(localStorage.getItem('ds.v1'))}catch(e){}
+// a new player starts with an empty list (no fake history); old sample data is cleared, real lists are never marked sample
+if(S&&S.sample){S=null;try{localStorage.removeItem('ds.v1')}catch(e){}}
+if(!S||!Array.isArray(S.h))S={h:[],done:{}};
+const save=()=>{try{localStorage.setItem('ds.v1',JSON.stringify(S))}catch(e){}};
+// The hub ticks standards too (Today list and the + sheet), so always start a change from the saved copy, never a stale one in memory
+const fresh=()=>{try{const o=JSON.parse(localStorage.getItem('ds.v1'));if(o&&Array.isArray(o.h))S=o}catch(e){}};
+addEventListener('storage',e=>{if(e.key==='ds.v1'||e.key==null){fresh();render()}});
+const on=(id,d)=>(S.done[d]||[]).includes(id);
+// optional weekdays per habit: h.w = [0..6] (JS getDay, 0 = Sunday); missing = every day
+const DK=['sun','mon','tue','wed','thu','fri','sat'],DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ORD=[1,2,3,4,5,6,0];
+const dow=d=>new Date(d+'T12:00').getDay();
+const due=(h,d)=>!h.w||!h.w.length||h.w.includes(dow(d));
+const dayLabel=w=>!w||!w.length||w.length===7?'':w.length===5&&!w.includes(0)&&!w.includes(6)?'Weekdays':w.length===2&&w.includes(0)&&w.includes(6)?'Weekends':ORD.filter(i=>w.includes(i)).map(i=>DN[i]).join(' ');
+const streak=h=>{let n=0;for(let d=on(h.id,td())?0:1,k=0;k<400;d++,k++){const x=td(d);if(!due(h,x))continue;if(on(h.id,x))n++;else break}return n};
+const dueOn=d=>S.h.filter(h=>due(h,d));
+const dayPct=d=>{const L=dueOn(d);return L.length?L.filter(h=>on(h.id,d)).length/L.length:0};
+const nid=()=>'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+// burnout guard: early on, nudge people with a long list to lock in a few first. Advice only, never blocks adding.
+function ssmShow(){const el=document.getElementById('ssm');if(!el)return;const n=(S.h||[]).length,days=Object.keys(S.done||{}).filter(k=>(S.done[k]||[]).length).length;el.hidden=!!(S.sample||S.noSS||n<=4||days>=21);if(!el.hidden)document.getElementById('ssmt').textContent='You have '+n+' standards. Going all out in week one is how most people burn out by week three. Lock in 2 or 3 until they run on autopilot (about three weeks), then add more. Your call.'}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='ssmok'){S.noSS=1;save();ssmShow()}});
+function render(){setTimeout(ssmShow,0);
+ $('date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
+ $('list').innerHTML=S.h.length?S.h.map(h=>{const k=streak(h),o=on(h.id,td()),r=!due(h,td()),dl=dayLabel(h.w);
+  const days=`<span class="days" role="group" aria-label="Days for ${esc(h.n)}">${ORD.map(i=>`<button data-h="${esc(h.id)}" data-w="${i}" aria-pressed="${!dl||h.w.includes(i)}">${DN[i]}</button>`).join('')}</span>`;
+  return `<div class="habit${r?' rest':''}"><button class="chk" aria-pressed="${o}" data-t="${esc(h.id)}" aria-label="Mark ${esc(h.n)} done">${o?'✓':''}</button><div><b>${esc(h.n)}</b><small>${dl?`<span class="dl">${r?'Rest day · ':''}${esc(dl)}</span>${h.s?' · ':''}`:''}${esc(h.s||'')}</small>${days}</div><div><span class="streak">${k} day${k===1?'':'s'}<small class="muted">streak</small></span><button class="del" data-d="${esc(h.id)}" aria-label="Delete ${esc(h.n)}">×</button></div></div>`}).join(''):'<p class="muted">No standards yet. Add one below, pick a starter pack, or import a list from Claude.</p>';
+ const p=dayPct(td()),L=dueOn(td()),n=L.filter(h=>on(h.id,td())).length;
+ $('pct').textContent=Math.round(p*100)+'%';$('cnt').textContent=!S.h.length?' No standards yet':L.length?` ${n} of ${L.length} done today`:' Rest day: nothing due today';
+ $('arc').setAttribute('stroke-dashoffset',314.16*(1-p));
+ $('week').innerHTML=Array.from({length:7},(_,i)=>{const d=td(6-i),v=dayPct(d);return `<div><i><span style="height:${v*100}%"></span></i>${new Date(d+'T12:00').toLocaleDateString('en-AU',{weekday:'short'})}</div>`}).join('');
+ const avg=Array.from({length:7},(_,i)=>dayPct(td(i))).reduce((a,b)=>a+b,0)/7;
+ $('msg').textContent=!S.h.length?'Add your first standard and tick it today to start a streak.':`7-day average ${Math.round(avg*100)}%. `+(avg>=.8?'Excellent consistency. Keep the bar where it is.':avg>=.5?'Solid. Pick the one habit you miss most and make it easier.':'Too many standards at once? Cut to the two that matter most.');
+ $('grid').innerHTML=S.h.map(h=>`<div class="gl"><span class="small">${esc(h.n)}</span><div class="cells">${Array.from({length:28},(_,i)=>`<i class="${on(h.id,td(27-i))?'on':''}${due(h,td(27-i))?'':' off'}${i===27?' t':''}"></i>`).join('')}</div></div>`).join('');
+ $('samp').textContent='Each square is a day, today on the right.'+(S.h.some(h=>h.w&&h.w.length)?' Outlined squares are rest days.':'')+(S.h.length?'':' Your standards show here once you add them.');
+ $('packs').innerHTML=PACKS.map(([n,L],i)=>`<div class="pack"><h3>${esc(n)}</h3><ul>${L.map(x=>`<li>${esc(x[0])}</li>`).join('')}</ul><button class="btn ghost" data-p="${i}" style="margin-top:auto">Add ${esc(n.toLowerCase())} pack</button></div>`).join('');
+}
+const clearSample=()=>{if(S.sample){S.done={};delete S.sample}};
+$('list').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.t){fresh();clearSample();const d=td(),a=S.done[d]=S.done[d]||[],i=a.indexOf(t.dataset.t);i>-1?a.splice(i,1):a.push(t.dataset.t);save();render()}
+ if(t.dataset.d){fresh();const i=S.h.findIndex(h=>h.id===t.dataset.d);if(i<0)return;const [h]=S.h.splice(i,1);save();render();showUndo(h,i)}
+ if(t.dataset.h){fresh();const h=S.h.find(x=>x.id===t.dataset.h);if(!h)return;const i=+t.dataset.w;let w=h.w&&h.w.length?[...h.w]:[0,1,2,3,4,5,6];w=w.includes(i)?w.filter(x=>x!==i):[...w,i];if(!w.length)return;if(w.length===7)delete h.w;else h.w=w.sort();save();render();const b=document.querySelector(`.days button[data-h="${CSS.escape(h.id)}"][data-w="${i}"]`);b&&b.focus()}});
+let lastDel=null,tTimer=0;
+const hideToast=()=>{clearTimeout(tTimer);$('toast').hidden=true;lastDel=null};
+function showUndo(h,i){lastDel={h,i};$('tmsg').textContent=`Deleted "${h.n}"`;$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(hideToast,6000)}
+$('tund').addEventListener('click',()=>{if(!lastDel)return;const {h,i}=lastDel;if(!S.h.some(x=>x.id===h.id))S.h.splice(Math.min(i,S.h.length),0,h);save();render();hideToast();const b=document.querySelector(`[data-t="${CSS.escape(h.id)}"]`);b&&b.focus()});
+$('toast').addEventListener('mouseenter',()=>clearTimeout(tTimer));$('toast').addEventListener('mouseleave',()=>{if(lastDel)tTimer=setTimeout(hideToast,3000)});
+const add=(n,s)=>{if(!n||S.h.some(h=>h.n.toLowerCase()===n.toLowerCase()))return;S.h.push({id:nid(),n,s:s||''})};
+$('addb').addEventListener('click',()=>{const v=$('new').value.trim();if(v){fresh();add(v);$('new').value='';save();render()}});
+$('new').addEventListener('keydown',e=>{if(e.key==='Enter')$('addb').click()});
+$('edit').addEventListener('click',()=>{const l=$('left').classList.toggle('editing');$('edit').textContent=l?'Done editing':'Edit list'});
+$('packs').addEventListener('click',e=>{const i=e.target.dataset.p;if(i==null)return;fresh();PACKS[i][1].forEach(x=>add(x[0],x[1]));save();render()});
+
+/* ---------- Import from Claude ---------- */
+const PROMPT=`I use a free daily habit tracker called Daily standards (the Dojo). It holds a short list of standards: actions I tick off each day to build streaks. Each standard has a name, a short note, and optionally the days of the week it applies to. A standard with no days applies every day.
+
+Turn my goals or routine (below) into a list of standards. Rules:
+- 3 to 10 standards is ideal, 20 at most. Each must be a clear action I can tick off as done or not done today, e.g. "Train 45 min", not "Get fit".
+- "name": 60 characters at most. "note": one short line (under 100 characters) with the target or the reason.
+- Only add "days" when a standard is not daily, e.g. training days. Allowed values: "mon", "tue", "wed", "thu", "fri", "sat", "sun".
+- Use Australian English, metric units, and A$ for any money.
+- If something essential is missing (for example which days I train, or what I'm working towards), ask me first and send the JSON only once you have it.
+
+When ready, reply with one JSON object only, no commentary and no code fences, in exactly this shape:
+
+{
+  "app": "dojo",
+  "v": 1,
+  "standards": [
+    { "name": "Train 45 min", "note": "Ironman base: swim, bike or run", "days": ["mon", "wed", "fri", "sat"] },
+    { "name": "In bed by 10pm", "note": "8 hours before the 6am alarm" },
+    { "name": "Read 10 pages", "note": "Any book" }
+  ]
+}
+
+My goals or routine:
+`;
+$('prm').value=PROMPT;
+const APPS={forge:'The Forge (Training blocks)',lab:'The Lab (Whole food guide)',vault:'The Vault (Money stack)'};
+let parsed=null,undoS=null;
+const str=v=>typeof v==='string'?v.trim():typeof v==='number'?String(v):'';
+function parseDays(v,label){
+ if(v==null||v==='')return {w:null};
+ let toks=Array.isArray(v)?v:typeof v==='string'?v.split(/[\s,\/&;]+|\band\b/i):null;
+ if(!toks)return {err:`${label}: "days" should be a list like ["mon", "wed", "fri"].`};
+ const w=new Set();
+ for(let t of toks){t=str(t).toLowerCase().replace(/\.$/,'');if(!t)continue;
+  if(/^(daily|every ?day|all|everyday)$/.test(t))return {w:null};
+  if(/^weekdays?$/.test(t)){[1,2,3,4,5].forEach(x=>w.add(x));continue}
+  if(/^weekends?$/.test(t)){w.add(0);w.add(6);continue}
+  const i=DK.indexOf(t.slice(0,3));
+  if(i<0)return {err:`${label}: I don't recognise the day "${t}". Use mon, tue, wed, thu, fri, sat or sun.`};
+  w.add(i)}
+ return {w:!w.size||w.size===7?null:[...w].sort()};
+}
+function readReply(text){
+ let t=String(text||'').replace(/```[a-z]*\s*/gi,'').trim();
+ if(!t)return {err:"Paste Claude's reply into the box first."};
+ const a=t.indexOf('{'),b=t.lastIndexOf('}');
+ if(a>=0&&b<a)return {err:"The reply looks cut off: it starts with { but never closes. Ask Claude to send the whole JSON again."};
+ if(a<0)return {err:"I couldn't find a JSON object in what you pasted. Copy Claude's whole reply, from the first { to the last }."};
+ t=t.slice(a,b+1);let o;
+ try{o=JSON.parse(t)}catch(e){try{o=JSON.parse(t.replace(/[“”]/g,'"').replace(/,\s*([}\]])/g,'$1'))}catch(e2){return {err:"The reply isn't valid JSON, so it may be cut off or edited. Ask Claude: \"Send that again as one valid JSON object.\""}}}
+ if(!o||typeof o!=='object'||Array.isArray(o))return {err:'The reply should be one JSON object that starts with { and has a "standards" list.'};
+ const app=str(o.app).toLowerCase();
+ if(app&&app!=='dojo')return {err:APPS[app]?`This reply is for ${APPS[app]}, not the Dojo. Paste it into that tool instead.`:`"app" is "${app}", but this is the Dojo. It should be "dojo".`};
+ if(o.v!=null&&+o.v!==1)return {err:`This reply is format version ${o.v}; this page reads version 1. Ask Claude to use "v": 1.`};
+ const L=o.standards||o.habits;
+ if(!Array.isArray(L))return {err:'The reply has no "standards" list. It needs "standards": [ { "name": ..., "note": ... } ].'};
+ if(!L.length)return {err:'The "standards" list is empty.'};
+ if(L.length>25)return {err:`That's ${L.length} standards; the limit is 25. Ask Claude to cut it to the ones that matter most.`};
+ const out=[],seen=new Set();
+ for(let k=0;k<L.length;k++){const it=L[k],lab=`Standard ${k+1}`;
+  const n=str(typeof it==='string'?it:it&&(it.name??it.n??it.title)).slice(0,80);
+  if(!n)return {err:`${lab} has no "name".`};
+  const s=typeof it==='string'?'':str(it.note??it.s??it.why??it.description).slice(0,140);
+  const d=parseDays(typeof it==='string'?null:it.days??it.w,`${lab} ("${n}")`);if(d.err)return d;
+  const key=n.toLowerCase();if(seen.has(key))continue;seen.add(key);
+  out.push({n,s,w:d.w})}
+ return {items:out};
+}
+const mode=()=>document.querySelector('input[name=mode]:checked').value;
+const sameW=(a,b)=>(a&&a.length?a.join():'')===(b&&b.length?b.join():'');
+function plan(items,m){
+ const cur=S.sample?[]:S.h,byName=new Map(cur.map(h=>[h.n.toLowerCase(),h])),hit=new Set(),r={add:[],upd:[],same:[],del:[]};
+ for(const it of items){const h=byName.get(it.n.toLowerCase());
+  if(!h)r.add.push(it);else{hit.add(h.id);(h.s||'')===it.s&&sameW(h.w,it.w)&&h.n===it.n?r.same.push(it):r.upd.push(it)}}
+ if(m==='replace')r.del=cur.filter(h=>!hit.has(h.id));
+ return r;
+}
+const li=it=>{const dl=dayLabel(it.w);const el=document.createElement('li');el.textContent=it.n;const sm=document.createElement('small');sm.textContent=[dl,it.s].filter(Boolean).join(' · ');if(sm.textContent){el.append(' ');el.append(sm)}return el};
+function showPreview(){
+ const box=$('prev');box.replaceChildren();$('apl').hidden=true;if(!parsed)return;
+ const r=plan(parsed,mode());
+ const grp=(title,L)=>{if(!L.length)return;const d=document.createElement('div');const tg=document.createElement('div');tg.className='tag';tg.textContent=`${title} (${L.length})`;const ul=document.createElement('ul');L.forEach(x=>ul.append(li(x)));d.append(tg,ul);box.append(d)};
+ grp('New',r.add);grp('Updated note or days',r.upd);grp('Already on your list',r.same);grp('Removed from your list',r.del);
+ const p=document.createElement('p');p.className='small muted';p.style.margin='0';
+ p.textContent=(S.sample?'The sample habits and their history will be cleared. ':'')+(r.del.length?'Removed standards stop counting. ':'')+'Tick history for standards you keep stays.';
+ box.append(p);$('apl').hidden=false;
+}
+$('cpy').addEventListener('click',()=>{const m=$('cpym'),sel=()=>{$('prm').focus();$('prm').select();m.textContent='Selected: press Ctrl+C or ⌘C to copy.'};
+ try{navigator.clipboard.writeText(PROMPT).then(()=>{m.textContent='Copied. Paste it into Claude and add your goals after it.'},sel)}catch(e){sel()}});
+$('pvw').addEventListener('click',()=>{$('imsg').textContent='';const r=readReply($('paste').value);$('ierr').textContent=r.err||'';parsed=r.items||null;showPreview()});
+$('paste').addEventListener('input',()=>{parsed=null;$('prev').replaceChildren();$('apl').hidden=true;$('ierr').textContent=''});
+document.querySelectorAll('input[name=mode]').forEach(x=>x.addEventListener('change',showPreview));
+$('apl').addEventListener('click',()=>{if(!parsed)return;fresh();const m=mode(),r=plan(parsed,m);
+ undoS=JSON.parse(JSON.stringify(S));
+ if(S.sample){S.h=[];S.done={};delete S.sample}
+ const byName=new Map(S.h.map(h=>[h.n.toLowerCase(),h]));
+ const mk=it=>{const h=byName.get(it.n.toLowerCase())||{id:nid()};h.n=it.n;h.s=it.s;if(it.w)h.w=it.w;else delete h.w;return h};
+ if(m==='replace')S.h=parsed.map(mk);
+ else parsed.forEach(it=>{const had=byName.has(it.n.toLowerCase()),h=mk(it);if(!had)S.h.push(h)});
+ save();render();parsed=null;$('prev').replaceChildren();$('apl').hidden=true;$('paste').value='';$('und').hidden=false;
+ $('imsg').textContent=`Done: ${r.add.length} added, ${r.upd.length} updated${r.del.length?`, ${r.del.length} removed`:''}.`;
+ $('left').scrollIntoView({behavior:'smooth',block:'start'})});
+$('und').addEventListener('click',()=>{if(!undoS)return;S=undoS;undoS=null;save();render();$('und').hidden=true;$('imsg').textContent='Import undone. Your previous list is back.'});
+window.openImport=()=>{$('imp').hidden=false;$('imp').scrollIntoView({behavior:'smooth',block:'start'});$('imph').focus({preventScroll:true})};
+$('impb').addEventListener('click',()=>window.openImport());
+$('impx').addEventListener('click',()=>{$('imp').hidden=true;$('impb').focus()});
+render();
+}
+</script>
+</body>
+</html>

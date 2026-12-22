@@ -448,6 +448,257 @@ footer{margin-top:24px;font-size:12px;color:var(--dim)}
 @media(max-width:600px){#toast{left:12px;right:12px;bottom:auto;top:10px;width:auto;max-width:none}}
 @media(max-height:480px) and (orientation:landscape){.bar{display:none}#tabs a{min-height:44px;flex-direction:row;justify-content:center;gap:6px}}
 </style>
+<style id="ds2">
+/* ===== Design system v2: one type scale, 4/8/12/16/24 spacing, three radii, two elevations, light + dark tokens ===== */
+:root{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--r1:10px;--r2:14px;--r3:20px;--rp:999px;
+--fs-xs:12px;--fs-s:13px;--fs-b:15px;--fs-l:17px;--fs-xl:21px;--fs-2xl:28px;
+--card:#111215;--card2:#16181b;--fill:#1a1c20;--line2:#202328;--field:#0b0c0e;--onbrass:#171208;
+--e1:inset 0 1px 0 rgba(255,255,255,.04);--e2:0 12px 32px -12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05);--danger:#e0727a}
+:root[data-theme=light]{--soft:#4f535b;--dim:#6d717a;--card:#fff;--card2:#fbfaf8;--fill:#ebe8e2;--line2:#e7e3dc;--field:#f7f5f1;--onbrass:#fff;
+--e1:0 1px 2px rgba(22,23,26,.05),0 0 0 .5px rgba(22,23,26,.02);--e2:0 10px 28px -12px rgba(22,23,26,.22),0 1px 2px rgba(22,23,26,.06);--danger:#b3372f}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+/* crisp first paint of a view: no translate, no long fade (they left text soft on iPhone) */
+.view:not([hidden])>.wrap{animation:none!important}
+/* ---- buttons ---- */
+.btn{border-radius:12px;min-height:44px;padding:10px 18px;font-weight:600;font-size:var(--fs-b);letter-spacing:.005em;line-height:1.2}
+.btn:not(.g){box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 2px rgba(0,0,0,.25)}
+:root[data-theme=light] .btn:not(.g){box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 6px -2px rgba(124,92,23,.45)}
+.btn.g{background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:var(--e1)}
+.btn.gh{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ink)!important}
+.btn.s{min-height:38px;padding:7px 14px;font-size:var(--fs-s);border-radius:10px;position:relative}
+.btn.s::after{content:'';position:absolute;inset:-3px 0}
+.btn:disabled{opacity:.45}
+.btn.dg{width:100%;background:transparent!important;color:var(--danger)!important;border:1px solid color-mix(in srgb,var(--danger) 35%,var(--line))!important;box-shadow:none!important}
+.linkb{color:var(--brass);font-weight:600;font-size:var(--fs-s);min-height:44px;padding:0;display:inline-flex;align-items:center;gap:4px}
+.linkb.back{color:var(--ink);font-weight:600;margin-left:-4px;padding:0 4px}
+.skip{color:var(--soft);min-height:44px;font-size:var(--fs-s)}
+/* ---- fields ---- */
+input,textarea,select{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:11px 14px;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--brass);box-shadow:0 0 0 3px color-mix(in srgb,var(--brass) 18%,transparent)}
+select{-webkit-appearance:none;appearance:none;padding-right:38px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888c94' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--brass)}
+/* ---- cards and surfaces ---- */
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r3);box-shadow:var(--e1);padding:18px}
+.sh h2{font-size:var(--fs-xl);letter-spacing:-.005em}
+.pcard{background:var(--card);border:1px solid var(--line2);border-radius:var(--r2);padding:14px 16px;margin-top:10px;box-shadow:var(--e1)}
+.pcard .why{color:var(--brass);font-size:var(--fs-s);font-style:normal;border:0;padding:0;margin:4px 0 0}
+.demo{border-radius:var(--r2);border-color:color-mix(in srgb,var(--brass) 50%,var(--line));background:color-mix(in srgb,var(--brass) 7%,var(--card));padding:10px 12px 10px 16px}
+.nodin{border-radius:var(--r2);background:color-mix(in srgb,var(--brass) 8%,var(--card));border-color:color-mix(in srgb,var(--brass) 45%,var(--line))}
+.dot{min-width:18px;height:18px;line-height:18px;padding:0 5px;border-radius:9px;font-size:11px;font-weight:700;vertical-align:1px}
+.small{font-size:var(--fs-s)}
+/* (i) info buttons: explainers live behind them */
+.ib{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--soft);font:700 12px/1 Georgia,serif;font-style:italic;padding:0;margin-left:6px;position:relative;vertical-align:middle;cursor:pointer}
+.ib::after{content:'';position:absolute;inset:-11px}
+.ib[aria-expanded=true]{border-color:var(--brass);color:var(--brass)}
+.infop{font-size:var(--fs-s);line-height:1.5;color:var(--soft);background:var(--field);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin:8px 0 0}
+.infop p{margin:0}.infop p+p{margin-top:6px}
+/* ---- top-level tabs (Social, You): crisp underline tabs ---- */
+.seg.soc{display:flex;width:100%;border:0;border-radius:0;background:none;padding:0;gap:0;border-bottom:1px solid var(--line);margin-bottom:16px;overflow:visible}
+.seg.soc button{flex:1;position:relative;background:none!important;border:0;min-height:46px;padding:10px 4px 12px;color:var(--soft);font:600 var(--fs-b)/1 Inter,system-ui,sans-serif;letter-spacing:0;border-radius:0;transform:none!important;filter:none!important;box-shadow:none}
+.seg.soc button[aria-pressed=true]{color:var(--ink)}
+.seg.soc button[aria-pressed=true]::after{content:'';position:absolute;left:22%;right:22%;bottom:-1px;height:2.5px;border-radius:2px;background:var(--brass)}
+.seg.soc .dot{margin-left:5px}
+/* ---- segmented control ---- */
+.seg:not(.soc){display:inline-flex;gap:2px;padding:3px;border:0;border-radius:12px;background:var(--fill);overflow:visible}
+.seg:not(.soc) button{border:0;border-radius:9px;min-height:38px;padding:8px 14px;font-size:var(--fs-s);font-weight:600;color:var(--soft);background:none;transform:none!important;filter:none!important}
+.seg:not(.soc) button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+:root:not([data-theme=light]) .seg:not(.soc) button[aria-pressed=true]{background:#2a2d33;box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.seg.full{display:flex;width:100%}.seg.full button{flex:1}
+.tabs{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:var(--fill);flex-wrap:nowrap}
+.tabs button{border:0;border-radius:9px;min-height:36px;padding:7px 12px;font-size:var(--fs-s);font-weight:600;color:var(--soft);background:none}
+.tabs button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+:root:not([data-theme=light]) .tabs button[aria-pressed=true]{background:#2a2d33}
+/* chips */
+.chips2 button,.pick button{border:1px solid var(--line);background:var(--card);border-radius:var(--rp);min-height:38px;padding:8px 14px;font-size:var(--fs-s);font-weight:500;color:var(--ink)}
+.chips2 button[aria-pressed=true],.pick button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+/* ---- zone bar and bottom tabs: high contrast, no blur ---- */
+#nav a{color:var(--soft);font:600 15px/1 Inter,system-ui,sans-serif;letter-spacing:0;transform:none!important;filter:none!important;transition:color .15s}
+#nav a[aria-current=page]{color:var(--ink)}
+#nav a i{width:7px;height:7px;border-radius:2px}
+#tabs a,#tabs a:active{transform:none!important;filter:none!important}
+#tabs a{color:var(--soft);font-weight:600}
+#tabs a[aria-current=page]{color:var(--ink)}
+:root[data-theme=light] #tabs{background:rgba(251,250,247,.98)}
+@media(max-width:600px){#nav a{font-size:clamp(13px,3.9vw,15px)}}
+/* ---- Social: feed ---- */
+.fhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.comp{background:var(--card);border:1px solid var(--line2);border-radius:var(--r3);box-shadow:var(--e2);padding:16px;margin:0 0 8px}
+.comp .ch{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.comp .ch b{font:600 var(--fs-l)/1.2 "Archivo",sans-serif}
+.comp .lbl{font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pick button{display:inline-flex;align-items:center;gap:6px;max-width:100%;text-align:left;white-space:normal;line-height:1.25}
+.pick button i{flex:none;width:7px;height:7px;border-radius:2px;background:var(--c,var(--brass))}
+.pick button em{font-style:normal;font-weight:600;font-size:var(--fs-xs);color:var(--brass);white-space:nowrap}
+.pick button[aria-pressed=true] em{color:inherit;opacity:.8}
+.ptile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;aspect-ratio:16/9;max-height:240px;border-radius:var(--r2);border:1.5px dashed color-mix(in srgb,var(--brass) 45%,var(--line));background:color-mix(in srgb,var(--brass) 5%,var(--field));color:var(--ink);overflow:hidden;padding:0}
+.ptile svg{width:34px;height:34px;color:var(--brass)}
+.ptile b{font:600 var(--fs-l) "Archivo",sans-serif}.ptile span{font-size:var(--fs-s);color:var(--soft)}
+.ptile.has{border:0;background:#000}
+.ptile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pacts .btn{flex:1}
+.comp .cap{margin-top:12px}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.cfoot .btn:not(.g){min-width:112px}
+.ppill{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 14px;border-radius:var(--rp);border:1px solid var(--line);background:var(--card);font-size:var(--fs-s);font-weight:600;color:var(--ink);position:relative}
+.ppill::after{content:'';position:absolute;inset:-3px 0}
+.ppill svg{width:15px;height:15px;color:var(--soft)}
+.post{background:var(--card);border:1px solid var(--line2);border-radius:var(--r3);box-shadow:var(--e1);margin-top:12px;overflow:hidden}
+.ph2{padding:14px 16px 12px;gap:12px}
+.ph2 b{font-size:var(--fs-b);font-weight:600;display:flex;align-items:center;flex-wrap:wrap;gap:0}
+.ph2>div>span{display:block;font-size:var(--fs-xs);color:var(--soft);margin-top:2px;line-height:1.35}
+.avr{flex:none;display:inline-grid;place-items:center;border-radius:50%;padding:2px;background:var(--rk,var(--brass))}
+.avr .av{width:38px;height:38px;border:2px solid var(--card);background:color-mix(in srgb,var(--c,var(--brass)) 22%,var(--card));color:var(--ink);font:700 15px "Archivo",sans-serif}
+.avr.sm .av{width:30px;height:30px;font-size:12px}
+.avr.lg .av{width:48px;height:48px;font-size:18px}
+.pimg{max-height:460px;background:var(--fill)}
+.pb{padding:12px 16px 4px}
+.pdone{align-items:baseline;font-size:var(--fs-b);font-weight:600}
+.pdone span{display:flex;gap:8px;align-items:baseline}.pdone span::before{content:'';flex:none;width:8px;height:8px;border-radius:2px;background:var(--c);transform:translateY(-1px)}
+.pdone b{font:700 var(--fs-s) "Archivo",sans-serif;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);padding:3px 8px;border-radius:var(--rp);white-space:nowrap}
+.pb p{color:var(--ink);font-size:var(--fs-b);line-height:1.45}
+.pact{padding:8px 12px 12px;gap:6px}
+.pact button{border:1px solid var(--line);background:var(--card);border-radius:var(--rp);min-height:38px;padding:7px 14px;font-size:var(--fs-s);font-weight:600;color:var(--ink)}
+.pact button[aria-pressed=true].v{background:color-mix(in srgb,var(--lab) 12%,var(--card));border-color:var(--lab);color:var(--lab)}
+.pact button[aria-pressed=true].c{background:color-mix(in srgb,var(--risk) 12%,var(--card));border-color:var(--risk);color:var(--risk)}
+.pact button[data-pdel]{border-color:transparent;color:var(--soft);background:none}
+.pact>.small{padding-left:4px}
+.badge2{font-size:11px;font-weight:700;letter-spacing:.02em;border-radius:var(--rp);padding:3px 9px;white-space:nowrap}
+.badge2.ok{background:color-mix(in srgb,var(--lab) 12%,transparent)}
+.cms{padding:0 16px 8px;border-top:1px solid var(--line2);padding-top:10px;margin:0}
+.cms:empty{display:none}
+.cm{font-size:var(--fs-s);line-height:1.4}.cm b{font-weight:600}
+.cmf{padding:0 12px 12px;gap:6px;align-items:center}
+.cmf input{min-height:40px;border-radius:var(--rp);padding:8px 16px;font-size:15px}
+.cmf .btn{border-radius:var(--rp)}
+/* rank badge: neat rounded metal tag instead of a dark hex */
+.rb{clip-path:none;border-radius:6px;height:18px;min-width:20px;padding:0 5px;font:800 10px/1 'Archivo',sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 .5px rgba(0,0,0,.15)}
+.bdgs{vertical-align:-3px;gap:4px}
+/* ---- People / Groups ---- */
+.sech{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:24px 0 4px}
+.sech h3,.sech2{font:600 var(--fs-l)/1.2 "Archivo",sans-serif;margin:0}
+h3.sech2{margin:24px 0 4px}
+.prow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:var(--r2);padding:12px 14px;margin-top:8px;box-shadow:var(--e1);min-height:64px}
+.prow .pm{flex:1;min-width:0}.prow .pm b{font-weight:600}.prow .pm .small{display:block;color:var(--soft);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .chev{flex:none;color:var(--dim);font-size:18px}
+.zt{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--c)}
+.zt::before{content:'';width:7px;height:7px;border-radius:2px;background:var(--c)}
+.gcard{background:var(--card);border:1px solid var(--line2);border-left:1px solid var(--line2);border-radius:var(--r2);padding:14px 16px;margin-top:10px;box-shadow:var(--e1)}
+.gcard b{font:600 var(--fs-b) Inter,sans-serif}
+.gbar,.hp{height:8px;border-radius:4px;background:var(--fill);overflow:hidden}
+.gbar i,.hp i{display:block;height:100%;border-radius:4px;transition:width .8s}
+.hpl{font-size:var(--fs-xs);margin-top:6px}
+.ghead{display:flex;gap:14px;align-items:center;margin-top:4px}
+.gico{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--c);font:700 22px "Archivo",sans-serif;border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.ghead h3{font:600 var(--fs-xl)/1.15 "Archivo",sans-serif;margin:2px 0 0}
+.gmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.gmeta>span,.gmeta>button{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-xs);font-weight:500;background:var(--fill);border:0;border-radius:var(--rp);padding:6px 10px;color:var(--ink);min-height:28px}
+.gmeta>button{color:var(--brass);font-weight:600}
+.gprog{margin-top:16px;padding:14px;border-radius:var(--r2);background:var(--field);border:1px solid var(--line2)}
+.gprog .top2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.gprog .top2 b{font:600 var(--fs-xl) "Archivo",sans-serif}.gprog .top2 b small{font:500 var(--fs-s) Inter,sans-serif;color:var(--soft)}
+.gband{display:flex;gap:6px;margin-top:12px;align-items:center}
+.gband select,.gband input{flex:1;min-height:40px;padding-top:8px;padding-bottom:8px;font-size:15px}
+.crewm{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line2);flex-wrap:nowrap}
+.crewm:first-of-type{border-top:0}
+.crewm .mm{flex:1;min-width:0}.crewm .mm b{font-weight:600}
+.crewm .st{font-size:var(--fs-xs);color:var(--soft);margin-top:1px}
+.crewm .ma{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mlist{margin-top:8px}
+.thread{gap:4px;margin:8px 0 12px;padding:4px 0;max-height:52vh}
+.bub{max-width:78%;padding:9px 13px;border-radius:18px 18px 18px 6px;background:var(--fill);font-size:var(--fs-b);line-height:1.4;color:var(--ink)}
+.bub b{display:block;font-size:var(--fs-xs);color:var(--brass);margin-bottom:1px}.bub b+br{display:none}
+.bub.me{border-radius:18px 18px 6px 18px;background:var(--metal);color:var(--onbrass)}
+.bub.me small{color:inherit;opacity:.75}
+.bub small{font-size:11px;margin-top:3px;color:var(--soft)}
+.chatin{display:flex;gap:8px;align-items:center;padding:6px;border-radius:var(--rp);background:var(--field);border:1px solid var(--line)}
+.chatin input{flex:1;border:0;background:none;min-height:40px;padding:8px 12px;border-radius:var(--rp);box-shadow:none!important}
+.chatin .btn{border-radius:var(--rp);min-height:40px;padding:8px 18px}
+.chatin:focus-within{border-color:var(--brass)}
+.gfoot{margin-top:20px;padding-top:16px;border-top:1px solid var(--line2)}
+.ice button{border:1px solid var(--line);border-style:solid;border-radius:var(--r2);background:var(--card);padding:10px 14px;min-height:44px;font-size:var(--fs-s)}
+/* ---- Rivals: list rows ---- */
+.lbl{display:flex;flex-direction:column;gap:6px}
+.lbr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r2);background:var(--field);border:1px solid var(--line2)}
+.lbr.me{background:color-mix(in srgb,var(--brass) 9%,var(--card));border-color:color-mix(in srgb,var(--brass) 45%,var(--line))}
+.lbr .pos{flex:none;width:22px;text-align:center;font:700 var(--fs-b) "Archivo",sans-serif;color:var(--dim)}
+.lbr .pos.p1{color:var(--brass)}
+.lbr .nm{flex:1;min-width:0}.lbr .nm b{font-weight:600;display:flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}.lbr .nm .small{display:block;color:var(--soft);margin-top:2px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbr{padding:10px}.lbr .avr .av{width:30px;height:30px}
+.small .linkb,.pcard .small .linkb{min-height:28px}
+.sgb{display:flex;gap:8px;flex-wrap:wrap;width:100%;padding-left:64px}.sgb .btn{flex:1 1 auto}
+.lbr .v{flex:none;text-align:right;font:700 var(--fs-l) "Archivo",sans-serif}
+.lbr .v small{display:block;font:500 11px Inter,sans-serif;color:var(--soft)}
+.lbr button{border:1px solid var(--line);background:var(--card);border-radius:var(--rp);min-height:34px;padding:6px 12px;font-size:var(--fs-xs);font-weight:600;color:var(--ink);position:relative}
+.lbr button::after{content:'';position:absolute;inset:-5px -2px}
+.lbr button[aria-pressed=true]{border-color:var(--blood);color:var(--risk);background:color-mix(in srgb,var(--blood) 10%,var(--card))}
+.chipm{border-radius:var(--rp);font-size:11px;padding:1px 8px;margin-left:6px}
+.h2h{border-top:1px solid var(--line2)}
+.split{height:8px;border-radius:4px;overflow:hidden;gap:2px;background:none}.split i{border-radius:4px}
+#rivals .sh{align-items:center}
+/* ---- Today ---- */
+.dayhd h2{letter-spacing:-.01em}
+.wkstrip{gap:6px}
+.wkstrip i{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--soft)}
+.wkstrip i b{height:36px;border-radius:12px;background:var(--card);border:1px solid var(--line2);color:var(--ink);font:600 14px "Archivo",sans-serif;box-shadow:var(--e1)}
+.wkstrip i.g b{border-color:transparent;color:var(--onbrass)}
+.wkstrip i.t b{outline:0;border:2px solid var(--brass);color:var(--ink)}
+.wkstrip i.g.t b{color:var(--onbrass)}
+.wkstrip i.f b{opacity:1;background:transparent;border-style:dashed;color:var(--dim);box-shadow:none}
+.day .next{border-radius:var(--r2);background:var(--card);border:1px solid color-mix(in srgb,var(--c) 45%,var(--line2));box-shadow:var(--e1);padding:12px 14px}
+.city{border-radius:var(--r3);box-shadow:var(--e2)}
+.tiles{gap:10px}
+.tile{border-radius:18px;border-color:var(--line2);background:var(--card);box-shadow:var(--e1);padding:14px 16px;min-height:100px}
+:root:not([data-theme=light]) .tile{background:linear-gradient(160deg,var(--s2),var(--s1) 70%)}
+.tile .tz{font:600 var(--fs-xs) Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.tile .tb{font-size:clamp(18px,5.4vw,21px);letter-spacing:-.005em}.tile .ts{font-size:var(--fs-xs)}
+.tile.nx{border-color:color-mix(in srgb,var(--brass) 70%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--brass) 35%,transparent),var(--e1)}
+.tile.add{border:1.5px dashed var(--line);background:transparent}
+.xt{border-color:var(--line2);min-height:50px}
+.xt i{width:24px;height:24px}
+.more>summary{border-color:var(--line2);min-height:48px;display:flex;align-items:center}
+.sgcta{border-radius:var(--r2);background:var(--card);box-shadow:var(--e1)}
+.debd{border-radius:var(--r2);border-color:var(--line2);background:var(--card)}
+/* ---- You ---- */
+#v-me .sh h2{letter-spacing:-.01em}
+.mc{border-radius:20px}
+.streakrow b{font-size:28px}
+.chain{gap:4px}.chain i{border-radius:3px}
+.a{background:var(--card)}
+.ach{border-radius:var(--r2);overflow:hidden;border-color:var(--line2);background:var(--line2)}
+.attr .m{height:6px;border-radius:3px}.attr .m i{border-radius:3px}
+.week i{border-radius:4px 4px 1px 1px}
+footer{line-height:1.55}
+.crisis{margin:24px 0 0;padding:14px 16px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--card);font-size:var(--fs-s);color:var(--soft)}
+/* ---- Settings and sheets ---- */
+.dlg{background:rgba(6,7,8,.5)}
+:root[data-theme=light] .dlg{background:rgba(22,23,26,.32)}
+.panel{background:var(--bg);border-left:1px solid var(--line2);padding:20px 18px 60px}
+#setp .ph{position:sticky;top:-20px;z-index:2;background:var(--bg);margin:-20px -18px 0;padding:16px 18px 12px;border-bottom:1px solid var(--line2)}
+.panel h2{font-size:var(--fs-2xl);letter-spacing:-.01em}
+.panel h3{font:600 var(--fs-xs)/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:28px 0 8px;padding:0;border:0}
+#setp>h3+p.small{margin-top:0}
+.x{border-radius:50%;border:0;background:var(--fill);color:var(--ink);font-size:22px;line-height:1}
+.tg{border-color:var(--line2);padding:12px 0;min-height:56px}
+.tg b{font:600 var(--fs-b) Inter,sans-serif}
+.sw{width:51px;height:31px;border-radius:16px;border:0;background:var(--fill)}
+.sw::after{top:2px;left:2px;width:27px;height:27px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.sw[aria-checked=true]::after{left:22px;background:#fff}
+:root:not([data-theme=light]) .sw:not([aria-checked=true])::after{background:#9b9fa7}
+:root:not([data-theme=light]) .sw[aria-checked=true]{background:var(--c,var(--brass))}
+.mode{border-radius:var(--r2);background:var(--card);border-color:var(--line2);box-shadow:var(--e1);padding:12px 16px}
+.mode[aria-pressed=true]{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass)}
+.prompt{border-radius:12px;background:var(--field)}
+#snap .panel{border-radius:var(--r3);border:1px solid var(--line2);border-top:1px solid var(--line2);background:var(--card);box-shadow:var(--e2);padding:20px 18px}
+.shot{border-radius:var(--r2);border:1.5px dashed color-mix(in srgb,var(--c) 50%,var(--line));min-height:170px}
+.qsp{border-radius:22px 22px 0 0;border-color:var(--line2)}
+.qm button{border-radius:var(--r2);background:var(--card);border-color:var(--line2);box-shadow:var(--e1)}
+.tst{border-radius:12px;border-left-width:1px;border-color:var(--line2);box-shadow:var(--e2)}
+.prt{border-radius:var(--r2)}
+@media(max-width:380px){.cfoot{flex-wrap:wrap}.lbr button{padding:6px 10px}}
+</style>
 <script>try{var t=(JSON.parse(localStorage.getItem('hub.game.v1'))||{}).theme;if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
 <body>
@@ -487,9 +738,9 @@ footer{margin-top:24px;font-size:12px;color:var(--dim)}
 <div class="ring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="57" fill="none" stroke="var(--track)" stroke-width="3"/><circle id="ringarc" cx="64" cy="64" r="57" fill="none" stroke="var(--brass)" stroke-width="3" stroke-dasharray="358.1" stroke-dashoffset="358.1"/></svg><div><div><span>Level</span><b id="biglv">1</b></div></div></div>
 <div><div class="small muted">Rank</div><div class="rank" id="rank">Initiate</div><div class="muted small" id="nextlv" style="margin-top:6px"></div><div class="muted small" id="totxp"></div></div>
 </div>
-</div><div class="streakrow"><div><b id="streak2">0</b> <span class="muted">day streak</span><span class="shield" id="shields"></span></div><span class="small muted" id="beststreak"></span></div>
+</div><div class="streakrow"><div><b id="streak2">0</b> <span class="muted">day streak</span><span class="shield" id="shields"></span></div><span class="small muted" id="beststreak"></span><button type="button" class="ib" data-ib="streakinfo" aria-controls="ibp-streakinfo" aria-expanded="false" aria-label="How streaks work">i</button></div>
 <div class="chain" id="chain" aria-label="Last 21 days"></div>
-<p class="small muted" style="margin:6px 0 0">A day counts when you clear 60% of its directives. A week with 5 counted days earns a shield (max 2), which saves your streak on a missed day.</p>
+<div class="infop" id="ibp-streakinfo" hidden><p>A day counts when you clear 60% of its directives. A week with 5 counted days earns a shield (max 2), which saves your streak on a missed day.</p></div>
 <div id="wagerbox"></div></div></div><div class="card target" id="boss"></div></div>
 <div class="g2"><div class="card"><div class="sh"><h2>This week against last</h2><span class="small muted" id="wkcmp"></span></div><div class="week" id="week"></div></div><div class="card" id="acct"></div></div>
 <div class="g2"><div class="card" id="arccard"></div><div class="card" id="recapcard"></div></div>
@@ -497,7 +748,7 @@ footer{margin-top:24px;font-size:12px;color:var(--dim)}
 <div data-yp="body" hidden><div class="g2"><div class="card" id="logcard"></div><div class="card" id="body"></div></div></div>
 <div data-yp="wins" hidden><div class="g2"><div class="card"><div class="sh"><h2>Commendations</h2><span class="small muted" id="achn"></span></div><div id="monthbox"></div><div class="ach" id="ach"></div></div><div class="card"><div class="sh"><h2>Attributes</h2><span class="small muted">Each zone builds its own</span></div><div class="attrs" id="attrs"></div></div></div><div class="g2"><div class="card"><div class="sh"><h2>Recent XP</h2></div><div class="feed" id="feed"></div></div></div>
 <footer><button class="btn g s" data-open="points" style="margin:0 6px 8px 0">How points work</button> XP comes from what you log: sessions, sets and personal bests in the Forge, standards kept in the Dojo, monthly check-ins and money levels in the Vault, and today's directives. Sample data in the tools earns nothing. Your logs stay in this browser; only your callsign and XP totals reach the rivals board. <button class="btn g s" id="demoon" style="margin-left:6px">Preview a mid-game save</button></footer></div>
-<p class="small muted" style="margin:18px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:6px">Doing it tough? Talking to someone is a strength move. <b style="color:var(--ink)">Lifeline 13 11 14</b> · <b style="color:var(--ink)">MensLine 1300 78 99 78</b> · Beyond Blue 1300 22 4636. In an emergency call 000.</p>
+<p class="crisis">Doing it tough? Talking to someone is a strength move. <b style="color:var(--ink)">Lifeline 13 11 14</b> · <b style="color:var(--ink)">MensLine 1300 78 99 78</b> · Beyond Blue 1300 22 4636. In an emergency call 000.</p>
 </div></section>
 <section class="view" id="v-forge" hidden></section>
 <section class="view" id="v-lab" hidden></section>
@@ -1228,7 +1479,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(b.dataset.deb){const v=($('debin').value||'').trim();if(!v){toast('<b>One line</b>what will you change?','hq');return}G.deb={...G.deb,[b.dataset.deb]:{r:v.slice(0,240),at:today()}};const rp=weekReport(b.dataset.deb);G.ci={w:b.dataset.deb,hit:`${rp.days} of 7 days counted, ${rp.won?'weekly target hit':'weekly target missed'}${rp.best?', best at '+Z[rp.best].a.toLowerCase():''}`,next:v.slice(0,140),at:Date.now()};saveG();render();if(DB&&ME&&mutuals().length){putMsgs();toast(`<b>Check-in shared</b>with ${mutuals().length} connection${mutuals().length>1?'s':''}`,'hq')}}
 });
 // ---------- the feed: proof posts, vouches and caps ----------
-let WIREPEND=0,AS=null,FEED={},FEEDOK=0,REACTS={},MYR={},MYC={},OPENC=new Set(),SNAP=null,SNAPQ=[],PREVOK=null,myrDirty=0,WF='foryou',QUIETOPEN=0,PIMG=null,PTH=null,PVIS=null,lastFeed='';
+let WIREPEND=0,AS=null,FEED={},FEEDOK=0,REACTS={},MYR={},MYC={},OPENC=new Set(),SNAP=null,SNAPQ=[],PREVOK=null,myrDirty=0,WF='foryou',QUIETOPEN=0,PWHAT='',PIMG=null,PTH=null,PVIS=null,lastFeed='';
 const PK='hub.proof.v1';
 const myProofs=()=>{const a=get(PK);return Array.isArray(a)?a:[]};
 const saveProofs=a=>{try{localStorage.setItem(PK,JSON.stringify(a.slice(-60)))}catch(e){toast('<b>Storage full</b>delete some private posts','hq')}};
@@ -1371,22 +1622,24 @@ function renderWire(){
  let quiet=[];
  if(WF==='foryou'){const r=rankFeed(items);items=r.top.slice(0,30);quiet=r.rest.slice(0,30)}else items.sort((a,b)=>(+b.p.at||0)-(+a.p.at||0));
  items=items.slice(0,40);
- el.innerHTML=`<div class="seg" role="group" aria-label="Show" style="margin-bottom:6px">${[['foryou','For you'],['latest','Latest'],['mine','Mine']].map(([k,n])=>`<button data-wf="${k}" aria-pressed="${WF===k}">${n}</button>`).join('')}</div>
- <p class="small muted" style="margin:0">Share what you did. Friends like it, comment, or call bullshit for a laugh. Two or more likes makes a post Verified.</p>
- ${DEMO?'<div class="demo" style="margin-top:12px"><span class="small">Preview feed with sample posts.</span><button class="btn g" id="demooff2">Back to my save</button></div>':`<div class="card" style="margin-top:14px">
-  <h3 style="font-size:18px">Post proof</h3>
-  <label class="small muted" for="pc-what" style="display:block;margin-top:8px">What did you finish?</label><select id="pc-what">${opts.map(o=>`<option value="${esc(o.k)}">${esc(o.label)}${o.xp?' · +'+o.xp:''}</option>`).join('')}</select>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn g s" id="pc-cam">${PIMG?'Retake':'Take a photo'}</button>${PIMG?'<button class="btn g s" id="pc-save">Save to camera roll</button><button class="btn g s" id="pc-noimg">Remove photo</button>':''}</div>
-  ${PIMG?`<img class="prev" src="${PIMG}" alt="Your photo">`:''}
-  <input id="pc-cap" maxlength="140" placeholder="Caption, e.g. 5km before work, legs gone" style="margin-top:10px" aria-label="Caption">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px"><div class="seg" role="group" aria-label="Who sees it"><button data-pv="public" aria-pressed="${vis==='public'}">Public</button><button data-pv="private" aria-pressed="${vis==='private'}">${VL()}</button></div><button class="btn" id="pc-post">Post</button></div>
-  <p class="small muted" style="margin:8px 0 0">${vis==='public'?(live&&G.tag?'Public: everyone on the rivals board sees it and can like, comment or call bullshit.':live?'Pick a callsign on Today first so friends know it\'s you.':'Public posts go live when the hub is open on claude.ai. Until then they stay on this device.'):'Private: only you see it. It still counts as proof for you, but nobody can like or comment on it.'}${!AS&&live&&vis==='public'?' Photo uploads need permission to contribute; ask the owner.':''}</p></div>`}
+ if(!opts.some(o=>o.k===PWHAT))PWHAT=opts[0].k;const pw=opts.find(o=>o.k===PWHAT)||opts[0];
+ el.innerHTML=`<div class="fhd"><div class="seg" role="group" aria-label="Show">${[['foryou','For you'],['latest','Latest'],['mine','Mine']].map(([k,n])=>`<button data-wf="${k}" aria-pressed="${WF===k}">${n}</button>`).join('')}</div>${ib('feedinfo','How the feed works')}</div>
+ ${ibp('feedinfo','<p>Share what you did. Friends like it, comment, or call bullshit for a laugh. Two or more likes makes a post Verified.</p>')}
+ ${DEMO?'<div class="demo" style="margin-top:12px"><span class="small">Preview feed with sample posts.</span><button class="btn g s" id="demooff2">Back to my save</button></div>':`<section class="comp" aria-label="Post proof">
+  <div class="ch"><b>What did you finish?</b>${ib('postinfo','About posting')}</div>
+  ${ibp('postinfo',`<p>${vis==='public'?(live&&G.tag?'Public: everyone on the rivals board sees it and can like, comment or call bullshit.':live?'Pick a callsign on Today first so friends know it\'s you.':'Public posts go live when the hub is open on claude.ai. Until then they stay on this device.'):'Private: only you see it. It still counts as proof for you, but nobody can like or comment on it.'}${!AS&&live&&vis==='public'?' Photo uploads need permission to contribute; ask the owner.':''}</p>`)}
+  <input type="hidden" id="pc-what" value="${esc(pw.k)}">
+  <div class="pick" role="group" aria-label="What did you finish?">${opts.map(o=>`<button type="button" data-pw="${esc(o.k)}" aria-pressed="${o.k===pw.k}" style="--c:var(--${ZK.includes(o.z)?o.z:'hq'})"><i></i><span>${esc(o.k==='other'?'Something else':o.label)}</span>${o.xp?`<em>+${o.xp}</em>`:''}</button>`).join('')}</div>
+  <button type="button" class="ptile${PIMG?' has':''}" id="pc-cam" aria-label="${PIMG?'Retake photo':'Take a photo'}">${PIMG?`<img src="${PIMG}" alt="Your photo">`:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.8"/></svg><b>Take a photo</b><span>Gym, plate, page, screen</span>'}</button>
+  ${PIMG?'<div class="pacts"><button class="btn g s" id="pc-cam2">Retake</button><button class="btn g s" id="pc-save">Save</button><button class="btn g s" id="pc-noimg">Remove</button></div>':''}
+  <input id="pc-cap" class="cap" maxlength="140" placeholder="Add a caption" aria-label="Caption">
+  <div class="cfoot"><div class="seg" role="group" aria-label="Who sees it"><button data-pv="public" aria-pressed="${vis==='public'}">Public</button><button data-pv="private" aria-pressed="${vis==='private'}">${VL()}</button></div><button class="btn" id="pc-post">Post</button></div></section>`}
  ${items.length?items.map(({uid,tag,lv,p,st,me,why})=>{const src=imgSrc(p),z=ZK.includes(p.z)?p.z:'hq',left=st.capAt?Math.max(0,Math.round((st.capAt+864e5-Date.now())/36e5)):0;return `<article class="post" style="--c:var(--${z})">
-  <div class="ph2"><span class="av">${esc(String(tag||'?').slice(0,1).toUpperCase())}</span><div style="flex:1"><b>${esc(tag||'Someone')}${bdg({...pOf(uid),lv})}</b><span>Level ${esc(lv||1)} · ${esc(rankOf(+lv||1))} · ${ago2(+p.at||Date.now())} ago${p.vis==='private'?' · '+VL().toLowerCase():''}${why&&WF==='foryou'?` · <span style="color:var(--brass)">${esc(why)}</span>`:''}</span></div>${p.drop?'<span class="badge2" style="border-color:var(--forge);color:var(--forge)">On time</span> ':''}${st.verified?'<span class="badge2 ok">Verified</span>':''}</div>
+  <div class="ph2">${avr(tag,lv,z)}<div style="flex:1;min-width:0"><b>${esc(tag||'Someone')}${bdg({...pOf(uid),lv})}</b><span>${esc(rankOf(+lv||1))} · ${ago2(+p.at||Date.now())} ago${p.vis==='private'?' · '+VL().toLowerCase():''}${why&&WF==='foryou'?` · <span style="color:var(--brass)">${esc(why)}</span>`:''}</span></div>${p.drop?'<span class="badge2" style="border-color:var(--forge);color:var(--forge)">On time</span> ':''}${st.verified?'<span class="badge2 ok">Verified</span>':''}</div>
   ${src?`<img class="pimg" src="${src}" alt="${esc(p.label)}" loading="lazy">`:''}
-  <div class="pb"><div class="pdone"><span>✓ ${esc(p.label)}</span>${+p.xp?`<b>+${esc(p.xp)}</b>`:''}</div>${p.cap?`<p style="margin:6px 0 0">${esc(p.cap)}</p>`:''}
+  <div class="pb"><div class="pdone"><span>${esc(p.label)}</span>${+p.xp?`<b>+${esc(p.xp)}</b>`:''}</div>${p.cap?`<p style="margin:6px 0 0">${esc(p.cap)}</p>`:''}
   ${st.disputed?`<p class="small risk" style="margin:8px 0 0">${me?`Bullshit called. Add proof within ${left} hours or lose the XP.`:`Bullshit called. ${esc(tag)} has ${left} hours to add proof.`}</p>`:''}</div>
-  <div class="pact">${p.vis==='private'&&!FOK()?'':me||uid==='me'?`<span class="small muted">${st.v} like${st.v===1?'':'s'} · ${st.c} bullshit call${st.c===1?'':'s'}</span>${st.disputed&&!DEMO?`<button class="btn s" data-proofcam="${esc(p.id)}">Add proof</button>`:''}`:`<button class="v" data-rx="v" data-u="${esc(uid)}" data-p="${esc(p.id)}" aria-pressed="${st.mine==='v'}">Like · ${st.v}</button><button class="c" data-rx="c" data-u="${esc(uid)}" data-p="${esc(p.id)}" aria-pressed="${st.mine==='c'}">Bullshit · ${st.c}</button>`}
+  <div class="pact">${p.vis==='private'&&!FOK()?'':me||uid==='me'?`<span class="small muted">♥ ${st.v} · ${st.c} bullshit call${st.c===1?'':'s'}</span>${st.disputed&&!DEMO?`<button class="btn s" data-proofcam="${esc(p.id)}">Add proof</button>`:''}`:`<button class="v" data-rx="v" data-u="${esc(uid)}" data-p="${esc(p.id)}" aria-pressed="${st.mine==='v'}">♥ Like · ${st.v}</button><button class="c" data-rx="c" data-u="${esc(uid)}" data-p="${esc(p.id)}" aria-pressed="${st.mine==='c'}">Bullshit · ${st.c}</button>`}
   ${me&&!DEMO?`<button data-pdel="${esc(p.id)}" style="margin-left:auto">Delete</button>`:''}</div>${p.vis==='private'&&!FOK()?'':commentsHTML(uid,p)}</article>`}).join(''):`<p class="muted" style="margin-top:18px">${live?'No posts yet. Finish something today and post the proof.':'Your posts will show here. Friends\' posts appear when the hub is open on claude.ai.'}</p>`}${quietHTML(quiet)}`;
  if(WF==='foryou')markSeen(items);
 }
@@ -1405,7 +1658,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(b.id==='demooff2'){DEMO=null;CHAT='';render(true);renderWire();return}
  if(b.dataset.pv){PVIS=b.dataset.pv;renderWire();return}
  if(b.id==='pc-noimg'){PIMG=PTH=null;renderWire();return}
- if(b.id==='pc-cam'){const keep=[($('pc-what')||{}).value,($('pc-cap')||{}).value];const r=await takePhoto();if(!r)return;PIMG=r.img;PTH=r.th;renderWire();if($('pc-what'))$('pc-what').value=keep[0]||$('pc-what').value;if($('pc-cap'))$('pc-cap').value=keep[1]||'';return}
+ if(b.dataset.pw){PWHAT=b.dataset.pw;$('pc-what').value=PWHAT;b.parentElement.querySelectorAll('[data-pw]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(b.id==='pc-cam'||b.id==='pc-cam2'){const keep=[($('pc-what')||{}).value,($('pc-cap')||{}).value];const r=await takePhoto();if(!r)return;PIMG=r.img;PTH=r.th;renderWire();if($('pc-what'))$('pc-what').value=keep[0]||$('pc-what').value;if($('pc-cap'))$('pc-cap').value=keep[1]||'';return}
  if(b.id==='pc-save'){savePhoto(PIMG);return}
  if(b.dataset.proofcam){const id=b.dataset.proofcam,a=myProofs(),p=a.find(x=>x.id===id);if(!p)return;const r=await takePhoto();if(!r)return;try{if(AS&&(p.vis!=='private'||FOK())){const up=await DB.upload(dataToBlob(r.img),p.vis);p.img=up.id}else p.th=r.th;p.proofAt=Date.now();saveProofs(a);pushFeed();render(true);renderWire();toast('<b>Proof added</b>','hq')}catch(x){toast('<b>Upload failed</b>try again','hq')}return}
  if(b.dataset.rx){react(b.dataset.u,b.dataset.p,b.dataset.rx);return}
@@ -1484,7 +1738,7 @@ function crewIn(){const body=$('crewbody');if(!body)return;$('crewsub').textCont
  if(M.length)$('crewsub').textContent=`${M.length} group${M.length>1?'s':''}`;
  body.innerHTML=`${inc.map(x=>`<div class="nodin"><b>${esc(x.tag||'A mate')}</b> sent you a nod. Get one thing done today and you both get +10 XP.</div>`).join('')}
  ${M.length?'':`<p>Join a group for each zone you care about: up to 20 people training for the same thing, a shared weekly target (+${GWIN} XP each when you hit it) and a group chat.</p>`}
- ${M.map(g=>{const a=A[g.k]||{m:[],z:g.z,k:g.k,meta:g},st=gStats(a),un=gUnreadK(g.k),wn=(G.gWins||{})[g.k+'|'+wkStart(today())];return `<button class="gcard" data-go="wire" data-people="1" data-gopen="#g:${esc(g.k)}" style="--c:var(--${g.z})"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span><span class="small" style="color:var(--c)">${esc(Z[g.z].n.replace('The ',''))}</span> <b>${esc(g.n)}</b>${un?'<span class="dot">'+un+'</span>':''}</span><span class="small muted">${a.m.length} of ${GMAX}</span></div>${g.bn?`<div class="small muted">Band: ${esc(g.bn)}</div>`:''}<div class="hp" style="margin-top:6px"><i style="width:${Math.min(100,st.got/st.tg*100)}%;background:var(--c)"></i></div><div class="hpl"><span>${wn?'Target hit · +'+GWIN+' XP':'This week'}</span><span>${st.got.toLocaleString()} of ${st.tg.toLocaleString()}</span></div></button>`}).join('')}
+ ${M.map(g=>{const a=A[g.k]||{m:[],z:g.z,k:g.k,meta:g},st=gStats(a),un=gUnreadK(g.k),wn=(G.gWins||{})[g.k+'|'+wkStart(today())];return `<button class="gcard" data-go="wire" data-people="1" data-gopen="#g:${esc(g.k)}" style="--c:var(--${g.z})"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span><span class="zt">${esc(Z[g.z].n.replace('The ',''))}</span><br><b>${esc(g.n)}</b>${un?'<span class="dot">'+un+'</span>':''}</span><span class="small muted">${a.m.length} of ${GMAX}</span></div>${g.bn?`<div class="small muted">Band: ${esc(g.bn)}</div>`:''}<div class="hp" style="margin-top:10px"><i style="width:${Math.min(100,st.got/st.tg*100)}%;background:var(--c)"></i></div><div class="hpl"><span>${wn?'Target hit · +'+GWIN+' XP':'This week'}</span><span>${st.got.toLocaleString()} of ${st.tg.toLocaleString()}</span></div></button>`}).join('')}
  ${quiet.length?`<p class="small" style="margin:8px 0 0;color:var(--blood)">${esc(quiet.slice(0,3).map(p=>p.tag).join(', '))}${quiet.length>3?' and '+(quiet.length-3)+' more':''} gone quiet. Open their group to send a nod.</p>`:''}
  ${DEMO?'':`<p style="margin:10px 0 0">${open.length?`<button class="btn ${M.length?'g ':''}s" data-go="wire" data-people="1" data-gopen="">Find a ${esc(Z[open[0]].n.replace('The ',''))} group</button> `:''}<button class="btn g s" data-go="wire" data-people="1" data-gopen="#new">Start a group</button></p>`}`}
 function rivalsIn(){
@@ -1494,7 +1748,7 @@ function rivalsIn(){
  if(!G.tag){if($('tagin'))return;body.innerHTML=`<p>Pick a callsign to join the board. Only your callsign, level, XP and streak are shared, never your logs.</p><div class="join"><input id="tagin" maxlength="20" placeholder="Callsign, e.g. Nightshift" aria-label="Callsign"><button class="btn" id="tagok">Join the board</button></div>`;h.hidden=true;return}
  const B=board();
  body.innerHTML=(RSTATE==='ro'?'<p class="small risk">You can see the board but your score could not be posted. Ask the owner for permission to contribute.</p>':'')+
- (B.length>1?`<div style="overflow-x:auto"><table class="lb"><thead><tr><th></th><th>Callsign</th><th>Level</th><th style="text-align:right">${LBK==='wk'?'XP this week':LBK==='xp'?'Total XP':'Streak'}</th><th></th></tr></thead><tbody>${B.map(({p,v},i)=>`<tr class="${p.uid===ME?'me':''}"><td class="pos">${i+1}</td><td>${esc(p.tag)}${bdg(p)}${p.uid===ME?' <span class="small muted">(you)</span>':''}${p.nz?` <span class="small muted">· ${esc(p.nz)} zone${p.nz>1?'s':''}</span>`:''}${p.md&&MODES[p.md]?`<span class="chipm">${MODES[p.md].n}</span>`:''}</td><td>${esc(p.lv)} <span class="small muted">${esc(rankOf(+p.lv||1))}</span></td><td class="n">${Number(v).toLocaleString()}</td><td>${p.uid===ME?'':`<button data-rival="${esc(p.uid)}" aria-pressed="${G.rival===p.uid}">${G.rival===p.uid?'Rival':'Challenge'}</button>`}</td></tr>`).join('')}</tbody></table></div>`:`<p>You're on the board as <b>${esc(G.tag)}</b>. No one else has joined yet.</p><p class="muted small">Share the hub with friends with the Share button on the You tab and give them permission to contribute. They appear here as soon as they pick a callsign.</p>`);
+ (B.length>1?`<div class="lbl" role="list">${B.map(({p,v},i)=>`<div class="lbr${p.uid===ME?' me':''}" role="listitem"><span class="pos${i===0?' p1':''}">${i+1}</span>${avr(p.tag,p.lv,'','sm')}<div class="nm"><b>${esc(p.tag)}${bdg(p)}${p.uid===ME?' <span class="small muted" style="display:inline;margin-left:4px">you</span>':''}</b><span class="small">${esc(rankOf(+p.lv||1))}${p.nz?` · ${esc(p.nz)} zone${p.nz>1?'s':''}`:''}${p.md&&MODES[p.md]?` · ${MODES[p.md].n}`:''}</span></div><div class="v">${Number(v).toLocaleString()}<small>${LBK==='st'?'days':'XP'}</small></div>${p.uid===ME?'':`<button data-rival="${esc(p.uid)}" aria-pressed="${G.rival===p.uid}">${G.rival===p.uid?'Rival':'Challenge'}</button>`}</div>`).join('')}</div>`:`<p>You're on the board as <b>${esc(G.tag)}</b>. No one else has joined yet.</p><p class="muted small">Share the hub with friends with the Share button on the You tab and give them permission to contribute. They appear here as soon as they pick a callsign.</p>`);
  const r=G.rival&&PLAYERS[G.rival];h.hidden=!r;if(r)h.innerHTML=h2hHTML(r);
 }
 function h2hHTML(r){
@@ -1558,7 +1812,7 @@ function groupsFor(){const A=allGroups(),mine=(G.pf||{}).g||[],zs=ZON().filter(z
   const me=myEvent(),gev=evOfGroup(a.meta),same=a.z==='forge'&&me&&gev===me.ev,near=same&&me.rd?a.m.filter(p=>p.rd&&Math.abs(pd(p.rd)-pd(me.rd))<=21*864e5).length:0;
   return{...a,act,s:sc+(same?8:0)+(near?2:0)+(gg&&mine.includes(gg)?4:0)+Math.min(3,act/3),why:same?`Training for ${EVENTS[gev]} like you${near?` · ${near} racing within 3 weeks of you`:''}`:gg&&mine.includes(gg)?'Matches your goal: '+gg.toLowerCase():''}}).sort((a,b)=>b.s-a.s).slice(0,2).forEach(x=>out.push(x))});return out}
 const bandSibs=(A,a)=>a.meta.b?Object.values(A).filter(x=>x.k!==a.k&&x.meta.b===a.meta.b):[];
-function gRow(a,A,btn){const sib=bandSibs(A,a);return `<div class="pcard" style="border-left:3px solid var(--${a.z})"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><span class="small" style="color:var(--${a.z})">${esc(Z[a.z].n.replace('The ',''))}</span> <b>${esc(a.meta.n)}</b> <span class="small muted">${a.m.length} of ${GMAX} · ${a.act!=null?a.act:a.m.filter(p=>quietDays(p)<=7).length} active this week</span>${a.meta.f?`<div class="small" style="margin-top:2px">Training for: ${esc(a.meta.f)}</div>`:''}${a.why?`<div class="why">${esc(a.why)}</div>`:''}${a.meta.bn?`<div class="small muted" style="margin-top:2px">Band: <button class="linkb" data-chat="#b:${esc(a.meta.b)}">${esc(a.meta.bn)}</button>${sib.length?' · also '+sib.map(x=>esc(Z[x.z].n.replace('The ',''))+': '+esc(x.meta.n)).join(', '):''}</div>`:''}</div>${btn}</div></div>`}
+function gRow(a,A,btn){const sib=bandSibs(A,a);return `<div class="pcard" style="--c:var(--${a.z})"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div style="min-width:0"><span class="zt">${esc(Z[a.z].n.replace('The ',''))}</span><b style="display:block;margin-top:2px">${esc(a.meta.n)}</b><span class="small muted" style="display:block">${a.m.length} of ${GMAX} · ${a.act!=null?a.act:a.m.filter(p=>quietDays(p)<=7).length} active this week</span>${a.meta.f?`<div class="small" style="margin-top:2px">Training for: ${esc(a.meta.f)}</div>`:''}${a.why?`<div class="why">${esc(a.why)}</div>`:''}${a.meta.bn?`<div class="small muted" style="margin-top:2px">Band: <button class="linkb" data-chat="#b:${esc(a.meta.b)}">${esc(a.meta.bn)}</button>${sib.length?' · also '+sib.map(x=>esc(Z[x.z].n.replace('The ',''))+': '+esc(x.meta.n)).join(', '):''}</div>`:''}</div>${btn}</div></div>`}
 function suggestions(){const bl=new Set(G.blocked||[]),P=PEEPS(),talked=new Set([...threads().map(t=>t.u),...Object.keys(MYQ),...pendingIn().map(x=>x.u)]);return Object.values(P).filter(p=>p&&p.tag&&p.uid!==ME&&p.uid!=='me'&&!bl.has(p.uid)&&!talked.has(p.uid)&&!Object.values(p.grps||{}).some(g=>g&&myGroups().some(m=>m.k===g.k))&&p.pf&&quietDays(p)<=7).map(p=>({p,m:matchOf(p)})).filter(x=>x.m).sort((a,b)=>b.m.s-a.m.s||seed(a.p.uid+today())-seed(b.p.uid+today())).slice(0,3)}
 function threads(){if(DEMO)return[];const bl=new Set(G.blocked||[]),T={};Object.entries(MYO).forEach(([u,a])=>{if(a&&a.length)T[u]=Math.max(T[u]||0,...a.map(m=>+m.at||0))});
  Object.values(MSGS).forEach(o=>{if(!o||o.uid===ME)return;const a=((o.out||{})[ME])||[];if(a.length)T[o.uid]=Math.max(T[o.uid]||0,...a.map(m=>+m.at||0))});
@@ -1573,41 +1827,43 @@ function peopleHTML(live,mode){mode=mode||'people';
  if(!G.tag&&!DEMO)return `<p class="muted" style="margin-top:14px">Pick a callsign on the Rivals tab first, so people know who you are.</p>`;
  const pf=G.pf||{g:[],st:'',ag:'',bio:'',open:false};
  if(CHAT==='#new'&&!DEMO){const free=ZON().filter(z=>!(G.grps||{})[z]),myB={};myGroups().forEach(g=>{if(g.o===ME&&g.b)myB[g.b]=g.bn});Object.values(allGroups()).forEach(a=>{if(a.meta.o===ME&&a.meta.b)myB[a.meta.b]=a.meta.bn});
-  return `<div class="card" style="margin-top:14px"><button class="linkb" data-chat="">← Back</button><h3 style="font-size:20px;margin-top:6px">Start a group</h3>
+  return `<div class="card" style="margin-top:14px"><button class="linkb back" data-chat="">‹ Back</button><h3 style="font-size:20px;margin-top:6px">Start a group</h3>
   ${free.length?`<label class="small muted" for="ng-z" style="display:block;margin-top:8px">Zone</label><select id="ng-z">${free.map(z=>`<option value="${z}">${esc(Z[z].n)}</option>`).join('')}</select>
   <input id="ng-n" maxlength="24" placeholder="Group name, e.g. Hyrox Sydney 2027" aria-label="Group name" style="margin-top:8px"><input id="ng-f" maxlength="40" placeholder="Training for, e.g. Hyrox in March" aria-label="Training for" style="margin-top:8px">
   <select id="ng-e" aria-label="Event" style="margin-top:8px"><option value="">Event (Forge groups, optional)</option>${Object.entries(EVENTS).map(([k,n])=>`<option value="${k}" ${(myEvent()||{}).ev===k?'selected':''}>${esc(n)}</option>`).join('')}</select>
   <select id="ng-g" aria-label="Main goal" style="margin-top:8px"><option value="">Main goal (helps people find it)</option>${GOALS.map(g=>`<option>${esc(g)}</option>`).join('')}</select>
   <label class="small muted" for="ng-b" style="display:block;margin-top:10px">Band (optional): link your groups across zones so people can team up in more than one</label><select id="ng-b"><option value="">No band</option>${Object.entries(myB).map(([b,n])=>`<option value="${esc(b)}">${esc(n)}</option>`).join('')}<option value="+">New band…</option></select><input id="ng-bn" maxlength="24" placeholder="Band name, e.g. Night Watch" aria-label="Band name" style="margin-top:8px" hidden>
   <p style="margin:12px 0 0"><button class="btn" data-gnew="1">Start it</button></p>`:'<p class="small muted">You already have a group in every zone you run. Leave one to start another.</p>'}</div>`}
- if(CHAT&&CHAT.startsWith('#b:')){const b=CHAT.slice(3),A=allGroups(),gs=Object.values(A).filter(a=>a.meta.b===b).sort((x,y)=>ZK.indexOf(x.z)-ZK.indexOf(y.z));if(!gs.length)return `<div class="card" style="margin-top:14px"><button class="linkb" data-chat="">← Back</button><p class="muted">This band has no groups any more.</p></div>`;
+ if(CHAT&&CHAT.startsWith('#b:')){const b=CHAT.slice(3),A=allGroups(),gs=Object.values(A).filter(a=>a.meta.b===b).sort((x,y)=>ZK.indexOf(x.z)-ZK.indexOf(y.z));if(!gs.length)return `<div class="card" style="margin-top:14px"><button class="linkb back" data-chat="">‹ Back</button><p class="muted">This band has no groups any more.</p></div>`;
   const U={};gs.forEach(a=>a.m.forEach(p=>U[p.uid||'me']=1));const xp=gs.reduce((t,a)=>t+gStats(a).got,0),bn=gs[0].meta.bn;
-  return `<div class="card" style="margin-top:14px"><button class="linkb" data-chat="">← Back</button><div class="small muted" style="margin-top:6px">Band</div><h3 style="font-size:23px">${esc(bn)}</h3><p class="small muted" style="margin:2px 0 0">${gs.length} group${gs.length>1?'s':''} across ${new Set(gs.map(a=>a.z)).size} zone${gs.length>1?'s':''} · ${Object.keys(U).length} people · ${xp.toLocaleString()} XP this week together</p>
+  return `<div class="card" style="margin-top:14px"><button class="linkb back" data-chat="">‹ Back</button><div class="small muted" style="margin-top:6px">Band</div><h3 style="font-size:23px">${esc(bn)}</h3><p class="small muted" style="margin:2px 0 0">${gs.length} group${gs.length>1?'s':''} across ${new Set(gs.map(a=>a.z)).size} zone${gs.length>1?'s':''} · ${Object.keys(U).length} people · ${xp.toLocaleString()} XP this week together</p>
   ${gs.map(a=>{const mine=(G.grps||{})[a.z],inIt=mine&&mine.k===a.k;return gRow({...a,why:''},{},DEMO?'':inIt?`<button class="btn g s" data-chat="#g:${esc(a.k)}">Open</button>`:mine?'<span class="small muted">You have a group here</span>':on(a.z)?`<button class="btn s" data-gjoin="${esc(a.k)}">Join</button>`:'<span class="small muted">Zone off</span>')}).join('')}</div>`}
- if(CHAT&&CHAT.startsWith('#g:')){const k=CHAT.slice(3),A=allGroups(),a=A[k];if(!a)return `<div class="card" style="margin-top:14px"><button class="linkb" data-chat="">← Back</button><p class="muted">This group has no members any more.</p></div>`;
+ if(CHAT&&CHAT.startsWith('#g:')){const k=CHAT.slice(3),A=allGroups(),a=A[k];if(!a)return `<div class="card" style="margin-top:14px"><button class="linkb back" data-chat="">‹ Back</button><p class="muted">This group has no members any more.</p></div>`;
   const z=a.z,m=a.meta,inIt=((G.grps||{})[z]||{}).k===k,st=gStats(a),L=gWall(k);if(inIt&&!DEMO){G.gwRead={...(typeof G.gwRead==='object'&&G.gwRead||{}),[k]:Date.now()};saveG()}
   const w=wkStart(today()),nodsWk=(G.nodLog||[]).filter(x=>wkStart(x.d)===w).length,gaveWk=(G.giftLog||[]).some(x=>wkStart(x.d)===w),myNod=u=>(G.nodsOut||{})[u];
   const ms=[...a.m].sort((x,y)=>memZ(y,z)-memZ(x,z)),sib=bandSibs(A,a),own=m.o===ME,myB={};Object.values(A).forEach(x=>{if(x.meta.o===ME&&x.meta.b)myB[x.meta.b]=x.meta.bn});
-  return `<div class="card" style="margin-top:14px;border-top:3px solid var(--${z})"><button class="linkb" data-chat="">← Back</button><div class="small" style="color:var(--${z});margin-top:6px">${esc(Z[z].n)} group</div><h3 style="font-size:21px">${esc(m.n)}</h3>${m.f||evOfGroup(m)?`<p class="small" style="margin:2px 0 0"><span class="muted">Training for:</span> ${esc(m.f||EVENTS[evOfGroup(m)])}${m.f&&m.ev&&EVENTS[m.ev]?' · '+esc(EVENTS[m.ev]):''}</p>`:''}
-  ${m.bn?`<p class="small" style="margin:6px 0 0"><span class="muted">Band:</span> <button class="linkb" data-chat="#b:${esc(m.b)}">${esc(m.bn)}</button>${sib.length?` · also ${sib.map(x=>`<button class="linkb" data-chat="#g:${esc(x.k)}">${esc(Z[x.z].n.replace('The ',''))}: ${esc(x.meta.n)}</button>`).join(', ')}`:''}</p>`:''}
-  ${own&&!DEMO?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><select id="gb-sel" aria-label="Band" style="flex:1;min-width:140px"><option value="">No band</option>${Object.entries(myB).map(([b,n])=>`<option value="${esc(b)}" ${m.b===b?'selected':''}>${esc(n)}</option>`).join('')}<option value="+">New band…</option></select><input id="gb-new" maxlength="24" placeholder="Band name" hidden style="flex:1;min-width:140px"><button class="btn g s" data-gband="${esc(z)}">Save band</button></div><p class="small muted" style="margin:4px 0 0">You started this group, so you choose its band.</p>`:''}
-  <div class="hp" style="margin-top:12px"><i style="width:${Math.min(100,st.got/st.tg*100)}%;background:var(--${z})"></i></div><div class="hpl"><span>${esc(Z[z].a)} XP this week · ${st.act} active</span><span>${st.got.toLocaleString()} of ${st.tg.toLocaleString()}</span></div>
-  <p class="small muted" style="margin:4px 0 0">Only ${esc(Z[z].n.replace('The ',''))} XP counts here. Hit the target together for +${GWIN} XP each.</p>
-  ${ms.slice(0,20).map(p=>{const q=isMe(p)?0:quietDays(p),dn=!isMe(p)&&q>=2&&q<=14;return `<div class="crewm"><div><b>${esc(p.tag)}</b>${bdg(p)}${isMe(p)?' <span class="small muted">(you)</span>':''}${p.uid===m.o?' <span class="small muted">· founder</span>':''}<div class="st ${dn?'down':''}">${memZ(p,z).toLocaleString()} XP this week${dn?` · ${hy('Quiet','Man down: quiet')} ${q} days`:!isMe(p)&&q===0?' · active today':''}</div></div>
-  <div style="display:flex;gap:6px">${dn&&inIt&&!DEMO?(myNod(p.uid)&&myNod(p.uid)>=p.la?'<span class="small muted">Nod sent</span>':`<button class="btn s" data-nod="${esc(p.uid)}" ${nodsWk>=3?'disabled title="3 nods a week"':''}>Send a nod</button>`)+(!gaveWk&&S.shields>0?`<button class="btn g s" data-gift="${esc(p.uid)}">Give a shield</button>`:''):''}</div></div>`}).join('')}
-  ${inIt?`<h3 style="font-size:16px;margin-top:16px">Chat</h3><div class="thread">${L.length?L.map(x=>`<div class="bub ${x.me?'me':''}">${x.me?'':`<b style="font-size:12px;color:var(--brass)">${esc(x.tag)}</b><br>`}${esc(x.t)}<small>${ago2(x.at||Date.now())} ago</small></div>`).join(''):'<p class="small muted">Nothing yet. Say what you\'re working on this week.</p>'}</div>
-  ${DEMO?'':`<div class="cmf"><input class="cmi" id="msgin" maxlength="300" placeholder="Message ${esc(m.n)}" aria-label="Message the group"><button class="btn s" data-gsend="${esc(k)}">Send</button></div>
-  <p class="small muted" style="margin:10px 0 0">A nod is +15 XP for you, and +10 each if they're back within a day. Everyone in the group sees the chat, and like all messages here it sits in the hub's shared data. <button class="linkb" data-gleave="${esc(z)}">Leave group</button></p>`}`:DEMO?'':`<p style="margin:14px 0 0"><button class="btn" data-gjoin="${esc(k)}">Join</button></p>`}</div>`}
+  const pct=Math.min(100,st.got/st.tg*100),zn=Z[z].n.replace('The ','');
+  return `<div class="card" style="margin-top:4px;--c:var(--${z})"><button class="linkb back" data-chat="">‹ Back</button>
+  <div class="ghead"><span class="gico" aria-hidden="true">${esc(String(m.n||'?').slice(0,1).toUpperCase())}</span><div style="min-width:0"><span class="zt">${esc(zn)} group</span><h3>${esc(m.n)}</h3></div></div>
+  <div class="gmeta"><span>${a.m.length} of ${GMAX} members</span>${m.f||evOfGroup(m)?`<span>Training for ${esc(m.f||EVENTS[evOfGroup(m)])}${m.f&&m.ev&&EVENTS[m.ev]?' · '+esc(EVENTS[m.ev]):''}</span>`:''}${m.bn?`<button class="linkb" data-chat="#b:${esc(m.b)}">Band: ${esc(m.bn)} ›</button>`:''}${sib.map(x=>`<button class="linkb" data-chat="#g:${esc(x.k)}">${esc(Z[x.z].n.replace('The ',''))}: ${esc(x.meta.n)} ›</button>`).join('')}</div>
+  ${own&&!DEMO?`<div class="gband"><select id="gb-sel" aria-label="Band"><option value="">No band</option>${Object.entries(myB).map(([b,n])=>`<option value="${esc(b)}" ${m.b===b?'selected':''}>Band: ${esc(n)}</option>`).join('')}<option value="+">New band…</option></select><input id="gb-new" maxlength="24" placeholder="Band name" hidden><button class="btn g s" data-gband="${esc(z)}">Save</button>${ib('gband','About bands')}</div>${ibp('gband','<p>You started this group, so you choose its band. A band links your groups across zones so people can team up in more than one.</p>')}`:''}
+  <div class="gprog"><div class="top2"><b>${st.got.toLocaleString()} <small>of ${st.tg.toLocaleString()} XP</small></b><span class="small muted">${st.act} active${ib('gtgt','About the group target')}</span></div><div class="gbar"><i style="width:${pct}%;background:var(--${z})"></i></div>${ibp('gtgt',`<p>Only ${esc(zn)} XP counts here. Hit the target together this week for +${GWIN} XP each.</p>`)}</div>
+  <h3 class="sech2" style="margin-top:20px">Members</h3><div class="mlist">
+  ${ms.slice(0,20).map(p=>{const q=isMe(p)?0:quietDays(p),dn=!isMe(p)&&q>=2&&q<=14;return `<div class="crewm">${avr(p.tag,p.lv,z,'sm')}<div class="mm"><b>${esc(p.tag)}</b>${bdg(p)}${isMe(p)?' <span class="small muted">(you)</span>':''}${p.uid===m.o?' <span class="small muted">· founder</span>':''}<div class="st ${dn?'down':''}">${memZ(p,z).toLocaleString()} XP this week${dn?` · ${hy('Quiet','Man down: quiet')} ${q} days`:!isMe(p)&&q===0?' · active today':''}</div></div>
+  <div class="ma">${dn&&inIt&&!DEMO?(myNod(p.uid)&&myNod(p.uid)>=p.la?'<span class="small muted">Nod sent</span>':`<button class="btn s" data-nod="${esc(p.uid)}" ${nodsWk>=3?'disabled title="3 nods a week"':''}>Nod</button>`)+(!gaveWk&&S.shields>0?`<button class="btn g s" data-gift="${esc(p.uid)}">Shield</button>`:''):''}</div></div>`}).join('')}</div>
+  ${inIt?`<div class="sech"><h3>Chat</h3>${DEMO?'':ib('gchat','About nods and the chat')}</div>${DEMO?'':ibp('gchat','<p>A nod is +15 XP for you, and +10 each if they\'re back within a day.</p><p>Everyone in the group sees the chat, and like all messages here it sits in the hub\'s shared data.</p>')}<div class="thread">${L.length?L.map(x=>`<div class="bub ${x.me?'me':''}">${x.me?'':`<b>${esc(x.tag)}</b>`}${esc(x.t)}<small>${ago2(x.at||Date.now())} ago</small></div>`).join(''):'<p class="small muted">Nothing yet. Say what you\'re working on this week.</p>'}</div>
+  ${DEMO?'':`<div class="chatin"><input class="cmi" id="msgin" maxlength="300" placeholder="Message ${esc(m.n)}" aria-label="Message the group"><button class="btn s" data-gsend="${esc(k)}">Send</button></div>
+  <div class="gfoot"><button class="btn dg" data-gleave="${esc(z)}">Leave group</button></div>`}`:DEMO?'':`<p style="margin:16px 0 0"><button class="btn" data-gjoin="${esc(k)}" style="width:100%">Join ${esc(m.n)}</button></p>`}</div>`}
  if(CHAT&&!DEMO&&!mutual(CHAT)){const P=PEEPS()[CHAT]||{tag:(MSGS[CHAT]||{}).tag},m=matchOf(P)||{sg:[],why:[]},sent=MYQ[CHAT],inc=reqIn(CHAT);
   const ice=[...promptOpeners(P.pf).slice(0,1),...m.sg.map(g=>ICE[g]).filter(Boolean),'What are you working on this month?','Want to keep each other honest this week?'].slice(0,3);
-  return `<div class="card" style="margin-top:14px"><button class="linkb" data-chat="">← Back</button><h3 style="font-size:20px;margin-top:6px">${esc(P.tag||'Someone')}</h3>${m.why.length?`<div class="why" style="color:var(--brass);font-size:13px">${esc(m.why.join(' · '))}</div>`:''}${P.pf&&P.pf.bio?`<p class="small muted" style="margin:4px 0 0">${esc(P.pf.bio)}</p>`:''}${promptsHTML(P.pf)}
+  return `<div class="card" style="margin-top:14px"><button class="linkb back" data-chat="">‹ Back</button><h3 style="font-size:20px;margin-top:6px">${esc(P.tag||'Someone')}</h3>${m.why.length?`<div class="why" style="color:var(--brass);font-size:13px">${esc(m.why.join(' · '))}</div>`:''}${P.pf&&P.pf.bio?`<p class="small muted" style="margin:4px 0 0">${esc(P.pf.bio)}</p>`:''}${promptsHTML(P.pf)}
   ${inc?`<p style="margin:12px 0 4px">${esc(P.tag||'They')} wants to connect${inc.t?`: <i>“${esc(inc.t)}”</i>`:'.'}</p><p>${inc.gk?`<button class="btn" data-accept="${esc(CHAT)}" data-gjoin2="${esc(inc.gk)}">Connect and join ${esc(inc.crew||'the group')}</button> `:''}<button class="btn${inc.gk?' g':''}" data-accept="${esc(CHAT)}">Connect</button> <button class="btn g" data-ignore="${esc(CHAT)}">Not now</button></p>`
   :sent?`<p class="small muted" style="margin:12px 0 0">Request sent${sent.t?` with “${esc(sent.t)}”`:''}. Messages open once ${esc(P.tag||'they')} connects back.</p>`
   :`<p class="small muted" style="margin:12px 0 4px">Pick an opener. They'll see it with your request, and messages open once they connect back.</p><div class="ice">${ice.map(t=>`<button data-req="${esc(CHAT)}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`}
   <p class="small muted" style="margin:10px 0 0"><button class="linkb" data-block="${esc(CHAT)}">Block</button> · <button class="linkb" data-report="${esc(CHAT)}">Report</button></p></div>`}
  if(CHAT){const P=PEEPS()[CHAT]||{},L=DEMO?[]:convo(CHAT),m=matchOf(P)||{sg:[]};if(!DEMO){G.readAt={...(G.readAt||{}),[CHAT]:Date.now()};saveG()}
   const ice=[...promptOpeners(P.pf).slice(0,1),...m.sg.map(g=>ICE[g]).filter(Boolean),'What are you working on this month?','Want to keep each other honest this week? Same target, check in Sunday.'].slice(0,3);
-  return `<div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><button class="linkb" data-chat="">← Back</button><span class="small muted">Level ${esc(P.lv||1)}${P.pf&&P.pf.st?' · '+esc(P.pf.st):''}</span></div>
+  return `<div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><button class="linkb back" data-chat="">‹ Back</button><span class="small muted">Level ${esc(P.lv||1)}${P.pf&&P.pf.st?' · '+esc(P.pf.st):''}</span></div>
   <h3 style="font-size:20px;margin-top:6px">${esc(P.tag||'Someone')}</h3>${P.pf&&P.pf.bio?`<p class="small muted" style="margin:2px 0 0">${esc(P.pf.bio)}</p>`:''}${promptsHTML(P.pf)}${ciHTML(CHAT)}
   <div class="thread">${L.map(x=>`<div class="bub ${x.me?'me':''}">${esc(x.t)}<small>${ago2(+x.at||Date.now())} ago</small></div>`).join('')}</div>
   ${L.length?'':`<p class="small muted" style="margin:0">Start with something you've both got going on:</p><div class="ice">${ice.map(t=>`<button data-ice="${esc(t)}">${esc(t)}</button>`).join('')}</div>`}
@@ -1623,11 +1879,11 @@ function peopleHTML(live,mode){mode=mode||'people';
   <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px"><input type="checkbox" id="pf-18" style="width:20px;min-height:20px" ${pf.adult?'checked':''}> I'm 18 or older</label>
   <p style="margin:10px 0 0"><button class="btn" data-pfsave="1">Show me people like me</button></p><p class="small muted" style="margin:6px 0 0">18+ only. This is for training partners and mates, not dating.</p></div>`;
  const T=threads(),SG=pf.open||DEMO?suggestions():[],PI=pendingIn(),MU=mutuals(),A=allGroups(),CR=groupsFor(),MG=myGroups();
- const GFOR=''+(CR.length||!DEMO?`<h3 style="font-size:18px;margin-top:20px">Groups for you</h3><p class="small muted" style="margin:0">One group per zone, up to 20 people training for the same thing. Your ${esc(ZON().filter(z=>pr(z)==='focus').map(z=>Z[z].n.replace('The ','')).join(' and ')||'main')} zone comes first. ${DEMO?'':'<button class="linkb" data-chat="#new">Start your own</button>'}</p>${CR.length?CR.map(a=>gRow(a,A,DEMO?'':`<button class="btn s" data-gjoin="${esc(a.k)}">Join</button>`)).join(''):'<p class="small muted">No open groups for your zones yet. Start one and it shows here for others.</p>'}`:'');
- if(mode==='groups')return (MG.length?`<h3 style="font-size:18px;margin-top:20px">Your groups</h3>${MG.map(g=>{const un=gUnreadK(g.k);return `<button class="pcard" data-chat="#g:${esc(g.k)}" style="display:block;width:100%;text-align:left;background:none;color:var(--ink);border-left:3px solid var(--${g.z})"><span class="small" style="color:var(--${g.z})">${esc(Z[g.z].n.replace('The ',''))}</span> <b>${esc(g.n)}</b>${un?'<span class="dot">'+un+'</span>':''}<div class="small muted">${(A[g.k]||{m:[]}).m.length} members${g.bn?' · band: '+esc(g.bn):''}</div></button>`}).join('')}`:'')+GFOR;
- return prof+(MU.length?`<h3 style="font-size:18px;margin-top:20px">Check-ins</h3><p class="small muted" style="margin:0">Your Monday debrief goes to everyone you've connected with. Both in for the week: +15 XP.</p>${MU.map(u=>{const c=ciOf(u),P=PEEPS()[u]||{tag:(MSGS[u]||{}).tag};return `<button class="pcard" data-chat="${esc(u)}" style="display:block;width:100%;text-align:left;background:none;color:var(--ink)"><b>${esc(P.tag||'Someone')}</b> <span class="small ${c?'':'muted'}">${c?'✓ checked in':'not in yet'}</span>${c?`<div class="small muted">This week: ${esc(c.next)}</div>`:''}</button>`}).join('')}`:'')
-+(PI.length?`<h3 style="font-size:18px;margin-top:20px">Want to connect</h3>${PI.map(x=>`<button class="pcard" data-chat="${esc(x.u)}" style="display:block;width:100%;text-align:left;background:none;color:var(--ink)"><b>${esc(x.tag||'Someone')}</b><span class="dot">new</span>${x.t?`<div class="small muted">“${esc(x.t)}”</div>`:''}</button>`).join('')}`:'')+(T.length?`<h3 style="font-size:18px;margin-top:20px">Messages</h3>${T.map(t=>{const P=PEEPS()[t.u]||{},last=convo(t.u).slice(-1)[0]||{};return `<button class="pcard" data-chat="${esc(t.u)}" style="display:block;width:100%;text-align:left;background:none;color:var(--ink)"><b>${esc(P.tag||(MSGS[t.u]||{}).tag||'Someone')}</b>${t.unread?'<span class="dot">new</span>':''}<div class="small muted">${last.me?'You: ':''}${esc(String(last.t||'').slice(0,70))}</div></button>`}).join('')}`:'')
- +(pf.open||DEMO?`<h3 style="font-size:18px;margin-top:20px">Suggested for you</h3><p class="small muted" style="margin:0">Three a day, people active this week, matched on goals, level, state and age.</p>${SG.length?SG.map(({p,m},i)=>`<div class="pcard"${i===0?' style="border-color:var(--brass)"':''}><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div>${i===0?'<div class="small" style="color:var(--brass)">Best match today</div>':''}<b>${esc(p.tag)}</b>${bdg(p)} <span class="small muted">Level ${esc(p.lv||1)}${p.pf.ag?' · '+esc(p.pf.ag):''}</span><div class="why">${esc(m.why.join(' · ')||'Active lately')}</div>${p.pf.bio?`<div class="small muted" style="margin-top:4px">${esc(p.pf.bio)}</div>`:''}${promptsHTML(p.pf)}</div><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><button class="btn s" data-chat="${esc(p.uid)}">Say g'day</button>${(()=>{if(DEMO)return '';const g=myGroups().find(g=>!(p.grps||{})[g.z]);return g?`<button class="btn g s" data-req="${esc(p.uid)}" data-gk="${esc(g.k)}" data-crew="${esc(g.n)}" data-t="${esc('Want to join our '+Z[g.z].n.replace('The ','')+' group, '+g.n+'?')}">Invite to ${esc(g.n)}</button>`:''})()}</div></div></div>`).join(''):'<p class="small muted">No one else has a profile up yet. As friends set theirs up, the closest matches show here.</p>'}`:'');
+ const GFOR=''+(CR.length||!DEMO?`<div class="sech"><h3>Groups for you${ib('gfor','About groups')}</h3>${DEMO?'':'<button class="linkb" data-chat="#new">+ Start one</button>'}</div>${ibp('gfor',`<p>One group per zone, up to 20 people training for the same thing. Your ${esc(ZON().filter(z=>pr(z)==='focus').map(z=>Z[z].n.replace('The ','')).join(' and ')||'main')} zone comes first.</p>`)}${CR.length?CR.map(a=>gRow(a,A,DEMO?'':`<button class="btn s" data-gjoin="${esc(a.k)}">Join</button>`)).join(''):'<p class="small muted">No open groups for your zones yet. Start one and it shows here for others.</p>'}`:'');
+ if(mode==='groups')return (MG.length?`<h3 class="sech2" style="margin-top:20px">Your groups</h3>${MG.map(g=>{const un=gUnreadK(g.k),a=A[g.k]||{m:[],z:g.z,k:g.k,meta:g},st=gStats(a);return `<button class="prow" data-chat="#g:${esc(g.k)}" style="--c:var(--${g.z})"><span class="gico" style="width:44px;height:44px;border-radius:14px;font-size:18px" aria-hidden="true">${esc(String(g.n||'?').slice(0,1).toUpperCase())}</span><span class="pm"><span class="zt">${esc(Z[g.z].n.replace('The ',''))}</span><b style="display:block">${esc(g.n)}${un?'<span class="dot">'+un+'</span>':''}</b><span class="gbar" style="display:block;height:5px;margin-top:6px"><i style="width:${Math.min(100,st.got/st.tg*100)}%;background:var(--c)"></i></span><span class="small">${a.m.length} members · ${st.got.toLocaleString()} of ${st.tg.toLocaleString()} XP${g.bn?' · '+esc(g.bn):''}</span></span><span class="chev" aria-hidden="true">›</span></button>`}).join('')}`:'')+GFOR;
+ return prof+(MU.length?`<div class="sech"><h3>Check-ins${ib('ci','About check-ins')}</h3></div>${ibp('ci','<p>Your Monday debrief goes to everyone you\'ve connected with. Both in for the week: +15 XP.</p>')}${MU.map(u=>{const c=ciOf(u),P=PEEPS()[u]||{tag:(MSGS[u]||{}).tag};return `<button class="prow" data-chat="${esc(u)}">${avr(P.tag,P.lv)}<span class="pm"><b>${esc(P.tag||'Someone')}</b> <span class="small" style="display:inline;color:${c?'var(--lab)':'var(--soft)'}">${c?'✓ checked in':'not in yet'}</span>${c?`<span class="small">This week: ${esc(c.next)}</span>`:''}</span><span class="chev" aria-hidden="true">›</span></button>`}).join('')}`:'')
++(PI.length?`<h3 class="sech2">Want to connect</h3>${PI.map(x=>`<button class="prow" data-chat="${esc(x.u)}">${avr(x.tag,(PEEPS()[x.u]||{}).lv)}<span class="pm"><b>${esc(x.tag||'Someone')}</b><span class="dot">new</span>${x.t?`<span class="small">“${esc(x.t)}”</span>`:''}</span><span class="chev" aria-hidden="true">›</span></button>`).join('')}`:'')+(T.length?`<h3 class="sech2">Messages</h3>${T.map(t=>{const P=PEEPS()[t.u]||{},last=convo(t.u).slice(-1)[0]||{},nm=P.tag||(MSGS[t.u]||{}).tag||'Someone';return `<button class="prow" data-chat="${esc(t.u)}">${avr(nm,P.lv)}<span class="pm"><b>${esc(nm)}</b>${t.unread?'<span class="dot">new</span>':''}<span class="small">${last.me?'You: ':''}${esc(String(last.t||'').slice(0,70))}</span></span><span class="chev" aria-hidden="true">›</span></button>`}).join('')}`:'')
+ +(pf.open||DEMO?`<div class="sech"><h3>Suggested for you${ib('sug','How suggestions work')}</h3></div>${ibp('sug','<p>Three a day, people active this week, matched on goals, level, state and age.</p>')}${SG.length?SG.map(({p,m},i)=>`<div class="pcard"${i===0?' style="border-color:color-mix(in srgb,var(--brass) 60%,transparent)"':''}><div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">${avr(p.tag,p.lv,'','lg')}<div style="flex:1;min-width:0">${i===0?'<div class="zt" style="--c:var(--brass);display:flex;margin-bottom:2px">Best match today</div>':''}<b>${esc(p.tag)}</b>${bdg(p)} <span class="small muted">Level ${esc(p.lv||1)}${p.pf.ag?' · '+esc(p.pf.ag):''}</span><div class="why">${esc(m.why.join(' · ')||'Active lately')}</div>${p.pf.bio?`<div class="small muted" style="margin-top:4px">${esc(p.pf.bio)}</div>`:''}${promptsHTML(p.pf)}</div><div class="sgb"><button class="btn s" data-chat="${esc(p.uid)}">Say g'day</button>${(()=>{if(DEMO)return '';const g=myGroups().find(g=>!(p.grps||{})[g.z]);return g?`<button class="btn g s" data-req="${esc(p.uid)}" data-gk="${esc(g.k)}" data-crew="${esc(g.n)}" data-t="${esc('Want to join our '+Z[g.z].n.replace('The ','')+' group, '+g.n+'?')}">Invite to ${esc(g.n)}</button>`:''})()}</div></div></div>`).join(''):'<p class="small muted">No one else has a profile up yet. As friends set theirs up, the closest matches show here.</p>'}`:'');
 }
 $('soctabs').addEventListener('click',e=>{const b=e.target.closest('[data-soc]');if(!b)return;const k=b.dataset.soc;CHAT='';WF=k==='feed'?'foryou':k;renderWire();if(k==='rivals'||k==='groups')rivals();$('v-wire').scrollTo({top:0})});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!b.closest('#wire'))return;
@@ -1740,6 +1996,13 @@ function rankBadge(lv){lv=+lv||1;const i=RANKS.filter(r=>lv>=r[0]).length-1,m=ME
 function trophy(tr,big){tr=+tr||0;const i=leagueI(tr),c=LCOL[i],n=LEAGUES[i][1],s=big?30:18;
  return `<span class="tro${big?' big':''}" title="${n} league · ${tr} trophies"><svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true">${i>=5?`<circle cx="12" cy="10" r="11" fill="${c}" opacity=".18"/>`:''}${i>=3?`<path d="M4 4c-2 3 0 7 4 8M20 4c2 3 0 7-4 8" fill="none" stroke="${c}" stroke-width="1.4" opacity=".8"/>`:''}<path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="${c}"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="${c}" stroke-width="1.6"/><path d="M10.5 13h3v3h2.5v3h-8v-3h2.5z" fill="${c}"/>${i>=4?`<path d="M12 4.6l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 6.7l2-.3z" fill="#fff" opacity=".85"/>`:''}${i>=6?`<path d="M8 1.6l1.6 1.3L12 1l2.4 1.9L16 1.6V3H8z" fill="#ffd27a"/>`:''}</svg>${big?`<b>${n}</b>`:''}</span>`}
 const pOf=uid=>uid===ME||uid==='me'?{lv:S.lv,sb:sgSnap()}:(PLAYERS[uid]||{});
+// avatar with a rank ring: the ring wears the rank's card metal
+function avr(tag,lv,z,cls){lv=+lv||1;const i=Math.max(0,RANKS.filter(r=>lv>=r[0]).length-1),m=METAL[Math.min(i,METAL.length-1)];return `<span class="avr${cls?' '+cls:''}" style="--rk:${m[1]};${z?`--c:var(--${z})`:''}" aria-hidden="true"><span class="av">${esc(String(tag||'?').slice(0,1).toUpperCase())}</span></span>`}
+// (i) buttons: explainers stay folded until asked for; open ones survive re-renders
+const IBO=new Set();
+const ib=(id,label)=>`<button type="button" class="ib" data-ib="${id}" aria-controls="ibp-${id}" aria-expanded="${IBO.has(id)}" aria-label="${esc(label||'More info')}">i</button>`;
+const ibp=(id,html)=>`<div class="infop" id="ibp-${id}"${IBO.has(id)?'':' hidden'}>${html}</div>`;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ib]');if(!b)return;e.stopPropagation();const id=b.dataset.ib,o=!IBO.has(id);o?IBO.add(id):IBO.delete(id);document.querySelectorAll(`[data-ib="${id}"]`).forEach(x=>x.setAttribute('aria-expanded',o));const pnl=document.getElementById('ibp-'+id);if(pnl)pnl.hidden=!o},true);
 function bdg(p){p=p||{};const tr=p.sb&&p.sb.tr||0;return `<span class="bdgs">${rankBadge(p.lv||1)}${tr>=LEAGUES[1][0]?trophy(tr):''}</span>`}
 function renderCard(){const el=$('mcard');if(!el)return;const L=S.lv,i=RANKS.filter(r=>L>=r[0]).length-1,m=METAL[i],nx=RANKS[i+1],tg=DEMO?'Your name':G.tag||'Your name',bn=DEMO||!G.born||G.born<'2020'?'':pd(G.born).toLocaleDateString('en-AU',{month:'short',year:'numeric'});
  same(el,`<div class="mc" style="--cm:${m[1]};--ci:${m[2]}"><div class="r1"><b>Main character</b><b>${m[0]}</b></div><div class="lv2">${L}<small>${rankOf(L)}</small></div>${(sb=>sb&&sb.tr>=0?`<div class="mcl">${trophy(sb.tr,1)}</div>`:'')(DEMO?null:sgSnap())}<div class="r3"><span class="nm">${esc(tg)}</span>${bn?`<small>Member since<br>${bn}</small>`:''}</div></div><div class="mcs" aria-hidden="true">${METAL.map((x,k)=>`<i class="${k<=i?'h':''}" style="background:${x[1]}"></i>`).join('')}</div><p class="mcn">${nx?`${METAL[i+1][0]} card at level ${nx[0]}. ${(cum(nx[0])-S.tot).toLocaleString()} XP to go.`:'The top card. There is nothing above this.'}</p>`)}
