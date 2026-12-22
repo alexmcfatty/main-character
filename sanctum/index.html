@@ -62,10 +62,11 @@ textarea{min-height:90px;resize:vertical;font-size:14px}
 </div>
 <div class="card">
 <div class="ring"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="48" fill="none" stroke="#20242b" stroke-width="4"/><circle id="arc" cx="55" cy="55" r="48" fill="none" stroke="var(--acc)" stroke-width="4" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg><div><b id="pct">0%</b><span class="muted small" id="cnt"></span></div></div>
+<div id="jrec" hidden style="margin-top:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(214,181,109,.07)"><b style="display:block">Recommended: journal most days</b><span class="small muted">Five minutes of gratitudes and a few lines clears your head and shows your progress. Add it as a practice? Totally optional.</span><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" type="button" data-jrec="add" style="min-height:38px">Add it</button><button class="btn g" type="button" data-jrec="no" style="min-height:38px">No thanks</button></div></div>
 <h3 style="margin-top:18px;font-size:20px">Three things I'm grateful for</h3>
 <div class="gr"><input id="g0" maxlength="80" placeholder="1." aria-label="Gratitude 1"><input id="g1" maxlength="80" placeholder="2." aria-label="Gratitude 2"><input id="g2" maxlength="80" placeholder="3." aria-label="Gratitude 3"></div>
-<h3 style="margin-top:16px;font-size:20px">One line for today</h3>
-<textarea id="jr" maxlength="400" placeholder="What did today teach you? What are you carrying into tomorrow?" style="margin-top:8px"></textarea>
+<h3 style="margin-top:16px;font-size:20px">Today's journal</h3>
+<div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><button class="btn g" type="button" id="pastephoto" style="min-height:38px">Paste from a photo of my journal</button><button class="btn g" type="button" id="pastehow" aria-label="How it works" style="min-height:38px;min-width:38px;padding:0 12px;font-style:italic">i</button></div><p class="small muted" id="pastehelp" hidden style="margin:8px 0 0;line-height:1.45">On iPhone: open the Camera (or the photo of your page), press and hold on the writing, tap <b>Copy</b>, then come back and tap Paste. Your iPhone reads handwriting on the phone itself; nothing is uploaded.</p><textarea id="jr" maxlength="6000" placeholder="What did today teach you? What are you carrying into tomorrow?" style="margin-top:8px"></textarea>
 <p class="small muted" style="margin:6px 0 0">Saved as you type. Writing all three gratitudes and a line counts as the Reflect practice.</p>
 </div>
 </div>
@@ -106,7 +107,9 @@ const isOn=(id,d)=>(S.done[d]||[]).includes(id);
 const streak=id=>{let n=0,i=isOn(id,td())?0:1,guard=0;while(guard++<400){const d=td(i),p=S.p.find(x=>x.id===id);if(p&&Array.isArray(p.w)&&p.w.length&&!p.w.includes(dow(d))){i++;continue}if(!isOn(id,d))break;n++;i++}return n};
 const reflectId=()=>(S.p.find(p=>/^reflect/i.test(p.n))||{}).id;
 function syncReflect(){const id=reflectId();if(!id)return;const d=td(),g=S.g[d]||[],ok=g.filter(x=>x&&x.trim()).length===3&&(S.j[d]||'').trim().length>0,a=S.done[d]=S.done[d]||[],i=a.indexOf(id);if(ok&&i<0)a.push(id);if(!ok&&i>-1)a.splice(i,1)}
-function render(){
+// journaling is recommended once, never forced: hidden after Add or No thanks, and while the person has no practices yet
+function jrecShow(){const el=$('jrec');if(!el)return;const has=(S.p||[]).some(p=>/reflect|journal/i.test(p.n||''));el.hidden=!!(S.sample||!(S.p||[]).length||has||S.noJ)}
+function render(){setTimeout(jrecShow,0);
  const d=td(),D=due(d);
  $('date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
  const faith=S.p.some(p=>/pray|prayer|scripture|bible|quran|qur'an|rosary|church|mass|mosque|temple|god|psalm|devotion|worship|salah|salat/i.test(p.n+' '+(p.s||'')));
@@ -129,6 +132,12 @@ $('newp').addEventListener('keydown',e=>{if(e.key==='Enter')$('addp').click()});
 $('edit').addEventListener('click',()=>{const on=$('left').classList.toggle('editing');$('edit').textContent=on?'Done':'Edit list'});
 // writing: save once typing pauses (or the field loses focus), not on every key, so the hub isn't re-scoring half a word
 let wT=0;const writeSave=()=>{clearTimeout(wT);fresh();clearSample();const d=td();S.g[d]=['g0','g1','g2'].map(x=>$(x).value);S.j[d]=$('jr').value;syncReflect();save();render()};
+// paste text copied from a photo (iPhone Live Text): tidy line breaks, then save like typing would
+const tidy=t=>String(t||'').replace(/\r/g,'').replace(/[^\S\n]+/g,' ').replace(/([^.!?:;\n])\n(?!\n)/g,'$1 ').replace(/\n{3,}/g,'\n\n').replace(/[\u0000-\u0008\u000b-\u001f]/g,'').trim();
+$('jrec').addEventListener('click',e=>{const b=e.target.closest('[data-jrec]');if(!b)return;if(b.dataset.jrec==='add'){S.p.push({id:'p'+Date.now().toString(36),n:'Reflect',s:'Gratitudes and a few lines, written below'})}else S.noJ=1;save();render()});
+$('pastehow').addEventListener('click',()=>{$('pastehelp').hidden=!$('pastehelp').hidden});
+$('pastephoto').addEventListener('click',async()=>{const j=$('jr');let t='';try{t=await navigator.clipboard.readText()}catch(e){}
+ if(!t){$('pastehelp').hidden=false;j.focus();return}const add=tidy(t);j.value=(j.value.trim()?j.value.trim()+'\n\n':'')+add;j.dispatchEvent(new Event('input',{bubbles:true}));j.dispatchEvent(new Event('change',{bubbles:true}))});
 ['g0','g1','g2','jr'].forEach(id=>{$(id).addEventListener('input',()=>{clearTimeout(wT);wT=setTimeout(writeSave,800)});$(id).addEventListener('change',writeSave)});
 addEventListener('pagehide',()=>{if(wT)writeSave()});
 // ---------- import from Claude ----------

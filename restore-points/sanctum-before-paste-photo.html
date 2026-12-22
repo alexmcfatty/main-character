@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sanctum</title>
+<meta name="claude:search" content="A daily practice tracker for faith and the mind: prayer, scripture or wisdom reading, stillness, gratitude, journaling and learning. Tick practices, write a journal line and three gratitudes, see streaks and a four-week grid, and import your own practices from Claude. Dark, quiet design with a muted mauve accent, like a candlelit notebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0b0d;--s1:#121418;--s2:#181b20;--line:#262a31;--ink:#e8e6e1;--soft:#8b919a;--dim:#5f656e;--acc:#b07aa1}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,48px)}h2{font-size:26px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,textarea{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
+textarea{min-height:90px;resize:vertical;font-size:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(16px,4vw) 60px}
+.muted{color:var(--soft)}.small{font-size:13px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-top:18px}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.pr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pr:first-child{border-top:0}
+.ck{width:44px;height:44px;border:1px solid var(--acc);border-radius:4px;background:none;color:#0a0b0d;font:600 20px "Barlow Condensed",sans-serif}
+.ck[aria-pressed=true]{background:var(--acc)}
+.pr b{display:block}.pr small{color:var(--soft)}
+.st{text-align:right;font:600 20px "Barlow Condensed",sans-serif}.st small{display:block;font:400 12px Inter,sans-serif;color:var(--soft)}
+.del{display:none;width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:4px}
+.editing .del{display:inline-block}
+.btn{background:var(--acc);color:#0a0b0d;border:0;border-radius:4px;padding:10px 16px;min-height:44px;font-weight:600}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.s{min-height:36px;padding:6px 12px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row input{flex:1 1 200px;width:auto}
+.ring{display:flex;align-items:center;gap:16px}
+.ring svg{width:110px;height:110px;transform:rotate(-90deg);flex:none}
+.ring b{font:600 46px "Barlow Condensed",sans-serif;display:block;line-height:1}
+.gr{display:grid;gap:6px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:3px}
+.grid i{aspect-ratio:1;border-radius:2px;background:#20242b}.grid i.on{background:var(--acc)}.grid i.t{outline:1px solid var(--ink);outline-offset:1px}
+.gl{display:grid;grid-template-columns:minmax(100px,170px) minmax(0,1fr);gap:10px;align-items:center;font-size:13px}
+.imp{margin-top:18px}
+.prompt{font-size:13px;color:var(--soft);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px;max-height:180px;overflow:auto;white-space:pre-wrap}
+.err{color:#e6a49c;font-size:13px}.ok{color:#7fae8f;font-size:13px}
+.pv{background:var(--s2);border-radius:4px;padding:10px 12px;margin-top:8px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>The Sanctum</h1>
+<p class="muted" id="intro" style="margin:6px 0 0;max-width:62ch">The mind, and faith if it's yours. Small daily practices that keep you grounded: stillness, reading, gratitude, reflection, learning, and prayer if you pray.</p>
+<p class="small muted" id="samp"></p>
+<div class="top">
+<div class="card" id="left">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2>Today's practices</h2><span class="small muted" id="date"></span></div>
+<div id="list" style="margin-top:8px"></div>
+<div class="row"><input id="newp" maxlength="50" placeholder="Add a practice, e.g. Read 20 pages" aria-label="New practice"><button class="btn" id="addp">Add</button><button class="btn g" id="edit">Edit list</button><button class="btn g" id="impbtn">Import from Claude</button></div>
+</div>
+<div class="card">
+<div class="ring"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="48" fill="none" stroke="#20242b" stroke-width="4"/><circle id="arc" cx="55" cy="55" r="48" fill="none" stroke="var(--acc)" stroke-width="4" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg><div><b id="pct">0%</b><span class="muted small" id="cnt"></span></div></div>
+<h3 style="margin-top:18px;font-size:20px">Three things I'm grateful for</h3>
+<div class="gr"><input id="g0" maxlength="80" placeholder="1." aria-label="Gratitude 1"><input id="g1" maxlength="80" placeholder="2." aria-label="Gratitude 2"><input id="g2" maxlength="80" placeholder="3." aria-label="Gratitude 3"></div>
+<h3 style="margin-top:16px;font-size:20px">One line for today</h3>
+<textarea id="jr" maxlength="400" placeholder="What did today teach you? What are you carrying into tomorrow?" style="margin-top:8px"></textarea>
+<p class="small muted" style="margin:6px 0 0">Saved as you type. Writing all three gratitudes and a line counts as the Reflect practice.</p>
+</div>
+</div>
+<div class="card" style="margin-top:20px"><h2>Four weeks</h2><p class="small muted" style="margin:4px 0 12px">Each square is a day, today on the right.</p><div id="weeks" style="display:grid;gap:6px"></div></div>
+<div class="card imp" id="imp" hidden>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Import from Claude</h2><button class="btn g s" id="impclose">Close</button></div>
+<p class="muted">Tell Claude about your faith, your routine or what you want to grow in. It writes your practices: a name, a short note, and optionally which days. Paste its reply here.</p>
+<p><b>1. Copy this prompt into Claude, then add your details after it</b></p>
+<div class="prompt" id="prompt"></div><div class="row"><button class="btn s" id="copy">Copy prompt</button></div>
+<p style="margin-top:14px"><b>2. Paste Claude's reply</b></p>
+<textarea id="paste" placeholder='{"app":"sanctum","v":1,"practices":[ ... ]}'></textarea>
+<div class="row"><button class="btn g s" id="check">Check</button><button class="btn s" id="apply" disabled>Replace my practices</button><button class="btn g s" id="undo" hidden>Undo</button></div>
+<div id="imsg"></div>
+</div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const td=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dow=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c).getDay()};
+// Two starter sets: belief is welcome, never required. Both pay the same XP (the hub scores the share of your own list done).
+const MIND=[['Stillness','10 minutes, no phone, no noise'],['Read','20 pages of a book that makes you think'],['Reflect','Three gratitudes and one line, written below'],['Learn something','20 minutes of a course, lecture or skill'],['Phone-free first hour','No scrolling until you are up and going']];
+const DEF=[['Pray','Start or end the day talking to God'],['Read scripture or wisdom','A chapter, a psalm or a few pages'],['Stillness','10 minutes, no phone, no noise'],['Reflect','Three gratitudes and one line, written below'],['Learn something','20 minutes of a book, course or lecture']];
+// sn.v1: { sample?, p:[{id,n,s,w?}], done:{date:[ids]}, g:{date:[3]}, j:{date:text} } · w = weekdays it applies to, 0 = Sunday
+let S;try{S=JSON.parse(localStorage.getItem('sn.v1'))}catch(e){}
+// a new player starts empty and picks Mind only or Faith and mind; old sample data is cleared, real lists are never marked sample
+if(S&&S.sample){S=null;try{localStorage.removeItem('sn.v1')}catch(e){}}
+if(!S||!Array.isArray(S.p))S={p:[],done:{},g:{},j:{}};
+S.done=S.done||{};S.g=S.g||{};S.j=S.j||{};
+const save=()=>{try{localStorage.setItem('sn.v1',JSON.stringify(S))}catch(e){}};
+// The hub ticks practices too (Today list and the + sheet), so always start a change from the saved copy, never a stale one in memory
+const fresh=()=>{try{const o=JSON.parse(localStorage.getItem('sn.v1'));if(o&&Array.isArray(o.p))S=o}catch(e){}};
+addEventListener('storage',e=>{if(e.key==='sn.v1'||e.key==null){fresh();render()}});
+const clearSample=()=>{if(S.sample){delete S.sample;S.done={};S.g={};S.j={}}};
+const due=d=>S.p.filter(p=>!Array.isArray(p.w)||!p.w.length||p.w.includes(dow(d)));
+const isOn=(id,d)=>(S.done[d]||[]).includes(id);
+const streak=id=>{let n=0,i=isOn(id,td())?0:1,guard=0;while(guard++<400){const d=td(i),p=S.p.find(x=>x.id===id);if(p&&Array.isArray(p.w)&&p.w.length&&!p.w.includes(dow(d))){i++;continue}if(!isOn(id,d))break;n++;i++}return n};
+const reflectId=()=>(S.p.find(p=>/^reflect/i.test(p.n))||{}).id;
+function syncReflect(){const id=reflectId();if(!id)return;const d=td(),g=S.g[d]||[],ok=g.filter(x=>x&&x.trim()).length===3&&(S.j[d]||'').trim().length>0,a=S.done[d]=S.done[d]||[],i=a.indexOf(id);if(ok&&i<0)a.push(id);if(!ok&&i>-1)a.splice(i,1)}
+function render(){
+ const d=td(),D=due(d);
+ $('date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
+ const faith=S.p.some(p=>/pray|prayer|scripture|bible|quran|qur'an|rosary|church|mass|mosque|temple|god|psalm|devotion|worship|salah|salat/i.test(p.n+' '+(p.s||'')));
+ // mind-only lists never see prayer wording; the faith line only shows before they pick, or if their own list has faith practices
+ $('intro').textContent=S.p.length&&!faith?'The mind. Small daily practices that keep you grounded: stillness, reading, gratitude, reflection and learning.':'The mind, and faith if it\'s yours. Small daily practices that keep you grounded: stillness, reading, gratitude, reflection, learning, and prayer if you pray.';
+ $('newp').placeholder=faith?'Add a practice, e.g. Read 20 pages or Pray the rosary':'Add a practice, e.g. Read 20 pages';
+ $('samp').innerHTML=!S.p.length?'Pick how you want to start: <button class="btn g" data-start="mind" style="min-height:36px;padding:4px 12px;margin:6px 4px 0 0">Mind only</button><button class="btn g" data-start="faith" style="min-height:36px;padding:4px 12px;margin:6px 0 0">Faith and mind</button>':'';
+ $('list').innerHTML=S.p.length?S.p.map(p=>{const dueToday=D.includes(p),o=isOn(p.id,d),k=streak(p.id),auto=p.id===reflectId();return `<div class="pr" style="${dueToday?'':'opacity:.5'}"><button class="ck" data-t="${esc(p.id)}" aria-pressed="${o}" ${!dueToday||auto?'disabled':''} aria-label="${esc(p.n)}">${o?'✓':''}</button><div><b>${esc(p.n)}</b><small>${dueToday?esc(p.s||''):'Not today'}${auto?' · ticks itself when you write below':''}</small></div><div><span class="st">${k}<small>day streak</small></span><button class="del" data-d="${esc(p.id)}" aria-label="Delete ${esc(p.n)}">×</button></div></div>`}).join(''):'<p class="muted">No practices yet. Pick a starter set above, add your own below, or import from Claude.</p>';
+ const dn=(S.done[d]||[]).filter(id=>D.some(p=>p.id===id)).length,pct=D.length?dn/D.length:0;
+ $('pct').textContent=Math.round(pct*100)+'%';$('cnt').textContent=`${dn} of ${D.length} today`;$('arc').setAttribute('stroke-dashoffset',301.6*(1-pct));
+ const g=S.g[d]||[];['g0','g1','g2'].forEach((id,i)=>{if(document.activeElement!==$(id))$(id).value=g[i]||''});if(document.activeElement!==$('jr'))$('jr').value=S.j[d]||'';
+ $('weeks').innerHTML=S.p.map(p=>`<div class="gl"><span>${esc(p.n)}</span><div class="grid">${Array.from({length:28},(_,i)=>{const dd=td(27-i);return `<i class="${isOn(p.id,dd)?'on':''}${i===27?' t':''}"></i>`}).join('')}</div></div>`).join('');
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t){fresh();clearSample();const d=td(),a=S.done[d]=S.done[d]||[],i=a.indexOf(b.dataset.t);i>-1?a.splice(i,1):a.push(b.dataset.t);save();render()}
+ if(b.dataset.d){fresh();S.p=S.p.filter(p=>p.id!==b.dataset.d);save();render()}});
+$('samp').addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(!b)return;const L=b.dataset.start==='mind'?MIND:DEF;fresh();S.p=L.map((x,i)=>({id:'p'+Date.now().toString(36)+i,n:x[0],s:x[1]}));S.done=S.done||{};S.g=S.g||{};S.j=S.j||{};save();render()});
+$('addp').addEventListener('click',()=>{const v=$('newp').value.trim();if(!v)return;fresh();S.p.push({id:'p'+Date.now().toString(36),n:v.slice(0,50),s:''});$('newp').value='';save();render()});
+$('newp').addEventListener('keydown',e=>{if(e.key==='Enter')$('addp').click()});
+$('edit').addEventListener('click',()=>{const on=$('left').classList.toggle('editing');$('edit').textContent=on?'Done':'Edit list'});
+// writing: save once typing pauses (or the field loses focus), not on every key, so the hub isn't re-scoring half a word
+let wT=0;const writeSave=()=>{clearTimeout(wT);fresh();clearSample();const d=td();S.g[d]=['g0','g1','g2'].map(x=>$(x).value);S.j[d]=$('jr').value;syncReflect();save();render()};
+['g0','g1','g2','jr'].forEach(id=>{$(id).addEventListener('input',()=>{clearTimeout(wT);wT=setTimeout(writeSave,800)});$(id).addEventListener('change',writeSave)});
+addEventListener('pagehide',()=>{if(wT)writeSave()});
+// ---------- import from Claude ----------
+const PROMPT=`I use a free daily practice tracker called The Sanctum, for faith and the mind. It holds a short list of practices I tick off each day: things like prayer, scripture or other reading, stillness, gratitude, journaling and learning.
+
+Turn what I tell you below into a list of practices. Rules:
+- 3 to 8 practices. Each one is a clear action I can tick as done today, e.g. "Read one psalm", not "Grow spiritually".
+- "name": 50 characters at most. "note": one short line (under 90 characters) with the target or the why.
+- Respect my faith and wording exactly as I describe it. If I don't follow a religion, keep it to mind and character practices.
+- Only add "days" when a practice is not daily, e.g. church on Sunday. Allowed values: "mon","tue","wed","thu","fri","sat","sun".
+- If you want the app to tick a practice automatically when I write my gratitudes and journal line, name it starting with "Reflect".
+- If anything essential is missing, ask me first.
+
+Reply with ONE JSON object only, no commentary, in exactly this shape:
+{"app":"sanctum","v":1,"practices":[{"name":"Morning prayer","note":"Five minutes before my phone","days":["mon","tue","wed","thu","fri","sat","sun"]}]}
+
+About me:
+`;
+$('prompt').textContent=PROMPT;
+let PARSED=null,PREVS=null;
+const DAYS={sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6};
+function parse(t){const s=String(t).replace(/```(json)?/gi,'').replace(/[“”]/g,'"');const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)throw new Error("Couldn't find a JSON object. Paste Claude's whole reply.");const j=JSON.parse(s.slice(a,b+1).replace(/,\s*([}\]])/g,'$1'));if(j.app&&j.app!=='sanctum')throw new Error(`That reply is for ${j.app}. Paste it into that tool's import instead.`);const L=j.practices;if(!Array.isArray(L)||!L.length)throw new Error('No "practices" list found.');return L.slice(0,12).map((p,i)=>{if(!p||!p.name)throw new Error(`Practice ${i+1} has no name.`);const w=Array.isArray(p.days)?p.days.map(x=>DAYS[String(x).toLowerCase().slice(0,3)]).filter(x=>x!=null):[];return{n:String(p.name).slice(0,50),s:String(p.note||'').slice(0,90),w:w.length&&w.length<7?w:undefined}})}
+window.openImport=()=>{$('imp').hidden=false;$('imp').scrollIntoView({behavior:'smooth',block:'start'});$('paste').focus({preventScroll:true})};
+$('impbtn').addEventListener('click',window.openImport);
+$('impclose').addEventListener('click',()=>{$('imp').hidden=true});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(PROMPT);$('copy').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('prompt'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Selected, copy it'}});
+$('check').addEventListener('click',()=>{try{PARSED=parse($('paste').value);$('imsg').innerHTML='<div class="pv">'+PARSED.map(p=>`<div>• <b>${esc(p.n)}</b> <span class="muted">${esc(p.s)}${p.w?' · '+p.w.map(x=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x]).join(', '):''}</span></div>`).join('')+'</div>';$('apply').disabled=false}catch(e){PARSED=null;$('apply').disabled=true;$('imsg').innerHTML='<p class="err">'+esc(e.message||"That isn't valid JSON.")+'</p>'}});
+$('apply').addEventListener('click',()=>{if(!PARSED)return;fresh();PREVS=JSON.stringify(S);clearSample();S.p=PARSED.map((p,i)=>{const old=S.p.find(x=>x.n.toLowerCase()===p.n.toLowerCase());return{id:old?old.id:'p'+Date.now().toString(36)+i,...p}});save();render();$('undo').hidden=false;$('apply').disabled=true;$('imsg').innerHTML=`<p class="ok">${PARSED.length} practices loaded.</p>`});
+$('undo').addEventListener('click',()=>{if(!PREVS)return;S=JSON.parse(PREVS);PREVS=null;save();render();$('undo').hidden=true;$('imsg').innerHTML='<p class="ok">Undone.</p>'});
+render();
+}
+</script>
+</body>
+</html>
