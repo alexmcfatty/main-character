@@ -22,7 +22,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass2);ou
 .glass::before{content:"";position:absolute;left:14px;right:14px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(241,217,153,.55),transparent);pointer-events:none}
 
 /* ---------- top HUD ---------- */
-#top{flex-wrap:wrap;position:fixed;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));display:flex;gap:8px;align-items:center;pointer-events:none;z-index:5;animation:dropin .5s var(--ease) both}
+#top{flex-wrap:wrap;position:fixed;left:max(8px,var(--sal,env(safe-area-inset-left)));right:max(8px,var(--sar,env(safe-area-inset-right)));top:max(8px,var(--sat,env(safe-area-inset-top)));display:flex;gap:8px;align-items:center;pointer-events:none;z-index:5;animation:dropin .5s var(--ease) both}
 #top>*{pointer-events:auto}
 .ib{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:var(--brass2);transition:transform .12s,background .2s,border-color .2s}.ib svg{width:20px;height:20px}
 .ib:hover{border-color:rgba(214,181,109,.5)}
@@ -36,7 +36,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass2);ou
 .tabs button[aria-pressed=true]{background:linear-gradient(180deg,rgba(241,217,153,.22),rgba(214,181,109,.08));color:var(--brass2);box-shadow:inset 0 0 0 1px rgba(214,181,109,.45),0 0 16px rgba(214,181,109,.15)}
 
 /* ---------- bottom dock: scrolls with snap, lots of cards ---------- */
-#dock{position:fixed;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:5;padding:8px;display:flex;gap:8px;align-items:stretch;
+#dock{position:fixed;left:max(8px,var(--sal,env(safe-area-inset-left)));right:max(8px,var(--sar,env(safe-area-inset-right)));bottom:max(8px,var(--sab,env(safe-area-inset-bottom)));z-index:5;padding:8px;display:flex;gap:8px;align-items:stretch;
  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:8px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;animation:rise .5s var(--ease) both}
 #dock::-webkit-scrollbar{display:none}
 #dock>*{scroll-snap-align:start}
@@ -63,7 +63,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brass2);ou
 .btn:active:not(:disabled),.card:active:not(:disabled),.ib:active,.tabs button:active,.map button:active:not(:disabled){transform:scale(.95)}
 
 /* raid timer + progress */
-#bar{position:fixed;left:50%;top:max(58px,calc(env(safe-area-inset-top) + 58px));transform:translateX(-50%);z-index:5;padding:6px 16px;display:flex;gap:16px;align-items:center;font-size:12px;color:var(--soft);letter-spacing:.04em;border-radius:999px}
+#bar{position:fixed;left:50%;top:max(58px,calc(var(--sat,env(safe-area-inset-top)) + 58px));transform:translateX(-50%);z-index:5;padding:6px 16px;display:flex;gap:16px;align-items:center;font-size:12px;color:var(--soft);letter-spacing:.04em;border-radius:999px}
 #bar b{font:800 18px var(--disp);color:var(--brass2);text-shadow:0 0 12px rgba(214,181,109,.4)}
 #bar>span+span{position:relative;padding-left:16px}#bar>span+span::before{content:"";position:absolute;left:0;top:15%;bottom:15%;width:1px;background:rgba(214,181,109,.3)}
 
@@ -78,7 +78,7 @@ progress::-moz-progress-bar{background:linear-gradient(90deg,#9c7433,#e6c783);bo
 .muted{color:var(--soft)}
 
 /* ---------- modals ---------- */
-.modal{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+.modal{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:max(12px,var(--sat,env(safe-area-inset-top))) max(12px,var(--sar,env(safe-area-inset-right))) max(12px,var(--sab,env(safe-area-inset-bottom))) max(12px,var(--sal,env(safe-area-inset-left)));
  background:radial-gradient(ellipse at 50% 40%,rgba(10,12,18,.45),rgba(1,2,3,.8));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fade .25s ease both}
 .modal>.glass{width:min(760px,100%);max-height:100%;overflow:auto;padding:18px 20px;background:linear-gradient(180deg,rgba(26,27,34,.92),rgba(8,9,12,.95));border-color:rgba(214,181,109,.32);scrollbar-width:thin;scrollbar-color:rgba(214,181,109,.3) transparent;animation:modalin .38s var(--ease) both}
 .modal .glass.sm{width:min(440px,100%)}.modal .glass.lg{width:min(980px,100%)}
@@ -158,7 +158,7 @@ progress::-moz-progress-bar{background:linear-gradient(90deg,#9c7433,#e6c783);bo
  .stat{padding:2px 9px}.stat b{font-size:14px}.stat span{font-size:8.5px}
  #dock{padding:6px;gap:6px}.card{min-width:100px;padding:5px 9px 5px 6px}.card i{width:26px;height:26px;font-size:13px}
  .ib{width:38px;height:38px}.tabs button{min-height:32px;padding:0 12px}
- #bar{top:max(52px,calc(env(safe-area-inset-top) + 52px));padding:4px 14px}#bar b{font-size:16px}
+ #bar{top:max(52px,calc(var(--sat,env(safe-area-inset-top)) + 52px));padding:4px 14px}#bar b{font-size:16px}
  .modal>.glass{padding:12px 14px}.modal h2{font-size:20px}
  .map{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:10px}.map button{min-height:64px;padding:6px 3px}.map small{font-size:9px}.map b{font-size:15px}
  .res h2{font-size:26px}.big{font-size:44px;margin:4px 0}.res{padding:14px 16px 12px!important}
@@ -299,6 +299,27 @@ h2 .ec-i{width:26px;height:26px;font-size:14px}
 /* every tap feels instant: no double-tap zoom delay, and a press response on anything tappable */
 button,[data-act],[data-tab]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:no-preference){button:not(:disabled){transition:transform .12s cubic-bezier(.2,.8,.2,1),filter .15s}button:not(:disabled):active{transform:scale(.95);filter:brightness(1.15)}}
+/* bigger touch targets: small controls get an invisible hit area of about 44 px without changing the look */
+.tabs button,.ec-rtabs button,.ec-i,.ec-ms .btn,.ec-tr .btn,.ec-back{position:relative}
+.tabs button::before,.ec-rtabs button::before,.ec-ms .btn::before,.ec-tr .btn::before{content:"";position:absolute;left:0;right:0;top:-7px;bottom:-7px}
+.ec-i::before{content:"";position:absolute;inset:-10px}
+.ec-back{min-height:40px}
+/* shop categories: a 2 x 2 grid so each one is a comfortable tap instead of a 20 px strip */
+.ec-cats{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:3px;align-content:stretch}
+.ec-cats button{min-height:36px;padding:0 8px;text-align:center;display:grid;place-items:center}
+/* iOS only fires a click on elements it thinks are tappable: mark the tap-outside-to-close backdrops */
+.modal[data-act]{cursor:pointer}.modal[data-act]>*{cursor:auto}
+#ec-toast{position:fixed;left:50%;top:calc(var(--sat,0px) + 64px);transform:translate(-50%,-8px);max-width:min(440px,80vw);padding:9px 14px;border-radius:12px;z-index:12;pointer-events:none;opacity:0;
+ background:rgba(12,13,18,.94);border:1px solid rgba(214,181,109,.45);color:#f2efe8;font:600 13px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:opacity .2s,transform .2s}
+#ec-toast.on{opacity:1;transform:translate(-50%,0)}
+/* raid result: on a landscape phone the text pushed "Targets" / "My block" below the panel's clipped edge, leaving no way out.
+   Short screens: the panel scrolls, and the buttons stay pinned to its bottom. */
+@media (max-height:520px){
+ .res{overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ .res::after{display:none}
+ .res .big{font-size:36px;margin:0}.res h2{font-size:22px}.res p{margin:4px 0;font-size:12.5px}.res .ec-loot{margin:6px 0 2px}
+ .res .row{position:sticky;bottom:-12px;margin:8px -16px -12px;padding:10px 16px 12px;background:linear-gradient(180deg,rgba(10,11,15,0),rgba(10,11,15,.96) 35%);z-index:2}
+}
 </style>
 </head>
 <body>
@@ -545,7 +566,7 @@ const CAM={z:1,fit:30,busy:false,dirty:false,init:false,mode:null,view:{l:0,r:0,
 function layout(){cv=$('cv');DPR=Math.min(2,devicePixelRatio||1);
  const v0=CAM.view,g0=CAM.init?inv((v0.l+v0.r)/2,(v0.t+v0.b)/2):null;
  W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx=cv.getContext('2d');cv.style.touchAction='none';
- const short=H<500,top=short?52:64,dock=short?70:86;CAM.view={l:8,r:W-8,t:top+4,b:H-dock-4};
+ const short=H<500,top=short?52:64,dock=short?70:86,sa=typeof SAFE!=='undefined'&&SAFE||[0,0,0,0];CAM.view={l:8+sa[3],r:W-8-sa[1],t:top+4+sa[0],b:H-dock-4-sa[2]};
  const aw=CAM.view.r-CAM.view.l,ah=CAM.view.b-CAM.view.t;
  CAM.fit=Math.max(12,Math.min(aw/(N+.4),2*ah/(N+1.6)));SPR.clear();
  if(!g0){CAM.init=true;camReset(true)}else{camSet(CAM.z);camCenter(g0.x,g0.y)}
@@ -848,10 +869,17 @@ const ARW={s:new Set(),list:null,t:-1,n:-1};
 function arWallMask(o){const list=(typeof BATTLE!=='undefined'&&BATTLE)?BATTLE.b:(typeof G!=='undefined'&&G?G.b:[]);
  if(ARW.list!==list||ARW.t!==TIME||ARW.n!==list.length){ARW.s=new Set();for(const q of list)if(q.t==='wall'&&!q.dead)ARW.s.add(q.x+','+q.y);ARW.list=list;ARW.t=TIME;ARW.n=list.length}
  const S=ARW.s,h=(dx,dy)=>S.has((o.x+dx)+','+(o.y+dy));return (h(-1,0)?1:0)|(h(0,-1)?2:0)|(h(1,0)?4:0)|(h(0,1)?8:0)}
+// sprite cache key + painter for a building (shared by drawing and tap picking)
+function arKey(o){const t=B[o.t]||{},s=t.sz||1,l=Math.max(1,o.l|0||1);
+ if(o.t==='wall'){const m=arWallMask(o);return ['wall|'+l+'|'+m,()=>arWall(l,m,o)]}
+ if(typeof ARP!=='undefined'&&ARP[o.t])return [o.t+'|'+l,()=>ARP[o.t](l,o)];
+ return ['gen|'+o.t+'|'+l+'|'+s,()=>arGeneric(l,o,s)]}
+// is screen point (sx,sy) on a painted pixel of this building's cached sprite? null = no sprite cached yet
+function arSpriteHit(o,sx,sy){const sp=SPR.get(arKey(o)[0]);if(!sp)return null;const p=P(o.x,o.y),k=tw/sp.tw,lx=(sx-(p[0]-sp.ax*k))/k,ly=(sy-(p[1]-sp.ay*k))/k;
+ if(lx<0||ly<0||lx>=sp.w||ly>=sp.h)return false;const r=sp.c.width/sp.w;
+ try{const g=sp.c.getContext('2d'),d=g.getImageData(Math.floor(lx*r),Math.floor(ly*r),1,1).data;return d[3]>70}catch(e){return null}}
 function drawB(o,opt={}){if(o.dead){ruin(o);return}const t=B[o.t]||{},s=t.sz||1,a=opt.alpha==null?1:opt.alpha,l=Math.max(1,o.l|0||1);
- cx.save();cx.globalAlpha=a;let key,paint;
- if(o.t==='wall'){const m=arWallMask(o);key='wall|'+l+'|'+m;paint=()=>arWall(l,m,o)}
- else if(typeof ARP!=='undefined'&&ARP[o.t]){key=o.t+'|'+l;paint=()=>ARP[o.t](l,o)}else{key='gen|'+o.t+'|'+l+'|'+s;paint=()=>arGeneric(l,o,s)}
+ cx.save();cx.globalAlpha=a;const [key,paint]=arKey(o);
  const sp=arSprite(key,s,paint);arBlit(sp,o.x,o.y);
  if(o.hit>0){cx.globalCompositeOperation='lighter';cx.globalAlpha=a*Math.min(1,o.hit/.15)*.7;arBlit(sp,o.x,o.y);cx.globalCompositeOperation='source-over';cx.globalAlpha=a}
  if(typeof ARLIVE!=='undefined'&&ARLIVE[o.t])try{ARLIVE[o.t](o,l,s)}catch(e){}
@@ -1233,10 +1261,10 @@ function hud(){
  const c=credits();
  if(EDIT){$('dock').innerHTML=`<div class="note"><b>Edit layout</b><span>Drag a building to move it (red = can't go there). Drag empty ground to look around.</span></div><button class="btn" data-act="esave">Save layout</button><button class="btn g" data-act="ecancel">Cancel</button>`;return}
  if(SEL){const o=SEL,t=B[o.t],nx=upCost(o),cap=capL(o.t),blk=nx!=null&&o.l>=cap,lv=o.l;
-  const short=SEL.moving?'Tap a new spot':blk?(o.t==='barracks'||o.t==='th'?'Upgrade your Manor first':`Needs Manor ${LVCAP.findIndex(x=>x>lv)+1}`):o.t==='th'&&nx!=null?`Next: ${manorUnlocks(lv).length} new unlocks`:t.hp&&t.cat!=='deco'&&!t.walk?`Health ${Math.round(t.hp[lv-1])}${nx!=null?` → ${Math.round(t.hp[lv])}`:''}`:t.cat==='deco'?'Decoration':'';
+  const short=SEL.moving?'Tap a new spot':blk?(o.t==='barracks'||o.t==='th'?'Upgrade your Manor first':`Needs Manor ${LVCAP.findIndex(x=>x>lv)+1}`):o.t==='th'&&nx!=null?`Next: ${manorUnlocks(lv).length} new unlocks`:t.hp&&t.cat!=='deco'&&!t.walk?`Health ${Math.round(t.hp[lv-1])}${nx!=null?` → ${Math.round(t.hp[lv])}`:''}`:t.cat==='deco'?'Decoration':t.cat==='trap'?'Trap · hidden from raiders until it goes off':'';
   $('dock').innerHTML=`<div class="note ec-sel"><b>${esc(t.n)}${(t.max||5)>1?` · Lv ${lv}`:''}${IBTN('b:'+o.t)}</b><span>${esc(short)}</span></div>`+
    (nx!=null?`<button class="btn" data-act="up" ${c<nx||blk?'disabled':''}>${blk?'Locked':'Upgrade'} ${CR}${fmt(nx)}</button>`:((t.max||5)>1?'<button class="btn" disabled>Max</button>':''))+
-   (o.t==='barracks'?'<button class="btn g" data-tab="army">Raiders</button>':'')+(o.t!=='th'?'<button class="btn g" data-act="move">Move</button>':'')+'<button class="btn g" data-act="cancel">Done</button>';return}
+   (o.t==='barracks'?'<button class="btn g" data-tab="army">Raiders</button>':'')+(o.t!=='th'&&!o.moving?'<button class="btn g" data-act="move">Move</button>':'')+`<button class="btn g" data-act="cancel">${o.moving?'Cancel':'Done'}</button>`;return}
  const list=Object.keys(B).filter(t=>t!=='th'&&B[t].cat===CAT);
  $('dock').innerHTML=`<div class="ec-cats" role="tablist">${CATS.map(([k,n])=>`<button data-cat="${k}" aria-pressed="${CAT===k}">${n}</button>`).join('')}</div>`+list.map(t=>{const n=count(t),lim=limOf(t),cost=buyCost(t),un=unlockAt(t),locked=lim===0,full=!locked&&n>=lim,poor=c<cost;
   return `<button class="card${locked?' ec-lock':''}" data-buy="${t}" aria-pressed="${PLACE===t}" ${locked||full||poor?'disabled':''}><i style="background:${B[t].c}22;color:${B[t].c}">${BI[t]||'■'}</i><span><b>${B[t].n}</b><small>${locked?`Manor ${un}`:`${n}/${lim} · <span class="${poor&&!full?'ec-lack':''}">${fmt(cost)} cr</span>`}</small></span></button>`}).join('')+
@@ -1303,9 +1331,27 @@ function modal(){const m=$('modal');
 function refresh(){hud();modal()}
 
 // ---------- base editing ----------
-function cellAt(e){const g=inv(e.clientX,e.clientY);return {x:Math.floor(g.x),y:Math.floor(g.y)}}
-// a tap can land on a building's raised body, so check from the front row back
-function pickAt(e){const list=[...G.b].sort((a,b)=>(b.x+b.y+(B[b.t].sz||1))-(a.x+a.y+(B[a.t].sz||1)));for(const o of list){const s=B[o.t].sz||1,[t0,r0,b0,l0]=foot(o.x,o.y,s,0),h=HU(hFac(o))+(o.t==='th'?tw*.9:0);if(e.clientX>=l0[0]&&e.clientX<=r0[0]&&e.clientY>=t0[1]-h&&e.clientY<=b0[1])return o}return null}
+// touch/mouse -> canvas CSS px (the canvas is full screen, but allow for any offset or CSS scaling, e.g. inside the hub's frame)
+function scr(e){const c=$('cv'),r=c&&c.getBoundingClientRect();if(!r||!r.width)return {x:e.clientX,y:e.clientY};return {x:(e.clientX-r.left)*(W||r.width)/r.width,y:(e.clientY-r.top)*(H||r.height)/r.height}}
+function cellAt(e){const q=scr(e),g=inv(q.x,q.y);return {x:Math.floor(g.x),y:Math.floor(g.y)}}
+// Tap picking, front-most first (reverse of the draw order in scene()):
+// 1) a painted pixel of the building's sprite (so tall Manors, lamps, banners and statues work where they're drawn, and you can tap
+//    the visible part of something standing behind), 2) its footprint or its body outline, 3) the nearest item within a finger's
+//    reach (44 px target), so small things like mines and benches are easy to hit. Empty ground returns null.
+const pickH=o=>(typeof hOf==='function'?hOf(o):HU(hFac(o)))+(o.t==='th'?tw*.9:0)+tw*.12;
+function pickShape(o){const s=B[o.t].sz||1,[a,b,c,d]=foot(o.x,o.y,s,0),h=pickH(o);return [[a[0],a[1]-h],[b[0],b[1]-h],b,c,d,[d[0],d[1]-h]]}
+function inPoly(pts,x,y){let k=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const [xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)k=!k}return k}
+function polyDist(pts,x,y){if(inPoly(pts,x,y))return 0;let m=1e9;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const [ax,ay]=pts[j],[bx,by]=pts[i],dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/L));m=Math.min(m,Math.hypot(x-ax-t*dx,y-ay-t*dy))}return m}
+function pickList(){return G.b.map((o,i)=>({o,i,d:o.x+o.y+2*(B[o.t].sz||1)-1})).sort((a,b)=>b.d-a.d||b.i-a.i).map(q=>q.o)}
+function pickAtXY(x,y){const list=pickList();
+ for(const o of list){const hit=typeof arSpriteHit==='function'?arSpriteHit(o,x,y):null;
+  if(hit===true||hit===null&&inPoly(pickShape(o),x,y))return o}
+ for(const o of list)if(inPoly(foot(o.x,o.y,B[o.t].sz||1,0),x,y))return o
+ // nothing painted under the finger (or only a live part like a turret head): the closest outline, then centre, within reach wins
+ let best=null,bd=1e9;for(const o of list){const s=B[o.t].sz||1,c=P(o.x+s/2,o.y+s/2),h=pickH(o),cy=c[1]-h*.45,dc=Math.hypot(x-c[0],y-cy),dp=polyDist(pickShape(o),x,y);
+  const d=dp+dc*.3;if(d<bd&&(dp<=14||dc<=22)){bd=d;best=o}}
+ return best}
+function pickAt(e){const q=scr(e);return pickAtXY(q.x,q.y)}
 function fits(t,x,y,skip){const s=B[t].sz||1,m=occ(G.b,skip);for(let i=0;i<s;i++)for(let j=0;j<s;j++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=N||Y>=N||m.has(X+','+Y))return false}return true}
 const canBuy=t=>credits()>=buyCost(t)&&count(t)<limOf(t);
 function baseTap(e){const{x,y}=cellAt(e);
@@ -1337,7 +1383,7 @@ function deployAt(fx,fy){const b=BATTLE;if(!b||b.over)return false;const k=b.pic
  if(!t.hero)b.space-=t.sp;spawn(b,k,fx,fy);if(b.sim)return true;buzz(8);
  const sp=$('sp');if(sp)sp.textContent=b.space+' space left';Object.keys(T).forEach(q=>{const el=$('n-'+q);if(el)el.textContent=T[q].hero?(b.hero?0:1):Math.floor(b.space/T[q].sp)});
  if(t.hero||b.space<t.sp)$('dock').innerHTML=battleDock();return true}
-function deploy(e){const g=inv(e.clientX,e.clientY);deployAt(g.x,g.y)}
+function deploy(e){const q=scr(e),g=inv(q.x,q.y);deployAt(g.x,g.y)}
 const ctr=o=>{const s=B[o.t].sz||1;return {x:o.x+s/2,y:o.y+s/2}};
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const nearest=(u,pool)=>pool.length?pool.reduce((a,o)=>dist(u,ctr(o))<dist(u,ctr(a))?o:a):null;
@@ -1478,6 +1524,47 @@ function recommend(){const m=thL(),cr=credits(),cands=[];
  cands.sort((a,b)=>b.v-a.v);const r=cands[0];r.have=cr;return r}
 function goRecommend(){const r=recommend();MODAL='';PLACE=null;SEL=null;if(!r)return;
  if(r.act.k==='up')SEL=r.act.o;else if(r.act.k==='th')SEL=G.b.find(o=>o.t==='th')||null;else{CAT=B[r.act.t].cat;PLACE=r.act.t}}
+
+// Re-rendering a panel with the same markup used to replace every button under the finger, so a tap that landed during a
+// background refresh (the hub syncing or writing its own data) never became a click. Only touch the DOM when the markup changes.
+{const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+ ['top','bar','dock','modal'].forEach(id=>{const el=$(id);if(!el||!d)return;
+  Object.defineProperty(el,'innerHTML',{configurable:true,get(){return d.get.call(el)},set(v){v=String(v);if(el.__h===v&&(v===''?!el.firstChild:!!el.firstChild))return;el.__h=v;d.set.call(el,v)}})})}
+// Hold background refreshes while a finger or the mouse is down, so the button being pressed stays put until its click lands.
+let PDOWN=0,PEND=false; // PDOWN = time of the press still held (0 = none); a press older than 2 s never blocks refreshes
+const pressing=()=>PDOWN&&Date.now()-PDOWN<2000;
+function softRefresh(){if(pressing()){PEND=true;clearTimeout(softRefresh.t);softRefresh.t=setTimeout(()=>{if(PEND){PEND=false;refresh()}},2100);return}refresh()}
+document.addEventListener('pointerdown',()=>{PDOWN=Date.now()},true);
+{const up=()=>{PDOWN=0;if(PEND)setTimeout(()=>{if(!pressing()&&PEND){PEND=false;refresh()}},0)};document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true)}
+
+// Safe areas: inside the hub's full-screen frame iOS reports env(safe-area-inset-*) as 0, so in landscape the back button sat under
+// the notch and the dock's Done/Upgrade sat on the home-indicator strip, where iOS eats the first tap. Read the insets from the hub
+// page (same origin) and hand them to the CSS as --sat/--sar/--sab/--sal; the CSS falls back to env() when this can't run.
+function safeAreas(){const R=document.documentElement.style;let ins=null;
+ try{if(parent&&parent!==window&&parent.document&&parent.document.body){const d=parent.document,p=d.createElement('div');
+  p.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+  d.body.appendChild(p);const c=parent.getComputedStyle(p);ins=[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].map(v=>parseFloat(v)||0);p.remove()}}catch(e){ins=null}
+ const own=(()=>{const p=document.createElement('div');p.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.appendChild(p);const c=getComputedStyle(p),r=[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].map(v=>parseFloat(v)||0);p.remove();return r})();
+ const v=own.map((x,i)=>Math.max(x,ins?ins[i]:0));['--sat','--sar','--sab','--sal'].forEach((k,i)=>R.setProperty(k,v[i]+'px'));SAFE=v;return v}
+var SAFE=[0,0,0,0];safeAreas();
+addEventListener('resize',safeAreas);
+
+// A greyed-out button used to do nothing at all when tapped, which reads as "broken". Now a tap on one says why it's locked.
+function whyOff(b){const D=b.dataset,c=credits();
+ if(b.title)return b.title;
+ if(D.act==='up'&&SEL){const nx=upCost(SEL);if(nx==null)return 'Already at max level.';if(SEL.l>=capL(SEL.t))return SEL.t==='th'?'Max level.':`Upgrade your Manor to ${LVCAP.findIndex(x=>x>SEL.l)+1} first.`;if(c<nx)return `Need ${fmt(nx)} credits. You have ${fmt(c)}. Earn more with real-life XP and raids.`}
+ if(D.buy){const t=D.buy,lim=limOf(t);if(!lim)return `${B[t].n} unlocks at Manor ${unlockAt(t)}.`;if(count(t)>=lim)return `You have the most ${B[t].n} allowed at this Manor level. Upgrade the Manor for more.`;if(c<buyCost(t))return `Need ${fmt(buyCost(t))} credits. You have ${fmt(c)}.`}
+ if(D.tup){const k=D.tup,lv=tLv(k);if(!tOpen(k))return `${T[k].n} unlocks at Armoury ${T[k].unlock}.`;if(lv>=TMAX)return 'Max level.';if(lv>=tCap())return `Upgrade the Armoury to ${lv+1} to train further.`;return `Need ${T[k].up[lv-1]} Intel. You have ${intel()}.`}
+ if(D.raid!=null)return raidsLeft()?'Beat the level before it first.':'No crews left today. Finish a directive in the app to train another crew.';
+ if(D.act==='debrief')return G.deb===today()?'Already collected today. Back tomorrow.':'Finish a directive today to unlock the debrief.';
+ if(D.act==='slam')return 'Slam is charging.';
+ if(D.tr)return 'None of that raider left this raid.';
+ return 'Not available yet.'}
+function toast(msg){let t=$('ec-toast');if(!t){t=document.createElement('div');t.id='ec-toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}
+ t.textContent=msg;t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+{let lastT=0;const off=(x,y)=>{const now=Date.now();if(now-lastT<400)return;const el=document.elementFromPoint(x,y),b=el&&el.closest&&el.closest('button:disabled');if(!b)return;lastT=now;try{toast(whyOff(b));buzz(8)}catch(e){}};
+ document.addEventListener('pointerup',e=>off(e.clientX,e.clientY),true);
+ document.addEventListener('touchend',e=>{const t=e.changedTouches&&e.changedTouches[0];if(t)off(t.clientX,t.clientY)},{capture:true,passive:true})}
 
 // ---------- balance harness (Economy) ----------
 // window.siegeSim({manorLv, troopLvs, army, targetId | tier+frac, deploy:'spread'|'focused', seed, profile}) runs one raid
@@ -1885,8 +1972,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act
  if(D.act==='home'){RESULT=null;MODAL='';refresh();return}});
 $('cv').addEventListener('pointerdown',e=>{if(MODAL||RESULT||EDIT)return;if(BATTLE)deploy(e);else baseTap(e)});
 addEventListener('resize',()=>{layout();if(EDIT)editDraw()});
-addEventListener('orientationchange',()=>setTimeout(layout,200));
-addEventListener('storage',e=>{if(BATTLE||RESULT)return;if(!e||e.key==='sg.v1'){G=migrate(get('sg.v1'));SEL=null;PLACE=null}logDay();refresh()});
+// iOS can report the old size for a moment after turning: lay out again once it settles
+addEventListener('orientationchange',()=>{[200,600].forEach(t=>setTimeout(()=>{safeAreas();layout();if(EDIT)editDraw()},t))});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(Math.abs(innerWidth-W)>1||Math.abs(innerHeight-H)>1){safeAreas();layout()}});
+// another tab or the hub changed saved data: reload only what Siege reads, keep the current selection, and never yank a panel mid-tap
+addEventListener('storage',e=>{const k=e&&e.key;if(k&&!['sg.v1','hub.today.v1','hub.game.v1','mc.opp'].includes(k))return;if(BATTLE||RESULT)return;
+ if((!k||k==='sg.v1')&&!EDIT){const raw=localStorage.getItem('sg.v1');let mine='';try{mine=JSON.stringify(G)}catch(x){}
+  if(raw!==mine){const s=SEL&&{t:SEL.t,x:SEL.x,y:SEL.y},mv=SEL&&SEL.moving;G=migrate(get('sg.v1'));SEL=s?G.b.find(o=>o.t===s.t&&o.x===s.x&&o.y===s.y)||null:null;if(SEL&&mv)SEL.moving=true}}
+ logDay();softRefresh()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else{last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);if(!BATTLE&&!RESULT){logDay();refresh()}}});
 logDay();layout();refresh();raf=requestAnimationFrame(loop);
 window.siegeRender=()=>{layout();if(!BATTLE&&!RESULT){logDay();refresh()}};
@@ -1895,6 +1988,9 @@ window.siegeFast=secs=>{let n=Math.round(secs*60);while(BATTLE&&!BATTLE.over&&n-
 window.siegeState=()=>({RESULT,MODAL,BATTLE:!!BATTLE,EDIT:!!EDIT});
 window.siegeDeploy=(k,x,y)=>{if(!BATTLE)return false;if(k)BATTLE.pick=k;return deployAt(x,y)};
 window.siegeEcon=()=>{const g=nextGoal(),p=power();return {credits:credits(),intel:intel(),manor:thL(),armoury:armL(),army:armySize(),troops:{...G.tl},raidsLeft:raidsLeft(),stars:starsTot(),trophies:G.tr,league:leagueOf(G.tr).n,spent:G.spent,rank:rankOf(G.spent).n,goal:g&&{n:g.n,cost:g.cost},power:{pct:powPct(p),hp:p.hp,dmg:p.dmg,ready:p.ready,zones:p.z,today:p.td,disc:p.disc,loot:p.loot}}};
+// tap-test hooks: every placed item with its on-screen centre, and what is selected
+window.siegeItems=()=>(BATTLE?[]:G.b).map((o,i)=>{const s=B[o.t].sz||1,c=P(o.x+s/2,o.y+s/2),h=pickH(o)-tw*.12-(o.t==='th'?tw*.9:0);return {i,t:o.t,x:o.x,y:o.y,sx:c[0],sy:c[1]-h*.5,gx:c[0],gy:c[1]}});
+window.siegeSel=()=>SEL?G.b.indexOf(SEL):-1;
 
 }
 </script>

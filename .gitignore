@@ -3,3 +3,7 @@ website/site/
 .DS_Store
 .claude/
 __pycache__/
+
+# personal plans and local backups stay off the public repo
+plans/hybrid-34wk/
+training/backups/

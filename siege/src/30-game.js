@@ -24,10 +24,10 @@ function hud(){
  const c=credits();
  if(EDIT){$('dock').innerHTML=`<div class="note"><b>Edit layout</b><span>Drag a building to move it (red = can't go there). Drag empty ground to look around.</span></div><button class="btn" data-act="esave">Save layout</button><button class="btn g" data-act="ecancel">Cancel</button>`;return}
  if(SEL){const o=SEL,t=B[o.t],nx=upCost(o),cap=capL(o.t),blk=nx!=null&&o.l>=cap,lv=o.l;
-  const short=SEL.moving?'Tap a new spot':blk?(o.t==='barracks'||o.t==='th'?'Upgrade your Manor first':`Needs Manor ${LVCAP.findIndex(x=>x>lv)+1}`):o.t==='th'&&nx!=null?`Next: ${manorUnlocks(lv).length} new unlocks`:t.hp&&t.cat!=='deco'&&!t.walk?`Health ${Math.round(t.hp[lv-1])}${nx!=null?` → ${Math.round(t.hp[lv])}`:''}`:t.cat==='deco'?'Decoration':'';
+  const short=SEL.moving?'Tap a new spot':blk?(o.t==='barracks'||o.t==='th'?'Upgrade your Manor first':`Needs Manor ${LVCAP.findIndex(x=>x>lv)+1}`):o.t==='th'&&nx!=null?`Next: ${manorUnlocks(lv).length} new unlocks`:t.hp&&t.cat!=='deco'&&!t.walk?`Health ${Math.round(t.hp[lv-1])}${nx!=null?` → ${Math.round(t.hp[lv])}`:''}`:t.cat==='deco'?'Decoration':t.cat==='trap'?'Trap · hidden from raiders until it goes off':'';
   $('dock').innerHTML=`<div class="note ec-sel"><b>${esc(t.n)}${(t.max||5)>1?` · Lv ${lv}`:''}${IBTN('b:'+o.t)}</b><span>${esc(short)}</span></div>`+
    (nx!=null?`<button class="btn" data-act="up" ${c<nx||blk?'disabled':''}>${blk?'Locked':'Upgrade'} ${CR}${fmt(nx)}</button>`:((t.max||5)>1?'<button class="btn" disabled>Max</button>':''))+
-   (o.t==='barracks'?'<button class="btn g" data-tab="army">Raiders</button>':'')+(o.t!=='th'?'<button class="btn g" data-act="move">Move</button>':'')+'<button class="btn g" data-act="cancel">Done</button>';return}
+   (o.t==='barracks'?'<button class="btn g" data-tab="army">Raiders</button>':'')+(o.t!=='th'&&!o.moving?'<button class="btn g" data-act="move">Move</button>':'')+`<button class="btn g" data-act="cancel">${o.moving?'Cancel':'Done'}</button>`;return}
  const list=Object.keys(B).filter(t=>t!=='th'&&B[t].cat===CAT);
  $('dock').innerHTML=`<div class="ec-cats" role="tablist">${CATS.map(([k,n])=>`<button data-cat="${k}" aria-pressed="${CAT===k}">${n}</button>`).join('')}</div>`+list.map(t=>{const n=count(t),lim=limOf(t),cost=buyCost(t),un=unlockAt(t),locked=lim===0,full=!locked&&n>=lim,poor=c<cost;
   return `<button class="card${locked?' ec-lock':''}" data-buy="${t}" aria-pressed="${PLACE===t}" ${locked||full||poor?'disabled':''}><i style="background:${B[t].c}22;color:${B[t].c}">${BI[t]||'■'}</i><span><b>${B[t].n}</b><small>${locked?`Manor ${un}`:`${n}/${lim} · <span class="${poor&&!full?'ec-lack':''}">${fmt(cost)} cr</span>`}</small></span></button>`}).join('')+
@@ -94,9 +94,27 @@ function modal(){const m=$('modal');
 function refresh(){hud();modal()}
 
 // ---------- base editing ----------
-function cellAt(e){const g=inv(e.clientX,e.clientY);return {x:Math.floor(g.x),y:Math.floor(g.y)}}
-// a tap can land on a building's raised body, so check from the front row back
-function pickAt(e){const list=[...G.b].sort((a,b)=>(b.x+b.y+(B[b.t].sz||1))-(a.x+a.y+(B[a.t].sz||1)));for(const o of list){const s=B[o.t].sz||1,[t0,r0,b0,l0]=foot(o.x,o.y,s,0),h=HU(hFac(o))+(o.t==='th'?tw*.9:0);if(e.clientX>=l0[0]&&e.clientX<=r0[0]&&e.clientY>=t0[1]-h&&e.clientY<=b0[1])return o}return null}
+// touch/mouse -> canvas CSS px (the canvas is full screen, but allow for any offset or CSS scaling, e.g. inside the hub's frame)
+function scr(e){const c=$('cv'),r=c&&c.getBoundingClientRect();if(!r||!r.width)return {x:e.clientX,y:e.clientY};return {x:(e.clientX-r.left)*(W||r.width)/r.width,y:(e.clientY-r.top)*(H||r.height)/r.height}}
+function cellAt(e){const q=scr(e),g=inv(q.x,q.y);return {x:Math.floor(g.x),y:Math.floor(g.y)}}
+// Tap picking, front-most first (reverse of the draw order in scene()):
+// 1) a painted pixel of the building's sprite (so tall Manors, lamps, banners and statues work where they're drawn, and you can tap
+//    the visible part of something standing behind), 2) its footprint or its body outline, 3) the nearest item within a finger's
+//    reach (44 px target), so small things like mines and benches are easy to hit. Empty ground returns null.
+const pickH=o=>(typeof hOf==='function'?hOf(o):HU(hFac(o)))+(o.t==='th'?tw*.9:0)+tw*.12;
+function pickShape(o){const s=B[o.t].sz||1,[a,b,c,d]=foot(o.x,o.y,s,0),h=pickH(o);return [[a[0],a[1]-h],[b[0],b[1]-h],b,c,d,[d[0],d[1]-h]]}
+function inPoly(pts,x,y){let k=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const [xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)k=!k}return k}
+function polyDist(pts,x,y){if(inPoly(pts,x,y))return 0;let m=1e9;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const [ax,ay]=pts[j],[bx,by]=pts[i],dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/L));m=Math.min(m,Math.hypot(x-ax-t*dx,y-ay-t*dy))}return m}
+function pickList(){return G.b.map((o,i)=>({o,i,d:o.x+o.y+2*(B[o.t].sz||1)-1})).sort((a,b)=>b.d-a.d||b.i-a.i).map(q=>q.o)}
+function pickAtXY(x,y){const list=pickList();
+ for(const o of list){const hit=typeof arSpriteHit==='function'?arSpriteHit(o,x,y):null;
+  if(hit===true||hit===null&&inPoly(pickShape(o),x,y))return o}
+ for(const o of list)if(inPoly(foot(o.x,o.y,B[o.t].sz||1,0),x,y))return o
+ // nothing painted under the finger (or only a live part like a turret head): the closest outline, then centre, within reach wins
+ let best=null,bd=1e9;for(const o of list){const s=B[o.t].sz||1,c=P(o.x+s/2,o.y+s/2),h=pickH(o),cy=c[1]-h*.45,dc=Math.hypot(x-c[0],y-cy),dp=polyDist(pickShape(o),x,y);
+  const d=dp+dc*.3;if(d<bd&&(dp<=14||dc<=22)){bd=d;best=o}}
+ return best}
+function pickAt(e){const q=scr(e);return pickAtXY(q.x,q.y)}
 function fits(t,x,y,skip){const s=B[t].sz||1,m=occ(G.b,skip);for(let i=0;i<s;i++)for(let j=0;j<s;j++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=N||Y>=N||m.has(X+','+Y))return false}return true}
 const canBuy=t=>credits()>=buyCost(t)&&count(t)<limOf(t);
 function baseTap(e){const{x,y}=cellAt(e);
@@ -128,7 +146,7 @@ function deployAt(fx,fy){const b=BATTLE;if(!b||b.over)return false;const k=b.pic
  if(!t.hero)b.space-=t.sp;spawn(b,k,fx,fy);if(b.sim)return true;buzz(8);
  const sp=$('sp');if(sp)sp.textContent=b.space+' space left';Object.keys(T).forEach(q=>{const el=$('n-'+q);if(el)el.textContent=T[q].hero?(b.hero?0:1):Math.floor(b.space/T[q].sp)});
  if(t.hero||b.space<t.sp)$('dock').innerHTML=battleDock();return true}
-function deploy(e){const g=inv(e.clientX,e.clientY);deployAt(g.x,g.y)}
+function deploy(e){const q=scr(e),g=inv(q.x,q.y);deployAt(g.x,g.y)}
 const ctr=o=>{const s=B[o.t].sz||1;return {x:o.x+s/2,y:o.y+s/2}};
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const nearest=(u,pool)=>pool.length?pool.reduce((a,o)=>dist(u,ctr(o))<dist(u,ctr(a))?o:a):null;

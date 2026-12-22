@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money levels</title>
+<meta name="claude:search" content="A free money game plan for young Australian men, in Australian dollars: set your pay and payday, break spending into categories, and see which of six money levels you're on, from out of the red to empire, with one next move and a date. Import everything from a bank export or notes through Claude, log your shares, ETFs, crypto, super and cash in one portfolio, see what your investments pay you each month, find spending leaks and track net worth monthly. Dark vault look in black and graphite with a signal yellow card and fold-out sections, like a private bank's command centre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- tokens (the hub skin overrides --bg, --b2, --card, --line, --ink, --soft, --y, --g, --r, --bl) ---------- */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3f1ec,#08090a);--b2:light-dark(#faf9f6,#0f1012);--card:light-dark(#fff,#16181b);--line:light-dark(#ddd8ce,#26292e);
+ --ink:light-dark(#16171a,#f3f1eb);--soft:light-dark(#5a5e66,#9ea2aa);--dim:light-dark(#878b93,#6b7078);
+ --y:light-dark(#8f6d1e,#d9b661);--yk:light-dark(#fff,#15120a);--g:light-dark(#2f8a5a,#3fb584);--r:light-dark(#b4472f,#e0565b);--bl:light-dark(#3466c2,#6f96ee);
+ --hi:light-dark(transparent,rgba(255,255,255,.035));--shc:light-dark(rgba(40,32,15,.14),rgba(0,0,0,.55))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.fig,.big,.st b,.figs b,.sf,.age,.hv{font-family:Archivo,Inter,sans-serif;font-stretch:108%;font-weight:700;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:650}
+h1{font-size:clamp(28px,5vw,44px)}h2{font-size:20px}h3{font-size:16px}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(20px,4vw,48px)}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+/* ---------- forms ---------- */
+input,select,textarea{font:inherit;font-size:16px;padding:0 14px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+input:hover,select:hover{border-color:color-mix(in srgb,var(--soft) 50%,var(--line))}
+input:focus,select:focus,textarea:focus{border-color:var(--y);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--y) 20%,transparent)}
+select{-webkit-appearance:none;appearance:none;padding-right:40px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;line-height:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238b8f97' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;line-height:46px}
+label{font-size:13px;font-weight:600;color:var(--soft);display:block;margin-bottom:6px;line-height:1.35}
+textarea{display:block;margin-top:10px;font:13px/1.5 ui-monospace,Menlo,monospace!important;resize:vertical;min-height:120px;padding:12px 14px}
+.muted{color:var(--soft)}.small{font-size:13px}.y{color:var(--y)}.gn{color:var(--g)}.rd{color:var(--r)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+/* ---------- header + tabs ---------- */
+.top{position:sticky!important;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;justify-content:space-between;min-height:60px}
+.mark{font-family:Archivo,Inter,sans-serif;font-weight:700;font-stretch:118%;letter-spacing:.06em;font-size:14px;display:flex;align-items:center;gap:10px;flex:none}
+.mark i{width:14px;height:14px;border-radius:3px;background:var(--y);display:block;transform:rotate(45deg)}
+nav{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 0}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--soft);padding:0 14px;min-height:38px;display:inline-flex;align-items:center;border-radius:99px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--bg);background:var(--ink)}
+@media(max-width:700px){.mark{display:none}.top .wrap{padding-right:0}nav{padding-right:16px}}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--y);color:var(--yk);border:1px solid transparent;border-radius:12px;padding:0 18px;min-height:44px;font-weight:600;font-size:15px;line-height:1.2}
+.btn:hover{filter:brightness(1.06)}
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:0 16px;min-height:44px;font-weight:600;font-size:15px}
+.ghost:hover{border-color:var(--soft)}
+.ghost:empty{display:none}
+.x{background:none;border:0;color:var(--dim);width:44px;height:44px;font-size:20px;flex:none;border-radius:10px;display:grid;place-items:center;padding:0}
+.x:hover{color:var(--r);background:color-mix(in srgb,var(--r) 10%,transparent)}
+.ib{background:none;border:1px solid var(--line);color:var(--soft);border-radius:50%;width:24px;height:24px;font:italic 700 12px/1 Georgia,serif;margin-left:8px;padding:0;position:relative;vertical-align:middle;cursor:pointer;display:inline-grid;place-items:center}
+.ib::after{content:'';position:absolute;inset:-10px}
+.ib[aria-expanded=true]{border-color:var(--y);color:var(--y)}
+/* segmented control (debt question) */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,var(--b2));border:1px solid var(--line);margin-top:2px}
+.seg button{min-height:40px;border:0;border-radius:10px;background:none;color:var(--soft);font-weight:600;font-size:15px}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px var(--shc),inset 0 0 0 1px var(--line)}
+/* ---------- hero: net worth + tiles ---------- */
+.lede{margin-top:8px;max-width:60ch}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+.st{background:var(--b2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;box-shadow:inset 0 1px 0 var(--hi)}
+.st>span{font-size:12px;color:var(--soft);font-weight:600;line-height:1.3}
+.st b{display:block;white-space:nowrap;font-size:19px;line-height:1.15;margin:2px 0}
+.st b small{font-size:.62em;color:var(--soft);font-weight:600;letter-spacing:0}
+.st em{font-style:normal;font-size:12px;color:var(--soft);line-height:1.3}
+.st.nw{grid-column:1/-1;padding:20px 20px 18px;border-radius:20px;background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--y) 13%,transparent),transparent 60%),var(--b2);border-color:color-mix(in srgb,var(--y) 25%,var(--line))}
+.st.nw>span{display:flex;align-items:center;font-size:13px}
+.st.nw b{font-size:clamp(38px,9vw,56px);line-height:1;margin:8px 0 4px;letter-spacing:-.03em}
+@media(min-width:861px){.strip{grid-template-columns:1.6fr repeat(3,minmax(0,1fr))}.st.nw{grid-column:auto}}
+#nw-info{margin-top:8px!important;background:var(--b2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink)!important}
+/* ---------- level path + numbers ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start;margin-top:clamp(20px,3vw,32px)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--b2);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,24px);box-shadow:inset 0 1px 0 var(--hi),0 12px 32px -22px var(--shc)}
+.ladder{display:grid;gap:0;position:relative;padding-left:2px}
+.ladder::before{content:"";position:absolute;left:21px;top:22px;bottom:40px;width:2px;background:repeating-linear-gradient(to bottom,var(--line) 0 6px,transparent 6px 11px)}
+.rung{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 0;min-height:60px}
+.rung .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 Archivo,Inter,sans-serif;background:var(--bg);border:2px solid var(--line);color:var(--soft);position:relative;z-index:1}
+.rung>div{line-height:1.35}
+.rung b{font-weight:600;font-size:15px}
+.rung .small{line-height:1.4}
+.rung.done .n{background:var(--g);border-color:var(--g);color:#fff}
+.rung .tag{font-size:12px;font-weight:600;color:var(--g)}
+.rung.now{margin-top:8px;padding:18px;border-radius:20px;grid-template-columns:40px minmax(0,1fr);background:linear-gradient(160deg,color-mix(in srgb,var(--y) 14%,var(--b2)),var(--b2) 70%);border:1px solid color-mix(in srgb,var(--y) 45%,var(--line));box-shadow:0 18px 50px -28px color-mix(in srgb,var(--y) 60%,transparent)}
+.rung.now .n{background:var(--y);border-color:var(--y);color:var(--bg);box-shadow:0 0 0 5px color-mix(in srgb,var(--y) 18%,transparent)}
+.rung.now .lv{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--y)}
+.rung.now .lt{display:block;font:700 22px/1.15 Archivo,Inter,sans-serif;font-stretch:108%;margin-top:2px}
+.rung.now .muted{color:var(--soft)}
+.nm{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--y) 25%,var(--line));padding-top:14px;margin-top:2px}
+.fig{font-size:clamp(34px,8vw,52px);line-height:1;display:block;margin:6px 0 10px;color:var(--y)}
+.done-note{margin:12px 0 0 56px!important;color:var(--soft)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:16px}
+.fg .w,#lv-form>div:has(#p-freq),#lv-form>div:has(#l-sav){grid-column:1/-1}
+@media(max-width:340px){.fg{grid-template-columns:minmax(0,1fr)}}
+.fg>div:not(.spend){display:flex;flex-direction:column;justify-content:flex-end}
+.spend{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;grid-column:1/-1;flex-wrap:wrap}
+.spend a{color:var(--y);font-weight:600;white-space:nowrap;flex:none;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.spend b{font-family:Archivo,Inter,sans-serif;font-size:18px}
+.dq{grid-column:1/-1}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,transparent);gap:2px}
+.bar i{display:block;height:100%}
+.fkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-top:10px;color:var(--soft)}
+.fkey b{color:var(--ink);font-weight:600}
+.fkey span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--k);margin-right:6px}
+.note{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+/* ---------- sections ---------- */
+details.sec{border:1px solid var(--line);border-radius:20px;background:var(--b2);margin-top:12px;box-shadow:inset 0 1px 0 var(--hi)}
+details.sec>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto 32px;align-items:center;gap:14px;padding:18px clamp(16px,2.4vw,24px);cursor:pointer;border-radius:20px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+details.sec>summary p{margin-top:4px}
+.sf{font-size:clamp(20px,3vw,26px);color:var(--y);text-align:right;line-height:1.1}
+.sf small{display:block;font:600 12px/1.3 Inter,sans-serif;color:var(--soft);letter-spacing:0;margin-top:4px}
+.chev{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;color:var(--soft);transition:transform .2s}
+details[open] .chev{transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}}
+.sb{padding:4px clamp(16px,2.4vw,24px) clamp(18px,3vw,26px)}
+@media(max-width:520px){details.sec>summary{grid-template-columns:minmax(0,1fr) 32px}.sf{grid-row:2;grid-column:1/-1;text-align:left}}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+.presets button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:0 14px;min-height:40px;font-size:14px;font-weight:500}
+.presets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.f3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f3>div:last-child:nth-child(odd){grid-column:1/-1}}
+.cols{display:grid;gap:clamp(20px,3.5vw,44px);grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px}
+.figs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.figs b{display:block;font-size:clamp(20px,3.6vw,28px);line-height:1.1}
+.figs .hi{background:linear-gradient(160deg,color-mix(in srgb,var(--y) 14%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--y) 40%,var(--line))}
+.figs .hi b{color:var(--y)}
+@media(max-width:520px){.figs>div:first-child:nth-last-child(3){grid-column:1/-1}}
+svg{display:block;width:100%;overflow:visible}
+#fchart,#chart,#nchart{margin-top:24px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--soft);margin-top:8px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--k);margin-right:6px;vertical-align:3px}
+.row{display:grid;grid-template-columns:64px repeat(3,minmax(0,1fr)) 44px;gap:8px;align-items:center;border-bottom:1px solid var(--line);min-height:48px;font-size:14px;font-variant-numeric:tabular-nums}
+.row b{text-align:right;font-weight:600}
+.row.muted{font-size:12px;letter-spacing:.04em;text-transform:uppercase;min-height:32px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;grid-template-areas:"m n x" "s o x";gap:2px 10px;padding:8px 0}
+.row>:nth-child(1){grid-area:m;font-weight:600}.row>:nth-child(2){grid-area:s}.row>:nth-child(3){grid-area:o}.row>:nth-child(4){grid-area:n}.row>:nth-child(5){grid-area:x}
+.row>b:nth-child(2),.row>b:nth-child(3){text-align:left;font-size:12px;font-weight:500;color:var(--soft)}.row>b:nth-child(2)::before{content:"Saved "}.row>b:nth-child(3)::before{content:"Owed "}
+.row.muted{display:none}}
+.out{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px}
+.big{font-size:clamp(28px,6vw,44px);display:block;line-height:1.1;margin:2px 0 6px}
+.free{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,3.5vw,44px);align-items:start}
+@media(max-width:860px){.free{grid-template-columns:minmax(0,1fr)}}
+/* money that pays you */
+.age{font-size:clamp(44px,11vw,80px);line-height:.95;color:var(--y);letter-spacing:-.035em;display:block;margin:8px 0 12px}
+.age small{font:600 15px Inter,sans-serif;color:var(--soft);letter-spacing:0;margin-left:4px}
+.meter{margin:4px 0 14px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.meter .mh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.meter .mh b{font:700 22px/1 Archivo,Inter,sans-serif;color:var(--ink)}
+.meter .mh span{font-size:13px;color:var(--soft)}
+.meter .mt{display:flex;height:14px;border-radius:99px;overflow:hidden;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 7%,transparent) 0 6px,color-mix(in srgb,var(--ink) 3%,transparent) 6px 12px)}
+.meter .mt i{display:block;height:100%}
+.meter .fkey{margin-top:10px}
+.lev{display:grid;gap:0;margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.lev>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);font-size:14px}
+.lev>div:first-child{border-top:0}
+.lev b{color:var(--g);white-space:nowrap;flex:none;font-weight:600;text-align:right}
+.lev b .small{display:block;color:var(--soft);font-weight:500}
+/* spending categories */
+.cat{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;grid-template-areas:"n n n" "a t x";gap:6px 8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cat>input:first-child{grid-area:n;border-color:transparent;background:none;padding:0 2px;min-height:34px;font-weight:600}
+.cat>input:first-child:hover{border-color:var(--line)}
+.cat>input:first-child:focus{border-color:var(--y);padding:0 10px;background:var(--card)}
+.cat>input[type=number]{grid-area:a;min-height:44px}
+.cat .tog{grid-area:t}
+.cat .x{grid-area:x}
+.tog{border:1px solid var(--line);background:var(--card);color:#9b6fd0;border-radius:99px;min-height:44px;min-width:84px;padding:0 14px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tog::before{content:"";width:8px;height:8px;border-radius:50%;background:#c98bff}
+.tog.need{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.tog.need::before{background:#6b7482}
+.crow{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;margin-top:10px}
+.crow>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .t{height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent);overflow:hidden}.crow .t i{display:block;height:100%;border-radius:99px}
+.crow b{text-align:right;white-space:nowrap;font-weight:600}
+/* portfolio */
+.hold{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.hold>div:first-child b{font-weight:600;font-size:15px}
+.hold .hv{font-size:20px;text-align:right}
+.hin{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:10px;padding-top:12px;border-top:1px dashed var(--line);align-items:end}
+.hin label{margin:0;font-size:12px}.hin input{margin-top:4px;min-height:44px;padding:0 10px;background:var(--b2)}
+.rm{grid-column:1/-1;justify-self:end;background:none;border:0;color:var(--r);font-size:13px;font-weight:600;min-height:44px;padding:0 4px;display:inline-flex;align-items:center;gap:6px}
+.rm:hover{text-decoration:underline}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--k)}
+.as{display:grid;gap:8px;margin-top:12px}
+.as div{display:grid;grid-template-columns:10px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.as div::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:7px;background:var(--k)}
+footer{padding-block:20px 28px;border-top:1px solid var(--line);color:var(--soft)}
+/* tab views: the nav shows one section at a time */
+body.tabbed [data-pane]:not(.on){display:none!important}
+body.tabbed section.band+section.band{padding-top:clamp(12px,3vw,28px)}
+body.tabbed details.sec.on{margin-top:0}
+body.tabbed details.sec.on>summary{cursor:default;pointer-events:none;grid-template-columns:minmax(0,1fr) auto}
+body.tabbed details.sec.on>summary:hover{background:none}
+body.tabbed details.sec.on .chev{display:none}
+@media(max-width:520px){body.tabbed details.sec.on>summary{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<span class="mark"><i></i>MONEY LEVELS</span>
+<nav><a href="#level">Level</a><a href="#import">Import</a><a href="#spending">Spending</a><a href="#portfolio">Portfolio</a><a href="#freedom">Freedom</a><a href="#leaks">Leaks</a><a href="#checkin">Check-in</a><a href="#earn">Earn</a></nav>
+</div></header>
+
+<section class="band" data-pane="level" style="padding-top:clamp(28px,4vw,48px);padding-bottom:0"><div class="wrap">
+<h1>Your money, run like an empire.</h1>
+<p class="muted lede">Six levels from out of the red to empire. Put in your numbers, see where you stand, and get the one move that takes you up.</p>
+<div class="strip" id="strip"></div>
+<p class="small muted" id="nw-info" hidden style="margin-top:8px"></p>
+<div class="hero" id="level">
+<div class="ladder" id="ladder"></div>
+<div class="panel">
+<h2>Your numbers</h2>
+<p class="small muted" style="margin-top:6px">After tax. Rough is fine. Or <a href="#import" class="y" style="font-weight:600">import from Claude</a>.</p>
+<div class="fg" id="lv-form">
+<div><label for="p-freq">When you get paid</label><select id="p-freq"><option value="2w">Every fortnight</option><option value="w">Every week</option><option value="m">Monthly, on a set date</option><option value="lwd">Last working day of the month</option><option value="4w">Every 4 weeks</option></select></div>
+<div id="p-day-w"><label for="p-day">Day of the month</label><input id="p-day" type="number" inputmode="numeric" min="1" max="31"></div>
+<div id="p-anc-w" hidden><label for="p-anc">Last payday</label><input id="p-anc" type="date"></div>
+<div id="p-none" hidden></div>
+<div><label for="l-pay" id="l-pay-l">Take-home pay a month</label><input id="l-pay" type="number" inputmode="decimal" placeholder="e.g. 2150"></div>
+<div><label for="l-sav">Cash savings now</label><input id="l-sav" type="number" inputmode="decimal" placeholder="e.g. 3000"></div>
+<div class="spend"><span><span class="small muted" style="font-weight:600">Monthly spending</span><br><b id="sp-tot"></b> <span class="small muted" id="sp-split"></span></span><a href="#spending">Edit categories</a></div>
+<div class="dq"><label id="dq-l">Any credit cards, Afterpay or loans to pay off?</label><div class="seg" id="dq" role="group" aria-labelledby="dq-l"><button type="button" data-dq="no">No debt</button><button type="button" data-dq="yes">Yes, I have some</button></div></div>
+<div class="dbt"><label for="l-debt">Debt owed (cards, BNPL, loans)</label><input id="l-debt" type="number" inputmode="decimal" placeholder="e.g. 2500"></div>
+<div class="dbt"><label for="l-apr">Its interest rate (APR %)</label><input id="l-apr" type="number" inputmode="decimal" placeholder="e.g. 20"></div>
+<div class="dbt"><label for="l-dpay">Paying off a month</label><input id="l-dpay" type="number" inputmode="decimal" placeholder="e.g. 150"></div>
+<div><label for="l-inv">Investing a month</label><input id="l-inv" type="number" inputmode="decimal" placeholder="0 if none yet"></div>
+<div class="w"><label for="l-match">Super</label><select id="l-match"><option value="no">Haven't checked my super lately</option><option value="yes">Checked: one low-fee fund, employer paying in</option><option value="na">No super yet (not employed)</option></select></div>
+</div>
+<div class="bar" id="flow" role="img" style="margin-top:18px"></div>
+<div class="fkey" id="fkey"></div>
+<p class="small muted note">Bad debt means credit cards, Afterpay and other buy now pay later, and personal or car loans. HECS-HELP doesn't count as bad debt here: it's indexed rather than charged interest, and repaid through your tax once you earn over the threshold.</p>
+<p class="small y" id="l-samp" style="margin-top:6px"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+
+<details class="sec" data-pane id="import">
+<summary><div><h2>Import from Claude</h2><p class="small muted">Turn a bank export, budget spreadsheet or rough notes into your Vault in one paste</p></div><span class="sf" id="s-imp"></span><span class="chev" aria-hidden="true">+</span></summary>
+<div class="sb cols">
+<div>
+<h3>Copy this prompt into Claude</h3>
+<p class="small muted" style="margin-top:6px">Add your bank export, budget spreadsheet, screenshots or notes in the same message. Claude sends back your numbers as JSON, without account numbers or anything else that identifies you.</p>
+<textarea id="i-prompt" readonly rows="12" aria-label="Prompt to copy into Claude">I want to load my finances into The Vault, a free money tracker that works in Australian dollars (A$). It places me on a six-level money ladder, tracks my spending by category, my portfolio and my monthly net worth. From the information I give you at the end of this message (a bank export, budget spreadsheet, screenshots or rough notes), build one JSON object in exactly this shape:
+
+{
+  "app": "vault",
+  "v": 1,
+  "pay": { "amount": 2150, "cycle": "fortnightly", "last_payday": "2026-12-11" },
+  "savings": 1800,
+  "spending": [
+    { "name": "Rent", "monthly": 1300, "type": "need" },
+    { "name": "Groceries", "monthly": 450, "type": "need" },
+    { "name": "Eating out and takeaway", "monthly": 280, "type": "want" }
+  ],
+  "debts": [
+    { "name": "Credit card", "balance": 2400, "apr": 20.99, "monthly_payment": 120 }
+  ],
+  "investing_monthly": 200,
+  "super_status": "not_checked",
+  "holdings": [
+    { "name": "Global shares ETF", "type": "etf", "units": 20, "price": 120, "paid": 2100 },
+    { "name": "Bitcoin", "type": "crypto", "units": 0.004, "price": 140000, "paid": 500 },
+    { "name": "Super fund", "type": "super", "value": 9000 }
+  ],
+  "checkins": [
+    { "month": "2026-11", "cash": 1500, "investments": 11200, "debt": 2600, "side_income": 300 }
+  ]
+}
+
+Rules:
+1. Reply with one JSON object only, with no commentary before or after it.
+2. "app" must be "vault" and "v" must be 1.
+3. Every amount is a plain number in Australian dollars, with no symbols or commas: 1250.5, not "$1,250.50".
+4. Leave out any section you have no information for. Sections I include replace what's in the app, except check-ins, which are added month by month.
+5. pay: "amount" is take-home pay after tax for each payday. "cycle" is one of "weekly", "fortnightly", "four-weekly", "monthly" or "last-working-day". For "monthly", add "day" (1 to 31). For "weekly", "fortnightly" and "four-weekly", add "last_payday" as YYYY-MM-DD.
+6. spending: monthly averages by category (weekly amounts times 52, divided by 12). "type" is "need" for costs of living (rent, bills, groceries, transport, phone, insurance) or "want" for everything else (eating out, going out, subscriptions, shopping, betting, hobbies). Don't count savings transfers, investing, debt repayments or transfers between my own accounts as spending.
+7. savings: total cash in my savings accounts now.
+8. debts: high-interest debt only: credit cards, Afterpay and other buy now pay later, personal and car loans. Leave out HECS-HELP and home loans. "apr" is the yearly interest rate in percent (0 for interest-free BNPL).
+9. investing_monthly: how much I invest each month outside super.
+10. super_status: "checked" (one low-fee fund, employer paying in), "not_checked", or "none" (no super yet).
+11. holdings: what I own now, apart from cash (cash goes in "savings" only, so it isn't counted twice). "type" is one of "etf", "shares", "crypto", "super", "property" or "other". For etf, shares and crypto give "units" and "price" (A$ per unit). For the others give "value". "paid" is the total I put in, if known.
+12. checkins: optional month-end snapshots, "month" as YYYY-MM, with "cash", "investments" (including super), "debt" and "side_income".
+13. Privacy: never include account numbers, BSBs, card numbers, member or reference numbers, names of people or businesses I paid, addresses or individual transactions. Only category totals, balances and the names of holdings.
+14. If you don't know my take-home pay and how often I'm paid, ask me before answering. For anything else, make a sensible estimate and round to whole dollars.
+
+My information:
+</textarea>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn" id="i-copy">Copy prompt</button><span class="small muted" id="i-copied" aria-live="polite"></span></div>
+</div>
+<div>
+<h3>Paste Claude's reply</h3>
+<p class="small muted" style="margin-top:6px">Paste the whole reply. You'll see what changes before anything is saved.</p>
+<textarea id="i-paste" rows="10" aria-label="Claude's reply" style="margin-top:10px"></textarea>
+<button class="btn" id="i-check" style="margin-top:10px">Check it</button>
+<div id="i-out" aria-live="polite"></div>
+</div>
+</div>
+</details>
+
+<details class="sec" data-pane id="spending">
+<summary><div><h2>Where your money goes</h2><p class="small muted">Your spending by category, needs and wants</p></div><span class="sf" id="s-spend"></span><span class="chev" aria-hidden="true">+</span></summary>
+<div class="sb cols">
+<div>
+<p class="small muted">Monthly amounts. Tap Need or Want to switch. Needs count as essentials for your safety net and freedom number.</p>
+<div id="k-list"></div>
+<button class="ghost" id="k-add" style="margin-top:10px">+ Add category</button>
+</div>
+<div>
+<div class="figs" id="k-figs"></div>
+<h3 style="margin-top:20px">Biggest first, as a share of your pay</h3>
+<div id="k-bars"></div>
+</div>
+</div>
+</details>
+
+<details class="sec" data-pane id="portfolio">
+<summary><div><h2>Portfolio</h2><p class="small muted">Shares, ETFs, crypto and super, plus your cash savings</p></div><span class="sf" id="s-port"></span><span class="chev" aria-hidden="true">+</span></summary>
+<div class="sb">
+<div class="figs" id="p-figs"></div>
+<div class="bar" id="p-bar" role="img" style="margin-top:16px;height:18px"></div>
+<div class="fkey" id="p-key"></div>
+<div class="cols" style="margin-top:22px">
+<div>
+<h3>Rough assessment</h3>
+<div class="as" id="p-as"></div>
+<p class="small muted" style="margin-top:10px">General observations, not advice on what to buy or sell.</p>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Holdings</h3><span class="small muted" id="p-live"></span></div>
+<p class="small y" id="p-samp" style="margin-top:4px"></p>
+<div id="p-list"></div>
+<h3 style="margin-top:20px">Add a holding</h3>
+<div class="fg" style="margin-top:8px">
+<div><label for="a-t">Type</label><select id="a-t"></select></div>
+<div><label for="a-n">Name</label><input id="a-n" list="coins"><datalist id="coins"></datalist></div>
+<div id="a-q-w"><label for="a-q">Units held</label><input id="a-q" type="number" inputmode="decimal"></div>
+<div><label for="a-p" id="a-p-l">Price per unit (A$)</label><input id="a-p" type="number" inputmode="decimal"></div>
+<div><label for="a-c">Paid in total (A$, optional)</label><input id="a-c" type="number" inputmode="decimal"></div>
+<div style="align-self:end"><button class="btn" id="a-add" style="width:100%">Add holding</button></div>
+</div>
+<p class="small muted" style="margin-top:8px">Prices are the ones you type in. Update crypto, share and ETF prices when you check in each payday.</p>
+</div>
+</div>
+</div>
+</details>
+
+<details class="sec" data-pane id="freedom">
+<summary><div><h2>Money that pays you</h2><p class="small muted">What your investments and side income bring in each month</p></div><span class="sf" id="s-free"></span><span class="chev" aria-hidden="true">+</span></summary>
+<div class="sb free">
+<div>
+<p class="small muted">No retirement age here. The game is income your money makes, climbing every month until it covers your life. Uses your portfolio, spending and investing from above.</p>
+<div class="f3" style="margin-top:14px">
+<div><label for="f-now">Invested outside super (A$)</label><input id="f-now" type="number" inputmode="decimal"></div>
+<div><label for="f-tgt">Target it pays you a month (A$)</label><input id="f-tgt" type="number" inputmode="decimal"></div>
+<div><label for="f-r">Yearly growth after inflation</label><select id="f-r"><option value="0.03">3% cautious</option><option value="0.05" selected>5% about average</option><option value="0.07">7% optimistic</option></select></div>
+</div>
+<button class="ghost" id="f-use" style="margin-top:10px"></button>
+<h3 style="margin-top:20px">In 10 years, what it pays you a month</h3>
+<div class="lev" id="f-lev"></div>
+</div>
+<div class="panel">
+<div id="f-out"></div>
+<svg id="fchart" height="210" role="img" aria-label="What your investments could pay you each month, growing towards your target"></svg>
+<div class="legend"><span style="--k:var(--y)">What your money pays you a month</span><span style="--k:var(--soft)">Your target</span></div>
+<p class="small muted" style="margin-top:10px">Estimate only. Uses the 4% rule: take out about 4% of what's invested each year (a third of a cent on the dollar each month). Growth is after inflation, so figures are in today's dollars. Super isn't counted: it's locked until preservation age.</p>
+</div>
+</div>
+</details>
+
+<details class="sec" data-pane id="leaks">
+<summary><div><h2>Find your leaks</h2><p class="small muted">What everyday habits cost and how much faster you'd level up</p></div><span class="sf" id="s-leak"></span><span class="chev" aria-hidden="true">+</span></summary>
+<div class="sb cols">
+<div>
+<div class="presets" id="presets"></div>
+<div class="f3">
+<div><label for="h-amt">Cost (A$)</label><input id="h-amt" type="number" inputmode="decimal" value="35"></div>
+<div><label for="h-per">How often</label><select id="h-per"><option value="365">Every day</option><option value="260">Every workday</option><option value="52" selected>Every week</option><option value="12">Every month</option></select></div>
+<div><label for="h-n">Times each</label><input id="h-n" type="number" inputmode="numeric" value="2"></div>
+</div>
+<div class="out" id="h-move"></div>
+</div>
+<div>
+<div class="figs" id="h-figs"></div>
+<h3 style="margin-top:20px">If you invested it instead</h3>
+<svg id="chart" height="180" role="img" aria-label="Money saved versus invested over ten years"></svg>
+<div class="legend"><span style="--k:var(--soft)">Just saved</span><span style="--k:var(--y)">Invested at about 7% a year</span></div>
+</div>
+</div>
+</details>
+
+<details class="sec" data-pane id="checkin">
+<summary><div><h2>Monthly check-in</h2><p class="small muted" id="s-chk-sub">Log it on payday and watch your net worth climb</p></div><span class="sf" id="s-chk"></span><span class="chev" aria-hidden="true">+</span></summary>
+<div class="sb cols">
+<div>
+<div class="fg" style="margin-top:0">
+<div><label for="c-mon">Month</label><input id="c-mon" type="month"></div>
+<div style="align-self:end"><button class="ghost" id="c-fill" style="width:100%">Fill from my numbers</button></div>
+<div><label for="c-sav">Cash savings (A$)</label><input id="c-sav" type="number" inputmode="decimal"></div>
+<div><label for="c-inv">Investments and super (A$)</label><input id="c-inv" type="number" inputmode="decimal"></div>
+<div id="c-debt-w"><label for="c-debt">Debt owed (A$)</label><input id="c-debt" type="number" inputmode="decimal"></div>
+<div><label for="c-side">Side income this month (A$)</label><input id="c-side" type="number" inputmode="decimal"></div>
+<div class="w"><button class="btn" id="c-add" style="width:100%">Save check-in</button></div>
+</div>
+<p class="small y" id="c-samp" style="margin-top:10px"></p>
+<div style="margin-top:12px"><div class="row muted"><span>Month</span><b>Saved</b><b>Owed</b><b>Net</b><span></span></div><div id="c-list"></div></div>
+</div>
+<div>
+<div class="figs" id="c-figs"></div>
+<h3 style="margin-top:20px">Net worth</h3>
+<svg id="nchart" height="200" role="img" aria-label="Net worth by month"></svg>
+</div>
+</div>
+</details>
+
+<details class="sec" data-pane id="earn">
+<summary><div><h2>Earn more</h2><p class="small muted">Your real hourly rate and side-hustle hours</p></div><span class="sf" id="s-earn"></span><span class="chev" aria-hidden="true">+</span></summary>
+<div class="sb cols">
+<div>
+<h3>What your time is worth</h3>
+<p class="small muted" style="margin-top:6px">Counts the commute too. Price everything you buy in hours of your life.</p>
+<div class="f3" style="margin-top:12px">
+<div><label for="e-hrs">Hours worked a week</label><input id="e-hrs" type="number" inputmode="decimal" placeholder="e.g. 38"></div>
+<div><label for="e-com">Commute hours a week</label><input id="e-com" type="number" inputmode="decimal" placeholder="e.g. 5"></div>
+<div><label for="e-buy">Something you want (A$)</label><input id="e-buy" type="number" inputmode="decimal" value="120"></div>
+</div>
+<div class="out" id="e-out"></div>
+</div>
+<div>
+<h3>Side income target</h3>
+<p class="small muted" style="margin-top:6px">How many hours a week a side hustle needs to hit your number.</p>
+<div class="f3" style="margin-top:12px">
+<div><label for="s-tgt">Extra a month (A$)</label><input id="s-tgt" type="number" inputmode="decimal" value="800"></div>
+<div><label for="s-rate">You'd charge (A$/hr)</label><input id="s-rate" type="number" inputmode="decimal" value="35"></div>
+<div><label for="s-wks">How often</label><select id="s-wks"><option value="4.33" selected>Every week</option><option value="2.17">Every other week</option></select></div>
+</div>
+<div class="out" id="s-out"></div>
+</div>
+</div>
+</details>
+
+</div></section>
+<footer class="wrap small muted">For education only, not financial advice. The levels are a general order many people follow, the portfolio assessment is general observation, and what your investments pay you is an estimate using the 4% rule of thumb; none of it is a plan for your situation. Investments, especially crypto, can go down as well as up. Tax, super and HECS-HELP rules change, so check the ATO for current figures. Your entries are saved in this browser only.</footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gbp=n=>(n<0?'−':'')+'A$'+Math.round(Math.abs(n)).toLocaleString('en-AU');
+const short=n=>Math.abs(n)>=1e6?(n<0?'−':'')+'A$'+(Math.abs(n)/1e6).toFixed(Math.abs(n)>=1e7?0:1)+'m':Math.abs(n)>=1e4?(n<0?'−':'')+'A$'+Math.round(Math.abs(n)/1e3)+'k':gbp(n);
+const num=id=>Math.max(0,+$(id).value||0);
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const when=m=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m);return d.toLocaleDateString('en-AU',{month:'long',year:'numeric'})};
+const mos=m=>m+' month'+(m===1?'':'s');
+const fv=(mo,yrs,r=.07)=>{const i=r/12,n=yrs*12;return i?mo*((1+i)**n-1)/i:mo*n};
+const payoff=(B,apr,P)=>{const r=apr/1200;let m=0,int=0;while(B>0.005&&m<600){const x=B*r;int+=x;B=B+x-P;m++;if(P<=x)return{m:Infinity,int}}return{m,int}};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+
+// saved state (ml.lvl from earlier versions stored monthly ess/fun; turned into two categories)
+const S0=load('ml.lvl'),K0=load('ml.cat');
+let sample=!S0&&!K0;
+// a new player starts empty: no sample numbers, just suggested category names at A$0 and grey placeholders
+const S=S0||{};
+let K=K0||(S0?[{id:1,n:'Essentials',a:S0.ess||0,e:1},{id:2,n:'Everything else',a:S0.fun||0,e:0}]:[['Rent',1],['Bills and utilities',1],['Groceries',1],['Transport (fuel, rego, public transport)',1],['Phone and internet',1],['Gym',0],['Eating out and takeaway',0],['Going out',0],['Subscriptions',0],['Clothes and shopping',0],['Other',0]].map((c,i)=>({id:i+1,n:c[0],a:0,e:c[1]})));
+const PAY=load('ml.pay')||{f:'2w',d:15,a:''};
+const LF=['pay','sav','debt','apr','dpay','inv'];
+LF.forEach(k=>$('l-'+k).value=S0?(S[k]??0):'');$('l-match').value=S.match||'no';
+$('p-freq').value=PAY.f;$('p-day').value=PAY.d;$('p-anc').value=PAY.a||ymd(today());
+const mark=()=>{sample=false};
+const saveNums=()=>{if(sample)return;const o={match:$('l-match').value};LF.forEach(k=>o[k]=num('l-'+k));save('ml.lvl',o);save('ml.cat',K);save('ml.pay',{f:$('p-freq').value,d:num('p-day'),a:$('p-anc').value})};
+
+// payday
+const FAC={m:1,lwd:1,w:52/12,'2w':26/12,'4w':13/12};
+const easter=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da)};
+const hol=d=>{if(d.getDay()%6===0)return true;const md=(d.getMonth()+1)*100+d.getDate();if([101,126,425,1225,1226].includes(md))return true;const e=easter(d.getFullYear()),x=Math.round((d-e)/864e5);return x===-2||x===1};
+const wd=d=>{while(hol(d))d.setDate(d.getDate()-1);return d};
+function nextPay(){
+ const f=$('p-freq').value,t=today();
+ if(f==='m'||f==='lwd'){for(let k=0;k<3;k++){const y=t.getFullYear(),m=t.getMonth()+k,last=new Date(y,m+1,0).getDate(),d=wd(new Date(y,m,f==='lwd'?last:Math.min(Math.max(1,num('p-day')||1),last)));if(d>=t)return d}return t}
+ const step={w:7,'2w':14,'4w':28}[f],p=$('p-anc').value.split('-'),a=p.length===3?new Date(+p[0],+p[1]-1,+p[2]):t,diff=Math.round((t-a)/864e5);
+ const d=new Date(a);if(diff>0)d.setDate(d.getDate()+Math.ceil(diff/step)*step);return d;
+}
+const payM=()=>num('l-pay')*FAC[$('p-freq').value];
+
+// levels
+const LV=[['Out of the red','Spend less than you earn'],['Cushioned','A$2,000 so surprises don\'t go on a card or Afterpay'],['Debt-free','Clear credit cards, BNPL, personal and car loans'],['Bulletproof','Three months of essentials in cash'],['Building','Sort your super, then invest every month'],['Empire','Grow your income, raise your investing, buy your freedom']];
+const V=()=>({pay:payM(),ess:K.filter(c=>c.e).reduce((t,c)=>t+(+c.a||0),0),fun:K.filter(c=>!c.e).reduce((t,c)=>t+(+c.a||0),0),sav:num('l-sav'),debt:num('l-debt'),apr:num('l-apr'),dpay:num('l-dpay'),inv:num('l-inv'),match:$('l-match').value});
+function plan(v,extra=0){
+ const free=v.pay-v.ess-v.fun-v.dpay-v.inv+extra,safe=Math.max(2000,v.ess*3);
+ if(!v.pay||free<0)return{lv:0,free,m:Infinity,fig:v.pay?gbp(-free)+' a month':'Add your pay',line:v.pay?`You're spending ${gbp(-free)} more than you take home each month. Trim your wants first.`:'Put in your take-home pay to see your level.',tip:v.pay?'Open Spending and Find your leaks to close the gap.':'Pay, savings and spending are all it needs. Rough is fine.'};
+ if(v.sav<2000){const g=2000-v.sav,m=free>0?Math.ceil(g/free):Infinity;return{lv:1,free,m,fig:gbp(g)+' to go',line:free>0?`Put your spare ${gbp(free)} a month aside and you're there in ${mos(m)}, around ${when(m)}.`:'You have nothing spare each month yet. Free up some money first.',tip:'Keep it in a high-interest savings account, separate from your everyday account.'}}
+ if(v.debt>0){const P=v.dpay+Math.max(0,free),a=payoff(v.debt,v.apr,P),b=payoff(v.debt,v.apr,v.dpay);
+  return{lv:2,free,m:a.m,fig:gbp(v.debt)+' to clear',line:a.m<Infinity?`Throw your ${gbp(v.dpay)} payment plus your spare ${gbp(Math.max(0,free))} at it and it's gone in ${mos(a.m)}, around ${when(a.m)}.`:'At this payment the interest grows faster than you pay it off. Pay in more each month.',tip:a.m<Infinity?(b.m<Infinity?`Paying only ${gbp(v.dpay)} a month would take ${mos(b.m)} and cost ${gbp(b.int-a.int)} more in interest.`:`Paying only ${gbp(v.dpay)} a month would never clear it.`)+' If you have several debts, the highest rate goes first.':'Look at a 0% balance transfer card or call the lender about a plan.'}}
+ if(v.sav<safe){const g=safe-v.sav,m=free>0?Math.ceil(g/free):Infinity;return{lv:3,free,m,fig:gbp(g)+' to go',line:`Three months of essentials is ${gbp(safe)}. `+(free>0?`At ${gbp(free)} a month you're there in ${mos(m)}, around ${when(m)}.`:'Free up some spare money each month to build it.'),tip:'With this in the bank, losing your job or a broken-down car is a problem, not a crisis.'}}
+ if(v.match==='no'||!v.inv){const amt=v.inv||Math.max(0,free);
+  return{lv:4,free,m:0,fig:v.match==='no'?'Check your super':gbp(amt)+' a month',line:v.match==='no'?'Your employer has to pay the super guarantee on top of your wage. Check it\'s landing, roll any old accounts into one so you\'re not paying fees twice (myGov shows them all), and look at your fund\'s fees and investment option. Then set up a monthly investment.':`Set up an automatic monthly investment on payday. ${gbp(amt)} a month at about 7% a year could grow to around ${gbp(fv(amt,20))} in 20 years.`,tip:'Many Australians invest through low-cost ETFs on a share-trading platform, and some add extra to super. Learn how fees and tax work before you choose.'}}
+ return{lv:5,free,m:0,fig:gbp(fv(v.inv,20)),line:`Your ${gbp(v.inv)} a month at about 7% a year could be around that in 20 years. Every extra A$100 a month adds about ${gbp(fv(100,20))}.`,tip:'Now it\'s about income: raise your rate, add a side income and put every pay rise into investing before you get used to spending it.'};
+}
+let cur,v;
+function levels(){
+ const f=$('p-freq').value;$('p-day-w').hidden=f!=='m';$('p-anc-w').hidden=!['w','2w','4w'].includes(f);$('p-none').hidden=f!=='lwd';
+ $('l-pay-l').textContent=f==='m'||f==='lwd'?'Take-home pay a month':'Take-home each payday';
+ v=V();cur=plan(v);
+ if(!sample){clearTimeout(window.__lvT);const L=cur.lv;window.__lvT=setTimeout(()=>{try{localStorage.setItem('hub.money.lv',String(L))}catch(e){}},1500)}
+ $('l-samp').textContent=sample?'Start with your take-home pay. Everything saves in this browser.':'';
+ $('sp-tot').textContent=gbp(v.ess+v.fun);$('sp-split').textContent=`needs ${gbp(v.ess)} · wants ${gbp(v.fun)}`;
+ $('ladder').innerHTML=LV.map((l,i)=>[l,i]).reverse().filter(([l,i])=>i>=cur.lv).map(([l,i])=>i===cur.lv?`<div class="rung now"><span class="n">${i+1}</span><div><span class="lv">You're on level ${i+1} of 6</span><b class="lt">${l[0]}</b></div><div class="nm"><span class="eyebrow">Your next move</span><span class="fig">${esc(cur.fig)}</span><p>${esc(cur.line)}</p><p class="small muted" style="margin-top:8px">${esc(cur.tip)}</p></div></div>`:`<div class="rung${i<cur.lv?' done':''}"><span class="n">${i<cur.lv?'✓':i+1}</span><div><b>${l[0]}</b><br><span class="small muted">${l[1]}</span></div>${i<cur.lv?'<span class="tag">Done</span>':''}</div>`).join('')+(cur.lv>0?`<p class="small done-note">✓ Behind you: ${LV.slice(0,cur.lv).map(l=>l[0]).join(' · ')}</p>`:'');
+ const seg=[['Needs',v.ess,'#6b7482'],['Wants',v.fun,'#c98bff'],['Debt',v.dpay,'var(--r)'],['Investing',v.inv,'var(--bl)'],[cur.free<0?'Overspent':'Spare',Math.abs(cur.free),cur.free<0?'repeating-linear-gradient(45deg,var(--r) 0 5px,transparent 5px 10px)':'var(--g)']].filter(s=>s[1]>0);
+ const tot=seg.reduce((t,s)=>t+s[1],0)||1;
+ $('flow').innerHTML=seg.map(s=>`<i style="width:${s[1]/tot*100}%;background:${s[2]}" title="${s[0]}: ${gbp(s[1])}"></i>`).join('');
+ $('flow').setAttribute('aria-label','Where your pay goes each month: '+seg.map(s=>s[0]+' '+gbp(s[1])).join(', '));
+ $('fkey').innerHTML=seg.map(s=>`<span style="--k:${s[2]}">${s[0]} <b>${gbp(s[1])}</b></span>`).join('');
+}
+
+// spending categories
+let kid=Math.max(0,...K.map(c=>c.id))+1;
+function catList(){
+ $('k-list').innerHTML=K.map(c=>`<div class="cat" data-id="${c.id}"><input id="k-n-${c.id}" value="${esc(c.n)}" aria-label="Category name"><input id="k-a-${c.id}" type="number" inputmode="decimal" value="${+c.a||0}" aria-label="${esc(c.n)} a month"><button class="tog${c.e?' need':''}" data-tog aria-pressed="${!!c.e}">${c.e?'Need':'Want'}</button><button class="x" data-del aria-label="Remove ${esc(c.n)}">×</button></div>`).join('');
+}
+function catBars(){
+ const s=[...K].filter(c=>+c.a>0).sort((a,b)=>b.a-a.a),mx=Math.max(1,...s.map(c=>+c.a)),p=v.pay||1;
+ $('k-figs').innerHTML=[[gbp(v.ess+v.fun),'a month','hi'],[gbp(v.ess),`needs · ${Math.round(v.ess/p*100)}% of pay`],[gbp(v.fun),`wants · ${Math.round(v.fun/p*100)}% of pay`]].map(x=>`<div class="${x[2]||''}"><b>${x[0]}</b><span class="small muted">${x[1]}</span></div>`).join('');
+ $('k-bars').innerHTML=s.map(c=>`<div class="crow"><span>${esc(c.n)}</span><div class="t"><i style="width:${c.a/mx*100}%;background:${c.e?'#6b7482':'#c98bff'}"></i></div><b>${gbp(c.a)} <span class="muted small">${Math.round(c.a/p*100)}%</span></b></div>`).join('')+'<div class="fkey"><span style="--k:#6b7482">Need</span><span style="--k:#c98bff">Want</span></div>';
+}
+$('k-list').addEventListener('input',e=>{const r=e.target.closest('.cat'),c=r&&K.find(x=>x.id==r.dataset.id);if(!c)return;if(e.target.id.startsWith('k-n-'))c.n=e.target.value;else c.a=Math.max(0,+e.target.value||0);mark();soon()});
+$('k-list').addEventListener('click',e=>{const r=e.target.closest('.cat');if(!r)return;const c=K.find(x=>x.id==r.dataset.id);if(e.target.closest('[data-tog]'))c.e=c.e?0:1;else if(e.target.closest('[data-del]'))K=K.filter(x=>x!==c);else return;mark();catList();refresh()});
+$('k-add').addEventListener('click',()=>{const id=kid++;K.push({id,n:'New category',a:0,e:0});mark();catList();refresh();const i=$('k-n-'+id);i.focus();i.select()});
+let lastF=$('p-freq').value;
+$('p-freq').addEventListener('change',()=>{const f=$('p-freq').value,x=num('l-pay')*FAC[lastF]/FAC[f];if(x)$('l-pay').value=Math.round(x);lastF=f;mark();refresh()});
+const soon=()=>{clearTimeout(window.__rT);window.__rT=setTimeout(refresh,800)};
+// debt boxes only show if you have debt
+const dqSet=(yes,save)=>{document.querySelectorAll('.dbt').forEach(e=>e.hidden=!yes);document.querySelectorAll('[data-dq]').forEach(b=>{const on=(b.dataset.dq==='yes')===yes;b.setAttribute('aria-pressed',on)});if(!yes&&save){['l-debt','l-apr','l-dpay'].forEach(i=>$(i).value=0)}};
+if(S0)dqSet(num('l-debt')>0||num('l-dpay')>0,false);else document.querySelectorAll('.dbt').forEach(e=>e.hidden=true); // new players pick No debt or Yes themselves
+$('dq').addEventListener('click',e=>{const b=e.target.closest('[data-dq]');if(!b)return;const yes=b.dataset.dq==='yes';dqSet(yes,true);mark();clearTimeout(window.__rT);refresh();if(yes)$('l-debt').focus()});
+$('lv-form').addEventListener('input',()=>{mark();soon()});$('lv-form').addEventListener('change',()=>{mark();clearTimeout(window.__rT);refresh()});
+
+// portfolio
+const TY=[['fund','ETFs and funds','#5b95ff',1],['stock','Shares','#8fd3ff',1],['crypto','Crypto','#c98bff',1],['pension','Super','#3ccf7f',0],['cash','Cash','#ffd84a',0],['property','Property','#ff9f5b',0],['other','Other','#959ca7',0]];
+const ty=k=>TY.find(t=>t[0]===k)||TY[6];
+const COINS={bitcoin:['Bitcoin','BTC'],ethereum:['Ethereum','ETH'],solana:['Solana','SOL'],ripple:['XRP','XRP'],cardano:['Cardano','ADA'],dogecoin:['Dogecoin','DOGE'],binancecoin:['BNB','BNB'],litecoin:['Litecoin','LTC']};
+const cgFor=n=>{const s=n.trim().toLowerCase();for(const k in COINS){const c=COINS[k];if(s===c[0].toLowerCase()||s===c[1].toLowerCase()||s===k)return k}return null};
+$('a-t').innerHTML=TY.filter(t=>t[0]!=='cash').map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('');
+$('coins').innerHTML=Object.values(COINS).map(c=>`<option value="${c[0]}">`).join('');
+let P=load('ml.port');
+if(!P||P.sample||!Array.isArray(P.h))P={ts:0,h:[]}; // old sample holdings are dropped; real ones are never marked sample
+const hv=h=>ty(h.t)[3]?(+h.q||0)*(+h.p||0):(+h.p||0);
+const savePort=()=>save('ml.port',P);
+// one source of truth for cash: "Cash savings now" (#l-sav). Old cash holdings fold into it once so cash never counts twice.
+let cashNote='';
+{const ch=P.h.filter(h=>h.t==='cash');if(ch.length){const c=Math.round(ch.reduce((t,h)=>t+hv(h),0));P.h=P.h.filter(h=>h.t!=='cash');
+ if(!P.sample){if(!num('l-sav')&&c){$('l-sav').value=c;sample=false;cashNote=`Your cash holding (${gbp(c)}) is now your Cash savings figure, so it counts once.`}else if(c&&c!==Math.round(num('l-sav')))cashNote=`Cash now lives in one place: Cash savings (${gbp(num('l-sav'))}). Your old cash holding of ${gbp(c)} was taken out of the portfolio so cash isn't counted twice. If that was extra money, add it to Cash savings.`;savePort()}}}
+let hid=Math.max(0,...P.h.map(h=>h.id))+1;
+// real holdings count in net worth; sample holdings only count while the whole Vault is still the sample
+const pReal=()=>!P.sample||sample;
+const pSum=()=>{const by={};let T=0;P.h.forEach(h=>{const x=hv(h);by[h.t]=(by[h.t]||0)+x;T+=x});const cash=num('l-sav');by.cash=cash;return{by,T:T+cash,inv:T}};
+const NW=()=>{const {by,inv}=pSum(),i=pReal()?inv:0,c=num('l-sav'),d=num('l-debt');return{c,i,d,n:c+i-d,prop:pReal()&&by.property>0,sup:pReal()&&by.pension>0}};
+const accInv=()=>{if(!pReal())return 0;const {by}=pSum();return(by.fund||0)+(by.stock||0)+(by.crypto||0)+(by.other||0)};
+const gainTxt=h=>{const c=+h.c;if(!c)return'';const g=hv(h)-c;return`<span class="${g<0?'rd':'gn'}">${g<0?'':'+'}${gbp(g)} (${g<0?'':'+'}${Math.round(g/c*100)}%)</span>`};
+const priceFmt=p=>p>=100?Math.round(p*100)/100:+(+p).toPrecision(4);
+function portList(){
+ $('p-samp').textContent=(P.sample?(sample?'Sample holdings shown. They clear when you add your first one.':'Sample holdings shown. They don\'t count in your net worth, and clear when you add your first one.'):'')+(cashNote?(P.sample?' ':'')+cashNote:'');
+ const sv=Math.round(num('l-sav'));
+ $('p-list').innerHTML=`<div class="hold" data-cash><div><b>Cash savings</b><br><span class="small muted"><span class="dot" style="--k:#ffd84a"></span>Same figure as Cash savings now</span></div><b class="hv" id="hv-cash">${gbp(sv)}</b><div class="hin"><label>Value (A$)<input id="p-cash" type="number" inputmode="decimal" value="${sv}"></label></div></div>`+(P.h.map(h=>{const u=ty(h.t)[3];return`<div class="hold" data-id="${h.id}"><div><b>${esc(h.n)}</b><br><span class="small muted"><span class="dot" style="--k:${ty(h.t)[2]}"></span>${ty(h.t)[1]}</span> <span class="small" id="hg-${h.id}">${gainTxt(h)}</span></div><b class="hv" id="hv-${h.id}">${gbp(hv(h))}</b><div class="hin">${u?`<label>Units<input id="pq-${h.id}" data-k="q" type="number" inputmode="decimal" value="${+h.q}"></label><label>Price (A$)<input id="pp-${h.id}" data-k="p" type="number" inputmode="decimal" value="${priceFmt(h.p)}"></label>`:`<label>Value (A$)<input id="pp-${h.id}" data-k="p" type="number" inputmode="decimal" value="${+h.p}"></label>`}<label>Paid in (A$)<input id="pc-${h.id}" data-k="c" type="number" inputmode="decimal" value="${h.c??''}"></label></div><button class="rm" data-del aria-label="Remove ${esc(h.n)}">Remove holding</button></div>`}).join('')||'<p class="muted small" style="padding:10px 0">No investments logged yet. Add what you own below.</p>');
+}
+function portSum(){
+ $('p-live').textContent=P.ts?'Prices updated '+new Date(P.ts).toLocaleDateString('en-AU',{day:'numeric',month:'short'}):'Prices as you entered them';
+ const {by,T,inv}=pSum(),paid=P.h.reduce((t,h)=>t+(+h.c||0),0),paidV=P.h.reduce((t,h)=>t+(+h.c?hv(h):0),0),g=paidV-paid;
+ const pc0=$('p-cash');if(pc0&&document.activeElement!==pc0)pc0.value=Math.round(num('l-sav'));if($('hv-cash'))$('hv-cash').textContent=gbp(num('l-sav'));
+ $('p-figs').innerHTML=[[gbp(T),'cash plus investments','hi'],[gbp(inv),'invested (incl. super)'],[paid?`<span class="${g<0?'rd':'gn'}">${g<0?'':'+'}${gbp(g)}</span>`:'–',paid?`gain on ${gbp(paid)} paid in`:'add what you paid to see gains']].map(x=>`<div class="${x[2]||''}"><b>${x[0]}</b><span class="small muted">${x[1]}</span></div>`).join('');
+ const seg=TY.filter(t=>by[t[0]]>0);
+ $('p-bar').innerHTML=seg.map(t=>`<i style="width:${by[t[0]]/(T||1)*100}%;background:${t[2]}"></i>`).join('');
+ $('p-bar').setAttribute('aria-label','Portfolio by type: '+seg.map(t=>t[1]+' '+gbp(by[t[0]])).join(', '));
+ $('p-key').innerHTML=seg.map(t=>`<span style="--k:${t[2]}">${t[1]} <b>${gbp(by[t[0]])}</b> ${Math.round(by[t[0]]/T*100)}%</span>`).join('');
+ const A=[];
+ if(!T)A.push(['var(--soft)','Add what you own to see where your money sits.']);
+ else{
+  const pc=k=>Math.round((by[k]||0)/T*100),cash=by.cash||0,mo=v.ess?cash/v.ess:0;
+  A.push(cash?[mo>=3?'var(--g)':'var(--y)',`Cash covers about ${mo.toFixed(1)} months of your essentials. ${mo>=3?'That\'s a solid safety net.':'Three months is the usual safety net before taking on more risk.'}`]:['var(--y)','No cash savings yet. A cash safety net comes before investing for most people.']);
+  const gr=pc('fund')+pc('stock')+pc('pension');if(gr)A.push(['var(--g)',`${gr}% is in ETFs, shares and super, the assets that have grown most over the long run (history isn't a promise).`]);
+  if(by.crypto)A.push([pc('crypto')>20?'var(--r)':'var(--y)',`${pc('crypto')}% is in crypto, which can rise or fall by half in a year. ${pc('crypto')>20?'That\'s a big slice of your wealth riding on it; many people keep high-risk assets small.':'A small high-risk slice.'}`]);
+  const big=P.h.filter(h=>!['cash','pension','fund'].includes(h.t)).sort((a,b)=>hv(b)-hv(a))[0];
+  if(big&&hv(big)/T>.4)A.push(['var(--r)',`${Math.round(hv(big)/T*100)}% is in one holding, ${big.n}. If that one goes wrong, most of your wealth goes with it. Funds spread that risk.`]);
+  if(!by.pension&&v.match!=='na')A.push(['var(--soft)','No super logged. Add your balance from your fund\'s app or myGov: for many people it\'s their biggest pot.']);
+ }
+ $('p-as').innerHTML=A.map(a=>`<div style="--k:${a[0]}"><span>${esc(a[1])}</span></div>`).join('');
+}
+$('p-list').addEventListener('input',e=>{if(e.target.id==='p-cash'){$('l-sav').value=e.target.value;$('hv-cash').textContent=gbp(num('l-sav'));mark();soon();return}
+ const r=e.target.closest('.hold'),h=r&&P.h.find(x=>x.id==r.dataset.id),k=e.target.dataset.k;if(!h||!k)return;const val=e.target.value;h[k]=k==='c'?(val===''?null:Math.max(0,+val||0)):Math.max(0,+val||0);if(P.sample){P.sample=0;$('p-samp').textContent=''}if(k!=='c')P.ts=Date.now();$('hv-'+h.id).textContent=gbp(hv(h));$('hg-'+h.id).innerHTML=gainTxt(h);soon()});
+$('p-list').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const id=e.target.closest('.hold').dataset.id;P.h=P.h.filter(x=>x.id!=id);P.sample=0;savePort();portList();refresh()});
+const addForm=()=>{const t=$('a-t').value,u=ty(t)[3];$('a-q-w').hidden=!u;$('a-p-l').textContent=u?'Price per unit (A$)':'Value now (A$)';$('a-n').placeholder={fund:'e.g. Global shares ETF',stock:'e.g. Company name',crypto:'e.g. Bitcoin',pension:'e.g. Super fund',cash:'e.g. High-interest savings',property:'e.g. Home equity',other:'e.g. Watch'}[t]};
+$('a-t').addEventListener('change',addForm);addForm();
+$('a-add').addEventListener('click',()=>{const t=$('a-t').value,n=$('a-n').value.trim(),u=ty(t)[3],q=u?num('a-q'):1,p=num('a-p');if(!n||!p||(u&&!q))return;if(P.sample)P={ts:0,h:[]};P.h.push({id:hid++,n,t,q,p,c:$('a-c').value===''?null:num('a-c'),cg:t==='crypto'?cgFor(n):null});['a-n','a-q','a-p','a-c'].forEach(i=>$(i).value='');savePort();portList();refresh()});
+
+// money that pays you (4% rule estimate, no retirement age)
+const F=load('ml.free')||{};
+if(F.v!==2)delete F.now; // older versions copied a fixed figure (with super) in here: follow the portfolio instead
+let fdraw=()=>{},fres={};
+const INC=.04/12; // monthly income per dollar invested under the 4% rule
+const grow=(b,mo,r,n)=>{const i=r/12;for(let k=0;k<n;k++)b=b*(1+i)+mo;return b};
+function fsim(start,mo,r,target){let b=start,m=0;const i=r/12;while(b<target&&m<720){b=b*(1+i)+mo;m++}return b>=target?m:Infinity}
+const sideNow=()=>{if(C.sample)return 0;const e=sorted(),l=e[e.length-1];return l?+l.side||0:0};
+function freedom(){
+ const acc=accInv(),now=$('f-now').value===''?acc:num('f-now'),r=+$('f-r').value,costs=v.ess+v.fun,tgt=num('f-tgt')||Math.round(costs);
+ $('f-tgt').placeholder=costs?Math.round(costs)+' (your costs)':'';
+ $('f-now').placeholder=Math.round(acc)+' (portfolio)';
+ save('ml.free',{v:2,now:$('f-now').value,tgt:$('f-tgt').value,r:$('f-r').value});
+ $('f-use').textContent=`Follow my portfolio (${gbp(acc)} outside super)`;$('f-use').hidden=$('f-now').value===''||Math.round(acc)===Math.round(now);
+ const pays=now*INC,side=sideNow(),pct=x=>costs?Math.round(x/costs*100):0,useSpare=!v.inv,mo=v.inv||Math.max(0,cur.free),need=tgt/INC;
+ fres={pays,side,pct:pct(pays+side),costs};const later=useSpare&&cur.lv<4?' once your next levels are done':'';
+ const m=tgt?fsim(now,mo,r,need):Infinity,in10=grow(now,mo,r,120)*INC;
+ const goal=tgt||costs,gp=goal?Math.min(100,pays/goal*100):0,gs=goal?Math.min(100-gp,side/goal*100):0;
+ $('f-out').innerHTML=`<span class="eyebrow">Your investments pay you about</span><span class="age">${gbp(pays)}<small>a month</small></span>`+
+  (goal?`<div class="meter" role="img" aria-label="${Math.round((pays+side)/goal*100)}% of your ${tgt?'target':'monthly costs'}"><div class="mh"><b>${Math.round((pays+side)/goal*100)}%</b><span>of your ${gbp(goal)} a month ${tgt?'target':'costs'}</span></div><div class="mt"><i style="width:${gp}%;background:var(--y)"></i>${side?`<i style="width:${gs}%;background:var(--bl)"></i>`:''}</div><div class="fkey"><span style="--k:var(--y)">Investments <b>${gbp(pays)}</b></span>${side?`<span style="--k:var(--bl)">Side income <b>${gbp(side)}</b></span>`:''}<span style="--k:color-mix(in srgb,var(--ink) 15%,transparent)">To go <b>${gbp(Math.max(0,goal-pays-side))}</b></span></div></div>`:'')+
+  (costs?`<p>That's <b class="y">${pct(pays)}%</b> of your ${gbp(costs)} monthly costs.${side?` Add ${gbp(side)} side income from your last check-in and it's <b class="y">${pct(pays+side)}%</b>.`:''}</p>`:'<p class="muted">Add your spending to see what share of your costs it covers.</p>')+
+  (()=>{const safe=Math.max(2000,v.ess*3),spare=num('l-sav')-safe;return spare>=5000&&!sample?`<p class="small muted" style="margin-top:6px">You hold ${gbp(spare)} cash above a three-month safety net (${gbp(safe)}). Invested, that much would pay about ${gbp(spare*INC)} a month (estimate).</p>`:''})()+
+  (now?'':`<p class="small muted" style="margin-top:6px">Every A$1,000 invested pays about A$3.33 a month, and it keeps growing while you add more.</p>`)+
+  (tgt?`<p class="small" style="margin-top:10px">Target <b>${gbp(tgt)} a month</b> needs about <b>${gbp(need)}</b> invested. `+(pays>=tgt?'You\'re there. Raise the target.':m===Infinity?(mo?'At this pace it\'s a long way off. Grow what goes in.':'Nothing is going in each month yet. Start with any amount.'):`${useSpare?`Investing your spare ${gbp(mo)}${later}`:`Investing ${gbp(mo)}`} a month gets you there in about ${Math.ceil(m/12)} year${Math.ceil(m/12)===1?'':'s'}.`)+'</p>':'');
+ const L=[[`${useSpare?(mo?`Invest your spare ${gbp(mo)} a month${later}`:'Nothing going in yet'):`Keep investing ${gbp(mo)} a month`}`,in10]];
+ L.push(['Invest A$100 more a month',grow(now,mo+100,r,120)*INC]);
+ if(v.pay)L.push([`Put a 10% pay rise (${gbp(v.pay*.1)}) straight into investing`,grow(now,mo+v.pay*.1,r,120)*INC]);
+ L.push(['Add a A$500 a month side income, all invested',grow(now,mo+500,r,120)*INC]);
+ $('f-lev').innerHTML=L.map((x,i)=>`<div><span>${x[0]}</span><b>${gbp(x[1])}${i?`<span class="small">+${gbp(x[1]-in10)}</span>`:''}</b></div>`).join('');
+ fdraw=()=>{const s=$('fchart'),W=s.clientWidth||600,H=210,span=20,i=r/12,pts=[];let b=now;
+  for(let k=0;k<=span*12;k++){if(k%3===0)pts.push([k,b*INC]);b=b*(1+i)+mo}
+  const top=Math.max(tgt,pts[pts.length-1][1],1)*1.05,X=k=>8+(W-16)*k/(span*12),Y=q=>H-26-(H-40)*q/top;
+  const d=pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  s.innerHTML=`<line x1="8" x2="${W-8}" y1="${H-26}" y2="${H-26}" stroke="var(--line)"/>${tgt?`<line x1="8" x2="${W-8}" y1="${Y(tgt)}" y2="${Y(tgt)}" stroke="var(--soft)" stroke-width="2" stroke-dasharray="6 6"/><text x="8" y="${Y(tgt)-8}" font-size="13" fill="var(--soft)">${gbp(tgt)} a month</text>`:''}<path d="${d} L${X(span*12)} ${H-26} L8 ${H-26}Z" fill="var(--y)" fill-opacity=".1"/><path d="${d}" fill="none" stroke="var(--y)" stroke-width="3.5"/>${m<=span*12?`<circle cx="${X(m)}" cy="${Y(tgt)}" r="7" fill="var(--y)" stroke="var(--bg)" stroke-width="3"/>`:''}${[0,10,20].map((t,j)=>`<text x="${X(t*12)}" y="${H-6}" text-anchor="${['start','middle','end'][j]}" font-size="13" fill="var(--soft)">${t?'Yr '+t:'Now'}</text>`).join('')}`};
+ fdraw();
+}
+const fro=new ResizeObserver(()=>fdraw());fro.observe($('fchart'));
+document.querySelector('#freedom .f3').addEventListener('input',soon);
+$('f-use').addEventListener('click',()=>{$('f-now').value='';clearTimeout(window.__rT);refresh()});
+
+// leaks
+const PRE=[['Food delivery',35,'52',2],['Takeaway coffee',5.5,'260',1],['Energy drinks',4.5,'365',1],['Cigarettes',40,'52',2],['Nights out',120,'52',1],['Subscriptions',60,'12',1],['Sports bets',50,'52',1],['Bought lunch',18,'260',1]];
+let pk='0',draw=()=>{},leakYr=0;
+$('presets').innerHTML=PRE.map((p,k)=>`<button data-k="${k}">${esc(p[0])}</button>`).join('');
+$('presets').addEventListener('click',e=>{const k=e.target.dataset.k;if(k==null)return;const p=PRE[k];$('h-amt').value=p[1];$('h-per').value=p[2];$('h-n').value=p[3];pk=k;refresh()});
+document.querySelector('#leaks .f3').addEventListener('input',()=>{pk=null;soon()});
+const rate=()=>{const h=num('e-hrs')+num('e-com');return h?payM()*12/52/h:0};
+function leak(){
+ const yr=num('h-amt')*(+$('h-per').value)*num('h-n'),mo=yr/12,y=10,tot=fv(mo,y),r=rate();leakYr=yr;
+ $('presets').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===String(pk)));
+ $('h-figs').innerHTML=[[gbp(mo),'a month'],[gbp(yr),'a year'],[r?Math.round(mo/r)+' hrs':'–','of work a month']].map((x,i)=>`<div${i==0?' class="hi"':''}><b>${x[0]}</b><span class="small muted">${x[1]}</span></div>`).join('');
+ let msg;const p2=plan(v,mo);
+ if(!mo)msg='<p class="muted">Enter what the habit costs.</p>';
+ else if(cur.lv===0&&v.pay)msg=`<b class="big y">${Math.min(100,Math.round(mo/-cur.free*100))}%</b><p>of your monthly overspend, gone if you cut this one habit.</p>`;
+ else if(cur.m>0&&cur.m<Infinity&&p2.lv===cur.lv&&p2.m<cur.m)msg=`<b class="big y">${mos(cur.m-p2.m)} sooner</b><p>Cut it and put the money to your next move: <b>${LV[cur.lv][0]}</b> by ${when(p2.m)} instead of ${when(cur.m)}.</p>`;
+ else if(cur.m===Infinity&&p2.m<Infinity)msg=`<b class="big y">${mos(p2.m)}</b><p>Cutting this alone gets you <b>${LV[cur.lv][0]}</b> by ${when(p2.m)}.</p>`;
+ else msg=`<b class="big y">${gbp(tot)}</b><p>What ${gbp(mo)} a month could grow to in ${y} years invested at about 7% a year, versus ${gbp(mo*y*12)} just saved.</p>`;
+ $('h-move').innerHTML=msg;
+ draw=()=>{const s=$('chart'),W=s.clientWidth||600,H=180,pad=8,pts=[],sv=[];
+  for(let m=0;m<=y*12;m+=3){pts.push([m,fv(mo,m/12)]);sv.push([m,mo*m])}
+  const X=m=>pad+(W-pad*2)*m/(y*12),Y=q=>H-24-(H-44)*q/(tot||1),path=a=>a.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  s.innerHTML=`<path d="${path(pts)} L${X(y*12)} ${H-24} L${X(0)} ${H-24}Z" fill="var(--y)" fill-opacity=".1"/><path d="${path(sv)}" fill="none" stroke="var(--soft)" stroke-width="2.5" stroke-dasharray="5 5"/><path d="${path(pts)}" fill="none" stroke="var(--y)" stroke-width="3.5"/><line x1="${pad}" x2="${W-pad}" y1="${H-24}" y2="${H-24}" stroke="var(--line)"/><text x="${W-pad}" y="${Math.max(16,Y(tot)-10)}" text-anchor="end" font-size="15" font-weight="800" fill="var(--y)">${gbp(tot)}</text>${[0,5,10].map(t=>`<text x="${X(t*12)}" y="${H-6}" text-anchor="${t?t==10?'end':'middle':'start'}" font-size="13" fill="var(--soft)">Yr ${t}</text>`).join('')}`};
+ draw();
+}
+const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
+
+// check-in
+const mk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const mlab=k=>new Date(+k.slice(0,4),+k.slice(5)-1,1).toLocaleDateString('en-AU',{month:'short',year:'2-digit'});
+let C=load('ml.chk');
+if(!C||C.sample||!Array.isArray(C.e))C={e:[]}; // old sample check-ins are dropped
+$('c-mon').value=mk(new Date());
+let ndraw=()=>{},streak=0;
+const sorted=()=>[...C.e].sort((a,b)=>a.m.localeCompare(b.m)),net=x=>x.sav+x.inv-x.debt;
+function checkin(){
+ const e=sorted();
+ $('c-samp').textContent=C.sample?'Sample check-ins shown. They clear when you save your first one.':'';
+ $('c-list').innerHTML=e.slice().reverse().slice(0,8).map(x=>`<div class="row"><span>${mlab(x.m)}</span><b>${gbp(x.sav+x.inv)}</b><b>${gbp(x.debt)}</b><b class="${net(x)<0?'rd':'gn'}">${gbp(net(x))}</b><button class="x" data-del="${esc(x.m)}" aria-label="Delete ${mlab(x.m)}">×</button></div>`).join('')||'<p class="muted small" style="padding:10px 0">No check-ins yet.</p>';
+ streak=0;if(e.length&&!C.sample){const has=new Set(e.map(x=>x.m)),d=new Date();d.setDate(1);if(!has.has(mk(d)))d.setMonth(d.getMonth()-1);while(has.has(mk(d))){streak++;d.setMonth(d.getMonth()-1)}}
+ const first=e[0],nw=NW().n,ch=first&&!C.sample?nw-net(first):null;
+ $('c-figs').innerHTML=[[gbp(nw),'net worth today','hi'],[ch==null?'–':(ch>=0?'+':'')+gbp(ch),ch==null?'log a check-in to track it':'since '+mlab(first.m)],[streak+(streak===1?' month':' months'),'check-in streak']].map(x=>`<div class="${x[2]||''}"><b>${x[0]}</b><span class="small muted">${x[1]}</span></div>`).join('');
+ ndraw=()=>{const s=$('nchart'),W=s.clientWidth||600,H=200;s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  if(e.length<2){s.innerHTML=`<text x="0" y="40" font-size="15" fill="var(--soft)">Log two months to see your line.</text>`;return}
+  const vals=e.map(net),lo=Math.min(0,...vals),hi=Math.max(0,...vals),pl=8,pr=8,X=i=>pl+(W-pl-pr)*i/(e.length-1),Y=q=>12+(H-48)*(hi-q)/((hi-lo)||1);
+  const d=vals.map((q,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(q).toFixed(1)).join(''),step=Math.ceil(e.length/6);
+  s.innerHTML=`<line x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-width="2"/><text x="${pl}" y="${Y(0)<24?Y(0)+18:Y(0)-6}" font-size="13" fill="var(--soft)">A$0</text><path d="${d}" fill="none" stroke="var(--y)" stroke-width="3.5" stroke-linejoin="round"/>${vals.map((q,i)=>`<circle cx="${X(i)}" cy="${Y(q)}" r="5" fill="${q<0?'var(--r)':'var(--g)'}" stroke="var(--b2)" stroke-width="2"/>`).join('')}${e.map((x,i)=>i%step&&i!==e.length-1?'':`<text x="${X(i)}" y="${H-8}" text-anchor="${i?i===e.length-1?'end':'middle':'start'}" font-size="13" fill="var(--soft)">${mlab(x.m)}</text>`).join('')}`};
+ ndraw();
+}
+const nro=new ResizeObserver(()=>ndraw());nro.observe($('nchart'));
+$('c-fill').addEventListener('click',()=>{const n=NW();$('c-sav').value=Math.round(n.c);$('c-inv').value=Math.round(n.i);$('c-debt').value=Math.round(n.d);$('c-side').value=$('c-side').value||''});
+$('c-add').addEventListener('click',()=>{const m=$('c-mon').value;if(!m)return;if(C.sample)C={e:[]};C.e=C.e.filter(x=>x.m!==m);C.e.push({m,sav:num('c-sav'),inv:num('c-inv'),debt:num('c-debt'),side:num('c-side')});['c-sav','c-inv','c-debt','c-side'].forEach(i=>$(i).value='');save('ml.chk',C);checkin();refresh()});
+$('c-list').addEventListener('click',e=>{const m=e.target.dataset.del;if(m==null)return;C.e=C.e.filter(x=>x.m!==m);save('ml.chk',C);checkin();refresh()});
+
+// earn
+function earn(){
+ const r=rate(),buy=num('e-buy');
+ $('e-out').innerHTML=r?`<span class="muted">Your real rate is</span><b class="big y">A$${r.toFixed(2)} an hour</b><p>So that ${gbp(buy)} costs you <b>${(buy/r).toFixed(1)} hours</b> of your life. A A$120 night out is ${(120/r).toFixed(1)} hours.</p>`:'<p class="muted">Add your take-home pay at the top and your hours here.</p>';
+ const t=num('s-tgt'),sr=num('s-rate'),w=+$('s-wks').value,h=sr?t/sr/w:0;
+ $('s-out').innerHTML=sr&&t?`<span class="muted">You'd need about</span><b class="big y">${h.toFixed(1)} hours a week</b><p>${h<=10?'Doable around a full-time job: two evenings and a Saturday morning.':h<=20?'A serious second job. Raise your rate or find a higher-paid skill.':'Too many hours to last. Charge more or pick a higher-value hustle.'} That's ${gbp(t*12)} a year extra${r&&sr>r?`, and every hour pays more than your job (A$${r.toFixed(2)}).`:'.'}</p>`:'<p class="muted">Enter a target and a rate.</p>';
+}
+document.querySelector('#earn .sb').addEventListener('input',soon);
+// a finished edit (blur or picker change) updates straight away; typing waits ~800 ms so half-typed numbers never save or score
+document.addEventListener('change',e=>{if(e.target.closest('#freedom,#leaks,#earn,#p-list')){clearTimeout(window.__rT);refresh()}});
+
+// strip and summaries
+function stats(){
+ const e=sorted(),last=e[e.length-1],np=nextPay(),dd=Math.round((np-today())/864e5),{T}=pSum(),r=rate(),N=NW(),fa=fres.pays==null?null:gbp(fres.pays+fres.side);
+ $('strip').innerHTML=`<div class="st nw"><span>Net worth<button class="ib" id="nw-i" type="button" aria-label="How net worth is worked out" aria-controls="nw-info" aria-expanded="${!$('nw-info').hidden}">i</button></span><b class="${N.n<0?'rd':''}">${gbp(N.n)}</b><em>Cash plus investments, minus debt</em></div>`+[['Level',`<span class="y">${cur.lv+1}</span><small> / 6</small>`,LV[cur.lv][0]],['Payday',dd?dd+(dd===1?' day':' days'):'Today',np.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})],['Pays you',fa||'–',fres.costs?`a month · ${fres.pct}% of costs`:'a month']].map(x=>`<div class="st"><span>${x[0]}</span><b>${x[1]}</b><em>${x[2]}</em></div>`).join('');
+ $('s-spend').innerHTML=`${gbp(v.ess+v.fun)}<small>a month · ${v.pay?Math.round((v.ess+v.fun)/v.pay*100)+'% of pay':'add pay'}</small>`;
+ $('s-port').innerHTML=`${gbp(T)}<small>${P.h.length} holding${P.h.length===1?'':'s'}</small>`;
+ $('s-free').innerHTML=fres.pays>0||fres.side>0?`${fa}<small>a month · ${fres.pct}% of costs</small>`:'A$0<small>start investing</small>';
+ $('nw-info').textContent=`Cash ${gbp(N.c)} + ${N.prop?'investments, super and property':N.sup?'investments and super':'investments'} ${gbp(N.i)}${N.d?` − debt ${gbp(N.d)}`:''} = ${gbp(N.n)}.`+(!pReal()?' Your portfolio still has sample holdings, so investments count as A$0 until you add yours.':'')+' Cash is your Cash savings figure, counted once.';
+ const noDebt=document.querySelector('.dbt').hidden&&!num('c-debt');$('c-debt-w').hidden=noDebt;
+ $('s-leak').innerHTML=`${gbp(leakYr)}<small>a year on ${pk!=null?esc(PRE[pk][0].toLowerCase()):'this habit'}</small>`;
+ $('s-chk').innerHTML=`${streak} month${streak===1?'':'s'}<small>streak</small>`;
+ $('s-chk-sub').textContent=`Next check-in on payday, ${np.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})}`;
+ $('s-earn').innerHTML=r?`A$${r.toFixed(2)}<small>your real hourly rate</small>`:'';
+}
+function refresh(){levels();catBars();leak();earn();freedom();portSum();checkin();stats();saveNums();if(!sample&&!P.sample)savePort()}
+$('strip').addEventListener('click',e=>{if(!e.target.closest('#nw-i'))return;const i=$('nw-info');i.hidden=!i.hidden;e.target.closest('#nw-i').setAttribute('aria-expanded',!i.hidden)});
+
+// import from Claude
+const CYC={weekly:'w',fortnightly:'2w','four-weekly':'4w',monthly:'m','last-working-day':'lwd'},CYN={w:'every week','2w':'every fortnight','4w':'every 4 weeks',m:'a month',lwd:'a month'};
+const HT={etf:'fund',shares:'stock',crypto:'crypto',super:'pension',cash:'cash',property:'property',other:'other'};
+const ZONES={forge:'the Forge (training)',lab:'the Lab (food)',dojo:'the Dojo (habits)'};
+const amt=x=>{if(typeof x==='number')return x;if(typeof x!=='string')return NaN;const c=x.replace(/[^0-9.\-]/g,'');return c?+c:NaN};
+function parseReply(t){
+ t=t.replace(/```[a-z]*/gi,'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'");
+ const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw['There\'s no JSON object in what you pasted. Copy Claude\'s whole reply and paste it again.'];
+ const s=t.slice(a,b+1);try{return JSON.parse(s)}catch(e){try{return JSON.parse(s.replace(/,\s*([}\]])/g,'$1'))}catch(e2){throw['The reply isn\'t valid JSON ('+e.message+'). Ask Claude to send the JSON object again, on its own.']}}
+}
+function validate(j){
+ const E=[],o={};
+ if(!j||typeof j!=='object'||Array.isArray(j))return{E:['The reply should be one JSON object.'],o};
+ if(j.app!=='vault')return{E:[ZONES[j.app]?`This reply is for ${ZONES[j.app]}, not the Vault. Paste it there instead.`:'"app" should be "vault". Make sure you used the Vault prompt above.'],o};
+ if(+j.v!==1)E.push('"v" should be 1.');
+ const pos=(x,f,opt)=>{if(x==null||x===''){if(!opt)E.push(`${f} is missing.`);return null}const n=amt(x);if(!isFinite(n)||n<0){E.push(`${f} should be a number of 0 or more, not ${JSON.stringify(x).slice(0,30)}.`);return null}return n};
+ if(j.pay!=null){const p=j.pay,c=CYC[String(p.cycle||'').toLowerCase()];if(!c)E.push('pay.cycle should be weekly, fortnightly, four-weekly, monthly or last-working-day.');o.pay={f:c,amt:pos(p.amount,'pay.amount')};
+  if(c==='m'){const d=Math.round(amt(p.day));if(!(d>=1&&d<=31))E.push('pay.day should be a day of the month from 1 to 31.');o.pay.d=d}
+  if(['w','2w','4w'].includes(c)){if(!/^\d{4}-\d{2}-\d{2}$/.test(p.last_payday||''))E.push('pay.last_payday should be a date like 2026-12-11.');o.pay.a=p.last_payday}}
+ if(j.savings!=null)o.sav=pos(j.savings,'savings');
+ if(j.investing_monthly!=null)o.inv=pos(j.investing_monthly,'investing_monthly');
+ if(j.super_status!=null){o.match={checked:'yes',not_checked:'no',none:'na'}[j.super_status];if(!o.match)E.push('super_status should be checked, not_checked or none.')}
+ if(j.age!=null){const a=Math.round(amt(j.age));if(a>=14&&a<=100)o.age=a;else E.push('age should be a number from 14 to 100.')}
+ const arr=k=>{if(j[k]==null)return null;if(!Array.isArray(j[k])){E.push(`${k} should be a list in [ ].`);return null}return j[k]};
+ const sp=arr('spending');if(sp)o.K=sp.map((c,i)=>{const n=String(c?.name||'').trim().slice(0,60),t=String(c?.type||'').toLowerCase();if(!n)E.push(`Spending item ${i+1} has no name.`);if(t!=='need'&&t!=='want')E.push(`Spending "${n||i+1}": type should be need or want.`);return{n,a:pos(c?.monthly,`Spending "${n||i+1}" monthly`)??0,e:t==='need'?1:0}});
+ const db=arr('debts');if(db){let B=0,I=0,M=0;db.forEach((d,i)=>{const n=d?.name||'debt '+(i+1),b=pos(d?.balance,`Debt "${n}" balance`)??0,r=pos(d?.apr,`Debt "${n}" apr`,1)??0,m=pos(d?.monthly_payment,`Debt "${n}" monthly_payment`,1)??0;B+=b;I+=b*r;M+=m});o.debt={b:B,apr:B?Math.round(I/B*10)/10:0,m:M,n:db.length}}
+ const hs=arr('holdings');if(hs)o.H=hs.map((h,i)=>{const n=String(h?.name||'').trim().slice(0,60),t=HT[String(h?.type||'').toLowerCase()];if(!n)E.push(`Holding ${i+1} has no name.`);if(!t)E.push(`Holding "${n||i+1}": type should be etf, shares, crypto, super, cash, property or other.`);let q=1,p;
+  if(t&&ty(t)[3]&&h?.units!=null){q=pos(h.units,`Holding "${n}" units`)??0;p=pos(h?.price,`Holding "${n}" price`)??0}else p=pos(h?.value,`Holding "${n}" value`)??0;
+  return{n,t:t||'other',q,p,c:h?.paid==null||h.paid===''?null:pos(h.paid,`Holding "${n}" paid`,1),cg:t==='crypto'?cgFor(n):null}});
+ if(o.H){const ch=o.H.filter(h=>h.t==='cash');if(ch.length){if(o.sav==null)o.sav=ch.reduce((t,h)=>t+hv(h),0);o.H=o.H.filter(h=>h.t!=='cash')}}
+ const ck=arr('checkins');if(ck)o.C=ck.map((x,i)=>{const m=String(x?.month||'');if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m))E.push(`Check-in ${i+1}: month should look like 2026-11.`);const f=k=>pos(x?.[k],`Check-in ${m||i+1} ${k}`,1)??0;return{m,sav:f('cash'),inv:f('investments'),debt:f('debt'),side:f('side_income')}});
+ if(!['pay','sav','inv','match','age','K','debt','H','C'].some(k=>o[k]!=null))E.push('There\'s nothing to import: the reply has no pay, savings, spending, debts, holdings or check-ins.');
+ return{E,o};
+}
+function preview(o){const L=[];
+ if(o.pay)L.push(['Pay',`${gbp(o.pay.amt||0)} ${CYN[o.pay.f]}`+(o.pay.f==='m'?`, paid on day ${o.pay.d}`:o.pay.f==='lwd'?', last working day':`, last paid ${o.pay.a}`)]);
+ if(o.K){const n=o.K.filter(c=>c.e).reduce((t,c)=>t+c.a,0),w=o.K.filter(c=>!c.e).reduce((t,c)=>t+c.a,0);L.push(['Spending',`${o.K.length} categories, ${gbp(n+w)} a month (needs ${gbp(n)}, wants ${gbp(w)}). Replaces your ${K.length} current categories.`])}
+ if(o.sav!=null)L.push(['Cash savings',gbp(o.sav)+' (your one cash figure)']);
+ if(o.debt)L.push(['Bad debt',(o.debt.n>1?`${o.debt.n} debts combined: `:'')+`${gbp(o.debt.b)} at ${o.debt.n>1?'about ':''}${o.debt.apr}% APR, paying ${gbp(o.debt.m)} a month`]);
+ if(o.inv!=null)L.push(['Investing',gbp(o.inv)+' a month']);
+ if(o.match)L.push(['Super',{yes:'Checked',no:'Not checked yet',na:'No super yet'}[o.match]]);
+ if(o.H)L.push(['Portfolio',`${o.H.length} holding${o.H.length===1?'':'s'} worth ${gbp(o.H.reduce((t,h)=>t+hv(h),0))}: ${o.H.map(h=>h.n).join(', ')}. Replaces your current ${P.sample?'sample holdings':P.h.length+' holdings'}.`]);
+ if(o.C){const have=new Set(C.sample?[]:C.e.map(x=>x.m)),up=o.C.filter(x=>have.has(x.m)).length,ad=o.C.length-up;L.push(['Check-ins',`${ad} month${ad===1?'':'s'} added`+(up?`, ${up} updated`:'')+(C.sample?'. The sample check-ins are cleared.':'.')])}
+ return L;
+}
+const snap=()=>JSON.parse(JSON.stringify({sample,lvl:Object.fromEntries([...LF.map(k=>[k,$('l-'+k).value]),['match',$('l-match').value]]),pay:{f:$('p-freq').value,d:$('p-day').value,a:$('p-anc').value},K,P,C}));
+function afterImport(){kid=Math.max(0,...K.map(c=>c.id))+1;hid=Math.max(0,...P.h.map(h=>h.id))+1;savePort();save('ml.chk',C);catList();portList();checkin();refresh()}
+function restore(s){sample=s.sample;LF.forEach(k=>$('l-'+k).value=s.lvl[k]);$('l-match').value=s.lvl.match;$('p-freq').value=s.pay.f;$('p-day').value=s.pay.d;$('p-anc').value=s.pay.a;lastF=s.pay.f;K=s.K;P=s.P;C=s.C;afterImport();if(sample)['ml.lvl','ml.cat','ml.pay','hub.money.lv'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})}
+function applyImport(o){
+ sample=false;
+ if(o.pay){$('p-freq').value=o.pay.f;lastF=o.pay.f;if(o.pay.d)$('p-day').value=o.pay.d;if(o.pay.a)$('p-anc').value=o.pay.a;if(o.pay.amt!=null)$('l-pay').value=o.pay.amt}
+ if(o.sav!=null)$('l-sav').value=o.sav;if(o.inv!=null)$('l-inv').value=o.inv;if(o.match)$('l-match').value=o.match;
+ if(o.debt){$('l-debt').value=o.debt.b;$('l-apr').value=o.debt.apr;$('l-dpay').value=o.debt.m;dqSet(o.debt.b>0||o.debt.m>0,!(o.debt.b>0||o.debt.m>0))}
+ if(o.K)K=o.K.map((c,i)=>({id:i+1,...c}));
+ if(o.H)P={ts:0,h:o.H.map((h,i)=>({id:i+1,...h}))};
+ if(o.C){if(C.sample)C={e:[]};o.C.forEach(x=>{C.e=C.e.filter(y=>y.m!==x.m);C.e.push(x)})}
+ afterImport();
+}
+let pending=null,undoSnap=null;
+const iout=$('i-out');
+$('i-copy').addEventListener('click',()=>{const t=$('i-prompt'),ok=()=>{$('i-copied').textContent='Copied. Paste it into Claude with your numbers.'},no=()=>{t.focus();t.select();$('i-copied').textContent='Press Ctrl+C or Cmd+C to copy the selected prompt.'};try{navigator.clipboard.writeText(t.value).then(ok,no)}catch(e){no()}});
+$('i-check').addEventListener('click',()=>{pending=null;let r;
+ try{r=validate(parseReply($('i-paste').value))}catch(e){r={E:Array.isArray(e)?e:['Something went wrong reading the reply.']}}
+ if(r.E.length){iout.innerHTML=`<div class="out" style="border-color:var(--r)"><b class="rd">Not imported yet</b><ul class="small" style="margin:8px 0 0;padding-left:18px">${r.E.slice(0,8).map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p class="small muted" style="margin-top:8px">Fix these in the reply, or tell Claude what's wrong and ask it to send the JSON again.</p></div>`;return}
+ pending=r.o;iout.innerHTML=`<div class="out"><b class="y">Ready to import</b><div class="lev" style="margin-top:10px">${preview(r.o).map(x=>`<div style="display:grid;gap:2px"><span class="small muted" style="font-weight:700">${esc(x[0])}</span><span>${esc(x[1])}</span></div>`).join('')}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="i-apply">Apply</button><button class="ghost" id="i-cancel">Cancel</button></div></div>`});
+iout.addEventListener('click',e=>{const id=e.target.id;
+ if(id==='i-cancel'){pending=null;iout.innerHTML=''}
+ if(id==='i-apply'&&pending){undoSnap=snap();applyImport(pending);pending=null;$('i-paste').value='';$('s-imp').innerHTML='Imported<small>undo until you reload</small>';iout.innerHTML=`<div class="out" style="border-color:var(--g)"><b class="gn">Imported.</b> <span class="small">Your level, spending, portfolio and check-ins are updated.</span><div style="margin-top:10px"><button class="ghost" id="i-undo">Undo import</button></div></div>`}
+ if(id==='i-undo'&&undoSnap){restore(undoSnap);undoSnap=null;$('s-imp').innerHTML='';iout.innerHTML='<div class="out"><b>Import undone.</b> <span class="small muted">Everything is back to how it was.</span></div>'}
+});
+window.openImport=()=>{goTab('import')};
+
+// open state and nav
+const OPEN=new Set(load('ml.open')||[]);
+document.querySelectorAll('details.sec').forEach(d=>{d.open=OPEN.has(d.id);d.addEventListener('toggle',()=>{d.open?OPEN.add(d.id):OPEN.delete(d.id);save('ml.open',[...OPEN])})});
+// tabs: each nav link shows its own section instead of scrolling down one long page (remembered in ml.tab)
+const TABS=[...document.querySelectorAll('nav a')].map(a=>a.getAttribute('href').slice(1));
+const paneOf=id=>id==='level'?document.querySelector('[data-pane=level]'):document.getElementById(id);
+function goTab(id,keep){if(!TABS.includes(id))id='level';
+ document.body.classList.add('tabbed');
+ document.querySelectorAll('[data-pane]').forEach(p=>p.classList.remove('on'));
+ const p=paneOf(id);p.classList.add('on');if(p.tagName==='DETAILS')p.open=true;
+ const two=document.querySelector('section.band+section.band');two.classList.toggle('on',id!=='level');two.toggleAttribute('data-pane',true);
+ document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.setAttribute('aria-current',on?'page':'false');const n=a.parentElement;if(on&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2});
+ save('ml.tab',id);try{history.replaceState(null,'','#'+id)}catch(x){}
+ if(!keep)scrollTo(0,0)}
+window.goTab=goTab;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!TABS.includes(id))return;e.preventDefault();goTab(id)});
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(TABS.includes(id))goTab(id)});
+goTab(TABS.includes(location.hash.slice(1))?location.hash.slice(1):(load('ml.tab')||'level'),true);
+
+$('f-now').value=F.now??'';if(F.tgt)$('f-tgt').value=F.tgt;
+if(F.r)$('f-r').value=F.r;
+catList();portList();checkin();refresh();
+// earn: start the side-income target at what closes an overspend, if there is one
+if(cur.free<0){$('s-tgt').value=Math.ceil(-cur.free/50)*50;earn();stats()}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

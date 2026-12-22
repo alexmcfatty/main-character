@@ -4,4 +4,9 @@
 window.MC_CONFIG = {
   SUPABASE_URL: 'https://dfqnzshyxxysrmofgsfq.supabase.co',
   SUPABASE_KEY: 'sb_publishable_wxpi6TJorF0wvD42dHMGmA_CDCyB3-s',
+  // Strava: the Client ID from strava.com/settings/api (public, safe here). Leave '' to hide the Strava feature.
+  // The Client Secret is never put here: it lives only in Supabase → Edge Functions → Secrets.
+  STRAVA_CLIENT_ID: '310912',
 };
+// the "strava" Edge Function, on the same Supabase project
+window.MC_CONFIG.STRAVA_FN = window.MC_CONFIG.SUPABASE_URL + '/functions/v1/strava';

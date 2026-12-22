@@ -101,3 +101,10 @@ Lightning, Slam and mortar landings use existing kinds (`shot`, `ring`, `p`, `sh
 - **hub.today.v1 optional `next`**: the name of the next unfinished directive (string), used in "Finish 'Morning run' to train another crew". Without it, Siege says "Finish a directive".
 - **Layout editor**: Economy adds `<canvas id="ec-edit">` (fixed, z-index 4, above `#cv`, below the HUD) while editing. It takes the pointer events, so Art's canvas pan doesn't fire. It calls Art's `camPan(dx,dy)` and `camZoom(z,x,y)` (if defined) for drags on empty ground and the wheel. The dragged building has `o.moving=true` and `SEL=o` (FX already shows free tiles and the ghost). The footprint highlight is drawn on `#ec-edit`.
 - **UI**: raid screen tabs `data-rtab="story|rival"`, a crew card `.ec-crew`, and chapter blocks `.ec-ch`. The HUD stat "Raids" is now "Crews" (n/max, tap opens raids).
+
+### Taps and buttons (round 3)
+- **Tap picking** (`30-game.js` `pickAtXY`): front-most first in the same order `scene()` draws (`x+y+2*sz-1`), testing the painted pixels of each building's cached sprite (Art's `arKey(o)` / `arSpriteHit(o,x,y)` in `20-art.js`), then footprints, then the nearest outline/centre within ~22 px. Keep `arKey` in step with `drawB`. All pointer maths goes through `scr(e)` (canvas CSS px).
+- **Panels** `#top #bar #dock #modal` only touch the DOM when their markup changes (32-ui.js), and `storage` events only react to `sg.v1 hub.today.v1 hub.game.v1 mc.opp`, deferred while a press is held. Don't add timers that rebuild panels.
+- **Disabled buttons** explain themselves on tap (`whyOff` + `#ec-toast`). Give a new disabled button a `title` or a case in `whyOff`.
+- **Safe areas**: CSS uses `var(--sat/--sar/--sab/--sal, env(...))`; `safeAreas()` fills them from the hub page because iOS reports 0 inside the frame.
+- Test hooks: `siegeItems()` (every placed item with screen centre) and `siegeSel()` (selected index or -1).

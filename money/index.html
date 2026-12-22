@@ -55,6 +55,7 @@ nav a[aria-current=page]{color:var(--bg);background:var(--ink)}
 .ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:0 16px;min-height:44px;font-weight:600;font-size:15px}
 .ghost:hover{border-color:var(--soft)}
 .ghost:empty{display:none}
+.inl{font-weight:600;display:inline-block;padding:12px 2px;margin:-12px 0}
 .x{background:none;border:0;color:var(--dim);width:44px;height:44px;font-size:20px;flex:none;border-radius:10px;display:grid;place-items:center;padding:0}
 .x:hover{color:var(--r);background:color-mix(in srgb,var(--r) 10%,transparent)}
 .ib{background:none;border:1px solid var(--line);color:var(--soft);border-radius:50%;width:24px;height:24px;font:italic 700 12px/1 Georgia,serif;margin-left:8px;padding:0;position:relative;vertical-align:middle;cursor:pointer;display:inline-grid;place-items:center}
@@ -222,7 +223,7 @@ body.tabbed details.sec.on .chev{display:none}
 <div class="ladder" id="ladder"></div>
 <div class="panel">
 <h2>Your numbers</h2>
-<p class="small muted" style="margin-top:6px">After tax. Rough is fine. Or <a href="#import" class="y" style="font-weight:600">import from Claude</a>.</p>
+<p class="small muted" style="margin-top:6px">After tax. Rough is fine. Or <a href="#import" class="y inl">import from Claude</a>.</p>
 <div class="fg" id="lv-form">
 <div><label for="p-freq">When you get paid</label><select id="p-freq"><option value="2w">Every fortnight</option><option value="w">Every week</option><option value="m">Monthly, on a set date</option><option value="lwd">Last working day of the month</option><option value="4w">Every 4 weeks</option></select></div>
 <div id="p-day-w"><label for="p-day">Day of the month</label><input id="p-day" type="number" inputmode="numeric" min="1" max="31"></div>
@@ -650,7 +651,7 @@ $('f-use').addEventListener('click',()=>{$('f-now').value='';clearTimeout(window
 const PRE=[['Food delivery',35,'52',2],['Takeaway coffee',5.5,'260',1],['Energy drinks',4.5,'365',1],['Cigarettes',40,'52',2],['Nights out',120,'52',1],['Subscriptions',60,'12',1],['Sports bets',50,'52',1],['Bought lunch',18,'260',1]];
 let pk='0',draw=()=>{},leakYr=0;
 $('presets').innerHTML=PRE.map((p,k)=>`<button data-k="${k}">${esc(p[0])}</button>`).join('');
-$('presets').addEventListener('click',e=>{const k=e.target.dataset.k;if(k==null)return;const p=PRE[k];$('h-amt').value=p[1];$('h-per').value=p[2];$('h-n').value=p[3];pk=k;refresh()});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;const p=PRE[k];$('h-amt').value=p[1];$('h-per').value=p[2];$('h-n').value=p[3];pk=k;refresh()});
 document.querySelector('#leaks .f3').addEventListener('input',()=>{pk=null;soon()});
 const rate=()=>{const h=num('e-hrs')+num('e-com');return h?payM()*12/52/h:0};
 function leak(){
@@ -698,7 +699,7 @@ function checkin(){
 const nro=new ResizeObserver(()=>ndraw());nro.observe($('nchart'));
 $('c-fill').addEventListener('click',()=>{const n=NW();$('c-sav').value=Math.round(n.c);$('c-inv').value=Math.round(n.i);$('c-debt').value=Math.round(n.d);$('c-side').value=$('c-side').value||''});
 $('c-add').addEventListener('click',()=>{const m=$('c-mon').value;if(!m)return;if(C.sample)C={e:[]};C.e=C.e.filter(x=>x.m!==m);C.e.push({m,sav:num('c-sav'),inv:num('c-inv'),debt:num('c-debt'),side:num('c-side')});['c-sav','c-inv','c-debt','c-side'].forEach(i=>$(i).value='');save('ml.chk',C);checkin();refresh()});
-$('c-list').addEventListener('click',e=>{const m=e.target.dataset.del;if(m==null)return;C.e=C.e.filter(x=>x.m!==m);save('ml.chk',C);checkin();refresh()});
+$('c-list').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const m=b.dataset.del;C.e=C.e.filter(x=>x.m!==m);save('ml.chk',C);checkin();refresh()});
 
 // earn
 function earn(){

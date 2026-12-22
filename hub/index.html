@@ -758,6 +758,10 @@ footer{line-height:1.55}
 .baddb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:52px;padding:10px 14px;border-radius:var(--r2);border:1.5px dashed color-mix(in srgb,var(--c) 55%,var(--line));background:color-mix(in srgb,var(--c) 6%,var(--card));color:var(--ink);font-weight:600}
 .baddb i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#0a0b0d;font:700 18px/1 "Archivo",sans-serif;flex:none}
 .baddx{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 14px;border-radius:var(--r2);border:1px solid var(--line2);background:var(--card)}.baddx>span{min-width:0}.baddx b{display:block;color:var(--c);font-weight:600}.baddx .small{display:block;margin-top:2px}
+/* Strava connection */
+.btn.stbtn{background:#fc4c02;color:#fff;box-shadow:none;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.stw{display:flex;gap:22px;flex-wrap:wrap;margin:4px 0 6px}.stw b{font:700 25px "Archivo",sans-serif}
+.stpow{font-size:12px;color:var(--soft);margin:10px 0 0}.stpow b{color:#fc4c02;font-weight:600}
 </style>
 <script>try{var t=(JSON.parse(localStorage.getItem('hub.game.v1'))||{}).theme;if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
@@ -805,7 +809,7 @@ footer{line-height:1.55}
 <div class="g2"><div class="card"><div class="sh"><h2>This week against last</h2><span class="small muted" id="wkcmp"></span></div><div class="week" id="week"></div></div><div class="card" id="acct"></div></div>
 <div class="g2"><div class="card" id="arccard"></div><div class="card" id="recapcard"></div></div>
 <div id="labs" class="g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"></div></div>
-<div data-yp="body" hidden><div class="g2"><div class="card" id="logcard"></div><div class="card" id="body"></div></div></div>
+<div data-yp="body" hidden><div class="card" id="stravacard" hidden></div><div class="g2"><div class="card" id="logcard"></div><div class="card" id="body"></div></div></div>
 <div data-yp="wins" hidden><div class="g2"><div class="card"><div class="sh"><h2>Commendations</h2><span class="small muted" id="achn"></span></div><div id="monthbox"></div><div class="ach" id="ach"></div></div><div class="card"><div class="sh"><h2>Attributes</h2><span class="small muted">Each zone builds its own</span></div><div class="attrs" id="attrs"></div></div></div><div class="g2"><div class="card"><div class="sh"><h2>Recent XP</h2></div><div class="feed" id="feed"></div></div></div>
 <footer><button class="btn g s" data-open="points" style="margin:0 6px 8px 0">How points work</button> XP comes from what you log: sessions, sets and personal bests in the Forge, standards kept in the Dojo, monthly check-ins and money levels in the Vault, and today's directives. Sample data in the tools earns nothing. Your logs stay in this browser; only your callsign and XP totals reach the rivals board. <button class="btn g s" id="demoon" style="margin-left:6px">Preview a mid-game save</button></footer></div>
 <p class="crisis">Doing it tough? Talking to someone is a strength move. <b style="color:var(--ink)">Lifeline 13 11 14</b> · <b style="color:var(--ink)">MensLine 1300 78 99 78</b> · Beyond Blue 1300 22 4636. In an emergency call 000.</p>
@@ -907,13 +911,36 @@ const SYNC={adapter:null,meta:get('hub.sync.v1')||{},pushing:false,
   try{await this.adapter.push(d.map(([k,m])=>({key:k,value:m.del?null:localStorage.getItem(k),at:m.at,del:!!m.del})));d.forEach(([k])=>{if(this.meta[k])delete this.meta[k].dirty});put('hub.sync.v1',this.meta)}catch(e){}this.pushing=false},
  apply(rows){let n=0;(rows||[]).forEach(r=>{if(!r||!SYNC_RX.test(r.key)||SYNC_SKIP.has(r.key))return;const m=this.meta[r.key];if(m&&m.at>=r.at)return;try{if(r.value==null)localStorage.removeItem(r.key);else localStorage.setItem(r.key,r.value)}catch(e){return}this.meta[r.key]=r.value==null?{h:null,at:r.at,del:1}:{h:this.hash(r.value),at:r.at};n++});
   if(n){put('hub.sync.v1',this.meta);Object.keys(FR).forEach(z=>{FR[z]=null;READY[z]=null;const el=$('v-'+z);if(el)el.innerHTML=''});mergeG(get('hub.game.v1')||{});show(document.documentElement.dataset.zone||'hq')}return n},
- async connect(adapter){this.adapter=adapter;this.scan();try{this.apply(await adapter.pull())}catch(e){}if(adapter.onChange)adapter.onChange(rows=>this.apply(rows));this.push()}};
+ async connect(adapter){this.adapter=adapter;this.scan();try{this.apply(await adapter.pull())}catch(e){}if(adapter.onChange)adapter.onChange(rows=>this.apply(rows));this.push();try{dispatchEvent(new Event('mc:synced'))}catch(e){}}};
 window.MainCharacterSync=SYNC;
+// ---------- Strava data (hub.strava.v1, synced like every hub.* key) ----------
+// {athlete:{id,name}|null, last: ms of the last good sync, acts:[Strava's own fields, trimmed, plus seen/back/late]}.
+// back/late are fixed the first time an activity arrives, by the late-logging rule (see stAdd). Shape: plans/strava-forge-handoff.md
+const SK='hub.strava.v1';
+const SCFG=()=>window.MC_CONFIG||null;
+const stravaOn=()=>!!(SCFG()&&SCFG().STRAVA_CLIENT_ID&&SCFG().STRAVA_FN);
+const getSt=()=>{const v=get(SK)||{};return{athlete:v.athlete||null,last:+v.last||0,acts:Array.isArray(v.acts)?v.acts.filter(a=>a&&a.id&&a.start_date_local):[]}};
+const stKind=x=>{const s=String(x||'').toLowerCase();return /run/.test(s)?'run':/ride|bike|cycl|velomobile|handcycle/.test(s)?'ride':/swim/.test(s)?'swim':/walk|hike/.test(s)?'walk':/weight|workout|crossfit|hiit|yoga|pilates|elliptical|stair|rowing|rock|climb/.test(s)?'gym':/soccer|football|tennis|squash|badminton|basketball|volleyball|golf|cricket|rugby|hockey|pickleball|padel|racquet|table|skate|ski|snowboard|surf|kayak|canoe|paddle|sail|kite|wind/.test(s)?'sport':'other'};
+// "12.4 km run · 4:58/km", "40.2 km ride · 31.5 km/h", "Weight training · 45 min"
+function stLabel(a){const t=stKind(a.sport_type||a.type),km=(+a.distance||0)/1000,mv=+a.moving_time||0,mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+ if(km>=.1){const head=km.toFixed(km<10?2:1).replace(/\.?0+$/,'')+' km '+t;if((t==='run'||t==='walk')&&mv)return head+' · '+mmss(mv/km)+'/km';if(t==='ride'&&mv)return head+' · '+(km/(mv/3600)).toFixed(1)+' km/h';if(t==='swim'&&mv)return head+' · '+mmss(mv/(km*10))+'/100 m';return head}
+ const n=String(a.sport_type||a.type||'Workout').replace(/([a-z])([A-Z])/g,'$1 $2');return n.charAt(0)+n.slice(1).toLowerCase()+(mv?' · '+Math.round(mv/60)+' min':'')}
+// a Strava activity in the hub's own activity shape (gps: recorded by a device, so it's proof; a hand-typed one isn't)
+const stAct=a=>({id:'s'+a.id,ext:'strava:'+a.id,date:String(a.start_date_local).slice(0,10),type:stKind(a.sport_type||a.type),min:Math.max(1,Math.round((+a.moving_time||0)/60)),km:+a.distance?Math.round(a.distance/10)/100:undefined,hr:+a.average_heartrate?Math.round(a.average_heartrate):undefined,src:'strava',gps:!a.manual,lbl:stLabel(a),name:a.name||'',...(a.back?{back:1}:{}),...(a.late?{late:1}:{})});
+// every workout once: Strava first, then watch, file and hand-logged ones that aren't the same session
+function vActs(){const st=getSt().acts.map(stAct),ids=new Set(st.map(a=>a.ext));
+ const dup=a=>ids.has(a.ext)||(a.src==='strava'&&String(a.ext||'').startsWith('strava:'))&&ids.size>0||st.some(s=>s.date===a.date&&s.type===a.type&&Math.abs((+s.min||0)-(+a.min||0))<=3);
+ return[...st,...getV().a.filter(a=>a&&!dup(a))].sort((a,b)=>a.date.localeCompare(b.date))}
 function readAll(){
  const tb=get('tb.v2'),ds=get('ds.v1'),sn0=get('sn.v1'),chk=get('ml.chk'),prof=get('hub.profile.v1'),wk=get('hub.week.v1');
  let mlv=null;try{const v=localStorage.getItem('hub.money.lv');mlv=v==null?null:+v}catch(e){}
  const vt=get('hub.vitals.v1')||{};
- return{act:(vt.a||[]).filter(a=>a&&a.date&&!a.late),slp:(vt.s||[]).filter(x=>x&&x.date),logs:(tb&&tb.logs||[]).filter(l=>!l.sample&&!l.late&&l.date&&((l.ex||[]).some(e=>(e.sets||[]).some(x=>x&&x[2]))||+l.km>0)),ds:ds&&!ds.sample?ds:null,sn:sn0&&!sn0.sample?{h:sn0.p||[],done:sn0.done||{}}:null,chk:chk&&!chk.sample?chk.e||[]:[],prof,wk,mlv};
+ const logs=(tb&&tb.logs||[]).filter(l=>!l.sample&&!l.late&&l.date&&((l.ex||[]).some(e=>(e.sets||[]).some(x=>x&&x[2]))||+l.km>0));
+ // a Strava session on a day the Forge already logged a distance session is the same session: one count, one lot of XP
+ const fk=new Set(logs.filter(l=>+l.km>0).map(l=>l.date)),all=vActs();
+ // gps[day]: an on-time, device-recorded Strava activity. It is the proof for that day's training (no photo needed).
+ const gps={};all.forEach(a=>{if(a.src==='strava'&&a.gps&&!a.back&&!a.late&&!gps[a.date])gps[a.date]=a.lbl});
+ return{act:all.filter(a=>a&&a.date&&!a.late&&!(a.src==='strava'&&fk.has(a.date))),gps,slp:(vt.s||[]).filter(x=>x&&x.date),logs,ds:ds&&!ds.sample?ds:null,sn:sn0&&!sn0.sample?{h:sn0.p||[],done:sn0.done||{}}:null,chk:chk&&!chk.sample?chk.e||[]:[],prof,wk,mlv};
 }
 const trainDay=(wk,d)=>{const i=(pd(d).getDay()+6)%7;const days=wk&&wk.days||[{type:'strength'},{type:'strength'},{type:'rest'},{type:'strength'},{type:'strength'},{type:'cardio'},{type:'rest'}];return (days[i]||{}).type!=='rest'};
 // standards with a weekday list (w, 0 = Sunday) are only due on those days
@@ -1000,7 +1027,9 @@ function tutShow(i){const el=$('tut')||document.body.appendChild(Object.assign(d
  if(!st||!t){tutEnd();return}TI=i;t.scrollIntoView({block:'nearest'});const r=t.getBoundingClientRect(),pad=6,below=r.top+r.height/2<innerHeight/2;
  el.innerHTML=`<div class="hole" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px"></div><div class="tip" role="dialog" aria-label="Walkthrough" style="top:${below?Math.min(innerHeight-224,r.bottom+14):Math.max(12,r.top-190)}px"><div class="k">${esc(st[1])} · ${i+1} of ${TUT.length}</div><h3>${esc(st[2])}</h3><p>${esc(st[3])}</p><div class="row"><div class="dots">${TUT.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="btn g" data-tut="skip">Skip</button><button class="btn" data-tut="next">${i===TUT.length-1?'Let\'s go':'Next'}</button></div></div>`}
 function tutEnd(){TI=-1;const el=$('tut');if(el)el.remove();if(!DEMO){G.tut=1;saveG()}}
-function tutMaybe(){if(DEMO||G.tut||!G.onb||TI>=0)return;if(document.documentElement.dataset.zone!=='hq'||!$('onb').hidden)return;setTimeout(()=>{if(!G.tut&&TI<0&&$('onb').hidden&&document.documentElement.dataset.zone==='hq')tutShow(0)},900)}
+function tutMaybe(){if(DEMO||G.tut||!G.onb||TI>=0)return;if(document.documentElement.dataset.zone!=='hq'||!$('onb').hidden)return;setTimeout(()=>{if(G.tut||TI>=0||!$('onb').hidden||document.documentElement.dataset.zone!=='hq')return;if(modalUp()){setTimeout(tutMaybe,1500);return}tutShow(0)},900)}
+// the walkthrough waits while a sheet or panel is open: it sits on top of everything and would swallow every tap on the sheet underneath
+const modalUp=()=>['qs','settings','cam','share','snap','onb','lvup'].some(i=>{const e=$(i);return e&&!e.hidden})
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tut]');if(!b)return;e.stopPropagation();if(b.dataset.tut==='skip'||TI>=TUT.length-1)tutEnd();else tutShow(TI+1)},true);
 addEventListener('resize',()=>{if(TI>=0)tutShow(TI)});
 // the Lab asks for a food photo after a meal is logged: count it toward the gated food directive
@@ -1012,8 +1041,8 @@ function setupCheck(){if(DEMO)return;
 G.su=G.su||{};const first=!G.suInit;let ch=0;ZK.forEach(z=>{if(G.su[z])return;if(first&&isSetUp(z)){G.su[z]='pre';ch=1}});if(first){G.suInit=1;ch=1}if(ch)saveG()}
 function suConfirm(z){if(G.su&&G.su[z])return;if(!isSetUp(z)){toast('<b>Not finished yet</b>'+esc(SUN[z][1]),z);return}G.su={...(G.su||{}),[z]:today()};if(z==='vault'){const v=get('hub.money.lv');G.mlvBase=v==null?0:+v}saveG();render()}
 function quests(R,d,Gq,cfg){
- const done=new Set(Gq[d]||[]),Q=[],gt=gateOn(cfg,d),pic=id=>!gt||hasPic(cfg,d,id);
- if(on('forge',d)){const trained=R.logs.some(l=>l.date===d)||R.act.some(a=>a.date===d),onTime=R.logs.some(l=>l.date===d&&!l.back)||R.act.some(a=>a.date===d&&!a.back),bk=trained&&!onTime&&!pic('train');Q.push(trainDay(R.wk,d)?{id:'train',z:'forge',t:'Train. Log a session in the Forge',xp:bk?60:100,auto:1,ok:trained&&(pic('train')||bk),logged:trained&&!pic('train')&&!bk,late:bk,gate:gt,sub:bk?'Logged the next day · base XP, no photo bonus':gt&&trained&&!pic('train')?'Logged. Post the photo to count it.':gt?'Log it, then post a photo to count it':'',go:'forge'}:{id:'recover',z:'forge',t:'Recover. 20 minutes of walking or mobility',xp:100,ok:done.has('recover')||trained})}
+ const sv=R.gps&&R.gps[d],done=new Set(Gq[d]||[]),Q=[],gt=gateOn(cfg,d),pic=id=>!gt||hasPic(cfg,d,id)||(id==='train'&&!!sv);
+ if(on('forge',d)){const trained=R.logs.some(l=>l.date===d)||R.act.some(a=>a.date===d),onTime=R.logs.some(l=>l.date===d&&!l.back)||R.act.some(a=>a.date===d&&!a.back),bk=trained&&!onTime&&!pic('train');Q.push(trainDay(R.wk,d)?{id:'train',z:'forge',t:'Train. Log a session in the Forge',xp:bk?60:100,auto:1,ok:trained&&(pic('train')||bk),logged:trained&&!pic('train')&&!bk,late:bk,gate:gt,via:sv?'strava':'',sub:bk?'Logged the next day · base XP, no photo bonus':sv?'Done via Strava · '+sv:gt&&trained&&!pic('train')?'Logged. Post the photo to count it.':gt?'Log it, then post a photo to count it':'',go:'forge'}:{id:'recover',z:'forge',t:'Recover. 20 minutes of walking or mobility',xp:100,ok:done.has('recover')||trained,...(sv?{via:'strava',sub:'Done via Strava · '+sv}:{})})}
  const FZ=(cfg.fz||{})[d];
  // FZ[k]: the ids that were due that day ('setup' or null when there were none), so later edits to the list never reach back
  const fzq=(id,z,k,t,setT,setSub,go,lbl)=>{const v=FZ[k];if(v===null||!on(z,d))return;if(v==='setup'||!Array.isArray(v)){Q.push({id,z,t:setT,xp:100,auto:1,ok:false,frac:0,setup:1,sub:setSub,go});return}const src=k==='std'?R.ds:R.sn,dn=((src&&src.done[d])||[]).filter(x=>v.includes(x)).length,pct=v.length?dn/v.length:0;Q.push({id,z,t,xp:100,auto:1,ok:pct>=.8,frac:pct,sub:`${dn} of ${v.length} ${lbl}`,go})};
@@ -1062,7 +1091,7 @@ function compute(){
   const FL=Q.some(q=>q.floor);
   if(FL)Q.forEach(q=>{if(q.ok)z1(q.z,FLOORXP,'Floor: '+q.t)});else{
   // core and excellence per zone (each zone tops out at 150 raw)
-  if(zs.includes('forge')&&!(Q.find(q=>q.id==='train')||{}).logged){const s=sess[d];if(s){z1('forge',XPR.core,'Session: '+(s[0].name||'workout'));const all=s.every(L=>(L.ex||[]).every(e=>(e.sets||[]).every(x=>x&&x[2])));if(prDay[d])z1('forge',XPR.exc,'Personal best: '+prDay[d][0]);else if(all)z1('forge',XPR.exc,'Full session, nothing skipped')}else if(actDay[d]){const A=actDay[d],m=A.reduce((t,a)=>t+(+a.min||0),0),a0=A[0];z1('forge',XPR.core,'Activity: '+actLabel(a0));if(m>=30)z1('forge',XPR.exc,m+' minutes moving')}else if(Q.find(q=>q.id==='recover'&&q.ok)){z1('forge',XPR.core,'Recovery done');z1('forge',XPR.exc,'Rest day done right')}}
+  if(zs.includes('forge')&&!(Q.find(q=>q.id==='train')||{}).logged){const s=sess[d];if(s){z1('forge',XPR.core,'Session: '+(s[0].name||'workout'));const all=s.every(L=>(L.ex||[]).every(e=>(e.sets||[]).every(x=>x&&x[2]))),ot=s.some(L=>!L.back),fr=s.every(L=>L.pid==='other'),fm=s.reduce((t,L)=>t+(+L.dur||0),0);if(prDay[d])z1('forge',XPR.exc,'Personal best: '+prDay[d][0]);else if(fr){if(fm>=30&&ot)z1('forge',XPR.exc,fm+' minutes moving')}else if(all&&ot)z1('forge',XPR.exc,'Full session, nothing skipped')}else if(actDay[d]){const A=actDay[d],m=A.reduce((t,a)=>t+(+a.min||0),0),a0=A.find(a=>a.src==='strava')||A[0];z1('forge',XPR.core,'Activity: '+(a0.src==='strava'?a0.lbl+' · via Strava':actLabel(a0)));if(m>=30&&A.some(a=>!a.back))z1('forge',XPR.exc,m+' minutes moving')}else if(Q.find(q=>q.id==='recover'&&q.ok)){z1('forge',XPR.core,'Recovery done');z1('forge',XPR.exc,'Rest day done right')}}
   if(zs.includes('dojo')){const q=Q.find(q=>q.id==='std');if(q&&q.frac>0){z1('dojo',XPR.core*q.frac,'Standards kept: '+Math.round(q.frac*100)+'%');const dn=(R.ds.done[d]||[]).length;ticks+=dn;if(q.frac>=1){perfStd++;z1('dojo',XPR.exc,'Every standard kept')}}}
   if(zs.includes('sanctum')){const q=Q.find(q=>q.id==='sn');if(q&&q.frac>0){z1('sanctum',XPR.core*q.frac,'Practices kept: '+Math.round(q.frac*100)+'%');if(q.frac>=1){snPerfect++;z1('sanctum',XPR.exc,'Every practice kept')}}}
   ['lab','vault'].forEach(z=>{if(!zs.includes(z))return;const qs=Q.filter(q=>q.z===z&&!q.extra);qs.forEach(q=>{if(q.ok)z1(z,q.xp,q.t)});if(qs.length&&qs.every(q=>q.ok))z1(z,XPR.exc,z==='lab'?'Fuel on point':'Money on point')});
@@ -1084,7 +1113,7 @@ function compute(){
  }}
  // milestones: full value to attributes, breadth rate only for rank XP
  const ms=(date,z,pts,label)=>add(date,z,pts*bOn,label,pts);
- const byWk={};R.logs.filter(L=>!gateOn(cfg,L.date)||L.back||hasPic(cfg,L.date,'train')).forEach(L=>{const w=wkStart(L.date);byWk[w]=(byWk[w]||0)+1});
+ const byWk={};R.logs.filter(L=>!gateOn(cfg,L.date)||L.back||hasPic(cfg,L.date,'train')||(R.gps&&R.gps[L.date])).forEach(L=>{const w=wkStart(L.date);byWk[w]=(byWk[w]||0)+1});
  let ironWeeks=0;if(on('forge'))Object.entries(byWk).forEach(([w,n])=>{if(n>=3){ironWeeks++;ms(addD(w,6)>today()?today():addD(w,6),'forge',150,'Iron week: '+n+' sessions')}});
  if(on('vault')){R.chk.forEach(c=>{if(!c||!c.m)return;const d=c.m+'-28'>today()?today():c.m+'-28';ms(d,'vault',150,'Monthly money check-in');if(c.side>0)ms(d,'vault',50,'Side income earned');if(c.inv>0)ms(d,'vault',30,'Invested this month')});
   // money levels pay only for levels climbed after the Vault setup is confirmed (where you started doesn't count)
@@ -1217,7 +1246,7 @@ function render(silent){
  else if(!DEMO&&tg0&&n<needN&&yst==='m'&&S.streak===0&&S.daysDone>0)na=`<div class="next" style="--c:var(--brass);margin-bottom:8px"><div><span class="small">Back in</span><b>${S.daysDone} days done, and that never resets</b><span class="small">The streak starts again with one thing. Pick the easiest directive and do it now.</span></div></div>`+na;
  $('nextact').innerHTML=na;
  renderDay(Q,n,needN);
- $('quests').innerHTML=Q.map(q=>`<div class="quest ${q.ok?'done':''}" style="--c:var(--${q.z})"><button class="qb ${q.auto?'auto':''}" data-q="${esc(q.id)}" aria-pressed="${!!q.ok}" aria-label="${q.auto?'Opens '+Z[q.z].n:'Mark done'}: ${esc(q.t)}">${q.ok?'✓':''}</button><div><div class="z">${Z[q.z].n}${q.auto?' · ticks itself when you log it':''}${q.bonus?' · bonus':''}${q.custom?' · yours':''}</div><div class="qt">${esc(q.t)}</div>${q.sub&&!q.ok?`<div class="small muted">${esc(q.sub)}</div>`:''}${subTicks(q)}${planLine(q,Q)}</div><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="xp">+${q.rx!=null?q.rx:q.xp}</span>${proofBtn(q)}</span></div>`).join('');
+ $('quests').innerHTML=Q.map(q=>`<div class="quest ${q.ok?'done':''}" style="--c:var(--${q.z})"><button class="qb ${q.auto?'auto':''}" data-q="${esc(q.id)}" aria-pressed="${!!q.ok}" aria-label="${q.auto?'Opens '+Z[q.z].n:'Mark done'}: ${esc(q.t)}">${q.ok?'✓':''}</button><div><div class="z">${Z[q.z].n}${q.auto?' · ticks itself when you log it':''}${q.bonus?' · bonus':''}${q.custom?' · yours':''}</div><div class="qt">${esc(q.t)}</div>${q.sub&&(!q.ok||q.via)?`<div class="small muted">${esc(q.sub)}</div>`:''}${subTicks(q)}${planLine(q,Q)}</div><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="xp">+${q.rx!=null?q.rx:q.xp}</span>${proofBtn(q)}</span></div>`).join('');
  const fo=DEMO?{ok:false}:floorOK(),isF=Q.some(q=>q.floor);
  $('sweep').className='sweep'+(Q.length&&n===Q.length&&!isF?' on':'');$('sweep').innerHTML=Q.length&&n===Q.length?'<span>Clean sweep. Every directive cleared.</span><b class="hud" style="font-size:16px">+100 XP</b>':`<span>Clear all ${Q.length} for a clean sweep</span><b class="hud" style="font-size:16px;color:var(--brass)">+100 XP</b>`;
  if(isF)$('sweep').innerHTML=`<span>Floor day. Clear all ${Q.length} to keep the streak alive. No sweep or streak bonus today.</span><button class="btn g s" data-floor="off">Back to the full list</button>`;
@@ -1241,7 +1270,7 @@ function render(silent){
  $('feed').innerHTML=F.length?F.map(e=>`<div style="--c:var(--${e.z})"><span>${esc(e.label)} <span class="small muted">${pd(e.date).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}</span></span><b>+${e.xp}</b></div>`).join(''):'<p class="muted">No XP yet. Clear a directive, or log something in any zone.</p>';
  renderZones();renderLogCard();renderCard();
  $('demobar').hidden=!DEMO;
- renderLabs();renderBody();renderAcct();renderDebrief();renderArc();renderRecapCard();
+ renderLabs();renderBody();renderStrava();renderAcct();renderDebrief();renderArc();renderRecapCard();
  $('monthbox').innerHTML=labOn('month')?`<div style="margin-bottom:14px">${inl('month')}</div>`:'';
  $('divbox').innerHTML=labOn('divs')?(()=>{try{const d=divisionOf(S);return `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap"><span><span class="small muted">Division</span> <b class="hud" style="font-size:20px;color:var(--brass)">${d.name}</b></span><span class="small muted">${d.now.length>=3?'Top third moves up, bottom third drops':'Neutralise your weekly target to move up'}${d.last==='up'?' · promoted last week':d.last==='down'?' · dropped last week':''}</span></div>`}catch(e){return ''}})():'';
  const AGE=ageD();$('boss').hidden=AGE<2;$('acct').hidden=AGE<6;$('labs').hidden=AGE<6;
@@ -1256,14 +1285,14 @@ const putV=v=>{put(VK,v);render()};
 let BODYF='';
 const TYPES=['run','ride','swim','walk','gym','sport','other'];
 function renderBody(){
- const v=DEMO?{a:DEMO.R.act,s:DEMO.R.slp}:getV(),days=[...Array(7)].map((_,i)=>addD(today(),i-6));
+ const v=DEMO?{a:DEMO.R.act,s:DEMO.R.slp}:{...getV(),a:vActs()},days=[...Array(7)].map((_,i)=>addD(today(),i-6));
  const sl=d=>(v.s.find(x=>x.date===d)||{}).h,mx=10;
  const wk=v.a.filter(a=>a.date>=days[0]);const km=wk.reduce((t,a)=>t+(+a.km||0),0),mins=wk.reduce((t,a)=>t+(+a.min||0),0);
  $('body').innerHTML=`<div class="sh"><h2>Body data</h2><span class="small muted">From your watch, a file, or by hand</span></div>${(()=>{const rh=labOn('ready')?inl('ready'):'';return rh?`<div style="border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px">${rh}</div>`:''})()}
  <div style="display:flex;gap:24px;flex-wrap:wrap"><div><b class="hud" style="font-size:25px">${km.toFixed(1)}</b> <span class="muted small">km in 7 days</span></div><div><b class="hud" style="font-size:25px">${Math.round(mins)}</b> <span class="muted small">active minutes</span></div></div>
  <div class="small muted" style="margin-top:10px">Sleep, last 7 nights (7 h or more earns XP)</div>
  <div class="mini">${days.map(d=>{const h=+sl(d)||0;return `<div><i class="${h>=7?'ok':''}" style="height:${Math.min(1,h/mx)*100}%" title="${h?h+' h':'not logged'}"></i>${h?h.toFixed(1):'·'}</div>`}).join('')}</div>
- ${[...v.a].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(a=>`<div class="al"><span>${esc(actLabel(a))} <span class="small muted">${pd(a.date).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}${a.min?' · '+esc(a.min)+' min':''}${a.hr?' · '+esc(a.hr)+' bpm':''}</span></span>${DEMO?'':`<button class="x" style="width:36px;height:36px" data-vdel="${esc(a.id)}" aria-label="Remove">×</button>`}</div>`).join('')}
+ ${[...v.a].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(a=>`<div class="al"><span>${esc(a.src==='strava'?a.lbl:actLabel(a))} <span class="small muted">${pd(a.date).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}${a.min?' · '+esc(a.min)+' min':''}${a.hr?' · '+esc(a.hr)+' bpm':''}${a.src==='strava'?' · Strava':''}</span></span>${DEMO||a.src==='strava'?'':`<button class="x" style="width:36px;height:36px" data-vdel="${esc(a.id)}" aria-label="Remove">×</button>`}</div>`).join('')}
  ${DEMO?'':`<div class="row" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">${SAMPLE?'<label class="btn s" style="display:inline-flex;align-items:center;cursor:pointer">Add from watch screenshots<input type="file" id="vshots" accept="image/*" multiple hidden></label>':''}<button class="btn ${SAMPLE?'g ':''}s" data-bf="act">Add a workout</button><button class="btn g s" data-bf="sleep">Add sleep</button><label class="btn g s" style="display:inline-flex;align-items:center;cursor:pointer">Upload GPX or TCX<input type="file" id="vfile" accept=".gpx,.tcx,application/gpx+xml" multiple hidden></label>${SAMPLE?'':'<button class="btn g s" data-bf="claude">From any watch, via Claude</button>'}</div>`}
  <div id="bform">${bodyForm()}</div>
  <p class="small muted" style="margin:10px 0 0">A workout on a day you didn't log in the Forge counts as your training (+50 more if it's 30 minutes or longer). Live GPS tracking and automatic watch sync need the app on its own website; until then, export from your watch or use the Claude option, which reads screenshots from any brand.</p>`;
@@ -1310,7 +1339,7 @@ $('body').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
  if(b.dataset.bcopy){copyText(VPROMPT,$('vprompt'));return}
  if(b.dataset.vdel){const v=getV();v.a=v.a.filter(a=>a.id!==b.dataset.vdel);putV(v);return}
  const k=b.dataset.bsave;if(!k)return;
- if(k==='act'){const m=num($('va-m').value,1,1440);if(!m){toast('<b>Add minutes</b>how long was it?','forge');return}addVitals([{date:$('va-d').value||today(),type:$('va-t').value,min:m,km:num($('va-k').value,0,1000),hr:num($('va-h').value,40,230),src:'manual'}],[]);BODYF='';toast('<b>Saved</b>workout logged','forge')}
+ if(k==='act'){const m=num($('va-m').value,1,1440);if(!m){toast('<b>Add minutes</b>how long was it?','forge');return}const dt=ymdOk($('va-d').value)?$('va-d').value:today();if(dt>today()){toast('<b>That date is in the future</b>pick today or earlier','forge');return}const fl=backFlags(dt);addVitals([{date:dt,type:$('va-t').value,min:m,km:num($('va-k').value,0,1000),hr:num($('va-h').value,40,230),src:'manual',at:new Date().toISOString(),...fl}],[]);BODYF='';toast(fl.late?'<b>Saved to your history</b>older than yesterday, so no XP or streak':fl.back?'<b>Saved for yesterday</b>base XP, no photo bonus':'<b>Saved</b>workout logged','forge')}
  if(k==='sleep'){const h=num($('vs-h').value,0,16);if(h==null){toast('<b>Add hours</b>how long did you sleep?','hq');return}addVitals([],[{date:$('vs-d').value||today(),h,sc:num($('vs-s').value,0,100),src:'manual'}]);BODYF='';toast('<b>Saved</b>sleep logged','hq')}
  if(k==='claude'){const m=$('vmsg');try{const j=parseReply($('vpaste').value);if(j.app&&j.app!=='vitals')throw new Error('That reply is for another part of the app. Use this prompt instead.');const A=(j.activities||[]).filter(a=>a&&ymdOk(a.date)).map(a=>({date:a.date,type:TYPES.includes(String(a.type).toLowerCase())?String(a.type).toLowerCase():'other',min:num(a.minutes,1,1440),km:num(a.km,0,1000),hr:num(a.avg_hr,40,230),src:'claude'}));loadVitals(j);BODYF='';renderBody()}catch(err){m.className='err';m.textContent=err.message||"That doesn't look like valid JSON."}}
 });
@@ -1327,7 +1356,7 @@ const inl=k=>{if(!labOn(k))return '';const l=LABS.find(x=>x.k===k);try{return l?
 //   F        = 0.7 if you trained today or yesterday, else 1
 //   score    = 100 × (0.5·S + 0.3·L + 0.2·F); green 67+, yellow 34–66, red 33 and under
 function readiness(S0){
- const v=DEMO?{a:DEMO.R.act,s:DEMO.R.slp}:getV(),R0=S0.R,d0=today();
+ const v=DEMO?{a:DEMO.R.act,s:DEMO.R.slp}:{...getV(),a:vActs()},R0=S0.R,d0=today();
  const nights=[d0,addD(d0,-1)].map(d=>v.s.find(x=>x.date===d)).filter(Boolean);
  const loadOn=d=>(R0.logs||[]).filter(l=>l.date===d).reduce((t,l)=>t+(+l.dur||60)*5,0)+(v.a||[]).filter(a=>a.date===d).reduce((t,a)=>t+(+a.min||0)*(/run|ride|swim/.test(a.type)?6:5),0);
  let l7=0,l28=0;for(let i=0;i<28;i++){const x=loadOn(addD(d0,-i));l28+=x;if(i<7)l7+=x}
@@ -1578,13 +1607,18 @@ const PHOTO=k=>k.startsWith('a:')||PHOTOY.has(k.slice(2));
 const postedKeys=()=>new Set(myProofs().filter(p=>p.d===today()).map(p=>p.qk));
 function subTicks(q){if(DEMO||!S)return '';const d=today();
  if(q.id==='std'&&S.R.ds&&q.t.startsWith('Keep')){const due=dueOn(S.R.ds,d),dn=new Set(S.R.ds.done[d]||[]);return `<div class="sub">${due.map(h=>`<button data-tick="ds:${esc(h.id)}" aria-pressed="${dn.has(h.id)}"><i></i>${esc(h.n||'Standard')}</button>`).join('')}</div>`}
- if(q.id==='sn'&&S.R.sn&&q.t.startsWith('Keep')){const due=dueOn(S.R.sn,d),dn=new Set(S.R.sn.done[d]||[]);return `<div class="sub">${due.map(h=>`<button data-tick="sn:${esc(h.id)}" aria-pressed="${dn.has(h.id)}"><i></i>${esc(h.n||'Practice')}${h.id===snReflectId({p:S.R.sn.h})&&!dn.has(h.id)?' · write it':''}</button>`).join('')}</div>`}
+ if(q.id==='sn'&&S.R.sn&&q.t.startsWith('Keep')){const due=dueOn(S.R.sn,d),dn=new Set(S.R.sn.done[d]||[]);return `<div class="sub">${due.map(h=>`<button data-tick="sn:${esc(h.id)}" aria-pressed="${dn.has(h.id)}"><i></i>${esc(h.n||'Practice')}${h.id===snReflectId({p:S.R.sn.h})&&!dn.has(h.id)?' · write it':h.id===snMindId({p:S.R.sn.h})&&!dn.has(h.id)?' · play it':''}</button>`).join('')}</div>`}
  return ''}
 // a tick on Command writes straight into the Dojo or Sanctum data, then reloads that tool if it's open so it can't overwrite it
 // The Sanctum's Reflect practice ticks itself when the gratitudes and journal line are written there, and un-ticks when they're not,
 // so ticking it by hand here would only be undone by the Sanctum (XP lost, then re-won on the next tick). Send people to write it instead.
 const snReflectId=o=>((o&&o.p||[]).find(p=>p&&/^reflect/i.test(p.n||''))||{}).id;
+// the Sanctum's Mind challenge (auto:'mind') ticks itself when today's scored go ends, so the hub opens the game instead of ticking it
+const snMindId=o=>((o&&o.p||[]).find(p=>p&&(p.auto==='mind'||/^mind challenge/i.test(p.n||'')))||{}).id;
+const mindToday=()=>{try{const m=(get('sn.v1')||{}).mind,x=m&&m.d&&m.d[today()];return x&&x.score!=null?x:null}catch(e){return null}};
+function openMind(){try{closeQ()}catch(e){}show('sanctum');mount('sanctum',$('v-sanctum')).then(f=>{setTimeout(()=>{try{const b=f&&f.contentDocument.querySelector('[data-mc="play"]');if(b)b.click()}catch(e){}},200)})}
 function tickSub(key){const[app,id]=[key.slice(0,2),key.slice(3)],k=app==='ds'?'ds.v1':'sn.v1',z=app==='ds'?'dojo':'sanctum',o=get(k);if(!o)return;
+ if(app==='sn'&&id===snMindId(o)){if(((o.done||{})[today()]||[]).includes(id)||mindToday()){toast('<b>Mind challenge done</b>'+(mindToday()?'scored '+mindToday().score+' · ':'')+'practise any time in the Sanctum','sanctum');try{closeQ()}catch(e){}show('sanctum')}else openMind();return}
  if(app==='sn'&&id===snReflectId(o)){toast('<b>Reflect ticks itself</b>Write three gratitudes and one line in the Sanctum','sanctum');try{closeQ()}catch(e){}show('sanctum');return}const d=today();o.done=o.done||{};const a=o.done[d]=o.done[d]||[],i=a.indexOf(id);if(i>-1)a.splice(i,1);else{a.push(id);sfx('q')}put(k,o);if(FR[z]){FR[z]=null;READY[z]=null;const el=$('v-'+z);if(el)el.innerHTML=''}SYNC.scan();render()}
 function proofBtn(q){if(DEMO||!PROOFY(q))return '';const k='q:'+q.id;return postedKeys().has(k)?'<span class="small muted">posted</span>':`<button class="btn g s" data-snap="${esc(k)}">${PHOTO(k)?'Add proof':'Share'}</button>`}
 function snapItems(){if(!S)return[];const Q=quests(S.R,today(),S.Gq,S.cfg).filter(PROOFY).map(q=>({k:'q:'+q.id,z:q.z,label:q.t,xp:q.xp}));return[...Q,...getV().a.filter(a=>a.date===today()).map(a=>({k:'a:'+a.id,z:'forge',label:'Activity: '+actLabel(a),xp:100}))]}
@@ -1699,7 +1733,7 @@ function postOpts(){const quick=(have)=>{const mk=mealKey(),Q=S?quests(S.R,today
  if(!S)return quick(new Set());
  const d=today(),Q=quests(S.R,d,S.Gq,S.cfg),out=[],have=new Set(),lbl=new Set(),done=new Set(myProofs().map(p=>p.qk)),qt=new Set(Q.map(q=>q.t));
  const push=o=>{const l=o.label.toLowerCase();if(have.has(o.k)||lbl.has(l))return;have.add(o.k);lbl.add(l);out.push({...o,real:1})};
- getV().a.filter(a=>a.date===d).forEach(a=>push({k:'a:'+a.id,z:'forge',label:actLabel(a),xp:100}));
+ vActs().filter(a=>a.date===d&&!a.late).forEach(a=>push({k:'a:'+a.id,z:'forge',label:a.src==='strava'?a.lbl:actLabel(a),xp:a.src==='strava'&&a.gps&&!a.back?0:100}));
  const tr=Q.find(q=>q.id==='train'&&(q.ok||q.logged));const L0=(S.R.logs||[]).find(l=>l.date===d);if(tr&&(L0||!out.length)){const L=L0;push({k:'q:train',z:'forge',label:L&&L.name?'Session: '+L.name:'Training session',xp:tr.xp})}
  try{const f=get('hub.foodlog.v1'),en=f&&f.days&&f.days[d]&&Array.isArray(f.days[d].entries)?f.days[d].entries:[];if(en.length){const e=[...en].sort((a,b)=>(+b.t||0)-(+a.t||0))[0],mk=mealKey();push({k:mk||'x:meal',z:'lab',label:String(e.name||'Meal').slice(0,40)+(+e.p?` · ${Math.round(e.p)} g protein`:''),xp:mk?50:0})}}catch(e){}
  Q.filter(q=>(q.ok||q.logged)&&!q.setup&&!String(q.id).startsWith('su:')&&q.id!=='train').forEach(q=>push({k:'q:'+q.id,z:q.z,label:q.t,xp:q.xp}));
@@ -2075,6 +2109,18 @@ const putL=(k,v)=>{const l=getL(),d=today();l.d[d]={...(l.d[d]||{}),[k]:v};put(L
 // protein today = quick taps here plus anything logged in the Lab's food tracker (hub.foodlog.v1)
 const labP=d=>{try{const v=get('hub.foodlog.v1'),x=v&&v.days&&v.days[d];return x?Math.round(+x.p||0):0}catch(e){return 0}};
 const sumP=d=>(dayL(d).p||[]).reduce((t,x)=>t+x,0)+labP(d),sumS=d=>(dayL(d).sp||[]).reduce((t,x)=>t+x.a,0);
+// The + menu's protein taps used to stay in hub.log.v1 only, so they never showed in the Lab's Today. Now each tap is a proper entry in the
+// Lab's log (same shape the Lab writes: t, ml, name, kcal, p, c, f, src) and counts once, through labP. Old taps move across once (labMigP).
+const LABK='hub.foodlog.v1',QPRX=/^Quick protein \d+ g$/;
+function labDay(v,d){const x=v.days[d];return v.days[d]=x&&Array.isArray(x.entries)?x:{entries:Array.isArray(x)?x:[]}}
+function labTot(D){const s={kcal:0,p:0,c:0,f:0,fibre:0};D.entries.forEach(e=>{s.kcal+=+e.kcal||0;s.p+=+e.p||0;s.c+=+e.c||0;s.f+=+e.f||0;s.fibre+=(e.m&&+e.m[0])||0});const r=x=>Math.round(x*10)/10;Object.assign(D,{kcal:Math.round(s.kcal),p:r(s.p),c:r(s.c),f:r(s.f),fibre:r(s.fibre)})}
+const mealNow=(h=new Date())=>{const m=h.getHours()*60+h.getMinutes();return m<630?0:m<870?1:m<1050?2:3};
+function labLoad(){const v=get(LABK);return v&&typeof v==='object'&&v.days&&typeof v.days==='object'?v:{v:1,days:{}}}
+function labSave(v){v.v=1;v.updated=Date.now();put(LABK,v)}
+function labAddP(g,d,at){const v=labLoad(),D=labDay(v,d||today());let t=at||Date.now();while(D.entries.some(e=>e.t===t))t++;D.entries.push({t,ml:mealNow(new Date(t)),name:'Quick protein '+g+' g',kcal:Math.round(g*4),p:g,c:0,f:0,src:'quick'});labTot(D);labSave(v);return t}
+function lastQP(d){const D=(labLoad().days||{})[d||today()],E=D&&Array.isArray(D.entries)?D.entries:[];for(let i=E.length-1;i>=0;i--)if(E[i].src==='quick'&&QPRX.test(E[i].name||''))return E[i];return null}
+function labUndoP(){const v=labLoad(),D=labDay(v,today()),e=lastQP();if(!e)return 0;D.entries=D.entries.filter(x=>x.t!==e.t);labTot(D);labSave(v);return +e.p||0}
+function labMigP(){if(DEMO)return;try{const l=getL(),cut=addD(today(),-59);let ch=0;Object.keys(l.d).forEach(d=>{const P=l.d[d]&&l.d[d].p;if(!Array.isArray(P)||!P.length)return;if(d>=cut){const base=pd(d);base.setHours(12,0,0,0);P.forEach((g,i)=>{if(+g>0)labAddP(+g,d,d===today()?Date.now()-(P.length-i)*1000:base.getTime()+i*1000)})}delete l.d[d].p;ch=1});if(ch)put(LK,l)}catch(e){}}
 const pTgt=()=>{if(G.ptgt)return G.ptgt;const k=+((get('hub.profile.v1')||{}).kg);return k>30?Math.round(k*2/5)*5:160};
 const money=x=>'A$'+(x%1?x.toFixed(2):x.toLocaleString());
 const buzz=()=>{try{navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive&&navigator.vibrate(12)}catch(e){}};
@@ -2138,7 +2184,7 @@ function renderDay(Q,n,needN){
  const L=dayL(t),tl=zs.map(q=>{const Zn=Z[q.z].n.replace('The ','');let b='',sub='',at=`data-tile="${q.z}"`;const q0=q.qs[0];
   if(q.floor){b=q0.ok?'Done':'2 minutes';sub=esc(q0.t);at=`data-q="${esc(q0.id)}"`}
   else if(q.setup){const su=q.qs.find(x=>String(x.id).startsWith('su:'));b=su?(su.ready?'Confirm · +':'Set it up · +')+su.xp:'Set it up';sub=su?(su.ready?'Check your setup and bank the XP':esc(SUN[q.z][1])):q.z==='dojo'?'Pick your daily standards':'Pick your daily practices';at=su&&su.ready?`data-qs="suconf:${q.z}"`:`data-go="${q.z}"`}
-  else if(q.z==='forge'){const last=S.R.logs.filter(l=>l.date===t).pop(),ac=S.R.act.filter(a=>a.date===t).pop();b=q.ok?(last?esc(last.name||'Trained'):ac?esc(actLabel(ac)):q0.id==='recover'?'Recovered':'Trained'):q0.logged?'Snap it':q0.id==='recover'?'Rest day':'Train';sub=q.ok?'Banked for today':q0.logged?'Session logged. One photo banks it':q0.id==='recover'?'Walk or stretch for 20 minutes':myEvent()&&myEvent().rd&&!DEMO?`${EVENTS[myEvent().ev]} in ${Math.max(0,Math.round((pd(myEvent().rd)-pd(t))/864e5))} days`:(x=>x&&x.pick)(get('tb.v2'))?'Pick your race and date':"Start today's session"}
+  else if(q.z==='forge'){const last=S.R.logs.filter(l=>l.date===t).pop(),ac=S.R.act.filter(a=>a.date===t).pop();b=q.ok?(last?esc(last.name||'Trained'):ac?esc(ac.src==='strava'?ac.lbl:actLabel(ac)):q0.id==='recover'?'Recovered':'Trained'):q0.logged?'Snap it':q0.id==='recover'?'Rest day':'Train';sub=q.ok?(q0.via==='strava'?'Banked via Strava · GPS is the proof':'Banked for today'):q0.logged?'Session logged. One photo banks it':q0.id==='recover'?'Walk or stretch for 20 minutes':myEvent()&&myEvent().rd&&!DEMO?`${EVENTS[myEvent().ev]} in ${Math.max(0,Math.round((pd(myEvent().rd)-pd(t))/864e5))} days`:(x=>x&&x.pick)(get('tb.v2'))?'Pick your race and date':"Start today's session"}
   else if(q.z==='lab'){const p=sumP(t),T=pTgt(),pr=q.qs.find(x=>x.id==='protein');b=`${p}<small> / ${T} g</small>`;sub=q.ok?'Food done':p>=T&&pr&&!pr.ok?'Target hit. Snap a meal to bank it':pr&&pr.ok?'Protein banked. Ate to plan?':'protein so far'}
   else if(q.z==='vault'){const m=sumS(t);b=money(m);sub=q.ok?'Tracked, no impulse buys':(L.sp||[]).length?'Any impulse buys?':'Tap to add a spend'}
   else{const src=q.z==='dojo'?S.R.ds:S.R.sn,due=src?dueOn(src,t):[],dn=due.filter(h=>((src.done||{})[t]||[]).includes(h.id)),nxh=due.find(h=>!dn.includes(h));b=`${dn.length}<small> of ${due.length}</small>`;sub=q.ok?(dn.length<due.length?'Enough for today':'All kept'):nxh&&nxh.n?'Next: '+esc(nxh.n):'Tap to tick'}
@@ -2148,9 +2194,9 @@ function renderDay(Q,n,needN){
  const E=Q.filter(q=>q.extra);same($('extras'),E.map(q=>`<button class="xt" data-q="${esc(q.id)}" aria-pressed="${!!q.ok}" style="--c:var(--${q.z})"><i>${q.ok?'✓':''}</i><span>${esc(q.t)}</span><em>+${q.xp}</em></button>`).join(''))}
 // ---------- the sheet behind the + button and the tiles ----------
 const QI={food:['Protein','lab','<path d="M7 3v8a3 3 0 0 0 3 3v7M4 3v5a3 3 0 0 0 3 3M10 3v5a3 3 0 0 1-3 3M17 21v-7h-2c0-6 1-10 4-11v18"/>'],spend:['Spend','vault','<circle cx="12" cy="12" r="9"/><path d="M15 9c-.5-1.200-1.700-1.800-3-1.800-1.700 0-3 .8-3 2.300 0 3.200 6 1.600 6 4.800 0 1.600-1.300 2.500-3 2.500-1.500 0-2.700-.7-3.200-2M12 5.500v13"/>'],work:['Workout','forge','<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>'],dojo:['Standards','dojo','<path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8M5 20h2"/>'],weight:['Weight','forge','<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9a5.500 5.500 0 0 1 8 0l-2.500 2.500h-3z"/>'],water:['Water','dojo','<path d="M12 3c4 5 6 7.500 6 11a6 6 0 0 1-12 0c0-3.500 2-6 6-11z"/>'],sleep:['Sleep','sanctum','<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/>'],sanctum:['Practices','sanctum','<path d="M12 3v18M7 8h10"/>']};
-let QK='',QW={type:'run',min:30,km:'',kmo:0,when:'today'},QA='',QE='',QBUSY=0;
+let QK='',QW={type:'run',min:30,km:'',kmo:0,day:0,early:0,note:''},QA='',QE='',QBUSY=0;
 const qH=(t,c)=>`<div class="qh" style="--c:var(--${c||'hq'})"><h2 style="color:var(--c)">${t}</h2><button data-qx="1" aria-label="Close">×</button></div>`;
-function openQ(k){if(DEMO){toast('<b>Preview</b>go back to your save to log','hq');return}QK=k;QA='';if(k==='work'){QE='';const T=get('tb.today');if(on('forge')&&!FR.forge&&(!T||!T.backdate||T.date!==tday()||T.state!=='planned'&&T.state!=='block-complete'))mount('forge',$('v-forge')).then(()=>{if(QK==='work')drawQ()})}drawQ();const was=$('qs').hidden;$('qs').hidden=false;if(was){const p=$('qsp');p.classList.remove('out');p.classList.add('fresh');setTimeout(()=>p.classList.remove('fresh'),700);p.focus({preventScroll:true})}if(k==='spend'){const i=$('qv');if(i)i.focus({preventScroll:true})}}
+function openQ(k){if(DEMO){toast('<b>Preview</b>go back to your save to log','hq');return}QK=k;QA='';if(k==='work'){QE='';QW.day=0;QW.early=0;const T=get('tb.today');if(on('forge')&&!FR.forge&&(!T||!T.backdate||T.date!==tday()||T.state!=='planned'&&T.state!=='block-complete'))mount('forge',$('v-forge')).then(()=>{if(QK==='work')drawQ()})}drawQ();const was=$('qs').hidden;$('qs').hidden=false;if(was){const p=$('qsp');p.classList.remove('out');p.classList.add('fresh');setTimeout(()=>p.classList.remove('fresh'),700);p.focus({preventScroll:true})}if(k==='spend'){const i=$('qv');if(i)i.focus({preventScroll:true})}}
 function closeQ(anim){QK='';QBUSY=0;const p=$('qsp');if(anim&&!$('qs').hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){p.classList.add('out');setTimeout(()=>{p.classList.remove('out');if(!QK)$('qs').hidden=true},260)}else $('qs').hidden=true}
 // ---------- Workout sheet ----------
 // Today's planned session from the Forge (tb.today) up top with one-tap "Done as planned"; anything else below.
@@ -2159,13 +2205,30 @@ const QXP=100,CK='<span class="wck" aria-hidden="true"><svg viewBox="0 0 24 24" 
 // Late-logging rule (training/late-logging-rule.md): the training day ends at 4am; today and yesterday count in full;
 // at most 2 back-dated logs earn credit in any 7 days (Forge logs and the hub's own activities together); older is history only.
 const tday=()=>new Date().getHours()<4?addD(today(),-1):today();
-function backLeft(){const T=get('tb.today'),wk=addD(today(),-6),hub=getV().a.filter(a=>a.back&&!a.late&&(a.at||'').slice(0,10)>=wk).length;
+function backLeft(){const T=get('tb.today'),wk=addD(today(),-6),hub=getV().a.filter(a=>a.back&&!a.late&&(a.at||'').slice(0,10)>=wk).length+new Set(getSt().acts.filter(a=>a.back&&!a.late&&(a.seen||'')>=wk).map(a=>a.start_date_local.slice(0,10))).size;
  const f=T&&T.backdate&&T.backdate.creditLeft!=null?T.backdate.creditLeft:2;return Math.max(0,f-hub)}
 function trainQ(t){return quests(S.R,t,G.q,G).find(x=>x.z==='forge'&&!x.extra)}
 function rewardLine(t){const q=trainQ(t);if(!q||q.ok||q.logged)return '';return gateOn(G,t)?`Then post a photo · +${QXP} XP`:`+${QXP} XP`}
 function recentActs(){const seen=new Set(),out=[];[...getV().a].reverse().forEach(a=>{if(a.src!=='manual'||!a.type)return;const k=a.type+'|'+a.min+'|'+(a.km||'');if(seen.has(k)||out.length>=3)return;seen.add(k);out.push(a)});return out}
 const actName=a=>a.type[0].toUpperCase()+a.type.slice(1)+' '+a.min+' min'+(a.km?' · '+a.km+' km':'');
+// Logging another day (up to 7 back) follows the same late-logging rule: yesterday earns base XP and keeps the streak while the week's
+// 2 late logs last (no photo bonus); anything older, or past those 2, is history only. Today is QW.day 0.
+const dayLbl=o=>o===0?'Today':o===1?'Yesterday':pd(addD(tday(),-o)).toLocaleDateString('en-AU',{weekday:'short',day:'numeric'});
+function backFlags(date){const t=tday();if(date>=t)return {};if(date===addD(t,-1)&&backLeft())return {back:1};return {back:1,late:1}}
+function backNote(o){if(o===1){const l=backLeft();return l?`Counts for yesterday · base XP, no photo bonus · ${l} late log${l===1?'':'s'} left this week`:"You've used this week's 2 late logs, so this goes in your history only"}
+ return 'More than a day ago, so it goes in your history and weekly totals · no XP or streak'}
+// Another day, with the Forge on: the session goes into the Forge's own history (tb.v2) through its forgeLogPast hook, so there is one
+// source of truth and it shows in the Forge's log and progress. The Forge applies the same late rule (stamp → back / late).
+// Without the Forge (or if it won't load) it lands in the hub's activities, flagged by backFlags.
+async function pastLog(b,a,label){if(QBUSY)return;QBUSY=1;const note=[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · ');let r=null;
+ if(on('forge')&&a.date<tday()){try{const f=await mount('forge',$('v-forge'));const fn=f&&f.contentWindow&&f.contentWindow.forgeLogPast;if(fn)r=fn({date:a.date,note,activity:{type:a.type==='walk'?'other':a.type,name:a.type==='walk'?'Walk':'',mins:a.min,km:a.km||0}})}catch(e){r=null}
+  if(r&&r.ok===false&&r.reason==='too-old'){QBUSY=0;toast('<b>Too long ago</b>you can log up to 7 days back','forge');return}}
+ if(r&&r.ok){QW.km='';QW.kmo=0;QW.day=0;QW.early=0;QW.note='';afterLog(b,label,{back:!!r.back||a.date<tday(),late:!!r.late});return}
+ const fl=backFlags(a.date),[na]=addVitals([{date:a.date,type:a.type,min:a.min,km:a.km||0,src:'manual',at:new Date().toISOString(),...fl,...(a.eff?{eff:a.eff}:{}),...(a.note?{note:a.note}:{})}],[]);
+ if(!na){QBUSY=0;toast('<b>Already logged</b>that one is in','forge');return}QW.km='';QW.kmo=0;QW.day=0;QW.early=0;QW.note='';afterLog(b,label,{back:!!fl.back,late:!!fl.late})}
+function qElse(){const p=$('qsp'),el=$('qelse');if(p&&el)p.scrollTop=Math.max(0,el.offsetTop-12)}
 function workSheet(t){const q=trainQ(t),T=get('tb.today'),td=tday(),tb=get('tb.v2'),rw=rewardLine(t);let h=qH('Workout','forge');
+ h+=`<button class="wlink" style="margin:-6px 0 10px;padding-left:0" data-qpast="1">Log a session from another day →</button>`;
  if(on('forge')&&T&&T.catchUp&&T.catchUp.date&&!(tb&&tb.catchDone===T.catchUp.date)){const left=backLeft();
   h+=`<div class="wcard" style="margin-bottom:12px"><div class="k">Yesterday</div><h3 style="font-size:19px">You had ${esc(T.catchUp.name||'a session')} planned. Did you do it?</h3><p class="small muted" style="margin:2px 0 0">${left?'Logging it for yesterday counts for your streak and plan · base XP, no photo bonus':"You've used this week's 2 late logs, so it goes in your history only"}</p>
   <button class="btn wgo" style="min-height:48px;font-size:15px" data-qcu="yes"><span class="wl">Yes, as planned</span>${CK}</button><div class="qc" style="margin-top:8px"><button data-qcu="diff">Yes, but different</button><button data-qcu="miss">No, I missed it</button></div></div>`}
@@ -2174,17 +2237,20 @@ function workSheet(t){const q=trainQ(t),T=get('tb.today'),td=tday(),tb=get('tb.v
   else if(T&&T.date===td&&T.state==='block-complete')h+=`<div class="wcard"><div class="k">Block done</div><h3>${esc(T.next?'Start '+T.next.name:'Pick your next block')}</h3><button class="btn wgo" data-qgo="forge"><span class="wl">Open the Forge</span></button></div>`;
   else if(T&&T.date===td&&T.state==='planned'&&!T.doneToday){const it=(T.items||[]).slice(0,3);
    h+=`<div class="wcard"><div class="k">Today's session · week ${T.week} of ${T.weeks} · ~${T.mins} min</div>${it.length?`<ul>${it.map(e=>`<li><span>${esc(e.n)}</span><span>${esc(e.sets>1?e.sets+' × '+e.reps:String(e.reps))}</span></li>`).join('')}${(T.items||[]).length>3?`<li><span class="dim">+${T.items.length-3} more</span><span></span></li>`:''}</ul>`:''}
-   <button class="btn wgo" data-qtoday="1"><span class="wl">Today's workout: ${esc(T.name||'Session')} →<small>Log it set by set</small></span></button><button class="btn g wgo" style="min-height:48px;font-size:15px;margin-top:8px" data-qdone="1"><span class="wl">Done as planned${rw?`<small>${rw}</small>`:''}</span>${CK}</button><button class="wlink" data-qtoday="1">Done, but different</button></div>`}
+   <button class="btn wgo" data-qtoday="1"><span class="wl">Today's workout: ${esc(T.name||'Session')} →<small>Log it set by set</small></span></button><button class="btn g wgo" style="min-height:48px;font-size:15px;margin-top:8px" data-qdone="1"><span class="wl">Done as planned${rw?`<small>${rw}</small>`:''}</span>${CK}</button><button class="wlink" data-qdiff="1">Done, but different</button></div>`}
   else if(T&&T.date===td&&T.doneToday)h+=`<div class="wcard"><div class="k">Today</div><h3>Today's session is logged ✓</h3><button class="wlink" style="margin-left:0;padding-left:0" data-qgo="forge">Log another in the Forge</button></div>`;
   else h+=`<button class="btn wide" style="margin-top:0" data-qgo="forge">${tb&&tb.pick?'Pick my race and date':'Open my program'}</button>`}
  if(q&&q.id==='recover'&&!q.ok)h+='<button class="btn g wide" data-qrec="1">Rest day done: I walked or stretched</button>';
  h+=`<div class="qlab">How did it feel?</div><div class="qc">${['easy','solid','hard'].map(x=>`<button data-qeff="${x}" aria-pressed="${QE===x}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div>`;
- const R=recentActs();h+=`<div class="qlab">Something else</div>`+(R.length?`<div class="qc rec" style="margin-bottom:10px">${R.map((a,i)=>`<button data-qrep="${i}">${esc(actName(a))}</button>`).join('')}</div>`:'');
+ const R=recentActs();h+=`<div class="qlab" id="qelse">${QW.day?'What did you do?':'Something else'}</div>`+(R.length?`<div class="qc rec" style="margin-bottom:10px">${R.map((a,i)=>`<button data-qrep="${i}">${esc(actName(a))}</button>`).join('')}</div>`:'');
  h+=`<div class="qc">${['run','ride','swim','walk','gym','sport'].map(x=>`<button data-qty="${x}" aria-pressed="${QW.type===x}" style="flex-basis:28%">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div><div class="qc" style="margin-top:8px">${[20,30,45,60,90].map(x=>`<button data-qmi="${x}" aria-pressed="${QW.min===x}" style="flex-basis:54px">${x}</button>`).join('')}</div><p class="small muted" style="margin:6px 0 0">minutes</p>`;
  if(/run|ride|swim|walk/.test(QW.type))h+=`<div class="qc" style="margin-top:10px">${['2','5','10'].map(x=>`<button data-qkm="${x}" aria-pressed="${!QW.kmo&&QW.km===x}">${x} km</button>`).join('')}<button data-qkm="o" aria-pressed="${!!QW.kmo}">Other</button></div>${QW.kmo?`<input id="qkm" inputmode="decimal" placeholder="Distance in km" value="${esc(QW.km)}" aria-label="Distance in kilometres" style="margin-top:8px">`:''}`;
- const left=backLeft();h+=`<div class="qc" style="margin-top:10px">${[['today','Today'],['yesterday','Yesterday']].map(([k,n])=>`<button data-qwhen="${k}" aria-pressed="${QW.when===k}">${n}</button>`).join('')}</div>${QW.when==='yesterday'?`<p class="small muted" style="margin:6px 0 0">${left?`Counts for yesterday · base XP, no photo bonus · ${left} late log${left===1?'':'s'} left this week`:"You've used this week's 2 late logs, so this goes in your history only"}</p>`:''}`;
- const lbl=QW.type[0].toUpperCase()+QW.type.slice(1)+' '+QW.min+' min'+(QW.when==='yesterday'?' yesterday':'');
- h+=`<button class="btn ${T&&T.state==='planned'&&!T.doneToday&&!(q&&q.logged)?'g ':''}wgo" data-qsave="work"><span class="wl">Save · ${esc(lbl)}${rw&&QW.when!=='yesterday'?`<small>${rw}</small>`:''}</span>${CK}</button>`;
+ const D0=QW.day||0;h+=`<div class="qlab" id="qwhen">When</div><div class="qc">${[0,1].map(o=>`<button data-qday="${o}" aria-pressed="${D0===o}">${dayLbl(o)}</button>`).join('')}<button data-qday="e" aria-pressed="${D0>1}" aria-expanded="${!!(QW.early||D0>1)}">${D0>1?dayLbl(D0):'Earlier'}</button></div>`;
+ if(QW.early||D0>1)h+=`<div class="qc" style="margin-top:8px">${[2,3,4,5,6,7].map(o=>`<button data-qday="${o}" aria-pressed="${D0===o}" style="flex-basis:28%;font-size:15px">${dayLbl(o)}</button>`).join('')}</div>`;
+ if(D0)h+=`<p class="small muted" style="margin:6px 0 0">${backNote(D0)}</p>`;
+ h+=`<input id="qnote" maxlength="140" placeholder="Notes (optional)" value="${esc(QW.note||'')}" aria-label="Notes" autocomplete="off" style="margin-top:12px">`;
+ const lbl=QW.type[0].toUpperCase()+QW.type.slice(1)+' '+QW.min+' min'+(D0?' · '+(D0===1?'yesterday':dayLbl(D0)):'');
+ h+=`<button class="btn ${!D0&&T&&T.state==='planned'&&!T.doneToday&&!(q&&q.logged)?'g ':''}wgo" data-qsave="work"><span class="wl">Save · ${esc(lbl)}${rw&&!D0?`<small>${rw}</small>`:''}</span>${CK}</button>`;
  return h}
 // Logs today's planned session: through the Forge if it's open (same code as Finish session), else the Forge's own recipe.
 function quickDone(note){const T=get('tb.today'),t=tday();if(!T||T.date!==t||T.state!=='planned')return {ok:false,reason:'open the Forge to load today\'s session'};
@@ -2205,12 +2271,12 @@ function afterLog(btn,label,r){const t=today();btn&&btn.classList.add('ok');hapt
  setTimeout(()=>{closeQ(true);if(need)setTimeout(()=>snapCamera({k:'q:train',z:'forge',label,xp:QXP}),280)},need?950:1500)}
 function drawQ(){const t=today(),L=dayL(t),p=$('qsp'),z=(QI[QK]||[])[1]||'hq';p.style.setProperty('--c',`var(--${z})`);let h='';
  const open=(zz,n)=>on(zz)?`<button class="btn g wide" data-qgo="${zz}">${n}</button>`:'';
- if(QK==='menu'){const K=['food','spend','work','weight','water','sleep'].filter(k=>k!=='spend'||on('vault'));if(on('dojo')&&S.R.ds)K.splice(3,0,'dojo');if(on('sanctum')&&S.R.sn)K.push('sanctum');h=qH('Log something')+(on('lab')?`<div class="qfood"><button data-qlab="log" style="--c:var(--lab)"><b>Log food</b><small>Search, scan or snap</small></button><button data-qlab="build" style="--c:var(--lab)"><b>Build a meal</b><small>Several ingredients, logged as one</small></button></div>`:'')+`<div class="qm">${K.map(k=>`<button data-qs="${k}" style="--c:var(--${QI[k][1]})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${QI[k][2]}</svg>${QI[k][0]}</button>`).join('')}</div>`}
+ if(QK==='menu'){const K=['food','spend','work','weight','water','sleep'].filter(k=>k!=='spend'||on('vault'));if(on('dojo')&&S.R.ds)K.splice(3,0,'dojo');if(on('sanctum')&&S.R.sn)K.push('sanctum');h=qH('Log something')+(on('lab')?`<div class="qfood"><button data-qlab="log" style="--c:var(--lab)"><b>Log food</b><small>Search, scan or snap</small></button><button data-qlab="build" style="--c:var(--lab)"><b>Build a meal</b><small>Several ingredients, logged as one</small></button></div>`:'')+`<div class="qm">${K.map(k=>`<button data-qs="${k}" style="--c:var(--${QI[k][1]})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${QI[k][2]}</svg>${QI[k][0]}</button>`).join('')}</div><button class="wlink" style="margin:12px 0 0;padding-left:0" data-qpast="1">Missed logging a workout? Add it for another day →</button>`}
  if(QK==='food'){const g=sumP(t),T=pTgt(),pic=hasPic(G,t,'protein'),Q=quests(S.R,t,G.q,G),fu=Q.find(q=>q.id==='fuel');
   h=qH('Protein','lab')+`<div class="qbig">${g}<small> / ${T} g</small></div><div class="qbar"><i style="width:${Math.min(100,g/T*100)}%"></i></div><div class="qc">${[10,20,30,40,50].map(x=>`<button data-qp="${x}">+${x}</button>`).join('')}</div>
   <p class="small muted" style="margin:10px 0 0">Rough is fine. A palm of meat is about 30 g, two eggs 12 g, a glass of milk 9 g.</p>
   ${on('lab')&&gateOn(G,t)?pic?'<p class="small" style="margin:12px 0 0;color:var(--lab)">✓ Meal photo posted today</p>':'<button class="btn wide" data-qsnap="1">Snap a meal</button><p class="small muted" style="margin:6px 0 0">One photo a day banks your food.</p>':''}
-  ${fu?`<button class="btn g wide" data-qfuel="1">${fu.ok?'✓ Ate to plan':'I ate to plan today'}</button>`:''}${(L.p||[]).length?`<p style="margin:10px 0 0"><button class="linkb" data-qundo="p">Undo +${L.p[L.p.length-1]} g</button> · <button class="linkb" data-qtgt="1">Change target</button></p>`:'<p style="margin:10px 0 0"><button class="linkb" data-qtgt="1">Change target</button></p>'}`}
+  ${fu?`<button class="btn g wide" data-qfuel="1">${fu.ok?'✓ Ate to plan':'I ate to plan today'}</button>`:''}${lastQP()?`<p class="small muted" style="margin:10px 0 0">Each tap shows in the Lab's Today as a quick add.</p><p style="margin:6px 0 0"><button class="linkb" data-qundo="p">Undo +${lastQP().p} g</button> · <button class="linkb" data-qtgt="1">Change target</button></p>`:'<p style="margin:10px 0 0"><button class="linkb" data-qtgt="1">Change target</button></p>'}`}
  if(QK==='tgt')h=qH('Protein target','lab')+`<div class="qst"><button data-qn="-5" aria-label="Less">−</button><input id="qv" inputmode="numeric" value="${pTgt()}" aria-label="Grams a day"><button data-qn="5" aria-label="More">+</button></div><button class="btn wide" data-qsave="tgt">Save</button>`;
  if(QK==='water'){const m=L.w||0;h=qH('Water','dojo')+`<div class="qbig">${(m/1000).toFixed(m%1000?2:1)}<small> L today</small></div><div class="qc" style="margin-top:14px">${[250,500,750,1000].map(x=>`<button data-qw="${x}">+${x<1000?x+' ml':'1 L'}</button>`).join('')}</div>${m?'<p style="margin:10px 0 0"><button class="linkb" data-qundo="w">Reset today</button></p>':''}`}
  if(QK==='spend'){const A=L.sp||[],Q=quests(S.R,t,G.q,G),im=Q.find(q=>q.id==='spend'),wk=[...Array(7)].map((_,i)=>sumS(addD(wkStart(t),i))).reduce((a,b)=>a+b,0);
@@ -2223,7 +2289,7 @@ function drawQ(){const t=today(),L=dayL(t),p=$('qsp'),z=(QI[QK]||[])[1]||'hq';p.
  if(QK==='sleep'){const x=getV().s.find(a=>a.date===t);h=qH('Sleep','sanctum')+`<div class="qst"><button data-qn="-0.5" aria-label="Less">−</button><input id="qv" inputmode="decimal" value="${x&&x.h||7.5}" aria-label="Hours slept last night"><button data-qn="0.5" aria-label="More">+</button></div><p class="small muted" style="text-align:center;margin:2px 0 0">hours last night${x&&x.src==='claude'?' · from your watch':''}</p><button class="btn wide" data-qsave="sleep">Save</button>`}
  if(QK==='work')h=workSheet(t);
  if(String(QK).startsWith('suconf:')){const z=QK.slice(7),L=suSummary(z),xp=SUXP(z,t);h=qH('Confirm your setup',z)+`<p class="small muted" style="margin:0 0 10px">${esc(Z[z].n)}: make sure this is right before you bank it.</p><div class="wcard" style="--forge:var(--${z})">${L.map(([k,v])=>`<div class="ql" style="min-height:38px"><span class="muted">${esc(k)}</span><span style="margin-left:auto;text-align:right">${esc(v)}</span></div>`).join('')}</div><button class="btn wide" data-suok="${z}">Looks right · bank +${xp} XP</button><button class="btn g wide" data-qgo="${z}">Change something</button>`}
- if(QK==='dojo'||QK==='sanctum'){const src=QK==='dojo'?S.R.ds:S.R.sn,due=src?dueOn(src,t):[],dn=new Set(src&&(src.done||{})[t]||[]);h=qH(QK==='dojo'?'Standards':'Practices',QK)+due.map(x=>`<button class="xt" data-qtick="${QK==='dojo'?'ds':'sn'}:${esc(x.id)}" aria-pressed="${dn.has(x.id)}" style="--c:var(--${QK});min-height:54px;font-size:17px"><i style="width:28px;height:28px">${dn.has(x.id)?'✓':''}</i><span>${esc(x.n||'Untitled')}${QK==='sanctum'&&x.id===snReflectId({p:src.h})&&!dn.has(x.id)?'<small style="display:block;font-size:13px;color:var(--soft)">Ticks itself when you write in the Sanctum</small>':''}</span></button>`).join('')+open(QK,QK==='dojo'?'Edit my standards':'Journal and gratitude')}
+ if(QK==='dojo'||QK==='sanctum'){const src=QK==='dojo'?S.R.ds:S.R.sn,due=src?dueOn(src,t):[],dn=new Set(src&&(src.done||{})[t]||[]);h=qH(QK==='dojo'?'Standards':'Practices',QK)+due.map(x=>`<button class="xt" data-qtick="${QK==='dojo'?'ds':'sn'}:${esc(x.id)}" aria-pressed="${dn.has(x.id)}" style="--c:var(--${QK});min-height:54px;font-size:17px"><i style="width:28px;height:28px">${dn.has(x.id)?'✓':''}</i><span>${esc(x.n||'Untitled')}${QK==='sanctum'&&x.id===snReflectId({p:src.h})&&!dn.has(x.id)?'<small style="display:block;font-size:13px;color:var(--soft)">Ticks itself when you write in the Sanctum</small>':QK==='sanctum'&&x.id===snMindId({p:src.h})&&!dn.has(x.id)?'<small style="display:block;font-size:13px;color:var(--soft)">Tap to play today\'s challenge · ticks itself when you finish</small>':''}</span></button>`).join('')+open(QK,QK==='dojo'?'Edit my standards':'Journal and gratitude')}
  const st=p.scrollTop;p.innerHTML=h;p.scrollTop=st}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qs],[data-tile],#qs button,[data-qx]');if(!b)return;const D=b.dataset,v=()=>parseFloat(String(($('qv')||{}).value||'').replace(/[^0-9.]/g,''));
  if(D.qs){openQ(D.qs);return}
@@ -2232,8 +2298,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-qs],[data-
  if(D.qx){closeQ();return}
  if(D.qgo){closeQ();show(D.qgo);return}
  const again=()=>{buzz();render();drawQ()};
- if(D.qp){const a=[...(dayL(today()).p||[]),+D.qp],T=pTgt(),was=sumP(today());putL('p',a);if(was<T&&was+ +D.qp>=T){qSet('protein',true);toast('<b>Protein target hit</b>'+(hasPic(G,today(),'protein')||!gateOn(G,today())?'banked':'snap a meal to bank it'),'lab')}again();return}
- if(D.qundo==='p'){putL('p',(dayL(today()).p||[]).slice(0,-1));if(sumP(today())<pTgt())qSet('protein',false);again();return}
+ if(D.qp){const T=pTgt(),was=sumP(today());labAddP(+D.qp);if(was<T&&was+ +D.qp>=T){qSet('protein',true);toast('<b>Protein target hit</b>'+(hasPic(G,today(),'protein')||!gateOn(G,today())?'banked':'snap a meal to bank it'),'lab')}again();return}
+ if(D.qundo==='p'){labUndoP();if(sumP(today())<pTgt())qSet('protein',false);again();return}
  if(D.qtgt){QK='tgt';drawQ();return}
  if(D.qw){putL('w',(dayL(today()).w||0)+ +D.qw);again();return}
  if(D.qundo==='w'){putL('w',0);again();return}
@@ -2247,7 +2313,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-qs],[data-
  if(D.qimp){qSet('spend',!(G.q[today()]||[]).includes('spend'));again();return}
  if(D.qrec){qSet('recover',true);again();closeQ();return}
  if(D.qty){QW.type=D.qty;if(QW.kmo)QW.km=($('qkm')||{}).value||'';drawQ();return}
- if(D.qwhen){QW.when=D.qwhen;if(QW.kmo)QW.km=($('qkm')||{}).value||'';drawQ();return}
+ if(D.qday!=null){if(D.qday==='e'){QW.early=!(QW.early||QW.day>1);if(!QW.early&&QW.day>1)QW.day=0}else{QW.day=+D.qday;if(QW.day<2)QW.early=0}if(QW.kmo)QW.km=($('qkm')||{}).value||'';drawQ();return}
+ if(D.qpast){if(QK!=='work')openQ('work');if(!QW.day)QW.day=1;drawQ();setTimeout(qElse,30);return}
+ if(D.qdiff){const T=get('tb.today');QW.type=(T&&T.items||[]).length&&(T.items||[]).every(e=>/run|jog|ride|bike|swim|walk|hike|tempo|interval|stride/i.test(e.n))?'run':(T&&/run|jog/i.test(T.name||'')?'run':'gym');drawQ();setTimeout(qElse,30);return}
  if(D.qcu){const T=get('tb.today'),cu=T&&T.catchUp;if(!cu)return;const mark=()=>{const tb=get('tb.v2');if(tb){tb.catchDone=cu.date;put('tb.v2',tb)}};
   if(D.qcu==='yes'){if(QBUSY)return;QBUSY=1;mount('forge',$('v-forge')).then(f=>{let r=null;try{r=f&&f.contentWindow.forgeQuickLog&&f.contentWindow.forgeQuickLog('Done as planned',{when:'yesterday'})}catch(x){}
     if(!r||r.ok===false){QBUSY=0;toast(`<b>Couldn't log it</b>${esc((r&&r.reason)||'open the Forge to log it')}`,'forge');return}mark();afterLog(b,cu.name,r)});return}
@@ -2258,15 +2326,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-qs],[data-
  if(D.qtoday){closeQ();show('forge');mount('forge',$('v-forge')).then(f=>{try{if(f&&f.contentWindow.location.hash!=='#today')f.contentWindow.location.hash='today'}catch(x){}});return}
  if(D.qdone){if(QBUSY)return;QBUSY=1;const T=get('tb.today'),r=quickDone(QE?'Done as planned · effort: '+QE:'');if(!r||r.ok===false){QBUSY=0;toast(`<b>Couldn't log it</b>${esc((r&&r.reason)||'open the Forge to log it')}`,'forge');return}
   r.lifts=(T&&T.items||[]).some(e=>!/run|ride|bike|swim|row|walk|hike|erg|cardio|interval|tempo|stride/i.test(e.n));afterLog(b,r.name||T.name,r);return}
- if(D.qrep!=null){if(QBUSY)return;const a=recentActs()[+D.qrep];if(!a)return;QBUSY=1;addVitals([{date:tday(),type:a.type,min:a.min,km:a.km||0,src:'manual',at:new Date().toISOString(),...(QE?{eff:QE}:{})}],[]);afterLog(b,actName(a));return}
+ if(D.qrep!=null){if(QBUSY)return;const a=recentActs()[+D.qrep];if(!a)return;const dt=addD(tday(),-(QW.day||0));pastLog(b,{date:dt,type:a.type,min:a.min,km:a.km||0,eff:QE},actName(a));return}
  if(D.qmi){QW.min=+D.qmi;if(QW.kmo)QW.km=($('qkm')||{}).value||'';drawQ();return}
  if(D.qtick){tickSub(D.qtick);buzz();if(QK)drawQ();return}
  if(D.qsave){const n=v();
   if(D.qsave==='tgt'){if(!(n>=40&&n<=400)){toast('<b>Between 40 and 400 g</b>','lab');return}G.ptgt=Math.round(n);saveG();QK='food';again();return}
   if(D.qsave==='kg'){if(!(n>=30&&n<=300)){toast('<b>Check the number</b>in kilograms','forge');return}putL('kg',Math.round(n*10)/10);const P=get('hub.profile.v1');if(P&&P.kg){P.kg=Math.round(n*10)/10;P.updated=Date.now();put('hub.profile.v1',P)}closeQ();render();toast(`<b>${n} kg</b>saved`,'forge');return}
   if(D.qsave==='sleep'){if(!(n>0&&n<=16)){toast('<b>Check the hours</b>','sanctum');return}const o=getV().s.find(a=>a.date===today())||{};addVitals([],[{...o,date:today(),h:n,src:'manual'}]);closeQ();toast(`<b>${n} h</b>sleep saved`,'sanctum');return}
-  if(D.qsave==='work'){if(QBUSY)return;QBUSY=1;const km=/run|ride|swim|walk/.test(QW.type)?num(QW.kmo?($('qkm')||{}).value:QW.km,0,1000):0,y=QW.when==='yesterday',late=y&&!backLeft(),a={date:y?addD(tday(),-1):tday(),type:QW.type,min:QW.min,km,src:'manual',at:new Date().toISOString(),...(y?{back:1}:{}),...(late?{late:1}:{}),...(QE?{eff:QE}:{})};const[na]=addVitals([a],[]);QW.km='';QW.kmo=0;QW.when='today';if(!na){QBUSY=0;toast('<b>Already logged</b>that one is in','forge');return}afterLog(b,actName(a),{back:y,late})}}});
-document.addEventListener('input',e=>{if(e.target.id==='qv'&&QK==='spend')QA=e.target.value});
+  if(D.qsave==='work'){if(QBUSY)return;const km=/run|ride|swim|walk/.test(QW.type)?num(QW.kmo?($('qkm')||{}).value:QW.km,0,1000):0,dt=addD(tday(),-(QW.day||0)),note=String((($('qnote')||{}).value)||QW.note||'').trim().slice(0,140),a={date:dt,type:QW.type,min:QW.min,km,eff:QE,note};pastLog(b,a,actName({type:QW.type,min:QW.min,km})+(dt!==tday()?' · '+pd(dt).toLocaleDateString('en-AU',{weekday:'short',day:'numeric'}):''))}}});
+document.addEventListener('input',e=>{if(e.target.id==='qv'&&QK==='spend')QA=e.target.value;if(e.target.id==='qnote')QW.note=e.target.value});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('qs').hidden)closeQ()});
 // ---------- zones overview ----------
 function renderZones(){const t=today(),w=wkStart(t),Q=quests(S.R,t,S.Gq,S.cfg),ds=[...Array(7)].map((_,i)=>addD(t,i-6));
@@ -2274,7 +2342,7 @@ function renderZones(){const t=today(),w=wkStart(t),Q=quests(S.R,t,S.Gq,S.cfg),d
   lab(){return `${sumP(t)} of ${pTgt()} g protein today<br><span class="muted">Meal plans, targets and shopping list</span>`},
   dojo(){const d=S.R.ds?dueOn(S.R.ds,t):[],n=d.filter(h=>(S.R.ds.done[t]||[]).includes(h.id)).length;return d.length?`${n} of ${d.length} kept today<br><span class="muted">Your standards and their streaks</span>`:'Set your daily standards'},
   vault(){const m=ds.filter(d=>d>=w).reduce((a,d)=>a+sumS(d),0);return `${money(Math.round(m*100)/100)} spent this week<br><span class="muted">${S.mlv?'Money level '+(S.mlv+1):'Budget, portfolio and money levels'}</span>`},
-  sanctum(){const d=S.R.sn?dueOn(S.R.sn,t):[],n=d.filter(h=>(S.R.sn.done[t]||[]).includes(h.id)).length;return d.length?`${n} of ${d.length} done today<br><span class="muted">Practices, gratitude and journal</span>`:'Choose your practices'}};
+  sanctum(){const d=S.R.sn?dueOn(S.R.sn,t):[],n=d.filter(h=>(S.R.sn.done[t]||[]).includes(h.id)).length;const mt=mindToday();return d.length?`${n} of ${d.length} done today${mt?' · Mind challenge '+esc(mt.score):''}<br><span class="muted">Practices, gratitude and journal</span>`:'Choose your practices'}};
  same($('zones'),ZON().map(z=>{const v=ds.map(d=>S.ev.reduce((a,e)=>a+(e.z===z&&e.date===d?e.xp:0),0)),m=Math.max(1,...v);return `<a class="zc2" href="#${z}" style="--c:var(--${z})"><div class="zr"><div><h3>${Z[z].n}</h3><p>${ln[z]()}</p></div><div class="zb" role="img" aria-label="XP over the last 7 days">${v.map(x=>`<i class="${x?'':'z'}" style="height:${Math.round(x/m*100)}%"></i>`).join('')}</div></div></a>`}).join('')+(DEMO?'':ZK.filter(z=>!on(z)).map(z=>`<div class="zoff" style="--c:var(--${z})"><div><b>${Z[z].n}</b><span>${Z[z].d}</span></div><button class="btn g s" data-zon="${z}" aria-label="Turn on ${Z[z].n}">Turn on</button></div>`).join(''))+`<p class="small muted" style="margin:14px 2px 0">Turn zones on or off, or bring your own plan from Claude, in <button class="linkb" data-open="settings">Settings</button>.</p>`)}
 function renderLogCard(){const t=today(),ds=[...Array(7)].map((_,i)=>addD(t,i-6)),H=Object.entries(DEMO?{}:getL().d).filter(([,x])=>x.kg).sort((a,b)=>a[0].localeCompare(b[0])),T=pTgt(),bar=(f,g,c)=>`<div class="mini">${ds.map(d=>{const v=f(d);return `<div><i class="${v>=g?'ok':''}" style="height:${Math.min(1,v/g)*100}%;${v>=g?'background:var(--'+c+')':''}"></i>${'SMTWTFS'[pd(d).getDay()]}</div>`}).join('')}</div>`;
  $('logcard').innerHTML=`<div class="sh"><h2>Daily numbers</h2><button class="btn g s" data-qs="menu">Log</button></div><div class="small muted">Protein, last 7 days (target ${T} g)</div>${bar(sumP,T,'lab')}<div class="small muted" style="margin-top:14px">Water, last 7 days (2 L line)</div>${bar(d=>dayL(d).w||0,2000,'dojo')}<p style="margin:14px 0 0">${H.length?`<b class="hud" style="font-size:23px">${H[H.length-1][1].kg} kg</b> <span class="small muted">last weighed ${pd(H[H.length-1][0]).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}${H.length>1?`, ${(H[H.length-1][1].kg-H[0][1].kg>0?'+':'')+(H[H.length-1][1].kg-H[0][1].kg).toFixed(1)} kg since ${pd(H[0][0]).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}`:''}</span>`:'<span class="muted small">No weigh-ins yet.</span>'}</p>`}
@@ -2295,12 +2363,25 @@ const COARSE=matchMedia('(pointer: coarse)');
 const vvKb=()=>{const v=window.visualViewport;if(!v)return false;VVMAX=Math.max(VVMAX,v.height);return Math.max(innerHeight,VVMAX)-v.height>150};
 function focusedInput(){let a=document.activeElement;try{while(a&&a.tagName==='IFRAME')a=a.contentDocument.activeElement}catch(e){}return KBI(a)}
 function kbIn(e){if(COARSE.matches&&KBI(e.target))tabsHide('kb',true)}
-function kbOut(){setTimeout(()=>{if(!focusedInput()&&!vvKb())tabsHide('kb',false)},150)}
+function kbOut(){setTimeout(()=>{if(!focusedInput()&&!vvKb()){tabsHide('kb',false);vpFix()}},150)}
 document.addEventListener('focusin',kbIn,true);document.addEventListener('focusout',kbOut,true);
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{const k=vvKb();if(k)tabsHide('kb',true);else if(!COARSE.matches||!focusedInput()||VVMAX-visualViewport.height<60)tabsHide('kb',false)});
-addEventListener('orientationchange',()=>{VVMAX=0});
+addEventListener('orientationchange',()=>{VVMAX=0;setTimeout(vpFix,350)});
+// iOS scrolls the whole page up to show a focused field (often one inside a zone's frame) and sometimes leaves it there once the keyboard closes:
+// the app sits ~100px up, the zone's top tabs slide under the status bar, the tab bar floats over an empty band, and taps on the fixed sheets
+// land ~100px off target (dead X buttons). The page itself never scrolls (each view scrolls inside), so whenever no keyboard is up, put it back.
+function vpFix(){if(focusedInput()&&vvKb())return;const se=document.scrollingElement||document.documentElement;
+ if(scrollY||se.scrollTop||document.body.scrollTop){scrollTo(0,0);se.scrollTop=0;document.body.scrollTop=0}
+ Object.keys(FR).forEach(z=>{const v=$('v-'+z);if(FR[z]&&v&&v.scrollTop)v.scrollTop=0});const t=$('tabs');if(t&&!focusedInput()&&!vvKb()&&TABH.has('kb'))tabsHide('kb',false)}
+var VPT=0;function vpSoon(ms){clearTimeout(VPT);VPT=setTimeout(vpFix,ms||120)}
+addEventListener('scroll',()=>vpSoon(),{passive:true});
+if(window.visualViewport){visualViewport.addEventListener('resize',()=>vpSoon(200));visualViewport.addEventListener('scroll',()=>vpSoon(200))}
+document.addEventListener('focusout',()=>vpSoon(300),true);
+addEventListener('pageshow',()=>vpSoon(50));setInterval(()=>{if(!document.hidden&&(scrollY||document.documentElement.scrollTop||document.body.scrollTop))vpFix()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){VVMAX=0;vpSoon(50)}});
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc!=='sheet')return;const z=Object.keys(FR).find(k=>FR[k]&&FR[k].contentWindow===e.source)||'';const open=!!e.data.open;SHEETZ=open?z:'';tabsHide('sheet',open);
- if(!open&&QRET){const back=QRET;QRET='';if(document.documentElement.dataset.zone==='lab')setTimeout(()=>show(back),260)}});
+ if(!open&&QRET){const back=QRET;QRET='';if(document.documentElement.dataset.zone==='lab'){LABBACK=Date.now();setTimeout(()=>show(back),260)}}});
+// the Lab's own toast is lost when we jump back to where you were, so the hub repeats it
+var LABBACK=0;addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc!=='labtoast')return;if(Date.now()-LABBACK<1500)toast('<b>Food logged</b>'+esc(String(e.data.text||'').replace(/^Logged /,'')),'lab')});
 // + → Log food / Build a meal: straight into the Lab's logger, then back to where you were once it closes
 async function openLab(build){if(DEMO){toast('<b>Preview</b>go back to your save to log','hq');return}if(!on('lab')){toast('<b>The Lab is off</b>switch it on in settings','hq');return}const from=document.documentElement.dataset.zone;QRET=from&&from!=='lab'?from:'';show('lab');const f=await mount('lab',$('v-lab'));if(!f){QRET='';return}setTimeout(()=>{try{f.contentWindow.postMessage({mc:'openlog',tab:'search',build:!!build},location.origin)}catch(e){}},60)}
 function mount(z,el){
@@ -2311,7 +2392,7 @@ function mount(z,el){
    const f=document.createElement('iframe');f.title=Z[z].n;el.innerHTML='';el.append(f);
    const d=f.contentDocument;d.open();d.write(html);d.close();
    await new Promise(res=>{if(d.readyState==='complete')res();else{f.contentWindow.addEventListener('load',res);setTimeout(res,1500)}});
-   skin(z,f);FR[z]=f;try{f.contentDocument.addEventListener('focusin',kbIn,true);f.contentDocument.addEventListener('focusout',kbOut,true)}catch(e){}return f;
+   skin(z,f);FR[z]=f;try{f.contentDocument.addEventListener('focusin',kbIn,true);f.contentDocument.addEventListener('focusout',kbOut,true);f.contentDocument.addEventListener('focusout',()=>vpSoon(300),true)}catch(e){}return f;
   }catch(e){READY[z]=null;el.innerHTML='<p style="padding:24px">'+esc(Z[z].n)+" couldn't load. Check your connection, then try again. <button class=\"btn g\" data-retry=\""+z+'">Try again</button></p>';return null}
  })();
 }
@@ -2322,6 +2403,7 @@ function show(v){
  $('hq').hidden=v!=='hq';$('v-wire').hidden=v!=='wire';$('v-me').hidden=v!=='me';$('v-zones').hidden=v!=='zones';const wasSiege=!$('v-siege').hidden;$('v-siege').hidden=v!=='siege';if(v==='siege')mountSiege();else if(wasSiege)uprightCheck(true);ZK.forEach(z=>{const el=$('v-'+z);el.hidden=z!==v;if(z===v&&!FR[z])mount(z,el)});
  nav();if(v==='hq'||v==='me'||v==='zones')render(true);if(v==='wire'){render(true);renderWire()}
  try{history.replaceState(null,'','#'+v)}catch(x){}
+ vpSoon(30)
 }
 // Siege lives in siege.html, mounted like a zone (same-origin frame) but outside the zone list: it has no XP of its own.
 let SG=null,UPR=false;
@@ -2373,6 +2455,7 @@ function settingsHTML(){
  <textarea id="cpaste" placeholder="Paste Claude's reply here"></textarea><p><button class="btn s" id="cimp">Load directives</button> <span id="cmsg"></span></p>
  <h3>Bring your own plan</h3><p class="small muted">Each zone has its own prompt for Claude, so you can load a plan you've built yourself, like an Ironman block, a meal plan or your whole budget.</p>
  ${ZON().map(z=>`<div class="tg" style="--c:var(--${z})"><div><b>${Z[z].n}</b><span>${Z[z].imp}</span></div><button class="btn g s" data-imp="${z}">Open import</button></div>`).join('')}
+ ${stSetHTML()}
  <h3>Sharing</h3><p class="small muted">Who sees your proof posts by default. You can change it on each post.</p>
  <div class="seg" role="group" aria-label="Default sharing"><button data-gvis="public" aria-pressed="${G.vis==='public'}">Public</button><button data-gvis="private" aria-pressed="${G.vis==='private'}">${VL()}</button></div>
  <p class="small muted">${FOK()?'Public means everyone on Main character.':"Public means everyone you've shared the hub with on claude.ai."} ${FOK()?'Friends means only people you have both connected with.':'Only me keeps the post on this phone. On the website this becomes Friends: people you have both connected with.'} Your logs and numbers are never shared, only the posts you make, plus your callsign, level, XP and streak on the rivals board.</p>
@@ -2549,7 +2632,75 @@ $('demooff').addEventListener('click',()=>{DEMO=null;render(true);if(!G.onb)onb(
 addEventListener('storage',e=>{if(e&&e.key==='hub.sync.v1')return;if(SYNC.scan()){LASTR=Date.now();render()}});
 const typing=()=>{const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)};
 let LASTD=today(),LASTR=Date.now();setInterval(()=>{const ch=SYNC.scan(),d=today(),due=ch||d!==LASTD||Date.now()-LASTR>60000;if(due&&!document.hidden&&$('settings').hidden&&$('onb').hidden&&$('share').hidden&&!typing()){LASTD=d;LASTR=Date.now();render()}},4000);
+// ---------- Strava: connect, sync on open (every 30 min at most), and count sessions as training ----------
+// Tokens never reach the browser: the "strava" Edge Function holds them (supabase/functions/strava, docs/strava-setup.md).
+// On claude.ai there is no MC_CONFIG, and without a Client ID in config.js the feature stays hidden.
+var STBUSY=0,STERR='',STMSG='',STRET=0;
+const ST_STATE='mc.strava.state',ST_CODE='mc.strava.code',ST_EVERY=30*60e3,ST_KEEP=90;
+const stRedirect=()=>location.origin+location.pathname;
+function stAuthUrl(){const c=SCFG(),st='mcs_'+[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
+ const mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+ const q=new URLSearchParams({client_id:c.STRAVA_CLIENT_ID,response_type:'code',redirect_uri:stRedirect(),approval_prompt:'auto',scope:'read,activity:read_all',state:st});
+ return 'https://www.strava.com/oauth/'+(mob?'mobile/':'')+'authorize?'+q}
+// back from Strava: ?code=&state=&scope= (or ?error=access_denied). Checked and cleared before the sign-in library loads,
+// so it never mistakes Strava's code for its own. The exchange waits until the account's save is in (mc:synced).
+(function stReturn(){if(!SCFG())return;let p;try{p=new URLSearchParams(location.search)}catch(e){return}const st=p.get('state');if(!st||!st.startsWith('mcs_'))return;
+ let want='';try{want=sessionStorage.getItem(ST_STATE)||'';if(!want){const j=JSON.parse(localStorage.getItem(ST_STATE)||'null');if(j&&Date.now()-j.at<36e5)want=j.st}sessionStorage.removeItem(ST_STATE);localStorage.removeItem(ST_STATE)}catch(e){}
+ const code=p.get('code'),err=p.get('error'),scope=p.get('scope')||'';['code','state','scope','error'].forEach(k=>p.delete(k));const rest=p.toString();
+ try{history.replaceState(null,'',location.pathname+(rest?'?'+rest:'')+'#me')}catch(e){}STRET=1;
+ if(err){STMSG='<b>Strava not connected</b>you cancelled on Strava';return}
+ if(!code||st!==want){STMSG="<b>Strava didn't connect</b>that link had expired. Tap Connect with Strava again.";return}
+ if(scope&&!/activity:read/.test(scope)){STMSG='<b>Strava needs activity access</b>tick "View data about your activities" when you connect';return}
+ try{sessionStorage.setItem(ST_CODE,JSON.stringify({code,scope}))}catch(e){}})();
+async function stCall(action,extra){const c=SCFG(),sb=window.MC_SB;if(!sb)throw new Error('Sign in first');
+ const{data}=await sb.auth.getSession(),tk=data&&data.session&&data.session.access_token;if(!tk)throw new Error('Sign in first');
+ let r;try{r=await fetch(c.STRAVA_FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk,apikey:c.SUPABASE_KEY},body:JSON.stringify({action,...(extra||{})})})}catch(e){throw new Error("Can't reach the server. Check your connection.")}
+ const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||j.message||'Strava sync failed ('+r.status+')');e.code=j.code||String(r.status);throw e}return j}
+// New activities get their late-logging status once, when they first arrive (training day ends at 4am):
+// today counts in full and its GPS is the proof; yesterday is a back-dated log (base XP, shares the 2-a-week credit); older is history only.
+function stAdd(cur,list){let fresh=0,now=0;const td=tday(),y=addD(td,-1),seen=today();
+ (list||[]).forEach(a=>{if(!a||!a.id||!a.start_date_local)return;const i=cur.acts.findIndex(x=>String(x.id)===String(a.id)),keep=i>=0?{seen:cur.acts[i].seen,back:cur.acts[i].back,late:cur.acts[i].late}:null;
+  const row={id:a.id,type:a.type,sport_type:a.sport_type,start_date_local:a.start_date_local,distance:a.distance,moving_time:a.moving_time,elapsed_time:a.elapsed_time,average_heartrate:a.average_heartrate,max_heartrate:a.max_heartrate,total_elevation_gain:a.total_elevation_gain,average_speed:a.average_speed,name:a.name,manual:a.manual?1:0,trainer:a.trainer?1:0};
+  if(keep){Object.keys(keep).forEach(k=>{if(keep[k]!=null)row[k]=keep[k]});cur.acts[i]=row;return}
+  const day=a.start_date_local.slice(0,10);row.seen=seen;
+  if(day>=td)now++;else if(day===y){if(cur.acts.some(x=>x.start_date_local.slice(0,10)===day&&x.back&&!x.late)||backLeft()>0)row.back=1;else row.late=1}else row.late=1;
+  cur.acts.push(row);fresh++});
+ const cut=addD(today(),-ST_KEEP);cur.acts=cur.acts.filter(a=>a.start_date_local.slice(0,10)>=cut).sort((a,b)=>a.start_date_local.localeCompare(b.start_date_local));
+ return{fresh,now}}
+async function stSync(force){if(!stravaOn()||STBUSY||DEMO||!window.MC_SB||!SYNC.adapter)return;const s=getSt();if(!s.athlete||(!force&&Date.now()-s.last<ST_EVERY))return;
+ STBUSY=1;STERR='';renderStrava();
+ try{const after=s.last&&s.acts.length?Math.floor(s.last/1000)-7*86400:0,j=await stCall('activities',after?{after}:{});
+  const cur=getSt();if(!cur.athlete){STBUSY=0;renderStrava();return}
+  const n=stAdd(cur,j.activities);if(j.athlete&&j.athlete.name)cur.athlete=j.athlete;cur.last=Date.now();put(SK,cur);SYNC.scan();STBUSY=0;
+  if(n.now)toast(`<b>Strava synced</b>${n.now} new session${n.now===1?'':'s'} today`,'forge');render()}
+ catch(e){STBUSY=0;STERR=e.message||'Sync failed';if(e.code==='not_connected'||e.code==='strava_auth'){const cur=getSt();cur.athlete=null;put(SK,cur);SYNC.scan()}renderStrava()}}
+async function stBoot(){if(!stravaOn()||DEMO)return;let p=null;try{p=JSON.parse(sessionStorage.getItem(ST_CODE)||'null');sessionStorage.removeItem(ST_CODE)}catch(e){}
+ if(p&&p.code){STBUSY=1;renderStrava();try{const j=await stCall('exchange',{code:p.code,scope:p.scope}),cur=getSt();cur.athlete=j.athlete;cur.last=0;put(SK,cur);SYNC.scan();STBUSY=0;toast('<b>Strava connected</b>'+esc(j.athlete&&j.athlete.name||''),'forge');await stSync(true)}
+  catch(e){STBUSY=0;STERR=e.message;toast("<b>Strava didn't connect</b>"+esc(e.message),'forge');renderStrava()}return}
+ stSync(false)}
+addEventListener('mc:synced',()=>{stBoot()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)stSync(false)});
+const stAgo=t=>{if(!t)return 'not yet';const m=Math.round((Date.now()-t)/6e4);if(m<1)return 'just now';if(m<60)return m+' min ago';if(m<24*60)return Math.round(m/60)+' h ago';return new Date(t).toLocaleDateString('en-AU',{day:'numeric',month:'short'})};
+function stPanelHTML(){const s=getSt();
+ if(!s.athlete)return `<div class="tg"><div><b style="color:var(--ink)">Strava</b><span>Runs, rides and swims count as your training, and GPS is the proof, so no photo needed. Garmin, Coros, Apple Watch and most watches sync to Strava, so this covers them too.</span></div></div>${STERR?`<p class="small err" style="margin:8px 0 0">${esc(STERR)}</p>`:''}<p style="margin:10px 0 0"><a class="btn stbtn" data-strava="connect" href="${esc(stAuthUrl())}">${STBUSY?'Connecting…':'Connect with Strava'}</a></p>`;
+ return `<div class="tg"><div><b style="color:var(--ink)">Strava · ${esc(s.athlete.name||'connected')}</b><span>Last synced ${esc(stAgo(s.last))}${STERR?` · <span class="err">${esc(STERR)}</span>`:''}</span></div></div><p style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0"><button class="btn g s" data-strava="sync"${STBUSY?' disabled':''}>${STBUSY?'Syncing…':'Sync now'}</button><button class="btn g s" data-strava="off">Disconnect</button></p>`}
+function stCardHTML(){const s=getSt(),ws=wkStart(today()),A=s.acts.filter(a=>a.start_date_local.slice(0,10)>=ws),km=A.reduce((t,a)=>t+(+a.distance||0),0)/1000,run=A.filter(a=>stKind(a.sport_type||a.type)==='run').reduce((t,a)=>t+(+a.distance||0),0)/1000,mins=A.reduce((t,a)=>t+(+a.moving_time||0),0)/60;
+ const last=[...s.acts].reverse().slice(0,3);
+ return `<div class="sh"><h2>Strava</h2><span class="small muted">${s.athlete?'Syncs when you open the app':'Garmin and most watches, through Strava'}</span></div>
+ ${s.athlete?`<div class="stw"><div><b>${km.toFixed(1)}</b> <span class="muted small">km this week</span></div>${run&&run<km?`<div><b>${run.toFixed(1)}</b> <span class="muted small">km running</span></div>`:''}<div><b>${A.length}</b> <span class="muted small">session${A.length===1?'':'s'} · ${Math.round(mins)} min</span></div></div>
+ ${last.map(a=>`<div class="al"><span>${esc(stLabel(a))} <span class="small muted">${pd(a.start_date_local.slice(0,10)).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})}${a.late?' · history':a.back?' · next-day sync':''}</span></span></div>`).join('')}`:''}
+ ${stPanelHTML()}<p class="stpow">Powered by <b>Strava</b></p>`}
+function stSetHTML(){if(!SCFG())return '';return `<h3>Connections</h3><p class="small muted">Link your training apps so sessions log themselves.</p><div id="stset">${stravaOn()?stPanelHTML():'<div class="tg"><div><b style="color:var(--ink)">Strava</b><span>Coming soon. Garmin and most watches will connect through it.</span></div></div>'}</div>`}
+function renderStrava(){try{const on=stravaOn()&&!DEMO,c=$('stravacard');if(c){c.hidden=!on;if(on)c.innerHTML=stCardHTML()}const p=$('stset');if(p&&stravaOn())p.innerHTML=stPanelHTML()}catch(e){}}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-strava]');if(!b||DEMO)return;const k=b.dataset.strava;
+ if(k==='connect'){if(STBUSY){e.preventDefault();return}try{const st=new URL(b.href).searchParams.get('state');sessionStorage.setItem(ST_STATE,st);localStorage.setItem(ST_STATE,JSON.stringify({st,at:Date.now()}))}catch(x){}return}
+ if(k==='sync')stSync(true);
+ if(k==='off'){if(!confirm('Disconnect Strava? New sessions stop syncing. Ones already synced stay in your history.'))return;STBUSY=1;renderStrava();
+  try{await stCall('disconnect');const cur=getSt();cur.athlete=null;put(SK,cur);SYNC.scan();STERR='';toast('<b>Strava disconnected</b>','forge')}catch(x){STERR=x.message}STBUSY=0;renderStrava()}});
+if(STMSG)setTimeout(()=>toast(STMSG,'forge'),600);
+if(STRET)setTimeout(()=>{const b=document.querySelector('#youtabs [data-yt="body"]');if(b)b.click()},50);
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
+labMigP();
 show(location.hash.slice(1)||'hq');
 if(!G.onb)onb(0);
 connect();

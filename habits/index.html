@@ -37,7 +37,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .btn.g:hover,.btn.ghost:hover{border-color:var(--soft);filter:none}
 .btn.q{background:none;border-color:transparent;color:var(--soft);padding:0 12px}
 .btn.q:hover{color:var(--ink)}
-.btn.sm{min-height:36px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn.sm{min-height:44px;padding:0 16px;font-size:14px;border-radius:12px}
 .btn[disabled]{opacity:.5;cursor:default;filter:none}
 .lnk{background:none;border:0;padding:0;color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:48px;width:100%}
@@ -242,7 +242,7 @@ function render(){setTimeout(ssmShow,0);
  const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 3.2-1.2 5-2.8 6.9C7.6 10.8 6 12.6 6 15.4 6 19 8.7 22 12 22s6-2.8 6-6.4c0-2.3-1-4.2-2.3-5.6-.2 1.7-1 2.9-2.2 3.4.3-3.6-.4-8.3-1.5-11.4z"/></svg>',BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>';
  $('list').innerHTML=S.h.length?S.h.map(h=>{const k=streak(h),o=on(h.id,td()),r=!due(h,td()),dl=dayLabel(h.w);
   const days=`<span class="days" role="group" aria-label="Days for ${esc(h.n)}">${ORD.map(i=>`<button data-h="${esc(h.id)}" data-w="${i}" aria-pressed="${!dl||h.w.includes(i)}">${DN[i]}</button>`).join('')}</span>`;
-  return `<div class="habit${r?' rest':''}${o?' done':''}"><button class="chk" aria-pressed="${o}" data-t="${esc(h.id)}" aria-label="Mark ${esc(h.n)} done">${CK}</button><div><b>${esc(h.n)}</b>${dl||h.s?`<small>${dl?`<span class="dl">${r?'Rest day · ':''}${esc(dl)}</span>${h.s?' · ':''}`:''}${esc(h.s||'')}</small>`:''}</div><div class="hr"><span class="streak${k?' hot':''}" aria-label="${k} day streak"><span class="fl">${FL}${k}</span><small>streak</small></span><button class="del" data-d="${esc(h.id)}" aria-label="Delete ${esc(h.n)}">${BIN}</button></div>${days}</div>`}).join(''):'<div class="empty"><div class="ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Set your first standard</b><p>One small thing you do every day, no matter what. Add your own below or start from a pack.</p><a class="btn g" href="#packsh">Browse starter packs</a></div>';
+  return `<div class="habit${r?' rest':''}${o?' done':''}"><button class="chk" aria-pressed="${o}" data-t="${esc(h.id)}" aria-label="Mark ${esc(h.n)} done">${CK}</button><div><b>${esc(h.n)}</b>${dl||h.s?`<small>${dl?`<span class="dl">${r?'Rest day · ':''}${esc(dl)}</span>${h.s?' · ':''}`:''}${esc(h.s||'')}</small>`:''}</div><div class="hr"><span class="streak${k?' hot':''}" aria-label="${k} day streak"><span class="fl">${FL}${k}</span><small>streak</small></span><button class="del" data-d="${esc(h.id)}" aria-label="Delete ${esc(h.n)}">${BIN}</button></div>${days}</div>`}).join(''):'<div class="empty"><div class="ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Set your first standard</b><p>One small thing you do every day, no matter what. Add your own below or start from a pack.</p><button class="btn g" type="button" data-go="packsh">Browse starter packs</button></div>';
  const p=dayPct(td()),L=dueOn(td()),n=L.filter(h=>on(h.id,td())).length;
  $('pct').textContent=Math.round(p*100)+'%';$('cnt').textContent=!S.h.length?' No standards yet':L.length?` ${n} of ${L.length} done today`:' Rest day: nothing due today';
  $('arc').setAttribute('stroke-dashoffset',314.16*(1-p));
@@ -255,6 +255,7 @@ function render(){setTimeout(ssmShow,0);
 }
 const clearSample=()=>{if(S.sample){S.done={};delete S.sample}};
 $('list').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.go){const g=$(t.dataset.go);g&&g.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(t.dataset.t){fresh();clearSample();const d=td(),a=S.done[d]=S.done[d]||[],i=a.indexOf(t.dataset.t);i>-1?a.splice(i,1):a.push(t.dataset.t);save();render()}
  if(t.dataset.d){fresh();const i=S.h.findIndex(h=>h.id===t.dataset.d);if(i<0)return;const [h]=S.h.splice(i,1);save();render();showUndo(h,i)}
  if(t.dataset.h){fresh();const h=S.h.find(x=>x.id===t.dataset.h);if(!h)return;const i=+t.dataset.w;let w=h.w&&h.w.length?[...h.w]:[0,1,2,3,4,5,6];w=w.includes(i)?w.filter(x=>x!==i):[...w,i];if(!w.length)return;if(w.length===7)delete h.w;else h.w=w.sort();save();render();const b=document.querySelector(`.days button[data-h="${CSS.escape(h.id)}"][data-w="${i}"]`);b&&b.focus()}});
@@ -267,7 +268,7 @@ const add=(n,s)=>{if(!n||S.h.some(h=>h.n.toLowerCase()===n.toLowerCase()))return
 $('addb').addEventListener('click',()=>{const v=$('new').value.trim();if(v){fresh();add(v);$('new').value='';save();render()}});
 $('new').addEventListener('keydown',e=>{if(e.key==='Enter')$('addb').click()});
 $('edit').addEventListener('click',()=>{const l=$('left').classList.toggle('editing');$('edit').textContent=l?'Done editing':'Edit list'});
-$('packs').addEventListener('click',e=>{const i=e.target.dataset.p;if(i==null)return;fresh();PACKS[i][1].forEach(x=>add(x[0],x[1]));save();render()});
+$('packs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const i=b.dataset.p;fresh();PACKS[i][1].forEach(x=>add(x[0],x[1]));save();render()});
 
 /* ---------- Import from Claude ---------- */
 const PROMPT=`I use a free daily habit tracker called Daily standards (the Dojo). It holds a short list of standards: actions I tick off each day to build streaks. Each standard has a name, a short note, and optionally the days of the week it applies to. A standard with no days applies every day.

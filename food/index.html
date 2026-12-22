@@ -622,6 +622,13 @@ fieldset legend .inf{margin-left:4px}
 .mbpan{margin-top:8px}
 .shoph{margin-top:18px}
 #costBox .cost{position:relative;width:100%;padding-right:34px}#costBox .cost .inf{top:6px;right:0}
+
+/* Tap targets: every control is at least 44 px to hit (Apple's minimum). The look stays tight: an invisible hit area
+   centred on the control grows it to 44 x 44 where it is drawn smaller. */
+#vtabs [role=tab],#ltabs [role=tab],#lgSlot button,.seg3 button,.dnav,.swap,.mhow summary,.inf,.mch .add,.lnk,.ented,#lgX,.ico,label.tick,.btn,.av>summary{position:relative}
+#vtabs [role=tab]::after,#ltabs [role=tab]::after,#lgSlot button::after,.seg3 button::after,.dnav::after,.swap::after,.mhow summary::after,.inf::after,.mch .add::after,.lnk::after,.ented::after,#lgX::after,.ico::after,label.tick::after,.btn::after,.av>summary::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);border-radius:inherit}
+.dnav{min-width:44px;min-height:44px}.mhow summary{min-height:44px}
+#lgSlot{padding-top:8px;padding-bottom:8px;margin-bottom:7px}/* the slot row scrolls sideways, which clips the hit areas: room for them inside */
 </style>
 </head>
 <body>
@@ -2560,9 +2567,10 @@ function qPress(x){
 }
 function qLog(){
   const p=+QA.p||0,c=+QA.c||0,f=+QA.f||0,k=+QA.k||(4*p+4*c+9*f);if(!(k>0))return;
-  const r=addEntry({name:$('qName').value.trim()||'Quick add',kcal:k,p,c,f,src:'quick'});
+  const nm=$('qName').value.trim()||'Quick add',r=addEntry({name:nm,kcal:k,p,c,f,src:'quick'});
   Object.assign(QA,{k:'',p:'',c:'',f:'',cur:'k'});$('qName').value='';drawQuick();
-  if(r)toast(`Logged ${fmt(k)} kcal`,()=>removeEntry(r.day,r.t));
+  /* close the sheet so it's obvious it went in, and say exactly where */
+  if(r){const e=entryAt(r.day,r.t),slot=e&&e.ml!=null?ML[e.ml]:'';closeLogger();const msg=`Logged ${nm} · ${fmt(k)} kcal${slot?' to '+slot:''}${r.day!==todayK()?' ('+lowDay(r.day)+')':''}`;toast(msg,()=>removeEntry(r.day,r.t));try{if(window.parent!==window)window.parent.postMessage({mc:'labtoast',text:msg},location.origin)}catch(x){}}
 }
 
 /* ---------- recipes ---------- */
@@ -2662,7 +2670,8 @@ function drawSlot(){$('lgSlot').innerHTML=ML.map((n,i)=>`<button type="button" r
  const run=r=>r.querySelectorAll&&r.querySelectorAll('input,textarea').forEach(fix);run(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){fix(n);run(n)}}))).observe(document.documentElement,{childList:true,subtree:true})})();
 const tellHub=open=>{try{if(window.parent!==window)window.parent.postMessage({mc:'sheet',open:!!open},location.origin)}catch(e){}};
 // the hub's + button can open the logger (or the meal builder) straight away
-addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc!=='openlog')return;openLogger(e.data.tab||'search',null,!!e.data.build)});
+/* from the hub's + menu: always log to today, even if this Lab was left showing an earlier day */
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc!=='openlog')return;if(VIEW){VIEW=null;try{renderTrack()}catch(x){}}openLogger(e.data.tab||'search',null,!!e.data.build)});
 function openLogger(tab,slot,build){tellHub(1);LSLOT=slot??mlOf(nowMin());drawSlot();$('logger').hidden=false;$('logger').classList.toggle('padd',PADD);lockScroll();$('lgH').textContent=PADD?'Add groceries':'Log food';$('lgDay').textContent=PADD?'To what I bought this week':'Logging to '+lowDay(viewK());renderPicks();setLTab(tab||LT);renderMBGo();if(build)openMB()}
 function closeLogger(){tellHub(0);camClose();if(MB)closeMB();$('logger').hidden=true;ADDTO=false;if(PADD){PADD=false;$('logger').classList.remove('padd');$('cf').hidden=true;scanMsg('')}renderAddBar();lockScroll();$('logOpen').focus({preventScroll:true})}
 function setLTab(t){

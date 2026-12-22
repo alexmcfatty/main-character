@@ -8,7 +8,7 @@ const CAM={z:1,fit:30,busy:false,dirty:false,init:false,mode:null,view:{l:0,r:0,
 function layout(){cv=$('cv');DPR=Math.min(2,devicePixelRatio||1);
  const v0=CAM.view,g0=CAM.init?inv((v0.l+v0.r)/2,(v0.t+v0.b)/2):null;
  W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx=cv.getContext('2d');cv.style.touchAction='none';
- const short=H<500,top=short?52:64,dock=short?70:86;CAM.view={l:8,r:W-8,t:top+4,b:H-dock-4};
+ const short=H<500,top=short?52:64,dock=short?70:86,sa=typeof SAFE!=='undefined'&&SAFE||[0,0,0,0];CAM.view={l:8+sa[3],r:W-8-sa[1],t:top+4+sa[0],b:H-dock-4-sa[2]};
  const aw=CAM.view.r-CAM.view.l,ah=CAM.view.b-CAM.view.t;
  CAM.fit=Math.max(12,Math.min(aw/(N+.4),2*ah/(N+1.6)));SPR.clear();
  if(!g0){CAM.init=true;camReset(true)}else{camSet(CAM.z);camCenter(g0.x,g0.y)}
@@ -311,10 +311,17 @@ const ARW={s:new Set(),list:null,t:-1,n:-1};
 function arWallMask(o){const list=(typeof BATTLE!=='undefined'&&BATTLE)?BATTLE.b:(typeof G!=='undefined'&&G?G.b:[]);
  if(ARW.list!==list||ARW.t!==TIME||ARW.n!==list.length){ARW.s=new Set();for(const q of list)if(q.t==='wall'&&!q.dead)ARW.s.add(q.x+','+q.y);ARW.list=list;ARW.t=TIME;ARW.n=list.length}
  const S=ARW.s,h=(dx,dy)=>S.has((o.x+dx)+','+(o.y+dy));return (h(-1,0)?1:0)|(h(0,-1)?2:0)|(h(1,0)?4:0)|(h(0,1)?8:0)}
+// sprite cache key + painter for a building (shared by drawing and tap picking)
+function arKey(o){const t=B[o.t]||{},s=t.sz||1,l=Math.max(1,o.l|0||1);
+ if(o.t==='wall'){const m=arWallMask(o);return ['wall|'+l+'|'+m,()=>arWall(l,m,o)]}
+ if(typeof ARP!=='undefined'&&ARP[o.t])return [o.t+'|'+l,()=>ARP[o.t](l,o)];
+ return ['gen|'+o.t+'|'+l+'|'+s,()=>arGeneric(l,o,s)]}
+// is screen point (sx,sy) on a painted pixel of this building's cached sprite? null = no sprite cached yet
+function arSpriteHit(o,sx,sy){const sp=SPR.get(arKey(o)[0]);if(!sp)return null;const p=P(o.x,o.y),k=tw/sp.tw,lx=(sx-(p[0]-sp.ax*k))/k,ly=(sy-(p[1]-sp.ay*k))/k;
+ if(lx<0||ly<0||lx>=sp.w||ly>=sp.h)return false;const r=sp.c.width/sp.w;
+ try{const g=sp.c.getContext('2d'),d=g.getImageData(Math.floor(lx*r),Math.floor(ly*r),1,1).data;return d[3]>70}catch(e){return null}}
 function drawB(o,opt={}){if(o.dead){ruin(o);return}const t=B[o.t]||{},s=t.sz||1,a=opt.alpha==null?1:opt.alpha,l=Math.max(1,o.l|0||1);
- cx.save();cx.globalAlpha=a;let key,paint;
- if(o.t==='wall'){const m=arWallMask(o);key='wall|'+l+'|'+m;paint=()=>arWall(l,m,o)}
- else if(typeof ARP!=='undefined'&&ARP[o.t]){key=o.t+'|'+l;paint=()=>ARP[o.t](l,o)}else{key='gen|'+o.t+'|'+l+'|'+s;paint=()=>arGeneric(l,o,s)}
+ cx.save();cx.globalAlpha=a;const [key,paint]=arKey(o);
  const sp=arSprite(key,s,paint);arBlit(sp,o.x,o.y);
  if(o.hit>0){cx.globalCompositeOperation='lighter';cx.globalAlpha=a*Math.min(1,o.hit/.15)*.7;arBlit(sp,o.x,o.y);cx.globalCompositeOperation='source-over';cx.globalAlpha=a}
  if(typeof ARLIVE!=='undefined'&&ARLIVE[o.t])try{ARLIVE[o.t](o,l,s)}catch(e){}

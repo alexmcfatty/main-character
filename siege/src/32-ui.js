@@ -49,3 +49,44 @@ function recommend(){const m=thL(),cr=credits(),cands=[];
  cands.sort((a,b)=>b.v-a.v);const r=cands[0];r.have=cr;return r}
 function goRecommend(){const r=recommend();MODAL='';PLACE=null;SEL=null;if(!r)return;
  if(r.act.k==='up')SEL=r.act.o;else if(r.act.k==='th')SEL=G.b.find(o=>o.t==='th')||null;else{CAT=B[r.act.t].cat;PLACE=r.act.t}}
+
+// Re-rendering a panel with the same markup used to replace every button under the finger, so a tap that landed during a
+// background refresh (the hub syncing or writing its own data) never became a click. Only touch the DOM when the markup changes.
+{const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+ ['top','bar','dock','modal'].forEach(id=>{const el=$(id);if(!el||!d)return;
+  Object.defineProperty(el,'innerHTML',{configurable:true,get(){return d.get.call(el)},set(v){v=String(v);if(el.__h===v&&(v===''?!el.firstChild:!!el.firstChild))return;el.__h=v;d.set.call(el,v)}})})}
+// Hold background refreshes while a finger or the mouse is down, so the button being pressed stays put until its click lands.
+let PDOWN=0,PEND=false; // PDOWN = time of the press still held (0 = none); a press older than 2 s never blocks refreshes
+const pressing=()=>PDOWN&&Date.now()-PDOWN<2000;
+function softRefresh(){if(pressing()){PEND=true;clearTimeout(softRefresh.t);softRefresh.t=setTimeout(()=>{if(PEND){PEND=false;refresh()}},2100);return}refresh()}
+document.addEventListener('pointerdown',()=>{PDOWN=Date.now()},true);
+{const up=()=>{PDOWN=0;if(PEND)setTimeout(()=>{if(!pressing()&&PEND){PEND=false;refresh()}},0)};document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true)}
+
+// Safe areas: inside the hub's full-screen frame iOS reports env(safe-area-inset-*) as 0, so in landscape the back button sat under
+// the notch and the dock's Done/Upgrade sat on the home-indicator strip, where iOS eats the first tap. Read the insets from the hub
+// page (same origin) and hand them to the CSS as --sat/--sar/--sab/--sal; the CSS falls back to env() when this can't run.
+function safeAreas(){const R=document.documentElement.style;let ins=null;
+ try{if(parent&&parent!==window&&parent.document&&parent.document.body){const d=parent.document,p=d.createElement('div');
+  p.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+  d.body.appendChild(p);const c=parent.getComputedStyle(p);ins=[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].map(v=>parseFloat(v)||0);p.remove()}}catch(e){ins=null}
+ const own=(()=>{const p=document.createElement('div');p.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.appendChild(p);const c=getComputedStyle(p),r=[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].map(v=>parseFloat(v)||0);p.remove();return r})();
+ const v=own.map((x,i)=>Math.max(x,ins?ins[i]:0));['--sat','--sar','--sab','--sal'].forEach((k,i)=>R.setProperty(k,v[i]+'px'));SAFE=v;return v}
+var SAFE=[0,0,0,0];safeAreas();
+addEventListener('resize',safeAreas);
+
+// A greyed-out button used to do nothing at all when tapped, which reads as "broken". Now a tap on one says why it's locked.
+function whyOff(b){const D=b.dataset,c=credits();
+ if(b.title)return b.title;
+ if(D.act==='up'&&SEL){const nx=upCost(SEL);if(nx==null)return 'Already at max level.';if(SEL.l>=capL(SEL.t))return SEL.t==='th'?'Max level.':`Upgrade your Manor to ${LVCAP.findIndex(x=>x>SEL.l)+1} first.`;if(c<nx)return `Need ${fmt(nx)} credits. You have ${fmt(c)}. Earn more with real-life XP and raids.`}
+ if(D.buy){const t=D.buy,lim=limOf(t);if(!lim)return `${B[t].n} unlocks at Manor ${unlockAt(t)}.`;if(count(t)>=lim)return `You have the most ${B[t].n} allowed at this Manor level. Upgrade the Manor for more.`;if(c<buyCost(t))return `Need ${fmt(buyCost(t))} credits. You have ${fmt(c)}.`}
+ if(D.tup){const k=D.tup,lv=tLv(k);if(!tOpen(k))return `${T[k].n} unlocks at Armoury ${T[k].unlock}.`;if(lv>=TMAX)return 'Max level.';if(lv>=tCap())return `Upgrade the Armoury to ${lv+1} to train further.`;return `Need ${T[k].up[lv-1]} Intel. You have ${intel()}.`}
+ if(D.raid!=null)return raidsLeft()?'Beat the level before it first.':'No crews left today. Finish a directive in the app to train another crew.';
+ if(D.act==='debrief')return G.deb===today()?'Already collected today. Back tomorrow.':'Finish a directive today to unlock the debrief.';
+ if(D.act==='slam')return 'Slam is charging.';
+ if(D.tr)return 'None of that raider left this raid.';
+ return 'Not available yet.'}
+function toast(msg){let t=$('ec-toast');if(!t){t=document.createElement('div');t.id='ec-toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}
+ t.textContent=msg;t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+{let lastT=0;const off=(x,y)=>{const now=Date.now();if(now-lastT<400)return;const el=document.elementFromPoint(x,y),b=el&&el.closest&&el.closest('button:disabled');if(!b)return;lastT=now;try{toast(whyOff(b));buzz(8)}catch(e){}};
+ document.addEventListener('pointerup',e=>off(e.clientX,e.clientY),true);
+ document.addEventListener('touchend',e=>{const t=e.changedTouches&&e.changedTouches[0];if(t)off(t.clientX,t.clientY)},{capture:true,passive:true})}
