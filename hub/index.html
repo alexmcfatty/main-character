@@ -692,6 +692,9 @@ function tutEnd(){TI=-1;const el=$('tut');if(el)el.remove();if(!DEMO){G.tut=1;sa
 function tutMaybe(){if(DEMO||G.tut||!G.onb||TI>=0)return;if(document.documentElement.dataset.zone!=='hq'||!$('onb').hidden)return;setTimeout(()=>{if(!G.tut&&TI<0&&$('onb').hidden&&document.documentElement.dataset.zone==='hq')tutShow(0)},900)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tut]');if(!b)return;e.stopPropagation();if(b.dataset.tut==='skip'||TI>=TUT.length-1)tutEnd();else tutShow(TI+1)},true);
 addEventListener('resize',()=>{if(TI>=0)tutShow(TI)});
+// the Lab asks for a food photo after a meal is logged: count it toward the gated food directive
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc!=='snapfood'||DEMO)return;const Q=quests(S.R,today(),G.q,G),q=Q.find(x=>x.id==='fuel'&&!hasPic(G,today(),'fuel'))||Q.find(x=>x.id==='protein'&&!hasPic(G,today(),'protein'))||Q.find(x=>x.id==='fuel')||Q.find(x=>x.id==='protein');
+ snapCamera(q?{k:'q:'+q.id,z:'lab',label:q.t,xp:q.xp}:{k:'q:fuel',z:'lab',label:'Eat to plan',xp:50})});
 function setupCheck(){if(DEMO)return;
  // food logged in the Lab ticks the protein goal once today's total reaches the target (the photo rule still applies)
  try{const t=today();if(sumP(t)>=pTgt()&&!(G.q[t]||[]).includes('protein'))qSet('protein',true)}catch(e){}

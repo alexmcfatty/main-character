@@ -94,6 +94,8 @@ label,.lab{font-size:13px;font-weight:600;color:var(--soft);display:block;margin
 .row{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px}
 .row select{width:auto}
 .how ol{padding-left:20px;margin:12px 0 0;color:var(--soft)}
+.lgslot{display:flex;gap:6px;margin:8px 0 4px;overflow-x:auto}.lgslot button{flex:1;min-height:38px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);font-weight:700;padding:0 10px;white-space:nowrap}.lgslot button[aria-checked=true]{background:var(--gold);color:#111;border-color:var(--gold)}
+#snapAsk{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--pan,#141414);border:1px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.5)}#snapAsk span{flex:1 1 180px;font-weight:600}#snapAsk[hidden]{display:none}
 .mhow{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.mhow summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center;gap:6px}.mhow ol{padding-left:20px;margin:6px 0 2px;color:var(--soft);font-size:14px;line-height:1.45}.mhow li{margin-bottom:6px}
 .how li{margin-bottom:10px}
 .how b{color:var(--ink)}
@@ -525,12 +527,13 @@ button:active:not(:disabled){transform:scale(.96)}
 
 <div class="logger" id="logger" hidden><div class="lgbox" role="dialog" aria-modal="true" aria-labelledby="lgH">
   <div class="lgh"><div><h2 id="lgH">Log food</h2><span class="muted small" id="lgDay"></span></div><button type="button" class="ico" id="lgX" aria-label="Close">&times;</button></div>
+  <div class="lgslot" id="lgSlot" role="radiogroup" aria-label="Which meal"></div>
   <div class="picks" id="picks"></div>
   <div class="tabs" role="tablist" aria-label="Ways to log food" id="ltabs">
     <button type="button" role="tab" id="t-search" aria-controls="p-search" aria-selected="true">Search</button>
     <button type="button" role="tab" id="t-scan" aria-controls="p-scan" aria-selected="false" tabindex="-1">Scan</button>
     <button type="button" role="tab" id="t-quick" aria-controls="p-quick" aria-selected="false" tabindex="-1">Quick add</button>
-    <button type="button" role="tab" id="t-recipes" aria-controls="p-recipes" aria-selected="false" tabindex="-1">Recipes</button>
+    <button type="button" role="tab" id="t-recipes" aria-controls="p-recipes" aria-selected="false" tabindex="-1">Meals</button>
   </div>
   <div class="pane" id="p-search" role="tabpanel" aria-labelledby="t-search">
     <div id="addBar"></div>
@@ -1803,7 +1806,7 @@ const snap=fd=>({key:fd.key,n:fd.n,...(fd.b?{b:fd.b}:{}),...(fd.org?{org:1}:{}),
 const entryAt=(day,t)=>((LOG.days[day]||{}).entries||[]).find(e=>e.t===t);
 function addEntry(e,day){
   day=day||viewK();
-  const x=cleanEntry({t:Date.now(),ml:mlOf(nowMin()),...e});if(!x)return null;
+  const x=cleanEntry({t:Date.now(),ml:(LSLOT!=null&&!$('logger').hidden)?LSLOT:mlOf(nowMin()),...e});if(x&&(day===todayK()))snapAsk(x.ml);if(!x)return null;
   const d=LOG.days[day]=LOG.days[day]||{entries:[]};
   while(d.entries.some(y=>y.t===x.t))x.t++;
   d.entries.push(x);saveLog();renderTrack();return{day,t:x.t}
@@ -2046,18 +2049,24 @@ function renderRecipes(){
   const d=TS.draft,el=$('rBox');
   if(d){
     const fd=d.items.length?recipeFood({id:'d',n:d.n||'Recipe',sv:Math.max(1,+d.sv||1),items:d.items}):null,s=fd&&fd.ms[0][1],v=fd&&calc(fd,s);
-    el.innerHTML=`<h3 style="font-size:19px">${d.id?'Edit recipe':'New recipe'}</h3>
+    el.innerHTML=`<h3 style="font-size:19px">${d.id?'Edit meal':'Build a meal'}</h3>
     <div class="grid2" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:8px"><div><label for="rN">Name</label><input id="rN" maxlength="60" value="${esc(d.n||'')}"></div><div><label for="rS">Servings</label><input id="rS" inputmode="numeric" maxlength="2" value="${esc(d.sv||1)}"></div></div>
     <ul class="lst" style="margin-top:8px">${d.items.map((it,i)=>{const x=calc(it.food,it.g);return`<li><div class="gr"><span class="nm">${esc(it.food.n)}</span><small>${r1(it.g)} g · ${fmt(x.kcal)} kcal · ${Math.round(x.p)} g protein</small></div><button type="button" class="del" data-rdel="${i}" aria-label="Remove ${esc(it.food.n)}">&times;</button></li>`}).join('')||'<li class="muted small">No ingredients yet.</li>'}</ul>
     <div class="acts"><button type="button" class="btn ghost" data-radd="search">+ Search</button><button type="button" class="btn ghost" data-radd="scan">+ Scan</button><button type="button" class="btn ghost" data-radd="custom">+ Your own</button></div>
     ${fd?`<p class="sub" style="margin:6px 0">Per serving (${Math.round(s)} g): <b>${fmt(v.kcal)} kcal</b> · ${Math.round(v.p)} g protein · ${Math.round(v.c)} g carbs · ${Math.round(v.f)} g fat</p>`:''}
     <p class="err" id="rErr" role="alert"></p>
-    <div class="acts"><button type="button" class="btn" id="rSave">Save recipe</button><button type="button" class="btn ghost" id="rCancel">Cancel</button>${d.id?'<button type="button" class="lnk" id="rDel">Delete recipe</button>':''}</div>`;
+    <div class="acts"><button type="button" class="btn" id="rSaveLog">Save and log it</button><button type="button" class="btn ghost" id="rSave">Save for later</button><button type="button" class="btn ghost" id="rCancel">Cancel</button>${d.id?'<button type="button" class="lnk" id="rDel">Delete meal</button>':''}</div>`;
     return
   }
-  el.innerHTML=`<div class="acts" style="margin-top:0"><button type="button" class="btn" id="rNew">New recipe</button><button type="button" class="btn ghost" disabled title="Needs a server">Import from a link · coming soon</button></div>
-  <ul class="lst">${TS.recipes.map(r=>{const fd=r.items.length?recipeFood(r):null,v=fd&&calc(fd,fd.ms[0][1]);return`<li><div class="gr"><span class="nm">${esc(r.n)}</span><small>${r.sv} serving${r.sv>1?'s':''}${v?` · ${fmt(v.kcal)} kcal, ${Math.round(v.p)} g protein each`:''}</small></div>${v?`<button type="button" class="btn" style="padding:8px 12px;flex:none" data-rlog="${esc(r.id)}">Log 1 serving</button>`:''}<button type="button" class="swap" data-redit="${esc(r.id)}">Edit</button></li>`}).join('')||'<li class="muted small">Build it once from the ingredients. Log a serving in one tap after that.</li>'}</ul>`;
+  el.innerHTML=`<div class="acts" style="margin-top:0"><button type="button" class="btn" id="rNew">+ Build a meal</button><button type="button" class="btn ghost" disabled title="Needs a server">Import from a link · coming soon</button></div>
+  <ul class="lst">${TS.recipes.map(r=>{const fd=r.items.length?recipeFood(r):null,v=fd&&calc(fd,fd.ms[0][1]);return`<li><div class="gr"><span class="nm">${esc(r.n)}</span><small>${r.sv} serving${r.sv>1?'s':''}${v?` · ${fmt(v.kcal)} kcal, ${Math.round(v.p)} g protein each`:''}</small></div>${v?`<button type="button" class="btn" style="padding:8px 12px;flex:none" data-rlog="${esc(r.id)}">Log it</button>`:''}<button type="button" class="swap" data-redit="${esc(r.id)}">Edit</button></li>`}).join('')||'<li class="muted small">Add each ingredient once (e.g. your usual lunch), save it, then log the whole meal in one tap.</li>'}</ul>`;
 }
+/* after logging today's food inside the app, offer one photo per meal for the hub's food XP */
+function snapAsk(ml){try{if(window.parent===window)return;const k='lab.snapask',o=JSON.parse(localStorage.getItem(k)||'{}'),d=todayK();if(o.d!==d){o.d=d;o.s=[]}if(o.s.includes(ml))return;o.s.push(ml);localStorage.setItem(k,JSON.stringify(o));
+ setTimeout(()=>{let b=$('snapAsk');if(!b){b=document.createElement('div');b.id='snapAsk';document.body.appendChild(b)}
+ b.innerHTML=`<span>${esc(ML[ml]==='Snacks'?'Snack':ML[ml])} logged. Snap it to earn the food XP.</span><button type="button" class="btn" data-snapgo>Snap it</button><button type="button" class="lnk" data-snapno>Later</button>`;b.hidden=false},700)}catch(e){}}
+document.addEventListener('click',e=>{const b=$('snapAsk');if(!b)return;if(e.target.closest('[data-snapgo]')){b.hidden=true;try{window.parent.postMessage({mc:'snapfood'},location.origin)}catch(x){}}else if(e.target.closest('[data-snapno]'))b.hidden=true});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-slot]');if(!t||!t.closest('#lgSlot'))return;LSLOT=+t.dataset.slot;drawSlot()});
 function saveRecipe(){
   const d=TS.draft,n=($('rN').value||'').trim(),sv=Math.round(+$('rS').value);
   const err=!n?'Give it a name.':!(sv>=1&&sv<=50)?'Servings should be 1 to 50.':!d.items.length?'Add at least one ingredient.':'';
@@ -2068,7 +2077,9 @@ function saveRecipe(){
 
 /* ---------- logger sheet (Search · Scan · Quick add · Recipes) ---------- */
 const LTS=['search','scan','quick','recipes'];
-function openLogger(tab){$('logger').hidden=false;lockScroll();$('lgDay').textContent='Logging to '+lowDay(viewK());renderPicks();setLTab(tab||LT)}
+let LSLOT=null;
+function drawSlot(){$('lgSlot').innerHTML=ML.map((n,i)=>`<button type="button" role="radio" aria-checked="${i===LSLOT}" data-slot="${i}">${n==='Snacks'?'Snack':n}</button>`).join('')}
+function openLogger(tab){LSLOT=mlOf(nowMin());drawSlot();$('logger').hidden=false;lockScroll();$('lgDay').textContent='Logging to '+lowDay(viewK());renderPicks();setLTab(tab||LT)}
 function closeLogger(){camClose();$('logger').hidden=true;ADDTO=false;renderAddBar();lockScroll();$('logOpen').focus({preventScroll:true})}
 function setLTab(t){
   if(!LTS.includes(t))t='search';LT=t;
@@ -2240,7 +2251,7 @@ function renderCost(){
   if(!WEEK.length)return;
   const c=weekCost(),txt={tight:'Cheap protein (eggs, tinned fish, chicken thighs and drumsticks, mince, legumes), home brand and frozen veg. No steak, salmon or premium extras.',std:'Regular supermarket prices and most of the plan foods. Leaves out oysters and scotch fillet.',prem:'Everything, priced as grass-fed beef, free-range or pasture-raised eggs and chicken, and fresh fish.'}[A.tier];
   $('tierP').innerHTML=`<div class="tierl"><span class="lab" style="margin:0">Budget</span>${tierHTML()}<span class="muted small">~A$${Math.round(c.week)}/wk</span></div>`;
-  const key='egg drum chicken mince lmince tuna sardine tsalmon salmon steak roo yog milk rawmilk cottage cheddar lentil beans tofu liver'.split(' ').filter(id=>F[id]&&PRICE[id]&&!nope(id)).map(id=>[id,priceOf(id)*10/F[id].p]).sort((a,b)=>a[1]-b[1]).slice(0,12);
+  const key='egg drum chicken mince lmince tuna sardine tsalmon salmon steak roo yog milk rawmilk cottage cheddar lentil beans tofu liver'.split(' ').filter(id=>F[id]&&PRICE[id]&&!nope(id)&&!(A.style!=='bal'&&/^(lentil|beans|tofu)$/.test(id))).map(id=>[id,priceOf(id)*10/F[id].p]).sort((a,b)=>a[1]-b[1]).slice(0,12);
   $('costBox').innerHTML=`${tierHTML()}<p class="cost"><b>About A$${Math.round(c.week)} a week</b> · A$${c.day.toFixed(2)} a day${A.organic?' <span class="tag">organic</span>':''} <button type="button" class="inf" aria-expanded="false" aria-controls="costI" aria-label="How the cost is worked out">i</button></p>
     <p class="note" id="costI" hidden>${txt} Estimated from typical Australian supermarket prices (${PRICE_DATE}) for the grams this plan uses, before pack sizes and what's already in the pantry.${A.organic?' Organic adds about 40% to fresh meat, eggs, dairy, fruit and veg (typically 30–50%).':''} An estimate: prices move with seasons and specials.</p>
     <details class="mic"><summary><b>Protein for your money</b><span>A$ per 100 g of protein</span></summary><ul class="lst">${key.map(([id,v])=>`<li><span class="gr">${esc(F[id].n)}</span><b>A$${v.toFixed(2)}</b></li>`).join('')}</ul></details>`;
@@ -2306,6 +2317,7 @@ function initTrack(){
     const t=e.target.closest('button');if(!t)return;
     if(t.id==='rNew'){TS.draft={n:'',sv:1,items:[]};saveTS();renderRecipes();$('rN').focus()}
     else if(t.id==='rSave')saveRecipe();
+    else if(t.id==='rSaveLog'){const before=TS.recipes.length,id=(TS.draft&&TS.draft.id)||null;saveRecipe();if(!TS.draft){const r=id?TS.recipes.find(x=>x.id===id):TS.recipes[TS.recipes.length-1];if(r&&(id||TS.recipes.length>before||1)){const fd=recipeFood(r);logFood(fd,fd.ms[0][1],{l:'1 serving',g:fd.ms[0][1]},1)}}}
     else if(t.id==='rCancel'){TS.draft=null;saveTS();renderRecipes()}
     else if(t.id==='rDel'){const id=TS.draft.id,old=TS.recipes.find(r=>r.id===id);TS.recipes=TS.recipes.filter(r=>r.id!==id);TS.draft=null;saveTS();renderRecipes();if(old)toast(`Deleted ${old.n}`,()=>{TS.recipes.push(old);saveTS();renderRecipes()})}
     else if(t.dataset.rdel!=null){TS.draft.items.splice(+t.dataset.rdel,1);saveTS();renderRecipes()}
