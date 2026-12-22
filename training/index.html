@@ -94,6 +94,14 @@ label{display:block;font-size:14px;font-weight:600;color:var(--soft)}
 .endrow{display:flex;justify-content:center;margin-top:6px}
 .side h3{margin-bottom:10px}
 .tl{display:grid;gap:12px}
+.kw{display:grid;gap:14px}.kw-p{display:grid;gap:6px}.kw-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.kw-h b{font-size:15px}
+.kw-n{font-size:13px;color:var(--soft);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kw-r{border-top:1px solid var(--line);font-size:14px}.kw-r>summary,div.kw-r{display:flex;align-items:center;gap:8px;padding:7px 0;min-height:40px;list-style:none;cursor:default}
+.kw-r>summary{cursor:pointer}.kw-r>summary::-webkit-details-marker{display:none}.kw-r p{margin:0 0 8px;font-size:13px;color:var(--soft)}
+.kw-r.cur{background:var(--goldbg);border-radius:8px;padding-left:8px;padding-right:8px}
+.kw-w{font-weight:700;min-width:3.4em}.kw-d{color:var(--soft);min-width:3.6em}.kw-l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kw-t{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.kw-t .tag{font-size:11px;padding:1px 7px}
+.kw-i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;font-size:12px;font-style:italic;color:var(--soft);flex:none}
 .tl .r{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:4px 12px;align-items:center}
 .tl .r b{font-size:15px;line-height:1.2}.tl .r b span{display:block;font-weight:500;font-size:13px;color:var(--dim)}
 .track{position:relative;height:12px;background:var(--s3);border-radius:8px}
@@ -375,7 +383,44 @@ async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied 
 let OPEN={};
 function ring(d,n){const C=2*Math.PI*42,f=n?d/n:0;return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#20232a" stroke-width="8"/><circle cx="50" cy="50" r="42" fill="none" style="stroke:${f>=1?'var(--good)':'var(--gold)'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*f} ${C}"/></svg><div><span><b>${d}/${n}</b><small>sets</small></span></div>`}
 function grp(p){const g=[];p.phases.forEach(f=>{const l=g.at(-1),r=String(f[3]).replace(/^Lighter recovery week\. /,'');if(l&&l[0]===f[0]&&l[2]===f[1]-1)l[2]=f[2];else g.push([f[0],f[1],f[2],r])});return g}
-function timeline(p,week){return `<div class="tl">${grp(p).map(f=>`<div class="r"><b>${esc(f[0])}<span>${wks(f)}</span></b><div class="track"><i class="${/deload|taper|recovery/i.test(f[0])?'dl':''}" style="left:${(f[1]-1)/p.weeks*100}%;width:${(f[2]-f[1]+1)/p.weeks*100}%"></i>${week&&week>=f[1]&&week<=f[2]?`<em style="left:${(week-.5)/p.weeks*100}%" title="You are here"></em>`:''}</div><p>${esc(f[3])}</p></div>`).join('')}</div>`}
+// Plan overview: phases once, key weeks only (this/next week, phase starts, deloads, tests, taper start, race week).
+// Other weeks fold into "+ N more weeks" per phase, with "Show all weeks". Works for built-in, race and imported plans.
+let TLX={},TLALL=false;
+const phKey=n=>/^\s*(week|wk)\.?\s*\d+\s*$/i.test(String(n||''))?'':String(n||'').replace(/\s*[\/·:|–-]\s*(week|wk)\.?\s*\d+\b.*$/i,'').replace(/^(week|wk)\.?\s*\d+\s*[\/·:|–-]?\s*/i,'').trim();
+function splitNote(t){t=String(t||'').replace(/^Lighter recovery week\.\s*/,'');const m=t.match(/^\s*((?:\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,6})|(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,6}\s+\d{1,2}))?\s*(?:·\s*)?((?:\d+(?:\.\d+)?)\s*km)?\s*[.·:]?\s*/);return {date:m&&m[1]||'',km:m&&m[2]||'',rest:t.slice(m?m[0].length:0).trim()}}
+function wkLoad(days){let run=0,ride=0,mins=0,n=0;(days||[]).forEach(d=>{if(/^race day/i.test(d[0]))return;n++;d[1].forEach(x=>{const t=String(x[2]),km=t.match(/^(?:\{)?(\d+(?:\.\d+)?)(?:\})?\s*km\b/),mm=t.match(/(\d+(?:\.\d+)?)\s*h\b/),mi=t.match(/(\d+)\s*min/);
+ if(km){if(/ride|bike|cycl/i.test(x[0]))ride+=+km[1];else if(/run|jog|tempo|interval|long|race/i.test(x[0]))run+=+km[1]*(x[1]||1)}else if(mm||mi){if(/run|ride|bike|swim|row|walk|hike|cardio|erg|interval|tempo/i.test(x[0]))mins+=(mm?+mm[1]*60:0)+(mi&&!/x\s*\d/.test(t)?+mi[1]:0)}})});
+ const hm=m=>m>=90?Math.floor(m/60)+' h '+String(Math.round(m%60)).padStart(2,'0'):Math.round(m)+' min';
+ return {v:run*6+ride*2+mins||n,txt:run?Math.round(run)+' km'+(mins>=10?' + '+hm(mins):''):ride?Math.round(ride)+' km ride'+(mins>=10?' + '+hm(mins):''):mins?(mins>=90?Math.floor(mins/60)+' h '+String(Math.round(mins%60)).padStart(2,'0'):Math.round(mins)+' min'):n+' session'+(n===1?'':'s')}}
+function planWeeks(p,week){const act=p.id===S.active.pid,mon=monday(logDay?logDay():td()),W=[];
+ for(let w=1;w<=p.weeks;w++){const f=p.phases.find(x=>w>=x[1]&&w<=x[2])||p.phases[0],ds=daysFor(p,w)||[],sn=splitNote(f[3]),ld=wkLoad(ds);
+  let date=sn.date;if(!date&&act&&week){const d=pd(mon);d.setDate(d.getDate()+(w-week)*7);date=short(fmt(d))}
+  const txt=f[0]+' '+f[3]+' '+ds.map(d=>d[0]).join(' ');
+  W.push({w,f,key:phKey(f[0]),label:phKey(f[0])||f[0],note:sn.rest,date,load:sn.km||ld.txt,v:ld.v,
+   deload:/deload|recovery|step.?back|lighter|cut.?back|down week|unload|easy week/i.test(f[0]+' '+f[3]),
+   test:/\btest\b|time trial|tune.?up|checkpoint|benchmark|parkrun|\btt\b|race simulation/i.test(txt)&&!/race week/i.test(f[0]),
+   taper:/taper/i.test(f[0]+' '+f[3]),race:w===p.weeks&&/race/i.test(f[0]+' '+ds.map(d=>d[0]).join(' '))})}
+ W.forEach((x,i)=>{if(i&&!x.deload&&W[i-1].v>0&&x.v<=W[i-1].v*0.8&&!x.taper&&!x.race&&x.key===W[i-1].key)x.deload=true});
+ // phases: consecutive weeks with the same base name; a lone deload week joins the phase around it
+ const G=[];W.forEach(x=>{const g=G.at(-1);if(g&&g.key===x.key&&!(x.key===''&&g.closed))g.weeks.push(x);else G.push({key:x.key,label:x.label,weeks:[x]});if(x.key===''&&x.deload)G.at(-1).closed=true});
+
+ for(let i=1;i<G.length;i++){if(G[i].weeks.length===1&&G[i].weeks[0].deload&&G[i-1].key===''&&!G[i-1].closed){G[i-1].weeks.push(G[i].weeks[0]);G[i-1].closed=true;G.splice(i,1);i--;continue}}
+ for(let i=1;i<G.length-1;i++){if(G[i].weeks.length===1&&G[i].weeks[0].deload&&G[i-1].key&&G[i-1].key===G[i+1].key){G[i-1].weeks.push(G[i].weeks[0],...G[i+1].weeks);G.splice(i,2);i--}}
+ G.forEach(g=>{if(g.key==='')g.label=g.weeks.length>1?'Weeks '+g.weeks[0].w+'–'+g.weeks.at(-1).w:'Week '+g.weeks[0].w});
+ let tp=false;W.forEach(x=>{x.taperStart=x.taper&&!tp;if(x.taper)tp=true});
+ G.forEach(g=>{const n=g.weeks.map(x=>x.note).filter(Boolean);g.note=n[0]||'';g.from=g.weeks[0].w;g.to=g.weeks.at(-1).w;g.dl=/deload|taper|recovery/i.test(g.label)});return G}
+function timeline(p,week){const G=planWeeks(p,week),pid=p.id;
+ const tag=(x)=>[x.w===week?'<span class="tag g">This week</span>':'',x.w===week+1?'<span class="tag">Next</span>':'',x.deload?'<span class="tag">Lighter</span>':'',x.test?'<span class="tag">Test</span>':'',x.taperStart?'<span class="tag">Taper starts</span>':'',x.race?'<span class="tag g">Race week</span>':''].join('');
+ const isKey=(x,g)=>x.w===week||x.w===week+1||x.w===g.from||x.deload||x.test||x.taperStart||x.race;
+ const row=(x,g)=>{const own=x.note&&x.note!==g.note;const line=`<span class="kw-w">Wk ${x.w}</span>${x.date?`<span class="kw-d">${esc(x.date)}</span>`:''}<span class="kw-l">${esc(x.load)}</span><span class="kw-t">${tag(x)}</span>`;
+  return own?`<details class="kw-r${x.w===week?' cur':''}"><summary>${line}<span class="kw-i" aria-label="Week ${x.w} notes">i</span></summary><p>${esc(x.note)}</p></details>`:`<div class="kw-r${x.w===week?' cur':''}">${line}</div>`};
+ const body=G.map((g,gi)=>{const open=TLALL||TLX[pid+'|'+gi]||(week>=g.from&&week<=g.to&&g.weeks.length<=3),shown=g.weeks.filter(x=>open||isKey(x,g)),hid=g.weeks.length-shown.length;
+  const d0=g.weeks[0].date,d1=g.weeks.at(-1).date;
+  return `<div class="kw-p"><div class="kw-h"><b>${esc(g.label)}</b><span class="small muted">${g.from===g.to?'Wk '+g.from:'Wk '+g.from+'–'+g.to}${d0?' · '+esc(d0)+(d1&&d1!==d0?' – '+esc(d1):''):''}</span></div>
+  <div class="track"><i class="${g.dl?'dl':''}" style="left:${(g.from-1)/p.weeks*100}%;width:${(g.to-g.from+1)/p.weeks*100}%"></i>${week&&week>=g.from&&week<=g.to?`<em style="left:${(week-.5)/p.weeks*100}%" title="You are here"></em>`:''}</div>
+  ${g.note?`<p class="kw-n">${esc(g.note)}</p>`:''}${shown.map(x=>row(x,g)).join('')}${hid>0?`<button class="link small" data-act="tlx" data-k="${esc(pid+'|'+gi)}">+ ${hid} more week${hid>1?'s':''}</button>`:''}</div>`}).join('');
+ const total=G.reduce((t,g)=>t+g.weeks.length,0),hidden=TLALL?0:G.reduce((t,g,gi)=>t+(TLX[pid+'|'+gi]?0:g.weeks.filter(x=>!isKey(x,g)).length),0);
+ return `<div class="kw">${body}${total>6&&(hidden>0||TLALL)?`<button class="link small" data-act="tlall">${TLALL?'Show key weeks only':'Show all '+total+' weeks'}</button>`:''}</div>`}
 function plates(w){const u=unit(),bar=u==='lb'?45:20,ps=u==='lb'?[45,35,25,10,5,2.5]:[25,20,15,10,5,2.5,1.25];if(!(w>0))return 'Enter a weight in set 1 first.';if(w<=bar)return `Just the bar (${bar} ${u}) or lighter.`;let r=(w-bar)/2;const o=[];ps.forEach(p=>{while(r>=p-1e-9){o.push(p);r-=p}});return `On a ${bar} ${u} bar, load each side with:<div class="wu"><b>${o.join(' + ')}</b><span></span></div>${r>0.01?`<p class="small muted">${(r*2).toFixed(2)} ${u} can't be made with standard plates.</p>`:''}`}
 function warm(n,w){if(!(w>0))return 'Enter your working weight in set 1 first.';const bar=unit()==='lb'?45:20,bb=!isDB(n)&&!/machine|cable|press$/i.test(n)?bar:0;const rows=[[.4,8],[.6,5],[.8,3],[.9,1]].map(([f,r])=>[Math.max(bb,rnd(n,w*f)),r]).filter((x,i,a)=>x[0]<w&&(!i||x[0]>a[i-1][0]));return `Do these before your first working set, resting about a minute between them:<div class="wu">${bb?`<b>Bar × 10</b><span class="muted">empty bar, groove the movement</span>`:''}${rows.map(([x,r])=>`<b>${x} ${unit()} × ${r}</b><span class="muted">${Math.round(x/w*100)}% of today's weight</span>`).join('')}</div>`}
 function swapOK(n,o){if(!S.kit)return true;const H=kitSet(S.kit);if(prog().custom)kitOf(o).k.forEach(k=>H.add(k));return can(n,H)}
@@ -989,6 +1034,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case 'cu-no':CUNO=true;today();break;
  case 'cu-today':S.catchDone=(catchUp()||{}).date;CUNO=false;save();today();toast('It stays as today\'s session');break;
  case 'cu-skip':{S.catchDone=(catchUp()||{}).date;CUNO=false;advance();OPEN={};save();today();scrollTo(0,0);toast('Skipped. On to the next session.');break}
+ case 'tlx':TLX[t.dataset.k]=!TLX[t.dataset.k];show(VIEW);break;
+ case 'tlall':TLALL=!TLALL;show(VIEW);break;
  case 'openimp':if($('dlg').open)dclose();window.openImport();break;
  case 'impclose':$('imp').hidden=true;IMP=null;break;
  case 'impcopy':{const ta=$('imp-prompt');try{navigator.clipboard.writeText($('imp-prompt').value).then(()=>toast('Prompt copied. Paste it into Claude with your plan.'),()=>{ta.focus();ta.select();toast('Copying was blocked: the prompt is selected, press copy')})}catch(e){ta.focus();ta.select()}break}
