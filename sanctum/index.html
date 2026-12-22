@@ -52,13 +52,13 @@ textarea{min-height:90px;resize:vertical;font-size:14px}
 <body>
 <div class="wrap">
 <h1>The Sanctum</h1>
-<p class="muted" style="margin:6px 0 0;max-width:62ch">Faith and the mind. Small daily practices that keep you grounded: prayer, reading, stillness, gratitude, reflection and learning.</p>
+<p class="muted" style="margin:6px 0 0;max-width:62ch">The mind, and faith if it's yours. Small daily practices that keep you grounded: stillness, reading, gratitude, reflection, learning, and prayer if you pray.</p>
 <p class="small muted" id="samp"></p>
 <div class="top">
 <div class="card" id="left">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2>Today's practices</h2><span class="small muted" id="date"></span></div>
 <div id="list" style="margin-top:8px"></div>
-<div class="row"><input id="newp" maxlength="50" placeholder="Add a practice, e.g. Pray the rosary" aria-label="New practice"><button class="btn" id="addp">Add</button><button class="btn g" id="edit">Edit list</button><button class="btn g" id="impbtn">Import from Claude</button></div>
+<div class="row"><input id="newp" maxlength="50" placeholder="Add a practice, e.g. Read 20 pages or Pray the rosary" aria-label="New practice"><button class="btn" id="addp">Add</button><button class="btn g" id="edit">Edit list</button><button class="btn g" id="impbtn">Import from Claude</button></div>
 </div>
 <div class="card">
 <div class="ring"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="48" fill="none" stroke="#20242b" stroke-width="4"/><circle id="arc" cx="55" cy="55" r="48" fill="none" stroke="var(--acc)" stroke-width="4" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg><div><b id="pct">0%</b><span class="muted small" id="cnt"></span></div></div>
@@ -87,6 +87,8 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const td=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dow=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c).getDay()};
+// Two starter sets: belief is welcome, never required. Both pay the same XP (the hub scores the share of your own list done).
+const MIND=[['Stillness','10 minutes, no phone, no noise'],['Read','20 pages of a book that makes you think'],['Reflect','Three gratitudes and one line, written below'],['Learn something','20 minutes of a course, lecture or skill'],['Phone-free first hour','No scrolling until you are up and going']];
 const DEF=[['Pray','Start or end the day talking to God'],['Read scripture or wisdom','A chapter, a psalm or a few pages'],['Stillness','10 minutes, no phone, no noise'],['Reflect','Three gratitudes and one line, written below'],['Learn something','20 minutes of a book, course or lecture']];
 // sn.v1: { sample?, p:[{id,n,s,w?}], done:{date:[ids]}, g:{date:[3]}, j:{date:text} } · w = weekdays it applies to, 0 = Sunday
 let S;try{S=JSON.parse(localStorage.getItem('sn.v1'))}catch(e){}
@@ -101,7 +103,7 @@ function syncReflect(){const id=reflectId();if(!id)return;const d=td(),g=S.g[d]|
 function render(){
  const d=td(),D=due(d);
  $('date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
- $('samp').textContent=S.sample?'Sample history is shown. It clears when you tick your first practice.':'';
+ $('samp').innerHTML=S.sample?'Sample history is shown. Pick how you want to start: <button class="btn g" data-start="mind" style="min-height:36px;padding:4px 12px;margin:6px 4px 0 0">Mind only</button><button class="btn g" data-start="faith" style="min-height:36px;padding:4px 12px;margin:6px 0 0">Faith and mind</button>':'';
  $('list').innerHTML=S.p.length?S.p.map(p=>{const dueToday=D.includes(p),o=isOn(p.id,d),k=streak(p.id),auto=p.id===reflectId();return `<div class="pr" style="${dueToday?'':'opacity:.5'}"><button class="ck" data-t="${esc(p.id)}" aria-pressed="${o}" ${!dueToday||auto?'disabled':''} aria-label="${esc(p.n)}">${o?'✓':''}</button><div><b>${esc(p.n)}</b><small>${dueToday?esc(p.s||''):'Not today'}${auto?' · ticks itself when you write below':''}</small></div><div><span class="st">${k}<small>day streak</small></span><button class="del" data-d="${esc(p.id)}" aria-label="Delete ${esc(p.n)}">×</button></div></div>`}).join(''):'<p class="muted">No practices yet. Add one below or import from Claude.</p>';
  const dn=(S.done[d]||[]).filter(id=>D.some(p=>p.id===id)).length,pct=D.length?dn/D.length:0;
  $('pct').textContent=Math.round(pct*100)+'%';$('cnt').textContent=`${dn} of ${D.length} today`;$('arc').setAttribute('stroke-dashoffset',301.6*(1-pct));
@@ -111,6 +113,7 @@ function render(){
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.t){clearSample();const d=td(),a=S.done[d]=S.done[d]||[],i=a.indexOf(b.dataset.t);i>-1?a.splice(i,1):a.push(b.dataset.t);save();render()}
  if(b.dataset.d){S.p=S.p.filter(p=>p.id!==b.dataset.d);save();render()}});
+$('samp').addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(!b)return;const L=b.dataset.start==='mind'?MIND:DEF;S={p:L.map((x,i)=>({id:'p'+Date.now().toString(36)+i,n:x[0],s:x[1]})),done:{},g:{},j:{}};save();render()});
 $('addp').addEventListener('click',()=>{const v=$('newp').value.trim();if(!v)return;S.p.push({id:'p'+Date.now().toString(36),n:v.slice(0,50),s:''});$('newp').value='';save();render()});
 $('newp').addEventListener('keydown',e=>{if(e.key==='Enter')$('addp').click()});
 $('edit').addEventListener('click',()=>{const on=$('left').classList.toggle('editing');$('edit').textContent=on?'Done':'Edit list'});

@@ -6,7 +6,7 @@
     const g = document.createElement('div'); g.id = 'mcgate';
     g.style.cssText = 'position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#060607;color:#f5f2eb;text-align:center';
     g.innerHTML = '<p>Can\'t reach the server right now.<br>Check your connection, then <a href="" style="color:#d6b56d">try again</a>.</p>';
-    document.body.appendChild(g); document.documentElement.classList.add('mc-gate'); return;
+    document.body.appendChild(g); document.documentElement.classList.add('mc-gate'); const l = document.getElementById('mcload'); if (l) l.remove(); return;
   }
   const SYNC_RX = /^(tb\.|ds\.|sn\.|ml\.|hub\.|wfplan|sg\.)/;
   const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
@@ -34,8 +34,10 @@
 #mcacct .small{display:block;margin-bottom:10px}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  let mode = localStorage.getItem('mc.known') ? 'in' : 'up';   // in | up | reset | newpw (new devices start on Create account)
+  let mode = 'in';   // in | up | reset | newpw: everyone lands on Sign in, with Create account one tap away
+  const loaded = () => { const l = document.getElementById('mcload'); if (l) l.remove(); };
   function gate(show, note) {
+    loaded();
     let g = $('mcgate');
     if (!show) { if (g) g.remove(); document.documentElement.classList.remove('mc-gate'); return; }
     document.documentElement.classList.add('mc-gate');
@@ -123,6 +125,7 @@
     if (localStorage.getItem('mc.owner') !== user.id) { started = true; return adopt(user).catch(e => { started = false; gate(true, nice(e)); }); }
     started = true;
     gate(false);
+    loaded();
     try { await connectMainCharacter(sb); }
     catch (e) { console.error('Main character: could not connect', e); }
     addAccountRow(user);

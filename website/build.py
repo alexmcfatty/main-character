@@ -23,7 +23,8 @@ EXTRAS = ['config.js', 'auth-early.js', 'auth.js', 'supabase-adapter.js']
 # The email people write to for data requests (shown on the privacy page). Set this before launch.
 CONTACT_EMAIL = 'hello@example.com'
 SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js'
-HEAD = ('<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">'
+HEAD = ('<link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://dfqnzshyxxysrmofgsfq.supabase.co">'
+        '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">'
         '<meta name="theme-color" content="#060607"><meta name="apple-mobile-web-app-capable" content="yes">'
         '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">'
         '<meta name="apple-mobile-web-app-title" content="Main character">'
