@@ -1,0 +1,27 @@
+/* UI fixes: buttons fit their words, back/info buttons, troop portraits, no blank scrolling on iPhone */
+/* iPhone Safari doesn't draw filtered elements inside a blurred, scrolling glass panel: no filters on locked rows */
+.ec-lock,.ec-tr.ec-lock,.card.ec-lock{filter:none!important}.ec-tr.ec-lock{opacity:.5}
+.modal>.glass{height:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#dock .btn,.modal .btn,.ec-tr .btn{flex:0 0 auto;width:auto;min-width:max-content;white-space:nowrap;padding-left:14px;padding-right:14px}
+#dock .note{flex:1 1 140px;min-width:0}#dock .note span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#dock .note b{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ec-back{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 12px 0 6px;margin:-4px 0 10px -6px;border-radius:10px;color:var(--brass2,#f1d999);font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;background:rgba(214,181,109,.08);border:1px solid rgba(214,181,109,.22)}
+.ec-back svg{width:16px;height:16px}
+.ec-i{flex:none;width:24px;height:24px;min-width:24px;border-radius:50%;display:inline-grid;place-items:center;font:italic 800 13px Georgia,serif;color:var(--brass2,#f1d999);background:rgba(214,181,109,.12);border:1px solid rgba(214,181,109,.4);vertical-align:middle;margin-left:6px}
+.ec-i:active{transform:scale(.9)}
+h2 .ec-i{width:26px;height:26px;font-size:14px}
+.ec-pic{width:40px;height:40px;flex:none;border-radius:11px;object-fit:cover;background:radial-gradient(circle at 50% 65%,rgba(214,181,109,.18),rgba(0,0,0,.25));border:1px solid rgba(214,181,109,.25);display:grid;place-items:center;font-style:normal}
+.card .ec-pic{width:34px;height:34px;border-radius:9px}
+.ec-pic.lg{width:76px;height:76px;border-radius:16px}
+.ec-tr{grid-template-columns:44px 1fr auto auto!important;display:grid!important;gap:10px;align-items:center}
+.ec-tr>div{min-width:0}.ec-tr small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ec-ihead{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.ec-info p{margin:6px 0 10px;line-height:1.45}
+.ec-facts{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.ec-facts li{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:var(--soft,#a4a8b0);font-size:13px;line-height:1.35}
+.ec-facts b{color:var(--ink,#f2efe8);margin-right:6px}
+.ec-rec{display:flex;gap:12px;align-items:center;margin:10px 0;padding:12px;border-radius:14px;background:linear-gradient(135deg,rgba(214,181,109,.16),rgba(214,181,109,.04));border:1px solid rgba(214,181,109,.4)}
+.ec-rec>div{flex:1;min-width:0}.ec-rec b{display:block;font:800 17px "Archivo",sans-serif}.ec-rec small{display:block;color:var(--soft,#a4a8b0);font-size:12px;margin-top:2px}
+.ec-rec .ec-gbar{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}.ec-rec .ec-gbar i{display:block;height:100%;background:var(--metal,#d6b56d)}
+.ec-goal b{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+/* turn-upright prompt shares the look of the sideways one */

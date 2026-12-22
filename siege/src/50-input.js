@@ -8,9 +8,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act
  if(D.tab){if(EDIT)editEnd(false);MODAL=D.tab==='base'?'':D.tab;SEL=null;PLACE=null;refresh();return}
  if(D.cat){CAT=D.cat;PLACE=null;refresh();return}
  if(D.act==='how'){MODAL='how';refresh();return}
- if(D.act==='close'){MODAL='';refresh();return}
+ if(D.info){INFOBACK=MODAL;INFOK=D.info;MODAL='info';refresh();return}
+ if(D.act==='close'){if(MODAL==='info'){MODAL=INFOBACK||'';INFOK='';INFOBACK=''}else MODAL='';refresh();return}
  if(D.act==='exit'){try{parent.location.hash='hq'}catch(x){}return}
- if(D.act==='goal'){const g=nextGoal();MODAL='';PLACE=null;SEL=g?(g.th?G.b.find(o=>o.t==='th'):g.o)||null:null;refresh();return}
+ if(D.act==='goal'){goRecommend();refresh();return}
  if(D.buy){PLACE=PLACE===D.buy?null:D.buy;SEL=null;refresh();return}
  if(D.act==='cancel'){if(SEL)delete SEL.moving;SEL=null;PLACE=null;refresh();return}
  if(D.act==='move'&&SEL){SEL.moving=true;refresh();return}

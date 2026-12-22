@@ -117,6 +117,12 @@ textarea{min-height:110px;resize:vertical;font-size:14px;line-height:1.45}
 .sgcta{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;background:linear-gradient(120deg,color-mix(in srgb,var(--brass) 16%,var(--s1)),var(--s1) 70%);border:1px solid color-mix(in srgb,var(--brass) 45%,var(--line));border-radius:14px;padding:12px 14px;text-align:left;color:var(--ink)}.sgcta svg{width:30px;height:30px;color:var(--brass);flex:none}.sgcta b{display:block;font:600 17px "Archivo",sans-serif}.sgcta span{font-size:13px;color:var(--soft)}.sgcta em{margin-left:auto;font-style:normal;font:600 14px "Archivo",sans-serif;color:var(--brass);white-space:nowrap}
 #v-siege iframe{width:100%;height:100%;border:0;display:block}
 [data-zone=siege] header.top,[data-zone=siege] #tabs{display:none!important}[data-zone=siege] #v-siege{position:fixed;inset:0;z-index:30;background:#030405}
+#upright{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#11141b,#020203 70%);color:#f2efe8}
+#upright.on{display:flex}#upright .ph{width:116px;height:66px;border:3px solid #d6b56d;border-radius:14px;position:relative;box-shadow:0 0 30px rgba(214,181,109,.25)}
+#upright .ph::after{content:"";position:absolute;right:8px;top:50%;width:3px;height:18px;border-radius:2px;background:#d6b56d;transform:translateY(-50%)}
+#upright h2{font:800 22px 'Archivo',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f1d999}#upright p{color:#9b9fa7;margin:0;max-width:260px}
+@media (prefers-reduced-motion:no-preference){#upright .ph{animation:uprot 2.4s cubic-bezier(.6,0,.3,1) infinite}}
+@keyframes uprot{0%,15%{transform:rotate(0)}45%,70%{transform:rotate(90deg)}100%{transform:rotate(0)}}
 .ld{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:60vh;color:var(--soft)}.ld i{width:34px;height:34px;border-radius:50%;border:3px solid var(--s3);border-top-color:var(--brass);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .qsp .qc button{transition:transform .12s}.qsp .qc button:active,.wgo:active{transform:scale(.96)}
 .xpf{position:fixed;z-index:60;pointer-events:none;font:700 20px "Archivo",sans-serif;color:var(--c,var(--brass));text-shadow:0 2px 10px #000a;transform:translate(-50%,0)}
@@ -456,6 +462,7 @@ footer{margin-top:24px;font-size:12px;color:var(--dim)}
 <div id="debrief"></div>
 </div></section>
 <section class="view" id="v-siege" hidden></section>
+<div id="upright" role="dialog" aria-label="Turn your phone upright"><div class="ph" aria-hidden="true"></div><h2>Turn your phone upright</h2><p>Back to the app. It works best held upright.</p></div>
 <section class="view" id="v-zones" hidden><div class="wrap day"><div class="dayhd"><h2>Zones</h2><span class="small muted">Tap one to go in</span></div><div id="zones"></div></div></section>
 <section class="view" id="v-wire" hidden><div class="wrap" style="padding:16px max(14px,3vw) 60px;max-width:680px"><div class="seg soc" id="soctabs" role="tablist" aria-label="Social"></div><div id="socrivals" hidden><div class="card" id="rivals"><div class="sh"><h2>Rivals</h2><div class="tabs" id="lbtabs"><button data-k="wk" aria-pressed="true">This week</button><button data-k="xp" aria-pressed="false">All time</button><button data-k="st" aria-pressed="false">Streak</button></div></div><div id="divbox"></div><div id="rivbody"><p class="muted small">Connecting…</p></div><div class="h2h" id="h2h" hidden></div></div></div><div id="soccrew" hidden><div class="card" id="crew"><div class="sh"><h2>Groups</h2><span class="small muted" id="crewsub">One per zone, up to 20 each</span></div><div id="crewbody"><p class="muted small">Connecting…</p></div></div></div><div id="wire"></div></div></section>
 <section class="view" id="v-me" hidden><div class="wrap">
@@ -1819,12 +1826,15 @@ function show(v){
  if(v!=='hq'&&v!=='wire'&&v!=='me'&&v!=='zones'&&v!=='siege'&&!(ZK.includes(v)&&on(v)))v='hq';
  if(ZK.includes(v)&&G.lastZone!==v){G.lastZone=v;saveG()}
  document.documentElement.dataset.zone=v;
- $('hq').hidden=v!=='hq';$('v-wire').hidden=v!=='wire';$('v-me').hidden=v!=='me';$('v-zones').hidden=v!=='zones';$('v-siege').hidden=v!=='siege';if(v==='siege')mountSiege();ZK.forEach(z=>{const el=$('v-'+z);el.hidden=z!==v;if(z===v&&!FR[z])mount(z,el)});
+ $('hq').hidden=v!=='hq';$('v-wire').hidden=v!=='wire';$('v-me').hidden=v!=='me';$('v-zones').hidden=v!=='zones';const wasSiege=!$('v-siege').hidden;$('v-siege').hidden=v!=='siege';if(v==='siege')mountSiege();else if(wasSiege)uprightCheck(true);ZK.forEach(z=>{const el=$('v-'+z);el.hidden=z!==v;if(z===v&&!FR[z])mount(z,el)});
  nav();if(v==='hq'||v==='me'||v==='zones')render(true);if(v==='wire'){render(true);renderWire()}
  try{history.replaceState(null,'','#'+v)}catch(x){}
 }
 // Siege lives in siege.html, mounted like a zone (same-origin frame) but outside the zone list: it has no XP of its own.
-let SG=null;
+let SG=null,UPR=false;
+// leaving Siege sideways on a phone: ask to turn upright, and clear it once the phone is upright (or on a tap)
+function uprightCheck(start){const el=$('upright');if(!el)return;if(start)UPR=matchMedia('(pointer: coarse)').matches&&innerWidth>innerHeight;if(UPR&&!(innerHeight>innerWidth)&&document.documentElement.dataset.zone!=='siege'){el.classList.add('on')}else{el.classList.remove('on');UPR=false}}
+addEventListener('resize',()=>uprightCheck(false));addEventListener('orientationchange',()=>setTimeout(()=>uprightCheck(false),250));document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#upright')){UPR=false;$('upright').classList.remove('on')}});
 async function mountSiege(){const el=$('v-siege');if(SG){try{SG.contentWindow.siegeRender&&SG.contentWindow.siegeRender()}catch(e){}return}
  el.innerHTML='<div class="ld" style="min-height:100vh"><i></i>Loading Siege…</div>';
  try{const r=await fetch('siege.html');if(!r.ok)throw 0;const html=await r.text();const f=document.createElement('iframe');f.title='Siege';el.innerHTML='';el.append(f);const d=f.contentDocument;d.open();d.write(html);d.close();SG=f;

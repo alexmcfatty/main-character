@@ -8,12 +8,12 @@ const CR='<i class="ec-cr" aria-hidden="true"></i>',IN='<i class="ec-in" aria-hi
 const fmt=n=>Math.round(n).toLocaleString('en-AU');
 const hFac=o=>{const h=B[o.t].h;return Array.isArray(h)?h[Math.min(h.length,o.l)-1]:h};
 const powPct=p=>Math.round(Math.sqrt((1+p.hp/100)*(1+p.dmg/100))*p.ready*100);
-function goalHtml(){const g=nextGoal();if(!g)return `<div class="stat ec-goal"><b>Block complete</b><span>Every upgrade done</span></div>`;
+function goalHtml(){const g=recommend();if(!g)return `<div class="stat ec-goal"><b>Block complete</b><span>Every upgrade done</span></div>`;
  const f=Math.max(0,Math.min(1,g.have/g.cost)),ok=g.have>=g.cost;
- return `<button class="stat ec-goal${ok?' ok':''}" data-act="goal" aria-label="Next goal ${esc(g.n)}"><b>${esc(g.n)}</b><span class="ec-gbar"><i style="width:${(f*100).toFixed(1)}%"></i></span><span>${ok?'Ready to build':`${fmt(Math.max(0,g.have))}/${fmt(g.cost)}`}</span></button>`}
+ return `<button class="stat ec-goal${ok?' ok':''}" data-act="goal" aria-label="Recommended next: ${esc(g.n)}"><b>${esc(g.n)}</b><span class="ec-gbar"><i style="width:${(f*100).toFixed(1)}%"></i></span><span>${ok?'Ready · tap to build':`Save · ${fmt(Math.max(0,g.have))}/${fmt(g.cost)}`}</span></button>`}
 function battleDock(){const b=BATTLE;return Object.keys(T).filter(tOpen).map(k=>{const t=T[k],left=t.hero?(b.hero?0:1):Math.floor(b.space/t.sp);
-  return `<button class="card" data-tr="${k}" aria-pressed="${b.pick===k}" ${left?'':'disabled'}><i style="background:${t.c}22;color:${t.c}">${TI[k]||'●'}</i><span><b>${t.n} <em class="ec-lv">${tLv(k)}</em></b><small><span id="n-${k}">${left}</span> left · ${t.hero?'hero':t.sp+' space'}</small></span></button>`}).join('')+
-  (tOpen('warden')?`<button class="btn" data-act="slam" id="slam" disabled>Slam</button>`:'')+`<div class="note"><b id="sp">${b.space} space left</b><span>Pick a raider, then tap the dark streets at the edge.</span></div><button class="btn g" data-act="end">End raid</button>`}
+  return `<button class="card" data-tr="${k}" aria-pressed="${b.pick===k}" ${left?'':'disabled'}>${picTag(k)}<span><b>${t.n} <em class="ec-lv">${tLv(k)}</em></b><small><span id="n-${k}">${left}</span> left · ${t.hero?'hero':t.sp+' space'}</small></span></button>`}).join('')+
+  (tOpen('warden')?`<button class="btn" data-act="slam" id="slam" disabled>Slam</button>`:'')+`<div class="note"><b id="sp">${b.space} space left</b><span>Pick a raider, tap the streets.</span></div><button class="btn g" data-act="end">End raid</button>`}
 function hud(){
  if(BATTLE){$('top').innerHTML=`<button class="ib glass" data-act="end" aria-label="End raid">${ICO.back}</button><div class="glass stats"><div class="stat"><b>${esc(BATTLE.e.name)}</b><span>${BATTLE.e.rival?'Rival · '+leagueOf(BATTLE.e.rival.tr).n:'Level '+(BATTLE.e.id+1)} · Manor ${BATTLE.e.tl}</span></div><div class="stat"><b>${powPct(BATTLE.bo)}%</b><span>Crew power</span></div></div>`;
   $('bar').hidden=false;$('dock').innerHTML=battleDock();barUpd();return}
@@ -23,20 +23,15 @@ function hud(){
  <div class="glass tabs"><button data-tab="base" aria-pressed="${!MODAL}">Base</button><button data-tab="raid" aria-pressed="${MODAL==='raid'}">Raid</button><button data-tab="army" aria-pressed="${MODAL==='army'}">Army</button><button data-tab="goals" aria-pressed="${MODAL==='goals'}">Goals${ready?`<span class="ec-dot">${ready}</span>`:''}</button></div><button class="ib glass" data-act="how" aria-label="How it works">${ICO.help}</button>`;
  const c=credits();
  if(EDIT){$('dock').innerHTML=`<div class="note"><b>Edit layout</b><span>Drag a building to move it (red = can't go there). Drag empty ground to look around.</span></div><button class="btn" data-act="esave">Save layout</button><button class="btn g" data-act="ecancel">Cancel</button>`;return}
- if(SEL){const o=SEL,t=B[o.t],nx=upCost(o),cap=capL(o.t),blk=nx!=null&&o.l>=cap,lv=o.l,info=[];
-  if(t.cat!=='deco'&&!t.walk)info.push(`Health ${Math.round(t.hp[lv-1])}${nx!=null?` → ${Math.round(t.hp[lv])}`:''}`);
-  if(t.dmg&&!t.walk)info.push(`Damage ${t.dmg[lv-1]}${nx!=null?` → ${t.dmg[lv]}`:''}`);
-  if(o.t==='vault')info.push(`Loot +${Math.round(t.loot[lv-1]*100)}%${nx!=null?` → ${Math.round(t.loot[lv]*100)}%`:''}`);
-  if(o.t==='barracks'){const nu=Object.keys(T).filter(k=>T[k].unlock===lv+1).map(k=>T[k].n);info.push(`Crew ${ARMY[lv-1]}${nx!=null?` → ${ARMY[lv]}`:''} · raiders up to level ${Math.min(TMAX,lv)}${nu.length&&nx!=null?` · next unlocks ${nu.join(' and ')}`:''}`)}
-  if(o.t==='th'&&nx!=null)info.push('Next: '+manorUnlocks(lv).join(', '));
-  const why=blk?(o.t==='barracks'?` · needs Manor ${lv+1}`:o.t==='th'?'':` · needs Manor ${LVCAP.findIndex(x=>x>lv)+1}`):'';
-  $('dock').innerHTML=`<div class="note"><b>${esc(t.n)}${(t.max||5)>1?` · level ${lv}`:''}${SEL.moving?' · tap a new spot':''}</b><span>${esc(t.d)}${info.length?' '+esc(info.join(' · ')):''}${esc(why)}</span></div>`+
-   (nx!=null?`<button class="btn" data-act="up" ${c<nx||blk?'disabled':''}>${blk?'Locked':'Upgrade'} · ${CR}${fmt(nx)}</button>`:((t.max||5)>1?'<button class="btn" disabled>Max level</button>':''))+
+ if(SEL){const o=SEL,t=B[o.t],nx=upCost(o),cap=capL(o.t),blk=nx!=null&&o.l>=cap,lv=o.l;
+  const short=SEL.moving?'Tap a new spot':blk?(o.t==='barracks'||o.t==='th'?'Upgrade your Manor first':`Needs Manor ${LVCAP.findIndex(x=>x>lv)+1}`):o.t==='th'&&nx!=null?`Next: ${manorUnlocks(lv).length} new unlocks`:t.hp&&t.cat!=='deco'&&!t.walk?`Health ${Math.round(t.hp[lv-1])}${nx!=null?` → ${Math.round(t.hp[lv])}`:''}`:t.cat==='deco'?'Decoration':'';
+  $('dock').innerHTML=`<div class="note ec-sel"><b>${esc(t.n)}${(t.max||5)>1?` · Lv ${lv}`:''}${IBTN('b:'+o.t)}</b><span>${esc(short)}</span></div>`+
+   (nx!=null?`<button class="btn" data-act="up" ${c<nx||blk?'disabled':''}>${blk?'Locked':'Upgrade'} ${CR}${fmt(nx)}</button>`:((t.max||5)>1?'<button class="btn" disabled>Max</button>':''))+
    (o.t==='barracks'?'<button class="btn g" data-tab="army">Raiders</button>':'')+(o.t!=='th'?'<button class="btn g" data-act="move">Move</button>':'')+'<button class="btn g" data-act="cancel">Done</button>';return}
  const list=Object.keys(B).filter(t=>t!=='th'&&B[t].cat===CAT);
  $('dock').innerHTML=`<div class="ec-cats" role="tablist">${CATS.map(([k,n])=>`<button data-cat="${k}" aria-pressed="${CAT===k}">${n}</button>`).join('')}</div>`+list.map(t=>{const n=count(t),lim=limOf(t),cost=buyCost(t),un=unlockAt(t),locked=lim===0,full=!locked&&n>=lim,poor=c<cost;
   return `<button class="card${locked?' ec-lock':''}" data-buy="${t}" aria-pressed="${PLACE===t}" ${locked||full||poor?'disabled':''}><i style="background:${B[t].c}22;color:${B[t].c}">${BI[t]||'■'}</i><span><b>${B[t].n}</b><small>${locked?`Manor ${un}`:`${n}/${lim} · <span class="${poor&&!full?'ec-lack':''}">${fmt(cost)} cr</span>`}</small></span></button>`}).join('')+
-  `<button class="btn g ec-edit" data-act="edit">Edit layout</button><div class="note"><b>${PLACE?'Tap an empty square':'Today'}</b><span>${PLACE?`Place your ${esc(B[PLACE].n)} anywhere on the street.`:esc(lifePrompt())}</span></div>`}
+  `<button class="btn g ec-edit" data-act="edit">Edit layout</button><div class="note"><b>${PLACE?'Tap an empty square':'Today'}</b><span>${PLACE?`Place your ${esc(B[PLACE].n)}.`:esc(lifePrompt())}</span></div>`}
 function barUpd(){const b=BATTLE;if(!b)return;$('bar').innerHTML=`<span><b>${Math.max(0,Math.ceil(b.t))}</b>s</span><span><b>${pctOf(b)}</b>% destroyed</span>`;
  const s=$('slam');if(s){const ok=b.hero&&b.hero.hp>0&&!b.slamUsed&&b.slamT<=0;s.disabled=!ok;s.textContent=b.slamUsed?'Slam used':!b.hero?'Slam':b.slamT>0?`Slam ${Math.ceil(b.slamT)}s`:'Slam!'}}
 const starRow=s=>`<span class="st">${'★'.repeat(s)}<i>${'★'.repeat(3-s)}</i></span>`;
@@ -58,19 +53,19 @@ function modal(){const m=$('modal');
  if(RESULT){const r=RESULT;m.innerHTML=`<div class="modal"><div class="glass res"><div class="k">${esc(r.e.name)}</div><h2>${r.stars===3?'Total victory':r.stars?'Victory':'Defeat'}</h2><div class="big">${[0,1,2].map(i=>i<r.stars?'<span>★</span>':'<span><i>★</i></span>').join('')}</div>
   <p class="muted">${r.pct}% destroyed${r.better?' · new best':''}</p><div class="ec-loot"><span>${CR}<b>+${fmt(r.loot)}</b> credits</span><span>${IN}<b>+${fmt(r.intel)}</b> Intel</span></div>${r.e.rival?`<p class="ec-sub">${r.dtr>=0?'+':''}${r.dtr} trophies · ${G.tr}🏆 · ${esc(leagueOf(G.tr).n)} league</p>`:''}${r.fw?'<p class="ec-sub">Includes the first-win-of-the-day bonus: +8 Intel.</p>':''}${r.rm<1?`<p class="ec-sub">This hideout is below your Manor, so it paid ${Math.round(r.rm*100)}%. Rivals at your level and harder story levels pay more.</p>`:''}${!r.stars?`<p class="ec-sub">Breachers on the barricades first, Bruisers to soak the turrets. ${esc(lifePrompt())}</p>`:''}
   <div class="row"><button class="btn" data-act="back">${raidsLeft()?'Next target':'Targets'}</button><button class="btn g" data-act="home">My block</button></div></div></div>`;return}
+ if(MODAL==='info'){m.innerHTML=`<div class="modal" data-act="close"><div class="glass sm ec-info">${BACK}${infoHtml(INFOK)}</div></div>`;return}
  if(MODAL==='raid'){const left=raidsLeft(),p=power(),fw=G.fw!==today();
-  m.innerHTML=`<div class="modal" data-act="close"><div class="glass"><div class="k">Story ${starsTot()}/${STORY_N*3}★ · ${G.tr}🏆 · crew power ${powPct(p)}%</div><h2>${left?`${left} crew${left===1?'':'s'} ready`:'No crews ready'}</h2>${crewCard(p)}<p class="ec-sub">${left?'Story stars pay once; rivals pay a little every time. Every raid uses one crew.':esc(lifePrompt())}${fw&&left?' First win today: +8 Intel.':''}</p>
+  m.innerHTML=`<div class="modal" data-act="close"><div class="glass">${BACK}<div class="k">Story ${starsTot()}/${STORY_N*3}★ · ${G.tr}🏆 · crew power ${powPct(p)}%</div><h2>${left?`${left} crew${left===1?'':'s'} ready`:'No crews ready'}</h2>${crewCard(p)}<p class="ec-sub">${left?'Story stars pay once; rivals pay a little every time. Every raid uses one crew.':esc(lifePrompt())}${fw&&left?' First win today: +8 Intel.':''}</p>
   <div class="ec-rtabs" role="tablist"><button data-rtab="story" aria-pressed="${RTAB==='story'}">Story</button><button data-rtab="rival" aria-pressed="${RTAB==='rival'}">Rivals</button></div>
-  ${RTAB==='rival'?rivalHtml(left):storyHtml(left)}<div class="row"><button class="btn g" data-act="close">Close</button></div></div></div>`;return}
+  ${RTAB==='rival'?rivalHtml(left):storyHtml(left)}</div></div>`;return}
  if(MODAL==='army'){const al=armL(),iv=intel();
-  m.innerHTML=`<div class="modal" data-act="close"><div class="glass"><div class="k">Armoury · level ${al} · crew ${armySize()} space</div><h2>Your raiders</h2><p class="ec-sub">Each Armoury level unlocks raiders and lets them train one level higher (up to ${TMAX}). Training costs Intel ${IN}: raid stars, the daily debrief and goals. You have <b>${fmt(iv)}</b>.</p>
-  <div class="ec-troops">${Object.keys(T).map(k=>{const t=T[k],lv=tLv(k),open=tOpen(k),s=tStat(k,lv),n2=lv<TMAX?tStat(k,lv+1):null,cost=lv<TMAX?t.up[lv-1]:null,capd=lv>=tCap();
-   const st=t.heal?`Health ${s.hp}${n2?` → ${n2.hp}`:''} · heals ${s.heal}/s${n2?` → ${n2.heal}`:''}`:`Health ${s.hp}${n2?` → ${n2.hp}`:''} · damage ${s.dmg}${n2?` → ${n2.dmg}`:''}`;
-   return `<div class="ec-tr${open?'':' ec-lock'}"><i style="background:${t.c}22;color:${t.c}">${TI[k]||'●'}</i><div><b>${t.n} <em class="ec-lv">${open?'Lv '+lv:'Armoury '+t.unlock}</em></b><small>${esc(t.role)} ${t.hero?'':t.sp+' space.'}</small><small>${st} · beaten by: ${esc(t.counter)}</small></div>${!open?`<button class="btn g" disabled>Armoury ${t.unlock}</button>`:cost==null?'<button class="btn" disabled>Max</button>':`<button class="btn" data-tup="${k}" ${capd||iv<cost?'disabled':''}>${capd?`Armoury ${lv+1}`:'Train'} · ${IN}${cost}</button>`}</div>`}).join('')}</div>
-  <div class="row"><button class="btn g" data-act="close">Close</button></div></div></div>`;return}
+  m.innerHTML=`<div class="modal" data-act="close"><div class="glass">${BACK}<div class="k">Armoury · level ${al} · crew ${armySize()} space</div><h2>Your raiders ${IBTN('army')}</h2><p class="ec-sub">Train with Intel: you have ${IN}<b>${fmt(iv)}</b></p>
+  <div class="ec-troops">${Object.keys(T).map(k=>{const t=T[k],lv=tLv(k),open=tOpen(k),s=tStat(k,lv),cost=lv<TMAX?t.up[lv-1]:null,capd=lv>=tCap();
+   return `<div class="ec-tr${open?'':' ec-lock'}">${picTag(k)}<div><b>${t.n} <em class="ec-lv">${open?'Lv '+lv:'Armoury '+t.unlock}</em></b><small>${t.heal?`Heals ${s.heal}/s`:`Health ${s.hp} · damage ${s.dmg}`}</small></div>${IBTN('t:'+k)}${!open?'':cost==null?'<button class="btn" disabled>Max</button>':`<button class="btn" data-tup="${k}" ${capd||iv<cost?'disabled':''}>${capd?`Armoury ${lv+1}`:'Train'} ${IN}${cost}</button>`}</div>`}).join('')}</div>
+  </div></div>`;return}
  if(MODAL==='power'){const p=power(),L=p.L,deb=debriefVal(),dd=G.deb===today();
   const row=(z,what,val)=>`<div><span><b>${esc(zoneSrc(z))}</b> · ${esc(what)}</span><em>${val}</em><small>${p.td[z]?'Done today ✓':'Not yet today'} · power level ${p.z[z]}/20</small></div>`;
-  m.innerHTML=`<div class="modal" data-act="close"><div class="glass"><div class="k">Crew power ${powPct(p)}% · readiness ${Math.round(p.ready*100)}%</div><h2>Real life is your army</h2>
+  m.innerHTML=`<div class="modal" data-act="close"><div class="glass">${BACK}<div class="k">Crew power ${powPct(p)}% · readiness ${Math.round(p.ready*100)}%</div><h2>Real life is your army</h2>
   <p class="ec-sub">${esc(lifePrompt())}</p>
   <div class="ec-pw">${row('forge','raider health and damage',`+${Math.min(15,p.z.forge)}% / +${Math.min(15,p.z.forge)}%${p.td.forge?' · +10% damage today':''}`)}${row('lab','healing and recovery',`+${p.heal}% healing${p.td.lab?' · +5% health today':''}`)}${row('dojo','cheaper building',`${p.disc}% off`)}${row('vault','raid loot',`+${Math.min(15,p.z.vault)+(p.td.vault?10:0)}% loot`)}${row('sanctum','raid time and the Warden\'s Slam',`+${Math.min(10,Math.floor(p.z.sanctum/2))}s · Slam ${p.slam?'starts charged':`in ${p.slamCd}s`}`)}
   <div><span><b>Streak</b> · ${L.streak} day${L.streak===1?'':'s'}</span><em>+${Math.min(20,L.streak*2)}% health · +${Math.min(20,L.streak*2)}% loot</em><small>2% a day, up to 10 days</small></div>
@@ -80,11 +75,12 @@ function modal(){const m=$('modal');
   <div class="row"><button class="btn" data-act="debrief" ${dd||!deb?'disabled':''}>${dd?'Debrief claimed today':deb?`Daily debrief · +${deb} ◆`:'Debrief: finish a directive first'}</button><button class="btn g" data-act="close">Close</button></div></div></div>`;return}
  if(MODAL==='goals'){const rk=rankOf(G.spent),m0=thL();
   const rows=MS.map(([id,n,f,v])=>{const done=!!G.ms[id],ok=!done&&f();return {id,n,v,done,ok}}).sort((a,b)=>(b.ok-a.ok)||(a.done-b.done));
-  m.innerHTML=`<div class="modal" data-act="close"><div class="glass"><div class="k">Rank · ${esc(rk.n)}</div><h2>Goals</h2>
-  <p class="ec-sub">${rk.next?`Invest ${fmt(rk.next[0]-G.spent)} more credits in your block to become <b>${esc(rk.next[1])}</b>.`:'Top rank. The city knows your name.'} ${m0<MAXM?`Manor ${m0+1} (${fmt(price(B.th.cost[m0]))} cr) unlocks: ${esc(manorUnlocks(m0).join(', '))}.`:''}</p>
+  m.innerHTML=`<div class="modal" data-act="close"><div class="glass">${BACK}<div class="k">Rank · ${esc(rk.n)}</div><h2>Goals</h2>
+  ${(r=>r?`<div class="ec-rec"><div><div class="k">Save for next</div><b>${esc(r.n)}</b><small>${esc(r.why)}</small><span class="ec-gbar"><i style="width:${Math.min(100,r.have/r.cost*100).toFixed(1)}%"></i></span><small>${CR}${fmt(Math.min(r.have,r.cost))}/${fmt(r.cost)}</small></div><button class="btn" data-act="goal">${r.have>=r.cost?'Build it':'Show me'}</button></div>`:'')(recommend())}
+  <p class="ec-sub">${rk.next?`${fmt(rk.next[0]-G.spent)} more credits invested to reach <b>${esc(rk.next[1])}</b>.`:'Top rank.'}${m0<MAXM?` Manor ${m0+1}: ${CR}${fmt(price(B.th.cost[m0]))} ${IBTN('manor')}`:''}</p>
   <div class="ec-ms">${rows.map(r=>`<div class="${r.done?'done':r.ok?'ok':''}"><span>${esc(r.n)}</span><b>${IN}${r.v}</b>${r.ok?`<button class="btn" data-claim="${r.id}">Claim</button>`:r.done?'<em>Done</em>':'<em>—</em>'}</div>`).join('')}</div>
-  <div class="row"><button class="btn g" data-act="close">Close</button></div></div></div>`;return}
- if(MODAL==='how'){const on=life().on;m.innerHTML=`<div class="modal" data-act="close"><div class="glass how"><div class="k">How Siege works</div><h2>The city runs on effort</h2><ul>
+  </div></div>`;return}
+ if(MODAL==='how'){const on=life().on;m.innerHTML=`<div class="modal" data-act="close"><div class="glass how">${BACK}<div class="k">How Siege works</div><h2>The city runs on effort</h2><ul>
   <li><b>Credits</b>: 1 for every ${XPC} XP you earn in real life, plus a little raid loot. A normal day (400 to 700 XP) buys something new every day or two. Skip real life and your block stops growing.</li>
   <li><b>Crews</b>: every raid uses a trained crew. Each directive you finish trains one instantly, plus 1 free crew a day, up to 4 (after your first week the free one needs a directive done). There are no timers: real life is the only speed-up. Crews don't carry over, so Siege never takes more than a few minutes a day.</li>
   <li><b>Intel</b> ◆: raid stars, your first win each day, the daily debrief (3 per directive done + your streak) and goals. Spend it in the Armoury to train raiders.</li>
