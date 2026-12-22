@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Money levels</title>
-<meta name="claude:search" content="A free money game plan for young Australian men, in Australian dollars: set your pay and payday, break spending into categories, and see which of six money levels you're on, from out of the red to empire, with one next move and a date. Import everything from a bank export or notes through Claude, log your shares, ETFs, crypto, super and cash in one portfolio, work out your freedom date, find spending leaks and track net worth monthly. Dark vault look in black and graphite with a signal yellow card and fold-out sections, like a private bank's command centre.">
+<meta name="claude:search" content="A free money game plan for young Australian men, in Australian dollars: set your pay and payday, break spending into categories, and see which of six money levels you're on, from out of the red to empire, with one next move and a date. Import everything from a bank export or notes through Claude, log your shares, ETFs, crypto, super and cash in one portfolio, see what your investments pay you each month, find spending leaks and track net worth monthly. Dark vault look in black and graphite with a signal yellow card and fold-out sections, like a private bank's command centre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
 <style>
@@ -98,6 +98,7 @@ svg{display:block;width:100%;overflow:visible}
 .big{font-size:clamp(34px,6vw,54px);display:block;line-height:1.05}
 .free{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,3.5vw,48px);align-items:start}
 @media(max-width:860px){.free{grid-template-columns:minmax(0,1fr)}}
+.ib{background:none;border:1px solid var(--line);color:var(--soft);border-radius:50%;width:22px;height:22px;font:800 12px/1 Georgia,serif;font-style:italic;margin-left:6px;padding:0;position:relative;vertical-align:middle;cursor:pointer}.ib::after{content:'';position:absolute;inset:-11px}.ib[aria-expanded=true]{border-color:var(--y);color:var(--y)}
 .age{font-size:clamp(72px,13vw,140px);line-height:.85;font-weight:900;font-stretch:115%;color:var(--y);letter-spacing:-.03em;display:block;margin:8px 0 6px}
 .lev{display:grid;gap:8px;margin-top:16px}
 .lev div{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
@@ -141,6 +142,7 @@ body.tabbed details.sec.on .chev{display:none}
 <h1>Your money, run like an empire.</h1>
 <p class="muted" style="margin-top:10px;max-width:62ch">Six levels from out of the red to empire. Put in your numbers, see where you stand, and get the one move that takes you up.</p>
 <div class="strip" id="strip"></div>
+<p class="small muted" id="nw-info" hidden style="margin-top:8px"></p>
 <div class="hero" id="level">
 <div class="ladder" id="ladder"></div>
 <div class="panel">
@@ -151,13 +153,14 @@ body.tabbed details.sec.on .chev{display:none}
 <div id="p-day-w"><label for="p-day">Day of the month</label><input id="p-day" type="number" inputmode="numeric" min="1" max="31"></div>
 <div id="p-anc-w" hidden><label for="p-anc">Last payday</label><input id="p-anc" type="date"></div>
 <div id="p-none" hidden></div>
-<div><label for="l-pay" id="l-pay-l">Take-home pay a month</label><input id="l-pay" type="number" inputmode="decimal"></div>
-<div><label for="l-sav">Cash savings now</label><input id="l-sav" type="number" inputmode="decimal"></div>
+<div><label for="l-pay" id="l-pay-l">Take-home pay a month</label><input id="l-pay" type="number" inputmode="decimal" placeholder="e.g. 2150"></div>
+<div><label for="l-sav">Cash savings now</label><input id="l-sav" type="number" inputmode="decimal" placeholder="e.g. 3000"></div>
 <div class="spend"><span><span class="small muted" style="font-weight:700">Monthly spending</span><br><b id="sp-tot"></b> <span class="small muted" id="sp-split"></span></span><a href="#spending">Edit categories</a></div>
-<div><label for="l-debt">Bad debt owed (cards, BNPL, loans)</label><input id="l-debt" type="number" inputmode="decimal"></div>
-<div><label for="l-apr">Its interest rate (APR %)</label><input id="l-apr" type="number" inputmode="decimal"></div>
-<div><label for="l-dpay">Paying off debt a month</label><input id="l-dpay" type="number" inputmode="decimal"></div>
-<div><label for="l-inv">Investing a month</label><input id="l-inv" type="number" inputmode="decimal"></div>
+<div class="dq" style="grid-column:1/-1"><label>Any credit cards, Afterpay or loans to pay off?</label><div class="dqb" id="dq" role="group" style="display:flex;gap:8px;margin-top:6px"><button type="button" class="btn g" data-dq="no">No debt</button><button type="button" class="btn g" data-dq="yes">Yes</button></div></div>
+<div class="dbt"><label for="l-debt">Debt owed (cards, BNPL, loans)</label><input id="l-debt" type="number" inputmode="decimal" placeholder="e.g. 2500"></div>
+<div class="dbt"><label for="l-apr">Its interest rate (APR %)</label><input id="l-apr" type="number" inputmode="decimal" placeholder="e.g. 20"></div>
+<div class="dbt"><label for="l-dpay">Paying off a month</label><input id="l-dpay" type="number" inputmode="decimal" placeholder="e.g. 150"></div>
+<div><label for="l-inv">Investing a month</label><input id="l-inv" type="number" inputmode="decimal" placeholder="0 if none yet"></div>
 <div class="w"><label for="l-match">Super</label><select id="l-match"><option value="no">Haven't checked my super lately</option><option value="yes">Checked: one low-fee fund, employer paying in</option><option value="na">No super yet (not employed)</option></select></div>
 </div>
 <div class="bar" id="flow" role="img" style="margin-top:18px"></div>
@@ -193,7 +196,6 @@ body.tabbed details.sec.on .chev{display:none}
   ],
   "investing_monthly": 200,
   "super_status": "not_checked",
-  "age": 24,
   "holdings": [
     { "name": "Global shares ETF", "type": "etf", "units": 20, "price": 120, "paid": 2100 },
     { "name": "Bitcoin", "type": "crypto", "units": 0.004, "price": 140000, "paid": 500 },
@@ -215,7 +217,7 @@ Rules:
 8. debts: high-interest debt only: credit cards, Afterpay and other buy now pay later, personal and car loans. Leave out HECS-HELP and home loans. "apr" is the yearly interest rate in percent (0 for interest-free BNPL).
 9. investing_monthly: how much I invest each month outside super.
 10. super_status: "checked" (one low-fee fund, employer paying in), "not_checked", or "none" (no super yet).
-11. holdings: what I own now. "type" is one of "etf", "shares", "crypto", "super", "cash", "property" or "other". For etf, shares and crypto give "units" and "price" (A$ per unit). For the others give "value". "paid" is the total I put in, if known.
+11. holdings: what I own now, apart from cash (cash goes in "savings" only, so it isn't counted twice). "type" is one of "etf", "shares", "crypto", "super", "property" or "other". For etf, shares and crypto give "units" and "price" (A$ per unit). For the others give "value". "paid" is the total I put in, if known.
 12. checkins: optional month-end snapshots, "month" as YYYY-MM, with "cash", "investments" (including super), "debt" and "side_income".
 13. Privacy: never include account numbers, BSBs, card numbers, member or reference numbers, names of people or businesses I paid, addresses or individual transactions. Only category totals, balances and the names of holdings.
 14. If you don't know my take-home pay and how often I'm paid, ask me before answering. For anything else, make a sensible estimate and round to whole dollars.
@@ -251,7 +253,7 @@ My information:
 </details>
 
 <details class="sec" data-pane id="portfolio">
-<summary><div><h2>Portfolio</h2><p class="small muted">Shares, ETFs, crypto, super and cash in one place</p></div><span class="sf" id="s-port"></span><span class="chev" aria-hidden="true">+</span></summary>
+<summary><div><h2>Portfolio</h2><p class="small muted">Shares, ETFs, crypto and super, plus your cash savings</p></div><span class="sf" id="s-port"></span><span class="chev" aria-hidden="true">+</span></summary>
 <div class="sb">
 <div class="figs" id="p-figs"></div>
 <div class="bar" id="p-bar" role="img" style="margin-top:16px;height:18px"></div>
@@ -282,22 +284,24 @@ My information:
 </details>
 
 <details class="sec" data-pane id="freedom">
-<summary><div><h2>Your freedom date</h2><p class="small muted">When your investments could pay for your life</p></div><span class="sf" id="s-free"></span><span class="chev" aria-hidden="true">+</span></summary>
+<summary><div><h2>Money that pays you</h2><p class="small muted">What your investments and side income bring in each month</p></div><span class="sf" id="s-free"></span><span class="chev" aria-hidden="true">+</span></summary>
 <div class="sb free">
 <div>
-<p class="small muted">The day work becomes optional. Uses your spending and investing from above.</p>
+<p class="small muted">No retirement age here. The game is income your money makes, climbing every month until it covers your life. Uses your portfolio, spending and investing from above.</p>
 <div class="f3" style="margin-top:14px">
-<div><label for="f-age">Your age</label><input id="f-age" type="number" inputmode="numeric"></div>
-<div><label for="f-now">Invested already (A$)</label><input id="f-now" type="number" inputmode="decimal"></div>
+<div><label for="f-now">Invested outside super (A$)</label><input id="f-now" type="number" inputmode="decimal"></div>
+<div><label for="f-tgt">Target it pays you a month (A$)</label><input id="f-tgt" type="number" inputmode="decimal"></div>
 <div><label for="f-r">Yearly growth after inflation</label><select id="f-r"><option value="0.03">3% cautious</option><option value="0.05" selected>5% about average</option><option value="0.07">7% optimistic</option></select></div>
 </div>
 <button class="ghost" id="f-use" style="margin-top:10px"></button>
+<h3 style="margin-top:20px">In 10 years, what it pays you a month</h3>
 <div class="lev" id="f-lev"></div>
 </div>
 <div class="panel" style="background:var(--bg)">
 <div id="f-out"></div>
-<svg id="fchart" height="210" role="img" aria-label="Investments growing towards your freedom number"></svg>
-<div class="legend"><span style="--k:var(--y)">Your investments</span><span style="--k:var(--soft)">Freedom number</span></div>
+<svg id="fchart" height="210" role="img" aria-label="What your investments could pay you each month, growing towards your target"></svg>
+<div class="legend"><span style="--k:var(--y)">What your money pays you a month</span><span style="--k:var(--soft)">Your target</span></div>
+<p class="small muted" style="margin-top:10px">Estimate only. Uses the 4% rule: take out about 4% of what's invested each year (a third of a cent on the dollar each month). Growth is after inflation, so figures are in today's dollars. Super isn't counted: it's locked until preservation age.</p>
 </div>
 </div>
 </details>
@@ -329,10 +333,10 @@ My information:
 <div>
 <div class="fg" style="margin-top:0">
 <div><label for="c-mon">Month</label><input id="c-mon" type="month"></div>
-<div style="align-self:end"><button class="ghost" id="c-fill" style="width:100%">Fill from portfolio</button></div>
+<div style="align-self:end"><button class="ghost" id="c-fill" style="width:100%">Fill from my numbers</button></div>
 <div><label for="c-sav">Cash savings (A$)</label><input id="c-sav" type="number" inputmode="decimal"></div>
 <div><label for="c-inv">Investments and super (A$)</label><input id="c-inv" type="number" inputmode="decimal"></div>
-<div><label for="c-debt">Debt owed (A$)</label><input id="c-debt" type="number" inputmode="decimal"></div>
+<div id="c-debt-w"><label for="c-debt">Debt owed (A$)</label><input id="c-debt" type="number" inputmode="decimal"></div>
 <div><label for="c-side">Side income this month (A$)</label><input id="c-side" type="number" inputmode="decimal"></div>
 <div class="w"><button class="btn" id="c-add" style="width:100%">Save check-in</button></div>
 </div>
@@ -354,8 +358,8 @@ My information:
 <h3>What your time is worth</h3>
 <p class="small muted" style="margin-top:6px">Counts the commute too. Price everything you buy in hours of your life.</p>
 <div class="f3" style="margin-top:12px">
-<div><label for="e-hrs">Hours worked a week</label><input id="e-hrs" type="number" inputmode="decimal" value="38"></div>
-<div><label for="e-com">Commute hours a week</label><input id="e-com" type="number" inputmode="decimal" value="5"></div>
+<div><label for="e-hrs">Hours worked a week</label><input id="e-hrs" type="number" inputmode="decimal" placeholder="e.g. 38"></div>
+<div><label for="e-com">Commute hours a week</label><input id="e-com" type="number" inputmode="decimal" placeholder="e.g. 5"></div>
 <div><label for="e-buy">Something you want (A$)</label><input id="e-buy" type="number" inputmode="decimal" value="120"></div>
 </div>
 <div class="out" id="e-out"></div>
@@ -374,7 +378,7 @@ My information:
 </details>
 
 </div></section>
-<footer class="wrap small muted">For education only, not financial advice. The levels are a general order many people follow, the portfolio assessment is general observation, and the freedom date uses a common rule of thumb (about 25 times your yearly spending); none of it is a plan for your situation. Investments, especially crypto, can go down as well as up. Tax, super and HECS-HELP rules change, so check the ATO for current figures. Your entries are saved in this browser only.</footer>
+<footer class="wrap small muted">For education only, not financial advice. The levels are a general order many people follow, the portfolio assessment is general observation, and what your investments pay you is an estimate using the 4% rule of thumb; none of it is a plan for your situation. Investments, especially crypto, can go down as well as up. Tax, super and HECS-HELP rules change, so check the ATO for current figures. Your entries are saved in this browser only.</footer>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -394,11 +398,12 @@ const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 // saved state (ml.lvl from earlier versions stored monthly ess/fun; turned into two categories)
 const S0=load('ml.lvl'),K0=load('ml.cat');
 let sample=!S0&&!K0;
-const S=S0||{pay:2150,sav:800,debt:2500,apr:20,dpay:100,inv:0,match:'no'};
-let K=K0||(S0?[{id:1,n:'Essentials',a:S0.ess||0,e:1},{id:2,n:'Everything else',a:S0.fun||0,e:0}]:[['Rent',1300,1],['Bills and utilities',180,1],['Groceries',450,1],['Transport (fuel, rego, public transport)',250,1],['Phone and internet',80,1],['Gym',70,0],['Eating out and takeaway',300,0],['Going out',250,0],['Subscriptions',60,0],['Clothes and shopping',180,0],['Other',100,0]].map((c,i)=>({id:i+1,n:c[0],a:c[1],e:c[2]})));
+// a new player starts empty: no sample numbers, just suggested category names at A$0 and grey placeholders
+const S=S0||{};
+let K=K0||(S0?[{id:1,n:'Essentials',a:S0.ess||0,e:1},{id:2,n:'Everything else',a:S0.fun||0,e:0}]:[['Rent',1],['Bills and utilities',1],['Groceries',1],['Transport (fuel, rego, public transport)',1],['Phone and internet',1],['Gym',0],['Eating out and takeaway',0],['Going out',0],['Subscriptions',0],['Clothes and shopping',0],['Other',0]].map((c,i)=>({id:i+1,n:c[0],a:0,e:c[1]})));
 const PAY=load('ml.pay')||{f:'2w',d:15,a:''};
 const LF=['pay','sav','debt','apr','dpay','inv'];
-LF.forEach(k=>$('l-'+k).value=S[k]??0);$('l-match').value=S.match||'no';
+LF.forEach(k=>$('l-'+k).value=S0?(S[k]??0):'');$('l-match').value=S.match||'no';
 $('p-freq').value=PAY.f;$('p-day').value=PAY.d;$('p-anc').value=PAY.a||ymd(today());
 const mark=()=>{sample=false};
 const saveNums=()=>{if(sample)return;const o={match:$('l-match').value};LF.forEach(k=>o[k]=num('l-'+k));save('ml.lvl',o);save('ml.cat',K);save('ml.pay',{f:$('p-freq').value,d:num('p-day'),a:$('p-anc').value})};
@@ -421,7 +426,7 @@ const LV=[['Out of the red','Spend less than you earn'],['Cushioned','A$2,000 so
 const V=()=>({pay:payM(),ess:K.filter(c=>c.e).reduce((t,c)=>t+(+c.a||0),0),fun:K.filter(c=>!c.e).reduce((t,c)=>t+(+c.a||0),0),sav:num('l-sav'),debt:num('l-debt'),apr:num('l-apr'),dpay:num('l-dpay'),inv:num('l-inv'),match:$('l-match').value});
 function plan(v,extra=0){
  const free=v.pay-v.ess-v.fun-v.dpay-v.inv+extra,safe=Math.max(2000,v.ess*3);
- if(!v.pay||free<0)return{lv:0,free,m:Infinity,fig:v.pay?gbp(-free)+' a month':'Add your pay',line:v.pay?`You're spending ${gbp(-free)} more than you take home each month. Trim your wants first.`:'Put in your take-home pay to see your level.',tip:'Open Where your money goes and Find your leaks to close the gap.'};
+ if(!v.pay||free<0)return{lv:0,free,m:Infinity,fig:v.pay?gbp(-free)+' a month':'Add your pay',line:v.pay?`You're spending ${gbp(-free)} more than you take home each month. Trim your wants first.`:'Put in your take-home pay to see your level.',tip:v.pay?'Open Spending and Find your leaks to close the gap.':'Pay, savings and spending are all it needs. Rough is fine.'};
  if(v.sav<2000){const g=2000-v.sav,m=free>0?Math.ceil(g/free):Infinity;return{lv:1,free,m,fig:gbp(g)+' to go',line:free>0?`Put your spare ${gbp(free)} a month aside and you're there in ${mos(m)}, around ${when(m)}.`:'You have nothing spare each month yet. Free up some money first.',tip:'Keep it in a high-interest savings account, separate from your everyday account.'}}
  if(v.debt>0){const P=v.dpay+Math.max(0,free),a=payoff(v.debt,v.apr,P),b=payoff(v.debt,v.apr,v.dpay);
   return{lv:2,free,m:a.m,fig:gbp(v.debt)+' to clear',line:a.m<Infinity?`Throw your ${gbp(v.dpay)} payment plus your spare ${gbp(Math.max(0,free))} at it and it's gone in ${mos(a.m)}, around ${when(a.m)}.`:'At this payment the interest grows faster than you pay it off. Pay in more each month.',tip:a.m<Infinity?(b.m<Infinity?`Paying only ${gbp(v.dpay)} a month would take ${mos(b.m)} and cost ${gbp(b.int-a.int)} more in interest.`:`Paying only ${gbp(v.dpay)} a month would never clear it.`)+' If you have several debts, the highest rate goes first.':'Look at a 0% balance transfer card or call the lender about a plan.'}}
@@ -436,7 +441,7 @@ function levels(){
  $('l-pay-l').textContent=f==='m'||f==='lwd'?'Take-home pay a month':'Take-home each payday';
  v=V();cur=plan(v);
  if(!sample){clearTimeout(window.__lvT);const L=cur.lv;window.__lvT=setTimeout(()=>{try{localStorage.setItem('hub.money.lv',String(L))}catch(e){}},1500)}
- $('l-samp').textContent=sample?'Sample numbers shown. Replace them with yours; they save in this browser.':'';
+ $('l-samp').textContent=sample?'Start with your take-home pay. Everything saves in this browser.':'';
  $('sp-tot').textContent=gbp(v.ess+v.fun);$('sp-split').textContent=`needs ${gbp(v.ess)} · wants ${gbp(v.fun)}`;
  $('ladder').innerHTML=LV.map((l,i)=>[l,i]).reverse().filter(([l,i])=>i>=cur.lv).map(([l,i])=>i===cur.lv?`<div class="rung now"><span class="n">${i+1}</span><div><span class="small" style="font-weight:800">You're on level ${i+1} of 6</span><br><b style="font-size:24px;font-stretch:115%">${l[0]}</b></div><div class="nm"><span class="small" style="font-weight:800">Your next move</span><span class="fig">${esc(cur.fig)}</span><p>${esc(cur.line)}</p><p class="small muted" style="margin-top:8px">${esc(cur.tip)}</p></div></div>`:`<div class="rung${i<cur.lv?' done':''}"><span class="n">${i<cur.lv?'✓':i+1}</span><div><b>${l[0]}</b><br><span class="small muted">${l[1]}</span></div>${i<cur.lv?'<span class="tag">Done</span>':''}</div>`).join('')+(cur.lv>0?`<p class="small muted" style="margin:10px 4px 0">✓ Already behind you: ${LV.slice(0,cur.lv).map(l=>l[0]).join(' · ')}</p>`:'');
  const seg=[['Needs',v.ess,'#6b7482'],['Wants',v.fun,'#c98bff'],['Debt',v.dpay,'var(--r)'],['Investing',v.inv,'var(--bl)'],[cur.free<0?'Overspent':'Spare',Math.abs(cur.free),cur.free<0?'repeating-linear-gradient(45deg,var(--r) 0 5px,transparent 5px 10px)':'var(--g)']].filter(s=>s[1]>0);
@@ -462,6 +467,10 @@ $('k-add').addEventListener('click',()=>{const id=kid++;K.push({id,n:'New catego
 let lastF=$('p-freq').value;
 $('p-freq').addEventListener('change',()=>{const f=$('p-freq').value,x=num('l-pay')*FAC[lastF]/FAC[f];if(x)$('l-pay').value=Math.round(x);lastF=f;mark();refresh()});
 const soon=()=>{clearTimeout(window.__rT);window.__rT=setTimeout(refresh,800)};
+// debt boxes only show if you have debt
+const dqSet=(yes,save)=>{document.querySelectorAll('.dbt').forEach(e=>e.hidden=!yes);document.querySelectorAll('[data-dq]').forEach(b=>{const on=(b.dataset.dq==='yes')===yes;b.setAttribute('aria-pressed',on);b.style.borderColor=on?'var(--acc, #d6b56d)':'';b.style.fontWeight=on?'800':''});if(!yes&&save){['l-debt','l-apr','l-dpay'].forEach(i=>$(i).value=0)}};
+if(S0)dqSet(num('l-debt')>0||num('l-dpay')>0,false);else document.querySelectorAll('.dbt').forEach(e=>e.hidden=true); // new players pick No debt or Yes themselves
+$('dq').addEventListener('click',e=>{const b=e.target.closest('[data-dq]');if(!b)return;const yes=b.dataset.dq==='yes';dqSet(yes,true);mark();clearTimeout(window.__rT);refresh();if(yes)$('l-debt').focus()});
 $('lv-form').addEventListener('input',()=>{mark();soon()});$('lv-form').addEventListener('change',()=>{mark();clearTimeout(window.__rT);refresh()});
 
 // portfolio
@@ -469,24 +478,34 @@ const TY=[['fund','ETFs and funds','#5b95ff',1],['stock','Shares','#8fd3ff',1],[
 const ty=k=>TY.find(t=>t[0]===k)||TY[6];
 const COINS={bitcoin:['Bitcoin','BTC'],ethereum:['Ethereum','ETH'],solana:['Solana','SOL'],ripple:['XRP','XRP'],cardano:['Cardano','ADA'],dogecoin:['Dogecoin','DOGE'],binancecoin:['BNB','BNB'],litecoin:['Litecoin','LTC']};
 const cgFor=n=>{const s=n.trim().toLowerCase();for(const k in COINS){const c=COINS[k];if(s===c[0].toLowerCase()||s===c[1].toLowerCase()||s===k)return k}return null};
-$('a-t').innerHTML=TY.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('');
+$('a-t').innerHTML=TY.filter(t=>t[0]!=='cash').map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('');
 $('coins').innerHTML=Object.values(COINS).map(c=>`<option value="${c[0]}">`).join('');
 let P=load('ml.port');
-if(!P)P={sample:1,ts:0,h:[{id:1,n:'Global shares ETF',t:'fund',q:20,p:120,c:2100},{id:2,n:'Tech shares',t:'stock',q:6,p:150,c:950},{id:3,n:'Bitcoin',t:'crypto',q:.004,p:140000,c:500,cg:'bitcoin'},{id:4,n:'Ethereum',t:'crypto',q:.1,p:4500,c:520,cg:'ethereum'},{id:5,n:'Super fund',t:'pension',q:1,p:9000,c:null},{id:6,n:'High-interest savings',t:'cash',q:1,p:800,c:null}]};
-let hid=Math.max(0,...P.h.map(h=>h.id))+1;
+if(!P||P.sample||!Array.isArray(P.h))P={ts:0,h:[]}; // old sample holdings are dropped; real ones are never marked sample
 const hv=h=>ty(h.t)[3]?(+h.q||0)*(+h.p||0):(+h.p||0);
 const savePort=()=>save('ml.port',P);
-const pSum=()=>{const by={};let T=0;P.h.forEach(h=>{const x=hv(h);by[h.t]=(by[h.t]||0)+x;T+=x});return{by,T,inv:T-(by.cash||0)}};
+// one source of truth for cash: "Cash savings now" (#l-sav). Old cash holdings fold into it once so cash never counts twice.
+let cashNote='';
+{const ch=P.h.filter(h=>h.t==='cash');if(ch.length){const c=Math.round(ch.reduce((t,h)=>t+hv(h),0));P.h=P.h.filter(h=>h.t!=='cash');
+ if(!P.sample){if(!num('l-sav')&&c){$('l-sav').value=c;sample=false;cashNote=`Your cash holding (${gbp(c)}) is now your Cash savings figure, so it counts once.`}else if(c&&c!==Math.round(num('l-sav')))cashNote=`Cash now lives in one place: Cash savings (${gbp(num('l-sav'))}). Your old cash holding of ${gbp(c)} was taken out of the portfolio so cash isn't counted twice. If that was extra money, add it to Cash savings.`;savePort()}}}
+let hid=Math.max(0,...P.h.map(h=>h.id))+1;
+// real holdings count in net worth; sample holdings only count while the whole Vault is still the sample
+const pReal=()=>!P.sample||sample;
+const pSum=()=>{const by={};let T=0;P.h.forEach(h=>{const x=hv(h);by[h.t]=(by[h.t]||0)+x;T+=x});const cash=num('l-sav');by.cash=cash;return{by,T:T+cash,inv:T}};
+const NW=()=>{const {by,inv}=pSum(),i=pReal()?inv:0,c=num('l-sav'),d=num('l-debt');return{c,i,d,n:c+i-d,prop:pReal()&&by.property>0,sup:pReal()&&by.pension>0}};
+const accInv=()=>{if(!pReal())return 0;const {by}=pSum();return(by.fund||0)+(by.stock||0)+(by.crypto||0)+(by.other||0)};
 const gainTxt=h=>{const c=+h.c;if(!c)return'';const g=hv(h)-c;return`<span class="${g<0?'rd':'gn'}">${g<0?'':'+'}${gbp(g)} (${g<0?'':'+'}${Math.round(g/c*100)}%)</span>`};
 const priceFmt=p=>p>=100?Math.round(p*100)/100:+(+p).toPrecision(4);
 function portList(){
- $('p-samp').textContent=P.sample?'Sample holdings shown. They clear when you add your first one.':'';
- $('p-list').innerHTML=P.h.map(h=>{const u=ty(h.t)[3];return`<div class="hold" data-id="${h.id}"><div><b>${esc(h.n)}</b><br><span class="small muted"><span class="dot" style="--k:${ty(h.t)[2]}"></span>${ty(h.t)[1]}</span> <span class="small" id="hg-${h.id}">${gainTxt(h)}</span></div><b class="hv" id="hv-${h.id}">${gbp(hv(h))}</b><button class="x" data-del aria-label="Remove ${esc(h.n)}">×</button><div class="hin">${u?`<label>Units<input id="pq-${h.id}" data-k="q" type="number" inputmode="decimal" value="${+h.q}"></label><label>Price (A$)<input id="pp-${h.id}" data-k="p" type="number" inputmode="decimal" value="${priceFmt(h.p)}"></label>`:`<label>Value (A$)<input id="pp-${h.id}" data-k="p" type="number" inputmode="decimal" value="${+h.p}"></label>`}<label>Paid in (A$)<input id="pc-${h.id}" data-k="c" type="number" inputmode="decimal" value="${h.c??''}"></label></div></div>`}).join('')||'<p class="muted small" style="padding:10px 0">Nothing logged yet. Add what you own below.</p>';
+ $('p-samp').textContent=(P.sample?(sample?'Sample holdings shown. They clear when you add your first one.':'Sample holdings shown. They don\'t count in your net worth, and clear when you add your first one.'):'')+(cashNote?(P.sample?' ':'')+cashNote:'');
+ const sv=Math.round(num('l-sav'));
+ $('p-list').innerHTML=`<div class="hold" data-cash><div><b>Cash savings</b><br><span class="small muted"><span class="dot" style="--k:#ffd84a"></span>Same figure as Cash savings now</span></div><b class="hv" id="hv-cash">${gbp(sv)}</b><span class="x" aria-hidden="true"></span><div class="hin"><label>Value (A$)<input id="p-cash" type="number" inputmode="decimal" value="${sv}"></label></div></div>`+(P.h.map(h=>{const u=ty(h.t)[3];return`<div class="hold" data-id="${h.id}"><div><b>${esc(h.n)}</b><br><span class="small muted"><span class="dot" style="--k:${ty(h.t)[2]}"></span>${ty(h.t)[1]}</span> <span class="small" id="hg-${h.id}">${gainTxt(h)}</span></div><b class="hv" id="hv-${h.id}">${gbp(hv(h))}</b><button class="x" data-del aria-label="Remove ${esc(h.n)}">×</button><div class="hin">${u?`<label>Units<input id="pq-${h.id}" data-k="q" type="number" inputmode="decimal" value="${+h.q}"></label><label>Price (A$)<input id="pp-${h.id}" data-k="p" type="number" inputmode="decimal" value="${priceFmt(h.p)}"></label>`:`<label>Value (A$)<input id="pp-${h.id}" data-k="p" type="number" inputmode="decimal" value="${+h.p}"></label>`}<label>Paid in (A$)<input id="pc-${h.id}" data-k="c" type="number" inputmode="decimal" value="${h.c??''}"></label></div></div>`}).join('')||'<p class="muted small" style="padding:10px 0">No investments logged yet. Add what you own below.</p>');
 }
 function portSum(){
  $('p-live').textContent=P.ts?'Prices updated '+new Date(P.ts).toLocaleDateString('en-AU',{day:'numeric',month:'short'}):'Prices as you entered them';
  const {by,T,inv}=pSum(),paid=P.h.reduce((t,h)=>t+(+h.c||0),0),paidV=P.h.reduce((t,h)=>t+(+h.c?hv(h):0),0),g=paidV-paid;
- $('p-figs').innerHTML=[[gbp(T),'total value','hi'],[gbp(inv),'invested (not cash)'],[paid?`<span class="${g<0?'rd':'gn'}">${g<0?'':'+'}${gbp(g)}</span>`:'–',paid?`gain on ${gbp(paid)} paid in`:'add what you paid to see gains']].map(x=>`<div class="${x[2]||''}"><b>${x[0]}</b><span class="small muted">${x[1]}</span></div>`).join('');
+ const pc0=$('p-cash');if(pc0&&document.activeElement!==pc0)pc0.value=Math.round(num('l-sav'));if($('hv-cash'))$('hv-cash').textContent=gbp(num('l-sav'));
+ $('p-figs').innerHTML=[[gbp(T),'cash plus investments','hi'],[gbp(inv),'invested (incl. super)'],[paid?`<span class="${g<0?'rd':'gn'}">${g<0?'':'+'}${gbp(g)}</span>`:'–',paid?`gain on ${gbp(paid)} paid in`:'add what you paid to see gains']].map(x=>`<div class="${x[2]||''}"><b>${x[0]}</b><span class="small muted">${x[1]}</span></div>`).join('');
  const seg=TY.filter(t=>by[t[0]]>0);
  $('p-bar').innerHTML=seg.map(t=>`<i style="width:${by[t[0]]/(T||1)*100}%;background:${t[2]}"></i>`).join('');
  $('p-bar').setAttribute('aria-label','Portfolio by type: '+seg.map(t=>t[1]+' '+gbp(by[t[0]])).join(', '));
@@ -495,54 +514,67 @@ function portSum(){
  if(!T)A.push(['var(--soft)','Add what you own to see where your money sits.']);
  else{
   const pc=k=>Math.round((by[k]||0)/T*100),cash=by.cash||0,mo=v.ess?cash/v.ess:0;
-  A.push(cash?[mo>=3?'var(--g)':'var(--y)',`Cash covers about ${mo.toFixed(1)} months of your essentials. ${mo>=3?'That\'s a solid safety net.':'Three months is the usual safety net before taking on more risk.'}`]:['var(--y)','No cash logged. A cash safety net comes before investing for most people.']);
+  A.push(cash?[mo>=3?'var(--g)':'var(--y)',`Cash covers about ${mo.toFixed(1)} months of your essentials. ${mo>=3?'That\'s a solid safety net.':'Three months is the usual safety net before taking on more risk.'}`]:['var(--y)','No cash savings yet. A cash safety net comes before investing for most people.']);
   const gr=pc('fund')+pc('stock')+pc('pension');if(gr)A.push(['var(--g)',`${gr}% is in ETFs, shares and super, the assets that have grown most over the long run (history isn't a promise).`]);
   if(by.crypto)A.push([pc('crypto')>20?'var(--r)':'var(--y)',`${pc('crypto')}% is in crypto, which can rise or fall by half in a year. ${pc('crypto')>20?'That\'s a big slice of your wealth riding on it; many people keep high-risk assets small.':'A small high-risk slice.'}`]);
   const big=P.h.filter(h=>!['cash','pension','fund'].includes(h.t)).sort((a,b)=>hv(b)-hv(a))[0];
   if(big&&hv(big)/T>.4)A.push(['var(--r)',`${Math.round(hv(big)/T*100)}% is in one holding, ${big.n}. If that one goes wrong, most of your wealth goes with it. Funds spread that risk.`]);
-  if(!by.pension)A.push(['var(--soft)','No super logged. Add your balance from your fund\'s app or myGov: for many people it\'s their biggest pot.']);
+  if(!by.pension&&v.match!=='na')A.push(['var(--soft)','No super logged. Add your balance from your fund\'s app or myGov: for many people it\'s their biggest pot.']);
  }
  $('p-as').innerHTML=A.map(a=>`<div style="--k:${a[0]}"><span>${esc(a[1])}</span></div>`).join('');
 }
-$('p-list').addEventListener('input',e=>{const r=e.target.closest('.hold'),h=r&&P.h.find(x=>x.id==r.dataset.id),k=e.target.dataset.k;if(!h||!k)return;const val=e.target.value;h[k]=k==='c'?(val===''?null:Math.max(0,+val||0)):Math.max(0,+val||0);if(P.sample){P.sample=0;$('p-samp').textContent=''}if(k!=='c')P.ts=Date.now();savePort();$('hv-'+h.id).textContent=gbp(hv(h));$('hg-'+h.id).innerHTML=gainTxt(h);refresh()});
+$('p-list').addEventListener('input',e=>{if(e.target.id==='p-cash'){$('l-sav').value=e.target.value;$('hv-cash').textContent=gbp(num('l-sav'));mark();soon();return}
+ const r=e.target.closest('.hold'),h=r&&P.h.find(x=>x.id==r.dataset.id),k=e.target.dataset.k;if(!h||!k)return;const val=e.target.value;h[k]=k==='c'?(val===''?null:Math.max(0,+val||0)):Math.max(0,+val||0);if(P.sample){P.sample=0;$('p-samp').textContent=''}if(k!=='c')P.ts=Date.now();$('hv-'+h.id).textContent=gbp(hv(h));$('hg-'+h.id).innerHTML=gainTxt(h);soon()});
 $('p-list').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const id=e.target.closest('.hold').dataset.id;P.h=P.h.filter(x=>x.id!=id);P.sample=0;savePort();portList();refresh()});
 const addForm=()=>{const t=$('a-t').value,u=ty(t)[3];$('a-q-w').hidden=!u;$('a-p-l').textContent=u?'Price per unit (A$)':'Value now (A$)';$('a-n').placeholder={fund:'e.g. Global shares ETF',stock:'e.g. Company name',crypto:'e.g. Bitcoin',pension:'e.g. Super fund',cash:'e.g. High-interest savings',property:'e.g. Home equity',other:'e.g. Watch'}[t]};
 $('a-t').addEventListener('change',addForm);addForm();
 $('a-add').addEventListener('click',()=>{const t=$('a-t').value,n=$('a-n').value.trim(),u=ty(t)[3],q=u?num('a-q'):1,p=num('a-p');if(!n||!p||(u&&!q))return;if(P.sample)P={ts:0,h:[]};P.h.push({id:hid++,n,t,q,p,c:$('a-c').value===''?null:num('a-c'),cg:t==='crypto'?cgFor(n):null});['a-n','a-q','a-p','a-c'].forEach(i=>$(i).value='');savePort();portList();refresh()});
 
-// freedom
+// money that pays you (4% rule estimate, no retirement age)
 const F=load('ml.free')||{};
+if(F.v!==2)delete F.now; // older versions copied a fixed figure (with super) in here: follow the portfolio instead
 let fdraw=()=>{},fres={};
+const INC=.04/12; // monthly income per dollar invested under the 4% rule
+const grow=(b,mo,r,n)=>{const i=r/12;for(let k=0;k<n;k++)b=b*(1+i)+mo;return b};
 function fsim(start,mo,r,target){let b=start,m=0;const i=r/12;while(b<target&&m<720){b=b*(1+i)+mo;m++}return b>=target?m:Infinity}
+const sideNow=()=>{if(C.sample)return 0;const e=sorted(),l=e[e.length-1];return l?+l.side||0:0};
 function freedom(){
- const age=+$('f-age').value||0,now=num('f-now'),r=+$('f-r').value;
- save('ml.free',{age:$('f-age').value,now:$('f-now').value,r:$('f-r').value});
- const pi=pSum().inv;$('f-use').textContent=`Use my portfolio (${gbp(pi)} invested)`;$('f-use').hidden=!pi||Math.round(pi)===Math.round(now);
- const spend=(v.ess+v.fun)*12,target=spend*25,useSpare=!v.inv,mo=v.inv||Math.max(0,cur.free);
- const m=fsim(now,mo,r,target),yrs=m/12;fres={m,age,yrs};
- const sooner=(a,b)=>{if(b===Infinity)return'no change';if(a===Infinity)return'gets you there';const d=Math.round((a-b)/12*10)/10;return d>=0.1?d+' yrs sooner':'about the same'};
- if(!spend){fres={};$('f-out').innerHTML='<p class="muted">Add your spending to see your freedom number.</p>';$('f-lev').innerHTML='';fdraw=()=>{$('fchart').innerHTML=''};fdraw();return}
- const mMore=fsim(now,mo+100,r,target),mCut=fsim(now,mo+300,r,(spend-3600)*25),mSide=fsim(now,mo+500,r,target),yr=new Date().getFullYear()+Math.ceil(yrs);
- $('f-out').innerHTML=m===Infinity?`<span class="muted small" style="font-weight:700">At ${gbp(mo)} a month</span><span class="age" style="font-size:clamp(48px,8vw,80px)">Not yet</span><p>You need ${gbp(target)} invested and nothing is going in. Every level above gets you closer.</p>`:`<span class="muted small" style="font-weight:700">${useSpare?`If you invested your spare ${gbp(mo)} a month`:`Investing ${gbp(mo)} a month`}, work is optional ${age?'at age':'in'}</span><span class="age">${age?Math.ceil(age+yrs):Math.ceil(yrs)+' yrs'}</span><p>That's around <b>${yr}</b>. Your freedom number is <b class="y">${gbp(target)}</b>: about 25 times the ${gbp(spend)} a year you spend now, in today's money.</p>`;
- $('f-lev').innerHTML=[['Invest A$100 more a month',sooner(m,mMore)],['Spend A$300 a month less and invest it',sooner(m,mCut)],['Add a A$500 a month side income, all invested',sooner(m,mSide)]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
- fdraw=()=>{const s=$('fchart'),W=s.clientWidth||600,H=210,span=Math.min(60,Math.max(10,Math.ceil((m===Infinity?240:m)/12)+5)),i=r/12,pts=[];let b=now;
-  for(let k=0;k<=span*12;k++){if(k%3===0)pts.push([k,b]);b=b*(1+i)+mo}
-  const top=Math.max(target,pts[pts.length-1][1])*1.05,X=k=>8+(W-16)*k/(span*12),Y=q=>H-26-(H-40)*q/top;
-  const d=pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(''),lab=t=>age?'Age '+Math.round(age+t):'Yr '+t;
+ const acc=accInv(),now=$('f-now').value===''?acc:num('f-now'),r=+$('f-r').value,costs=v.ess+v.fun,tgt=num('f-tgt')||Math.round(costs);
+ $('f-tgt').placeholder=costs?Math.round(costs)+' (your costs)':'';
+ $('f-now').placeholder=Math.round(acc)+' (portfolio)';
+ save('ml.free',{v:2,now:$('f-now').value,tgt:$('f-tgt').value,r:$('f-r').value});
+ $('f-use').textContent=`Follow my portfolio (${gbp(acc)} outside super)`;$('f-use').hidden=$('f-now').value===''||Math.round(acc)===Math.round(now);
+ const pays=now*INC,side=sideNow(),pct=x=>costs?Math.round(x/costs*100):0,useSpare=!v.inv,mo=v.inv||Math.max(0,cur.free),need=tgt/INC;
+ fres={pays,side,pct:pct(pays+side),costs};const later=useSpare&&cur.lv<4?' once your next levels are done':'';
+ const m=tgt?fsim(now,mo,r,need):Infinity,in10=grow(now,mo,r,120)*INC;
+ $('f-out').innerHTML=`<span class="muted small" style="font-weight:700">Your investments pay you about</span><span class="age" style="font-size:clamp(52px,11vw,104px)">${gbp(pays)}<span style="font-size:.3em;letter-spacing:0"> a month</span></span>`+
+  (costs?`<p>That's <b class="y">${pct(pays)}%</b> of your ${gbp(costs)} monthly costs.${side?` Add ${gbp(side)} side income from your last check-in and it's <b class="y">${pct(pays+side)}%</b>.`:''}</p>`:'<p class="muted">Add your spending to see what share of your costs it covers.</p>')+
+  (()=>{const safe=Math.max(2000,v.ess*3),spare=num('l-sav')-safe;return spare>=5000&&!sample?`<p class="small muted" style="margin-top:6px">You hold ${gbp(spare)} cash above a three-month safety net (${gbp(safe)}). Invested, that much would pay about ${gbp(spare*INC)} a month (estimate).</p>`:''})()+
+  (now?'':`<p class="small muted" style="margin-top:6px">Every A$1,000 invested pays about A$3.33 a month, and it keeps growing while you add more.</p>`)+
+  (tgt?`<div class="bar" role="img" aria-label="${Math.min(100,Math.round(pays/tgt*100))}% of your target" style="margin-top:14px;height:12px"><i style="width:${Math.min(100,pays/tgt*100)}%;background:var(--y)"></i></div><p class="small" style="margin-top:8px">Target <b>${gbp(tgt)} a month</b> needs about <b>${gbp(need)}</b> invested. `+(pays>=tgt?'You\'re there. Raise the target.':m===Infinity?(mo?'At this pace it\'s a long way off. Grow what goes in.':'Nothing is going in each month yet. Start with any amount.'):`${useSpare?`Investing your spare ${gbp(mo)}${later}`:`Investing ${gbp(mo)}`} a month gets you there in about ${Math.ceil(m/12)} year${Math.ceil(m/12)===1?'':'s'}.`)+'</p>':'');
+ const L=[[`${useSpare?(mo?`Invest your spare ${gbp(mo)} a month${later}`:'Nothing going in yet'):`Keep investing ${gbp(mo)} a month`}`,in10]];
+ L.push(['Invest A$100 more a month',grow(now,mo+100,r,120)*INC]);
+ if(v.pay)L.push([`Put a 10% pay rise (${gbp(v.pay*.1)}) straight into investing`,grow(now,mo+v.pay*.1,r,120)*INC]);
+ L.push(['Add a A$500 a month side income, all invested',grow(now,mo+500,r,120)*INC]);
+ $('f-lev').innerHTML=L.map((x,i)=>`<div><span>${x[0]}</span><b>${gbp(x[1])}${i?` <span class="small">(+${gbp(x[1]-in10)})</span>`:''}</b></div>`).join('');
+ fdraw=()=>{const s=$('fchart'),W=s.clientWidth||600,H=210,span=20,i=r/12,pts=[];let b=now;
+  for(let k=0;k<=span*12;k++){if(k%3===0)pts.push([k,b*INC]);b=b*(1+i)+mo}
+  const top=Math.max(tgt,pts[pts.length-1][1],1)*1.05,X=k=>8+(W-16)*k/(span*12),Y=q=>H-26-(H-40)*q/top;
+  const d=pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
   s.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  s.innerHTML=`<line x1="8" x2="${W-8}" y1="${H-26}" y2="${H-26}" stroke="var(--line)"/><line x1="8" x2="${W-8}" y1="${Y(target)}" y2="${Y(target)}" stroke="var(--soft)" stroke-width="2" stroke-dasharray="6 6"/><text x="8" y="${Y(target)-8}" font-size="13" fill="var(--soft)">${short(target)}</text><path d="${d} L${X(span*12)} ${H-26} L8 ${H-26}Z" fill="var(--y)" fill-opacity=".1"/><path d="${d}" fill="none" stroke="var(--y)" stroke-width="3.5"/>${m<Infinity?`<circle cx="${X(m)}" cy="${Y(target)}" r="7" fill="var(--y)" stroke="var(--bg)" stroke-width="3"/>`:''}${[0,Math.round(span/2),span].map((t,j)=>`<text x="${X(t*12)}" y="${H-6}" text-anchor="${['start','middle','end'][j]}" font-size="13" fill="var(--soft)">${lab(t)}</text>`).join('')}`};
+  s.innerHTML=`<line x1="8" x2="${W-8}" y1="${H-26}" y2="${H-26}" stroke="var(--line)"/>${tgt?`<line x1="8" x2="${W-8}" y1="${Y(tgt)}" y2="${Y(tgt)}" stroke="var(--soft)" stroke-width="2" stroke-dasharray="6 6"/><text x="8" y="${Y(tgt)-8}" font-size="13" fill="var(--soft)">${gbp(tgt)} a month</text>`:''}<path d="${d} L${X(span*12)} ${H-26} L8 ${H-26}Z" fill="var(--y)" fill-opacity=".1"/><path d="${d}" fill="none" stroke="var(--y)" stroke-width="3.5"/>${m<=span*12?`<circle cx="${X(m)}" cy="${Y(tgt)}" r="7" fill="var(--y)" stroke="var(--bg)" stroke-width="3"/>`:''}${[0,10,20].map((t,j)=>`<text x="${X(t*12)}" y="${H-6}" text-anchor="${['start','middle','end'][j]}" font-size="13" fill="var(--soft)">${t?'Yr '+t:'Now'}</text>`).join('')}`};
  fdraw();
 }
 const fro=new ResizeObserver(()=>fdraw());fro.observe($('fchart'));
-document.querySelector('#freedom .f3').addEventListener('input',refresh);
-$('f-use').addEventListener('click',()=>{$('f-now').value=Math.round(pSum().inv);refresh()});
+document.querySelector('#freedom .f3').addEventListener('input',soon);
+$('f-use').addEventListener('click',()=>{$('f-now').value='';clearTimeout(window.__rT);refresh()});
 
 // leaks
 const PRE=[['Food delivery',35,'52',2],['Takeaway coffee',5.5,'260',1],['Energy drinks',4.5,'365',1],['Cigarettes',40,'52',2],['Nights out',120,'52',1],['Subscriptions',60,'12',1],['Sports bets',50,'52',1],['Bought lunch',18,'260',1]];
 let pk='0',draw=()=>{},leakYr=0;
 $('presets').innerHTML=PRE.map((p,k)=>`<button data-k="${k}">${esc(p[0])}</button>`).join('');
 $('presets').addEventListener('click',e=>{const k=e.target.dataset.k;if(k==null)return;const p=PRE[k];$('h-amt').value=p[1];$('h-per').value=p[2];$('h-n').value=p[3];pk=k;refresh()});
-document.querySelector('#leaks .f3').addEventListener('input',()=>{pk=null;refresh()});
+document.querySelector('#leaks .f3').addEventListener('input',()=>{pk=null;soon()});
 const rate=()=>{const h=num('e-hrs')+num('e-com');return h?payM()*12/52/h:0};
 function leak(){
  const yr=num('h-amt')*(+$('h-per').value)*num('h-n'),mo=yr/12,y=10,tot=fv(mo,y),r=rate();leakYr=yr;
@@ -568,7 +600,7 @@ const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
 const mk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 const mlab=k=>new Date(+k.slice(0,4),+k.slice(5)-1,1).toLocaleDateString('en-AU',{month:'short',year:'2-digit'});
 let C=load('ml.chk');
-if(!C){C={sample:1,e:[]};const n=new Date();[[300,7200,3600,0],[520,7500,3400,150],[700,7900,3200,250],[600,8200,2950,120],[950,8600,2700,350],[1200,9000,2500,400]].forEach((x,i)=>{C.e.push({m:mk(new Date(n.getFullYear(),n.getMonth()-5+i,1)),sav:x[0],inv:x[1],debt:x[2],side:x[3]})})}
+if(!C||C.sample||!Array.isArray(C.e))C={e:[]}; // old sample check-ins are dropped
 $('c-mon').value=mk(new Date());
 let ndraw=()=>{},streak=0;
 const sorted=()=>[...C.e].sort((a,b)=>a.m.localeCompare(b.m)),net=x=>x.sav+x.inv-x.debt;
@@ -576,9 +608,9 @@ function checkin(){
  const e=sorted();
  $('c-samp').textContent=C.sample?'Sample check-ins shown. They clear when you save your first one.':'';
  $('c-list').innerHTML=e.slice().reverse().slice(0,8).map(x=>`<div class="row"><span>${mlab(x.m)}</span><b>${gbp(x.sav+x.inv)}</b><b>${gbp(x.debt)}</b><b class="${net(x)<0?'rd':'gn'}">${gbp(net(x))}</b><button class="x" data-del="${esc(x.m)}" aria-label="Delete ${mlab(x.m)}">×</button></div>`).join('')||'<p class="muted small" style="padding:10px 0">No check-ins yet.</p>';
- streak=0;if(e.length){const has=new Set(e.map(x=>x.m)),d=new Date();d.setDate(1);if(!has.has(mk(d)))d.setMonth(d.getMonth()-1);while(has.has(mk(d))){streak++;d.setMonth(d.getMonth()-1)}}
- const last=e[e.length-1],first=e[0];
- $('c-figs').innerHTML=last?[[gbp(net(last)),'net worth now','hi'],[(net(last)-net(first)>=0?'+':'')+gbp(net(last)-net(first)),e.length>1?'since '+mlab(first.m):'change'],[streak+(streak===1?' month':' months'),'check-in streak']].map(x=>`<div class="${x[2]||''}"><b>${x[0]}</b><span class="small muted">${x[1]}</span></div>`).join(''):'';
+ streak=0;if(e.length&&!C.sample){const has=new Set(e.map(x=>x.m)),d=new Date();d.setDate(1);if(!has.has(mk(d)))d.setMonth(d.getMonth()-1);while(has.has(mk(d))){streak++;d.setMonth(d.getMonth()-1)}}
+ const first=e[0],nw=NW().n,ch=first&&!C.sample?nw-net(first):null;
+ $('c-figs').innerHTML=[[gbp(nw),'net worth today','hi'],[ch==null?'–':(ch>=0?'+':'')+gbp(ch),ch==null?'log a check-in to track it':'since '+mlab(first.m)],[streak+(streak===1?' month':' months'),'check-in streak']].map(x=>`<div class="${x[2]||''}"><b>${x[0]}</b><span class="small muted">${x[1]}</span></div>`).join('');
  ndraw=()=>{const s=$('nchart'),W=s.clientWidth||600,H=200;s.setAttribute('viewBox',`0 0 ${W} ${H}`);
   if(e.length<2){s.innerHTML=`<text x="0" y="40" font-size="15" fill="var(--soft)">Log two months to see your line.</text>`;return}
   const vals=e.map(net),lo=Math.min(0,...vals),hi=Math.max(0,...vals),pl=8,pr=8,X=i=>pl+(W-pl-pr)*i/(e.length-1),Y=q=>12+(H-48)*(hi-q)/((hi-lo)||1);
@@ -587,7 +619,7 @@ function checkin(){
  ndraw();
 }
 const nro=new ResizeObserver(()=>ndraw());nro.observe($('nchart'));
-$('c-fill').addEventListener('click',()=>{const {by,inv}=pSum();$('c-sav').value=Math.round(by.cash||num('l-sav'));$('c-inv').value=Math.round(inv);$('c-debt').value=num('l-debt')});
+$('c-fill').addEventListener('click',()=>{const n=NW();$('c-sav').value=Math.round(n.c);$('c-inv').value=Math.round(n.i);$('c-debt').value=Math.round(n.d);$('c-side').value=$('c-side').value||''});
 $('c-add').addEventListener('click',()=>{const m=$('c-mon').value;if(!m)return;if(C.sample)C={e:[]};C.e=C.e.filter(x=>x.m!==m);C.e.push({m,sav:num('c-sav'),inv:num('c-inv'),debt:num('c-debt'),side:num('c-side')});['c-sav','c-inv','c-debt','c-side'].forEach(i=>$(i).value='');save('ml.chk',C);checkin();refresh()});
 $('c-list').addEventListener('click',e=>{const m=e.target.dataset.del;if(m==null)return;C.e=C.e.filter(x=>x.m!==m);save('ml.chk',C);checkin();refresh()});
 
@@ -598,21 +630,26 @@ function earn(){
  const t=num('s-tgt'),sr=num('s-rate'),w=+$('s-wks').value,h=sr?t/sr/w:0;
  $('s-out').innerHTML=sr&&t?`<span class="muted">You'd need about</span><b class="big y">${h.toFixed(1)} hours a week</b><p>${h<=10?'Doable around a full-time job: two evenings and a Saturday morning.':h<=20?'A serious second job. Raise your rate or find a higher-paid skill.':'Too many hours to last. Charge more or pick a higher-value hustle.'} That's ${gbp(t*12)} a year extra${r&&sr>r?`, and every hour pays more than your job (A$${r.toFixed(2)}).`:'.'}</p>`:'<p class="muted">Enter a target and a rate.</p>';
 }
-document.querySelector('#earn .sb').addEventListener('input',refresh);
+document.querySelector('#earn .sb').addEventListener('input',soon);
+// a finished edit (blur or picker change) updates straight away; typing waits ~800 ms so half-typed numbers never save or score
+document.addEventListener('change',e=>{if(e.target.closest('#freedom,#leaks,#earn,#p-list')){clearTimeout(window.__rT);refresh()}});
 
 // strip and summaries
 function stats(){
- const e=sorted(),last=e[e.length-1],np=nextPay(),dd=Math.round((np-today())/864e5),{T}=pSum(),r=rate(),fa=fres.m==null||fres.m===Infinity?null:fres.age?'Age '+Math.ceil(fres.age+fres.yrs):Math.ceil(fres.yrs)+' yrs';
- $('strip').innerHTML=[[`<span class="y">${cur.lv+1}</span><span class="muted" style="font-size:.6em"> / 6</span>`,'Level · '+LV[cur.lv][0]],[last?gbp(net(last)):'–','Net worth'],[dd?dd+(dd===1?' day':' days'):'Today','Payday · '+np.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})],[fa||'–','Free to stop working']].map(x=>`<div class="st"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ const e=sorted(),last=e[e.length-1],np=nextPay(),dd=Math.round((np-today())/864e5),{T}=pSum(),r=rate(),N=NW(),fa=fres.pays==null?null:gbp(fres.pays+fres.side);
+ $('strip').innerHTML=[[`<span class="y">${cur.lv+1}</span><span class="muted" style="font-size:.6em"> / 6</span>`,'Level · '+LV[cur.lv][0]],[gbp(N.n),`Net worth<button class="ib" id="nw-i" type="button" aria-label="How net worth is worked out" aria-controls="nw-info" aria-expanded="${!$('nw-info').hidden}">i</button>`],[dd?dd+(dd===1?' day':' days'):'Today','Payday · '+np.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})],[fa?fa+'<span class="muted" style="font-size:.5em"> /mo</span>':'–',fres.costs?`Money pays you · ${fres.pct}% of costs`:'Money pays you']].map(x=>`<div class="st"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  $('s-spend').innerHTML=`${gbp(v.ess+v.fun)}<small>a month · ${v.pay?Math.round((v.ess+v.fun)/v.pay*100)+'% of pay':'add pay'}</small>`;
  $('s-port').innerHTML=`${gbp(T)}<small>${P.h.length} holding${P.h.length===1?'':'s'}</small>`;
- $('s-free').innerHTML=fa?`${fa}<small>${gbp((v.ess+v.fun)*300)} target</small>`:'Not yet<small>start investing</small>';
+ $('s-free').innerHTML=fres.pays>0||fres.side>0?`${fa}<small>a month · ${fres.pct}% of costs</small>`:'A$0<small>start investing</small>';
+ $('nw-info').textContent=`Cash ${gbp(N.c)} + ${N.prop?'investments, super and property':N.sup?'investments and super':'investments'} ${gbp(N.i)}${N.d?` − debt ${gbp(N.d)}`:''} = ${gbp(N.n)}.`+(!pReal()?' Your portfolio still has sample holdings, so investments count as A$0 until you add yours.':'')+' Cash is your Cash savings figure, counted once.';
+ const noDebt=document.querySelector('.dbt').hidden&&!num('c-debt');$('c-debt-w').hidden=noDebt;
  $('s-leak').innerHTML=`${gbp(leakYr)}<small>a year on ${pk!=null?esc(PRE[pk][0].toLowerCase()):'this habit'}</small>`;
  $('s-chk').innerHTML=`${streak} month${streak===1?'':'s'}<small>streak</small>`;
  $('s-chk-sub').textContent=`Next check-in on payday, ${np.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})}`;
  $('s-earn').innerHTML=r?`A$${r.toFixed(2)}<small>your real hourly rate</small>`:'';
 }
-function refresh(){levels();catBars();leak();earn();freedom();portSum();stats();saveNums()}
+function refresh(){levels();catBars();leak();earn();freedom();portSum();checkin();stats();saveNums();if(!sample&&!P.sample)savePort()}
+$('strip').addEventListener('click',e=>{if(!e.target.closest('#nw-i'))return;const i=$('nw-info');i.hidden=!i.hidden;e.target.closest('#nw-i').setAttribute('aria-expanded',!i.hidden)});
 
 // import from Claude
 const CYC={weekly:'w',fortnightly:'2w','four-weekly':'4w',monthly:'m','last-working-day':'lwd'},CYN={w:'every week','2w':'every fortnight','4w':'every 4 weeks',m:'a month',lwd:'a month'};
@@ -643,6 +680,7 @@ function validate(j){
  const hs=arr('holdings');if(hs)o.H=hs.map((h,i)=>{const n=String(h?.name||'').trim().slice(0,60),t=HT[String(h?.type||'').toLowerCase()];if(!n)E.push(`Holding ${i+1} has no name.`);if(!t)E.push(`Holding "${n||i+1}": type should be etf, shares, crypto, super, cash, property or other.`);let q=1,p;
   if(t&&ty(t)[3]&&h?.units!=null){q=pos(h.units,`Holding "${n}" units`)??0;p=pos(h?.price,`Holding "${n}" price`)??0}else p=pos(h?.value,`Holding "${n}" value`)??0;
   return{n,t:t||'other',q,p,c:h?.paid==null||h.paid===''?null:pos(h.paid,`Holding "${n}" paid`,1),cg:t==='crypto'?cgFor(n):null}});
+ if(o.H){const ch=o.H.filter(h=>h.t==='cash');if(ch.length){if(o.sav==null)o.sav=ch.reduce((t,h)=>t+hv(h),0);o.H=o.H.filter(h=>h.t!=='cash')}}
  const ck=arr('checkins');if(ck)o.C=ck.map((x,i)=>{const m=String(x?.month||'');if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m))E.push(`Check-in ${i+1}: month should look like 2026-11.`);const f=k=>pos(x?.[k],`Check-in ${m||i+1} ${k}`,1)??0;return{m,sav:f('cash'),inv:f('investments'),debt:f('debt'),side:f('side_income')}});
  if(!['pay','sav','inv','match','age','K','debt','H','C'].some(k=>o[k]!=null))E.push('There\'s nothing to import: the reply has no pay, savings, spending, debts, holdings or check-ins.');
  return{E,o};
@@ -650,23 +688,22 @@ function validate(j){
 function preview(o){const L=[];
  if(o.pay)L.push(['Pay',`${gbp(o.pay.amt||0)} ${CYN[o.pay.f]}`+(o.pay.f==='m'?`, paid on day ${o.pay.d}`:o.pay.f==='lwd'?', last working day':`, last paid ${o.pay.a}`)]);
  if(o.K){const n=o.K.filter(c=>c.e).reduce((t,c)=>t+c.a,0),w=o.K.filter(c=>!c.e).reduce((t,c)=>t+c.a,0);L.push(['Spending',`${o.K.length} categories, ${gbp(n+w)} a month (needs ${gbp(n)}, wants ${gbp(w)}). Replaces your ${K.length} current categories.`])}
- if(o.sav!=null)L.push(['Cash savings',gbp(o.sav)]);
+ if(o.sav!=null)L.push(['Cash savings',gbp(o.sav)+' (your one cash figure)']);
  if(o.debt)L.push(['Bad debt',(o.debt.n>1?`${o.debt.n} debts combined: `:'')+`${gbp(o.debt.b)} at ${o.debt.n>1?'about ':''}${o.debt.apr}% APR, paying ${gbp(o.debt.m)} a month`]);
  if(o.inv!=null)L.push(['Investing',gbp(o.inv)+' a month']);
  if(o.match)L.push(['Super',{yes:'Checked',no:'Not checked yet',na:'No super yet'}[o.match]]);
- if(o.age)L.push(['Age',String(o.age)]);
  if(o.H)L.push(['Portfolio',`${o.H.length} holding${o.H.length===1?'':'s'} worth ${gbp(o.H.reduce((t,h)=>t+hv(h),0))}: ${o.H.map(h=>h.n).join(', ')}. Replaces your current ${P.sample?'sample holdings':P.h.length+' holdings'}.`]);
  if(o.C){const have=new Set(C.sample?[]:C.e.map(x=>x.m)),up=o.C.filter(x=>have.has(x.m)).length,ad=o.C.length-up;L.push(['Check-ins',`${ad} month${ad===1?'':'s'} added`+(up?`, ${up} updated`:'')+(C.sample?'. The sample check-ins are cleared.':'.')])}
  return L;
 }
-const snap=()=>JSON.parse(JSON.stringify({sample,lvl:Object.fromEntries([...LF.map(k=>[k,$('l-'+k).value]),['match',$('l-match').value]]),pay:{f:$('p-freq').value,d:$('p-day').value,a:$('p-anc').value},K,P,C,age:$('f-age').value}));
+const snap=()=>JSON.parse(JSON.stringify({sample,lvl:Object.fromEntries([...LF.map(k=>[k,$('l-'+k).value]),['match',$('l-match').value]]),pay:{f:$('p-freq').value,d:$('p-day').value,a:$('p-anc').value},K,P,C}));
 function afterImport(){kid=Math.max(0,...K.map(c=>c.id))+1;hid=Math.max(0,...P.h.map(h=>h.id))+1;savePort();save('ml.chk',C);catList();portList();checkin();refresh()}
-function restore(s){sample=s.sample;LF.forEach(k=>$('l-'+k).value=s.lvl[k]);$('l-match').value=s.lvl.match;$('p-freq').value=s.pay.f;$('p-day').value=s.pay.d;$('p-anc').value=s.pay.a;lastF=s.pay.f;K=s.K;P=s.P;C=s.C;$('f-age').value=s.age;afterImport();if(sample)['ml.lvl','ml.cat','ml.pay','hub.money.lv'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})}
+function restore(s){sample=s.sample;LF.forEach(k=>$('l-'+k).value=s.lvl[k]);$('l-match').value=s.lvl.match;$('p-freq').value=s.pay.f;$('p-day').value=s.pay.d;$('p-anc').value=s.pay.a;lastF=s.pay.f;K=s.K;P=s.P;C=s.C;afterImport();if(sample)['ml.lvl','ml.cat','ml.pay','hub.money.lv'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})}
 function applyImport(o){
  sample=false;
  if(o.pay){$('p-freq').value=o.pay.f;lastF=o.pay.f;if(o.pay.d)$('p-day').value=o.pay.d;if(o.pay.a)$('p-anc').value=o.pay.a;if(o.pay.amt!=null)$('l-pay').value=o.pay.amt}
- if(o.sav!=null)$('l-sav').value=o.sav;if(o.inv!=null)$('l-inv').value=o.inv;if(o.match)$('l-match').value=o.match;if(o.age)$('f-age').value=o.age;
- if(o.debt){$('l-debt').value=o.debt.b;$('l-apr').value=o.debt.apr;$('l-dpay').value=o.debt.m}
+ if(o.sav!=null)$('l-sav').value=o.sav;if(o.inv!=null)$('l-inv').value=o.inv;if(o.match)$('l-match').value=o.match;
+ if(o.debt){$('l-debt').value=o.debt.b;$('l-apr').value=o.debt.apr;$('l-dpay').value=o.debt.m;dqSet(o.debt.b>0||o.debt.m>0,!(o.debt.b>0||o.debt.m>0))}
  if(o.K)K=o.K.map((c,i)=>({id:i+1,...c}));
  if(o.H)P={ts:0,h:o.H.map((h,i)=>({id:i+1,...h}))};
  if(o.C){if(C.sample)C={e:[]};o.C.forEach(x=>{C.e=C.e.filter(y=>y.m!==x.m);C.e.push(x)})}
@@ -705,10 +742,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(TABS.includes(id))goTab(id)});
 goTab(TABS.includes(location.hash.slice(1))?location.hash.slice(1):(load('ml.tab')||'level'),true);
 
-$('f-age').value=F.age??24;
-$('f-now').value=F.now??Math.round(pSum().inv);
+$('f-now').value=F.now??'';if(F.tgt)$('f-tgt').value=F.tgt;
 if(F.r)$('f-r').value=F.r;
 catList();portList();checkin();refresh();
+// earn: start the side-income target at what closes an overspend, if there is one
+if(cur.free<0){$('s-tgt').value=Math.ceil(-cur.free/50)*50;earn();stats()}
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

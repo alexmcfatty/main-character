@@ -330,7 +330,14 @@ function sample(){S={swap:{},unit:'kg',logs:[],bw:[]};
  const bw=[82.6,82.3,82.4,81.9,81.7,81.8,81.3,81.1,80.9,81.0,80.6].map((v,i)=>({date:ago(38-i*3.5|0),kg:v,sample:1}));
  return {v:2,active:{pid:p.id,week:W+1,day:0},logs,bw,drafts:{},swap:{},unit:'kg'};
 }
-if(!S||!S.logs)S=sample();
+// A new player starts clean on week 1 of the default program: no fake history. Old sample history is stripped
+// (real logs are never marked sample); if nothing real is left, the program restarts at week 1 and an in-progress draft follows.
+if(!S||!Array.isArray(S.logs))S={v:2,active:{pid:(byId('str')||P[0]).id,week:1,day:0},logs:[],bw:[],drafts:{},swap:{},unit:'kg'};
+else if(S.logs.some(l=>l&&l.sample)||(S.bw||[]).some(b=>b&&b.sample)){
+ S.logs=S.logs.filter(l=>l&&!l.sample);S.bw=(S.bw||[]).filter(b=>b&&!b.sample);const Dr=S.drafts||{};
+ if(!S.logs.length&&S.active&&S.active.week>1){const a=S.active,ok=D=>D&&D.ex&&D.ex.some(x=>x.sets.some(t=>t[2])),k0=a.pid+'|'+a.week+'|'+a.day,keep=ok(Dr[k0])?Dr[k0]:null;
+  Object.keys(Dr).forEach(k=>{if(!ok(Dr[k]))delete Dr[k]});delete Dr[k0];a.week=1;a.day=0;if(keep)Dr[a.pid+'|1|0']=keep}
+ S.drafts=Dr;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 S.custom=S.custom||[];syncCustom();
 S.swap=S.swap||{};S.drafts=S.drafts||{};S.bw=S.bw||[];
 if(S.logs.some(l=>l.sample))Object.keys(S.drafts).forEach(k=>{const D=S.drafts[k];if(!D||!D.ex||!D.ex.some(x=>x.sets.some(s=>s[2])))delete S.drafts[k]});
@@ -872,7 +879,7 @@ function whenBox(){const d=whenDate(WHEN),c=WHEN==='today'?{}:creditFor(d,Date.n
  const note=WHEN==='today'?'':WHEN==='earlier'&&!WHENDATE?'Pick the day you trained.':c.bad?'Pick a day before yesterday.':c.late?(c.cap?'You have already back-dated 2 sessions this week, so this one goes into your history, progress and bests without XP or streak.':'Goes into your history, progress and bests, but older sessions do not earn XP or streak.'):'Counts in full for yesterday.';
  return `<div class="box"><div class="seg" role="group" aria-label="When did you train?" style="margin:0;align-items:center"><span class="small muted" style="margin-right:4px">When?</span>${[['today','Today'],['yesterday','Yesterday'],['earlier','Earlier']].map(([k,l])=>`<button data-act="when" data-w="${k}" aria-pressed="${WHEN===k}">${l}</button>`).join('')}${WHEN==='earlier'?`<input type="date" id="whendate" max="${addDay(T,-2)}" value="${esc(WHENDATE)}" aria-label="Day you trained" style="padding:8px;min-height:42px">`:''}</div>${note?`<p class="small muted" style="margin-top:8px">${esc(note)}</p>`:''}</div>`}
 // yesterday's planned session, if nothing was logged: asked once when the app opens
-function catchUp(){const p=prog(),a=S.active;if(!p||a.complete||S.logs.some(l=>l.sample))return null;const T=logDay(),Y=addDay(T,-1);if(S.catchDone===Y||a.since&&a.since>Y)return null;
+function catchUp(){const p=prog(),a=S.active;if(!p||a.complete||S.logs.some(l=>l.sample)||!S.logs.length)return null; /* no logs yet = brand new: nothing to catch up on */const T=logDay(),Y=addDay(T,-1);if(S.catchDone===Y||a.since&&a.since>Y)return null;
  const d=(daysFor(p,a.week)||[])[a.day];if(!d)return null;const yw=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][pd(Y).getDay()];if(!new RegExp('^'+yw+'\\b').test(d[0]))return null;
  if(S.logs.some(l=>!l.sample&&l.date===Y))return null;return {date:Y,name:d[0]}}
 let CUNO=false;

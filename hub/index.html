@@ -130,6 +130,13 @@ button,a,[role=button],summary,label.btn,input[type=checkbox],input[type=radio]{
 @media (prefers-reduced-motion:no-preference){.rb-top{animation:rbsheen 3s linear infinite}}@keyframes rbsheen{to{background-position:200% 0}}
 .tro{display:inline-flex;align-items:center;gap:6px;flex:none}.tro.big b{font:700 13px 'Archivo',sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .mcl{margin-top:6px}
+#tut{position:fixed;inset:0;z-index:70;pointer-events:auto}
+#tut .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(3,4,6,.78),0 0 0 2px #d6b56d,0 0 24px rgba(214,181,109,.45);transition:all .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#tut .tip{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--panel,#0d0e10);border:1px solid rgba(214,181,109,.45);border-radius:16px;padding:14px 16px 12px;box-shadow:0 18px 40px rgba(0,0,0,.6);color:var(--ink);transition:top .35s cubic-bezier(.2,.8,.2,1)}
+#tut .tip .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:800}
+#tut .tip h3{font:700 19px 'Archivo',sans-serif;margin:4px 0 4px}#tut .tip p{margin:0;color:var(--soft);font-size:14px;line-height:1.45}
+#tut .row{display:flex;gap:8px;align-items:center;margin-top:12px}#tut .row .btn{min-height:42px}#tut .dots{display:flex;gap:5px;margin-right:auto}#tut .dots i{width:6px;height:6px;border-radius:3px;background:var(--s3)}#tut .dots i.on{background:var(--brass);width:16px}
+@media (prefers-reduced-motion:reduce){#tut .hole,#tut .tip{transition:none}}
 .ld{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:60vh;color:var(--soft)}.ld i{width:34px;height:34px;border-radius:50%;border:3px solid var(--s3);border-top-color:var(--brass);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .qsp .qc button{transition:transform .12s}.qsp .qc button:active,.wgo:active{transform:scale(.96)}
 .xpf{position:fixed;z-index:60;pointer-events:none;font:700 20px "Archivo",sans-serif;color:var(--c,var(--brass));text-shadow:0 2px 10px #000a;transform:translate(-50%,0)}
@@ -547,7 +554,7 @@ const seed=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.a
 const G0=get('hub.game.v1')||{};
 let G={q:{},seen:{},ach:{},lv:0,tot:-1,mute:false,tag:'',rival:'',zones:{forge:true,lab:true,dojo:true,vault:true,sanctum:true},onb:false,why:'',whyAt:'',custom:[],bonus:true,mode:'steady',stakes:{},deb:{},vis:'public',prio:{},...G0};
 if(!('onb' in G0)&&G0.tot>0)G.onb=true; // existing players skip the intro
-const saveG=()=>put('hub.game.v1',G);
+let LASTG='';const saveG=()=>{const j=JSON.stringify(G);if(j===LASTG)return;LASTG=j;put('hub.game.v1',G)};
 if(!G.born)G.born=G0.tot>0?'2000-01-01':ymd(new Date());
 const ageD=()=>DEMO?99:Math.round((pd(ymd(new Date()))-pd(G.born))/864e5);
 if(!G.gateFrom){G.gateFrom=G0.tot>0?addD(ymd(new Date()),0):'2000-01-01';put('hub.game.v1',G)}
@@ -668,6 +675,23 @@ function suSummary(z){const L=[];try{
  if(z==='vault'){const l=get('ml.lvl')||{},pay=get('ml.pay')||{};L.push(['Take-home',money(+l.pay||0)+' '+({w:'a week','2w':'a fortnight',m:'a month'}[pay.f]||'each payday')]);L.push(['Savings',money(+l.sav||0)]);if(+l.debt)L.push(['Debt',money(+l.debt)]);L.push(['Budget',(get('ml.cat')||[]).length+' categories'])}
  if(z==='sanctum')(get('sn.v1').p||[]).slice(0,6).forEach((x,i)=>L.push([i?'':'Practices',x.n]))}catch(e){}return L}
 // records the day each zone was first fully set up. Zones already set up when this shipped are marked 'pre' (no bonus).
+// ---------- first-time walkthrough: runs once after setup, 6 short steps, skippable ----------
+const TUT=[
+ ['#tiles','Today','Your daily directives','Do them in real life, tick them here, earn XP. Clear most of them and the day counts toward your streak.'],
+ ['.plus','Log anything','Two taps, done','Tap + to log a workout, food, spending, weight, water or sleep.'],
+ ['#tabs a[href="#zones"]','Zones','Your tools','Training, food, discipline, money and mind. Set each one up properly for bonus XP.'],
+ ['.sgcta','Siege','Your XP builds an empire','Credits come from your XP. Every directive you finish trains a raid crew.'],
+ ['#tabs a[href="#wire"]','Social','Proof and mates','Post proof, follow your mates, join groups and call out the slackers.'],
+ ['#badge','Level','Climb the ranks','Level up for new ranks, card metals and badges next to your name. Stay locked in.']];
+let TI=-1;
+function tutShow(i){const el=$('tut')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'tut'}));
+ let st=TUT[i],t=null;while(st&&!(t=document.querySelector(st[0]))&&i<TUT.length-1){i++;st=TUT[i]}
+ if(!st||!t){tutEnd();return}TI=i;t.scrollIntoView({block:'nearest'});const r=t.getBoundingClientRect(),pad=6,below=r.top+r.height/2<innerHeight/2;
+ el.innerHTML=`<div class="hole" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px"></div><div class="tip" role="dialog" aria-label="Walkthrough" style="top:${below?Math.min(innerHeight-190,r.bottom+14):Math.max(12,r.top-190)}px"><div class="k">${esc(st[1])} · ${i+1} of ${TUT.length}</div><h3>${esc(st[2])}</h3><p>${esc(st[3])}</p><div class="row"><div class="dots">${TUT.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="btn g" data-tut="skip">Skip</button><button class="btn" data-tut="next">${i===TUT.length-1?'Let\'s go':'Next'}</button></div></div>`}
+function tutEnd(){TI=-1;const el=$('tut');if(el)el.remove();if(!DEMO){G.tut=1;saveG()}}
+function tutMaybe(){if(DEMO||G.tut||!G.onb||TI>=0)return;if(document.documentElement.dataset.zone!=='hq'||!$('onb').hidden)return;setTimeout(()=>{if(!G.tut&&TI<0&&$('onb').hidden&&document.documentElement.dataset.zone==='hq')tutShow(0)},900)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tut]');if(!b)return;e.stopPropagation();if(b.dataset.tut==='skip'||TI>=TUT.length-1)tutEnd();else tutShow(TI+1)},true);
+addEventListener('resize',()=>{if(TI>=0)tutShow(TI)});
 function setupCheck(){if(DEMO)return;
  // food logged in the Lab ticks the protein goal once today's total reaches the target (the photo rule still applies)
  try{const t=today();if(sumP(t)>=pTgt()&&!(G.q[t]||[]).includes('protein'))qSet('protein',true)}catch(e){}
@@ -839,7 +863,7 @@ function celebrate(n,z,pS){xpFloat(n,z,CELAT);CELAT=null;
  if(pS&&S.lv>pS.lv){const r=$('rankline');r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop')}
  if(pS&&pS.day!=='g'&&S.dayState[today()]==='g')requestAnimationFrame(()=>{const i=$('chain')&&$('chain').querySelector('i.t');i&&i.classList.add('fill')})}
 function render(silent){
- setupCheck();
+ setupCheck();setTimeout(tutMaybe,0);
  const pS=S?{st:S.streak,lv:S.lv,day:S.dayState&&S.dayState[today()]}:null;
  planWatch();S=compute();const L=S.lv,into=S.tot-cum(L),need=cum(L+1)-cum(L),pct=into/need;
  $('badge').textContent=L;$('rankline').textContent=`Level ${L} · ${rankOf(L)}`;$('xpline').textContent=`${into.toLocaleString()} / ${need.toLocaleString()} XP`;
@@ -2118,9 +2142,9 @@ $('lvupok').addEventListener('click',()=>{$('lvup').hidden=true;setTimeout(nextS
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('share').hidden){$('share').hidden=true;return}if(!$('snap').hidden){closeSnap();return}if(!$('lvup').hidden)$('lvup').hidden=true;else if(!$('settings').hidden)closeDlg()});
 $('demoon').addEventListener('click',()=>{DEMO=makeDemo();render(true);$('hq').scrollTo({top:0})});
 $('demooff').addEventListener('click',()=>{DEMO=null;render(true);if(!G.onb)onb(0)});
-addEventListener('storage',()=>{SYNC.scan();render()});
+addEventListener('storage',e=>{if(e&&e.key==='hub.sync.v1')return;if(SYNC.scan()){LASTR=Date.now();render()}});
 const typing=()=>{const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)};
-setInterval(()=>{SYNC.scan();if(!document.hidden&&$('settings').hidden&&$('onb').hidden&&$('share').hidden&&!typing())render()},4000);
+let LASTD=today(),LASTR=Date.now();setInterval(()=>{const ch=SYNC.scan(),d=today(),due=ch||d!==LASTD||Date.now()-LASTR>60000;if(due&&!document.hidden&&$('settings').hidden&&$('onb').hidden&&$('share').hidden&&!typing()){LASTD=d;LASTR=Date.now();render()}},4000);
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1)||'hq');
 if(!G.onb)onb(0);

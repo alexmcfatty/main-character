@@ -392,7 +392,7 @@ button:active:not(:disabled){transform:scale(.96)}
       <li><b>Goal.</b> Lose fat runs 20% under your burn, recomp 10% under, build muscle 10% over. Roughly 7,700 kcal is 1 kg of body fat.</li>
       <li><b>Protein first.</b> 2.2 g per kg when cutting or recomping, 2.0 g building, 1.8 g maintaining. Your weight follows your weigh-ins (a 7-day average), so targets move as you do.</li>
       <li><b>Fat and carbs.</b> Hormone-friendly puts 32% of calories into fat (never below 0.8 g per kg), balanced 35%, animal-based 40%, low carb holds carbs at 75–110 g. Carbs take the rest. Fat never drops below 0.6 g per kg.</li>
-      <li><b>Training days.</b> Training days eat about 8% more and rest days less, so the week still averages your target. The extra goes into carbs, loaded into a pre-training meal 60–90 minutes before (or a quick snack 30 minutes before early sessions) and a big post-training meal within 1–2 hours after. Rest days drop carbs to about 70%.</li>
+      <li id="howTr"><b>Training days.</b> Training days eat about 8% more and rest days less, so the week still averages your target. The extra goes into carbs, loaded into a pre-training meal 60–90 minutes before (or a quick snack 30 minutes before early sessions) and a big post-training meal within 1–2 hours after. Rest days drop carbs to about 70%.</li>
       <li><b>Food.</b> Each meal gets its share of the day's protein, carbs and fat, and its foods are scaled to match, then rounded to whole eggs, slices and sensible grams.</li>
     </ol>
 </div>
@@ -409,9 +409,9 @@ button:active:not(:disabled){transform:scale(.96)}
   <fieldset>
     <div class="grid2">
       <div><label for="sex">Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
-      <div><label for="age">Age</label><input id="age" type="number" inputmode="numeric" min="14" max="90"></div>
-      <div><label for="cm">Height (cm)</label><input id="cm" type="number" inputmode="numeric" min="120" max="230"></div>
-      <div><label for="kg">Weight (kg)</label><input id="kg" type="number" inputmode="decimal" min="35" max="250" step="0.1"></div>
+      <div><label for="age">Age</label><input id="age" placeholder="e.g. 24" type="number" inputmode="numeric" min="14" max="90"></div>
+      <div><label for="cm">Height (cm)</label><input id="cm" placeholder="e.g. 180" type="number" inputmode="numeric" min="120" max="230"></div>
+      <div><label for="kg">Weight (kg)</label><input id="kg" placeholder="e.g. 80" type="number" inputmode="decimal" min="35" max="250" step="0.1"></div>
     </div>
   </fieldset>
   <fieldset>
@@ -1073,7 +1073,7 @@ const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){r
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let P,W,A,SEL=(new Date().getDay()+6)%7;
 /* the shared profile is only written once they confirm it (so a single changed default is never a finished setup); until then it's a draft */
-function saveP(){P.updated=Date.now();if(!profileSet()&&!P.confirmed){put('lab.profdraft',P);return}put(PK,P);dispatchEvent(new CustomEvent('hub:profile',{detail:P}))}
+function saveP(){P.updated=Date.now();P.typed=[...ENTERED];if(!profileSet()&&!P.confirmed){put('lab.profdraft',P);return}put(PK,P);dispatchEvent(new CustomEvent('hub:profile',{detail:P}))}
 function saveW(){W.updated=Date.now();put(WK,W);dispatchEvent(new CustomEvent('hub:week',{detail:W}))}
 function saveA(){A.avoid=P.avoid;put(AK,A)}
 
@@ -1367,13 +1367,17 @@ $('wrows').innerHTML=DAYS.map((d,i)=>`<div class="wrow"><span>${d}</span>
   <select id="w${i}dur" aria-label="${DAYL[i]} length"><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="90">90 min</option><option value="120">2 hr</option></select></div>`).join('');
 
 const PF=['sex','age','cm','kg','activity','burn'];
+/* a new player's age, height and weight start blank (grey hints only), not pre-filled; the defaults only keep the maths running until they're typed */
+const ENTERED=new Set();const BODY=['age','cm','kg'];
+const got=k=>profileSet()||ENTERED.has(k)||(k==='kg'&&!!WGT);
 function sync(){
-  for(const k of PF)$(k).value=P[k];
+  for(const k of PF)$(k).value=BODY.includes(k)&&!got(k)?'':P[k];
   $('weeks').value=A.weeks;
   W.days.forEach((d,i)=>{const ds=$(`w${i}dur`);$(`w${i}type`).value=d.type;$(`w${i}time`).value=d.time||'';
     if(d.dur&&![...ds.options].some(o=>o.value===String(d.dur))){const o=document.createElement('option');o.value=d.dur;o.textContent=+d.dur<120?d.dur+' min':(+d.dur/60).toLocaleString('en-AU',{maximumFractionDigits:1})+' hr';ds.append(o)}
     ds.value=d.dur||'60';$(`w${i}time`).disabled=ds.disabled=d.type==='rest'});
   renderWkSrc();
+  {const t=$('howTr');if(t)t.hidden=!W.days.some(d=>d.type!=='rest')}
   $('nosoy').checked=A.nosoy!==false;$('organic').checked=!!A.organic;
   for(const [k,o] of[['burnMode',P],['goal',P],['eatFor',A],['style',A],['meals',A],['milk',A]]){const e=document.querySelector(`input[name=${k}][value="${o[k]}"]`);if(e)e.checked=true}
   $('knownBox').classList.toggle('hide',P.burnMode!=='known');
@@ -1392,10 +1396,10 @@ function onField(e){
 }
 function applyField(el,final,e){
   const k=el.type==='radio'?el.name:el.id,wm=/^w(\d)(type|time|dur)$/.exec(k);
-  if(NUMR[k]){const v=+el.value,[lo,hi]=NUMR[k];if(!(v>=lo&&v<=hi)){if(final)el.value=P[k];return}if(String(P[k])===String(v))return;P[k]=String(v);saveP();render();return}
+  if(NUMR[k]){const v=+el.value,[lo,hi]=NUMR[k];if(!(v>=lo&&v<=hi)){if(final)el.value=got(k)?P[k]:'';return}ENTERED.add(k);if(String(P[k])===String(v)){saveP();renderSetup();return}P[k]=String(v);saveP();render();return}
   if(wm){if(wm[2]==='time'&&!el.value)return;const d=W.days[+wm[1]];if(d[wm[2]]===el.value)return;manualW();d[wm[2]]=el.value;
     if(wm[2]==='type'&&el.value!=='rest'){if(!d.time)d.time='17:30';if(!d.dur)d.dur='60'}saveW();if(wm[2]==='type'){SEL=+wm[1];sync()}else renderWkSrc()}
-  else if(k==='kg'){if(!final)return;const v=parseFloat(String(el.value).replace(',','.'));if(!(v>=35&&v<=250)){el.value=P.kg;return}recordWeighIn(r1(v));return}
+  else if(k==='kg'){if(!final)return;const v=parseFloat(String(el.value).replace(',','.'));if(!(v>=35&&v<=250)){el.value=got('kg')?P.kg:'';return}ENTERED.add('kg');recordWeighIn(r1(v));return}
   else if(k==='nosoy'){A.nosoy=el.checked;POOL={};saveA()}
   else if(k==='organic'){A.organic=el.checked;saveA()}
   else if(k in PDEF){P[k]=el.value;saveP();if(k==='burnMode')sync()}
@@ -2165,7 +2169,7 @@ function recordWeighIn(kg){
 }
 function renderWt(){
   const el=$('wtLine');if(!el)return;
-  el.innerHTML=WGT?`Weight <b>${WGT.kg} kg</b> · from your weigh-ins (${WGT.n>1?`average of ${WGT.n} in the week to `:''}${lowDay(WGT.last)}). Targets follow it.`:`Weight <b>${esc(P.kg)} kg</b>. Weigh in from the hub or the Forge, or type today's weight under Profile, and your targets follow.`;
+  el.innerHTML=WGT?`Weight <b>${WGT.kg} kg</b> · from your weigh-ins (${WGT.n>1?`average of ${WGT.n} in the week to `:''}${lowDay(WGT.last)}). Targets follow it.`:!got('kg')?'Add your weight under Profile and your targets follow it.':`Weight <b>${esc(P.kg)} kg</b>. Weigh in from the hub or the Forge, or type today's weight under Profile, and your targets follow.`;
 }
 
 /* ---------- budget and money tips ---------- */
@@ -2200,11 +2204,11 @@ function showTab(v){
 const profileSet=()=>{const p=load(PK);return isObj(p)&&+p.kg>0};
 function renderSetup(){
   const n=W.days.filter(d=>d.type!=='rest').length;
-  $('dProfS').textContent=`${esc(P.kg)} kg · ${GOALN[P.goal].toLowerCase()}`;
+  $('dProfS').textContent=got('kg')?`${P.kg} kg · ${GOALN[P.goal].toLowerCase()}`:'Add your age, height and weight';
   $('dWkS').textContent=`${n} training day${n===1?'':'s'}${W.src==='forge'?' · from the Forge':''}`;
   $('dNutS').textContent=`${STN[A.style]} · ${A.meals==='3'?'3 meals':'3 meals + snack'}`;
   const ACT={'1.2':'desk job','1.375':'train 1–3 days','1.55':'train 3–5 days','1.725':'train 6–7 days','1.9':'physical job + training'};
-  $('setupDone').innerHTML=profileSet()?'':`<div class="tsum" style="margin-top:12px"><p class="lab" style="margin:0">Check and confirm</p><p style="margin:0">${P.sex==='f'?'Female':'Male'}, ${esc(P.age)}, ${esc(P.cm)} cm, ${esc(P.kg)} kg · ${P.burnMode==='known'?esc(P.burn)+' kcal a day':ACT[P.activity]||'activity set'} · ${GOALN[P.goal].toLowerCase()} · ${n} training day${n===1?'':'s'} · ${STN[A.style]}</p><button type="button" class="btn wide" id="setupGo">Confirm setup</button></div>`;
+  $('setupDone').innerHTML=profileSet()?'':`<div class="tsum" style="margin-top:12px"><p class="lab" style="margin:0">Check and confirm</p><p style="margin:0">${P.sex==='f'?'Female':'Male'}, ${got('age')?esc(P.age):'age ?'}, ${got('cm')?esc(P.cm)+' cm':'height ?'}, ${got('kg')?esc(P.kg)+' kg':'weight ?'} · ${P.burnMode==='known'?esc(P.burn)+' kcal a day':ACT[P.activity]||'activity set'} · ${GOALN[P.goal].toLowerCase()} · ${n} training day${n===1?'':'s'} · ${STN[A.style]}</p><button type="button" class="btn wide" id="setupGo">Confirm setup</button></div>`;
 }
 
 function initTrack(){
@@ -2266,6 +2270,7 @@ function initTrack(){
     else if(b.hasAttribute('data-addx')){ADDTO=false;setLTab('recipes')}
     else if(b.classList.contains('inf')){const t=$(b.getAttribute('aria-controls'));if(t){t.hidden=!t.hidden;b.setAttribute('aria-expanded',!t.hidden)}}
     else if(b.id==='untick'){const old=TS.tick;TS.tick={};saveTS();renderShop();toast('Unticked everything',()=>{TS.tick=old;saveTS();renderShop()})}
+    else if(b.id==='setupGo'&&BODY.some(k=>!got(k))){const k=BODY.find(k=>!got(k));toast('Add your age, height and weight first');$('dProf').open=true;$(k).focus()}
     else if(b.id==='setupGo'){P.confirmed=Date.now();saveP();try{localStorage.removeItem('lab.profdraft')}catch(x){}saveW();saveA();renderSetup();showTab('today');toast('Setup saved. Locked in.')}
   });
   document.addEventListener('change',e=>{const n=e.target.dataset&&e.target.dataset.shop;if(n==null)return;if(e.target.checked)TS.tick[n]=1;else delete TS.tick[n];saveTS();e.target.closest('li').classList.toggle('got',e.target.checked);const u=$('untick'),c=Object.keys(TS.tick).length;if(!u||!c)renderShop();else u.textContent=`Untick all (${c})`});
@@ -2294,6 +2299,8 @@ if(/[?&]labtest\b/.test(location.search))window.__lab={get:()=>({P,W,A,WEEK,WT,L
 function start(d){
   const old=load('wfplan.v1')||{};/* carry over the first version's inputs */
   const draft=profileSet()?null:load('lab.profdraft');
+  if(isObj(draft))BODY.forEach(k=>{if(draft[k]!=null&&draft.typed&&draft.typed.includes(k))ENTERED.add(k)});
+  if(old.kg)BODY.forEach(k=>ENTERED.add(k));
   P={...PDEF,...(isObj(draft)?draft:{}),...(old.kg?{sex:old.sex,age:old.age,cm:old.cm,kg:old.kg,activity:old.act||PDEF.activity,burnMode:old.mode||'est',burn:old.burn||PDEF.burn,goal:old.goal||'lose'}:{}),...load(PK),...(d&&d.P||{})};
   LOG=loadLog();TS=loadTS();
   W=normW((d&&d.W)||load(WK));

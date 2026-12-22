@@ -139,12 +139,9 @@ const td=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYea
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=i=>document.getElementById(i);
 let S;try{S=JSON.parse(localStorage.getItem('ds.v1'))}catch(e){}
-if(!S){ // sample history so the page opens mid-use
- S={sample:1,h:[...PACKS[0][1].slice(0,3),PACKS[1][1][0],PACKS[2][1][2]].map((x,i)=>({id:'h'+i,n:x[0],s:x[1]})),done:{}};
- let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
- for(let d=1;d<28;d++)S.done[td(d)]=S.h.filter((h,i)=>rnd()<[.8,.6,.75,.55,.7][i]).map(h=>h.id);
- S.done[td()]=['h0','h2'];
-}
+// a new player starts with an empty list (no fake history); old sample data is cleared, real lists are never marked sample
+if(S&&S.sample){S=null;try{localStorage.removeItem('ds.v1')}catch(e){}}
+if(!S||!Array.isArray(S.h))S={h:[],done:{}};
 const save=()=>{try{localStorage.setItem('ds.v1',JSON.stringify(S))}catch(e){}};
 // The hub ticks standards too (Today list and the + sheet), so always start a change from the saved copy, never a stale one in memory
 const fresh=()=>{try{const o=JSON.parse(localStorage.getItem('ds.v1'));if(o&&Array.isArray(o.h))S=o}catch(e){}};
@@ -165,13 +162,13 @@ function render(){
   const days=`<span class="days" role="group" aria-label="Days for ${esc(h.n)}">${ORD.map(i=>`<button data-h="${esc(h.id)}" data-w="${i}" aria-pressed="${!dl||h.w.includes(i)}">${DN[i]}</button>`).join('')}</span>`;
   return `<div class="habit${r?' rest':''}"><button class="chk" aria-pressed="${o}" data-t="${esc(h.id)}" aria-label="Mark ${esc(h.n)} done">${o?'✓':''}</button><div><b>${esc(h.n)}</b><small>${dl?`<span class="dl">${r?'Rest day · ':''}${esc(dl)}</span>${h.s?' · ':''}`:''}${esc(h.s||'')}</small>${days}</div><div><span class="streak">${k} day${k===1?'':'s'}<small class="muted">streak</small></span><button class="del" data-d="${esc(h.id)}" aria-label="Delete ${esc(h.n)}">×</button></div></div>`}).join(''):'<p class="muted">No standards yet. Add one below, pick a starter pack, or import a list from Claude.</p>';
  const p=dayPct(td()),L=dueOn(td()),n=L.filter(h=>on(h.id,td())).length;
- $('pct').textContent=Math.round(p*100)+'%';$('cnt').textContent=L.length?` ${n} of ${L.length} done today`:' Rest day: nothing due today';
+ $('pct').textContent=Math.round(p*100)+'%';$('cnt').textContent=!S.h.length?' No standards yet':L.length?` ${n} of ${L.length} done today`:' Rest day: nothing due today';
  $('arc').setAttribute('stroke-dashoffset',314.16*(1-p));
  $('week').innerHTML=Array.from({length:7},(_,i)=>{const d=td(6-i),v=dayPct(d);return `<div><i><span style="height:${v*100}%"></span></i>${new Date(d+'T12:00').toLocaleDateString('en-AU',{weekday:'short'})}</div>`}).join('');
  const avg=Array.from({length:7},(_,i)=>dayPct(td(i))).reduce((a,b)=>a+b,0)/7;
- $('msg').textContent=`7-day average ${Math.round(avg*100)}%. `+(avg>=.8?'Excellent consistency. Keep the bar where it is.':avg>=.5?'Solid. Pick the one habit you miss most and make it easier.':'Too many standards at once? Cut to the two that matter most.');
+ $('msg').textContent=!S.h.length?'Add your first standard and tick it today to start a streak.':`7-day average ${Math.round(avg*100)}%. `+(avg>=.8?'Excellent consistency. Keep the bar where it is.':avg>=.5?'Solid. Pick the one habit you miss most and make it easier.':'Too many standards at once? Cut to the two that matter most.');
  $('grid').innerHTML=S.h.map(h=>`<div class="gl"><span class="small">${esc(h.n)}</span><div class="cells">${Array.from({length:28},(_,i)=>`<i class="${on(h.id,td(27-i))?'on':''}${due(h,td(27-i))?'':' off'}${i===27?' t':''}"></i>`).join('')}</div></div>`).join('');
- $('samp').textContent='Each square is a day, today on the right.'+(S.h.some(h=>h.w&&h.w.length)?' Outlined squares are rest days.':'')+(S.sample?' Sample history is shown; it clears when you tick your first habit.':'');
+ $('samp').textContent='Each square is a day, today on the right.'+(S.h.some(h=>h.w&&h.w.length)?' Outlined squares are rest days.':'')+(S.h.length?'':' Your standards show here once you add them.');
  $('packs').innerHTML=PACKS.map(([n,L],i)=>`<div class="pack"><h3>${esc(n)}</h3><ul>${L.map(x=>`<li>${esc(x[0])}</li>`).join('')}</ul><button class="btn ghost" data-p="${i}" style="margin-top:auto">Add ${esc(n.toLowerCase())} pack</button></div>`).join('');
 }
 const clearSample=()=>{if(S.sample){S.done={};delete S.sample}};
