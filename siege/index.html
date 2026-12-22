@@ -296,6 +296,9 @@ h2 .ec-i{width:26px;height:26px;font-size:14px}
 .ec-rec .ec-gbar{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}.ec-rec .ec-gbar i{display:block;height:100%;background:var(--metal,#d6b56d)}
 .ec-goal b{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
 /* turn-upright prompt shares the look of the sideways one */
+/* every tap feels instant: no double-tap zoom delay, and a press response on anything tappable */
+button,[data-act],[data-tab]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:no-preference){button:not(:disabled){transition:transform .12s cubic-bezier(.2,.8,.2,1),filter .15s}button:not(:disabled):active{transform:scale(.95);filter:brightness(1.15)}}
 </style>
 </head>
 <body>

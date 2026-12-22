@@ -893,7 +893,24 @@ function logPlanned(note,when){const p=prog(),a=S.active;const wd=whenDate(when|
  stamp(L);if(!QUIET){WHEN='today';WHENDATE=''}S.logs.push(L);S.logs.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.id-y.id);delete S.drafts[dkey()];const after=bests();
  const prs=Object.keys(after).filter(k=>after[k].date===L.date&&(!before[k]||after[k].v>before[k].v+.01)&&L.ex.some(x=>x.n===k)).map(k=>({n:k,w:after[k].w,r:after[k].r,e1rm:Math.round(after[k].v),first:!before[k]}));
  advance();return {ok:true,log:L,late:!!L.late,back:!!L.back,date:L.date,active:S.active,clearSample:hadSample,name:L.name,program:p.name,week:L.week,sets:setsDone(L),volume:Math.round(vol(L)),unit:unit(),mins,prs}}
-function publishToday(){if(QUIET||!S||!S.active)return;const p=prog();if(!p)return;const a=S.active,T=logDay();
+// ---------- the Lab's training week (hub.week.v1) follows the program you're doing ----------
+// Mon..Sun from the weekday labels on each session (unlabelled programs use the standard spread). Seeded weeks (src 'seed'
+// or none) are defaults and get overwritten; times are kept once the week is src 'forge' (they may have been adjusted); never touches a week they edited by hand in the Lab (src:'manual') until they tap "Use my program" there.
+const WLAY={1:[2],2:[0,3],3:[0,2,4],4:[0,1,3,5],5:[0,1,2,4,5],6:[0,1,2,3,4,5],7:[0,1,2,3,4,5,6]};
+function dayType(E,name){const its=E.map(e=>e.n+' '+e.note),s=its.join(' | ');
+ if(/^race day/i.test(name)||E.some(e=>/^(long |back-to-back|medium-long)/i.test(e.n)))return 'long';
+ const end=E.filter(e=>/run|ride|bike|swim|row|erg|walk|hike|jog|stair|interval|tempo|sprint|shuttle|brick|cardio/i.test(e.n)&&!/squat|deadlift|press|lunge|curl|raise|step-up|thrust|split squat|calf|plank|push-?up|pull-?up|chin-?up|\bdip|carry|swing|clean/i.test(e.n));
+ if(end.some(e=>/interval|tempo|threshold|sprint|race-?pace|vo2|sweet spot|compromised|simulation|shuttle|fast run/i.test(e.n+' '+e.note)&&!/^strides/i.test(e.n)))return 'hiit';
+ const strN=E.length-end.length;return strN>=2||strN>end.length?'strength':end.length?'cardio':'strength'}
+function publishWeek(){try{const p=prog();if(!p||!S.active)return;let cur=null;try{cur=JSON.parse(localStorage.getItem('hub.week.v1'))}catch(e){}if(cur&&cur.src==='manual')return;
+ const a=S.active,ds=daysFor(p,a.week)||[],lay=ds.every(d=>/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/.test(d[0]))?ds.map(d=>['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(d[0].slice(0,3))):(WLAY[ds.length]||WLAY[7]).slice(0,ds.length);
+ const RANK={long:4,hiit:3,strength:2,cardio:1},out=[...Array(7)].map((_,i)=>({type:'rest',time:(cur&&cur.src==='forge'&&cur.days&&cur.days[i]&&cur.days[i].time)||'',dur:''}));
+ ds.forEach((d,k)=>{const i=lay[k];if(i<0||i>6)return;const E=exsFor(p,a.week,k),t=dayType(E,d[0]),m=estMins(E),o=out[i];
+  if(o.type==='rest'){o.type=t;o.dur=String(m)}else{o.dur=String((+o.dur||0)+m);if(RANK[t]>RANK[o.type])o.type=t}});
+ out.forEach(o=>{if(o.type!=='rest'&&!o.time)o.time=o.type==='long'?'07:00':'17:30';if(o.type==='rest')o.dur=''});
+ const w={v:1,src:'forge',pid:p.id,week:a.week,days:out};const strip=x=>JSON.stringify({...x,updated:0});if(cur&&strip(cur)===strip(w))return;
+ w.updated=Date.now();localStorage.setItem('hub.week.v1',JSON.stringify(w))}catch(e){}}
+function publishToday(){if(QUIET||!S||!S.active)return;publishWeek();const p=prog();if(!p)return;const a=S.active,T=logDay();
  const base={v:1,updated:Date.now(),date:T,pid:p.id,program:p.name,week:a.week,weeks:p.weeks,day:a.day,doneToday:S.logs.some(l=>!l.sample&&l.date===T),catchUp:catchUp(),backdate:{yesterday:addDay(T,-1),creditLeft:Math.max(0,BACKCAP-S.logs.filter(l=>!l.sample&&l.back&&!l.late&&l.at&&logDay(Date.parse(l.at))>=addDay(T,-6)).length)},raceDate:a.raceDate||''};
  if(a.complete){const nx=nextOf(p);try{localStorage.setItem('tb.today',JSON.stringify({...base,state:'block-complete',next:nx?{id:nx.id,name:nx.name,block:nx.block}:null}))}catch(e){}return}
  const E=exsFor(p,a.week,a.day);let dry=null;const keep=S,keepOpen=OPEN;

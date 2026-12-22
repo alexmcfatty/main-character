@@ -28,6 +28,7 @@
 #mcgate .row{display:flex;gap:10px;margin-top:20px}
 #mcgate .row .btn{flex:1}
 #mcgate .link{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;padding:12px 0;text-decoration:underline;text-underline-offset:3px}
+#mcgate .btn{touch-action:manipulation;transition:transform .12s}#mcgate .btn:active{transform:scale(.96)}#mcgate .btn.busy{color:transparent;position:relative}#mcgate .btn.busy::after{content:'';position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2.5px solid rgba(0,0,0,.2);border-top-color:#171208;animation:mcspin .7s linear infinite}@keyframes mcspin{to{transform:rotate(360deg)}}
 #mcgate .msg{min-height:22px;margin-top:14px;font-size:14px;color:var(--brass)}
 #mcgate .msg.err{color:var(--risk,#e6a49c)}
 #mcacct{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
@@ -79,7 +80,7 @@
     const b = f.querySelector('[type=submit]'), em = $('mcem') ? $('mcem').value.trim() : '', pw = $('mcpw') ? $('mcpw').value : '';
     if (mode !== 'newpw' && !/^\S+@\S+\.\S+$/.test(em)) return say('Enter your email.', 1);
     if (mode !== 'reset' && pw.length < 8) return say('Use a password of at least 8 characters.', 1);
-    b.disabled = true; say('');
+    b.disabled = true; b.classList.add('busy'); say('');
     try {
       if (mode === 'in') {
         const { error } = await sb.auth.signInWithPassword({ email: em, password: pw }); if (error) throw error;
@@ -94,7 +95,7 @@
         mode = 'in'; const { data } = await sb.auth.getSession(); if (data.session) return start(data.session.user);
       }
     } catch (e) { say(nice(e), 1); }
-    b.disabled = false;
+    b.disabled = false; b.classList.remove('busy');
   }
 
   // ---------- account on this device ----------

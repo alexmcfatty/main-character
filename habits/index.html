@@ -146,6 +146,9 @@ if(!S){ // sample history so the page opens mid-use
  S.done[td()]=['h0','h2'];
 }
 const save=()=>{try{localStorage.setItem('ds.v1',JSON.stringify(S))}catch(e){}};
+// The hub ticks standards too (Today list and the + sheet), so always start a change from the saved copy, never a stale one in memory
+const fresh=()=>{try{const o=JSON.parse(localStorage.getItem('ds.v1'));if(o&&Array.isArray(o.h))S=o}catch(e){}};
+addEventListener('storage',e=>{if(e.key==='ds.v1'||e.key==null){fresh();render()}});
 const on=(id,d)=>(S.done[d]||[]).includes(id);
 // optional weekdays per habit: h.w = [0..6] (JS getDay, 0 = Sunday); missing = every day
 const DK=['sun','mon','tue','wed','thu','fri','sat'],DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ORD=[1,2,3,4,5,6,0];
@@ -173,19 +176,19 @@ function render(){
 }
 const clearSample=()=>{if(S.sample){S.done={};delete S.sample}};
 $('list').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
- if(t.dataset.t){clearSample();const d=td(),a=S.done[d]=S.done[d]||[],i=a.indexOf(t.dataset.t);i>-1?a.splice(i,1):a.push(t.dataset.t);save();render()}
- if(t.dataset.d){const i=S.h.findIndex(h=>h.id===t.dataset.d);if(i<0)return;const [h]=S.h.splice(i,1);save();render();showUndo(h,i)}
- if(t.dataset.h){const h=S.h.find(x=>x.id===t.dataset.h);if(!h)return;const i=+t.dataset.w;let w=h.w&&h.w.length?[...h.w]:[0,1,2,3,4,5,6];w=w.includes(i)?w.filter(x=>x!==i):[...w,i];if(!w.length)return;if(w.length===7)delete h.w;else h.w=w.sort();save();render();const b=document.querySelector(`.days button[data-h="${CSS.escape(h.id)}"][data-w="${i}"]`);b&&b.focus()}});
+ if(t.dataset.t){fresh();clearSample();const d=td(),a=S.done[d]=S.done[d]||[],i=a.indexOf(t.dataset.t);i>-1?a.splice(i,1):a.push(t.dataset.t);save();render()}
+ if(t.dataset.d){fresh();const i=S.h.findIndex(h=>h.id===t.dataset.d);if(i<0)return;const [h]=S.h.splice(i,1);save();render();showUndo(h,i)}
+ if(t.dataset.h){fresh();const h=S.h.find(x=>x.id===t.dataset.h);if(!h)return;const i=+t.dataset.w;let w=h.w&&h.w.length?[...h.w]:[0,1,2,3,4,5,6];w=w.includes(i)?w.filter(x=>x!==i):[...w,i];if(!w.length)return;if(w.length===7)delete h.w;else h.w=w.sort();save();render();const b=document.querySelector(`.days button[data-h="${CSS.escape(h.id)}"][data-w="${i}"]`);b&&b.focus()}});
 let lastDel=null,tTimer=0;
 const hideToast=()=>{clearTimeout(tTimer);$('toast').hidden=true;lastDel=null};
 function showUndo(h,i){lastDel={h,i};$('tmsg').textContent=`Deleted "${h.n}"`;$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(hideToast,6000)}
 $('tund').addEventListener('click',()=>{if(!lastDel)return;const {h,i}=lastDel;if(!S.h.some(x=>x.id===h.id))S.h.splice(Math.min(i,S.h.length),0,h);save();render();hideToast();const b=document.querySelector(`[data-t="${CSS.escape(h.id)}"]`);b&&b.focus()});
 $('toast').addEventListener('mouseenter',()=>clearTimeout(tTimer));$('toast').addEventListener('mouseleave',()=>{if(lastDel)tTimer=setTimeout(hideToast,3000)});
 const add=(n,s)=>{if(!n||S.h.some(h=>h.n.toLowerCase()===n.toLowerCase()))return;S.h.push({id:nid(),n,s:s||''})};
-$('addb').addEventListener('click',()=>{const v=$('new').value.trim();if(v){add(v);$('new').value='';save();render()}});
+$('addb').addEventListener('click',()=>{const v=$('new').value.trim();if(v){fresh();add(v);$('new').value='';save();render()}});
 $('new').addEventListener('keydown',e=>{if(e.key==='Enter')$('addb').click()});
 $('edit').addEventListener('click',()=>{const l=$('left').classList.toggle('editing');$('edit').textContent=l?'Done editing':'Edit list'});
-$('packs').addEventListener('click',e=>{const i=e.target.dataset.p;if(i==null)return;PACKS[i][1].forEach(x=>add(x[0],x[1]));save();render()});
+$('packs').addEventListener('click',e=>{const i=e.target.dataset.p;if(i==null)return;fresh();PACKS[i][1].forEach(x=>add(x[0],x[1]));save();render()});
 
 /* ---------- Import from Claude ---------- */
 const PROMPT=`I use a free daily habit tracker called Daily standards (the Dojo). It holds a short list of standards: actions I tick off each day to build streaks. Each standard has a name, a short note, and optionally the days of the week it applies to. A standard with no days applies every day.
@@ -279,7 +282,7 @@ $('cpy').addEventListener('click',()=>{const m=$('cpym'),sel=()=>{$('prm').focus
 $('pvw').addEventListener('click',()=>{$('imsg').textContent='';const r=readReply($('paste').value);$('ierr').textContent=r.err||'';parsed=r.items||null;showPreview()});
 $('paste').addEventListener('input',()=>{parsed=null;$('prev').replaceChildren();$('apl').hidden=true;$('ierr').textContent=''});
 document.querySelectorAll('input[name=mode]').forEach(x=>x.addEventListener('change',showPreview));
-$('apl').addEventListener('click',()=>{if(!parsed)return;const m=mode(),r=plan(parsed,m);
+$('apl').addEventListener('click',()=>{if(!parsed)return;fresh();const m=mode(),r=plan(parsed,m);
  undoS=JSON.parse(JSON.stringify(S));
  if(S.sample){S.h=[];S.done={};delete S.sample}
  const byName=new Map(S.h.map(h=>[h.n.toLowerCase(),h]));

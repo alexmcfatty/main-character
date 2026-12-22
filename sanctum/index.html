@@ -94,6 +94,9 @@ const DEF=[['Pray','Start or end the day talking to God'],['Read scripture or wi
 let S;try{S=JSON.parse(localStorage.getItem('sn.v1'))}catch(e){}
 if(!S){S={sample:1,p:DEF.map((x,i)=>({id:'p'+i,n:x[0],s:x[1]})),done:{},g:{},j:{}};let k=11;for(let d=1;d<28;d++){k=(k*37+11)%101;S.done[td(d)]=S.p.filter((_,i)=>((k+i*13)%10)<[8,6,7,6,5][i]).map(p=>p.id)}S.done[td()]=['p0']}
 const save=()=>{try{localStorage.setItem('sn.v1',JSON.stringify(S))}catch(e){}};
+// The hub ticks practices too (Today list and the + sheet), so always start a change from the saved copy, never a stale one in memory
+const fresh=()=>{try{const o=JSON.parse(localStorage.getItem('sn.v1'));if(o&&Array.isArray(o.p))S=o}catch(e){}};
+addEventListener('storage',e=>{if(e.key==='sn.v1'||e.key==null){fresh();render()}});
 const clearSample=()=>{if(S.sample){delete S.sample;S.done={};S.g={};S.j={}}};
 const due=d=>S.p.filter(p=>!Array.isArray(p.w)||!p.w.length||p.w.includes(dow(d)));
 const isOn=(id,d)=>(S.done[d]||[]).includes(id);
@@ -111,13 +114,16 @@ function render(){
  $('weeks').innerHTML=S.p.map(p=>`<div class="gl"><span>${esc(p.n)}</span><div class="grid">${Array.from({length:28},(_,i)=>{const dd=td(27-i);return `<i class="${isOn(p.id,dd)?'on':''}${i===27?' t':''}"></i>`}).join('')}</div></div>`).join('');
 }
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.t){clearSample();const d=td(),a=S.done[d]=S.done[d]||[],i=a.indexOf(b.dataset.t);i>-1?a.splice(i,1):a.push(b.dataset.t);save();render()}
- if(b.dataset.d){S.p=S.p.filter(p=>p.id!==b.dataset.d);save();render()}});
+ if(b.dataset.t){fresh();clearSample();const d=td(),a=S.done[d]=S.done[d]||[],i=a.indexOf(b.dataset.t);i>-1?a.splice(i,1):a.push(b.dataset.t);save();render()}
+ if(b.dataset.d){fresh();S.p=S.p.filter(p=>p.id!==b.dataset.d);save();render()}});
 $('samp').addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(!b)return;const L=b.dataset.start==='mind'?MIND:DEF;S={p:L.map((x,i)=>({id:'p'+Date.now().toString(36)+i,n:x[0],s:x[1]})),done:{},g:{},j:{}};save();render()});
-$('addp').addEventListener('click',()=>{const v=$('newp').value.trim();if(!v)return;S.p.push({id:'p'+Date.now().toString(36),n:v.slice(0,50),s:''});$('newp').value='';save();render()});
+$('addp').addEventListener('click',()=>{const v=$('newp').value.trim();if(!v)return;fresh();S.p.push({id:'p'+Date.now().toString(36),n:v.slice(0,50),s:''});$('newp').value='';save();render()});
 $('newp').addEventListener('keydown',e=>{if(e.key==='Enter')$('addp').click()});
 $('edit').addEventListener('click',()=>{const on=$('left').classList.toggle('editing');$('edit').textContent=on?'Done':'Edit list'});
-['g0','g1','g2','jr'].forEach(id=>$(id).addEventListener('input',()=>{clearSample();const d=td();S.g[d]=['g0','g1','g2'].map(x=>$(x).value);S.j[d]=$('jr').value;syncReflect();save();render()}));
+// writing: save once typing pauses (or the field loses focus), not on every key, so the hub isn't re-scoring half a word
+let wT=0;const writeSave=()=>{clearTimeout(wT);fresh();clearSample();const d=td();S.g[d]=['g0','g1','g2'].map(x=>$(x).value);S.j[d]=$('jr').value;syncReflect();save();render()};
+['g0','g1','g2','jr'].forEach(id=>{$(id).addEventListener('input',()=>{clearTimeout(wT);wT=setTimeout(writeSave,800)});$(id).addEventListener('change',writeSave)});
+addEventListener('pagehide',()=>{if(wT)writeSave()});
 // ---------- import from Claude ----------
 const PROMPT=`I use a free daily practice tracker called The Sanctum, for faith and the mind. It holds a short list of practices I tick off each day: things like prayer, scripture or other reading, stillness, gratitude, journaling and learning.
 
@@ -143,7 +149,7 @@ $('impbtn').addEventListener('click',window.openImport);
 $('impclose').addEventListener('click',()=>{$('imp').hidden=true});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(PROMPT);$('copy').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('prompt'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Selected, copy it'}});
 $('check').addEventListener('click',()=>{try{PARSED=parse($('paste').value);$('imsg').innerHTML='<div class="pv">'+PARSED.map(p=>`<div>• <b>${esc(p.n)}</b> <span class="muted">${esc(p.s)}${p.w?' · '+p.w.map(x=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x]).join(', '):''}</span></div>`).join('')+'</div>';$('apply').disabled=false}catch(e){PARSED=null;$('apply').disabled=true;$('imsg').innerHTML='<p class="err">'+esc(e.message||"That isn't valid JSON.")+'</p>'}});
-$('apply').addEventListener('click',()=>{if(!PARSED)return;PREVS=JSON.stringify(S);clearSample();S.p=PARSED.map((p,i)=>{const old=S.p.find(x=>x.n.toLowerCase()===p.n.toLowerCase());return{id:old?old.id:'p'+Date.now().toString(36)+i,...p}});save();render();$('undo').hidden=false;$('apply').disabled=true;$('imsg').innerHTML=`<p class="ok">${PARSED.length} practices loaded.</p>`});
+$('apply').addEventListener('click',()=>{if(!PARSED)return;fresh();PREVS=JSON.stringify(S);clearSample();S.p=PARSED.map((p,i)=>{const old=S.p.find(x=>x.n.toLowerCase()===p.n.toLowerCase());return{id:old?old.id:'p'+Date.now().toString(36)+i,...p}});save();render();$('undo').hidden=false;$('apply').disabled=true;$('imsg').innerHTML=`<p class="ok">${PARSED.length} practices loaded.</p>`});
 $('undo').addEventListener('click',()=>{if(!PREVS)return;S=JSON.parse(PREVS);PREVS=null;save();render();$('undo').hidden=true;$('imsg').innerHTML='<p class="ok">Undone.</p>'});
 render();
 }
