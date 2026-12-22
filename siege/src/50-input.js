@@ -19,6 +19,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act
  if(D.tup){train(D.tup);refresh();return}
  if(D.claim){claim(D.claim);refresh();return}
  if(D.act==='debrief'){debrief();refresh();return}
+ if(D.act==='mind'){mindClaim();refresh();return}
+ if(D.act==='kit'){KIT_ON=!KIT_ON&&intel()>=KIT;refresh();return}
+ if(D.act==='proj'){buyProject();refresh();return}
  if(D.raid!=null){startRaid(+D.raid);return}
  if(D.tr&&BATTLE){BATTLE.pick=D.tr;document.querySelectorAll('[data-tr]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tr===D.tr));return}
  if(D.act==='slam'&&BATTLE){slam();barUpd();return}
@@ -31,12 +34,12 @@ addEventListener('resize',()=>{layout();if(EDIT)editDraw()});
 addEventListener('orientationchange',()=>{[200,600].forEach(t=>setTimeout(()=>{safeAreas();layout();if(EDIT)editDraw()},t))});
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(Math.abs(innerWidth-W)>1||Math.abs(innerHeight-H)>1){safeAreas();layout()}});
 // another tab or the hub changed saved data: reload only what Siege reads, keep the current selection, and never yank a panel mid-tap
-addEventListener('storage',e=>{const k=e&&e.key;if(k&&!['sg.v1','hub.today.v1','hub.game.v1','mc.opp'].includes(k))return;if(BATTLE||RESULT)return;
+addEventListener('storage',e=>{const k=e&&e.key;if(k&&!['sg.v1','hub.today.v1','hub.game.v1','mc.opp','sn.v1'].includes(k))return;if(BATTLE||RESULT)return;
  if((!k||k==='sg.v1')&&!EDIT){const raw=localStorage.getItem('sg.v1');let mine='';try{mine=JSON.stringify(G)}catch(x){}
   if(raw!==mine){const s=SEL&&{t:SEL.t,x:SEL.x,y:SEL.y},mv=SEL&&SEL.moving;G=migrate(get('sg.v1'));SEL=s?G.b.find(o=>o.t===s.t&&o.x===s.x&&o.y===s.y)||null:null;if(SEL&&mv)SEL.moving=true}}
- logDay();softRefresh()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else{last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);if(!BATTLE&&!RESULT){logDay();refresh()}}});
-logDay();layout();refresh();raf=requestAnimationFrame(loop);
+ logDay();softRefresh();if(k==='hub.today.v1')setTimeout(nightCheck,600)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else{last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);if(!BATTLE&&!RESULT){logDay();refresh();setTimeout(nightCheck,600)}}});
+logDay();layout();refresh();raf=requestAnimationFrame(loop);setTimeout(nightCheck,900);
 window.siegeRender=()=>{layout();if(!BATTLE&&!RESULT){logDay();refresh()}};
 // test hooks: run a battle forward without waiting for frames; deploy in grid units; read the economy
 window.siegeFast=secs=>{let n=Math.round(secs*60);while(BATTLE&&!BATTLE.over&&n-->0)step(1/60);return BATTLE&&BATTLE.over?{over:1}:BATTLE&&{t:BATTLE.t,pct:pctOf(BATTLE)}};

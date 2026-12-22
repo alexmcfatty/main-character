@@ -19,7 +19,7 @@ const B={
  tower:{n:'Sniper nest',c:'#7aa7ff',cat:'def',tgt:1,air:1,h:1.15,hp:lvl(360),dmg:lvl(8),rng:5.2,rate:.6,cost:[45,55,90,150,230],lim:[0,1,1,1,2,2,3,3],d:'Long range, with a searchlight. The only defence that hits flyers.'},
  mortar:{n:'Mortar pit',c:'#f0a040',cat:'def',tgt:1,h:.3,hp:lvl(450),dmg:lvl(22),rng:6.2,min:1.6,splash:1.2,rate:3.5,flight:1.1,cost:[90,90,140,220,320],lim:[0,0,1,1,1,2,2,2],d:'Lobs shells that hit every raider nearby. Can\'t hit raiders right next to it.'},
  wall:{n:'Barricade',c:'#8b9099',cat:'def',h:.36,hp:lvl(300),cost:[3,5,8,12,18],lim:[8,12,16,20,24,28,32,36],d:'Stone and iron. Slows raiders down.'},
- vault:{n:'Vault',c:'#3fb584',cat:'core',tgt:1,h:.5,hp:lvl(520),loot:[.04,.06,.08,.10,.12],cost:[40,45,80,130,200],lim:[1,1,1,1,2,2,2,2],d:'Each vault adds raid loot: 4% at level 1 up to 12% at level 5.'},
+ vault:{n:'Vault',c:'#3fb584',cat:'core',tgt:1,h:.5,hp:lvl(520),loot:[.04,.06,.08,.10,.12],cost:[40,45,80,130,200],lim:[1,1,1,1,2,2,2,2],d:'Each vault adds raid loot: 4% at level 1 up to 12% at level 5. All loot bonuses together cap at +40%.'},
  barracks:{n:'Armoury',c:'#b184dc',cat:'core',tgt:1,h:.55,max:8,hp:lvl(420),cost:[60,60,110,180,280,400,550,720],lim:[1,1,1,1,1,1,1,1],d:'Crew size, new raider types, and how far raiders can train.'},
  mine:{n:'Proximity mine',c:'#ff6a3d',cat:'trap',walk:1,trap:1,h:.06,max:1,hp:[1],dmg:[70],splash:1.4,cost:[20],lim:[0,2,2,3,3,4,5,6],d:'Hidden. Blows when a raider on foot steps close.'},
  spikes:{n:'Spike strip',c:'#c9ced6',cat:'trap',walk:1,h:.05,max:1,hp:[1],dps:10,slow:.5,cost:[30],lim:[0,0,1,2,2,3,3,4],d:'Halves a raider\'s speed and shreds them while they cross.'},
@@ -55,13 +55,13 @@ const ZK2=Object.keys(ZONES);
 
 // ---------- save ----------
 const START={v:2,b:[{t:'th',x:8,y:8,l:1},{t:'cannon',x:6,y:7,l:1},{t:'barracks',x:11,y:10,l:1},{t:'wall',x:7,y:11,l:1},{t:'wall',x:8,y:11,l:1},{t:'wall',x:9,y:11,l:1},{t:'wall',x:10,y:11,l:1},{t:'lamp',x:7,y:6,l:1}],
- spent:0,loot:0,used:{d:'',n:0},best:{},raids:0,wins:0,intel:0,iearn:0,tl:{},ms:{},fw:'',deb:'',log:{},born:'',tr:0,trBest:0,rv:0};
+ spent:0,loot:0,used:{d:'',n:0},best:{},raids:0,wins:0,intel:0,iearn:0,tl:{},ms:{},fw:'',deb:'',log:{},born:'',tr:0,trBest:0,rv:0,mind:{},proj:0,def:null};
 function migrate(g){if(!g||!Array.isArray(g.b))g=JSON.parse(JSON.stringify(START));
  if(!(g.v>=2)){ // v1 saves were built on an 11x11 block: centre them on the bigger block, keep every level and field
   if(g.b.every(o=>o.x>=0&&o.y>=0&&o.x<=10&&o.y<=10))g.b.forEach(o=>{o.x+=4;o.y+=4});g.v=2}
  g.b=g.b.filter(o=>B[o.t]);g.b.forEach(o=>{o.l=Math.max(1,Math.min(B[o.t].max||5,o.l|0||1))});
  g.spent=+g.spent||0;g.loot=+g.loot||0;g.used=g.used&&g.used.d!=null?g.used:{d:'',n:0};g.best=g.best||{};g.raids=g.raids|0;g.wins=g.wins|0;
- g.intel=+g.intel||0;g.iearn=+g.iearn||g.intel;g.tl=g.tl||{};g.ms=g.ms||{};g.fw=g.fw||'';g.deb=g.deb||'';g.log=g.log||{};g.born=g.born||today();g.tr=Math.max(0,g.tr|0);g.trBest=Math.max(g.tr,g.trBest|0);g.rv=g.rv|0;delete g.bty;return g}
+ g.intel=+g.intel||0;g.iearn=+g.iearn||g.intel;g.tl=g.tl||{};g.ms=g.ms||{};g.fw=g.fw||'';g.deb=g.deb||'';g.log=g.log||{};g.born=g.born||today();g.tr=Math.max(0,g.tr|0);g.trBest=Math.max(g.tr,g.trBest|0);g.rv=g.rv|0;g.mind=g.mind&&typeof g.mind==='object'?g.mind:{};g.proj=Math.max(0,g.proj|0);g.def=g.def&&typeof g.def==='object'?g.def:null;delete g.bty;return g}
 let G=migrate(get('sg.v1'));
 const save=()=>put('sg.v1',G);
 
@@ -69,7 +69,7 @@ const save=()=>put('sg.v1',G);
 const addDays=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return ymd(x)};
 function life(){const h=get('hub.today.v1')||{},g=get('hub.game.v1')||{};const fresh=h.date===today(),zs=g.zones||{};
  const on=ZK2.filter(z=>zs[z]!==false);
- return {next:fresh&&typeof h.next==='string'?h.next.slice(0,40):'',done:fresh?h.done||0:0,total:fresh?h.total||0:0,tot:h.tot!=null?h.tot:g.tot||0,streak:h.streak||0,lv:h.lv||g.lv||1,zx:h.zx||{},dz:fresh?h.dz||{}:{},dayXP:fresh?h.dayXP||0:0,on:on.length?on:ZK2}}
+ return {next:fresh&&typeof h.next==='string'?h.next.slice(0,40):'',done:fresh?h.done||0:0,total:fresh?h.total||0:0,tot:h.tot!=null?h.tot:g.tot||0,streak:h.streak||0,lv:h.lv||g.lv||1,zx:h.zx||{},dz:fresh?h.dz||{}:{},dayXP:fresh?h.dayXP||0:0,on:on.length?on:ZK2,cd:fresh?(h.cd!=null?h.cd:h.done||0):0,ct:fresh?(h.ct!=null?h.ct:h.total||0):0,zd:fresh?(h.zd&&typeof h.zd==='object'?h.zd:null):{},yd:h.yd||null,mode:fresh?h.mode||'':''}}
 // remember which days you showed up (the hub only shares today), so readiness can see the last week
 function logDay(){const L=life();if(L.dayXP>0&&G.log[today()]!==L.dayXP){G.log[today()]=L.dayXP;const cut=addDays(today(),-14);Object.keys(G.log).forEach(d=>{if(d<cut)delete G.log[d]});save()}}
 const newbie=()=>G.born>addDays(today(),-7);
@@ -79,14 +79,16 @@ const zl=x=>Math.min(20,Math.floor(Math.sqrt((+x||0)/40))); // zone power level 
 // zone gets the average of your active zones. Spread the same total XP over 2 zones or 5 and every power is level.
 function zoneXP(L){const on=L.on,n=on.length,sum=on.reduce((a,z)=>a+(+L.zx[z]||0),0),e={};ZK2.forEach(z=>e[z]=on.includes(z)?(+L.zx[z]||0)*n/5:sum/5);return e}
 // a switched-off zone's daily bonus is earned by doing every zone you do use today (as fair as doing all five)
-function zoneToday(L){const on=L.on,all=on.every(z=>(L.dz[z]||0)>0),t={};ZK2.forEach(z=>t[z]=on.includes(z)?(L.dz[z]||0)>0:all);return t}
+// a zone counts as done today when one of its own directives is done (custom and bonus directives don't count)
+function zoneToday(L){const has=z=>L.zd?!!L.zd[z]:(L.dz[z]||0)>0,on=L.on,all=on.every(has),t={};ZK2.forEach(z=>t[z]=on.includes(z)?has(z):all);return t}
 // Everything real life gives you in Siege, in one place. Capped so balance holds from zero effort to full effort.
 function power(){const L=life(),e=zoneXP(L),z={},td=zoneToday(L);ZK2.forEach(k=>z[k]=zl(e[k]));
  const act=active7(),ready=newbie()?1:Math.round((.7+.3*Math.min(1,act/5))*100)/100;
- const hp=Math.min(45,Math.min(20,L.streak*2)+Math.min(15,z.forge)+perk('hp')+(td.lab?5:0));
+ const sk=L.mode==='light'?.5:1,stk=Math.round(Math.min(20,L.streak*2)*sk); // Light mode: streak powers at half strength
+ const hp=Math.min(45,stk+Math.min(15,z.forge)+perk('hp')+(td.lab?5:0));
  const dmg=Math.min(45,Math.min(15,Math.floor(L.lv/2))+Math.min(15,z.forge)+perk('dmg')+(td.forge?10:0));
  return {hp,dmg,ready,act,spd:perk('spd'),time:perk('time')+Math.min(4,Math.floor(z.sanctum/4)),heal:Math.min(30,z.lab*2)+(td.lab?10:0),
-  disc:Math.min(10,Math.floor(z.dojo/2))+(td.dojo?5:0),loot:Math.min(15,z.vault)+(td.vault?10:0)+Math.min(20,L.streak*2),slam:td.sanctum,slamCd:Math.round(Math.max(3,10-z.sanctum*.35)*10)/10,z,td,L}}
+  disc:Math.min(10,Math.floor(z.dojo/2))+(td.dojo?5:0),loot:Math.min(15,z.vault)+(td.vault?10:0)+stk,stk,sk,slam:td.sanctum,slamCd:Math.round(Math.max(3,10-z.sanctum*.35)*10)/10,z,td,L}}
 const boosts=power;
 // "Forge" or, if the Forge is switched off, the zones that stand in for it
 const zoneSrc=z=>{const on=life().on;return on.includes(z)?ZONES[z].n:on.map(k=>ZONES[k].n).join(' and ')};
@@ -94,10 +96,13 @@ const zoneSrc=z=>{const on=life().on;return on.includes(z)?ZONES[z].n:on.map(k=>
 // ---------- currencies ----------
 const credits=()=>Math.floor(life().tot/XPC)+G.loot-G.spent;
 const intel=()=>Math.floor(G.intel);
-// Crews (the daily raid allowance): each directive done today trains a crew, plus 1 free crew a day, max 4. A raid uses a crew.
-// After your first week the free crew needs at least one directive done. No timers: real life is the only way to train faster.
-// Crews don't carry over to tomorrow, so a day is never more than 4 raids.
-const raidsMax=()=>{const d=life().done;return d>0?Math.min(4,1+d):newbie()?1:0};
+// Crews (the daily raid allowance) follow the share of today's core directives done (custom and bonus ones don't count):
+// 1 for your first directive, then +1 at 25%, 50% and 80% of the list, max 4. In your first week you get 1 free crew with none done.
+// No timers: real life is the only way to train faster. Crews don't carry over, so a day is never more than 4 raids.
+const CREW_AT=[.25,.5,.8];
+const raidsMax=()=>{const L=life(),d=L.cd,t=L.ct||1,s=d/t;return d>0?1+CREW_AT.filter(x=>s>=x).length:newbie()?1:0};
+// how many more core directives train the next crew (0 = already at 4)
+function nextCrew(){const L=life(),d=L.cd,t=Math.max(1,L.ct);if(raidsMax()>=4)return 0;if(!d)return 1;const th=CREW_AT.find(x=>d/t<x);return Math.max(1,Math.ceil(th*t-1e-9)-d)}
 const raidsLeft=()=>Math.max(0,raidsMax()-(G.used.d===today()?G.used.n:0));
 const thL=()=>(G.b.find(x=>x.t==='th')||{l:1}).l;
 const count=t=>G.b.filter(x=>x.t===t).length;
@@ -123,16 +128,32 @@ function nextGoal(){const m=thL();if(m<MAXM)return {n:`Manor ${m+1}`,cost:price(
  let best=null;G.b.forEach(o=>{const c=upCost(o);if(c!=null&&o.l<capL(o.t)&&(!best||c<best.cost))best={n:`${B[o.t].n} ${o.l+1}`,cost:c,have:credits(),o}});return best}
 // the real-life action that would help most right now
 function lifePrompt(){const p=power(),L=p.L,on=L.on;
- const nd=L.next?`Finish '${L.next}'`:'Finish a directive';
+ const nn=nextCrew(),nd=L.next?`Finish '${L.next}'${nn>1?` and ${nn-1} more`:''}`:nn>1?`Finish ${nn} more directives`:'Finish a directive';
  if(!raidsLeft()&&raidsMax()<4)return `${nd} to train another crew.`;
  if(!raidsLeft())return 'All 4 crews used today. Back tomorrow: the real work happens outside Siege.';
  const say={forge:'Train today: +10% raider damage.',lab:'Log your food today: +5% raider health, +10% healing.',vault:'Do a money task today: +10% raid loot.',dojo:'Keep a standard today: 5% off everything you build.',sanctum:'Take time for your mind today: the Warden\'s Slam starts charged.'};
  for(const z of ['forge','lab','vault','dojo','sanctum'])if(on.includes(z)&&!p.td[z])return say[z];
- if(!on.some(z=>p.td[z]))return 'Earn XP in any zone today to power up your crew.';
+ if(!on.some(z=>p.td[z]))return 'Finish a directive in any zone today to power up your crew.';
  if(raidsMax()<4)return `${nd} to train another crew (${raidsMax()}/4 today).`;
  return 'Everything done today. Your crew is at full strength.'}
-// Daily debrief: Intel for the directives you finished and your streak. Real life only.
-const debriefVal=()=>{const L=life();return L.done?3*L.done+Math.min(10,L.streak):0};
+// Daily debrief: Intel for how much of yesterday's core list you finished (its final count, so claiming early never pays less
+// and ticking then unticking pays nothing), plus your streak. Custom and bonus directives don't count. One claim a day.
+const debriefVal=()=>{const L=life(),y=L.yd;if(!y||y.date!==addDays(today(),-1)||!(y.cd>0))return 0;
+ return Math.round(24*Math.min(1,y.cd/Math.max(1,y.ct)))+Math.round(Math.min(10,L.streak)*(L.mode==='light'?.5:1))};
+// Mind challenge (Sanctum brain games): sn.v1.mind.bonus[date] = tokens joined by '+'. Each token pays once, within 14 days.
+const MIND_PAY={pb:4,streak:6,trio:2},MIND_DAYS=14;
+const MIND_LBL={pb:'personal best',streak:'7-day streak',trio:'all three games'};
+function mindDue(){const b=(((get('sn.v1')||{}).mind)||{}).bonus||{},cut=addDays(today(),-(MIND_DAYS-1)),out=[];
+ Object.keys(b).forEach(d=>{if(!/^\d{4}-\d\d-\d\d$/.test(d)||d<cut||d>today())return;
+  String(b[d]||'').split('+').forEach(t=>{if(MIND_PAY[t]&&!G.mind[d+':'+t])out.push({d,t,v:MIND_PAY[t]})})});return out}
+const mindVal=()=>mindDue().reduce((a,x)=>a+x.v,0);
+// Field kit: spend Intel before a raid for +10% raider health and damage that raid (still inside the 45% cap)
+const KIT=20;let KIT_ON=false;
+// City restoration: an endless cosmetic credit sink once every upgrade is done. Lights a district on the skyline, +10 Intel,
+// counts toward rank. No power, so balance is untouched.
+const PROJ_BASE=400,PROJ_GROW=1.1,PROJ_INTEL=10;
+const projCost=()=>Math.round(PROJ_BASE*Math.pow(PROJ_GROW,G.proj));
+const projOpen=()=>!nextGoal()&&!(typeof recommend==='function'&&recommend()); // only once nothing is left to build or upgrade
 
 // ---------- goals: one-off wins that pay Intel ----------
 const MS=[
@@ -166,10 +187,13 @@ const chapterOpen=c=>c<=0||chStars(c-1)>=CH_GATE&&chapterOpen(c-1);
 const storyOpen=i=>i===0||(G.best[i-1]||0)>=1&&chapterOpen(chOf(i));
 const LOOT=[12,18,26,36,48,62,78,96];    // credits for a full 3 stars, by hideout tier (story pays STORYF of it once; rivals RIVALF every time)
 const INTEL=[2,3,4,5,6,7,8,10];          // Intel per new story star, by tier
-const STORYF=.5,RIVALF=.2;
+const STORYF=.5,RIVALF=.1;
 // Like Clash's loot penalty: hitting hideouts below your Manor pays less, harder ones pay more.
 const relMult=(tier,m)=>{const d=tier-(m||thL());return d>=3?1.6:d===2?1.4:d===1?1.2:d===0?1:d===-1?.9:d===-2?.5:d===-3?.25:.08};
-const lootMult=()=>(1+vaultBonus())*(1+power().loot/100);
+// loot bonuses (vaults + Vault zone + today + streak) add up, capped at +40% in total
+const LOOT_CAP=40;
+const lootBonus=()=>Math.min(LOOT_CAP,Math.round(vaultBonus()*100)+power().loot);
+const lootMult=()=>1+lootBonus()/100;
 // what a target would pay for 3 stars now (story: only the stars you don't have yet)
 function lootPreview(e){return payout(e,3,e.rival?0:Math.min(3,G.best[e.id]||0))}
 // ---- Rival raids: other players' latest bases (the hub fills mc.opp), or bot rivals when there are none. Defenders lose nothing.
@@ -181,8 +205,11 @@ function cleanBase(sb){if(!sb||!Array.isArray(sb.b))return null;const b=[],used=
  for(const o of sb.b.slice(0,200)){if(!o||!B[o.t])continue;const x=o.x|0,y=o.y|0,s=B[o.t].sz||1;if(x<0||y<0||x+s>N||y+s>N)continue;let ok=true;for(let i=0;i<s;i++)for(let j=0;j<s;j++)if(used.has((x+i)+','+(y+j)))ok=false;if(!ok)continue;
   for(let i=0;i<s;i++)for(let j=0;j<s;j++)used.add((x+i)+','+(y+j));const q={t:o.t,x,y,l:Math.max(1,Math.min(B[o.t].max||5,o.l|0||1))};if(q.t==='th'){if(th)continue;th=q}b.push(q)}
  return th?b:null}
+// A base pays (and is matched) by how built-up its defences really are, not just its Manor: at least half the defences
+// that Manor level allows. Stops a Manor-rushed base with 1-2 defences paying out like a full one.
+function defTier(b){const n=b.filter(o=>DEFS.includes(o.t)).length;let t=1;for(let m=1;m<=MAXM;m++){const need=DEFS.reduce((a,d)=>a+limOf(d,m),0)*.5;if(n>=need)t=m}return t}
 function rivals(){const m=thL(),out=[];let opp=get('mc.opp');if(!Array.isArray(opp))opp=[];
- opp.forEach(o=>{const b=o&&cleanBase(o.sb);if(!b)return;const tl=Math.max(1,Math.min(MAXM,(o.sb.m|0)||b.find(x=>x.t==='th').l));out.push({tl,name:String(o.tag||'Rival').slice(0,24),b,rival:{uid:o.uid,tr:Math.max(0,o.sb.tr|0),lv:o.lv|0}})});
+ opp.forEach(o=>{const b=o&&cleanBase(o.sb);if(!b)return;const tl=Math.max(1,Math.min(MAXM,(o.sb.m|0)||b.find(x=>x.t==='th').l,defTier(b)));out.push({tl,name:String(o.tag||'Rival').slice(0,24),b,rival:{uid:o.uid,tr:Math.max(0,o.sb.tr|0),lv:o.lv|0}})});
  out.sort((a,c)=>Math.abs(a.tl-m)-Math.abs(c.tl-m)||Math.abs(a.rival.tr-G.tr)-Math.abs(c.rival.tr-G.tr));
  let pick=out.filter(e=>Math.abs(e.tl-m)<=1).slice(0,3);if(!pick.length)pick=out.slice(0,3);const real=pick.length>0;
  if(!real){let h=0;for(const c of today())h=(h*31+c.charCodeAt(0))|0;pick=[0,1,2].map(k=>{const tl=Math.max(1,Math.min(MAXM,m-1+k)),e=genBase(h+k*1013+G.raids*7,tl,.7,BOTS[Math.abs(h+k*3+G.raids)%BOTS.length],-1);return {tl,name:e.name,b:e.b,rival:{uid:'bot'+k,tr:Math.max(0,G.tr+(k-1)*60),bot:1}}})}

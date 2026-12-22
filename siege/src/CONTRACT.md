@@ -92,7 +92,7 @@ Lightning, Slam and mortar landings use existing kinds (`shot`, `ring`, `p`, `sh
 
 **HUD/UI**: Economy adds a goal bar (`.ec-goal`), Power stat (`.ec-pow`), shop categories (`.ec-cats`), an Armoury screen, a Goals screen, a Power screen and bounty cards, all styled in `economy.css` (classes start with `ec-`). New buttons: `#slam` in the battle dock, `data-tab="army|goals|power"`, `data-cat`, `data-tup`, `data-claim`, `data-act="debrief|slam|goal"`.
 **Hooks**: `siegeFast`, `siegeState` unchanged; new `siegeDeploy(k,x,y)`, `siegeEcon()`, `siegeSim(opts)`, `siegeSimGrid(opts)`, `siegeArmy(M)`, `siegeBal`.
-**Hub data used**: `hub.today.v1` {date, done, total, tot, streak, lv, zx, dz, dayXP} and `hub.game.v1`.zones. Useful later (optional): `a7` = number of days with XP in the last 7. Until then, Siege logs the days it sees and uses the streak.
+**Hub data used**: `hub.today.v1` {date, done, total, cd, ct, zd, yd:{date,cd,ct}, mode, tot, streak, lv, zx, dz, dayXP}, `sn.v1`.mind.bonus (read only) and `hub.game.v1`.zones. Useful later (optional): `a7` = number of days with XP in the last 7. Until then, Siege logs the days it sees and uses the streak.
 
 ### Economy additions, round 2 (story, rivals, crews, layout editor)
 - **Raid ids**: story levels 0..49 (`enemy(i)`), rivals 200..202 (`hideout(id)`). `BATTLE.e.rival` = {uid, tr, lv, bot} for rival raids, otherwise undefined. Max raid time is 60 s.

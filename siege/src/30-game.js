@@ -8,7 +8,7 @@ const CR='<i class="ec-cr" aria-hidden="true"></i>',IN='<i class="ec-in" aria-hi
 const fmt=n=>Math.round(n).toLocaleString('en-AU');
 const hFac=o=>{const h=B[o.t].h;return Array.isArray(h)?h[Math.min(h.length,o.l)-1]:h};
 const powPct=p=>Math.round(Math.sqrt((1+p.hp/100)*(1+p.dmg/100))*p.ready*100);
-function goalHtml(){const g=recommend();if(!g)return `<div class="stat ec-goal"><b>Block complete</b><span>Every upgrade done</span></div>`;
+function goalHtml(){const g=recommend();if(!g){const c=projCost(),ok=credits()>=c;return `<button class="stat ec-goal${ok?' ok':''}" data-tab="goals" aria-label="City restoration"><b>Restore the city · ${G.proj+1}</b><span class="ec-gbar"><i style="width:${Math.min(100,credits()/c*100).toFixed(1)}%"></i></span><span>${ok?'Ready · tap':`Save · ${fmt(Math.max(0,credits()))}/${fmt(c)}`}</span></button>`}
  const f=Math.max(0,Math.min(1,g.have/g.cost)),ok=g.have>=g.cost;
  return `<button class="stat ec-goal${ok?' ok':''}" data-act="goal" aria-label="Recommended next: ${esc(g.n)}"><b>${esc(g.n)}</b><span class="ec-gbar"><i style="width:${(f*100).toFixed(1)}%"></i></span><span>${ok?'Ready · tap to build':`Save · ${fmt(Math.max(0,g.have))}/${fmt(g.cost)}`}</span></button>`}
 function battleDock(){const b=BATTLE;return Object.keys(T).filter(tOpen).map(k=>{const t=T[k],left=t.hero?(b.hero?0:1):Math.floor(b.space/t.sp);
@@ -17,7 +17,7 @@ function battleDock(){const b=BATTLE;return Object.keys(T).filter(tOpen).map(k=>
 function hud(){
  if(BATTLE){$('top').innerHTML=`<button class="ib glass" data-act="end" aria-label="End raid">${ICO.back}</button><div class="glass stats"><div class="stat"><b>${esc(BATTLE.e.name)}</b><span>${BATTLE.e.rival?'Rival · '+leagueOf(BATTLE.e.rival.tr).n:'Level '+(BATTLE.e.id+1)} · Manor ${BATTLE.e.tl}</span></div><div class="stat"><b>${powPct(BATTLE.bo)}%</b><span>Crew power</span></div></div>`;
   $('bar').hidden=false;$('dock').innerHTML=battleDock();barUpd();return}
- $('bar').hidden=true;const ready=msReady(),p=power(),deb=G.deb!==today()&&debriefVal()>0;
+ $('bar').hidden=true;const ready=msReady(),p=power(),deb=(G.deb!==today()&&debriefVal()>0)||mindVal()>0||(G.def&&G.def.d===today()&&!G.def.seen);
  $('top').innerHTML=`<button class="ib glass" data-act="exit" aria-label="Back to the app">${ICO.back}</button>
  <div class="glass stats"><div class="stat"><b>${CR}${fmt(credits())}</b><span>Credits</span></div><div class="stat"><b>${IN}${fmt(intel())}</b><span>Intel</span></div><button class="stat" data-tab="raid"><b>${raidsLeft()}/${raidsMax()}</b><span>Crews</span></button><button class="stat ec-pow${p.ready<1?' low':''}" data-tab="power"><b>${powPct(p)}%</b><span>Power${deb?'<i class="ec-dot">!</i>':''}</span></button>${goalHtml()}</div>
  <div class="glass tabs"><button data-tab="base" aria-pressed="${!MODAL}">Base</button><button data-tab="raid" aria-pressed="${MODAL==='raid'}">Raid</button><button data-tab="army" aria-pressed="${MODAL==='army'}">Army</button><button data-tab="goals" aria-pressed="${MODAL==='goals'}">Goals${ready?`<span class="ec-dot">${ready}</span>`:''}</button></div><button class="ib glass" data-act="how" aria-label="How it works">${ICO.help}</button>`;
@@ -39,8 +39,10 @@ function targetCard(e,lock,left,nx,why){const lp=lootPreview(e),low=lp.rm<=.5,s=
  const head=e.rival?`<b>${esc(e.name)}</b><small>${e.rival.bot?'Bot rival':'Lv '+e.rival.lv+' player'} · ${leagueOf(e.rival.tr).n} ${e.rival.tr}🏆</small>`:`<b>${e.id+1}</b><small>${esc(e.name)}</small>`;
  const pay=e.rival?`${fmt(lp.cr)} cr · ${fmt(lp.iv)} ◆ · +${trophyDelta(3,G.tr,e.rival.tr)}/${trophyDelta(0,G.tr,e.rival.tr)}🏆`:s>=3?'Cleared':`${low?'Low value · ':''}${fmt(lp.cr)} cr · ${fmt(lp.iv)} ◆`;
  return `<button data-raid="${e.id}" class="${nx?'nx':''}${low?' ec-low':''}${e.rival?' ec-bty':''}" ${lock||!left?'disabled':''} ${why?`title="${esc(why)}"`:''}>${head}<small class="ec-tl">Manor ${e.tl}${lp.rm>1?` · +${Math.round(lp.rm*100-100)}%`:''}</small><small class="ec-lt">${pay}</small>${e.rival?'':starRow(s)}</button>`}
-function crewCard(p){const L=p.L,nx=raidsMax()<4?(L.next?`Next crew: finish '${esc(L.next)}'`:'Next crew: finish a directive'):'All 4 crews trained today';
- return `<div class="ec-crew"><b>Crew ${raidsLeft()}/${raidsMax()} ready</b><span>+${p.hp}% health · +${p.dmg}% damage${p.ready<1?` · readiness ${Math.round(p.ready*100)}%`:''}</span><small>${nx}</small></div>`}
+function crewCard(p){const L=p.L,nn=nextCrew(),nx=!nn?'All 4 crews trained today':!L.cd?(L.next?`Next crew: finish '${esc(L.next)}'`:'Next crew: finish a directive'):`Next crew: ${nn} more directive${nn===1?'':'s'} (crews at 25%, 50% and 80% of today's list)`;
+ const kitOk=intel()>=KIT,kit=KIT_ON&&kitOk;
+ return `<div class="ec-crew"><b>Crew ${raidsLeft()}/${raidsMax()} ready</b><span>+${p.hp}% health · +${p.dmg}% damage${p.ready<1?` · readiness ${Math.round(p.ready*100)}%`:''}${kit?' · field kit +10%':''}</span><small>${nx}</small>
+ <button class="btn${kit?'':' g'} ec-kit" data-act="kit" aria-pressed="${kit}" ${kitOk||KIT_ON?'':'disabled'}>${kit?'Field kit on':'Field kit'} · ${KIT} ◆</button></div>`}
 function storyHtml(left){const nxt=[...Array(STORY_N)].findIndex((_,i)=>!G.best[i]);let h='';
  for(let c=0;c<CHAPTERS.length;c++){const open=chapterOpen(c),st=chStars(c);
   h+=`<div class="ec-ch${open?'':' ec-shut'}"><div class="k ec-h">Chapter ${c+1} · ${esc(CHAPTERS[c])} · ${st}/30★${open?'':` · needs ${CH_GATE}★ in chapter ${c}`}</div>`;
@@ -64,28 +66,36 @@ function modal(){const m=$('modal');
    return `<div class="ec-tr${open?'':' ec-lock'}">${picTag(k)}<div><b>${t.n} <em class="ec-lv">${open?'Lv '+lv:'Armoury '+t.unlock}</em></b><small>${t.heal?`Heals ${s.heal}/s`:`Health ${s.hp} · damage ${s.dmg}`}</small></div>${IBTN('t:'+k)}${!open?'':cost==null?'<button class="btn" disabled>Max</button>':`<button class="btn" data-tup="${k}" ${capd||iv<cost?'disabled':''}>${capd?`Armoury ${lv+1}`:'Train'} ${IN}${cost}</button>`}</div>`}).join('')}</div>
   </div></div>`;return}
  if(MODAL==='power'){const p=power(),L=p.L,deb=debriefVal(),dd=G.deb===today();
-  const row=(z,what,val)=>`<div><span><b>${esc(zoneSrc(z))}</b> · ${esc(what)}</span><em>${val}</em><small>${p.td[z]?'Done today ✓':'Not yet today'} · power level ${p.z[z]}/20</small></div>`;
+  const row=(z,what,val)=>`<div><span><b>${esc(zoneSrc(z))}</b> · ${esc(what)}</span><em>${val}</em><small>${p.td[z]?'Directive done ✓':'No directive yet today'} · power level ${p.z[z]}/20</small></div>`,mv=mindVal(),lb=lootBonus();
   m.innerHTML=`<div class="modal" data-act="close"><div class="glass">${BACK}<div class="k">Crew power ${powPct(p)}% · readiness ${Math.round(p.ready*100)}%</div><h2>Real life is your army</h2>
   <p class="ec-sub">${esc(lifePrompt())}</p>
-  <div class="ec-pw">${row('forge','raider health and damage',`+${Math.min(15,p.z.forge)}% / +${Math.min(15,p.z.forge)}%${p.td.forge?' · +10% damage today':''}`)}${row('lab','healing and recovery',`+${p.heal}% healing${p.td.lab?' · +5% health today':''}`)}${row('dojo','cheaper building',`${p.disc}% off`)}${row('vault','raid loot',`+${Math.min(15,p.z.vault)+(p.td.vault?10:0)}% loot`)}${row('sanctum','raid time and the Warden\'s Slam',`+${Math.min(10,Math.floor(p.z.sanctum/2))}s · Slam ${p.slam?'starts charged':`in ${p.slamCd}s`}`)}
-  <div><span><b>Streak</b> · ${L.streak} day${L.streak===1?'':'s'}</span><em>+${Math.min(20,L.streak*2)}% health · +${Math.min(20,L.streak*2)}% loot</em><small>2% a day, up to 10 days</small></div>
+  <div class="ec-pw">${row('forge','raider health and damage',`+${Math.min(15,p.z.forge)}% / +${Math.min(15,p.z.forge)}%${p.td.forge?' · +10% damage today':''}`)}${row('lab','healing and recovery',`+${p.heal}% healing${p.td.lab?' · +5% health today':''}`)}${row('dojo','cheaper building',`${p.disc}% off`)}${row('vault','raid loot',`+${Math.min(15,p.z.vault)+(p.td.vault?10:0)}% loot`)}<div><span><b>Loot bonus</b> · vaults, Vault zone and streak</span><em>+${lb}%${lb>=LOOT_CAP?' (max)':''}</em><small>All loot bonuses add up, to +${LOOT_CAP}% at most</small></div>${row('sanctum','raid time and the Warden\'s Slam',`+${Math.min(10,Math.floor(p.z.sanctum/2))}s · Slam ${p.slam?'starts charged':`in ${p.slamCd}s`}`)}
+  <div><span><b>Streak</b> · ${L.streak} day${L.streak===1?'':'s'}</span><em>+${p.stk}% health · +${p.stk}% loot</em><small>${p.sk<1?'Light mode: streak powers at half strength':'2% a day, up to 10 days'}</small></div>
   <div><span><b>Level</b> · ${L.lv}</span><em>+${Math.min(15,Math.floor(L.lv/2))}% damage</em><small>1% every 2 levels, up to 15%</small></div>
   <div><span><b>Readiness</b> · ${p.act}/7 days active</span><em>${Math.round(p.ready*100)}%</em><small>${newbie()?'Full for your first week.':'Show up 5 days in 7 for full strength. Miss days and your crew softens (never below 70%).'}</small></div>
-  <div><span><b>Crews</b> · ${L.done}/${L.total||'?'} directives today</span><em>${raidsLeft()}/${raidsMax()} ready</em><small>1 free + 1 per directive, max 4${newbie()?'':'. The free crew needs a directive done'}</small></div></div>
-  <div class="row"><button class="btn" data-act="debrief" ${dd||!deb?'disabled':''}>${dd?'Debrief claimed today':deb?`Daily debrief · +${deb} ◆`:'Debrief: finish a directive first'}</button><button class="btn g" data-act="close">Close</button></div></div></div>`;return}
+  <div><span><b>Crews</b> · ${L.cd}/${L.ct||'?'} directives today</span><em>${raidsLeft()}/${raidsMax()} ready</em><small>1 for your first directive, +1 at 25%, 50% and 80% of today's list. Custom and bonus directives don't count${newbie()?'. Your first week: 1 free crew':''}</small></div></div>
+  <div class="row"><button class="btn" data-act="debrief" ${dd||!deb?'disabled':''}>${dd?'Debrief claimed today':deb?`Yesterday's debrief · +${deb} ◆`:'Debrief: no directives done yesterday'}</button><button class="btn" data-act="mind" ${mv?'':'disabled'}>${mv?`Mind challenge · +${mv} ◆`:'Mind challenge: nothing new'}</button><button class="btn g" data-act="close">Close</button></div></div></div>`;return}
+ if(MODAL==='night'&&G.def){const d=G.def,held=d.stars===0?'Held':d.stars===1?'Held, barely':'Broke through';
+  m.innerHTML=`<div class="modal" data-act="close"><div class="glass sm">${BACK}<div class="k">Night raid · ${d.pct}% destroyed</div><h2>${held}</h2><div class="big">${[0,1,2].map(i=>i<d.stars?'<span>★</span>':'<span><i>★</i></span>').join('')}</div>
+  <p class="ec-sub">A crew hit your block overnight.${d.stars<2?' Your defences held, so you earned a reward. Nothing was taken.':' Nothing was taken: defenders never lose anything. Stronger defences earn a reward next time.'}</p>
+  ${d.cr||d.iv?`<div class="ec-loot"><span>${CR}<b>+${fmt(d.cr)}</b> credits</span><span>${IN}<b>+${fmt(d.iv)}</b> Intel</span></div>`:''}
+  ${d.fell&&d.fell.length?`<p class="ec-sub">Fell first: ${esc(d.fell.join(', '))}.</p>`:''}${d.stood&&d.stood.length?`<p class="ec-sub">Still standing: ${esc(d.stood.join(', '))}.</p>`:''}
+  <div class="row"><button class="btn" data-act="close">Got it</button></div></div></div>`;return}
  if(MODAL==='goals'){const rk=rankOf(G.spent),m0=thL();
   const rows=MS.map(([id,n,f,v])=>{const done=!!G.ms[id],ok=!done&&f();return {id,n,v,done,ok}}).sort((a,b)=>(b.ok-a.ok)||(a.done-b.done));
   m.innerHTML=`<div class="modal" data-act="close"><div class="glass">${BACK}<div class="k">Rank · ${esc(rk.n)}</div><h2>Goals</h2>
+  ${projOpen()?(c=>`<div class="ec-rec"><div><div class="k">City restoration · project ${G.proj+1}</div><b>Light up another district</b><small>Every upgrade is done. Restore the city around your block: +${PROJ_INTEL} Intel and it counts toward your rank. Looks only, no power.</small><span class="ec-gbar"><i style="width:${Math.min(100,credits()/c*100).toFixed(1)}%"></i></span><small>${CR}${fmt(Math.max(0,Math.min(credits(),c)))}/${fmt(c)}</small></div><button class="btn" data-act="proj" ${credits()>=c?'':'disabled'}>Restore ${CR}${fmt(c)}</button></div>`)(projCost()):''}
   ${(r=>r?`<div class="ec-rec"><div><div class="k">Save for next</div><b>${esc(r.n)}</b><small>${esc(r.why)}</small><span class="ec-gbar"><i style="width:${Math.min(100,r.have/r.cost*100).toFixed(1)}%"></i></span><small>${CR}${fmt(Math.min(r.have,r.cost))}/${fmt(r.cost)}</small></div><button class="btn" data-act="goal">${r.have>=r.cost?'Build it':'Show me'}</button></div>`:'')(recommend())}
   <p class="ec-sub">${rk.next?`${fmt(rk.next[0]-G.spent)} more credits invested to reach <b>${esc(rk.next[1])}</b>.`:'Top rank.'}${m0<MAXM?` Manor ${m0+1}: ${CR}${fmt(price(B.th.cost[m0]))} ${IBTN('manor')}`:''}</p>
   <div class="ec-ms">${rows.map(r=>`<div class="${r.done?'done':r.ok?'ok':''}"><span>${esc(r.n)}</span><b>${IN}${r.v}</b>${r.ok?`<button class="btn" data-claim="${r.id}">Claim</button>`:r.done?'<em>Done</em>':'<em>—</em>'}</div>`).join('')}</div>
   </div></div>`;return}
  if(MODAL==='how'){const on=life().on;m.innerHTML=`<div class="modal" data-act="close"><div class="glass how">${BACK}<div class="k">How Siege works</div><h2>The city runs on effort</h2><ul>
   <li><b>Credits</b>: 1 for every ${XPC} XP you earn in real life, plus a little raid loot. A normal day (400 to 700 XP) buys something new every day or two. Skip real life and your block stops growing.</li>
-  <li><b>Crews</b>: every raid uses a trained crew. Each directive you finish trains one instantly, plus 1 free crew a day, up to 4 (after your first week the free one needs a directive done). There are no timers: real life is the only speed-up. Crews don't carry over, so Siege never takes more than a few minutes a day.</li>
-  <li><b>Intel</b> ◆: raid stars, your first win each day, the daily debrief (3 per directive done + your streak) and goals. Spend it in the Armoury to train raiders.</li>
-  <li><b>Your zones power your crew</b>: ${on.map(z=>`${ZONES[z].n} powers ${ZONES[z].p}`).join('; ')}. ${on.length<5?'Zones you\'ve switched off are powered by the ones you use, so nothing is out of reach.':''} Doing a zone today adds a bonus for today.</li>
-  <li><b>Streak</b>: up to +20% health and +20% loot. <b>Level</b>: up to +15% damage. <b>Readiness</b>: be active 5 days in 7 for full strength.</li>
+  <li><b>Crews</b>: every raid uses a trained crew. Your first directive trains one, then another at 25%, 50% and 80% of today's list, up to 4 (custom and bonus directives don't count). In your first week you get 1 free crew. There are no timers: real life is the only speed-up. Crews don't carry over, so Siege never takes more than a few minutes a day.</li>
+  <li><b>Intel</b> ◆: raid stars, your first win each day, the daily debrief (for how much of yesterday's list you finished, plus your streak), goals, a night raid your defences hold, and the Sanctum Mind challenge (all three games +2 ◆, personal best +4, 7-day streak +6). Spend it in the Armoury to train raiders, or on a field kit (+10% for one raid).</li>
+  <li><b>Your zones power your crew</b>: ${on.map(z=>`${ZONES[z].n} powers ${ZONES[z].p}`).join('; ')}. ${on.length<5?'Zones you\'ve switched off are powered by the ones you use, so nothing is out of reach.':''} Finishing a zone's directive today adds a bonus for today.</li>
+  <li><b>Night raid</b>: once a day, after your first directive, a crew tests your defences. Hold it and you earn credits and Intel. You never lose anything.</li>
+  <li><b>Streak</b>: up to +20% health and +20% loot (half in Light mode). All loot bonuses together cap at +40%. <b>Level</b>: up to +15% damage. <b>Readiness</b>: be active 5 days in 7 for full strength.</li>
   <li><b>Your Manor</b> sets how many of each building you can own and how far they upgrade. The bar up top shows your next goal. Each <b>Armoury</b> level unlocks new raiders.</li>
   <li><b>Stars</b>: wreck half a hideout for 1, its manor for another, all of it for 3. Story: 5 chapters of 10 levels; 1 star opens the next level, 18 stars in a chapter opens the next chapter, and story stars pay once. Rivals: raid other players' bases (they lose nothing) for a smaller reward every time, plus trophies and a league. Targets below your Manor pay less.</li>
   <li><b>Short on purpose</b>: a raid is at most a minute and a day is 4 raids at most. Siege shows how locked in you are; the real work happens outside it.</li>
@@ -125,6 +135,13 @@ function upgrade(o){const nx=upCost(o);if(nx==null||credits()<nx||o.l>=capL(o.t)
 function train(k){const lv=tLv(k);if(!tOpen(k)||lv>=TMAX||lv>=tCap())return false;const c=T[k].up[lv-1];if(intel()<c)return false;G.intel-=c;G.tl[k]=lv+1;save();buzz([15,30,15]);return true}
 function claim(id){const m=MS.find(x=>x[0]===id);if(!m||G.ms[id]||!m[2]())return false;G.ms[id]=1;G.intel+=m[3];G.iearn+=m[3];save();buzz([10,30,10]);return true}
 function debrief(){const v=debriefVal();if(G.deb===today()||!v)return false;G.deb=today();G.intel+=v;G.iearn+=v;save();buzz([10,30,10]);return true}
+function mindClaim(){const due=mindDue();if(!due.length)return false;let v=0;
+ due.forEach(x=>{G.mind[x.d+':'+x.t]=1;v+=x.v});
+ const cut=addDays(today(),-21);Object.keys(G.mind).forEach(k=>{if(k.slice(0,10)<cut)delete G.mind[k]}); // prune past the 14-day window
+ G.intel+=v;G.iearn+=v;save();buzz([10,30,10]);
+ toast('Mind challenge: '+[...new Set(due.map(x=>MIND_LBL[x.t]))].join(', ')+' +'+v+' ◆');return true}
+function buyProject(){if(!projOpen())return false;const c=projCost();if(credits()<c)return false;G.spent+=c;G.proj++;G.intel+=PROJ_INTEL;G.iearn+=PROJ_INTEL;save();buzz([15,30,15]);
+ if(typeof CAM!=='undefined')CAM.dirty=true;if(typeof paintBg==='function')try{paintBg()}catch(e){}toast(`District ${G.proj} restored · +${PROJ_INTEL} ◆`);return true}
 
 // ---------- battle ----------
 const solid=list=>list.filter(o=>!B[o.t].walk);
@@ -134,7 +151,8 @@ function makeBattle(e,pw,lv,space,sim){const tx=Math.pow(BAL.tier,e.tl-1)*BAL.tt
  b.total=b.b.filter(o=>B[o.t].tgt).length;return b}
 function startRaid(id){if(!raidsLeft())return;if(id<200&&!storyOpen(id))return;const e=hideout(id);if(!e)return;
  G.used=G.used.d===today()?{d:today(),n:G.used.n+1}:{d:today(),n:1};G.raids++;save();
- BATTLE=makeBattle(e,power(),tLv,armySize(),false);MODAL='';SEL=null;PLACE=null;refresh()}
+ const pw=power();if(KIT_ON&&intel()>=KIT){G.intel-=KIT;pw.hp=Math.min(45,pw.hp+10);pw.dmg=Math.min(45,pw.dmg+10);pw.kit=1;save()}KIT_ON=false;
+ BATTLE=makeBattle(e,pw,tLv,armySize(),false);MODAL='';SEL=null;PLACE=null;refresh()}
 function canDeploy(b,fx,fy){if(fx<-.6||fy<-.6||fx>N+.6||fy>N+.6)return false;const m=occ(solid(b.b));
  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(m.has((Math.floor(fx)+i)+','+(Math.floor(fy)+j)))return false;return true}
 function spawn(b,k,x,y){const t=T[k],lv=b.lv(k),s=tStat(k,lv),pw=b.bo,hp=Math.round(s.hp*(1+pw.hp/100)*pw.ready);
@@ -156,7 +174,7 @@ function pickTarget(u,b){const alive=b.b.filter(o=>!o.dead&&!B[o.t].walk),tg=T[u
  if(tg==='back'){const d=alive.filter(o=>o.t==='tower'||o.t==='mortar');if(d.length)return nearest(u,d)}
  if(tg==='def'||tg==='back'){const d=alive.filter(o=>DEFS.includes(o.t));if(d.length)return nearest(u,d)}
  const nw=alive.filter(o=>B[o.t].tgt);return nearest(u,nw.length?nw:alive)}
-function damage(b,o,d){if(o.dead)return;o.hp-=d;o.hit=.15;if(o.hp<=0){o.dead=true;const c=ctr(o);boom(c.x,c.y,o.t==='th'?2:o.t==='wall'?.6:1)}}
+function damage(b,o,d){if(o.dead)return;o.hp-=d;o.hit=.15;if(o.hp<=0){o.dead=true;b.kills=(b.kills||0)+1;o.dk=b.kills;const c=ctr(o);boom(c.x,c.y,o.t==='th'?2:o.t==='wall'?.6:1)}}
 function hurtTroops(x,y,r,d){const b=BATTLE;b.tr.forEach(u=>{if(u.hp>0&&!u.air&&Math.hypot(u.x-x,u.y-y)<=r){u.hp-=d;if(u.hp<=0)sparks(u.x,u.y,'#888',6)}})}
 function slam(){const b=BATTLE,h=b&&b.hero;if(!h||h.hp<=0||b.slamUsed||b.slamT>0)return false;b.slamUsed=true;const g=Math.pow(GROW,h.lv-1),d=260*g*(1+b.bo.dmg/100)*b.bo.ready;
  b.b.forEach(o=>{if(o.dead||B[o.t].walk)return;const r=dist(h,ctr(o));if(r<=2.4)damage(b,o,d);if(r<=3.2&&B[o.t].rng)o.stun=3});
@@ -208,7 +226,7 @@ function payout(e,stars,was){const rm=relMult(e.tl),k=lootMult(),L0=LOOT[e.tl-1]
  if(e.rival)return {cr:Math.round(L0*RIVALF*stars/3*rm*k),iv:Math.round((2*stars+(stars?1:0))*rm),rm,gain:0};
  const gain=Math.max(0,stars-was);return {cr:Math.round(L0*STORYF*gain/3*rm*k),iv:gain?Math.round((I0*gain+2*stars)*rm):0,rm,gain}} // story pays once: replays pay nothing
 function finish(){const b=BATTLE;if(b.over)return;b.over=true;const stars=starsOf(b),pct=pctOf(b);
- if(b.sim){b.res={stars,pct,left:Math.max(0,Math.round(b.t))};return}
+ if(b.sim){const df=b.b.filter(o=>DEFS.includes(o.t));b.res={stars,pct,left:Math.max(0,Math.round(b.t)),fell:df.filter(o=>o.dead).sort((x,y)=>x.dk-y.dk).map(o=>o.t),stood:df.filter(o=>!o.dead).map(o=>o.t)};return}
  const e=b.e,was=e.rival?0:(G.best[e.id]||0),p=payout(e,stars,was),fw=stars>0&&G.fw!==today();let dtr=0;
  if(e.rival){dtr=trophyDelta(stars,G.tr,e.rival.tr);G.tr=Math.max(0,G.tr+dtr);G.trBest=Math.max(G.trBest,G.tr);if(stars)G.rv++;RIV=null}
  const iv=p.iv+(stars?perk('intel'):0)+(fw?8:0);

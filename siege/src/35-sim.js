@@ -20,7 +20,7 @@ function simPlan(e,army,mode,r){const plan=[],C=9,a0=r()*Math.PI*2,order=[['tita
  const spot=a=>{for(let R=7.2;R<11;R+=.3){const x=C+Math.cos(a)*R,y=C+Math.sin(a)*R;if(x<-.5||y<-.5||x>N+.5||y>N+.5)break;if(canDeploy(BATTLE,x,y))return [x,y]}return [C+Math.cos(a)*9.6,C+Math.sin(a)*9.6]};
  order.forEach(([k,at])=>{const n=army[k]||0;for(let i=0;i<n;i++){const a=mode==='spread'?a0+(i/n)*Math.PI*2+r()*.3:a0+(r()-.5)*.9;const [x,y]=spot(a);plan.push({k,x,y,at:at+i*.06})}});return plan}
 function simRun(o){const M=o.manorLv||1,pw=SIM_PW[o.profile||'typ'],tl=o.troopLvs||{},army=o.army||armyFor(M),seed=o.seed||1;
- const e=o.targetId!=null?(o.targetId>=100?genBase(o.seed*131,o.tier||M,.85,'Bounty',100):enemy(o.targetId)):genBase(seed*977+(o.tier||1)*31,o.tier||1,o.frac||.85,'Sim',999);
+ const e=o.base?o.base:o.targetId!=null?(o.targetId>=100?genBase(o.seed*131,o.tier||M,.85,'Bounty',100):enemy(o.targetId)):genBase(seed*977+(o.tier||1)*31,o.tier||1,o.frac||.85,'Sim',999);
  const keep=BATTLE,keepR=RND;RND=rng(seed*7+3);
  const b=makeBattle(e,pw,k=>tl[k]||SIM_TL[M-1],999,true);BATTLE=b;b.plan=simPlan(e,army,o.deploy||'focused',rng(seed*13+5));
  let el=0;const dt=1/20;

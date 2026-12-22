@@ -204,3 +204,15 @@ To add a level, raider or defence later: extend the tables (`lvl()` already goes
 
 ## 10. Save (sg.v1, version 2)
 v1 saves load without loss: buildings keep type and level, and are moved by +4,+4 to centre them on the new 18×18 block. spent/loot/used/best/raids/wins are kept. New fields with defaults: intel, iearn, tl (raider levels), ms (goals claimed), fw (first win date), deb (debrief date), log (days active, last 14), born (first play date), tr and trBest (trophies), rv (rival wins). The hub publishes `sg.v1` as your rival base, so `G.b` is always the saved layout. Edit mode only saves on Save.
+
+## Balance pass, 23 Dec 2026 (all 10 fixes from docs/research/2026-12-22/siege-economy.md)
+1. Rival loot `RIVALF` .2 → .1. Loot bonuses (vaults + Vault zone + today + streak) add up, capped at +40% (`LOOT_CAP`).
+2. Crews follow the share of today's core directives (hub `cd/ct`): 1 for the first, +1 at 25/50/80%, max 4. Custom and bonus directives don't count.
+3. Today bonuses need one of that zone's own directives done (hub `zd`).
+4. Debrief pays for yesterday's final count (hub `yd`): round(24 × share) + streak (max 10). One claim a day.
+5. City restoration (`G.proj`): once nothing is left to build, 400 × 1.1^n credits for a skyline searchlight, +10 ◆ and rank. No power. Roadmap: Manor 9 (1,700) and 10 (2,150) when the first player maxes; never lower existing costs.
+6. Field kit: 20 ◆ for +10% raider health and damage for one raid, inside the 45% cap. Raider levels 6–8 (TMAX 8) are still roadmap, because they need BAL.tt refitting.
+7. Rivals are matched and paid at min(Manor, `defTier`): the highest Manor level whose defence allowance the base has at least half built.
+8. Night raid (36-defence.js): once a day after a core directive, the sim raids your block. 0★ pays +25% of the tier's loot and +4 ◆; 1★ pays +15% and +2 ◆. You never lose anything.
+9. Mind challenge: sn.v1.mind.bonus tokens pb +4, streak +6, trio +2 ◆, each once within 14 days (`G.mind`).
+10. Light mode: the streak's health, loot and debrief parts count for half (hub `mode`).

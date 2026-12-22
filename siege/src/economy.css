@@ -45,3 +45,6 @@
 .ec-ch.ec-shut .k{color:var(--dim,#6b707a)}
 .ec-crew{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;margin-top:8px;padding:8px 12px;border-radius:11px;background:rgba(214,181,109,.08);border:1px solid rgba(214,181,109,.25)}
 .ec-crew b{font:700 14px "Archivo",sans-serif;color:var(--brass2)}.ec-crew span{color:var(--ink);font-size:12.5px}.ec-crew small{grid-column:1/-1;color:var(--soft);font-size:11.5px}
+
+.ec-crew .ec-kit{grid-column:1/-1;justify-self:start;margin-top:4px;padding:6px 12px;font-size:12px;min-height:32px}
+.ec-crew .ec-kit[aria-pressed="true"]{box-shadow:0 0 0 2px var(--brass2) inset}

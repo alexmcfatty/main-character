@@ -127,13 +127,19 @@ let BGB=null,BGo={ox:0,oy:0,tw:1,q:1,w:0,h:0},BGFX={neon:[],red:[],steam:[],shim
 function paintBg(){const v=CAM.view,canPan=N*tw>v.r-v.l+2||N*th+tw*.8>v.b-v.t+2,M=canPan?Math.round(Math.max(W,H)*.32):Math.round(tw*1.5),bw=W+2*M,bh=H+2*M,q=Math.min(DPR,W*H>700000?1.5:2);
  if(!BGB)BGB=document.createElement('canvas');BGB.width=Math.ceil(bw*q);BGB.height=Math.ceil(bh*q);const g=BGB.getContext('2d');g.setTransform(q,0,0,q,0,0);
  const keep=[cx,ox,oy];cx=g;ox+=M;oy+=M;BGFX={neon:[],red:[],steam:[],shim:[],far:[]};
- try{arCity(g,bw,bh)}catch(e){console.warn('city paint',e)}finally{BGo={ox,oy,tw,q,w:bw,h:bh};cx=keep[0];ox=keep[1];oy=keep[2]}
+ try{arCity(g,bw,bh);arProj(g,bh)}catch(e){console.warn('city paint',e)}finally{BGo={ox,oy,tw,q,w:bw,h:bh};cx=keep[0];ox=keep[1];oy=keep[2]}
  CAM.dirty=false;bgBlit()}
 function bgBlit(){if(!BGB)return;const q=BGo.q;if(!bg||bg.width!==Math.ceil(W*q)||bg.height!==Math.ceil(H*q)){bg=bg||document.createElement('canvas');bg.width=Math.ceil(W*q);bg.height=Math.ceil(H*q)}
  const g=bg.getContext('2d');g.setTransform(q,0,0,q,0,0);g.fillStyle='#080a10';g.fillRect(0,0,W,H);const k=tw/BGo.tw,dx=ox-BGo.ox*k,dy=oy-BGo.oy*k;
  g.drawImage(BGB,dx,dy,BGo.w*k,BGo.h*k);CAM.dirty=Math.abs(k-1)>.001||dx>.5||dy>.5||dx+BGo.w*k<W-.5||dy+BGo.h*k<H-.5;
  const vg=g.createRadialGradient(W/2,H*.55,Math.min(W,H)*.3,W/2,H*.55,Math.max(W,H)*.78);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.62)');g.fillStyle=vg;g.fillRect(0,0,W,H);
  const tg=g.createLinearGradient(0,0,0,H*.3);tg.addColorStop(0,'rgba(6,8,14,.55)');tg.addColorStop(1,'rgba(6,8,14,0)');g.fillStyle=tg;g.fillRect(0,0,W,H*.3)}
+// City restoration (Economy G.proj): each restored district sends a warm searchlight into the sky behind the block
+function arProj(g,bh){const n=Math.min(32,(typeof G!=='undefined'&&G.proj)|0);for(let i=0;i<n;i++){const j=Math.floor(i/2)%4,e=i%2===0,
+  x=e?-6.5-9*j:1.5+((i*5+3)%15),y=e?1.5+((i*7+2)%15):-6.5-9*j,p=P(x,y),top=Math.max(-bh*.2,p[1]-tw*(9+(i%3)*2)),w=tw*.28;
+  const lg=g.createLinearGradient(0,p[1],0,top);lg.addColorStop(0,'rgba(241,217,153,.30)');lg.addColorStop(1,'rgba(241,217,153,0)');g.fillStyle=lg;
+  g.beginPath();g.moveTo(p[0]-w*.25,p[1]);g.lineTo(p[0]+w*.25,p[1]);g.lineTo(p[0]+w*(1.2+(i%2)*.5),top);g.lineTo(p[0]-w*(1.2-(i%2)*.3),top);g.closePath();g.fill();
+  const rg=g.createRadialGradient(p[0],p[1],0,p[0],p[1],tw*.6);rg.addColorStop(0,'rgba(255,230,170,.55)');rg.addColorStop(1,'rgba(255,230,170,0)');g.fillStyle=rg;g.fillRect(p[0]-tw*.6,p[1]-tw*.6,tw*1.2,tw*1.2)}}
 const bgS=(x,y)=>{const k=tw/BGo.tw;return [ox+(x-BGo.ox)*k,oy+(y-BGo.oy)*k]};
 
 // city layout: the player's block [0,N) with a sidewalk, roads 2 wide, city blocks 7 wide behind, a quay and the harbour in front

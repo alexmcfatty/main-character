@@ -80,8 +80,11 @@ function whyOff(b){const D=b.dataset,c=credits();
  if(D.act==='up'&&SEL){const nx=upCost(SEL);if(nx==null)return 'Already at max level.';if(SEL.l>=capL(SEL.t))return SEL.t==='th'?'Max level.':`Upgrade your Manor to ${LVCAP.findIndex(x=>x>SEL.l)+1} first.`;if(c<nx)return `Need ${fmt(nx)} credits. You have ${fmt(c)}. Earn more with real-life XP and raids.`}
  if(D.buy){const t=D.buy,lim=limOf(t);if(!lim)return `${B[t].n} unlocks at Manor ${unlockAt(t)}.`;if(count(t)>=lim)return `You have the most ${B[t].n} allowed at this Manor level. Upgrade the Manor for more.`;if(c<buyCost(t))return `Need ${fmt(buyCost(t))} credits. You have ${fmt(c)}.`}
  if(D.tup){const k=D.tup,lv=tLv(k);if(!tOpen(k))return `${T[k].n} unlocks at Armoury ${T[k].unlock}.`;if(lv>=TMAX)return 'Max level.';if(lv>=tCap())return `Upgrade the Armoury to ${lv+1} to train further.`;return `Need ${T[k].up[lv-1]} Intel. You have ${intel()}.`}
- if(D.raid!=null)return raidsLeft()?'Beat the level before it first.':'No crews left today. Finish a directive in the app to train another crew.';
- if(D.act==='debrief')return G.deb===today()?'Already collected today. Back tomorrow.':'Finish a directive today to unlock the debrief.';
+ if(D.raid!=null)return raidsLeft()?'Beat the level before it first.':'No crews left today. Finish more of today\'s directives in the app to train another crew.';
+ if(D.act==='debrief')return G.deb===today()?'Already collected today. Back tomorrow.':'Nothing to debrief: yesterday had no directives done.';
+ if(D.act==='mind')return 'Play the Sanctum Mind challenge: all three games, a personal best or a 7-day streak pay Intel.';
+ if(D.act==='kit')return `A field kit costs ${KIT} Intel. You have ${intel()}.`;
+ if(D.act==='proj')return `Need ${fmt(projCost())} credits. You have ${fmt(credits())}.`;
  if(D.act==='slam')return 'Slam is charging.';
  if(D.tr)return 'None of that raider left this raid.';
  return 'Not available yet.'}
