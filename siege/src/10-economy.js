@@ -3,35 +3,36 @@
 // the daily debrief (directives + streak) and goals. Raids need directives. Power comes from your streak, your
 // level, the XP you put into your life zones and whether you showed up this week. No money, ever.
 // Full design, formulas, tables and the balance simulation: siege/src/ECONOMY.md
-const N=18;               // block size in cells
-const MAXM=8;             // Manor levels
-const LVCAP=[2,2,3,3,4,4,5,5]; // max level of other buildings, by Manor level (the Armoury follows the Manor instead)
+const N=22;               // block size in cells (18 before v3; saves and rival snapshots are re-centred)
+const MAXM=10;            // Manor levels
+const STORY_M=8;          // story hideouts stay on tiers 1-8
+const LVCAP=[2,2,3,3,4,4,5,5,6,6]; // max level of other buildings, by Manor level (the Armoury follows the Manor instead)
 const XPC=10;             // XP per credit (the hub shows the same sum)
 const GROW=1.25;          // every level, troop AND defence health and damage grow by the same 25% (see ECONOMY.md)
 // Hideout balance (tuned by the simulation in 35-sim.js; see ECONOMY.md): every building's health and every defence's damage
 // x hp/dmg, and hideouts get x tier^(Manor level - 1) on top, so a higher-tier hideout is tougher than its parts.
-const BAL={hp:1.6,dmg:2.2,tier:1,tt:[2.22,2.22,1.35,1.51,1.69,1.57,1.14,1.25]}; // tt = fitted per-tier garrison factor
-const lvl=(base,n)=>[...Array(n||8)].map((_,i)=>Math.round(base*Math.pow(GROW,i)*10)/10);
+const BAL={hp:1.6,dmg:2.2,tier:1,tt:[2.22,2.22,1.35,1.51,1.69,1.57,1.14,1.25,.95,.94]}; // tt = fitted per-tier garrison factor
+const lvl=(base,n)=>[...Array(n||10)].map((_,i)=>Math.round(base*Math.pow(GROW,i)*10)/10);
 // cat: def, core, trap, deco. tgt: counts towards % destroyed. walk: raiders walk over it. air: can hit flyers. lim by Manor level 1..8
 const B={
- th:{n:'Manor',c:'#d6b56d',cat:'core',tgt:1,sz:2,h:1.05,max:8,hp:lvl(1400),cost:[0,120,250,400,600,800,1050,1350],lim:[1,1,1,1,1,1,1,1],d:'Your headquarters. Its level sets how many of everything you can own and how far they upgrade.'},
- cannon:{n:'Turret',c:'#e0565b',cat:'def',tgt:1,h:.34,hp:lvl(420),dmg:lvl(12),rng:3.6,rate:.8,cost:[30,40,70,120,190],lim:[1,2,2,3,3,3,4,4],d:'Heavy rounds at anything close on the ground.'},
- tower:{n:'Sniper nest',c:'#7aa7ff',cat:'def',tgt:1,air:1,h:1.15,hp:lvl(360),dmg:lvl(8),rng:5.2,rate:.6,cost:[45,55,90,150,230],lim:[0,1,1,1,2,2,3,3],d:'Long range, with a searchlight. The only defence that hits flyers.'},
- mortar:{n:'Mortar pit',c:'#f0a040',cat:'def',tgt:1,h:.3,hp:lvl(450),dmg:lvl(22),rng:6.2,min:1.6,splash:1.2,rate:3.5,flight:1.1,cost:[90,90,140,220,320],lim:[0,0,1,1,1,2,2,2],d:'Lobs shells that hit every raider nearby. Can\'t hit raiders right next to it.'},
- wall:{n:'Barricade',c:'#8b9099',cat:'def',h:.36,hp:lvl(300),cost:[3,5,8,12,18],lim:[8,12,16,20,24,28,32,36],d:'Stone and iron. Slows raiders down.'},
- vault:{n:'Vault',c:'#3fb584',cat:'core',tgt:1,h:.5,hp:lvl(520),loot:[.04,.06,.08,.10,.12],cost:[40,45,80,130,200],lim:[1,1,1,1,2,2,2,2],d:'Each vault adds raid loot: 4% at level 1 up to 12% at level 5. All loot bonuses together cap at +40%.'},
- barracks:{n:'Armoury',c:'#b184dc',cat:'core',tgt:1,h:.55,max:8,hp:lvl(420),cost:[60,60,110,180,280,400,550,720],lim:[1,1,1,1,1,1,1,1],d:'Crew size, new raider types, and how far raiders can train.'},
- mine:{n:'Proximity mine',c:'#ff6a3d',cat:'trap',walk:1,trap:1,h:.06,max:1,hp:[1],dmg:[70],splash:1.4,cost:[20],lim:[0,2,2,3,3,4,5,6],d:'Hidden. Blows when a raider on foot steps close.'},
- spikes:{n:'Spike strip',c:'#c9ced6',cat:'trap',walk:1,h:.05,max:1,hp:[1],dps:10,slow:.5,cost:[30],lim:[0,0,1,2,2,3,3,4],d:'Halves a raider\'s speed and shreds them while they cross.'},
- lamp:{n:'Street lamp',c:'#ffd994',cat:'deco',walk:1,h:1.1,max:1,hp:[1],cost:[5],lim:[2,4,6,8,10,12,14,16],d:'Light up your block.'},
- bench:{n:'Park bench',c:'#9a7b55',cat:'deco',walk:1,h:.18,max:1,hp:[1],cost:[8],lim:[1,2,3,4,5,6,7,8],d:'Somewhere to sit and watch the rain.'},
- flag:{n:'Banner',c:'#c23b3b',cat:'deco',walk:1,h:1.3,max:1,hp:[1],cost:[12],lim:[1,2,2,3,3,4,4,5],perk:{dmg:1},d:'Fly your colours. +1% raider damage each.'},
- gargoyle:{n:'Gargoyle',c:'#8d939c',cat:'deco',walk:1,h:.7,max:1,hp:[1],cost:[30],lim:[0,1,2,2,3,3,4,4],perk:{hp:1},d:'Stone watcher on a plinth. +1% raider health each.'},
- statue:{n:'Statue',c:'#d6b56d',cat:'deco',walk:1,h:1.4,max:1,hp:[1],cost:[70],lim:[0,0,1,1,1,2,2,2],perk:{intel:1},d:'A monument to the main character. +1 Intel every raid you win.'},
- garage:{n:'Garage',c:'#5b6270',cat:'deco',walk:1,sz:2,h:.55,max:1,hp:[1],cost:[200],lim:[0,0,0,1,1,1,1,1],perk:{spd:8},d:'Armoured rides drop your crew off faster. +8% raider speed.'},
- helipad:{n:'Helipad',c:'#7aa7ff',cat:'deco',walk:1,sz:2,h:.12,max:1,hp:[1],cost:[320],lim:[0,0,0,0,0,1,1,1],perk:{time:4,hp:3},d:'Air support. +4 seconds on every raid and +3% raider health.'}};
+ th:{n:'Manor',c:'#d6b56d',cat:'core',tgt:1,sz:2,h:1.05,max:10,hp:lvl(1400),cost:[0,120,250,400,600,800,1050,1350,1700,2150],lim:[1,1,1,1,1,1,1,1,1,1],d:'Your headquarters. Its level sets how many of everything you can own and how far they upgrade.'},
+ cannon:{n:'Turret',c:'#e0565b',cat:'def',tgt:1,h:.34,hp:lvl(420),dmg:lvl(12),rng:3.6,rate:.8,cost:[30,40,70,120,190,290],lim:[1,2,2,3,3,3,4,4,5,6],d:'Heavy rounds at anything close on the ground.'},
+ tower:{n:'Sniper nest',c:'#7aa7ff',cat:'def',tgt:1,air:1,h:1.15,hp:lvl(360),dmg:lvl(8),rng:5.2,rate:.6,cost:[45,55,90,150,230,340],lim:[0,1,1,1,2,2,3,3,4,5],d:'Long range, with a searchlight. The only defence that hits flyers.'},
+ mortar:{n:'Mortar pit',c:'#f0a040',cat:'def',tgt:1,h:.3,hp:lvl(450),dmg:lvl(22),rng:6.2,min:1.6,splash:1.2,rate:3.5,flight:1.1,cost:[90,90,140,220,320,460],lim:[0,0,1,1,1,2,2,2,3,3],d:'Lobs shells that hit every raider nearby. Can\'t hit raiders right next to it.'},
+ wall:{n:'Barricade',c:'#8b9099',cat:'def',h:.36,hp:lvl(300),cost:[3,5,8,12,18,26],lim:[8,12,16,20,24,28,32,36,42,48],d:'Stone and iron. Slows raiders down.'},
+ vault:{n:'Vault',c:'#3fb584',cat:'core',tgt:1,h:.5,hp:lvl(520),loot:[.04,.06,.08,.10,.12,.14],cost:[40,45,80,130,200,290],lim:[1,1,1,1,2,2,2,2,3,3],d:'Each vault adds raid loot: 4% at level 1 up to 14% at level 6. All loot bonuses together cap at +40%.'},
+ barracks:{n:'Armoury',c:'#b184dc',cat:'core',tgt:1,h:.55,max:10,hp:lvl(420),cost:[60,60,110,180,280,400,550,720,900,1100],lim:[1,1,1,1,1,1,1,1,1,1],d:'Crew size, new raider types, and how far raiders can train.'},
+ mine:{n:'Proximity mine',c:'#ff6a3d',cat:'trap',walk:1,trap:1,h:.06,max:1,hp:[1],dmg:[70],splash:1.4,cost:[20],lim:[0,2,2,3,3,4,5,6,7,8],d:'Hidden. Blows when a raider on foot steps close.'},
+ spikes:{n:'Spike strip',c:'#c9ced6',cat:'trap',walk:1,h:.05,max:1,hp:[1],dps:10,slow:.5,cost:[30],lim:[0,0,1,2,2,3,3,4,5,6],d:'Halves a raider\'s speed and shreds them while they cross.'},
+ lamp:{n:'Street lamp',c:'#ffd994',cat:'deco',walk:1,h:1.1,max:1,hp:[1],cost:[5],lim:[2,4,6,8,10,12,14,16,18,20],d:'Light up your block.'},
+ bench:{n:'Park bench',c:'#9a7b55',cat:'deco',walk:1,h:.18,max:1,hp:[1],cost:[8],lim:[1,2,3,4,5,6,7,8,9,10],d:'Somewhere to sit and watch the rain.'},
+ flag:{n:'Banner',c:'#c23b3b',cat:'deco',walk:1,h:1.3,max:1,hp:[1],cost:[12],lim:[1,2,2,3,3,4,4,5,6,6],perk:{dmg:1},d:'Fly your colours. +1% raider damage each.'},
+ gargoyle:{n:'Gargoyle',c:'#8d939c',cat:'deco',walk:1,h:.7,max:1,hp:[1],cost:[30],lim:[0,1,2,2,3,3,4,4,5,5],perk:{hp:1},d:'Stone watcher on a plinth. +1% raider health each.'},
+ statue:{n:'Statue',c:'#d6b56d',cat:'deco',walk:1,h:1.4,max:1,hp:[1],cost:[70],lim:[0,0,1,1,1,2,2,2,3,3],perk:{intel:1},d:'A monument to the main character. +1 Intel every raid you win.'},
+ garage:{n:'Garage',c:'#5b6270',cat:'deco',walk:1,sz:2,h:.55,max:1,hp:[1],cost:[200],lim:[0,0,0,1,1,1,1,1,1,1],perk:{spd:8},d:'Armoured rides drop your crew off faster. +8% raider speed.'},
+ helipad:{n:'Helipad',c:'#7aa7ff',cat:'deco',walk:1,sz:2,h:.12,max:1,hp:[1],cost:[320],lim:[0,0,0,0,0,1,1,1,1,1],perk:{time:4,hp:3},d:'Air support. +4 seconds on every raid and +3% raider health.'}};
 const CATS=[['def','Defence'],['core','Core'],['trap','Traps'],['deco','Decor']];
-const ARMY=[20,28,36,44,52,60,68,76]; // crew space by Armoury level
+const ARMY=[20,28,36,44,52,60,68,76,84,92]; // crew space by Armoury level
 const TMAX=5;                          // raider levels (extend by adding to `up`)
 // Raiders. unlock = Armoury level. up = Intel to reach level 2..5. tg: what it goes for. air: flies over barricades and traps.
 const upC=u=>[u,Math.round(u*2),Math.round(u*3.5),Math.round(u*6)];
@@ -54,16 +55,18 @@ const ZONES={forge:{n:'Forge',a:'training',p:'raider health and damage'},lab:{n:
 const ZK2=Object.keys(ZONES);
 
 // ---------- save ----------
-const START={v:2,b:[{t:'th',x:8,y:8,l:1},{t:'cannon',x:6,y:7,l:1},{t:'barracks',x:11,y:10,l:1},{t:'wall',x:7,y:11,l:1},{t:'wall',x:8,y:11,l:1},{t:'wall',x:9,y:11,l:1},{t:'wall',x:10,y:11,l:1},{t:'lamp',x:7,y:6,l:1}],
+const START={v:3,b:[{t:'th',x:10,y:10,l:1},{t:'cannon',x:8,y:9,l:1},{t:'barracks',x:13,y:12,l:1},{t:'wall',x:9,y:13,l:1},{t:'wall',x:10,y:13,l:1},{t:'wall',x:11,y:13,l:1},{t:'wall',x:12,y:13,l:1},{t:'lamp',x:9,y:8,l:1}],
  spent:0,loot:0,used:{d:'',n:0},best:{},raids:0,wins:0,intel:0,iearn:0,tl:{},ms:{},fw:'',deb:'',log:{},born:'',tr:0,trBest:0,rv:0,mind:{},proj:0,def:null};
 function migrate(g){if(!g||!Array.isArray(g.b))g=JSON.parse(JSON.stringify(START));
  if(!(g.v>=2)){ // v1 saves were built on an 11x11 block: centre them on the bigger block, keep every level and field
   if(g.b.every(o=>o.x>=0&&o.y>=0&&o.x<=10&&o.y<=10))g.b.forEach(o=>{o.x+=4;o.y+=4});g.v=2}
- g.b=g.b.filter(o=>B[o.t]);g.b.forEach(o=>{o.l=Math.max(1,Math.min(B[o.t].max||5,o.l|0||1))});
+ if(g.v<3){g.b.forEach(o=>{o.x+=2;o.y+=2});g.v=3} // v2 saves were built on an 18x18 block: centre them on 22x22
+ g.b=g.b.filter(o=>B[o.t]);g.b.forEach(o=>{o.l=Math.max(1,Math.min(B[o.t].max||6,o.l|0||1))});
  g.spent=+g.spent||0;g.loot=+g.loot||0;g.used=g.used&&g.used.d!=null?g.used:{d:'',n:0};g.best=g.best||{};g.raids=g.raids|0;g.wins=g.wins|0;
  g.intel=+g.intel||0;g.iearn=+g.iearn||g.intel;g.tl=g.tl||{};g.ms=g.ms||{};g.fw=g.fw||'';g.deb=g.deb||'';g.log=g.log||{};g.born=g.born||today();g.tr=Math.max(0,g.tr|0);g.trBest=Math.max(g.tr,g.trBest|0);g.rv=g.rv|0;g.mind=g.mind&&typeof g.mind==='object'?g.mind:{};g.proj=Math.max(0,g.proj|0);g.def=g.def&&typeof g.def==='object'?g.def:null;delete g.bty;return g}
 let G=migrate(get('sg.v1'));
 const save=()=>put('sg.v1',G);
+if(((get('sg.v1')||{}).v|0)<3&&get('sg.v1'))save(); // write the re-centred layout straight away, so the hub publishes it
 
 // ---------- real life ----------
 const addDays=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return ymd(x)};
@@ -110,10 +113,10 @@ const armL=()=>(G.b.find(x=>x.t==='barracks')||{l:1}).l;
 const armySize=()=>ARMY[Math.min(ARMY.length,armL())-1];
 const limOf=(t,m)=>B[t].lim[Math.min(MAXM,m||thL())-1];
 const unlockAt=t=>B[t].lim.findIndex(n=>n>0)+1;
-const capL=(t,m)=>t==='th'?MAXM:t==='barracks'?Math.min(B[t].max,m||thL()):Math.min(B[t].max||5,LVCAP[(m||thL())-1]);
+const capL=(t,m)=>t==='th'?MAXM:t==='barracks'?Math.min(B[t].max,m||thL()):Math.min(B[t].max||6,LVCAP[(m||thL())-1]);
 const price=c=>c==null?null:Math.max(1,Math.round(c*(1-power().disc/100)));   // Dojo discount
 const buyCost=t=>price(B[t].cost[0]);
-const upCost=o=>o.l<(B[o.t].max||5)?price(B[o.t].cost[o.l]):null;
+const upCost=o=>o.l<(B[o.t].max||6)?price(B[o.t].cost[o.l]):null;
 const perk=k=>G.b.reduce((a,o)=>a+((B[o.t].perk||{})[k]||0),0);
 const vaultBonus=()=>G.b.filter(o=>o.t==='vault').reduce((a,o)=>a+B.vault.loot[o.l-1],0);
 const tLv=k=>Math.max(1,Math.min(TMAX,G.tl[k]||1));
@@ -157,13 +160,13 @@ const projOpen=()=>!nextGoal()&&!(typeof recommend==='function'&&recommend()); /
 
 // ---------- goals: one-off wins that pay Intel ----------
 const MS=[
- ['m2','Upgrade your Manor to level 2',()=>thL()>=2,15],['m3','Manor level 3',()=>thL()>=3,25],['m4','Manor level 4',()=>thL()>=4,35],['m5','Manor level 5',()=>thL()>=5,50],['m6','Manor level 6',()=>thL()>=6,65],['m7','Manor level 7',()=>thL()>=7,80],['m8','Manor level 8',()=>thL()>=8,100],
+ ['m2','Upgrade your Manor to level 2',()=>thL()>=2,15],['m3','Manor level 3',()=>thL()>=3,25],['m4','Manor level 4',()=>thL()>=4,35],['m5','Manor level 5',()=>thL()>=5,50],['m6','Manor level 6',()=>thL()>=6,65],['m7','Manor level 7',()=>thL()>=7,80],['m8','Manor level 8',()=>thL()>=8,100],['m9','Manor level 9',()=>thL()>=9,120],['m10','Manor level 10',()=>thL()>=10,150],
  ['w1','Win your first raid',()=>G.wins>=1,10],['w5','Win 5 raids',()=>G.wins>=5,15],['w15','Win 15 raids',()=>G.wins>=15,25],['w40','Win 40 raids',()=>G.wins>=40,40],['w100','Win 100 raids',()=>G.wins>=100,80],
  ['s10','Earn 10 stars',()=>starsTot()>=10,15],['s30','Earn 30 stars',()=>starsTot()>=30,30],['s60','Earn 60 stars',()=>starsTot()>=60,45],['s100','Earn 100 stars',()=>starsTot()>=100,70],['s150','Three-star the whole story (150)',()=>starsTot()>=150,150],['c2s','Open chapter 2',()=>chapterOpen(1),20],['c5s','Open chapter 5',()=>chapterOpen(4),80],['rv1','Win a rival raid',()=>G.rv>=1,10],['rv25','Win 25 rival raids',()=>G.rv>=25,40],['tr600','Reach the District league',()=>G.trBest>=600,40],['tr1300','Reach the Skyline league',()=>G.trBest>=1300,80],
  ['c2','Build 2 Turrets',()=>count('cannon')>=2,10],['t1','Build a Sniper nest',()=>count('tower')>=1,10],['o1','Build a Mortar pit',()=>count('mortar')>=1,15],
  ['b12','Lay 12 Barricades',()=>count('wall')>=12,10],['b24','Lay 24 Barricades',()=>count('wall')>=24,20],['x2','Plant 2 Proximity mines',()=>count('mine')>=2,10],
  ['l6','Light 6 Street lamps',()=>count('lamp')>=6,10],['st','Raise a Statue',()=>count('statue')>=1,15],['gr','Build the Garage',()=>count('garage')>=1,20],['hp','Build the Helipad',()=>count('helipad')>=1,30],
- ['a3','Armoury 3: unlock Bruisers',()=>armL()>=3,20],['a4','Armoury 4: unlock the Warden',()=>armL()>=4,30],['a6','Armoury 6: unlock the Shade',()=>armL()>=6,50],['a8','Armoury 8: unlock the Colossus',()=>armL()>=8,90],
+ ['a3','Armoury 3: unlock Bruisers',()=>armL()>=3,20],['a4','Armoury 4: unlock the Warden',()=>armL()>=4,30],['a6','Armoury 6: unlock the Shade',()=>armL()>=6,50],['a8','Armoury 8: unlock the Colossus',()=>armL()>=8,90],['a10','Armoury 10: the biggest crew',()=>armL()>=10,120],
  ['r2','Train any raider to level 2',()=>Object.keys(T).some(k=>tLv(k)>=2),10],['r5','Train any raider to level 5',()=>Object.keys(T).some(k=>tLv(k)>=5),50],
  ['z5','Power level 5 in any life zone',()=>Object.values(power().z).some(v=>v>=5),20],['z10','Power level 10 in every zone',()=>Object.values(power().z).every(v=>v>=10),100],
  ['k3','Reach the rank of Night watch',()=>G.spent>=500,15],['k5','Reach the rank of Protector',()=>G.spent>=2000,40],['k8','Become the Main character',()=>G.spent>=10000,150]];
@@ -180,13 +183,13 @@ const NAMES=['Rookie hideout','Dockside crew','Rail yard','Chem plant','Pier 13'
  'Tower 7','Skybridge','The vault','Signal hill','Shadow bank','Storm deck','The observatory','Crown spire','Last light','Main character'];
 const STORY_N=NAMES.length,CH=10,CH_GATE=18;
 const TARGETS=STORY_N;
-const tierOf=i=>Math.min(MAXM,1+Math.floor(i*MAXM/STORY_N));
+const tierOf=i=>Math.min(STORY_M,1+Math.floor(i*STORY_M/STORY_N));
 const chOf=i=>Math.floor(i/CH);
 const chStars=c=>{let s=0;for(let i=c*CH;i<c*CH+CH;i++)s+=G.best[i]||0;return s};
 const chapterOpen=c=>c<=0||chStars(c-1)>=CH_GATE&&chapterOpen(c-1);
 const storyOpen=i=>i===0||(G.best[i-1]||0)>=1&&chapterOpen(chOf(i));
-const LOOT=[12,18,26,36,48,62,78,96];    // credits for a full 3 stars, by hideout tier (story pays STORYF of it once; rivals RIVALF every time)
-const INTEL=[2,3,4,5,6,7,8,10];          // Intel per new story star, by tier
+const LOOT=[12,18,26,36,48,62,78,96,116,138];    // credits for a full 3 stars, by hideout tier (story pays STORYF of it once; rivals RIVALF every time)
+const INTEL=[2,3,4,5,6,7,8,10,12,14];          // Intel per new story star, by tier
 const STORYF=.5,RIVALF=.1;
 // Like Clash's loot penalty: hitting hideouts below your Manor pays less, harder ones pay more.
 const relMult=(tier,m)=>{const d=tier-(m||thL());return d>=3?1.6:d===2?1.4:d===1?1.2:d===0?1:d===-1?.9:d===-2?.5:d===-3?.25:.08};
@@ -201,9 +204,9 @@ const LEAGUES=[[0,'Alley'],[150,'Street'],[350,'Precinct'],[600,'District'],[900
 const leagueOf=tr=>{let i=0;LEAGUES.forEach((l,j)=>{if(tr>=l[0])i=j});return {i,n:LEAGUES[i][1],next:LEAGUES[i+1]}};
 function trophyDelta(stars,me,opp){const d=(opp-me)/25;return stars?Math.max(4,Math.min(30,Math.round(8+5*stars+d))):-Math.max(3,Math.min(20,Math.round(10-d)))}
 const BOTS=['Rook','Mako','Vesper','Crane','Halo','Jinx','Talon','Ash','Riot','Onyx'];
-function cleanBase(sb){if(!sb||!Array.isArray(sb.b))return null;const b=[],used=new Set();let th=null;
- for(const o of sb.b.slice(0,200)){if(!o||!B[o.t])continue;const x=o.x|0,y=o.y|0,s=B[o.t].sz||1;if(x<0||y<0||x+s>N||y+s>N)continue;let ok=true;for(let i=0;i<s;i++)for(let j=0;j<s;j++)if(used.has((x+i)+','+(y+j)))ok=false;if(!ok)continue;
-  for(let i=0;i<s;i++)for(let j=0;j<s;j++)used.add((x+i)+','+(y+j));const q={t:o.t,x,y,l:Math.max(1,Math.min(B[o.t].max||5,o.l|0||1))};if(q.t==='th'){if(th)continue;th=q}b.push(q)}
+function cleanBase(sb){if(!sb||!Array.isArray(sb.b))return null;const b=[],used=new Set(),sh=Math.max(0,Math.floor((N-(sb.n|0||18))/2));let th=null;
+ for(const o of sb.b.slice(0,200)){if(!o||!B[o.t])continue;const x=(o.x|0)+sh,y=(o.y|0)+sh,s=B[o.t].sz||1;if(x<0||y<0||x+s>N||y+s>N)continue;let ok=true;for(let i=0;i<s;i++)for(let j=0;j<s;j++)if(used.has((x+i)+','+(y+j)))ok=false;if(!ok)continue;
+  for(let i=0;i<s;i++)for(let j=0;j<s;j++)used.add((x+i)+','+(y+j));const q={t:o.t,x,y,l:Math.max(1,Math.min(B[o.t].max||6,o.l|0||1))};if(q.t==='th'){if(th)continue;th=q}b.push(q)}
  return th?b:null}
 // A base pays (and is matched) by how built-up its defences really are, not just its Manor: at least half the defences
 // that Manor level allows. Stops a Manor-rushed base with 1-2 defences paying out like a full one.
@@ -214,7 +217,7 @@ function rivals(){const m=thL(),out=[];let opp=get('mc.opp');if(!Array.isArray(o
  let pick=out.filter(e=>Math.abs(e.tl-m)<=1).slice(0,3);if(!pick.length)pick=out.slice(0,3);const real=pick.length>0;
  if(!real){let h=0;for(const c of today())h=(h*31+c.charCodeAt(0))|0;pick=[0,1,2].map(k=>{const tl=Math.max(1,Math.min(MAXM,m-1+k)),e=genBase(h+k*1013+G.raids*7,tl,.7,BOTS[Math.abs(h+k*3+G.raids)%BOTS.length],-1);return {tl,name:e.name,b:e.b,rival:{uid:'bot'+k,tr:Math.max(0,G.tr+(k-1)*60),bot:1}}})}
  pick.forEach((e,k)=>{e.id=200+k});pick.real=real;return pick}
-function genBase(seed,tl,frac,name,id){const r=rng(seed),cap=LVCAP[tl-1],C=9,b=[{t:'th',x:C-1,y:C-1,l:tl}],used=new Set();
+function genBase(seed,tl,frac,name,id){const r=rng(seed),cap=LVCAP[tl-1],C=N/2,b=[{t:'th',x:C-1,y:C-1,l:tl}],used=new Set();
  cellsOf(b[0]).forEach(c=>used.add(c));
  const lv=()=>Math.max(1,cap-(r()<.45?1:0)-(frac<.7&&r()<.5?1:0));
  const free=(x,y,s)=>{for(let a=0;a<s;a++)for(let c=0;c<s;c++){const X=x+a,Y=y+c;if(X<1||Y<1||X>N-2||Y>N-2||used.has(X+','+Y))return false}return true};
@@ -235,5 +238,5 @@ function genBase(seed,tl,frac,name,id){const r=rng(seed),cap=LVCAP[tl-1],C=9,b=[
  for(let k=0;k<Math.min(6,2+tl);k++)place(k%3===2&&tl>2?'gargoyle':'lamp',6.5,8,1);
  if(tl>=4)place('garage',5,7.5,1);
  return {id,tl,name,b}}
-function enemy(i){const f=i*MAXM/STORY_N%1;return genBase(9001+i*77,tierOf(i),i%CH===CH-1?Math.max(.95,.6+.4*f):.6+.4*f,NAMES[i],i)}
+function enemy(i){const f=i*STORY_M/STORY_N%1;return genBase(9001+i*77,tierOf(i),i%CH===CH-1?Math.max(.95,.6+.4*f):.6+.4*f,NAMES[i],i)}
 let RIV=null;const hideout=id=>id>=200?(RIV||rivals())[id-200]:enemy(id);

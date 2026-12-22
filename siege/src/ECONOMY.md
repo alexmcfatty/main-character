@@ -216,3 +216,11 @@ v1 saves load without loss: buildings keep type and level, and are moved by +4,+
 8. Night raid (36-defence.js): once a day after a core directive, the sim raids your block. 0★ pays +25% of the tier's loot and +4 ◆; 1★ pays +15% and +2 ◆. You never lose anything.
 9. Mind challenge: sn.v1.mind.bonus tokens pb +4, streak +6, trio +2 ◆, each once within 14 days (`G.mind`).
 10. Light mode: the streak's health, loot and debrief parts count for half (hub `mode`).
+
+## Bigger block, 23 Dec 2026 (save v3)
+- Block 18×18 → 22×22. v2 saves and rival snapshots without `n` move +2,+2 so they stay centred. The hub's `sgSnap` now publishes `n`.
+- Manor 9 (1,700) and 10 (2,150). LVCAP adds 6,6, so defences, walls and vaults get a level 6. Armoury 9–10 bring crews of 84 and 92 space.
+- More of everything at Manor 9/10: Turrets 5/6, Snipers 4/5, Mortars 3/3, Barricades 42/48, Vaults 3/3, plus more traps and decor.
+- Story hideouts stay on tiers 1–8 (`STORY_M`). Rivals and bots can be tier 9–10. LOOT adds 116/138, INTEL adds 12/14.
+- BAL.tt[8..9] = .95/.94, fitted by headless sim so a typical player at that level averages ~1.75 stars (24 seeds).
+- Raider levels 6–8 are still roadmap.

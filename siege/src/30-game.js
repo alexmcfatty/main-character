@@ -25,8 +25,8 @@ function hud(){
  if(EDIT){$('dock').innerHTML=`<div class="note"><b>Edit layout</b><span>Drag a building to move it (red = can't go there). Drag empty ground to look around.</span></div><button class="btn" data-act="esave">Save layout</button><button class="btn g" data-act="ecancel">Cancel</button>`;return}
  if(SEL){const o=SEL,t=B[o.t],nx=upCost(o),cap=capL(o.t),blk=nx!=null&&o.l>=cap,lv=o.l;
   const short=SEL.moving?'Tap a new spot':blk?(o.t==='barracks'||o.t==='th'?'Upgrade your Manor first':`Needs Manor ${LVCAP.findIndex(x=>x>lv)+1}`):o.t==='th'&&nx!=null?`Next: ${manorUnlocks(lv).length} new unlocks`:t.hp&&t.cat!=='deco'&&!t.walk?`Health ${Math.round(t.hp[lv-1])}${nx!=null?` → ${Math.round(t.hp[lv])}`:''}`:t.cat==='deco'?'Decoration':t.cat==='trap'?'Trap · hidden from raiders until it goes off':'';
-  $('dock').innerHTML=`<div class="note ec-sel"><b>${esc(t.n)}${(t.max||5)>1?` · Lv ${lv}`:''}${IBTN('b:'+o.t)}</b><span>${esc(short)}</span></div>`+
-   (nx!=null?`<button class="btn" data-act="up" ${c<nx||blk?'disabled':''}>${blk?'Locked':'Upgrade'} ${CR}${fmt(nx)}</button>`:((t.max||5)>1?'<button class="btn" disabled>Max</button>':''))+
+  $('dock').innerHTML=`<div class="note ec-sel"><b>${esc(t.n)}${(t.max||6)>1?` · Lv ${lv}`:''}${IBTN('b:'+o.t)}</b><span>${esc(short)}</span></div>`+
+   (nx!=null?`<button class="btn" data-act="up" ${c<nx||blk?'disabled':''}>${blk?'Locked':'Upgrade'} ${CR}${fmt(nx)}</button>`:((t.max||6)>1?'<button class="btn" disabled>Max</button>':''))+
    (o.t==='barracks'?'<button class="btn g" data-tab="army">Raiders</button>':'')+(o.t!=='th'&&!o.moving?'<button class="btn g" data-act="move">Move</button>':'')+`<button class="btn g" data-act="cancel">${o.moving?'Cancel':'Done'}</button>`;return}
  const list=Object.keys(B).filter(t=>t!=='th'&&B[t].cat===CAT);
  $('dock').innerHTML=`<div class="ec-cats" role="tablist">${CATS.map(([k,n])=>`<button data-cat="${k}" aria-pressed="${CAT===k}">${n}</button>`).join('')}</div>`+list.map(t=>{const n=count(t),lim=limOf(t),cost=buyCost(t),un=unlockAt(t),locked=lim===0,full=!locked&&n>=lim,poor=c<cost;

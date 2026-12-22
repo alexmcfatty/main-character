@@ -1834,7 +1834,7 @@ let DB=null,ME=null,PLAYERS={},LBK='wk',RSTATE='wait',lastPush='',pushT=null;
 const wkKeys=()=>{const a=[];let w=wkStart(today());for(let i=0;i<8;i++){a.push(w);w=addD(w,-7)}return a};
 function myCard(){const wk=wkKeys(),h={};wk.forEach(k=>h[k]=S.wkXP[k]||0);return{uid:ME,tag:G.tag,av:okAv(G.av)?G.av:'',pf:G.pf&&G.pf.open?{g:(G.pf.g||[]).slice(0,5),st:G.pf.st||'',ag:G.pf.ag||'',bio:G.pf.bio||'',pr:(G.pf.pr||[]).filter(x=>x&&x.a).slice(0,2)}:null,fz:ZON().filter(z=>pr(z)==='focus'),ev:(myEvent()||{}).ev||'',rd:(myEvent()||{}).rd||'',grps:G.grps||{},wz:Object.fromEntries(ZK.map(z=>[z,zoneWk(z)])),la:lastActive(),tgt:S.tgtHP,nods:G.nodsOut||{},gifts:G.giftsOut||{},nz:S.nz,md:G.mode,div:(()=>{try{return divisionOf(S).t}catch(e){return 1}})(),lv:S.lv,xp:S.tot,st:S.streak,wk:wk[0],wkXP:h[wk[0]],hist:h,zx:S.zx,sb:sgSnap()}}
 // Siege: my base for rival raids (others attack a copy; nothing is ever taken from me)
-function sgSnap(){const g=get('sg.v1');if(!g||!Array.isArray(g.b))return null;const th=g.b.find(o=>o.t==='th');return {b:g.b.slice(0,400).map(o=>({t:o.t,x:o.x,y:o.y,l:o.l})),m:th?th.l:1,tr:g.tr||0}}
+function sgSnap(){const g=get('sg.v1');if(!g||!Array.isArray(g.b))return null;const th=g.b.find(o=>o.t==='th');return {b:g.b.slice(0,400).map(o=>({t:o.t,x:o.x,y:o.y,l:o.l})),n:g.v>=3?22:18,m:th?th.l:1,tr:g.tr||0}}
 // On the website the server's numbers (XP, level, streak, weekly XP, groups) win over this phone's for the shared boards.
 const meCard=()=>{const v=FOK()&&PLAYERS[ME]&&PLAYERS[ME].srv;return v?{...myCard(),...v,srv:v}:myCard()};
 function pushMe(){
