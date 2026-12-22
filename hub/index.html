@@ -809,7 +809,7 @@ footer{line-height:1.55}
 <div class="g2"><div class="card"><div class="sh"><h2>This week against last</h2><span class="small muted" id="wkcmp"></span></div><div class="week" id="week"></div></div><div class="card" id="acct"></div></div>
 <div class="g2"><div class="card" id="arccard"></div><div class="card" id="recapcard"></div></div>
 <div id="labs" class="g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"></div></div>
-<div data-yp="body" hidden><div class="card" id="stravacard" hidden></div><div class="g2"><div class="card" id="logcard"></div><div class="card" id="body"></div></div></div>
+<div data-yp="body" hidden><div class="card" id="stravacard" hidden></div><div class="card" id="gmcard" hidden></div><div class="g2"><div class="card" id="logcard"></div><div class="card" id="body"></div></div></div>
 <div data-yp="wins" hidden><div class="g2"><div class="card"><div class="sh"><h2>Commendations</h2><span class="small muted" id="achn"></span></div><div id="monthbox"></div><div class="ach" id="ach"></div></div><div class="card"><div class="sh"><h2>Attributes</h2><span class="small muted">Each zone builds its own</span></div><div class="attrs" id="attrs"></div></div></div><div class="g2"><div class="card"><div class="sh"><h2>Recent XP</h2></div><div class="feed" id="feed"></div></div></div>
 <footer><button class="btn g s" data-open="points" style="margin:0 6px 8px 0">How points work</button> XP comes from what you log: sessions, sets and personal bests in the Forge, standards kept in the Dojo, monthly check-ins and money levels in the Vault, and today's directives. Sample data in the tools earns nothing. Your logs stay in this browser; only your callsign and XP totals reach the rivals board. <button class="btn g s" id="demoon" style="margin-left:6px">Preview a mid-game save</button></footer></div>
 <p class="crisis">Doing it tough? Talking to someone is a strength move. <b style="color:var(--ink)">Lifeline 13 11 14</b> · <b style="color:var(--ink)">MensLine 1300 78 99 78</b> · Beyond Blue 1300 22 4636. In an emergency call 000.</p>
@@ -926,21 +926,40 @@ function stLabel(a){const t=stKind(a.sport_type||a.type),km=(+a.distance||0)/100
  if(km>=.1){const head=km.toFixed(km<10?2:1).replace(/\.?0+$/,'')+' km '+t;if((t==='run'||t==='walk')&&mv)return head+' · '+mmss(mv/km)+'/km';if(t==='ride'&&mv)return head+' · '+(km/(mv/3600)).toFixed(1)+' km/h';if(t==='swim'&&mv)return head+' · '+mmss(mv/(km*10))+'/100 m';return head}
  const n=String(a.sport_type||a.type||'Workout').replace(/([a-z])([A-Z])/g,'$1 $2');return n.charAt(0)+n.slice(1).toLowerCase()+(mv?' · '+Math.round(mv/60)+' min':'')}
 // a Strava activity in the hub's own activity shape (gps: recorded by a device, so it's proof; a hand-typed one isn't)
-const stAct=a=>({id:'s'+a.id,ext:'strava:'+a.id,date:String(a.start_date_local).slice(0,10),type:stKind(a.sport_type||a.type),min:Math.max(1,Math.round((+a.moving_time||0)/60)),km:+a.distance?Math.round(a.distance/10)/100:undefined,hr:+a.average_heartrate?Math.round(a.average_heartrate):undefined,src:'strava',gps:!a.manual,lbl:stLabel(a),name:a.name||'',...(a.back?{back:1}:{}),...(a.late?{late:1}:{})});
+const stAct=a=>({id:'s'+a.id,ext:'strava:'+a.id,date:String(a.start_date_local).slice(0,10),t0:String(a.start_date_local),type:stKind(a.sport_type||a.type),min:Math.max(1,Math.round((+a.moving_time||0)/60)),km:+a.distance?Math.round(a.distance/10)/100:undefined,hr:+a.average_heartrate?Math.round(a.average_heartrate):undefined,src:'strava',gps:!a.manual,lbl:stLabel(a),name:a.name||'',...(a.back?{back:1}:{}),...(a.late?{late:1}:{})});
 // every workout once: Strava first, then watch, file and hand-logged ones that aren't the same session
-function vActs(){const st=getSt().acts.map(stAct),ids=new Set(st.map(a=>a.ext));
- const dup=a=>ids.has(a.ext)||(a.src==='strava'&&String(a.ext||'').startsWith('strava:'))&&ids.size>0||st.some(s=>s.date===a.date&&s.type===a.type&&Math.abs((+s.min||0)-(+a.min||0))<=3);
- return[...st,...getV().a.filter(a=>a&&!dup(a))].sort((a,b)=>a.date.localeCompare(b.date))}
+// ---------- Garmin data (hub.garmin.v1, owner only; synced like every hub.* key) ----------
+// {last: ms of the last good sync, wait: ms to back off until (rate limit), keyExp:'YYYY-MM-DD'|'',
+//  acts:[{id,type,start:'YYYY-MM-DD HH:MM:SS',dur:s,dist:m,hr,maxhr,elev,pace:s/km,kcal,name,manual,seen,back,late}],
+//  days:{'YYYY-MM-DD':{sleepMin,sleepScore,rhr,hrv,steps,bb,kg}}}. 90 days kept. Function: supabase/functions/garmin.
+const GK='hub.garmin.v1',GM_KEEP=90,GM_OWN='mc.garmin.own',GM_EVERY=30*60e3,GM_DAY=24*36e5;
+var GMBUSY=0,GMERR='',GMUID='',GMCHK=null;
+const getGm=()=>{const v=get(GK)||{};return{last:+v.last||0,wait:+v.wait||0,keyExp:typeof v.keyExp==='string'?v.keyExp:'',acts:Array.isArray(v.acts)?v.acts.filter(a=>a&&a.id&&typeof a.start==='string'&&a.start.length>=16):[],days:v.days&&typeof v.days==='object'?v.days:{}}};
+const gmKind=x=>{const s=String(x||'').toLowerCase().replace(/_/g,' '),k=stKind(s);return k!=='other'?k:/strength|cardio|fitness|boxing|martial|bouldering/.test(s)?'gym':'other'};
+const gmLabel=a=>stLabel({sport_type:gmKind(a.type)==='other'||gmKind(a.type)==='gym'?String(a.type||'workout').replace(/_/g,' ').replace(/^./,c=>c.toUpperCase()):gmKind(a.type),distance:a.dist,moving_time:a.dur});
+const gmAct=a=>({id:'g'+a.id,ext:'garmin:'+a.id,date:a.start.slice(0,10),t0:a.start,type:gmKind(a.type),min:Math.max(1,Math.round((+a.dur||0)/60)),km:+a.dist?Math.round(a.dist/10)/100:undefined,hr:+a.hr?Math.round(a.hr):undefined,src:'garmin',gps:!a.manual,lbl:gmLabel(a),name:a.name||'',...(a.back?{back:1}:{}),...(a.late?{late:1}:{})});
+// device sources: a Strava or Garmin activity carries its own label and, if recorded on a device, is the day's proof
+const devSrc=a=>!!a&&(a.src==='strava'||a.src==='garmin'),SRCN={strava:'Strava',garmin:'Garmin'};
+// the same workout from Strava and Garmin: start within 3 minutes and a similar duration (within 5 min or 20%)
+const t0ms=s=>Date.parse(String(s||'').replace(' ','T').replace(/Z$/,'').slice(0,19));
+const sameW=(a,b)=>{const x=t0ms(a.t0),y=t0ms(b.t0),m=Math.max(+a.min||0,+b.min||0);return isFinite(x)&&isFinite(y)&&Math.abs(x-y)<=3*6e4&&Math.abs((+a.min||0)-(+b.min||0))<=Math.max(5,m*.2)};
+// every workout once: Strava and Garmin first (a workout in both counts once, keeping whichever copy arrived on time),
+// then watch, file and hand-logged ones that aren't the same session
+function vActs(){const st=getSt().acts.map(stAct),rk=a=>a.late?2:a.back?1:0,dev=[...st];
+ getGm().acts.map(gmAct).forEach(g=>{const i=dev.findIndex(s=>s.src==='strava'&&sameW(s,g));if(i<0)dev.push(g);else if(rk(g)<rk(dev[i]))dev[i]={...g,also:'strava'};else dev[i]={...dev[i],also:'garmin'}});
+ const ids=new Set([...st,...dev].map(a=>a.ext));
+ const dup=a=>ids.has(a.ext)||(devSrc(a)&&/^(strava|garmin):/.test(String(a.ext||'')))&&ids.size>0||dev.some(s=>s.date===a.date&&s.type===a.type&&Math.abs((+s.min||0)-(+a.min||0))<=3);
+ return[...dev,...getV().a.filter(a=>a&&!dup(a))].sort((a,b)=>a.date.localeCompare(b.date))}
 function readAll(){
  const tb=get('tb.v2'),ds=get('ds.v1'),sn0=get('sn.v1'),chk=get('ml.chk'),prof=get('hub.profile.v1'),wk=get('hub.week.v1');
  let mlv=null;try{const v=localStorage.getItem('hub.money.lv');mlv=v==null?null:+v}catch(e){}
  const vt=get('hub.vitals.v1')||{};
  const logs=(tb&&tb.logs||[]).filter(l=>!l.sample&&!l.late&&l.date&&((l.ex||[]).some(e=>(e.sets||[]).some(x=>x&&x[2]))||+l.km>0));
- // a Strava session on a day the Forge already logged a distance session is the same session: one count, one lot of XP
+ // a Strava or Garmin session on a day the Forge already logged a distance session is the same session: one count, one lot of XP
  const fk=new Set(logs.filter(l=>+l.km>0).map(l=>l.date)),all=vActs();
- // gps[day]: an on-time, device-recorded Strava activity. It is the proof for that day's training (no photo needed).
- const gps={};all.forEach(a=>{if(a.src==='strava'&&a.gps&&!a.back&&!a.late&&!gps[a.date])gps[a.date]=a.lbl});
- return{act:all.filter(a=>a&&a.date&&!a.late&&!(a.src==='strava'&&fk.has(a.date))),gps,slp:(vt.s||[]).filter(x=>x&&x.date),logs,ds:ds&&!ds.sample?ds:null,sn:sn0&&!sn0.sample?{h:sn0.p||[],done:sn0.done||{}}:null,chk:chk&&!chk.sample?chk.e||[]:[],prof,wk,mlv};
+ // gps[day]: an on-time, device-recorded Strava or Garmin activity. It is the proof for that day's training (no photo needed). gpv[day]: which one.
+ const gps={},gpv={};all.forEach(a=>{if(devSrc(a)&&a.gps&&!a.back&&!a.late&&!gps[a.date]){gps[a.date]=a.lbl;gpv[a.date]=a.src}});
+ return{act:all.filter(a=>a&&a.date&&!a.late&&!(devSrc(a)&&fk.has(a.date))),gps,gpv,slp:(vt.s||[]).filter(x=>x&&x.date),logs,ds:ds&&!ds.sample?ds:null,sn:sn0&&!sn0.sample?{h:sn0.p||[],done:sn0.done||{}}:null,chk:chk&&!chk.sample?chk.e||[]:[],prof,wk,mlv};
 }
 const trainDay=(wk,d)=>{const i=(pd(d).getDay()+6)%7;const days=wk&&wk.days||[{type:'strength'},{type:'strength'},{type:'rest'},{type:'strength'},{type:'strength'},{type:'cardio'},{type:'rest'}];return (days[i]||{}).type!=='rest'};
 // standards with a weekday list (w, 0 = Sunday) are only due on those days
@@ -1041,8 +1060,8 @@ function setupCheck(){if(DEMO)return;
 G.su=G.su||{};const first=!G.suInit;let ch=0;ZK.forEach(z=>{if(G.su[z])return;if(first&&isSetUp(z)){G.su[z]='pre';ch=1}});if(first){G.suInit=1;ch=1}if(ch)saveG()}
 function suConfirm(z){if(G.su&&G.su[z])return;if(!isSetUp(z)){toast('<b>Not finished yet</b>'+esc(SUN[z][1]),z);return}G.su={...(G.su||{}),[z]:today()};if(z==='vault'){const v=get('hub.money.lv');G.mlvBase=v==null?0:+v}saveG();render()}
 function quests(R,d,Gq,cfg){
- const sv=R.gps&&R.gps[d],done=new Set(Gq[d]||[]),Q=[],gt=gateOn(cfg,d),pic=id=>!gt||hasPic(cfg,d,id)||(id==='train'&&!!sv);
- if(on('forge',d)){const trained=R.logs.some(l=>l.date===d)||R.act.some(a=>a.date===d),onTime=R.logs.some(l=>l.date===d&&!l.back)||R.act.some(a=>a.date===d&&!a.back),bk=trained&&!onTime&&!pic('train');Q.push(trainDay(R.wk,d)?{id:'train',z:'forge',t:'Train. Log a session in the Forge',xp:bk?60:100,auto:1,ok:trained&&(pic('train')||bk),logged:trained&&!pic('train')&&!bk,late:bk,gate:gt,via:sv?'strava':'',sub:bk?'Logged the next day · base XP, no photo bonus':sv?'Done via Strava · '+sv:gt&&trained&&!pic('train')?'Logged. Post the photo to count it.':gt?'Log it, then post a photo to count it':'',go:'forge'}:{id:'recover',z:'forge',t:'Recover. 20 minutes of walking or mobility',xp:100,ok:done.has('recover')||trained,...(sv?{via:'strava',sub:'Done via Strava · '+sv}:{})})}
+ const sv=R.gps&&R.gps[d],svv=sv?(R.gpv&&R.gpv[d])||'strava':'',svn=SRCN[svv]||'Strava',done=new Set(Gq[d]||[]),Q=[],gt=gateOn(cfg,d),pic=id=>!gt||hasPic(cfg,d,id)||(id==='train'&&!!sv);
+ if(on('forge',d)){const trained=R.logs.some(l=>l.date===d)||R.act.some(a=>a.date===d),onTime=R.logs.some(l=>l.date===d&&!l.back)||R.act.some(a=>a.date===d&&!a.back),bk=trained&&!onTime&&!pic('train');Q.push(trainDay(R.wk,d)?{id:'train',z:'forge',t:'Train. Log a session in the Forge',xp:bk?60:100,auto:1,ok:trained&&(pic('train')||bk),logged:trained&&!pic('train')&&!bk,late:bk,gate:gt,via:svv,sub:bk?'Logged the next day · base XP, no photo bonus':sv?'Done via '+svn+' · '+sv:gt&&trained&&!pic('train')?'Logged. Post the photo to count it.':gt?'Log it, then post a photo to count it':'',go:'forge'}:{id:'recover',z:'forge',t:'Recover. 20 minutes of walking or mobility',xp:100,ok:done.has('recover')||trained,...(sv?{via:svv,sub:'Done via '+svn+' · '+sv}:{})})}
  const FZ=(cfg.fz||{})[d];
  // FZ[k]: the ids that were due that day ('setup' or null when there were none), so later edits to the list never reach back
  const fzq=(id,z,k,t,setT,setSub,go,lbl)=>{const v=FZ[k];if(v===null||!on(z,d))return;if(v==='setup'||!Array.isArray(v)){Q.push({id,z,t:setT,xp:100,auto:1,ok:false,frac:0,setup:1,sub:setSub,go});return}const src=k==='std'?R.ds:R.sn,dn=((src&&src.done[d])||[]).filter(x=>v.includes(x)).length,pct=v.length?dn/v.length:0;Q.push({id,z,t,xp:100,auto:1,ok:pct>=.8,frac:pct,sub:`${dn} of ${v.length} ${lbl}`,go})};
@@ -1091,7 +1110,7 @@ function compute(){
   const FL=Q.some(q=>q.floor);
   if(FL)Q.forEach(q=>{if(q.ok)z1(q.z,FLOORXP,'Floor: '+q.t)});else{
   // core and excellence per zone (each zone tops out at 150 raw)
-  if(zs.includes('forge')&&!(Q.find(q=>q.id==='train')||{}).logged){const s=sess[d];if(s){z1('forge',XPR.core,'Session: '+(s[0].name||'workout'));const all=s.every(L=>(L.ex||[]).every(e=>(e.sets||[]).every(x=>x&&x[2]))),ot=s.some(L=>!L.back),fr=s.every(L=>L.pid==='other'),fm=s.reduce((t,L)=>t+(+L.dur||0),0);if(prDay[d])z1('forge',XPR.exc,'Personal best: '+prDay[d][0]);else if(fr){if(fm>=30&&ot)z1('forge',XPR.exc,fm+' minutes moving')}else if(all&&ot)z1('forge',XPR.exc,'Full session, nothing skipped')}else if(actDay[d]){const A=actDay[d],m=A.reduce((t,a)=>t+(+a.min||0),0),a0=A.find(a=>a.src==='strava')||A[0];z1('forge',XPR.core,'Activity: '+(a0.src==='strava'?a0.lbl+' · via Strava':actLabel(a0)));if(m>=30&&A.some(a=>!a.back))z1('forge',XPR.exc,m+' minutes moving')}else if(Q.find(q=>q.id==='recover'&&q.ok)){z1('forge',XPR.core,'Recovery done');z1('forge',XPR.exc,'Rest day done right')}}
+  if(zs.includes('forge')&&!(Q.find(q=>q.id==='train')||{}).logged){const s=sess[d];if(s){z1('forge',XPR.core,'Session: '+(s[0].name||'workout'));const all=s.every(L=>(L.ex||[]).every(e=>(e.sets||[]).every(x=>x&&x[2]))),ot=s.some(L=>!L.back),fr=s.every(L=>L.pid==='other'),fm=s.reduce((t,L)=>t+(+L.dur||0),0);if(prDay[d])z1('forge',XPR.exc,'Personal best: '+prDay[d][0]);else if(fr){if(fm>=30&&ot)z1('forge',XPR.exc,fm+' minutes moving')}else if(all&&ot)z1('forge',XPR.exc,'Full session, nothing skipped')}else if(actDay[d]){const A=actDay[d],m=A.reduce((t,a)=>t+(+a.min||0),0),a0=A.find(devSrc)||A[0];z1('forge',XPR.core,'Activity: '+(devSrc(a0)?a0.lbl+' · via '+SRCN[a0.src]:actLabel(a0)));if(m>=30&&A.some(a=>!a.back))z1('forge',XPR.exc,m+' minutes moving')}else if(Q.find(q=>q.id==='recover'&&q.ok)){z1('forge',XPR.core,'Recovery done');z1('forge',XPR.exc,'Rest day done right')}}
   if(zs.includes('dojo')){const q=Q.find(q=>q.id==='std');if(q&&q.frac>0){z1('dojo',XPR.core*q.frac,'Standards kept: '+Math.round(q.frac*100)+'%');const dn=(R.ds.done[d]||[]).length;ticks+=dn;if(q.frac>=1){perfStd++;z1('dojo',XPR.exc,'Every standard kept')}}}
   if(zs.includes('sanctum')){const q=Q.find(q=>q.id==='sn');if(q&&q.frac>0){z1('sanctum',XPR.core*q.frac,'Practices kept: '+Math.round(q.frac*100)+'%');if(q.frac>=1){snPerfect++;z1('sanctum',XPR.exc,'Every practice kept')}}}
   ['lab','vault'].forEach(z=>{if(!zs.includes(z))return;const qs=Q.filter(q=>q.z===z&&!q.extra);qs.forEach(q=>{if(q.ok)z1(z,q.xp,q.t)});if(qs.length&&qs.every(q=>q.ok))z1(z,XPR.exc,z==='lab'?'Fuel on point':'Money on point')});
@@ -1270,7 +1289,7 @@ function render(silent){
  $('feed').innerHTML=F.length?F.map(e=>`<div style="--c:var(--${e.z})"><span>${esc(e.label)} <span class="small muted">${pd(e.date).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}</span></span><b>+${e.xp}</b></div>`).join(''):'<p class="muted">No XP yet. Clear a directive, or log something in any zone.</p>';
  renderZones();renderLogCard();renderCard();
  $('demobar').hidden=!DEMO;
- renderLabs();renderBody();renderStrava();renderAcct();renderDebrief();renderArc();renderRecapCard();
+ renderLabs();renderBody();renderStrava();renderGarmin();renderAcct();renderDebrief();renderArc();renderRecapCard();
  $('monthbox').innerHTML=labOn('month')?`<div style="margin-bottom:14px">${inl('month')}</div>`:'';
  $('divbox').innerHTML=labOn('divs')?(()=>{try{const d=divisionOf(S);return `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap"><span><span class="small muted">Division</span> <b class="hud" style="font-size:20px;color:var(--brass)">${d.name}</b></span><span class="small muted">${d.now.length>=3?'Top third moves up, bottom third drops':'Neutralise your weekly target to move up'}${d.last==='up'?' · promoted last week':d.last==='down'?' · dropped last week':''}</span></div>`}catch(e){return ''}})():'';
  const AGE=ageD();$('boss').hidden=AGE<2;$('acct').hidden=AGE<6;$('labs').hidden=AGE<6;
@@ -1292,7 +1311,7 @@ function renderBody(){
  <div style="display:flex;gap:24px;flex-wrap:wrap"><div><b class="hud" style="font-size:25px">${km.toFixed(1)}</b> <span class="muted small">km in 7 days</span></div><div><b class="hud" style="font-size:25px">${Math.round(mins)}</b> <span class="muted small">active minutes</span></div></div>
  <div class="small muted" style="margin-top:10px">Sleep, last 7 nights (7 h or more earns XP)</div>
  <div class="mini">${days.map(d=>{const h=+sl(d)||0;return `<div><i class="${h>=7?'ok':''}" style="height:${Math.min(1,h/mx)*100}%" title="${h?h+' h':'not logged'}"></i>${h?h.toFixed(1):'·'}</div>`}).join('')}</div>
- ${[...v.a].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(a=>`<div class="al"><span>${esc(a.src==='strava'?a.lbl:actLabel(a))} <span class="small muted">${pd(a.date).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}${a.min?' · '+esc(a.min)+' min':''}${a.hr?' · '+esc(a.hr)+' bpm':''}${a.src==='strava'?' · Strava':''}</span></span>${DEMO||a.src==='strava'?'':`<button class="x" style="width:36px;height:36px" data-vdel="${esc(a.id)}" aria-label="Remove">×</button>`}</div>`).join('')}
+ ${[...v.a].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(a=>`<div class="al"><span>${esc(devSrc(a)?a.lbl:actLabel(a))} <span class="small muted">${pd(a.date).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}${a.min?' · '+esc(a.min)+' min':''}${a.hr?' · '+esc(a.hr)+' bpm':''}${devSrc(a)?' · '+SRCN[a.src]:''}</span></span>${DEMO||devSrc(a)?'':`<button class="x" style="width:36px;height:36px" data-vdel="${esc(a.id)}" aria-label="Remove">×</button>`}</div>`).join('')}
  ${DEMO?'':`<div class="row" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">${SAMPLE?'<label class="btn s" style="display:inline-flex;align-items:center;cursor:pointer">Add from watch screenshots<input type="file" id="vshots" accept="image/*" multiple hidden></label>':''}<button class="btn ${SAMPLE?'g ':''}s" data-bf="act">Add a workout</button><button class="btn g s" data-bf="sleep">Add sleep</button><label class="btn g s" style="display:inline-flex;align-items:center;cursor:pointer">Upload GPX or TCX<input type="file" id="vfile" accept=".gpx,.tcx,application/gpx+xml" multiple hidden></label>${SAMPLE?'':'<button class="btn g s" data-bf="claude">From any watch, via Claude</button>'}</div>`}
  <div id="bform">${bodyForm()}</div>
  <p class="small muted" style="margin:10px 0 0">A workout on a day you didn't log in the Forge counts as your training (+50 more if it's 30 minutes or longer). Live GPS tracking and automatic watch sync need the app on its own website; until then, export from your watch or use the Claude option, which reads screenshots from any brand.</p>`;
@@ -1733,7 +1752,7 @@ function postOpts(){const quick=(have)=>{const mk=mealKey(),Q=S?quests(S.R,today
  if(!S)return quick(new Set());
  const d=today(),Q=quests(S.R,d,S.Gq,S.cfg),out=[],have=new Set(),lbl=new Set(),done=new Set(myProofs().map(p=>p.qk)),qt=new Set(Q.map(q=>q.t));
  const push=o=>{const l=o.label.toLowerCase();if(have.has(o.k)||lbl.has(l))return;have.add(o.k);lbl.add(l);out.push({...o,real:1})};
- vActs().filter(a=>a.date===d&&!a.late).forEach(a=>push({k:'a:'+a.id,z:'forge',label:a.src==='strava'?a.lbl:actLabel(a),xp:a.src==='strava'&&a.gps&&!a.back?0:100}));
+ vActs().filter(a=>a.date===d&&!a.late).forEach(a=>push({k:'a:'+a.id,z:'forge',label:devSrc(a)?a.lbl:actLabel(a),xp:devSrc(a)&&a.gps&&!a.back?0:100}));
  const tr=Q.find(q=>q.id==='train'&&(q.ok||q.logged));const L0=(S.R.logs||[]).find(l=>l.date===d);if(tr&&(L0||!out.length)){const L=L0;push({k:'q:train',z:'forge',label:L&&L.name?'Session: '+L.name:'Training session',xp:tr.xp})}
  try{const f=get('hub.foodlog.v1'),en=f&&f.days&&f.days[d]&&Array.isArray(f.days[d].entries)?f.days[d].entries:[];if(en.length){const e=[...en].sort((a,b)=>(+b.t||0)-(+a.t||0))[0],mk=mealKey();push({k:mk||'x:meal',z:'lab',label:String(e.name||'Meal').slice(0,40)+(+e.p?` · ${Math.round(e.p)} g protein`:''),xp:mk?50:0})}}catch(e){}
  Q.filter(q=>(q.ok||q.logged)&&!q.setup&&!String(q.id).startsWith('su:')&&q.id!=='train').forEach(q=>push({k:'q:'+q.id,z:q.z,label:q.t,xp:q.xp}));
@@ -2184,7 +2203,7 @@ function renderDay(Q,n,needN){
  const L=dayL(t),tl=zs.map(q=>{const Zn=Z[q.z].n.replace('The ','');let b='',sub='',at=`data-tile="${q.z}"`;const q0=q.qs[0];
   if(q.floor){b=q0.ok?'Done':'2 minutes';sub=esc(q0.t);at=`data-q="${esc(q0.id)}"`}
   else if(q.setup){const su=q.qs.find(x=>String(x.id).startsWith('su:'));b=su?(su.ready?'Confirm · +':'Set it up · +')+su.xp:'Set it up';sub=su?(su.ready?'Check your setup and bank the XP':esc(SUN[q.z][1])):q.z==='dojo'?'Pick your daily standards':'Pick your daily practices';at=su&&su.ready?`data-qs="suconf:${q.z}"`:`data-go="${q.z}"`}
-  else if(q.z==='forge'){const last=S.R.logs.filter(l=>l.date===t).pop(),ac=S.R.act.filter(a=>a.date===t).pop();b=q.ok?(last?esc(last.name||'Trained'):ac?esc(ac.src==='strava'?ac.lbl:actLabel(ac)):q0.id==='recover'?'Recovered':'Trained'):q0.logged?'Snap it':q0.id==='recover'?'Rest day':'Train';sub=q.ok?(q0.via==='strava'?'Banked via Strava · GPS is the proof':'Banked for today'):q0.logged?'Session logged. One photo banks it':q0.id==='recover'?'Walk or stretch for 20 minutes':myEvent()&&myEvent().rd&&!DEMO?`${EVENTS[myEvent().ev]} in ${Math.max(0,Math.round((pd(myEvent().rd)-pd(t))/864e5))} days`:(x=>x&&x.pick)(get('tb.v2'))?'Pick your race and date':"Start today's session"}
+  else if(q.z==='forge'){const last=S.R.logs.filter(l=>l.date===t).pop(),ac=S.R.act.filter(a=>a.date===t).pop();b=q.ok?(last?esc(last.name||'Trained'):ac?esc(devSrc(ac)?ac.lbl:actLabel(ac)):q0.id==='recover'?'Recovered':'Trained'):q0.logged?'Snap it':q0.id==='recover'?'Rest day':'Train';sub=q.ok?(q0.via?'Banked via '+(SRCN[q0.via]||'Strava')+' · GPS is the proof':'Banked for today'):q0.logged?'Session logged. One photo banks it':q0.id==='recover'?'Walk or stretch for 20 minutes':myEvent()&&myEvent().rd&&!DEMO?`${EVENTS[myEvent().ev]} in ${Math.max(0,Math.round((pd(myEvent().rd)-pd(t))/864e5))} days`:(x=>x&&x.pick)(get('tb.v2'))?'Pick your race and date':"Start today's session"}
   else if(q.z==='lab'){const p=sumP(t),T=pTgt(),pr=q.qs.find(x=>x.id==='protein');b=`${p}<small> / ${T} g</small>`;sub=q.ok?'Food done':p>=T&&pr&&!pr.ok?'Target hit. Snap a meal to bank it':pr&&pr.ok?'Protein banked. Ate to plan?':'protein so far'}
   else if(q.z==='vault'){const m=sumS(t);b=money(m);sub=q.ok?'Tracked, no impulse buys':(L.sp||[]).length?'Any impulse buys?':'Tap to add a spend'}
   else{const src=q.z==='dojo'?S.R.ds:S.R.sn,due=src?dueOn(src,t):[],dn=due.filter(h=>((src.done||{})[t]||[]).includes(h.id)),nxh=due.find(h=>!dn.includes(h));b=`${dn.length}<small> of ${due.length}</small>`;sub=q.ok?(dn.length<due.length?'Enough for today':'All kept'):nxh&&nxh.n?'Next: '+esc(nxh.n):'Tap to tick'}
@@ -2205,7 +2224,7 @@ const QXP=100,CK='<span class="wck" aria-hidden="true"><svg viewBox="0 0 24 24" 
 // Late-logging rule (training/late-logging-rule.md): the training day ends at 4am; today and yesterday count in full;
 // at most 2 back-dated logs earn credit in any 7 days (Forge logs and the hub's own activities together); older is history only.
 const tday=()=>new Date().getHours()<4?addD(today(),-1):today();
-function backLeft(){const T=get('tb.today'),wk=addD(today(),-6),hub=getV().a.filter(a=>a.back&&!a.late&&(a.at||'').slice(0,10)>=wk).length+new Set(getSt().acts.filter(a=>a.back&&!a.late&&(a.seen||'')>=wk).map(a=>a.start_date_local.slice(0,10))).size;
+function backLeft(){const T=get('tb.today'),wk=addD(today(),-6),hub=getV().a.filter(a=>a.back&&!a.late&&(a.at||'').slice(0,10)>=wk).length+new Set([...getSt().acts.filter(a=>a.back&&!a.late&&(a.seen||'')>=wk).map(a=>a.start_date_local.slice(0,10)),...getGm().acts.filter(a=>a.back&&!a.late&&(a.seen||'')>=wk).map(a=>a.start.slice(0,10))]).size;
  const f=T&&T.backdate&&T.backdate.creditLeft!=null?T.backdate.creditLeft:2;return Math.max(0,f-hub)}
 function trainQ(t){return quests(S.R,t,G.q,G).find(x=>x.z==='forge'&&!x.extra)}
 function rewardLine(t){const q=trainQ(t);if(!q||q.ok||q.logged)return '';return gateOn(G,t)?`Then post a photo · +${QXP} XP`:`+${QXP} XP`}
@@ -2690,13 +2709,108 @@ function stCardHTML(){const s=getSt(),ws=wkStart(today()),A=s.acts.filter(a=>a.s
  ${s.athlete?`<div class="stw"><div><b>${km.toFixed(1)}</b> <span class="muted small">km this week</span></div>${run&&run<km?`<div><b>${run.toFixed(1)}</b> <span class="muted small">km running</span></div>`:''}<div><b>${A.length}</b> <span class="muted small">session${A.length===1?'':'s'} · ${Math.round(mins)} min</span></div></div>
  ${last.map(a=>`<div class="al"><span>${esc(stLabel(a))} <span class="small muted">${pd(a.start_date_local.slice(0,10)).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})}${a.late?' · history':a.back?' · next-day sync':''}</span></span></div>`).join('')}`:''}
  ${stPanelHTML()}<p class="stpow">Powered by <b>Strava</b></p>`}
-function stSetHTML(){if(!SCFG())return '';return `<h3>Connections</h3><p class="small muted">Link your training apps so sessions log themselves.</p><div id="stset">${stravaOn()?stPanelHTML():'<div class="tg"><div><b style="color:var(--ink)">Strava</b><span>Coming soon. Garmin and most watches will connect through it.</span></div></div>'}</div>`}
+function stSetHTML(){if(!SCFG())return '';return `<h3>Connections</h3><p class="small muted">Link your training apps so sessions log themselves.</p><div id="stset">${stravaOn()?stPanelHTML():'<div class="tg"><div><b style="color:var(--ink)">Strava</b><span>Coming soon. Garmin and most watches will connect through it.</span></div></div>'}</div><div id="gmset">${gmPanelHTML()}</div>`}
 function renderStrava(){try{const on=stravaOn()&&!DEMO,c=$('stravacard');if(c){c.hidden=!on;if(on)c.innerHTML=stCardHTML()}const p=$('stset');if(p&&stravaOn())p.innerHTML=stPanelHTML()}catch(e){}}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-strava]');if(!b||DEMO)return;const k=b.dataset.strava;
  if(k==='connect'){if(STBUSY){e.preventDefault();return}try{const st=new URL(b.href).searchParams.get('state');sessionStorage.setItem(ST_STATE,st);localStorage.setItem(ST_STATE,JSON.stringify({st,at:Date.now()}))}catch(x){}return}
  if(k==='sync')stSync(true);
  if(k==='off'){if(!confirm('Disconnect Strava? New sessions stop syncing. Ones already synced stay in your history.'))return;STBUSY=1;renderStrava();
   try{await stCall('disconnect');const cur=getSt();cur.athlete=null;put(SK,cur);SYNC.scan();STERR='';toast('<b>Strava disconnected</b>','forge')}catch(x){STERR=x.message}STBUSY=0;renderStrava()}});
+// ---------- Garmin: the owner's personal Garmin Connect, through the "garmin" Edge Function ----------
+// Garmin's Personal API key is for one person's own data, so only the app's owner is live. The key never reaches the
+// browser (it's a Supabase secret), and the owner's id isn't in any public file: the function answers 403 not_owner to
+// everyone else. Whether you're the owner is checked once a day per account and cached here (mc.garmin.own, not synced),
+// so other people see a "Coming soon" row and don't call the function again for a day. Setup: docs/garmin-setup.md
+const gmFn=()=>{const c=SCFG();return c?(c.GARMIN_FN||(c.SUPABASE_URL?c.SUPABASE_URL+'/functions/v1/garmin':'')):''};
+const gmOwn=()=>{try{const o=JSON.parse(localStorage.getItem(GM_OWN)||'null');return o&&typeof o==='object'?o:null}catch(e){return null}};
+const gmIsOwner=()=>{const o=gmOwn();return !!(GMUID&&o&&o.own&&o.u===GMUID)&&!DEMO};
+async function gmSession(){const sb=window.MC_SB;if(!sb)return null;try{const{data}=await sb.auth.getSession();return data&&data.session||null}catch(e){return null}}
+// POST to the function; resolves {status, ok, j} (never throws for HTTP errors)
+async function gmCall(action,extra){const c=SCFG(),se=await gmSession();if(!se)throw new Error('Sign in first');
+ let r;try{r=await fetch(gmFn(),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+se.access_token,apikey:c.SUPABASE_KEY},body:JSON.stringify({action,...(extra||{})})})}catch(e){throw new Error("Can't reach the server. Check your connection.")}
+ const j=await r.json().catch(()=>({}));return{status:r.status,ok:r.ok,j}}
+const gmSaveOwn=o=>{try{localStorage.setItem(GM_OWN,JSON.stringify(o))}catch(e){}};
+// once a day per account: 200 = owner (keep the status), 403 = not the owner, anything else (not deployed yet, offline) = ask again in an hour
+function gmCheck(force){if(GMCHK)return GMCHK;GMCHK=(async()=>{try{if(!SCFG()||DEMO||!gmFn())return;const se=await gmSession();if(!se||!se.user)return;GMUID=se.user.id;
+  const o=gmOwn(),age=o&&o.u===GMUID?Date.now()-(+o.at||0):1/0;if(!force&&age<(o&&o.err?36e5:GM_DAY))return;
+  const keep=()=>gmSaveOwn({...(o&&o.u===GMUID?o:{own:0}),u:GMUID,at:Date.now(),err:1});let r;try{r=await gmCall('status')}catch(e){keep();return}
+  if(r.status===403)gmSaveOwn({u:GMUID,at:Date.now(),own:0});
+  else if(r.ok&&r.j&&r.j.owner)gmSaveOwn({u:GMUID,at:Date.now(),own:1,st:{reachable:!!r.j.reachable,code:r.j.code||'',error:r.j.error||'',keyExpires:r.j.keyExpires||'',keyDaysLeft:r.j.keyDaysLeft==null?null:+r.j.keyDaysLeft}});
+  else keep()}
+ finally{GMCHK=null;renderGarmin()}})();return GMCHK}
+// late-logging, same rule as Strava (stAdd): today counts in full and its device data is the proof; yesterday is a
+// back-dated log while the week's 2 late logs last; anything older is history only. Fixed the first time it arrives.
+function gmAdd(cur,list){let fresh=0,now=0;const td=tday(),y=addD(td,-1),seen=today();
+ (list||[]).forEach(a=>{if(!a||a.id==null||typeof a.start!=='string'||a.start.length<16)return;const i=cur.acts.findIndex(x=>String(x.id)===String(a.id));
+  const row={id:a.id,type:String(a.type||'other').slice(0,40),start:a.start.slice(0,19),dur:Math.round(+a.dur||0),dist:Math.round(+a.dist||0)};
+  [['hr',0],['maxhr',0],['elev',1],['pace',0],['kcal',0]].forEach(([k,dp])=>{const v=+a[k];if(a[k]!=null&&isFinite(v)&&v>0)row[k]=dp?Math.round(v*10)/10:Math.round(v)});
+  if(a.name)row.name=String(a.name).slice(0,60);if(a.manual)row.manual=1;
+  if(i>=0){['seen','back','late'].forEach(k=>{if(cur.acts[i][k]!=null)row[k]=cur.acts[i][k]});cur.acts[i]=row;return}
+  const day=row.start.slice(0,10);row.seen=seen;
+  if(day>=td)now++;else if(day===y){if(cur.acts.some(x=>x.start.slice(0,10)===day&&x.back&&!x.late)||backLeft()>0)row.back=1;else row.late=1}else row.late=1;
+  cur.acts.push(row);fresh++});
+ const cut=addD(today(),-GM_KEEP);cur.acts=cur.acts.filter(a=>a.start.slice(0,10)>=cut).sort((a,b)=>a.start.localeCompare(b.start));
+ return{fresh,now}}
+const GM_DK={sleepMin:[0,1440],sleepScore:[0,100],rhr:[25,150],hrv:[5,300],steps:[0,150000],bb:[0,100],kg:[30,300]};
+function gmDays(cur,days){Object.entries(days||{}).forEach(([d,x])=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!x||typeof x!=='object')return;const o={...(cur.days[d]||{})};
+  Object.entries(GM_DK).forEach(([k,[lo,hi]])=>{const v=+x[k];if(x[k]!=null&&isFinite(v)&&v>=lo&&v<=hi)o[k]=k==='kg'?Math.round(v*10)/10:Math.round(v)});if(Object.keys(o).length)cur.days[d]=o});
+ const cut=addD(today(),-GM_KEEP);Object.keys(cur.days).forEach(d=>{if(d<cut)delete cur.days[d]})}
+async function gmSync(force){if(GMBUSY||DEMO||!gmIsOwner()||!window.MC_SB||!SYNC.adapter)return;const g=getGm();if(!force&&(Date.now()-g.last<GM_EVERY||Date.now()<g.wait))return;
+ GMBUSY=1;GMERR='';renderGarmin();
+ try{const since=g.last&&g.acts.length?addD(ymd(new Date(g.last)),-1):addD(today(),-14),r=await gmCall('sync',{since});
+  if(r.status===403){gmSaveOwn({u:GMUID,at:Date.now(),own:0});throw new Error('Not available on this account')}
+  if(!r.ok){const e=new Error(r.j.error||'Garmin sync failed ('+r.status+')');e.code=r.j.code;e.wait=+r.j.retryAfter||0;throw e}
+  const cur=getGm(),n=gmAdd(cur,r.j.activities);gmDays(cur,r.j.days);cur.last=Date.now();cur.wait=r.j.rateLimited?Date.now()+(+r.j.retryAfter||900)*1e3:0;
+  const o=gmOwn();if(o&&o.st&&(r.j.keyDaysLeft!=null||r.j.keyExpires)){o.st.keyExpires=r.j.keyExpires||o.st.keyExpires;o.st.keyDaysLeft=r.j.keyDaysLeft==null?o.st.keyDaysLeft:+r.j.keyDaysLeft;o.st.reachable=true;o.st.code='';gmSaveOwn(o)}
+  put(GK,cur);SYNC.scan();GMBUSY=0;if(r.j.rateLimited)GMERR='Garmin is busy, so part of this sync waits for later';
+  if(n.now)toast(`<b>Garmin synced</b>${n.now} new session${n.now===1?'':'s'} today`,'forge');render()}
+ catch(e){GMBUSY=0;GMERR=e.message||'Sync failed';if(e.code==='rate_limited'){const cur=getGm();cur.wait=Date.now()+(e.wait||900)*1e3;put(GK,cur);GMERR='Garmin is busy. Trying again later.'}
+  if(e.code==='key_invalid'){const o=gmOwn();if(o&&o.st){o.st.reachable=false;o.st.code='key_invalid';gmSaveOwn(o)}}renderGarmin()}}
+// ?garmin=check forces a fresh owner check (for the owner right after setup; for anyone else it's one extra 403)
+let GMFORCE=0;try{const q=new URLSearchParams(location.search);if(q.get('garmin')==='check'){GMFORCE=1;q.delete('garmin');const r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash)}}catch(e){}
+async function gmBoot(){if(!SCFG()||DEMO)return;await gmCheck(GMFORCE);GMFORCE=0;if(gmIsOwner())gmSync(false)}
+addEventListener('mc:synced',()=>{gmBoot()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&GMUID)gmBoot()});
+// days left on the personal key: the function's figure (secret or inferred), else the date the owner typed in
+function gmKeyLeft(){const o=gmOwn(),st=o&&o.st||{},g=getGm();if(st.keyDaysLeft!=null&&isFinite(st.keyDaysLeft))return{d:+st.keyDaysLeft,on:st.keyExpires,typed:0};
+ if(/^\d{4}-\d{2}-\d{2}$/.test(g.keyExp))return{d:Math.round((pd(g.keyExp)-pd(today()))/864e5),on:g.keyExp,typed:1};return null}
+const gmPill=(t,c)=>`<em style="display:inline-block;font-style:normal;font:600 11px/1 Inter,sans-serif;letter-spacing:.02em;padding:4px 8px;border-radius:99px;margin-left:8px;vertical-align:2px;border:1px solid ${c||'var(--line)'};color:${c||'var(--soft)'}">${t}</em>`;
+function gmPanelHTML(){
+ if(!gmIsOwner()){const sc=stravaOn()&&!DEMO&&!!getSt().athlete;
+  return `<div class="tg"><div><b style="color:var(--ink)">Garmin${gmPill('Coming soon')}</b><span>Direct Garmin sync is coming. For now, connect Strava and turn on Garmin → Strava sync in Garmin Connect, so your runs flow in automatically.</span></div>${sc?'<span class="small" style="color:var(--lab);white-space:nowrap">Strava connected ✓</span>':stravaOn()?'<button class="btn g s" data-garmin="strava">Connect Strava</button>':''}</div>`}
+ const g=getGm(),o=gmOwn()||{},st=o.st||{},k=gmKeyLeft(),bad=st.code==='key_invalid'||st.code==='not_configured'||st.code==='db';
+ const warn=bad?(st.code==='key_invalid'?'Garmin rejected the key. It has probably expired: make a new one and update the GARMIN_PERSONAL_KEY secret.':st.code==='db'?'Run supabase/garmin.sql in the SQL Editor.':'Add the GARMIN_PERSONAL_KEY secret in Supabase.'):k&&k.d<=0?'Your Garmin key has expired. Make a new one and update the secret.':k&&k.d<=21?`Your Garmin key expires in ${k.d} day${k.d===1?'':'s'}. Make a new one and update the secret before then.`:'';
+ return `<div class="tg"><div><b style="color:var(--ink)">Garmin (personal)${gmPill(bad?'Needs fixing':g.last?'Live':'Ready',bad?'var(--risk)':'var(--lab)')}</b><span>Last synced ${esc(stAgo(g.last))}${k&&!warn?` · key good for ${k.d} more days`:''}${GMERR?` · <span class="err">${esc(GMERR)}</span>`:''}</span></div></div>
+ ${warn?`<p class="small" style="color:var(--risk);margin:8px 0 0">${esc(warn)} <span class="muted">Steps: docs/garmin-setup.md</span></p>`:''}
+ <p style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0"><button class="btn g s" data-garmin="sync"${GMBUSY?' disabled':''}>${GMBUSY?'Syncing…':'Sync now'}</button>${k&&!k.typed?'':`<label class="small muted" style="display:inline-flex;gap:6px;align-items:center">Key expires <input type="date" id="gmexp" value="${esc(g.keyExp)}" style="min-height:38px;width:auto" aria-label="Garmin key expiry date"></label>`}</p>
+ <p class="small muted" style="margin:8px 0 0">Only you see this. Your personal key stays in Supabase, never in the app.</p>`}
+// a tiny 7-day line for the wellness strip
+function gmSpark(vals){const pts=vals.map((v,i)=>[i,v]).filter(p=>p[1]!=null);if(pts.length<2)return '';const lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1])),sp=hi-lo||1;
+ return `<svg width="64" height="18" viewBox="0 0 64 18" aria-hidden="true" style="display:block;margin-top:4px"><polyline fill="none" stroke="var(--forge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" points="${pts.map(([i,v])=>(i*10+2).toFixed(1)+','+(16-(v-lo)/sp*14).toFixed(1)).join(' ')}"/></svg>`}
+function gmCardHTML(){const g=getGm(),D=g.days,days=[...Array(7)].map((_,i)=>addD(today(),i-6)),lastOf=k=>{for(let i=6;i>=0;i--){const x=D[days[i]];if(x&&x[k]!=null)return{v:x[k],d:days[i]}}return null};
+ const ser=k=>days.map(d=>D[d]&&D[d][k]!=null?+D[d][k]:null),avg=k=>{const v=ser(k).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+ const hm=m=>Math.floor(m/60)+'h '+String(Math.round(m%60)).padStart(2,'0'),sl=lastOf('sleepMin'),sc=lastOf('sleepScore'),rh=lastOf('rhr'),hv=lastOf('hrv'),stp=lastOf('steps');
+ const tile=(lab,val,sub,k)=>`<div style="min-width:0"><div class="small muted">${lab}</div><b class="hud" style="font-size:22px">${val}</b>${sub?`<div class="small muted">${sub}</div>`:''}${gmSpark(ser(k))}</div>`;
+ const A=k=>{const a=avg(k);return a==null?'':'7-day avg '+(k==='sleepMin'?hm(a):k==='steps'?Math.round(a).toLocaleString():Math.round(a))};
+ const has=Object.keys(D).length;
+ // a Garmin weigh-in that the body-weight log doesn't have yet (last 14 days)
+ const L=getL().d,wk=Object.keys(D).filter(d=>D[d].kg&&d>=addD(today(),-14)).sort().pop(),offer=wk&&!(L[wk]&&L[wk].kg)?{d:wk,kg:D[wk].kg}:null;
+ return `<div class="sh"><h2>Garmin</h2><span class="small muted">Your watch, last 7 days · only you see this</span></div>
+ ${has?`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:6px 0 4px">
+ ${tile('Sleep last night',sl?hm(sl.v):'–',(sc&&sl&&sc.d===sl.d?'Score '+sc.v+' · ':'')+A('sleepMin'),'sleepMin')}
+ ${tile('Resting HR',rh?rh.v+' <span class="small muted">bpm</span>':'–',A('rhr'),'rhr')}
+ ${tile('HRV',hv?hv.v+' <span class="small muted">ms</span>':'–',A('hrv'),'hrv')}
+ ${tile('Steps',stp?(+stp.v).toLocaleString():'–',A('steps'),'steps')}</div>`:`<p class="small muted">No wellness data yet. Tap Sync now in Settings → Connections.</p>`}
+ ${offer?`<div class="tg"><div><b style="color:var(--ink)">Garmin weigh-in: ${esc(offer.kg)} kg</b><span>${pd(offer.d).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})} · add it to your weight log?</span></div><button class="btn g s" data-garmin="kg" data-d="${esc(offer.d)}">Log it</button></div>`:''}
+ <p class="small muted" style="margin:8px 0 0">Last synced ${esc(stAgo(g.last))}${g.acts.length?' · Garmin workouts count as training, with your watch data as the proof':''}</p>`}
+function renderGarmin(){try{const own=gmIsOwner(),c=$('gmcard');if(c){c.hidden=!own;if(own)c.innerHTML=gmCardHTML()}const p=$('gmset');if(p)p.innerHTML=gmPanelHTML()}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-garmin]');if(!b||DEMO)return;const k=b.dataset.garmin;
+ if(k==='sync')gmSync(true);
+ if(k==='strava'){const s=$('stset');if(s){s.scrollIntoView({behavior:'smooth',block:'center'});const a=s.querySelector('[data-strava="connect"]');if(a)setTimeout(()=>{try{a.focus()}catch(x){}},400)}}
+ if(k==='kg'){const d=b.dataset.d,x=getGm().days[d];if(!x||!x.kg)return;const l=getL();l.d[d]={...(l.d[d]||{}),kg:x.kg};put(LK,l);
+  const last=Object.keys(l.d).filter(z=>l.d[z]&&l.d[z].kg).sort().pop(),P=get('hub.profile.v1');if(last===d&&P&&P.kg){P.kg=x.kg;P.updated=Date.now();put('hub.profile.v1',P)}
+  SYNC.scan();toast(`<b>${esc(x.kg)} kg</b>saved from Garmin`,'forge');render()}});
+document.addEventListener('change',e=>{if(!e.target||e.target.id!=='gmexp')return;const v=e.target.value,cur=get(GK)||{};cur.keyExp=/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';put(GK,cur);SYNC.scan();renderGarmin()});
 if(STMSG)setTimeout(()=>toast(STMSG,'forge'),600);
 if(STRET)setTimeout(()=>{const b=document.querySelector('#youtabs [data-yt="body"]');if(b)b.click()},50);
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
