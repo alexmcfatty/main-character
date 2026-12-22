@@ -57,6 +57,7 @@ textarea{min-height:90px;resize:vertical;font-size:14px}
 <div class="top">
 <div class="card" id="left">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2>Today's practices</h2><span class="small muted" id="date"></span></div>
+<div id="ssm" hidden style="margin:10px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(214,181,109,.07)"><b style="display:block">Start small, then stack</b><span class="small muted" id="ssmt"></span><div style="margin-top:8px"><button class="btn g" type="button" id="ssmok" style="min-height:36px">Got it</button></div></div>
 <div id="list" style="margin-top:8px"></div>
 <div class="row"><input id="newp" maxlength="50" placeholder="Add a practice, e.g. Read 20 pages" aria-label="New practice"><button class="btn" id="addp">Add</button><button class="btn g" id="edit">Edit list</button><button class="btn g" id="impbtn">Import from Claude</button></div>
 </div>
@@ -109,7 +110,10 @@ const reflectId=()=>(S.p.find(p=>/^reflect/i.test(p.n))||{}).id;
 function syncReflect(){const id=reflectId();if(!id)return;const d=td(),g=S.g[d]||[],ok=g.filter(x=>x&&x.trim()).length===3&&(S.j[d]||'').trim().length>0,a=S.done[d]=S.done[d]||[],i=a.indexOf(id);if(ok&&i<0)a.push(id);if(!ok&&i>-1)a.splice(i,1)}
 // journaling is recommended once, never forced: hidden after Add or No thanks, and while the person has no practices yet
 function jrecShow(){const el=$('jrec');if(!el)return;const has=(S.p||[]).some(p=>/reflect|journal/i.test(p.n||''));el.hidden=!!(S.sample||!(S.p||[]).length||has||S.noJ)}
-function render(){setTimeout(jrecShow,0);
+// burnout guard: early on, nudge people with a long list to lock in a few first. Advice only, never blocks adding.
+function ssmShow(){const el=document.getElementById('ssm');if(!el)return;const n=(S.p||[]).length,days=Object.keys(S.done||{}).filter(k=>(S.done[k]||[]).length).length;el.hidden=!!(S.sample||S.noSS||n<=4||days>=21);if(!el.hidden)document.getElementById('ssmt').textContent='You have '+n+' practices. Going all out in week one is how most people burn out by week three. Lock in 2 or 3 until they run on autopilot (about three weeks), then add more. Your call.'}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='ssmok'){S.noSS=1;save();ssmShow()}});
+function render(){setTimeout(ssmShow,0);setTimeout(jrecShow,0);
  const d=td(),D=due(d);
  $('date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
  const faith=S.p.some(p=>/pray|prayer|scripture|bible|quran|qur'an|rosary|church|mass|mosque|temple|god|psalm|devotion|worship|salah|salat/i.test(p.n+' '+(p.s||'')));

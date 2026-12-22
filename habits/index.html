@@ -88,6 +88,7 @@ footer{padding-block:18px}
 <div id="left">
 <h1>Daily standards</h1>
 <p class="date" id="date"></p>
+<div id="ssm" hidden style="margin:10px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(214,181,109,.07)"><b style="display:block">Start small, then stack</b><span class="small muted" id="ssmt"></span><div style="margin-top:8px"><button class="btn g" type="button" id="ssmok" style="min-height:36px">Got it</button></div></div>
 <div id="list"></div>
 <div class="add"><input id="new" placeholder="Add a standard, e.g. 10 minutes of stretching" aria-label="New habit"><button class="btn" id="addb">Add</button><button class="btn ghost" id="edit">Edit list</button><button class="btn ghost" id="impb">Import from Claude</button></div>
 </div>
@@ -156,7 +157,10 @@ const streak=h=>{let n=0;for(let d=on(h.id,td())?0:1,k=0;k<400;d++,k++){const x=
 const dueOn=d=>S.h.filter(h=>due(h,d));
 const dayPct=d=>{const L=dueOn(d);return L.length?L.filter(h=>on(h.id,d)).length/L.length:0};
 const nid=()=>'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-function render(){
+// burnout guard: early on, nudge people with a long list to lock in a few first. Advice only, never blocks adding.
+function ssmShow(){const el=document.getElementById('ssm');if(!el)return;const n=(S.h||[]).length,days=Object.keys(S.done||{}).filter(k=>(S.done[k]||[]).length).length;el.hidden=!!(S.sample||S.noSS||n<=4||days>=21);if(!el.hidden)document.getElementById('ssmt').textContent='You have '+n+' standards. Going all out in week one is how most people burn out by week three. Lock in 2 or 3 until they run on autopilot (about three weeks), then add more. Your call.'}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='ssmok'){S.noSS=1;save();ssmShow()}});
+function render(){setTimeout(ssmShow,0);
  $('date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
  $('list').innerHTML=S.h.length?S.h.map(h=>{const k=streak(h),o=on(h.id,td()),r=!due(h,td()),dl=dayLabel(h.w);
   const days=`<span class="days" role="group" aria-label="Days for ${esc(h.n)}">${ORD.map(i=>`<button data-h="${esc(h.id)}" data-w="${i}" aria-pressed="${!dl||h.w.includes(i)}">${DN[i]}</button>`).join('')}</span>`;
