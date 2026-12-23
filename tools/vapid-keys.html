@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make notification keys</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 16px;color:#17181c}
+code,textarea{font:13px ui-monospace,monospace}textarea{width:100%;height:64px;padding:8px;border-radius:8px;border:1px solid #ccc}
+button{font:inherit;padding:10px 16px;border-radius:10px;border:0;background:#17181c;color:#fff;cursor:pointer}.warn{color:#a12}</style></head>
+<body>
+<h1>Notification keys (VAPID)</h1>
+<p>Runs only in this browser. Nothing is sent anywhere. Make the keys once.</p>
+<button id="go">Make keys</button>
+<div id="out" hidden>
+ <h3>Public key</h3><p>Safe to share. Goes in <code>website/config.js</code> as <code>VAPID_PUBLIC_KEY</code>, and in Supabase secrets as <code>VAPID_PUBLIC_KEY</code>.</p>
+ <textarea id="pub" readonly></textarea>
+ <h3>Private key</h3><p class="warn">A password. Paste it only into Supabase → Edge Functions → Secrets as <code>VAPID_PRIVATE_KEY</code>. Never into a chat, a file or config.js.</p>
+ <textarea id="priv" readonly></textarea>
+ <p>Close this tab when you're done; the keys aren't saved.</p>
+</div>
+<script>
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+document.getElementById('go').onclick=async()=>{
+ const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+ const raw=await crypto.subtle.exportKey('raw',k.publicKey),jwk=await crypto.subtle.exportKey('jwk',k.privateKey);
+ document.getElementById('pub').value=b64u(raw);document.getElementById('priv').value=jwk.d;document.getElementById('out').hidden=false};
+</script>
+</body></html>

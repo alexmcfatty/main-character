@@ -7,6 +7,11 @@ window.MC_CONFIG = {
   // Strava: the Client ID from strava.com/settings/api (public, safe here). Leave '' to hide the Strava feature.
   // The Client Secret is never put here: it lives only in Supabase → Edge Functions → Secrets.
   STRAVA_CLIENT_ID: '310912',
+  // Push notifications: the VAPID PUBLIC key from tools/vapid-keys.html (public, safe here). Leave '' to hide the switch.
+  // The private key never goes here: only in Supabase → Edge Functions → Secrets (VAPID_PRIVATE_KEY).
+  VAPID_PUBLIC_KEY: '',
 };
 // the "strava" Edge Function, on the same Supabase project
 window.MC_CONFIG.STRAVA_FN = window.MC_CONFIG.SUPABASE_URL + '/functions/v1/strava';
+// the "strava-hook" Edge Function: Strava's webhook, and the push notification sender
+window.MC_CONFIG.HOOK_FN = window.MC_CONFIG.SUPABASE_URL + '/functions/v1/strava-hook';
