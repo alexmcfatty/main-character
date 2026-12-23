@@ -287,6 +287,9 @@ html.mgon,html.mgon body{overflow:hidden}
 .rdf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}.rdf label,.rdsum{display:grid;gap:4px;font-size:13px}.rdf input,.rdf select,.rdsum textarea,.rdbox label input{width:100%;min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit}
 .rdsum textarea{min-height:110px;margin-top:4px}.rdbad{color:#d4574b!important}.rdok{margin:10px 0}.seg2{display:flex;gap:8px;margin:10px 0}.opt2{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit}.opt2[aria-pressed=true]{border-color:var(--accent,#b98bb0);font-weight:700}
 .rdfin{margin:10px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold,#c8a24a) 14%,transparent)}
+.rdokc{color:var(--acc,#b98bb0)!important}.calnav{display:flex;align-items:center;justify-content:space-between;margin:10px 0 6px}.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.calg>span{font-size:11px;color:var(--soft,#999);padding:2px 0}
+.cd{aspect-ratio:1;border-radius:10px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;font-size:13px;opacity:.45}.cd.has{opacity:1;border-color:var(--line);background:color-mix(in srgb,var(--acc,#b98bb0) 16%,transparent);font-weight:700}.cd.t{outline:2px solid var(--acc,#b98bb0);outline-offset:-2px}.cd.sel{background:var(--acc,#b98bb0);color:#fff}
+.dv{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.dv h3{margin:0 0 6px}.dv h4{margin:12px 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft,#999)}.dv ol,.dv ul{margin:0;padding-left:20px}.dvj{white-space:normal;line-height:1.5;margin:4px 0}
 </style>
 </head>
 <body>
@@ -319,12 +322,13 @@ html.mgon,html.mgon body{overflow:hidden}
 <div class="gr"><label class="gi"><span aria-hidden="true">1</span><input id="g0" maxlength="80" placeholder="Something that went right" aria-label="Gratitude 1"></label><label class="gi"><span aria-hidden="true">2</span><input id="g1" maxlength="80" placeholder="Someone you're glad of" aria-label="Gratitude 2"></label><label class="gi"><span aria-hidden="true">3</span><input id="g2" maxlength="80" placeholder="A small win" aria-label="Gratitude 3"></label></div>
 <h3 style="margin-top:6px">Today's journal</h3>
 <div class="jt"><button class="btn g" type="button" id="pastephoto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Paste from a journal photo</button><button class="ib" type="button" id="pastehow" aria-label="How it works" aria-controls="pastehelp">i</button></div>
-<p class="help" id="pastehelp" hidden>On iPhone: open the Camera (or the photo of your page), press and hold on the writing, tap <b>Copy</b>, then come back and tap Paste. Your iPhone reads handwriting on the phone itself; nothing is uploaded.</p>
+<p class="help" id="pastehelp" hidden><b>Fastest on iPhone:</b> open the Camera and point it at your page. Tap the <b>text icon</b> (bottom right, a small box with lines) → <b>Select All</b> → <b>Copy</b>. Come back here and tap <b>Paste from a journal photo</b>. Already took a photo? Open it in Photos and do the same.<br><b>Android:</b> open the Camera or Google Lens → <b>Text</b> → <b>Select all</b> → <b>Copy</b>, then tap Paste from a journal photo.<br>Your phone reads the handwriting itself; nothing is uploaded. Typing works too. Pasting straight into the box is off, so your journal stays in your own words.</p>
 <textarea id="jr" maxlength="6000" placeholder="What did today teach you? What are you carrying into tomorrow?"></textarea>
-<p class="small muted">Writing all three gratitudes and a line counts as the Reflect practice.</p>
+<p class="small muted" id="rfmsg">Three different gratitudes (not the same as yesterday's) and a journal entry of 20+ words count as Reflect.</p>
 </div>
 </div>
 </div>
+<div class="card" id="calc" style="margin-top:16px"></div>
 <div class="card" style="margin-top:16px"><h2>Four weeks</h2><p class="small muted" style="margin-top:4px">Each square is a day, today on the right.</p><div id="weeks" class="weeks"></div></div>
 <div class="card imp" id="imp" hidden>
 <div class="ch" style="align-items:center"><h2>Import from Claude</h2><button class="btn g s" id="impclose">Close</button></div>
@@ -369,7 +373,12 @@ const due=d=>S.p.filter(p=>!Array.isArray(p.w)||!p.w.length||p.w.includes(dow(d)
 const isOn=(id,d)=>(S.done[d]||[]).includes(id);
 const streak=id=>{let n=0,i=isOn(id,td())?0:1,guard=0;while(guard++<400){const d=td(i),p=S.p.find(x=>x.id===id);if(p&&Array.isArray(p.w)&&p.w.length&&!p.w.includes(dow(d))){i++;continue}if(!isOn(id,d))break;n++;i++}return n};
 const reflectId=()=>(S.p.find(p=>/^reflect/i.test(p.n))||{}).id;
-function syncReflect(){const id=reflectId();if(!id)return;const d=td(),g=S.g[d]||[],ok=g.filter(x=>x&&x.trim()).length===3&&(S.j[d]||'').trim().length>0,a=S.done[d]=S.done[d]||[],i=a.indexOf(id);if(ok&&i<0)a.push(id);if(!ok&&i>-1)a.splice(i,1)}
+// Reflect counts when: three gratitudes, all different, none the same as yesterday's, and a journal entry of 20+ words
+const gNorm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function reflectState(d){const g=(S.g[d]||[]).map(gNorm),y=new Set(((S.g||{})[td(1)]||[]).map(gNorm).filter(Boolean)),filled=g.filter(Boolean);
+ const dup=filled.length!==new Set(filled).size,rep=filled.filter(x=>y.has(x)),jw=String(S.j[d]||'').trim().split(/\s+/).filter(w=>/[a-z0-9]/i.test(w)).length;
+ return {filled:filled.length,dup,rep,jw,ok:filled.length===3&&!dup&&!rep.length&&jw>=20}}
+function syncReflect(){const id=reflectId();if(!id)return;const d=td(),ok=reflectState(d).ok,a=S.done[d]=S.done[d]||[],i=a.indexOf(id);if(ok&&i<0)a.push(id);if(!ok&&i>-1)a.splice(i,1)}
 // journaling is recommended once, never forced: hidden after Add or No thanks, and while the person has no practices yet
 function jrecShow(){const el=$('jrec');if(!el)return;const has=(S.p||[]).some(p=>/reflect|journal/i.test(p.n||''));el.hidden=!!(S.sample||!(S.p||[]).length||has||S.noJ)}
 // burnout guard: early on, nudge people with a long list to lock in a few first. Advice only, never blocks adding.
@@ -430,7 +439,7 @@ async function rdLog(){fresh();const rd=S.rd,b=rd&&rd.b;if(!b)return;const d=td(
  if(prev.includes(sum.toLowerCase()))return bad('That matches an earlier entry. Write about today\'s reading.');
  if(b.bible){await bkLoad();const h=bkHits(b.code,from,to,sum);if(h!=null&&h<2)return bad(`Mention who or what ${b.name} ${from}${to>from?'–'+to:''} is about: a person, place or idea from the ${to>from?'chapters':'chapter'}.`)}
  const v=b.bible?[$('rd-v1').value,$('rd-v2').value].map(x=>String(x||'').trim().slice(0,300)).filter(Boolean):[];
- const was=(rd.log||{})[d];rd.log=rd.log||{};rd.log[d]={from,to,sum,v,ok:1,at:Date.now()};
+ const was=(rd.log||{})[d];rd.log=rd.log||{};rd.log[d]={from,to,sum,v,ok:1,at:Date.now(),name:b.name,ver:b.ver||'',unit:b.unit==='page'?'page':'chapter'};
  b.at=Math.max(was?1:b.at,to+1);
  if(b.at>b.total){rd.fin=rd.fin||[];rd.fin.push({name:b.name,ver:b.ver||'',end:d,days:Object.keys(rd.log).filter(k=>k>=b.start).length});rd.b=null}
  save();render()}
@@ -444,6 +453,34 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.id==='rd-sum'&&/^insertFromPaste|insertFromDrop/.test(e.inputType||''))e.preventDefault()},true);
 // a written note turns a tick into proof (and XP) for practices you can't otherwise show
 document.addEventListener('change',e=>{const t=e.target;if(!t.classList||!t.classList.contains('pnote'))return;fresh();const d=td();S.nt=S.nt||{};S.nt[d]=S.nt[d]||{};S.nt[d][t.dataset.n]=String(t.value||'').trim().slice(0,300);save();render()});
+// ---------- journal and gratitudes: written by you ----------
+// Typing, or "Paste from a journal photo" (your own handwriting, read by your phone). Pasting other text straight in is off.
+['paste','drop'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&(t.id==='jr'||/^g[012]$/.test(t.id||''))){e.preventDefault();const m=$('rfmsg');if(m){m.textContent=t.id==='jr'?'Type it, or use "Paste from a journal photo" for your handwriting.':'Type your gratitudes in your own words.';m.className='small rdbad'};if(t.id==='jr')$('pastehelp').hidden=false}},true));
+function rfMsg(){const m=$('rfmsg');if(!m||!reflectId())return;const st=reflectState(td());m.className='small '+(st.ok?'rdokc':(st.dup||st.rep.length)?'rdbad':'muted');
+ m.textContent=st.ok?'✓ Reflect done for today.':st.dup?'Two of your gratitudes are the same. Make each one different.':st.rep.length?`"${st.rep[0]}" was one of yesterday's. Find something new to be grateful for.`:st.filled<3?`${st.filled} of 3 gratitudes. Then a journal entry of 20+ words.`:`Journal: ${st.jw} of 20 words.`}
+
+// ---------- look back: a private calendar of everything you wrote ----------
+let CALM=null,CALD=null;
+function dayHas(d){return !!(String((S.j||{})[d]||'').trim()||((S.g||{})[d]||[]).some(x=>x&&String(x).trim())||((S.rd&&S.rd.log)||{})[d]&&S.rd.log[d].ok||Object.values(((S.nt||{})[d])||{}).some(Boolean))}
+function calCard(){const el=$('calc');if(!el)return;const t=td();if(!CALM)CALM=t.slice(0,7);const [y,m]=CALM.split('-').map(Number),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),lead=(first.getDay()+6)%7;
+ const key=n=>`${y}-${String(m).padStart(2,'0')}-${String(n).padStart(2,'0')}`;let cells='';for(let i=0;i<lead;i++)cells+='<i></i>';
+ for(let n=1;n<=days;n++){const k=key(n),has=dayHas(k),fut=k>t;cells+=`<button type="button" class="cd${has?' has':''}${k===t?' t':''}${k===CALD?' sel':''}" ${fut||!has?'disabled':''} data-cal="${k}" aria-label="${k}${has?', has entries':''}">${n}</button>`}
+ el.innerHTML=`<div class="ch" style="align-items:center"><h2>Look back</h2><span class="small muted">Only you can see this</span></div>
+ <div class="calnav"><button type="button" class="ib" data-calm="-1" aria-label="Previous month">‹</button><b>${first.toLocaleDateString('en-AU',{month:'long',year:'numeric'})}</b><button type="button" class="ib" data-calm="1" aria-label="Next month" ${CALM>=t.slice(0,7)?'disabled':''}>›</button></div>
+ ${window.parent!==window?'<p class="small" style="margin:0 0 8px"><button type="button" class="lnk" data-calfull>See every zone for each day in your Calendar →</button></p>':''}<div class="calg"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>${cells}</div><div id="cald">${CALD?dayView(CALD):'<p class="small muted" style="margin-top:10px">Tap a marked day to read what you wrote.</p>'}</div>`}
+function dayView(d){const J=String((S.j||{})[d]||'').trim(),G=((S.g||{})[d]||[]).filter(x=>x&&String(x).trim()),L=((S.rd&&S.rd.log)||{})[d],N=((S.nt||{})[d])||{},mind=(((S.mind||{}).d)||{})[d];
+ const bk=L&&(L.name||(S.rd.b&&S.rd.b.name)||''),ver=L&&(L.ver||''),un=L&&(L.unit||'chapter'),nm=id=>(S.p.find(p=>p.id===id)||{}).n||'Practice';
+ const date=new Date(d+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ return `<div class="dv"><h3>${esc(date)}</h3>
+ ${G.length?`<h4>Grateful for</h4><ol>${G.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+ ${J?`<h4>Journal</h4><p class="dvj">${esc(J).replace(/\n/g,'<br>')}</p>`:''}
+ ${L&&L.ok?`<h4>Read</h4><p><b>${esc(bk)}</b>${ver?' · '+esc(ver):''} · ${L.to>L.from?esc(un)+'s '+L.from+'–'+L.to:esc(un)+' '+L.from}</p><p class="dvj">${esc(L.sum||'')}</p>${(L.v||[]).length?`<p class="small muted">Favourite verses: ${L.v.map(esc).join(' · ')}</p>`:''}`:''}
+ ${Object.entries(N).filter(([,v])=>v).length?`<h4>Notes</h4><ul>${Object.entries(N).filter(([,v])=>v).map(([id,v])=>`<li><b>${esc(nm(id))}:</b> ${esc(v)}</li>`).join('')}</ul>`:''}
+ ${mind&&mind.score!=null?`<p class="small muted">Mind challenge: ${esc(mind.score)}</p>`:''}</div>`}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-calfull]')){try{parent.postMessage({mc:'opencal',d:CALD||td()},location.origin)}catch(x){}return}});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-cal],[data-calm]');if(!t)return;
+ if(t.dataset.calm){const [y,m]=CALM.split('-').map(Number),dt=new Date(y,m-1+(+t.dataset.calm),1);CALM=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`;CALD=null;calCard();return}
+ CALD=CALD===t.dataset.cal?null:t.dataset.cal;calCard();if(CALD)$('cald').scrollIntoView({block:'nearest'})});
 function render(){setTimeout(ssmShow,0);setTimeout(jrecShow,0);
  const d=td(),D=due(d);
  $('date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
@@ -457,7 +494,7 @@ function render(){setTimeout(ssmShow,0);setTimeout(jrecShow,0);
  const dn=(S.done[d]||[]).filter(id=>D.some(p=>p.id===id)).length,pct=D.length?dn/D.length:0;
  $('pct').textContent=Math.round(pct*100)+'%';$('cnt').textContent=`${dn} of ${D.length} today`;$('arc').setAttribute('stroke-dashoffset',301.6*(1-pct));
  const g=S.g[d]||[];['g0','g1','g2'].forEach((id,i)=>{if(document.activeElement!==$(id))$(id).value=g[i]||''});if(document.activeElement!==$('jr'))$('jr').value=S.j[d]||'';
- mcRender();rdCard();
+ mcRender();rdCard();rfMsg();calCard();
  $('weeks').innerHTML=S.p.map(p=>`<div class="gl"><span>${esc(p.n)}</span><div class="grid">${Array.from({length:28},(_,i)=>{const dd=td(27-i);return `<i class="${isOn(p.id,dd)?'on':''}${i===27?' t':''}"></i>`}).join('')}</div></div>`).join('');
 }
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
