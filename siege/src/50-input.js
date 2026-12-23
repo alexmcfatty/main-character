@@ -34,7 +34,7 @@ addEventListener('resize',()=>{layout();if(EDIT)editDraw()});
 addEventListener('orientationchange',()=>{[200,600].forEach(t=>setTimeout(()=>{safeAreas();layout();if(EDIT)editDraw()},t))});
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(Math.abs(innerWidth-W)>1||Math.abs(innerHeight-H)>1){safeAreas();layout()}});
 // another tab or the hub changed saved data: reload only what Siege reads, keep the current selection, and never yank a panel mid-tap
-addEventListener('storage',e=>{const k=e&&e.key;if(k&&!['sg.v1','hub.today.v1','hub.game.v1','mc.opp','sn.v1'].includes(k))return;if(BATTLE||RESULT)return;
+addEventListener('storage',e=>{const k=e&&e.key;if(k&&!['sg.v1','hub.today.v1','hub.game.v1','mc.opp','sn.v1'].includes(k))return;if(!k||k==='hub.game.v1')applyTheme();if(BATTLE||RESULT)return;
  if((!k||k==='sg.v1')&&!EDIT){const raw=localStorage.getItem('sg.v1');let mine='';try{mine=JSON.stringify(G)}catch(x){}
   if(raw!==mine){const s=SEL&&{t:SEL.t,x:SEL.x,y:SEL.y},mv=SEL&&SEL.moving;G=migrate(get('sg.v1'));SEL=s?G.b.find(o=>o.t===s.t&&o.x===s.x&&o.y===s.y)||null:null;if(SEL&&mv)SEL.moving=true}}
  logDay();softRefresh();if(k==='hub.today.v1')setTimeout(nightCheck,600)});

@@ -130,10 +130,10 @@ function paintBg(){const v=CAM.view,canPan=N*tw>v.r-v.l+2||N*th+tw*.8>v.b-v.t+2,
  try{arCity(g,bw,bh);arProj(g,bh)}catch(e){console.warn('city paint',e)}finally{BGo={ox,oy,tw,q,w:bw,h:bh};cx=keep[0];ox=keep[1];oy=keep[2]}
  CAM.dirty=false;bgBlit()}
 function bgBlit(){if(!BGB)return;const q=BGo.q;if(!bg||bg.width!==Math.ceil(W*q)||bg.height!==Math.ceil(H*q)){bg=bg||document.createElement('canvas');bg.width=Math.ceil(W*q);bg.height=Math.ceil(H*q)}
- const g=bg.getContext('2d');g.setTransform(q,0,0,q,0,0);g.fillStyle='#080a10';g.fillRect(0,0,W,H);const k=tw/BGo.tw,dx=ox-BGo.ox*k,dy=oy-BGo.oy*k;
+ const g=bg.getContext('2d');g.setTransform(q,0,0,q,0,0);g.fillStyle=LT()?'#d9dee6':'#080a10';g.fillRect(0,0,W,H);const k=tw/BGo.tw,dx=ox-BGo.ox*k,dy=oy-BGo.oy*k;
  g.drawImage(BGB,dx,dy,BGo.w*k,BGo.h*k);CAM.dirty=Math.abs(k-1)>.001||dx>.5||dy>.5||dx+BGo.w*k<W-.5||dy+BGo.h*k<H-.5;
- const vg=g.createRadialGradient(W/2,H*.55,Math.min(W,H)*.3,W/2,H*.55,Math.max(W,H)*.78);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.62)');g.fillStyle=vg;g.fillRect(0,0,W,H);
- const tg=g.createLinearGradient(0,0,0,H*.3);tg.addColorStop(0,'rgba(6,8,14,.55)');tg.addColorStop(1,'rgba(6,8,14,0)');g.fillStyle=tg;g.fillRect(0,0,W,H*.3)}
+ const vg=g.createRadialGradient(W/2,H*.55,Math.min(W,H)*.3,W/2,H*.55,Math.max(W,H)*.78);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,LT()?'rgba(40,50,70,.22)':'rgba(0,0,0,.62)');g.fillStyle=vg;g.fillRect(0,0,W,H);
+ const tg=g.createLinearGradient(0,0,0,H*.3);tg.addColorStop(0,LT()?'rgba(160,185,215,.35)':'rgba(6,8,14,.55)');tg.addColorStop(1,'rgba(6,8,14,0)');g.fillStyle=tg;g.fillRect(0,0,W,H*.3)}
 // City restoration (Economy G.proj): each restored district sends a warm searchlight into the sky behind the block
 function arProj(g,bh){const n=Math.min(32,(typeof G!=='undefined'&&G.proj)|0);for(let i=0;i<n;i++){const j=Math.floor(i/2)%4,e=i%2===0,
   x=e?-6.5-9*j:1.5+((i*5+3)%15),y=e?1.5+((i*7+2)%15):-6.5-9*j,p=P(x,y),top=Math.max(-bh*.2,p[1]-tw*(9+(i%3)*2)),w=tw*.28;
@@ -148,7 +148,7 @@ const CMAT=[{t:'#2b2427',l:'#3b2723',r:'#271a17',pat:'brick'},{t:'#2c3038',l:'#3
 const NEON=['#4fb3a6','#c2606f','#d49a4a','#8b7fd6','#6f9fd8'];
 function arCity(g,bw,bh){const r=rng(4242),K=Math.max(2,th*.22),cs=[inv(0,0),inv(bw,0),inv(0,bh+tw*6),inv(bw,bh+tw*6)];
  const X0=Math.max(-31,Math.floor(Math.min(...cs.map(c=>c.x)))-2),X1=Math.ceil(Math.max(...cs.map(c=>c.x)))+2,Y0=Math.max(-31,Math.floor(Math.min(...cs.map(c=>c.y)))-2),Y1=Math.ceil(Math.max(...cs.map(c=>c.y)))+2;
- const sky=g.createLinearGradient(0,0,0,bh);sky.addColorStop(0,'#0c1120');sky.addColorStop(.5,'#080b13');sky.addColorStop(1,'#05070b');g.fillStyle=sky;g.fillRect(0,0,bw,bh);
+ const sky=g.createLinearGradient(0,0,0,bh),lt=LT();sky.addColorStop(0,lt?'#9fb8d6':'#0c1120');sky.addColorStop(.5,lt?'#c9d5e2':'#080b13');sky.addColorStop(1,lt?'#dfe4ea':'#05070b');g.fillStyle=sky;g.fillRect(0,0,bw,bh);
  // clouds lit from below by the city
  for(let i=0;i<7;i++){const p=P(-24+r()*(N+20),-24-r()*4),rr=tw*(5+r()*6);g.save();g.translate(p[0],p[1]-tw*(4+r()*4));g.scale(1,.32);const cg=g.createRadialGradient(0,0,0,0,0,rr);cg.addColorStop(0,'rgba(120,95,80,.10)');cg.addColorStop(1,'rgba(120,95,80,0)');g.fillStyle=cg;g.fillRect(-rr,-rr,rr*2,rr*2);g.restore()}
  const RX=[X0,Math.min(X1,N+4)],RY=[Y0,Math.min(Y1,N+4)];
