@@ -177,7 +177,9 @@ const GC_NIGHT=[{b:'#3d3f47',p:'#62553f',k:'#2c2b2d',pad:'#4b4a4d',bt:'asph',pt:
  {b:'#48505f',p:'#8a7b61',k:'#b3a383',pad:'#5d6472',bt:'slab',pt:'slab'},{b:'#545868',p:'#8f8069',k:'#c79a4b',pad:'#6a6a74',bt:'fine',pt:'fine'}];
 const GC_DAY=[{b:'#a8a59d',p:'#b89c74',k:'#8d8679',pad:'#b9b5aa',bt:'asph',pt:'dirt'},{b:'#b1afa8',p:'#b98a72',k:'#d3c4a6',pad:'#c2bfb6',bt:'asph',pt:'brick'},{b:'#bdb7a7',p:'#cfb88c',k:'#e6dabb',pad:'#cdc7b8',bt:'pave',pt:'cobble'},
  {b:'#c5c1b7',p:'#d9c9a4',k:'#efe5cb',pad:'#d6d2c7',bt:'slab',pt:'slab'},{b:'#d2cab8',p:'#e6d8b7',k:'#a9833f',pad:'#e0d9c8',bt:'fine',pt:'fine'}];
-const grCol=M=>(CT.day?GC_DAY:GC_NIGHT)[Math.min(4,(M-1)>>1)];
+// Manor 1 is a bare dirt lot, Manor 2 a broken old car park
+const GC_LOT={n:[{b:'#4a3c2e',p:'#5e4b36',k:'#2c2620',pad:'#41352a',bt:'waste',pt:'dirt'},{b:'#40392f',p:'#64533c',k:'#2f2a24',pad:'#464038',bt:'asph',pt:'dirt'}],d:[{b:'#a88d66',p:'#bd9f72',k:'#7d6a4d',pad:'#97805d',bt:'waste',pt:'dirt'},{b:'#a59b88',p:'#b89c74',k:'#857a68',pad:'#a89c88',bt:'asph',pt:'dirt'}]};
+const grCol=M=>M<=2?GC_LOT[CT.day?'d':'n'][M-1]:(CT.day?GC_DAY:GC_NIGHT)[Math.min(4,(M-1)>>1)];
 // a 4 x 4 unit texture seen from straight above, 64 px to the unit
 const GTX={};
 function grTex(kind,col){const key=kind+col;if(GTX[key])return GTX[key];const c=document.createElement('canvas'),S=256,g=c.getContext('2d');c.width=c.height=S;const r=rng(kind.length*97+kind.charCodeAt(0)*7);g.fillStyle=col;g.fillRect(0,0,S,S);
@@ -243,6 +245,9 @@ function grPlot(g,M,p,list,net,flat,scrn){const C=grCol(M),day=CT.day,T5=Math.mi
  const R2=(x,y,w,d,rd)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,d,rd);else g.rect(x,y,w,d)};
  if(T5===0){// a rough lot: patches of old bitumen, cracks, bare dirt
   for(let i=0;i<Math.round(n*.9);i++){const x=a+r()*n,y=a+r()*n,w=.6+r()*1.7,d=.5+r()*1.2;R2(x,y,w,d,.12);g.fillStyle=r()<.55?(day?'rgba(84,80,74,.18)':'rgba(16,18,26,.24)'):day?'rgba(150,118,74,.30)':'rgba(104,84,58,.24)';g.fill()}
+  if(M===1){// tyre ruts, oil and churned mud
+   g.lineCap='round';for(let i=0;i<7;i++){const x=a+r()*n,y=a+r()*n,h=r()<.5,L=2+r()*3;for(const o of [0,.36]){g.strokeStyle=day?'rgba(84,62,36,.32)':'rgba(16,11,8,.46)';g.lineWidth=.12;g.beginPath();g.moveTo(x+(h?0:o),y+(h?o:0));g.quadraticCurveTo(x+(h?L/2:o+.3),y+(h?o+.3:L/2),x+(h?L:o),y+(h?o:L));g.stroke()}}
+   for(let i=0;i<9;i++){const x=a+r()*n,y=a+r()*n,R=.3+r()*.5;g.fillStyle=i%3?(day?'rgba(92,68,40,.3)':'rgba(20,14,10,.42)'):'rgba(8,8,14,.5)';g.beginPath();g.ellipse(x,y,R,R*.7,r()*3,0,7);g.fill()}}
   g.lineWidth=.035;g.strokeStyle=day?'rgba(60,54,46,.42)':'rgba(8,9,14,.62)';for(let i=0;i<n*1.3;i++){let x=a+r()*n,y=a+r()*n,an=r()*6.28;g.beginPath();g.moveTo(x,y);for(let k=0;k<5;k++){an+=(r()-.5)*1.3;x+=Math.cos(an)*.45;y+=Math.sin(an)*.45;g.lineTo(x,y)}g.stroke()}}
  // lawns: open ground away from the streets, from the middle levels on
  const own=net.own,free=(x,y)=>x>=0&&y>=0&&x<NC&&y<NC&&x/2>=a&&y/2>=a&&x/2<b&&y/2<b&&(own?own[LNK(x,y)]<0||['tree','bench','lamp','flag','gargoyle'].includes(list[own[LNK(x,y)]].t):true)&&!net.cells.has(LNK(x,y));
@@ -259,7 +264,7 @@ function grPlot(g,M,p,list,net,flat,scrn){const C=grCol(M),day=CT.day,T5=Math.mi
   if(T5===4&&av){g.save();g.strokeStyle=bk(C.k,.85);g.lineWidth=wide-.16;g.stroke(av);g.strokeStyle=grPat(g,C.pt,arSh(C.p,.05));g.lineWidth=wide-.21;g.stroke(av);g.restore()}
   else if(av&&T5===1){g.save();g.strokeStyle=day?'rgba(255,246,220,.55)':'rgba(226,206,160,.34)';g.lineWidth=.045;g.setLineDash([.3,.3]);g.lineCap='butt';g.stroke(av);g.restore()}}
  // pads: every building stands on its own slab
- list.forEach(o=>{const s=B[o.t]&&B[o.t].sz||1;if(!B[o.t]||s<1||o.t==='court'||o.t==='helipad')return;const e=T5?.1:.07;g.fillStyle=day?'rgba(60,46,30,.20)':'rgba(5,7,15,.34)';R2(o.x-e-.05,o.y-e-.05,s+2*e+.12,s+2*e+.12,.12);g.fill();g.fillStyle=C.pad;R2(o.x-e,o.y-e,s+2*e,s+2*e,.09);g.fill();if(T5>=2){g.strokeStyle=bk(T5===4?C.k:arSh(C.pad,.3),T5===4?.5:.4);g.lineWidth=.03;g.stroke()}});
+ list.forEach(o=>{const s=B[o.t]&&B[o.t].sz||1;if(!B[o.t]||s<1||o.t==='court'||o.t==='helipad')return;if(M===1){g.fillStyle=day?'rgba(84,62,38,.34)':'rgba(18,13,10,.5)';g.beginPath();g.ellipse(o.x+s/2,o.y+s/2,s*.74,s*.7,.6,0,7);g.fill();return}const e=T5?.1:.07;g.fillStyle=day?'rgba(60,46,30,.20)':'rgba(5,7,15,.34)';R2(o.x-e-.05,o.y-e-.05,s+2*e+.12,s+2*e+.12,.12);g.fill();g.fillStyle=C.pad;R2(o.x-e,o.y-e,s+2*e,s+2*e,.09);g.fill();if(T5>=2){g.strokeStyle=bk(T5===4?C.k:arSh(C.pad,.3),T5===4?.5:.4);g.lineWidth=.03;g.stroke()}});
  // the forecourt: a proper apron in front of the Manor
  const th0=list.find(o=>o.t==='th');if(th0&&T5>=1){const m=th0.x+1,y0=th0.y+2.05,y1=th0.y+2.5+.12*T5,wd=.7+.12*T5;g.fillStyle=grPat(g,C.pt,arSh(C.p,.06));g.strokeStyle=bk(C.k,.8);g.lineWidth=.05;R2(m-wd,y0,wd*2,y1-y0+.2,.14);g.fill();g.stroke();
   if(T5===4){g.lineWidth=.035;for(const q of [.34,.2]){g.beginPath();g.arc(m,y0+.34,q,0,7);g.stroke()}}}
@@ -267,13 +272,13 @@ function grPlot(g,M,p,list,net,flat,scrn){const C=grCol(M),day=CT.day,T5=Math.mi
  if(T5===4){g.strokeStyle=bk(C.k,day?.7:.5);g.lineWidth=.04;g.strokeRect(a+.22,a+.22,n-.44,n-.44);if(M===10){g.strokeRect(a+.36,a+.36,n-.72,n-.72)}g.fillStyle=bk(C.k,.55);for(let y=a+2;y<b-.5;y+=2)for(let x=a+2;x<b-.5;x+=2)if(free(x*2,y*2)){g.save();g.translate(x,y);g.rotate(.785);g.fillRect(-.055,-.055,.11,.11);g.restore()}}
  // small wear and fittings on open ground
  const spots=[];for(let i=0;i<260&&spots.length<18+M;i++){const x=Math.floor((a+r()*n)*2),y=Math.floor((a+r()*n)*2);if(free(x,y)&&!(T5>=1&&free(x+1,y)&&free(x,y+1)))spots.push([x/2+.25,y/2+.25])}
- if(T5<=1)spots.slice(0,T5?3:7).forEach(([x,y],i)=>{// puddles hold a little sky
+ if(T5<=1)spots.slice(0,M===1?11:T5?3:7).forEach(([x,y],i)=>{// puddles hold a little sky
   g.save();g.translate(x,y);g.rotate(i);g.fillStyle=day?'rgba(120,150,176,.55)':'rgba(62,86,128,.55)';g.beginPath();g.ellipse(0,0,.34+.1*(i%3),.2,0,0,7);g.fill();g.fillStyle=day?'rgba(240,248,255,.5)':'rgba(170,196,236,.26)';g.beginPath();g.ellipse(-.06,-.05,.16,.06,.2,0,7);g.fill();g.restore()});
  if(T5===3||T5===2)net.ln.forEach((q,i)=>{if(q.length<6||i%2)return;const [x,y]=q[q.length>>1];g.fillStyle=day?'rgba(80,76,70,.6)':'rgba(14,16,24,.7)';g.fillRect(x-.13,y-.09,.26,.18);g.strokeStyle=bk(arSh(C.p,.2),.5);g.lineWidth=.02;for(let k=0;k<4;k++){g.beginPath();g.moveTo(x-.1+k*.065,y-.07);g.lineTo(x-.1+k*.065,y+.07);g.stroke()}});
  g.restore();
  // light: cool middle, warm wash round the Manor that grows with it
  if(!day&&th0){const X=th0.x+1,Y=th0.y+1.4,R0=2.4+.42*M,w=g.createRadialGradient(X,Y,.4,X,Y,R0);w.addColorStop(0,`rgba(255,190,110,${.10+.012*M})`);w.addColorStop(.5,`rgba(255,180,100,${.04+.006*M})`);w.addColorStop(1,'rgba(255,180,100,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=w;g.beginPath();g.rect(a,a,n,n);g.clip();g.fillRect(X-R0,Y-R0,R0*2,R0*2);g.restore()}
- scrn();if(T5<=1){const k=T5?.5:1;for(let i=0;i<spots.length;i++)if(i>6&&i%2<k*2)grWeed(spots[i][0],spots[i][1],i)}flat()}
+ scrn();if(T5<=1){const k=T5?.5:1;for(let i=0;i<spots.length;i++)if(M===1?i>3:i>6&&i%2<k*2){grWeed(spots[i][0],spots[i][1],i,M<=2?1.5:1);if(M<=2&&i%3===0)grScrap(spots[i][0],spots[i][1],i)}}flat()}
 
 // ---------- weather (over everything) ----------
 const RAIN=[...Array(46)].map((_,i)=>({x:Math.random(),y:Math.random(),s:.7+Math.random()*.7,n:i%7===0}));

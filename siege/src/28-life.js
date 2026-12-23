@@ -2,7 +2,7 @@
 // Only on your own base (and a quick scatter when a raid starts). Nobody here can be tapped or hurt, nothing is saved. People walk
 // the street tree from grPaint (GR.net). Every figure is a few baked frames in one small sheet, so a full street costs very little.
 const LF={w:[],net:null,keys:[],crew:[],cr:'',puff:[],leaf:[],run:null,seen:null,gate:0};
-const LF_MAX=24,LF_H=.52; // standing height in units
+const LF_MAX=24,LF_H=0.364; // standing height in units
 const lfN=()=>{const r=typeof residents==='function'?residents():20;return Math.round(Math.min(LF_MAX,2+Math.sqrt(r)*1.12))};
 // who turns up, in order, as the place fills. from = Manor level
 const LF_CAST=[['res0'],['stray'],['tradie'],['res1'],['ibis'],['res2'],['parcel'],['res3'],['meter',3],['jog'],['res4'],['ibis'],['nan'],['skate',3],['res5'],['ute',2],['res0'],['jog2',4],['ibis',4],['scoot',4],['res2'],['suit',5],['res4'],['res1'],['parcel'],['suit',7],['skate'],['nan']];

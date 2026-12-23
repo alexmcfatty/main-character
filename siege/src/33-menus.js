@@ -78,15 +78,18 @@ function hud(){const top=$('top'),dock=$('dock'),mode=BATTLE?'battle':EDIT?'edit
  const w=rewards(),rk=uiRank(),r0=RANKS[rk.i][0];
  top.innerHTML=`<button class="who" data-tab="me" aria-label="Manor ${thL()}, ${esc(rk.n)}. Open your profile"><span class="shield">${thL()}</span><span class="who-t"><b>${esc(rk.n)}</b>${uiMeter(rk.next?(G.spent-r0)/(rk.next[0]-r0):1)}</span></button>
  <nav class="rail" aria-label="Menus">${navBtn('goals','goals','Goals',w.n)}${navBtn('army','crew','Raiders',trainable().length)}${navBtn('layouts','grid','Layouts')}</nav>${uiPurse()}
- <div class="tuck"><button data-act="how" aria-label="How it works">${ic('help')}</button><button data-act="exit" aria-label="Back to the app">${ic('out')}</button></div>`;
+ <div class="tuck"><button class="rb exit" data-act="exit" aria-label="Exit Siege, back to the app">${ic('out')}<span>Exit</span></button><button class="hlp" data-act="how" aria-label="How it works">${ic('help')}</button></div>`;
  const c=credits();
  if(mode==='shop'){dock.innerHTML=shopDock(c);padSync();return}
  const n=raidsLeft(),af=uiAfford(),s=nextStep(),chip=SEL||tutOn()||UIM.shut===s.k?'':`<div class="next glass"><button class="next-b" ${s.a}>${s.pic}<span><small>Next step</small><b>${esc(s.t)}</b></span>${ic('back','fwd')}</button><button class="next-x" data-act="shut" data-k="${esc(s.k)}" aria-label="Hide this tip">${ic('x')}</button></div>`;
  dock.innerHTML=`<button class="bigb raid" id="go-raid" data-tab="raid" aria-label="Raid, ${uiN(n,'crew')} ready">${ic('raid')}<b>Raid</b><em class="num${n?'':' off'}">${ic('crew')}${n}</em></button>
- ${SEL?selDock(SEL,c):chip}
+ ${SEL?nearDock()+selDock(SEL,c):chip}
  <button class="bigb build" id="go-build" data-tab="build" aria-label="Build${af?`, ${af} things you can afford`:''}">${ic('build')}<b>Build</b>${af?`<em class="num">${af>99?'99+':af}</em>`:''}</button>`;padSync()}
 const uiPurse=()=>`<div class="purse"><button class="rsc" data-info="cur:cr" aria-label="${fmt(credits())} credits. How to earn more"><b>${fmt(credits())}</b>${CR}</button><button class="rsc" data-info="cur:iv" aria-label="${fmt(intel())} Intel. How to earn more"><b>${fmt(intel())}</b>${IN}</button></div>`;
 
+// the other things under your thumb, one tap to swap
+function nearDock(){if(ROW||!NEAR.includes(SEL))return '';const L=NEAR.map((o,i)=>({o,i})).filter(q=>q.o!==SEL&&G.b.includes(q.o));
+ return L.length?`<div class="near glass" role="group" aria-label="Also under your thumb"><small>Or this?</small>${L.map(({o,i})=>`<button data-near="${i}" aria-label="${esc(B[o.t].n)}, level ${o.l}">${bPic(o.t,o.l)}</button>`).join('')}</div>`:''}
 // a building you tapped: two to five round buttons, bottom centre
 function selDock(o,c){const t=B[o.t],a=[];
  if(ROW){const r=rowCost(ROW);a.push(actBtn('data-act="rowup"','up','Upgrade row',r.up?{cost:r.cost,poor:r.can<r.up,cls:'gold'}:{off:r.capped?`Upgrade your Manor to ${uiNeed(r.lv,'wall')} first.`:'This row is at max level.',tag:r.capped?`${ic('lock')}Manor ${uiNeed(r.lv,'wall')}`:'Max'}));

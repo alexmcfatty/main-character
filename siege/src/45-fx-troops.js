@@ -17,14 +17,16 @@ function fxCrewAny(u,X,Y,s,fxs,back,ph,mv,aq,tilt){
 // sits down with a thump, waves it off, fades. The exit runs on its own clock, longer than the scene's old .7 s tumble
 const CR_KO=2.1;
 function crewKO(u,tilt){let e;const c=FX_CORPSE.find(c=>c.u===u);if(c){if(!c._k){c._k=1;c.t=CR_KO;crewSay(u,'ko')}e=1-c.t/CR_KO}else e=Math.min(1,Math.abs(tilt)/1.4);e=fxClamp(e,0,1);
- const [X,Y]=P(u.x,u.y),fxs=u.dx-u.dy>=0?1:-1,q=Math.min(1,e*1.25),fall=fxAir(u)?tw*.75*Math.max(0,1-(e/.22)*(e/.22)):0,H=HERO.h(u.k);
+ const [X,Y]=P(u.x,u.y),fxs=u.dx-u.dy>=0?1:-1,q=Math.min(1,e*1.25),fall=fxAir(u)?tw*.75*Math.max(0,1-(e/.22)*(e/.22)):0,H=HERO.h(u.k)*HERO.sz(u.lv)*CR_MAP;
  cx.globalAlpha=e<.8?1:Math.max(0,(1-e)/.2);fxEll(X,Y,tw*H*.3,tw*H*.13,'rgba(10,12,28,.42)');HERO.draw(u.k,u.lv||1,X,Y-fall,H,fxs,false,'ko',RM?.6:q);cx.globalAlpha=1}
 // the raid is won: from the last blow until the result card is closed (worked out once a frame)
 let crewWT=-1,crewWV=false;
 function crewWon(){if(crewWT===TIME)return crewWV;crewWT=TIME;const b=BATTLE;return crewWV=b?!!(b.over&&fxStars(b).some(Boolean)):!!(RESULT&&RESULT.stars>0)}
 // u is a live raider. Only underscore fields are written here: gameplay values are never touched.
 // u.idle=1 crew standing about at home, u.win=1 victory, u.slip>0 flat on their back in the oil
-function drawTroop(u){const [X,Y0]=P(u.x,u.y),k=u.k,D=HERO.D(k),H=HERO.h(k)*(u.idle?.82:1),big=HERO.h(k)>1.07,cv0=cx.canvas;
+// people on the map, sized against doors and windows rather than towering over roofs (menu pictures keep full size)
+const CR_MAP=.62;
+function drawTroop(u){const [X,Y0]=P(u.x,u.y),k=u.k,D=HERO.D(k),H=HERO.h(k)*HERO.sz(u.lv)*(cx.canvas&&cx.canvas.id!=='cv'?1:CR_MAP)*(u.idle?.9:1),big=HERO.h(k)>1.07,cv0=cx.canvas;
  if(cv0&&cv0.id!=='cv'){crewPic(u,X,Y0,H);return} // small menu pictures
  const home=!!u.idle,air=fxAir(u)&&!home;
  if(u._t0==null){u._t0=TIME;u._sd=Math.random()*9;if(!home){crewSay(u,'deploy');if(!RM)for(let i=0;i<5;i++){const an=Math.random()*FX_TAU;fxP('smk',u.x,u.y,.05,Math.cos(an)*.6,Math.sin(an)*.6,.1,.6,'',.16)}}}

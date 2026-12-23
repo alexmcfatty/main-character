@@ -155,7 +155,7 @@ const arS=o=>{const t=B[o.t]||{};return t.asz||t.sz||1};
 const hOut=o=>hOf(o)*arK(o); // height on screen, for code outside the painters
 function arScaled(o,fn){const k=arK(o);if(k===1)return fn(o);const a=tw,b=th;tw*=k;th*=k;try{const q=Object.create(o);q.x=o.x/k;q.y=o.y/k;return fn(q)}finally{tw=a;th=b}}
 // room a building's picture needs above its middle, from its height (B[t].h)
-const arUp=(t,l)=>{const h=(B[t]||{}).h,f=Array.isArray(h)?h[Math.max(0,Math.min(h.length,l)-1)]:h||.5;return t==='wall'?1.2:f*.62+.75};
+const arUp=(t,l)=>{const h=(B[t]||{}).h,f=Array.isArray(h)?h[Math.max(0,Math.min(h.length,l)-1)]:h||.5;return t==='wall'?1.2:f*.62+(typeof SGP!=='undefined'&&SGP[t]?1.35:.75)};
 function drawB(o0,opt={}){if(o0.dead){ruin(o0);return}const K=arKey(o0);arScaled(o0,o=>drawB1(o,opt,K))}
 function drawB1(o,opt,K){const t=B[o.t]||{},s=arS(o),a=opt.alpha==null?1:opt.alpha,l=Math.max(1,o.l|0||1);
  cx.save();cx.globalAlpha=a;const [key,paint]=K;

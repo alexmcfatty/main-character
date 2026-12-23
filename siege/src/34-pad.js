@@ -47,7 +47,8 @@ function padOk(){const p=PAD;if(!p||!p.gh)return;const g=p.gh;if(!g.ok){toast('N
 function padNo(){const n=PAD&&PAD.n,t=PAD&&PAD.t,mv=PAD&&PAD.mode==='move';const s=SEL;uiDrop();SEL=mv?s:null;if(n&&t)undoToast(t==='wall'?`${uiN(n,'barricade')} laid`:`${n} built`);refresh()}
 function undoToast(msg){toast(msg,typeof undo==='function'&&undoLabel()?'undo':'')}
 function doUndo(){if(EDIT){edStep(-1);return}const r=undo();uiSelClear();if(PAD&&PAD.mode==='paint'){PAD.n=0;PAD.cost=0}else uiDrop();toast(r.ok?'Undone':'Nothing to undo');refresh()}
-function uiSelClear(){SEL=null;ROW=null}
+let NEAR=[]; // what was under the last tap: [picked, others...]
+function uiSelClear(){SEL=null;ROW=null;NEAR=[]}
 
 // ---- painting a row: the finger draws a straight line on the grid; go three cells sideways and it turns the corner ----
 function strokeStart(c,t){return {t,a:c,base:[],axis:'',run:[],cells:[],occ:uiOcc()}}

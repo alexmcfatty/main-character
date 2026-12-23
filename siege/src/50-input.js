@@ -31,6 +31,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act
  if(D.lv){LSEL=+D.lv;refresh();return}
  if(D.rv){RSEL=+D.rv;refresh();return}
  if(A==='reriv'){uiFindRivals();RSEL=0;refresh();return}
+ if(D.near!=null){const o=NEAR[+D.near];if(o&&G.b.includes(o)){SEL=o;ROW=null;buzz(6);refresh()}return}
  if(D.sel){TSEL=D.sel;TLOOK=0;refresh();return}
  if(D.look){TLOOK=+D.look;refresh();return}
  if(D.lay){LAYK=D.lay;refresh();return}
@@ -71,9 +72,14 @@ function uiUpgrade(){const o=SEL;if(o.t==='wall'&&WPICK!=='one'){const r=upgrade
  if(!upgrade(o)){refresh();return}if(o.t==='th'){MODAL='grew';camReset()}else{MODAL='';undoToast(`${B[o.t].n} is now level ${o.l}`)}refresh()}
 // ---- the city: tap to select, double-tap to zoom, tap empty ground to put the menus away ----
 let TAPT=0,TAPX=0,TAPY=0;
+// a thumb is bigger than most things in a packed city: remember what else was under it (one barricade is enough, they share rows)
+function nearTap(e,sel){const q=scr(e),R=20,L=[];let w=null,wd=R;
+ for(const o of G.b){if(o===sel)continue;const s=B[o.t].sz||1,wall=o.t==='wall',d=polyDist(wall?foot(o.x,o.y,s,0):pickShape(o),q.x,q.y);if(d>R)continue;
+  if(wall){if(d<wd){wd=d;w=o}}else{const c=P(o.x+s/2,o.y+s/2);L.push({o,d:d+Math.hypot(q.x-c[0],q.y-c[1]+pickH(o)*.4)*.35})}}
+ L.sort((a,b)=>a.d-b.d);const out=L.map(k=>k.o).slice(0,w&&sel.t!=='wall'?3:4);if(w&&sel.t!=='wall')out.push(w);return [sel,...out]}
 function uiTap(e){const now=Date.now(),dbl=now-TAPT<320&&Math.hypot(e.clientX-TAPX,e.clientY-TAPY)<28;TAPT=dbl?0:now;TAPX=e.clientX;TAPY=e.clientY;
  if(dbl){const q=scr(e),z0=CAM.z;if(CAM.z>camDefZ()*1.35)camReset();else{camZoom(CAM.z*1.7,q.x,q.y);if(CAM.z<=z0*1.02)camReset()}tagSync();return}
- const o=pickAt(e),had=SEL||TAB==='build';ROW=null;TAB='base';SEL=o||null;if(SEL)buzz(6);if(SEL||had)refresh()}
+ const o=pickAt(e),had=SEL||TAB==='build';ROW=null;TAB='base';SEL=o||null;NEAR=o?nearTap(e,o):[];if(SEL)buzz(6);if(SEL||had)refresh()}
 // before the first raider lands: tap a building to see what it is and how far it reaches
 function uiScout(e){const q=scr(e),g=inv(q.x,q.y),L=BATTLE.b.filter(o=>!o.dead&&o.t!=='wall').sort((a,b)=>b.x+b.y+uiS(b.t)-a.x-a.y-uiS(a.t));
  const hit=L.find(o=>inPoly(pickShape(o),q.x,q.y));if(!hit)return false;USCOUT=USCOUT===hit?null:hit;buzz(6);barUpd();padSync();return true}
@@ -99,4 +105,6 @@ window.siegeDeploy=(k,x,y)=>{if(!BATTLE)return false;if(k)BATTLE.pick=k;return d
 window.siegeEcon=()=>{const g=nextGoal(),p=power();return {credits:credits(),intel:intel(),manor:thL(),armoury:armL(),army:armySize(),troops:{...G.tl},raidsLeft:raidsLeft(),stars:starsTot(),trophies:G.tr,league:leagueOf(G.tr).n,spent:G.spent,rank:rankOf(G.spent).n,goal:g&&{n:g.n,cost:g.cost},power:{pct:powPct(p),hp:p.hp,dmg:p.dmg,ready:p.ready,zones:p.z,today:p.td,disc:p.disc,loot:p.loot}}};
 // tap-test hooks: every placed item with its on-screen centre, and what is selected
 window.siegeItems=()=>(BATTLE?[]:G.b).map((o,i)=>{const s=B[o.t].sz||1,c=P(o.x+s/2,o.y+s/2),h=pickH(o)-tw*.12-(o.t==='th'?tw*.9:0);return {i,t:o.t,x:o.x,y:o.y,sx:c[0],sy:c[1]-h*.5,gx:c[0],gy:c[1]}});
+window.siegeArt=(k,w,l,S)=>w==='b'?buildPic(k,l,S):heroPortrait(k,l,S);
+window.siegeFull=(k,l,pose,q,S)=>{const z=HERO.sz(l),r=HERO.render(k,l,false,pose,q,S/175*z,S>150),c=document.createElement('canvas');c.width=S*1.1;c.height=S;c.getContext('2d').drawImage(r.c,S*.5-r.ax,S*.93-r.ay);return c.toDataURL()};
 window.siegeSel=()=>SEL?G.b.indexOf(SEL):-1;

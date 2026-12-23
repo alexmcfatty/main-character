@@ -5,8 +5,12 @@
 const HERO=(()=>{
 let g=null,OL=2,HD=false,UU=1; // context, line weight, large picture?, device px per unit
 const TAU=Math.PI*2,sin=Math.sin,cos=Math.cos,mx=Math.max,mn=Math.min,ab=Math.abs,lp=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>v<a?a:v>b?b:v;
-const mixC=new Map();function mix(c,d,f){const key=c+d+f;let v=mixC.get(key);if(v)return v;const a=fxHex(c),b=fxHex(d);v='#'+[0,1,2].map(i=>Math.round(lp(a[i],b[i],f)).toString(16).padStart(2,'0')).join('');mixC.set(key,v);return v}
-const NAVY='#161b3c',WARM='#ffdfa8',dk=(c,f)=>mix(c,NAVY,f),li=(c,f)=>mix(c,WARM,f),ink=c=>mix(c,'#0c1026',.76),rgba=(c,a)=>{const r=fxHex(c);return `rgba(${r[0]},${r[1]},${r[2]},${a})`};
+let SK0='',SK1='';const mixC=new Map();function mix(c,d,f){if(c===SK0)c=SK1;const key=c+d+f;let v=mixC.get(key);if(v)return v;const a=fxHex(c),b=fxHex(d);v='#'+[0,1,2].map(i=>Math.round(lp(a[i],b[i],f)).toString(16).padStart(2,'0')).join('');mixC.set(key,v);return v}
+// pop: more colour and a bit more light, so clothes read like painted plastic; deep: the same hue, darker and richer
+const popC=new Map(),hsl=(c,ks,l0,l1)=>{const [R1,G1,B1]=fxHex(c),m=mx(R1,G1,B1),n=mn(R1,G1,B1),a=(m+n)/2;return '#'+[R1,G1,B1].map(v=>Math.round(cl(cl(a+(v-a)*ks,0,255)*l1+l0,0,255)).toString(16).padStart(2,'0')).join('')};
+function pop(c){if(typeof c!=='string'||c[0]!=='#')return c;let v=popC.get(c);if(!v){v=hsl(c,1.34,8,1.08);popC.set(c,v)}return v}
+const deepC=new Map();function deep(c){let v=deepC.get(c);if(!v){const [a,b,e]=fxHex(c),warm=a>150&&b>a*.45&&e<b*.85;v=warm?mix(hsl(c,1.2,0,.62),'#8a2a18',.34):mix(hsl(c,1.25,0,.56),'#3a1450',.18);deepC.set(c,v)}return v}
+const NAVY='#161b3c',WARM='#ffdfa8',dk=(c,f)=>mix(c,NAVY,f),li=(c,f)=>mix(c,WARM,f),ink=c=>mix(c,'#1a0c22',.68),rgba=(c,a)=>{const r=fxHex(c);return `rgba(${r[0]},${r[1]},${r[2]},${a})`};
 // keyframes: K(q, t0,v0, t1,v1, ...) with smooth steps; KS holds the ease sharper for strikes
 function K(q,...a){if(q<=a[0])return a[1];for(let i=2;i<a.length;i+=2)if(q<=a[i]){let t=(q-a[i-2])/(a[i]-a[i-2]);t=t*t*(3-2*t);return lp(a[i-1],a[i+1],t)}return a[a.length-1]}
 // ---- paths ----
@@ -16,17 +20,21 @@ function pR(p,r){const n=p.length/2;g.beginPath();g.moveTo((p[n*2-2]+p[0])/2,(p[
 function bbox(p){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<p.length;i+=2){a=mn(a,p[i]);c=mx(c,p[i]);b=mn(b,p[i+1]);d=mx(d,p[i+1])}return [a,b,c,d]}
 // ---- one painted form: coloured dark line, warm-to-navy gradient, a soft core shadow lower right and a warm light upper left ----
 // o: f flat, ol line weight (0 none), hi/lo strengths, s size of the shading band, in: painter clipped to the form
-function form(mk,b,c,o={}){const w=b[2]-b[0],h=b[3]-b[1];
- if(o.ol!==0){mk();g.lineJoin='round';g.lineCap='round';g.strokeStyle=o.ink||ink(c);g.lineWidth=OL*2*(o.ol||1);g.stroke()}
+function form(mk,b,c,o={}){const w=b[2]-b[0],h=b[3]-b[1];if(c===SK0)c=SK1;const ik0=o.ink||ink(c);c=pop(c);
+ if(o.ol!==0){mk();g.lineJoin='round';g.lineCap='round';g.strokeStyle=ik0;g.lineWidth=OL*1.15*(o.ol||1);g.stroke()}
  mk();if(o.f){g.fillStyle=c;g.fill();if(o.in){g.save();g.clip();o.in();g.restore()}return}
- const hi=o.hi==null?.2:o.hi,lo=o.lo==null?.38:o.lo,q=g.createLinearGradient(b[0]+w*.2,b[1],b[0]+w*.72,b[3]);q.addColorStop(0,li(c,hi));q.addColorStop(.42,c);q.addColorStop(1,dk(c,lo));g.fillStyle=q;g.fill();
+ const hi=o.hi==null?.2:o.hi,lo=o.lo==null?.32:o.lo,D0=deep(c),q=g.createLinearGradient(b[0]+w*.22,b[1],b[0]+w*.68,b[3]);q.addColorStop(0,mix(c,'#fff2d0',mn(.6,hi*1.5)));q.addColorStop(.36,c);q.addColorStop(.72,mix(c,D0,lo*.8));q.addColorStop(1,mix(c,D0,mn(1,lo*1.9)));g.fillStyle=q;g.fill();
  g.save();g.clip();if(o.in)o.in();
- const s=o.s||mn(6,mn(w,h)*.2);
- g.lineJoin='round';for(const f of HD?[1,.8,.6,.4,.2]:[.8]){const d=s*f;g.save();g.translate(-d*.85,-d*.55);mk();g.strokeStyle=rgba(NAVY,(HD?.085:.26)*(lo/.38));g.lineWidth=d*2;g.stroke();g.restore()}
- for(const f of HD?[.6,.42,.24]:[.4]){const d=s*f;g.save();g.translate(d*.8,d*.8);mk();g.strokeStyle=rgba(WARM,(HD?.11:.24)*(hi/.2));g.lineWidth=d*2;g.stroke();g.restore()}
+ const s=o.s||mn(7,mn(w,h)*.24);
+ g.lineJoin='round';for(const f of HD?[1,.9,.8,.7,.6,.5,.4,.3,.2,.1]:[.8]){const d=s*f;g.save();g.translate(-d*.85,-d*.6);mk();g.strokeStyle=rgba(D0,(HD?.068:.36)*(lo/.38));g.lineWidth=d*2;g.stroke();g.restore()}
+ // light bounced up from the ground on the shadow edge, then the shiny spot up top
+ if(mn(w,h)>6){const d=s*.3;g.save();g.translate(-d*.4,-d*.4);mk();g.strokeStyle=rgba('#ffb98a',HD?.2:.16);g.lineWidth=d;g.stroke();g.restore();
+  const X=b[0]+w*.33,Y=b[1]+h*.24,rr=mn(w,h)*.42,k=g.createRadialGradient(X,Y,0,X,Y,rr);k.addColorStop(0,`rgba(255,250,232,${.3+hi*.75})`);k.addColorStop(.45,`rgba(255,246,220,${.1+hi*.3})`);k.addColorStop(1,'rgba(255,246,220,0)');g.fillStyle=k;g.fillRect(X-rr,Y-rr,rr*2,rr*2)}
  g.restore()}
-const S=(p,c,o)=>form(()=>pS(p),bbox(p),c,o),R=(p,r,c,o)=>form(()=>pR(p,r),bbox(p),c,o);
-const E=(x,y,rx,ry,c,o,a)=>form(()=>{g.beginPath();g.ellipse(x,y,ab(rx),ab(ry),a||0,0,TAU)},[x-rx,y-ry,x+rx,y+ry],c,o);
+// body shape: while a torso is painted every point goes through WP, so clothes, belts and badges follow the belly
+let WP=null;const wp=p=>{if(!WP)return p;const o=[];for(let i=0;i<p.length;i+=2)o.push(...WP(p[i],p[i+1]));return o};
+const S=(p,c,o)=>{p=wp(p);form(()=>pS(p),bbox(p),c,o)},R=(p,r,c,o)=>{p=wp(p);form(()=>pR(p,r),bbox(p),c,o)};
+const E=(x,y,rx,ry,c,o,a)=>{if(WP)[x,y]=WP(x,y);return form(()=>{g.beginPath();g.ellipse(x,y,ab(rx),ab(ry),a||0,0,TAU)},[x-rx,y-ry,x+rx,y+ry],c,o)};
 const B2=(x,y,w,h,r,c,o)=>R([x,y,x+w,y,x+w,y+h,x,y+h],r,c,o); // box
 // a tapered smooth tube through 2 to 4 points; rs radii per point
 function tubeP(p,rs,m){const n=p.length/2,out=[],bk=[],N1=m||(n>2?22:3);for(let i=0;i<=N1;i++){const f=i/N1*(n-1),k=mn(n-2,Math.floor(f)),t=f-k,P0=mx(0,k-1),P3=mn(n-1,k+2),c=(a,b,d,e)=>.5*(2*b+(d-a)*t+(2*a-5*b+4*d-e)*t*t+(3*b-a-3*d+e)*t*t*t),d1=(a,b,d,e)=>.5*((d-a)+2*(2*a-5*b+4*d-e)*t+3*(3*b-a-3*d+e)*t*t);
@@ -35,15 +43,15 @@ function tubeP(p,rs,m){const n=p.length/2,out=[],bk=[],N1=m||(n>2?22:3);for(let 
   out.push(['L',x+dy*r,y-dx*r,x-dy*r,y+dx*r])}
  const A=[],Z=[];for(const v of out)if(v[0]==='L'){A.push(v[1],v[2]);Z.unshift(v[3],v[4])}
  const cap=out.filter(v=>v[0]!=='L').flat(),st=bk.flat();return [...st,...A,...cap,...Z]}
-const T=(p,rs,c,o)=>{const q=tubeP(p,rs);form(()=>{g.beginPath();g.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)g.lineTo(q[i],q[i+1]);g.closePath()},bbox(q),c,o)};
+const T=(p,rs,c,o)=>{p=wp(p);const q=tubeP(p,rs);form(()=>{g.beginPath();g.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)g.lineTo(q[i],q[i+1]);g.closePath()},bbox(q),c,o)};
 // strokes: L straight, C curved through points
-function L(c,w,...p){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()}
-function C(c,w,...p){const n=p.length/2;g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);if(n===3)g.quadraticCurveTo(2*p[2]-(p[0]+p[4])/2,2*p[3]-(p[1]+p[5])/2,p[4],p[5]);
+function L(c,w,...p){p=wp(p);g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()}
+function C(c,w,...p){p=wp(p);const n=p.length/2;g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);if(n===3)g.quadraticCurveTo(2*p[2]-(p[0]+p[4])/2,2*p[3]-(p[1]+p[5])/2,p[4],p[5]);
  else for(let i=0;i<n-1;i++){const a=mx(0,i-1)*2,b=i*2,c2=b+2,d=mn(n-1,i+2)*2;g.bezierCurveTo(p[b]+(p[c2]-p[a])/6,p[b+1]+(p[c2+1]-p[a+1])/6,p[c2]-(p[d]-p[b])/6,p[c2+1]-(p[d+1]-p[b+1])/6,p[c2],p[c2+1])}g.stroke()}
 // a rope, cable or chain: dark casing then colour
 const rope=(c,w,...p)=>{C(ink(c),w+OL*1.6,...p);C(c,w,...p);if(HD)C(rgba(WARM,.35),w*.3,...p.map((v,i)=>i%2?v-w*.2:v-w*.15))};
 function chain(c,x1,y1,x2,y2,n,r,sag){for(let i=0;i<=n;i++){const t=i/n,x=lp(x1,x2,t),y=lp(y1,y2,t)+(sag||0)*4*t*(1-t);g.beginPath();g.ellipse(x,y,r,r*.68,Math.atan2(y2-y1,x2-x1)+(i%2?.9:0),0,TAU);g.strokeStyle=ink(c);g.lineWidth=r*.6+OL*1.3;g.stroke();g.strokeStyle=c;g.lineWidth=r*.6;g.stroke()}}
-function at(x,y,a,fn,sx,sy){g.save();g.translate(x,y);if(a)g.rotate(a);if(sx!=null)g.scale(sx,sy==null?sx:sy);fn();g.restore()}
+function at(x,y,a,fn,sx,sy){const w=WP;if(w){[x,y]=w(x,y);WP=null}g.save();g.translate(x,y);if(a)g.rotate(a);if(sx!=null)g.scale(sx,sy==null?sx:sy);try{fn()}finally{g.restore();WP=w}}
 const alpha=(a,fn)=>{const k=g.globalAlpha;g.globalAlpha=k*a;fn();g.globalAlpha=k};
 // light goes on its own layer so it never picks up the outline
 let GLX=null;function lit(f){if(!GLX||g===GLX){f();return}const k=g;GLX.setTransform(k.getTransform());g=GLX;try{f()}finally{g=k}}
@@ -96,7 +104,8 @@ function leg(X,near){const {M,p,D}=X,f=near?p.fN:p.fF,o=D.leg(X),d=c=>near?c:dk(
  if(o.x)o.x(q,near,d,hx,hy,f)}
 // arm: sleeve colour, bare forearm if o.bare, then the hand. s 'N' near, 'F' far
 function armQ(X,near){const {M,p}=X,s=near?X.sN:X.sF,h=X.tp(...(near?p.hN:p.hF)),e=(near?p.eN:p.eF)||-1;return [s,ik(s[0],s[1],h[0],h[1],M.ul,M.fl,e)]}
-function arm(X,near){const {M,D,p}=X,[s,q]=armQ(X,near),o=D.arm(X,near),d=c=>near||X.back&&0?c:dk(c,.26),a=(near?p.aN:p.aF)!=null?(near?p.aN:p.aF):Math.atan2(q[3]-q[1],q[2]-q[0]);const H=near?X.hN:X.hF;H[0]=q[2];H[1]=q[3];H[2]=a;
+function arm(X,near){return HERO.limb(X,near,armQ(X,near))}
+function armOld(X,near){const {M,D,p}=X,[s,q]=armQ(X,near),o=D.arm(X,near),d=c=>near||X.back&&0?c:dk(c,.26),a=(near?p.aN:p.aF)!=null?(near?p.aN:p.aF):Math.atan2(q[3]-q[1],q[2]-q[0]);const H=near?X.hN:X.hF;H[0]=q[2];H[1]=q[3];H[2]=a;
  if(o.bare){T([lp(s[0],q[0],.6),lp(s[1],q[1],.6),q[0],q[1],q[2],q[3]],[M.rE*.95,M.rE,M.rW],d(o.skin));if(o.fore)o.fore(s,q,d,near)}
  const hh=()=>hand(q[2]+cos(a)*M.rH*.35,q[3]+sin(a)*M.rH*.35,a,M.rH,d(o.glove||o.skin),near?{open:p.oN,point:p.ptN}:{open:p.oF,point:p.ptF});
  if(!o.cuffOver)hh();
@@ -121,27 +130,49 @@ const SLIP=(q,o)=>{const h=o.hip,d=(o.d||21),f=K(q,0,0,.2,1),up=K(q,.82,0,1,1),k
 
 // ---------- one figure ----------
 const M0={hip:-34,sh:-64,hy:-80,hs:1,hw:6.5,sw:14,tl:16.5,sl:15,rT:7.6,rK:6.2,rA:5.2,ul:15,fl:14.5,rU:6,rE:5,rW:4.5,rH:5.4,bz:1,H:98,hx:2};
+// ---------- the glow-up: what training does to a body, level 1 to 5 ----------
+// z size on the map, leg/tor lengths, sh shoulders, wa waist and hp hips (half widths as a share of the frame), bf belly forward,
+// up/bi/fo/wr arm thickness at shoulder, biceps, forearm and wrist, ha hands, th thighs, mus muscle 0..1, fat 0..1, face 0 soft .. 1 cut
+const FIT=[null,
+ {z:.80,leg:.68,tor:.88,sh:.86,wa:1.30,hp:1.10,bf:6,up:.92,bi:.92,fo:.74,wr:.60,ha:.92,th:1.05,mus:0,fat:1,face:0,pale:1,spots:7,wob:1,gut:1},
+ {z:.89,leg:.80,tor:.94,sh:.96,wa:1.06,hp:1.00,bf:3,up:.96,bi:.96,fo:.86,wr:.66,ha:1,th:1.05,mus:.12,fat:.5,face:.28,pale:.55,spots:4,wob:.6},
+ {z:.98,leg:.92,tor:1,sh:1.14,wa:.86,hp:.88,bf:0,up:1.16,bi:1.16,fo:1.08,wr:.74,ha:1.08,th:1.1,mus:.5,fat:0,face:.6,pale:.15,spots:1,wob:.2},
+ {z:1.08,leg:1,tor:1.04,sh:1.34,wa:.80,hp:.86,bf:0,up:1.46,bi:1.44,fo:1.32,wr:.82,ha:1.18,th:1.36,mus:.8,fat:0,face:.84,pale:-.4,spots:0,wob:0},
+ {z:1.20,leg:1.04,tor:1.1,sh:1.56,wa:.78,hp:.86,bf:0,up:1.72,bi:1.66,fo:1.5,wr:.92,ha:1.26,th:1.62,mus:1,fat:0,face:1,pale:-1,spots:0,wob:0}];
+const fitM=(D,lv)=>{const c=D.ML||(D.ML=[]);if(c[lv])return c[lv];const m={...D.M},F=FIT[lv],h0=lp(m.hip,-34,.45),sh=m.sh-m.hip,big=D.M.sw>30;m.fr=lp(D.M.sw,16.5,.55);m.hip=h0*F.leg;m.sh=m.hip+lp(sh,-34,.35)*F.tor;m.hs=big?1.62:D.M.sw>22?1.36:1.4;
+ m.hy=m.sh-m.hs*15.2+[0,6,4.5,2,-.5,-2.5][lv];m.sw=m.fr*F.sh;m.hw=mx(6.2,m.fr*.42)*lp(1,F.th,.5);m.aa=lp(D.M.rU,7.4,.6);m.rU=m.aa*F.up;m.rE=m.aa*.86*lp(1,F.up,.4);m.rW=m.aa*F.wr;m.rH=lp(D.M.rH,6.6,.5)*F.ha*1.06;
+ m.rT=lp(m.rT,9,.5)*F.th;m.rK=lp(m.rK,7,.5)*lp(1,F.th,.6);m.rA=lp(m.rA,6,.4)*lp(1,F.th,.3);m.bz=mn(1.75,m.bz*1.12);m.rN=lp(6.2,big?16:12.5,F.mus);m.hx=lp(m.hx||2,2.5,.6);const ln=(-m.hip-1-8*m.bz)*1.035;m.tl=ln*.52;m.sl=ln*.48;m.ul=lp(m.ul,15,.3)*F.tor;m.fl=lp(m.fl,14.5,.3)*F.tor;return c[lv]=m};
+// spots, oily shine and bags under the eyes. Head space; the first spots are the ones that show on the map
+const SPOTS=[[-3.6,5.6,1.35],[11,6.2,1.05],[4.4,-8,1.1],[0,9.4,1],[-6,1.6,.9],[9.4,-7.4,.8],[8.6,12,.85]];
+function badSkin(X){const F=X.F,D=X.D;if(X.back||!F.spots)return;const all=D.look&&D.look.spots||SPOTS,n=HD?F.spots:Math.ceil(F.spots*.4),red=mix(SK1,'#c4302c',.62),halo=mix(SK1,'#d0403a',.5);
+ for(const [x,y,r] of all.slice(0,n)){const q=g.createRadialGradient(x,y,r*.4,x,y,r*2.1);q.addColorStop(0,rgba(halo,.75));q.addColorStop(1,rgba(halo,0));g.fillStyle=q;g.beginPath();g.arc(x,y,r*2.1,0,TAU);g.fill();g.fillStyle=red;g.beginPath();g.ellipse(x,y,r*(HD?.95:1.25),r*(HD?.88:1.15),.3,0,TAU);g.fill();if(HD&&r>.85){g.fillStyle='#ecd294';g.beginPath();g.arc(x-r*.08,y-r*.14,r*.36,0,TAU);g.fill()}}}
+const drip=(x,y,r,a)=>{if(a<=0)return;lit(()=>alpha(a,()=>{g.beginPath();g.moveTo(x,y-r*1.9);g.quadraticCurveTo(x+r*1.25,y,x,y+r);g.quadraticCurveTo(x-r*1.25,y,x,y-r*1.9);g.fillStyle='#bfe9ff';g.fill();g.strokeStyle='#3f86b4';g.lineWidth=HD?.5:.8;g.stroke()}))};
+function sweat(X){const F=X.F;if(X.back||F.wob<.5||X.p.ko)return;const q=X.q||0;for(let i=0;i<(F.wob>.8?3:1);i++){const t=(q*2+i*.37)%1;drip(-9-i*3.5-t*5,-10+i*5-sin(t*3.1)*5+t*9,1.5+.3*(i%2),1-t*.8)}}
+// the gear is winning: the whole body (feet pinned) tips back under the weight, overshoots and shakes
+function wobble(X,pose,q){const w=X.F.wob;if(!w||X.p.ko||pose==='por')return 0;if(pose==='run'||pose==='grun'||pose==='runk')return w*.12*sin(q*TAU);
+ if(pose==='atk')return w*(K(q,0,0,.36,-.26,.44,-.24,.62,.2,.8,.1,1,0)+(q<.46?.022*sin(q*88):.02*sin(q*50)*(1-q)));return w*(.03*sin(q*TAU)+.012*sin(q*TAU*8))}
 const DEF={};
 function add(k,D){const M=D.M={...M0,...D.M},ln=(-M.hip-1-8*M.bz)*1.035;M.tl=ln*.52;M.sl=ln*.48;D.k=k;DEF[k]=D}
 const ARC={speed:'blur',titan:'titan',fly:'glider',shade:'shade',spark:'spark',medic:'mender',hero:'warden',generic:'brawler'};
 const kindOf=k=>DEF[k]?k:ARC[fxArch(k)]||'brawler';
-function poseOf(D,pose,q,L){const M=D.M;if(pose==='ko')return D.ko?D.ko(q,L):KO(q,{hip:M.hip});if(pose==='slip')return SLIP(q,{hip:M.hip,d:D.sd});if(pose==='win')return D.win?D.win(q,L):STAND(q,{hN:[-15,-8],hF:[17,-40+sin(q*TAU)*3],hl:.06*sin(q*TAU),e:'win'});return D[pose]?D[pose](q,L):D.idle(q,L)}
+function poseOf(D,pose,q,L){const M=fitM(D,L);if(pose==='ko')return D.ko?D.ko(q,L):KO(q,{hip:M.hip});if(pose==='slip')return SLIP(q,{hip:M.hip,d:D.sd});if(pose==='win')return D.win?D.win(q,L):STAND(q,{hN:[-15,-8],hF:[17,-40+sin(q*TAU)*3],hl:.06*sin(q*TAU),e:'win'});return D[pose]?D[pose](q,L):D.idle(q,L)}
 // seen from behind, hands that hang at one side in front view belong on the other side; hands reaching forward stay put
 function turn(p){const o={...p,hN:p.hN.slice(),hF:p.hF.slice()};if(p.run){if(!p.keep){o.hN[0]+=12;o.hF[0]-=12}}else if(!p.fo&&!p.ko){if(o.hN[0]<0){o.hN[0]*=-1;o.eN=1}if(o.hF[0]>0&&o.hF[1]>-12){o.hF[0]*=-1;o.eF=-1}}return p.bk?{...o,...p.bk}:o}
-function figure(D,lv,back,pose,q){const M=D.M,p0=poseOf(D,pose,q,lv),p=back?turn(p0):p0,X={D,M,L:lv,back,p,pose,q,hd:HD,hip:[p.x||0,M.hip+(p.y||0)],hN:[0,0,0],hF:[0,0,0]},cs=cos(p.l||0),sn=sin(p.l||0);
+function figure(D,lv,back,pose,q,por){const k0=[SK0,SK1],F=FIT[lv];SK0='';SK1=F.pale>0?mix(mix(D.skin||'#dd9b76','#b9b58c',.34*F.pale),'#d8867c',.12*F.pale):mix(D.skin||'#dd9b76','#cf7a3a',-.2*F.pale);SK0=D.skin||'';try{return figure1(D,lv,back,pose,q,F,por)}finally{SK0=k0[0];SK1=k0[1]}}
+function figure1(D,lv,back,pose,q,F,por){const M=fitM(D,lv),p0=poseOf(D,pose,q,lv),p1=back?turn(p0):p0,wd=mx(0,M.sw-D.M.sw)*.9,p=wd&&!p1.ko&&!p1.fo?{...p1,hN:p1.hN[1]>-13&&ab(p1.hN[0])>5?[p1.hN[0]+Math.sign(p1.hN[0])*wd,p1.hN[1]-wd*.35,p1.hN[2]]:p1.hN,hF:p1.hF[1]>-13&&ab(p1.hF[0])>5?[p1.hF[0]+Math.sign(p1.hF[0])*wd*.7,p1.hF[1]-wd*.3,p1.hF[2]]:p1.hF}:p1,X={D,M,F,L:lv,back,p,pose,q,hd:HD,hip:[p.x||0,M.hip+(p.y||0)],hN:[0,0,0],hF:[0,0,0]},cs=cos(p.l||0),sn=sin(p.l||0);
  X.tp=(x,y)=>[X.hip[0]+x*cs-y*sn,X.hip[1]+x*sn+y*cs];X.in=f=>at(X.hip[0],X.hip[1],p.l||0,f);
- const sy=M.sh-M.hip-(p.b||0)*.5,tw2=(p.tw||0)*1.6;X.sy=sy;X.sN=X.tp((back?1:-1)*(M.sw-1)+(back?-tw2:tw2),sy+2);X.sF=X.tp((back?-1:1)*(M.sw-2.5)-(back?-tw2:tw2),sy+1);
+ if(F.wob>.5&&p.e!=='win'&&!p.ko&&(pose==='atk'||pose==='run'))p.e='ouch';if(por&&lv===5&&!p.e)p.e='win';const wb=wobble(X,pose,q);if(wb){g.save();g.rotate(wb)}const sy=M.sh-M.hip-(p.b||0)*.5,tw2=(p.tw||0)*1.6;X.sy=sy;X.sN=X.tp((back?1:-1)*(M.sw-1)+(back?-tw2:tw2),sy+2);X.sF=X.tp((back?-1:1)*(M.sw-2.5)-(back?-tw2:tw2),sy+1);
  const n=X.tp(M.hx*(back?.7:1)+(p.hx||0),M.hy-M.hip-(p.b||0)*.7+(p.hy||0));X.head=n;
  const aN=armQ(X,true)[1],aF=armQ(X,false)[1];X.hN=[aN[2],aN[3],0];X.hF=[aF[2],aF[3],0]; // where the hands will be
- const head=()=>at(n[0],n[1],(p.l||0)*.6+(p.hl||0),()=>D.head(X),M.hs),body=()=>X.in(()=>D.torso(X)),neck=()=>{if(D.neck!==0)T([lp(X.tp(0,sy)[0],n[0],.1),X.tp(0,sy)[1]+2,n[0]-1,n[1]+6*M.hs],[M.rN||6,M.rN||5.6],dk(D.skin,.22))};
- const h=f=>{if(D[f])D[f](X)};
+ const head=()=>at(n[0],n[1],(p.l||0)*.6+(p.hl||0),()=>{if(back)at(0,0,0,()=>D.head(X),1,1);else HERO.face(X);badSkin(X);sweat(X)},M.hs,M.hs),body=()=>X.in(()=>HERO.trunk(X)),neck=()=>X.in(()=>HERO.neck(X)),warp=f=>f();
+ const h=f=>{if(D[f]&&f!=='skirt')D[f](X)};
  const hid=back&&(p.fo||p.hN[0]<M.sw-6);if(back){h('front0');h('hold');arm(X,false);if(hid)arm(X,true);h('pre');leg(X,false);leg(X,true);h('skirt');neck();body();if(!hid)arm(X,true);head();h('pack');h('over')}
  else{h('pack');if(!p.fo)arm(X,false);h('pre');leg(X,false);leg(X,true);h('skirt');neck();body();if(p.fo)arm(X,false);head();h('hold');arm(X,true);h('front0');h('over')}
- return X}
+ if(wb)g.restore();return X}
 
 // ---------- finishing one frame ----------
 const BOX0=[46,50,122,12],mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
-const boxOf=(D,pose)=>{const b=(D.box&&(D.box[pose]||D.box.all))||BOX0;return pose==='ko'||pose==='slip'?[Math.max(b[0],96),b[1],pose==='slip'?Math.min(b[2],124):b[2],Math.max(b[3],24)]:b};
+const boxOf=(D,pose)=>{const b0=(D.box&&(D.box[pose]||D.box.all))||BOX0,b=[b0[0]+10,b0[1]+8,b0[2]+14,b0[3]];return pose==='ko'||pose==='slip'?[Math.max(b[0],96),b[1],pose==='slip'?Math.min(b[2],124):b[2],Math.max(b[3],24)]:b};
 let W1=null,W2=null,W3=null;
 function work(w,h){if(!W1){W1=mk(w,h);W2=mk(w,h);W3=mk(w,h)}for(const c of [W1,W2,W3]){if(c.width<w||c.height<h){c.width=mx(c.width,w);c.height=mx(c.height,h)}const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,w+2,h+2)}}
 // paints with fn into `o` at x0,y0 (w x h px; feet at ax,ay inside it), then rim light and outline. u = device px per unit
@@ -150,8 +181,8 @@ function finish(o,x0,y0,w,h,ax,ay,u,hd,fn){const keep=[g,OL,HD,UU];work(w,h);
   a.setTransform(1,0,0,1,0,0);const cp=(c,sx,sy)=>c.drawImage(W1,0,0,w,h,sx,sy,w,h),fill=c=>{r.globalCompositeOperation='source-in';r.fillStyle=c;r.fillRect(0,0,w,h)},clr=()=>{r.setTransform(1,0,0,1,0,0);r.globalCompositeOperation='source-over';r.clearRect(0,0,w,h);cp(r,0,0)};
   a.globalCompositeOperation='source-atop';
   const rim=(dx,dy,c,al)=>{clr();fill(c);r.globalCompositeOperation='destination-out';cp(r,dx,dy);a.globalAlpha=al;a.drawImage(W2,0,0,w,h,0,0,w,h);a.globalAlpha=1};
-  const d=mx(1,u*(hd?.9:1.5));rim(d,d*.8,'#ffe2ae',hd?.5:.62);rim(-d*.9,d*.15,'#9db4e8',hd?.6:.5);
-  clr();fill('#0b0f22');o.setTransform(1,0,0,1,0,0);const t=hd?u*.75:cl(u*1.05,.9,2.4);for(let i=0;i<8;i++)o.drawImage(W2,0,0,w,h,x0+cos(i*TAU/8)*t,y0+sin(i*TAU/8)*t,w,h);
+  const d=mx(1,u*(hd?.9:1.5));rim(d,d*.8,'#fff0c8',hd?.55:.6);rim(-d*.9,d*.15,'#8fb4ff',hd?.5:.36);
+  clr();fill('#1c1230');o.setTransform(1,0,0,1,0,0);const t=hd?u*.55:cl(u*.8,.8,1.9);for(let i=0;i<8;i++)o.drawImage(W2,0,0,w,h,x0+cos(i*TAU/8)*t,y0+sin(i*TAU/8)*t,w,h);
   o.drawImage(W1,0,0,w,h,x0,y0,w,h);o.drawImage(W3,0,0,w,h,x0,y0,w,h)}
  finally{[g,OL,HD,UU]=keep;GLX=null}}
 function render(k,lv,back,pose,q,u,hd,bx){const D=DEF[kindOf(k)],b=bx||boxOf(D,pose),w=Math.ceil((b[0]+b[1])*u)+4,h=Math.ceil((b[2]+b[3])*u)+4,ax=b[0]*u+2,ay=b[2]*u+2,out=mk(w,h);
@@ -197,13 +228,13 @@ function warm(list,ms){ // list of [k,lv]; call once a frame while there is time
 // Same framing for everyone: eyes on one line, cut at the chest, their best expression and their gear, on a dark warm backdrop.
 const PC={};
 function portrait(k,lv,S0){const Z=Math.round(S0||256),L1=cl(lv|0||1,1,5),key=k+'|'+L1+'|'+Z;if(PC[key]!=null)return PC[key];let url='';const keep=[g,OL,HD,UU];
- try{const D=DEF[kindOf(k)],M=D.M,F=D.pf||{},span=F.w||62*M.hs,u=Z/span,c=mk(Z,Z),x=c.getContext('2d'),X=Z/2-(F.x||0)*u,Y=Z*(F.ey||.42)-(M.hy)*u;
-  const base=D.bg||D.c,b=x.createRadialGradient(Z*.42,Z*.34,Z*.04,Z*.5,Z*.5,Z*.78);b.addColorStop(0,mix(mix(base,'#c98a4a',.45),'#2a2030',.42));b.addColorStop(.55,mix(mix(base,'#7a4a30',.5),'#1a1626',.72));b.addColorStop(1,'#14121f');x.fillStyle=b;x.fillRect(0,0,Z,Z);
-  const m=F.b||[80,80,140,20];x.save();finish(x,X-m[0]*u,Y-m[2]*u,Math.ceil((m[0]+m[1])*u),Math.ceil((m[2]+m[3])*u),m[0]*u,m[2]*u,u,true,()=>figure(D,L1,false,D.por?'por':'idle',.12));x.restore();x.setTransform(1,0,0,1,0,0);
-  const v=x.createLinearGradient(0,Z*.72,0,Z);v.addColorStop(0,'rgba(18,16,30,0)');v.addColorStop(1,'rgba(18,16,30,.62)');x.fillStyle=v;x.fillRect(0,0,Z,Z);url=c.toDataURL('image/png')}catch(e){url='';if(window.siegeCrewDebug)console.error(k,e)}
+ try{const D=DEF[kindOf(k)],M=fitM(D,L1),F=D.pf||{},span=(D.M.sw>30?70:62)*M.hs*(L1>=4?1.14:1),u=Z/span,c=mk(Z,Z),x=c.getContext('2d'),X=Z/2-(k==='thief'?-4:4)*u,Y=Z*.44-(M.hy)*u;
+  const base=D.bg||D.c,b=x.createRadialGradient(Z*.42,Z*.34,Z*.04,Z*.5,Z*.5,Z*.78);const bp=pop(base);b.addColorStop(0,mix(bp,'#ffe9b8',.42));b.addColorStop(.55,mix(bp,'#ffb35a',.1));b.addColorStop(1,mix(bp,'#1d1238',.55));x.fillStyle=b;x.fillRect(0,0,Z,Z);
+  const m=F.b||[100,110,185,20];x.save();finish(x,X-m[0]*u,Y-m[2]*u,Math.ceil((m[0]+m[1])*u),Math.ceil((m[2]+m[3])*u),m[0]*u,m[2]*u,u,true,()=>figure(D,L1,false,D.por?'por':'idle',.12,1));x.restore();x.setTransform(1,0,0,1,0,0);
+  const v=x.createLinearGradient(0,Z*.72,0,Z);v.addColorStop(0,'rgba(18,16,30,0)');v.addColorStop(1,'rgba(18,16,30,.34)');x.fillStyle=v;x.fillRect(0,0,Z,Z);url=c.toDataURL('image/png')}catch(e){url='';if(window.siegeCrewDebug)console.error(k,e)}
  finally{[g,OL,HD,UU]=keep}
  return PC[key]=url}
-const kit={TAU,sin,cos,mx,mn,ab,lp,cl,mix,dk,li,ink,rgba,K,S,R,E,B2,T,L,C,rope,chain,at,alpha,lit,glow,puff,dust,impact,bolt,rnd,ik,eye,brow,nose,cheek,ear,mouth,hand,boot,leg,arm,RUN,STAND,KO,mixP,stepF,ctx:()=>g,hd:()=>HD,NAVY,WARM};
-return {kit,add,draw,actor,portrait,render,warm,finish,mk,DEF,h:k=>DEF[kindOf(k)].M.H/100,col:k=>DEF[kindOf(k)].c,D:k=>DEF[kindOf(k)],get keys(){return Object.keys(DEF)},NF,stats:()=>({px,sets:SH.size,clear:()=>{SH.clear();LAST.clear();ANY.clear();px=0;for(const q in PC)delete PC[q]}})}})();
+const kit={TAU,sin,cos,mx,mn,ab,lp,cl,mix,dk,li,ink,rgba,K,S,R,E,B2,T,L,C,rope,chain,at,alpha,lit,glow,puff,dust,impact,bolt,rnd,ik,eye,brow,nose,cheek,ear,mouth,hand,boot,leg,arm,pop,deep,form,RUN,STAND,KO,mixP,stepF,ctx:()=>g,hd:()=>HD,NAVY,WARM};
+return {kit,add,draw,actor,portrait,render,warm,finish,mk,DEF,h:k=>DEF[kindOf(k)].M.H/100,sz:lv=>FIT[cl(lv|0||1,1,5)].z,col:k=>DEF[kindOf(k)].c,D:k=>DEF[kindOf(k)],get keys(){return Object.keys(DEF)},NF,stats:()=>({px,sets:SH.size,clear:()=>{SH.clear();LAST.clear();ANY.clear();px=0;for(const q in PC)delete PC[q]}})}})();
 // A polished portrait as a data URL ('' if it could not be drawn). k troop key, lv 1 to 5, S size in image px (256 is crisp at 128 px on a retina screen).
 function heroPortrait(k,lv,S){try{return HERO.portrait(k,lv||1,S||256)}catch(e){return ''}}
