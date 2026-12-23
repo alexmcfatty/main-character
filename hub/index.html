@@ -977,6 +977,9 @@ const gmKind=x=>{const s=String(x||'').toLowerCase().replace(/_/g,' '),k=stKind(
 const gmLabel=a=>stLabel({sport_type:gmKind(a.type)==='other'||gmKind(a.type)==='gym'?String(a.type||'workout').replace(/_/g,' ').replace(/^./,c=>c.toUpperCase()):gmKind(a.type),distance:a.dist,moving_time:a.dur});
 const gmAct=a=>({id:'g'+a.id,ext:'garmin:'+a.id,date:a.start.slice(0,10),t0:a.start,type:gmKind(a.type),min:Math.max(1,Math.round((+a.dur||0)/60)),km:+a.dist?Math.round(a.dist/10)/100:undefined,hr:+a.hr?Math.round(a.hr):undefined,src:'garmin',gps:!a.manual,lbl:gmLabel(a),name:a.name||'',...(a.back?{back:1}:{}),...(a.late?{late:1}:{})});
 // device sources: a Strava or Garmin activity carries its own label and, if recorded on a device, is the day's proof
+// what other people may see of a Strava or Garmin session: the kind only. Distance, time, pace, heart rate and its title stay private
+// (Strava's API agreement: a person's Strava data may only be shown to that person; our privacy page promises the same).
+const DEVK={gym:'Gym session',run:'Run',ride:'Ride',swim:'Swim',walk:'Walk',sport:'Sport session'},devPub=t=>DEVK[t]||DEVK[stKind(t)]||'Training session';
 const devSrc=a=>!!a&&(a.src==='strava'||a.src==='garmin'),SRCN={strava:'Strava',garmin:'Garmin'};
 // the same workout from Strava and Garmin: start within 3 minutes and a similar duration (within 5 min or 20%)
 const t0ms=s=>Date.parse(String(s||'').replace(' ','T').replace(/Z$/,'').slice(0,19));
@@ -1805,8 +1808,8 @@ function postOpts(){const quick=(have)=>{const mk=mealKey(),Q=S?quests(S.R,today
  if(!S)return quick(new Set());
  const d=today(),Q=quests(S.R,d,S.Gq,S.cfg),out=[],have=new Set(),lbl=new Set(),done=new Set(myProofs().map(p=>p.qk)),qt=new Set(Q.map(q=>q.t));
  const push=o=>{const l=o.label.toLowerCase();if(have.has(o.k)||lbl.has(l))return;have.add(o.k);lbl.add(l);out.push({...o,real:1})};
- vActs().filter(a=>a.date===d&&!a.late).forEach(a=>push({k:'a:'+a.id,z:'forge',label:devSrc(a)?a.lbl:actLabel(a),xp:devSrc(a)&&a.gps&&!a.back?0:100}));
- const tr=Q.find(q=>q.id==='train'&&(q.ok||q.logged));const L0=(S.R.logs||[]).find(l=>l.date===d);if(tr&&(L0||!out.length)){const L=L0;push({k:'q:train',z:'forge',label:L&&L.name?'Session: '+L.name:'Training session',xp:tr.xp})}
+ vActs().filter(a=>a.date===d&&!a.late).forEach(a=>push({k:'a:'+a.id,z:'forge',label:devSrc(a)?devPub(a.type):actLabel(a),xp:devSrc(a)&&a.gps&&!a.back?0:100}));
+ const tr=Q.find(q=>q.id==='train'&&(q.ok||q.logged));const L0=(S.R.logs||[]).find(l=>l.date===d);if(tr&&(L0||!out.length)){const L=L0;push({k:'q:train',z:'forge',label:L&&L.src==='strava'&&L.pid==='other'?devPub(L.kind):L&&L.name?'Session: '+L.name:'Training session',xp:tr.xp})}
  try{const f=get('hub.foodlog.v1'),en=f&&f.days&&f.days[d]&&Array.isArray(f.days[d].entries)?f.days[d].entries:[];if(en.length){const e=[...en].sort((a,b)=>(+b.t||0)-(+a.t||0))[0],mk=mealKey();push({k:mk||'x:meal',z:'lab',label:String(e.name||'Meal').slice(0,40)+(+e.p?` · ${Math.round(e.p)} g protein`:''),xp:mk?50:0})}}catch(e){}
  Q.filter(q=>(q.ok||q.logged)&&!q.setup&&!String(q.id).startsWith('su:')&&q.id!=='train').forEach(q=>push({k:'q:'+q.id,z:q.z,label:q.t,xp:q.xp}));
  const ev=(S.ev||[]).filter(e=>e&&e.xp>0&&e.label&&!PNOISE.test(e.label)&&!qt.has(e.label)&&!/^Bonus: /.test(e.label));
@@ -2819,7 +2822,7 @@ const stMeta=a=>{const m={src:'strava',sid:a.id,at:new Date().toISOString()},d=M
 const stAmt=a=>{const km=(+a.distance||0)/1000,mins=Math.round((+a.moving_time||0)/60);return km>=.1?String(Math.round(km*100)/100)+' km':mins?mins+' min':'done'};
 function stLogExtra(a,extra){const k=stKind(a.sport_type||a.type),kind=['gym','run','ride','swim','sport'].includes(k)?k:'other',t={gym:'Gym session',run:'Run',ride:'Ride',swim:'Swim',sport:'Sport'}[kind]||'Session';
  return tbWrite(tb=>{if((tb.logs||[]).some(l=>String(l.sid)===String(a.id)))return null;
-  const L={id:Date.now(),date:today(),pid:'other',week:0,day:0,name:String(a.name||t).slice(0,60),kind,notes:'Synced from Strava · '+stLabel(a),quick:1,...stMeta(a),ex:[{n:t,sets:[['',stAmt(a),1]]}],...(extra||{})};
+  const L={id:Date.now(),date:today(),pid:'other',week:0,day:0,name:t,kind,notes:'Synced from Strava · '+(a.name?String(a.name).slice(0,60)+' · ':'')+stLabel(a),quick:1,...stMeta(a),ex:[{n:t,sets:[['',stAmt(a),1]]}],...(extra||{})};
   tb.logs=[...(tb.logs||[]),L];return L})}
 // log today's planned session from Strava (moves the plan on). ex: the sets to record (default: the plan, with Strava's distance or time on cardio)
 function stLogPlan(a,T,ex){return tbWrite(tb=>{if((tb.logs||[]).some(l=>String(l.sid)===String(a.id)))return null;
@@ -2864,7 +2867,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(need){P.innerHTML=(P._h||'')+`<p>✓ ${esc(label||'Logged in the Forge.')}</p><div style="margin-top:14px;display:grid;gap:8px"><button class="btn wide" data-stc="photo">Post your photo to bank it</button><button class="btn g wide" data-stc="close">Later</button></div>`}
   else{$('strc').hidden=true;toast('<b>Logged in the Forge</b>'+esc(label||''),'forge');stNext()}};
  if(act==='close'){$('strc').hidden=true;stNext();return}
- if(act==='photo'){$('strc').hidden=true;const L=(get('tb.v2')||{}).logs||[],lg=L.filter(l=>String(l.sid)===String(a.id)).pop();openSnap({k:'q:train',z:'forge',label:(lg?stName(lg.name)+' · ':'')+(stStats(a)||stLabel(a)),xp:100});return}
+ if(act==='photo'){$('strc').hidden=true;const L=(get('tb.v2')||{}).logs||[],lg=L.filter(l=>String(l.sid)===String(a.id)).pop();openSnap({k:'q:train',z:'forge',label:lg&&lg.pid!=='other'?stName(lg.name):devPub(a.sport_type||a.type),xp:100});return}
  if(act==='replaced'){stReplaced(res.T,res.L);finish(`Plan moved on: ${res.pn} counted as replaced.`);return}
  if(act==='still'){finish(`${res.pn} is still on for today.`);return}
  if(act==='countit'){stLogPlan(a,res.T);finish(`Counted as ${res.pn}. Your plan moves on.`);return}
