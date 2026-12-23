@@ -429,6 +429,7 @@ footer{margin-top:24px;font-size:12px;color:var(--dim)}
 @keyframes sweep{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .rmset{margin-top:4px}.rmk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line,rgba(127,127,127,.18));cursor:pointer}.rmk input{margin-top:3px;width:18px;height:18px;accent-color:var(--forge)}.rmk span{display:flex;flex-direction:column}.rmk small{color:var(--soft,#888);font-size:12px}
+.pcta{margin-top:12px;border-color:rgba(214,181,109,.35)}.pcta p{margin:6px 0 10px}.pcta .row{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 <style>
 :root{padding-bottom:0}
@@ -797,6 +798,7 @@ footer{line-height:1.55}
 <div class="tiles" id="tiles"></div>
 <div id="extras"></div>
 <div id="siegecta"></div>
+<div id="pushcta"></div>
 <details class="more" id="fulllist"><summary><b>Full list</b> · every task and what it pays</summary><div id="quests"></div><div class="sweep" id="sweep"></div></details>
 </div>
 <div id="arcbox"></div><div id="whybox"></div>
@@ -1060,6 +1062,7 @@ const TUT=[
  ['#tabs a[href="#zones"]','Zones','Your tools','Training, food, discipline, money and mind. Set each one up properly for bonus XP.'],
  ['.sgcta','Siege','Your XP builds an empire','Credits come from your XP. Every directive you finish trains a raid crew.'],
  ['#tabs a[href="#wire"]','Social','Proof and mates','Post proof, follow your mates, join groups and call out the slackers.'],
+ ['.pcta','Notifications','Nudges that keep you honest','Turn them on for Strava syncs and reminders to log meals and workouts. You choose which ones.'],
  ['#badge','Level','Climb the ranks','Level up for new ranks, card metals and badges. Start with a few things and stack more once they stick: consistency beats going all out and burning out.']];
 let TI=-1;
 function tutShow(i){const el=$('tut')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'tut'}));
@@ -1268,7 +1271,7 @@ function render(silent){
  if(!DEMO){const t=today(),sq=quests(S.R,t,G.q,G),zx={};ZK.forEach(z=>zx[z]=Math.round((S.zr&&S.zr[z])||0));const dz={};S.ev.filter(e=>e.date===t).forEach(e=>{if(e.z)dz[e.z]=(dz[e.z]||0)+e.xp});const nq=sq.find(q=>!q.ok&&!q.setup&&!q.extra)||sq.find(q=>!q.ok&&!q.setup),zd={};sq.forEach(q=>{if(q.ok&&!q.extra&&!q.setup)zd[q.z]=1});const yday=addD(t,-1),yq=quests(S.R,yday,G.q,G),sn={date:t,done:sq.filter(q=>q.ok).length,total:sq.length,cd:sq.filter(q=>q.ok&&!q.extra&&!q.setup).length,ct:sq.filter(q=>!q.extra&&!q.setup).length,zd,yd:{date:yday,cd:yq.filter(q=>q.ok&&!q.extra&&!q.setup).length,ct:yq.filter(q=>!q.extra&&!q.setup).length},mode:modeAt(t),next:nq?String(nq.t).replace(/\. .*$/,'').slice(0,40):'',tot:S.tot,streak:S.streak,lv:L,zx,dz,dayXP:S.dayXP[t]||0};if(JSON.stringify(sn)!==JSON.stringify(get('hub.today.v1')))put('hub.today.v1',sn)}
  checkSnaps();
  if(ZK.includes(document.documentElement.dataset.zone)){pushMe();return}
- same($('siegecta'),DEMO?'':siegeBtn());
+ same($('siegecta'),DEMO?'':siegeBtn());renderPushCta();
  $('biglv').textContent=L;$('rank').textContent=rankOf(L);$('ringarc').setAttribute('stroke-dashoffset',358.1*(1-pct));
  const nr=nextRank(L);$('nextlv').textContent=`${(need-into).toLocaleString()} XP to level ${L+1}`+(nr?` · ${nr[1]} at level ${nr[0]}`:'');
  $('totxp').textContent=`${S.tot.toLocaleString()} XP total · ${S.perfect} clean sweep${S.perfect===1?'':'s'}`;
@@ -2884,15 +2887,23 @@ async function pushOn(){if(PUSHBUSY)return;PUSHBUSY=1;PUSHERR='';renderPush();
  try{const perm=await Notification.requestPermission();if(perm!=='granted')throw new Error(perm==='denied'?'Notifications are blocked. Allow them for Stay Delusional in your phone settings.':'Not allowed this time.');
   const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(pushKey())});
   const j=sub.toJSON(),{error}=await window.MC_SB.from('push_subs').upsert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,120)},{onConflict:'endpoint'});if(error)throw new Error('Could not save: '+error.message);
-  try{await hookCall('setup')}catch(e){}try{await hookCall('test')}catch(e){}PUSHON=true;toast('<b>Notifications on</b>a test one is on its way','forge')}
+  try{await hookCall('setup')}catch(e){}try{await hookCall('test')}catch(e){}PUSHON=true;if(G.pushOffUser){delete G.pushOffUser;saveG()}toast('<b>Notifications on</b>a test one is on its way','forge')}
  catch(e){PUSHERR=e.message||'Something went wrong';PUSHON=false}PUSHBUSY=0;renderPush()}
-async function pushOff(){try{const r=await navigator.serviceWorker.getRegistration(),s=r&&await r.pushManager.getSubscription();if(s){await window.MC_SB.from('push_subs').delete().eq('endpoint',s.endpoint);await s.unsubscribe()}}catch(e){}PUSHON=false;renderPush()}
+async function pushOff(){try{const r=await navigator.serviceWorker.getRegistration(),s=r&&await r.pushManager.getSubscription();if(s){await window.MC_SB.from('push_subs').delete().eq('endpoint',s.endpoint);await s.unsubscribe()}}catch(e){}PUSHON=false;G.pushOffUser=1;saveG();renderPush()}
 function pushHTML(){if(!pushKey()||DEMO)return '';
  const head='<b style="color:var(--ink)">Notifications</b>';
  if(pushIOS())return `<div class="tg"><div>${head}<span>On iPhone, add Stay Delusional to your Home Screen first (Share → Add to Home Screen), then open it from there to turn these on.</span></div></div>`;
  if(!pushOK())return `<div class="tg"><div>${head}<span>This browser can't show notifications.</span></div></div>`;
  return `<div class="tg"><div>${head}<span>Strava syncs, today's session, log-your-workout and meal nudges, and evening check-ins. You choose which.${PUSHERR?` <span class="err">${esc(PUSHERR)}</span>`:''}</span></div>${PUSHON?'<button class="btn g s" data-push="off">Turn off</button>':`<button class="btn g s" data-push="on"${PUSHBUSY?' disabled':''}>${PUSHBUSY?'Turning on…':'Turn on'}</button>`}</div>${PUSHON?rmHTML():''}`}
-function renderPush(){const p=$('pushset');if(p)p.innerHTML=pushHTML();rmQueue()}
+function renderPush(){const p=$('pushset');if(p)p.innerHTML=pushHTML();renderPushCta();rmQueue()}
+/* Today card: ask once, again after a week, then never. Never for someone who turned them off, or blocked them. */
+function pushCtaOK(){if(DEMO||!G.onb||!pushKey()||G.pushOffUser||PUSHON!==false&&!pushIOS())return false;if(!pushIOS()&&(!pushOK()||Notification.permission==='denied'))return false;
+ const a=G.pushAsk||{};return(a.n||0)<2&&(!a.at||Date.now()-a.at>7*864e5)}
+function pushCtaHTML(){if(!pushCtaOK())return '';const nn='<button class="btn g s" data-pcta="no">Not now</button>';
+ if(pushIOS())return `<div class="card pcta"><b>Get your nudges</b><p class="small muted">On iPhone, notifications only work from the Home Screen app. Tap Share, then <b>Add to Home Screen</b>, and open it from there.</p><div class="row">${nn}</div></div>`;
+ return `<div class="card pcta"><b>Turn on notifications</b><p class="small muted">Know when a Strava run syncs, get a nudge to log meals and workouts, and a heads-up before your streak breaks. You pick which, and they stay quiet overnight.</p><div class="row"><button class="btn s" data-pcta="on"${PUSHBUSY?' disabled':''}>${PUSHBUSY?'Turning on…':'Turn on'}</button>${nn}</div></div>`}
+function renderPushCta(){const el=$('pushcta');if(el)same(el,pushCtaHTML())}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pcta]');if(!b)return;if(b.dataset.pcta==='on')pushOn();else{const a=G.pushAsk||{};G.pushAsk={n:(a.n||0)+1,at:Date.now()};saveG();renderPushCta()}});
 /* ---------- reminders: the app tells the server just enough to nudge at the right time (supabase/reminders.sql) ---------- */
 const RMK=[['strava','Strava synced','straight away'],['plan','Today\'s session','morning heads-up'],['train','Log your workout','2 hours after your session time'],['meals','Meals','breakfast 10am, lunch 1:30pm, dinner 7:45pm if empty'],['dojo','Dojo standards','8pm'],['vault','Spending','8:30pm'],['sanctum','Sanctum','9pm'],['streak','Streak on the line','9:15pm'],['weekly','Weekly recap','Sunday 6pm']];
 const rmPrefs=()=>Object.assign({},G.push||{});
