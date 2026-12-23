@@ -1,4 +1,4 @@
-// Main character: Strava connection (Supabase Edge Function "strava").
+// Stay Delusional: Strava connection (Supabase Edge Function "strava").
 // Paste this whole file into Supabase → Edge Functions → strava, then Deploy. Keep "Verify JWT" on.
 //
 // Secrets it needs (Edge Functions → Secrets): STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET.
@@ -26,7 +26,7 @@ const MAX_BACK_DAYS = 90;     // never look further back than this
 const PER_PAGE = 100;
 const MAX_PAGES = 5;          // up to 500 activities per call, well inside Strava's rate limits
 
-const ALLOWED_ORIGINS = ['https://alexmcfatty.github.io'];
+const ALLOWED_ORIGINS = ['https://staydelusional.app', 'https://www.staydelusional.app', 'https://alexmcfatty.github.io'];
 const LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 
 const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });

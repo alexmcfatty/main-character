@@ -460,6 +460,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:34px;background-ima
 .mbsave input{min-height:46px}
 .mbok{font-size:14px;margin:0 0 10px}.mbok b{color:var(--gold)}
 .mbname{margin-bottom:10px}
+.mgd p{margin:0}.mgd .mgn{margin-top:8px}.mgd .mgn label{display:block;font-weight:600;margin-bottom:6px}.mgd .row2{display:flex;gap:8px}.mgd .row2 input{flex:1;min-width:0}
 /* my meals */
 .mml{list-style:none;margin:10px 0 0;padding:0;background:var(--pan);border:1px solid var(--hair);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
 .mml li{display:flex;align-items:center;gap:8px;padding:11px 10px 11px 14px}.mml li+li{border-top:1px solid var(--hair)}
@@ -2655,7 +2656,7 @@ function mbBar(){
 }
 function renderMB(){
   const d=TS.draft;if(!d||!$('mbHd'))return;const n=d.items.length;
-  $('mbHd').innerHTML=`<div class="mbh"><button type="button" class="back" id="mbBack">‹ Back</button><h3>${d.et?'Edit logged meal':d.id?'Edit saved meal':'Build a meal'}</h3>${n||d.id||d.et?`<button type="button" class="lnk" id="mbClear">${d.id?'Delete':'Clear'}</button>`:''}</div>${d.id?`<div class="mbname"><label for="mbNm">Name</label><input id="mbNm" maxlength="60" value="${esc(d.n||'')}"></div>`:''}`;
+  $('mbHd').innerHTML=`<div class="mbh"><button type="button" class="back" id="mbBack">‹ Back</button><h3>${d.et?'Edit logged meal':d.id?'Edit saved meal':'Build a meal'}</h3>${n||d.id||d.et?`<button type="button" class="lnk" id="mbClear">${d.id?'Delete':'Clear'}</button>`:''}</div>${n||d.id||d.et?`<div class="mbname"><label for="mbNm">Name${d.id?'':' <small class="muted">(optional)</small>'}</label><input id="mbNm" type="text" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" data-1p-ignore data-lpignore="true" enterkeyhint="done" placeholder="${esc(autoName(d.items))}" value="${esc(d.n||'')}"></div>`:''}`;
   $('mbList').innerHTML=n?`<ul class="mbl">${d.items.map((it,i)=>{const T=tidy(it.food.n,it.food.key),{us,u}=mbUnits(it),v=calc(it.food,it.g);
     return`<li><div class="mbi1"><span class="t">${esc(T.t)}${T.d?` <em>${esc(T.d)}</em>`:''}${it.food.b?` <em>· ${esc(it.food.b)}</em>`:''}</span><button type="button" class="ex" data-mbx="${i}" aria-label="Remove ${esc(T.t)}">&times;</button></div>
     <div class="mbi2"><span class="step"><button type="button" data-mbm="${i}" aria-label="Less ${esc(T.t)}">−</button><input data-mbq="${i}" inputmode="decimal" autocomplete="off" value="${r1(it.q)}" aria-label="Amount of ${esc(T.t)}"><button type="button" data-mbp="${i}" aria-label="More ${esc(T.t)}">+</button></span>${us.length>1?`<select data-mbu="${i}" aria-label="Unit for ${esc(T.t)}">${us.map((x,j)=>`<option value="${j}"${x===u?' selected':''}>${esc(x.l==='g'?'grams':x.l.replace(/^1 /,'')+(/\d\s?g\)/.test(x.l)?'':` (${r1(x.g)} g)`))}</option>`).join('')}</select>`:'<span class="muted small">grams</span>'}<span class="kc" data-mbk="${i}"><b>${fmt(v.kcal)}</b> kcal · ${Math.round(v.p)} g P</span></div></li>`}).join('')}</ul>`
@@ -2704,8 +2705,8 @@ function foodPic(){try{const g=JSON.parse(localStorage.getItem('hub.game.v1')||'
 let SNAPP=[];
 function snapPend(ml){SNAPP=[...SNAPP.filter(x=>x!==ml),ml];if($('logger').hidden)setTimeout(snapFlush,0)}
 function snapFlush(){if(!SNAPP.length)return;const ml=SNAPP[SNAPP.length-1];SNAPP=[];snapAsk(ml)}
-function snapAsk(ml){try{if(!inHub()||foodPic())return;const k='lab.snapask',d=todayK();let o=JSON.parse(localStorage.getItem(k)||'{}');if(!isObj(o)||o.d!==d||!isObj(o.n))o={d,n:{}};
- const c=+o.n[ml]||0;if(c>=3)return;o.n[ml]=c+1;localStorage.setItem(k,JSON.stringify(o));/* Later only snoozes: the next food logged to this meal asks again */
+function snapAsk(ml,force){try{if(!inHub()||foodPic())return;const k='lab.snapask',d=todayK();let o=JSON.parse(localStorage.getItem(k)||'{}');if(!isObj(o)||o.d!==d||!isObj(o.n))o={d,n:{}};
+ const c=+o.n[ml]||0;if(c>=3&&!force)return;o.n[ml]=c+1;localStorage.setItem(k,JSON.stringify(o));/* Later only snoozes: the next food logged to this meal asks again */
  setTimeout(()=>{if(foodPic())return;let b=$('snapAsk');if(!b){b=document.createElement('div');b.id='snapAsk';document.body.appendChild(b)}
  b.innerHTML=`<span>${esc(ML[ml]==='Snacks'?'Snack':ML[ml])} logged. Snap your plate to earn the food XP.</span><button type="button" class="btn" data-snapgo>Snap it</button><button type="button" class="lnk" data-snapno>Later</button>`;b.hidden=false},700)}catch(e){}}
 document.addEventListener('click',e=>{const b=$('snapAsk');if(e.target.closest('[data-snapgo],[data-snapslot]')){if(b)b.hidden=true;try{window.parent.postMessage({mc:'snapfood'},location.origin)}catch(x){}}else if(b&&e.target.closest('[data-snapno]'))b.hidden=true});
@@ -2727,12 +2728,18 @@ function mergeEntries(k,ts){
 function unmerge(){if(!MERGED)return;const {k,t,orig}=MERGED,d=LOG.days[k];if(d){d.entries=d.entries.filter(e=>e.t!==t);for(const e of orig)if(!d.entries.some(y=>y.t===e.t))d.entries.push(e);d.entries.sort((a,b)=>a.t-b.t);saveLog()}MERGED=null;renderTrack();toast('Back to separate foods')}
 function saveMerged(){if(!MERGED)return;const e=entryAt(MERGED.k,MERGED.t);if(!e||!e.items)return;const id=Date.now().toString(36);
   TS.recipes=[...TS.recipes,{id,n:e.name.slice(0,60),sv:1,items:e.items.map((i,n)=>itemFood(i,n))}];saveTS();try{renderRecipes()}catch(x){}MERGED.saved=1;renderTrack();toast('Saved to my meals')}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-mkmeal],[data-msel],[data-mergesel],[data-msave],[data-mundo]');if(!t||!t.closest('#ents'))return;
+function mgSnap(){if(!MERGED||MERGED.snap)return;MERGED.snap=1;if(MERGED.k!==todayK())return;const e=entryAt(MERGED.k,MERGED.t);if(e)snapAsk(e.ml??mlOf(nowMin()),1)}
+function mgFocus(){if(!MERGED)return;if(MERGED.orig.length<3){mgSnap();return}setTimeout(()=>{const i=$('mgN');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});i.focus({preventScroll:true})}},60)}
+function nameMerged(){if(!MERGED)return;const i=$('mgN'),v=(i&&i.value||'').trim().slice(0,60),e=entryAt(MERGED.k,MERGED.t);if(!e)return;if(v){e.name=v;saveLog()}MERGED.named=1;renderTrack();if(v)toast(`Named it ${shortN(v)}`);mgSnap()}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mgN'){e.preventDefault();nameMerged()}});
+document.addEventListener('focusout',e=>{if(e.target.id==='mgN')setTimeout(()=>{const a=document.activeElement;if(!a||!a.closest||!a.closest('.mgn'))mgSnap()},250)});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-mkmeal],[data-msel],[data-mergesel],[data-msave],[data-mundo],[data-mname]');if(!t||!t.closest('#ents'))return;
   const k=viewK(),D=LOG.days[k];if(!D)return;
-  if(t.dataset.mkmeal!=null){const i=+t.dataset.mkmeal,g=D.entries.filter(x=>(x.ml??mlOf(new Date(x.t).getHours()*60))===i&&mergeable(x));const x=mergeEntries(k,g.map(y=>y.t));if(x)toast(`Made it one meal: ${shortN(x.name)}`,unmerge)}
+  if(t.dataset.mkmeal!=null){const i=+t.dataset.mkmeal,g=D.entries.filter(x=>(x.ml??mlOf(new Date(x.t).getHours()*60))===i&&mergeable(x));const x=mergeEntries(k,g.map(y=>y.t));if(x){toast(`Made it one meal: ${shortN(x.name)}`,unmerge);mgFocus()}}
   else if(t.dataset.msel!=null){const v=+t.dataset.msel;MSEL.has(v)?MSEL.delete(v):MSEL.add(v);renderTrack();const b=document.querySelector(`[data-msel="${v}"]`);if(b)b.focus({preventScroll:true})}
-  else if(t.dataset.mergesel!=null){const x=mergeEntries(k,[...MSEL]);if(x)toast(`Made it one meal: ${shortN(x.name)}`,unmerge)}
+  else if(t.dataset.mergesel!=null){const x=mergeEntries(k,[...MSEL]);if(x){toast(`Made it one meal: ${shortN(x.name)}`,unmerge);mgFocus()}}
   else if(t.dataset.msave!=null)saveMerged();
+  else if(t.dataset.mname!=null)nameMerged();
   else if(t.dataset.mundo!=null)unmerge();
 });
 document.addEventListener('click',e=>{const t=e.target.closest('[data-slot]');if(!t||!t.closest('#lgSlot'))return;LSLOT=+t.dataset.slot;drawSlot()});
@@ -3024,7 +3031,7 @@ function renderTrack(){
   const hub=inHub()&&k===todayK(),pic=hub&&foodPic();if(hub)PICLAST=pic;
   $('ents').innerHTML=groups.map((g,i)=>{const kc=g.reduce((s,e)=>s+e.kcal,0),pr=g.reduce((s,e)=>s+e.p,0),mg=g.filter(mergeable).length,mm=MERGED&&MERGED.k===k&&g.some(e=>e.t===MERGED.t);
     const foot=[!EDM&&mg>=2?`<button type="button" class="btn ghost sm" data-mkmeal="${i}">Make it a meal</button>`:'',hub&&!pic&&g.length?`<button type="button" class="btn ghost sm snapb" data-snapslot="${i}">${CAMI} Snap this meal</button>`:''].filter(Boolean).join('');
-    return`<section class="mcard${g.length?'':' empty'}" aria-label="${ML[i]}"><div class="mch"><h3>${ML[i]}</h3>${g.length?`<span class="tot"><b>${fmt(kc)}</b> kcal · ${Math.round(pr)} g P</span>`:''}${hub&&pic&&g.length?'<span class="snapok" title="Food photo in today">✓ Photo</span>':''}<button type="button" class="add" data-addml="${i}" aria-label="Log food to ${ML[i].toLowerCase()}">${PLUS}</button></div>${g.length?`<ul class="erows">${g.map(entRow).join('')}</ul>`:''}${mm?`<p class="mgd">Now one meal.${MERGED.saved?'':' <button type="button" class="lnk" data-msave>Save to my meals</button>'} <button type="button" class="lnk" data-mundo>Undo</button></p>`:''}${foot?`<div class="mcf">${foot}</div>`:''}</section>`}).join('')
+    return`<section class="mcard${g.length?'':' empty'}" aria-label="${ML[i]}"><div class="mch"><h3>${ML[i]}</h3>${g.length?`<span class="tot"><b>${fmt(kc)}</b> kcal · ${Math.round(pr)} g P</span>`:''}${hub&&pic&&g.length?'<span class="snapok" title="Food photo in today">✓ Photo</span>':''}<button type="button" class="add" data-addml="${i}" aria-label="Log food to ${ML[i].toLowerCase()}">${PLUS}</button></div>${g.length?`<ul class="erows">${g.map(entRow).join('')}</ul>`:''}${mm?`<div class="mgd"><p>Now one meal.${MERGED.saved?'':' <button type="button" class="lnk" data-msave>Save to my meals</button>'} <button type="button" class="lnk" data-mundo>Undo</button></p>${MERGED.named?'':`<div class="mgn"><label for="mgN">${MERGED.orig.length>=3?'Name this meal?':'Name it (optional)'}</label><div class="row2"><input id="mgN" type="text" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" data-1p-ignore data-lpignore="true" enterkeyhint="done" placeholder="${esc((entryAt(MERGED.k,MERGED.t)||{}).name||'')}"><button type="button" class="btn sm" data-mname>Save name</button></div></div>`}</div>`:''}${foot?`<div class="mcf">${foot}</div>`:''}</section>`}).join('')
     +(EDM&&MSEL.size?`<div class="mselbar"><span>${MSEL.size} selected</span><button type="button" class="btn sm" data-mergesel${MSEL.size<2?' disabled':''}>Merge into one meal</button></div>`:'')
     +(D.entries.length?`<p class="swhint">${EDM?'Tap − to delete. Tick two or more foods to merge them into one meal.':'Tap a food to change or delete it. Swipe left, or press and hold, to delete.'}</p>`:'');
   $('ents').classList.toggle('editing',EDM&&!!D.entries.length);
@@ -3155,7 +3162,7 @@ function initTrack(){
   $('mb').addEventListener('focusin',e=>{if(e.target.id==='mbQ')startDB()});
   $('mb').addEventListener('change',e=>{const i=e.target.dataset.mbu;if(i==null||!TS.draft)return;const it=TS.draft.items[+i],{us,u:old}=mbUnits(it),nu=us[+e.target.value];if(!nu)return;
     it.q=nu.l==='g'?Math.round(it.q*old.g):old.l==='g'?1:it.q;it.ul=nu.l;it.g=r1(Math.min(it.q*nu.g,5000));saveTS();MBSAVE=0;renderMB()});
-  $('mb').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='mbQ'){e.preventDefault();e.target.blur()}else if(e.target.id==='mbN'){e.preventDefault();$('mbSaveGo').click()}else if(e.target.dataset.mbq!=null){e.preventDefault();e.target.blur()}});
+  $('mb').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='mbQ'){e.preventDefault();e.target.blur()}else if(e.target.id==='mbN'){e.preventDefault();$('mbSaveGo').click()}else if(e.target.id==='mbNm'){e.preventDefault();e.target.blur()}else if(e.target.dataset.mbq!=null){e.preventDefault();e.target.blur()}});
   $('mb').addEventListener('click',e=>{
     const t=e.target.closest('button');if(!t)return;const d=TS.draft;
     if(t.dataset.mbr!=null){mbAdd(MBRES[+t.dataset.mbr]);return}
@@ -3168,7 +3175,7 @@ function initTrack(){
     else if(t.id==='mbClear'){
       if(d.id){const old=TS.recipes.find(r=>r.id===d.id);TS.recipes=TS.recipes.filter(r=>r.id!==d.id);TS.draft=null;saveTS();closeMB();setLTab('recipes');if(old)toast(`Deleted ${old.n}`,()=>{TS.recipes.push(old);saveTS();renderRecipes()})}
       else{const old=d;TS.draft={n:'',items:[]};saveTS();MBSAVE=0;renderMB();toast('Meal cleared',()=>{TS.draft=old;saveTS();if(MB)renderMB()})}}
-    else if(t.id==='mbSave'){if(!d.items.length)return;if(d.id){t.id='mbSaveGo';MBSAVE=1}else{MBSAVE=1;mbBar();const n=$('mbN');if(n)n.focus();return}}
+    else if(t.id==='mbSave'){if(!d.items.length)return;if(d.id){t.id='mbSaveGo';MBSAVE=1}else{MBSAVE=1;mbBar();const n=$('mbN');if(n){if(!n.value&&d.n)n.value=d.n;n.focus()}return}}
     if(t.id==='mbSaveX'){MBSAVE=0;mbBar()}
     else if(t.id==='mbSaveGo'){const n=((d.id?($('mbNm')||{}).value:($('mbN')||{}).value)||'').trim()||(d.id&&d.n)||autoName(d.items),id=d.id||Date.now().toString(36);
       TS.recipes=[...TS.recipes.filter(r=>r.id!==id),{id,n:n.slice(0,60),sv:1,items:JSON.parse(JSON.stringify(d.items))}];d.id=id;d.n=n.slice(0,60);saveTS();renderRecipes();MBSAVE=2;renderMB()}

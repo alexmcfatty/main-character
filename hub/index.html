@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Main character</title>
+<title>Stay Delusional</title>
 <meta name="claude:search" content="A self-improvement command centre that joins up to four tools you can switch on or off: training (the Forge), nutrition (the Lab), daily standards (the Dojo) and money (the Vault). Logging earns XP toward a level and rank, with daily directives you can customise, a streak chain with shields, a weekly target, commendations, a rivals board for invited friends, and prompts for bringing your own plan in from Claude. Matte black and graphite with brass detail, like a private operations dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -428,6 +428,7 @@ footer{margin-top:24px;font-size:12px;color:var(--dim)}
 @keyframes rise{from{transform:translateY(20px);opacity:0}}
 @keyframes sweep{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rmset{margin-top:4px}.rmk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line,rgba(127,127,127,.18));cursor:pointer}.rmk input{margin-top:3px;width:18px;height:18px;accent-color:var(--forge)}.rmk span{display:flex;flex-direction:column}.rmk small{color:var(--soft,#888);font-size:12px}
 </style>
 <style>
 :root{padding-bottom:0}
@@ -1254,7 +1255,7 @@ function celebrate(n,z,pS){xpFloat(n,z,CELAT);CELAT=null;
 function render(silent){
  setupCheck();setTimeout(tutMaybe,0);
  const pS=S?{st:S.streak,lv:S.lv,day:S.dayState&&S.dayState[today()]}:null;
- planWatch();S=compute();const L=S.lv,into=S.tot-cum(L),need=cum(L+1)-cum(L),pct=into/need;
+ planWatch();S=compute();rmQueue();const L=S.lv,into=S.tot-cum(L),need=cum(L+1)-cum(L),pct=into/need;
  $('badge').textContent=L;$('rankline').textContent=`Level ${L} · ${rankOf(L)}`;$('xpline').textContent=`${into.toLocaleString()} / ${need.toLocaleString()} XP`;
  $('xpbar').innerHTML=[...ZK,'hq'].map(z=>{const share=S.tot?(S.zr[z]||0)/S.tot:0;return `<i style="width:${pct*share*100}%;background:var(--${z})"></i>`}).join('');
  $('streak').textContent=S.streak;$('todayxp').textContent=(S.dayXP[today()]||0).toLocaleString();
@@ -1342,7 +1343,7 @@ function renderBody(){
  <div id="bform">${bodyForm()}</div>
  <p class="small muted" style="margin:10px 0 0">A workout on a day you didn't log in the Forge counts as your training (+50 more if it's 30 minutes or longer). Live GPS tracking and automatic watch sync need the app on its own website; until then, export from your watch or use the Claude option, which reads screenshots from any brand.</p>`;
 }
-const VPROMPT=`I track my training and sleep in an app called Main character. I'll give you screenshots or exports from my watch or fitness app (Apple Health, Garmin, Whoop, Oura, Strava, Fitbit, Samsung, Coros, anything).
+const VPROMPT=`I track my training and sleep in an app called Stay Delusional. I'll give you screenshots or exports from my watch or fitness app (Apple Health, Garmin, Whoop, Oura, Strava, Fitbit, Samsung, Coros, anything).
 
 Read them and reply with ONE JSON object only, no commentary, in exactly this shape:
 {"app":"vitals","v":1,"activities":[{"date":"2026-12-17","type":"run","minutes":42,"km":8.1,"avg_hr":151}],"sleep":[{"date":"2026-12-17","hours":7.4,"score":82,"readiness":71}]}
@@ -1489,7 +1490,7 @@ function renderLabs(){const el=$('labs');if(!el)return;el.innerHTML=LABS.filter(
 function weekReport(w){
  const end=addD(w,6),x=S.wkXP[w]||0,T=S.tgtFor(w),won=x>=T,zw={};ZK.forEach(z=>zw[z]=0);S.ev.forEach(e=>{if(wkStart(e.date)===w&&zw[e.z]!=null)zw[e.z]+=e.xp});
  const best=ZON().sort((a,b)=>zw[b]-zw[a])[0],days=[...Array(7)].map((_,i)=>addD(w,i)).filter(d=>S.dayState[d]==='g').length,stake=(G.stakes||{})[w],deb=(G.deb||{})[w];
- return{x,T,won,best,days,stake,deb,text:`Main character, week of ${pd(w).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}${G.tag?' ('+G.tag+')':''}
+ return{x,T,won,best,days,stake,deb,text:`Stay Delusional, week of ${pd(w).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}${G.tag?' ('+G.tag+')':''}
 ${x.toLocaleString()} XP against a target of ${T.toLocaleString()}: ${won?'target down':'missed it'}.
 ${days} of 7 days counted. Streak now ${S.streak}. Best zone: ${best?Z[best].n:'none'}.${stake?`
 Stake: ${stake}${won?' (safe)':' (I owe it)'}`:''}${deb&&deb.r?`
@@ -1549,7 +1550,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 // ---------- story images: weekly recap and arc reveal, drawn on a 1080×1920 canvas ----------
 async function storyCanvas(draw){try{await Promise.all(['600 98px "Archivo"','500 40px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
  const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d'),g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#14161b');g.addColorStop(1,'#0a0b0d');x.fillStyle=g;x.fillRect(0,0,1080,1920);
- x.fillStyle='#d6b56d';x.fillRect(80,120,8,64);x.font='600 36px "Archivo",sans-serif';x.fillText('MAIN CHARACTER',112,170);await draw(x);
+ x.fillStyle='#d6b56d';x.fillRect(80,120,8,64);x.font='600 36px "Archivo",sans-serif';x.fillText('STAY DELUSIONAL',112,170);await draw(x);
  x.fillStyle='#5f656e';x.font='500 30px Inter,sans-serif';x.fillText(G.tag?'@'+G.tag:'',80,1840);return cv}
 const T_=(x,t,px,y,c,w,f)=>{x.fillStyle=c||'#e8e6e1';x.font=(f||'600')+' '+Math.round(px*.82)+'px "Archivo",sans-serif';x.fillText(t,80,y,w||920)};
 const I_=(x,t,px,y,c)=>{x.fillStyle=c||'#8b919a';x.font='500 '+px+'px Inter,sans-serif';x.fillText(t,80,y,920)};
@@ -1584,7 +1585,7 @@ async function openShare(title,make,opts){SHARE={title,img:'',...(opts||{})};$('
 async function storyShare(d,name){const b=dataToBlob(d),f=new File([b],name,{type:'image/jpeg'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}savePhoto(d)}
 $('share').addEventListener('click',async e=>{if(e.target===$('share')){$('share').hidden=true;return}const b=e.target.closest('button');if(!b||!SHARE)return;
  if(b.hasAttribute('data-close')){$('share').hidden=true;return}
- if(b.dataset.sh==='share')storyShare(SHARE.img,'main-character-'+today()+'.jpg');
+ if(b.dataset.sh==='share')storyShare(SHARE.img,'stay-delusional-'+today()+'.jpg');
  if(b.dataset.sh==='save')savePhoto(SHARE.img);
  if(b.dataset.sh==='post'){if(DEMO)return;b.disabled=true;b.textContent='Posting…';b.classList.add('busy');const r=await fromSrc(SHARE.img);await makePost({k:'other',z:'hq',label:SHARE.title,xp:0,cap:SHARE.cap||'',vis:G.vis,img:r.img,th:r.th});$('share').hidden=true}
  if(b.dataset.sh==='after'){const r=await takePhoto();if(!r)return;SHARE.after=r.img;SHARE.img='';drawShare();SHARE.img=await revealImage(SHARE.arc,r.img);SHARE.extra='';drawShare()}
@@ -1686,7 +1687,7 @@ function takePhoto(){return new Promise(async res=>{
  try{await camStart()}catch(e){camClose();fallback()}})}
 async function fromSrc(src,revoke){const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});const out=k=>{const m=Math.min(1,k/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*m);cv.height=Math.round(im.height*m);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',k>500?.72:.6)};const r={img:out(900),th:out(360)};if(revoke)URL.revokeObjectURL(src);return r}
 // saving is the person's choice: a share sheet on phones (Save Image goes to the camera roll), a download elsewhere
-async function savePhoto(d){const b=dataToBlob(d),f=new File([b],'main-character-'+today()+'.jpg',{type:'image/jpeg'});
+async function savePhoto(d){const b=dataToBlob(d),f=new File([b],'stay-delusional-'+today()+'.jpg',{type:'image/jpeg'});
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{const dl=window.claude&&await window.claude.use('downloads');if(dl){await dl.save({filename:f.name,data:b});return}}catch(e){}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}catch(e){toast('<b>Could not save</b>','hq')}}
@@ -2224,7 +2225,7 @@ const ibp=(id,html)=>`<div class="infop" id="ibp-${id}"${IBO.has(id)?'':' hidden
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ib]');if(!b)return;e.stopPropagation();const id=b.dataset.ib,o=!IBO.has(id);o?IBO.add(id):IBO.delete(id);document.querySelectorAll(`[data-ib="${id}"]`).forEach(x=>x.setAttribute('aria-expanded',o));const pnl=document.getElementById('ibp-'+id);if(pnl)pnl.hidden=!o},true);
 function bdg(p){p=p||{};const tr=p.sb&&p.sb.tr||0;return `<span class="bdgs">${rankBadge(p.lv||1)}${tr>=LEAGUES[1][0]?trophy(tr):''}</span>`}
 function renderCard(){const el=$('mcard');if(!el)return;const L=S.lv,i=RANKS.filter(r=>L>=r[0]).length-1,m=METAL[i],nx=RANKS[i+1],tg=DEMO?'Your name':G.tag||'Your name',bn=DEMO||!G.born||G.born<'2020'?'':pd(G.born).toLocaleDateString('en-AU',{month:'short',year:'numeric'});
- same(el,`<div class="mc" style="--cm:${m[1]};--ci:${m[2]}"><div class="r1"><b>Main character</b><b>${m[0]}</b></div><div class="lv2">${L}<small>${rankOf(L)}</small></div>${(sb=>sb&&sb.tr>=0?`<div class="mcl">${trophy(sb.tr,1)}</div>`:'')(DEMO?null:sgSnap())}<div class="r3"><span class="mcid">${avr(tg,L,'','',DEMO?'':'me')}<span class="nm">${esc(tg)}</span></span>${bn?`<small>Member since<br>${bn}</small>`:''}</div></div><div class="mcs" aria-hidden="true">${METAL.map((x,k)=>`<i class="${k<=i?'h':''}" style="background:${x[1]}"></i>`).join('')}</div><p class="mcn">${nx?`${METAL[i+1][0]} card at level ${nx[0]}. ${(cum(nx[0])-S.tot).toLocaleString()} XP to go.`:'The top card. There is nothing above this.'}</p>${DEMO?'':avSetHTML()}`)}
+ same(el,`<div class="mc" style="--cm:${m[1]};--ci:${m[2]}"><div class="r1"><b>Stay Delusional</b><b>${m[0]}</b></div><div class="lv2">${L}<small>${rankOf(L)}</small></div>${(sb=>sb&&sb.tr>=0?`<div class="mcl">${trophy(sb.tr,1)}</div>`:'')(DEMO?null:sgSnap())}<div class="r3"><span class="mcid">${avr(tg,L,'','',DEMO?'':'me')}<span class="nm">${esc(tg)}</span></span>${bn?`<small>Member since<br>${bn}</small>`:''}</div></div><div class="mcs" aria-hidden="true">${METAL.map((x,k)=>`<i class="${k<=i?'h':''}" style="background:${x[1]}"></i>`).join('')}</div><p class="mcn">${nx?`${METAL[i+1][0]} card at level ${nx[0]}. ${(cum(nx[0])-S.tot).toLocaleString()} XP to go.`:'The top card. There is nothing above this.'}</p>${DEMO?'':avSetHTML()}`)}
 // the Siege button, on Today and under the zones
 function siegeBtn(){const sg=get('sg.v1')||{},sn=get('hub.today.v1')||{},mx=(()=>{const fr=sn.date===today(),d=fr?(sn.cd!=null?sn.cd:sn.done||0):0,tt=fr?(sn.ct||sn.total||1):1,sh=d/tt;return d>0?1+(sh>=.25)+(sh>=.5)+(sh>=.8):1})(),used=sg.used&&sg.used.d===today()?sg.used.n:0,left=Math.max(0,mx-used),cr=Math.floor((S.tot||0)/10)+(sg.loot||0)-(sg.spent||0);
 return `<button class="sgcta" data-go="siege"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l4-3 4 3 4-3 4 3v12z"/><path d="M9 21v-5h6v5M4 9h16"/></svg><span><b>Siege</b><span>${left?`${left} raid${left===1?'':'s'} ready`:'Finish a directive for another raid'} · ${cr.toLocaleString()} credits</span></span><em>Play →</em></button>`}
@@ -2565,7 +2566,7 @@ function settingsHTML(){
  ${stSetHTML()}
  <h3>Sharing</h3><p class="small muted">Who sees your proof posts by default. You can change it on each post.</p>
  <div class="seg" role="group" aria-label="Default sharing"><button data-gvis="public" aria-pressed="${G.vis==='public'}">Public</button><button data-gvis="private" aria-pressed="${G.vis==='private'}">${VL()}</button></div>
- <p class="small muted">${FOK()?'Public means everyone on Main character.':"Public means everyone you've shared the hub with on claude.ai."} ${FOK()?'Friends means only people you have both connected with.':'Only me keeps the post on this phone. On the website this becomes Friends: people you have both connected with.'} Your logs and numbers are never shared, only the posts you make, plus your callsign, level, XP and streak on the rivals board.</p>
+ <p class="small muted">${FOK()?'Public means everyone on Stay Delusional.':"Public means everyone you've shared the hub with on claude.ai."} ${FOK()?'Friends means only people you have both connected with.':'Only me keeps the post on this phone. On the website this becomes Friends: people you have both connected with.'} Your logs and numbers are never shared, only the posts you make, plus your callsign, level, XP and streak on the rivals board.</p>
  <div class="tg" style="margin-top:12px"><div><b style="color:var(--ink)">Ask for a photo when I finish something</b><span>Food and training always need a photo on your feed to count. This switch is for the photo prompt that pops up when you log them.</span></div><button class="sw" role="switch" aria-checked="${G.snapOn!==false}" id="snapsw" aria-label="Photo prompt"></button></div>
  <h3>Labs</h3><p class="small muted">Test features borrowed from the best apps out there. Switch off any you don't like.</p>
  ${LABS.map(l=>`<div class="tg"><div><b style="color:var(--ink)">${esc(l.n)}</b><span>${esc(l.d)}</span></div><button class="sw" role="switch" aria-checked="${labOn(l.k)}" data-lab="${l.k}" aria-label="${esc(l.n)}"></button></div>`).join('')}
@@ -2616,7 +2617,7 @@ $('settings').addEventListener('click',e=>{
  if(t.dataset.imp){closeDlg();openImport(t.dataset.imp)}
  if(t.id==='tagsave'){G.tag=$('tagset').value.trim().slice(0,20);saveG();lastPush='';toast('<b>Saved</b>callsign updated','hq')}
  if(t.id==='bcopy'){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(BACKUP_KEYS(k))o[k]=localStorage.getItem(k)}}catch(x){}copyText('MC1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))),null)}
- if(t.id==='brestore'){const m=$('bmsg');try{const raw=$('bpaste').value.trim();if(!raw.startsWith('MC1.'))throw new Error('That is not a Main character save code.');const o=JSON.parse(decodeURIComponent(escape(atob(raw.slice(4)))));if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Replace everything on this device?';return}Object.entries(o).forEach(([k,v])=>{if(BACKUP_KEYS(k))localStorage.setItem(k,v)});m.className='ok';m.textContent='Restored. Reloading…';setTimeout(()=>location.reload(),600)}catch(err){m.className='err';m.textContent=err.message||'That code could not be read.'}}
+ if(t.id==='brestore'){const m=$('bmsg');try{const raw=$('bpaste').value.trim();if(!raw.startsWith('MC1.'))throw new Error('That is not a Stay Delusional save code.');const o=JSON.parse(decodeURIComponent(escape(atob(raw.slice(4)))));if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Replace everything on this device?';return}Object.entries(o).forEach(([k,v])=>{if(BACKUP_KEYS(k))localStorage.setItem(k,v)});m.className='ok';m.textContent='Restored. Reloading…';setTimeout(()=>location.reload(),600)}catch(err){m.className='err';m.textContent=err.message||'That code could not be read.'}}
  if(t.id==='replay'){$('settings').hidden=true;onb(0)}
 });
 $('settings').addEventListener('change',e=>{const r=e.target.closest('.cd');if(!r)return;const c=G.custom.find(x=>x.id===r.dataset.id);if(!c)return;const f=e.target.dataset.f;c[f]=f==='xp'?Math.max(10,Math.min(100,+e.target.value||40)):e.target.value.trim().slice(0,60);saveG()});
@@ -2643,7 +2644,7 @@ const OGOAL={
   w:a=>({pray:['Say a short prayer','In your own words. A sentence is enough.'],quiet:['One minute of silence','Screen down, breathe, count to 60.'],write:["Write down one thing I'm grateful for",'Notes app or paper. Small things count.']})[a]}};
 const obCity=zs=>{const keep={};ZK.forEach(z=>{keep[z]=CL[z]});const h=skyline(zs.map(z=>({z,f:0,ok:false})),0);ZK.forEach(z=>{CL[z]=keep[z]});return `<div class="city" aria-hidden="true">${h.replace('<svg ','<svg preserveAspectRatio="xMidYMax slice" ')}</div>`};
 function onb(step){
- const g=OGOAL[OB.g],bar=i=>`<div class="obt">${i?`<button class="obk" data-ob="${i-1}" aria-label="Back">‹</button>`:'<span class="obl">Main character</span>'}<div class="steps">${[0,1,2].map(k=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div></div>`;
+ const g=OGOAL[OB.g],bar=i=>`<div class="obt">${i?`<button class="obk" data-ob="${i-1}" aria-label="Back">‹</button>`:'<span class="obl">Stay Delusional</span>'}<div class="steps">${[0,1,2].map(k=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div></div>`;
  let h='';
  if(step===0)h=bar(0)+obCity(ZK)+`<h2>What are you fixing first?</h2><p class="muted">Pick one. Add the rest whenever you like.</p>
   <div class="obo">${Object.entries(OGOAL).map(([k,x])=>`<button data-obg="${k}" style="--c:var(--${x.c})"><b>${x.n}</b><span>${x.d}</span></button>`).join('')}</div>
@@ -2880,7 +2881,7 @@ function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,
 async function hookCall(action){const c=SCFG(),sb=window.MC_SB;const{data}=await sb.auth.getSession(),tk=data&&data.session&&data.session.access_token;if(!tk)throw new Error('Sign in first');
  const r=await fetch(c.HOOK_FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk,apikey:c.SUPABASE_KEY},body:JSON.stringify({action})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Server error');return j}
 async function pushOn(){if(PUSHBUSY)return;PUSHBUSY=1;PUSHERR='';renderPush();
- try{const perm=await Notification.requestPermission();if(perm!=='granted')throw new Error(perm==='denied'?'Notifications are blocked. Allow them for Main character in your phone settings.':'Not allowed this time.');
+ try{const perm=await Notification.requestPermission();if(perm!=='granted')throw new Error(perm==='denied'?'Notifications are blocked. Allow them for Stay Delusional in your phone settings.':'Not allowed this time.');
   const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(pushKey())});
   const j=sub.toJSON(),{error}=await window.MC_SB.from('push_subs').upsert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,120)},{onConflict:'endpoint'});if(error)throw new Error('Could not save: '+error.message);
   try{await hookCall('setup')}catch(e){}try{await hookCall('test')}catch(e){}PUSHON=true;toast('<b>Notifications on</b>a test one is on its way','forge')}
@@ -2888,10 +2889,35 @@ async function pushOn(){if(PUSHBUSY)return;PUSHBUSY=1;PUSHERR='';renderPush();
 async function pushOff(){try{const r=await navigator.serviceWorker.getRegistration(),s=r&&await r.pushManager.getSubscription();if(s){await window.MC_SB.from('push_subs').delete().eq('endpoint',s.endpoint);await s.unsubscribe()}}catch(e){}PUSHON=false;renderPush()}
 function pushHTML(){if(!pushKey()||DEMO)return '';
  const head='<b style="color:var(--ink)">Notifications</b>';
- if(pushIOS())return `<div class="tg"><div>${head}<span>On iPhone, add Main character to your Home Screen first (Share → Add to Home Screen), then open it from there to turn these on.</span></div></div>`;
+ if(pushIOS())return `<div class="tg"><div>${head}<span>On iPhone, add Stay Delusional to your Home Screen first (Share → Add to Home Screen), then open it from there to turn these on.</span></div></div>`;
  if(!pushOK())return `<div class="tg"><div>${head}<span>This browser can't show notifications.</span></div></div>`;
- return `<div class="tg"><div>${head}<span>Get a nudge when a Strava activity syncs, so you can post the photo and bank it.${PUSHERR?` <span class="err">${esc(PUSHERR)}</span>`:''}</span></div>${PUSHON?'<button class="btn g s" data-push="off">Turn off</button>':`<button class="btn g s" data-push="on"${PUSHBUSY?' disabled':''}>${PUSHBUSY?'Turning on…':'Turn on'}</button>`}</div>`}
-function renderPush(){const p=$('pushset');if(p)p.innerHTML=pushHTML()}
+ return `<div class="tg"><div>${head}<span>Strava syncs, today's session, log-your-workout and meal nudges, and evening check-ins. You choose which.${PUSHERR?` <span class="err">${esc(PUSHERR)}</span>`:''}</span></div>${PUSHON?'<button class="btn g s" data-push="off">Turn off</button>':`<button class="btn g s" data-push="on"${PUSHBUSY?' disabled':''}>${PUSHBUSY?'Turning on…':'Turn on'}</button>`}</div>${PUSHON?rmHTML():''}`}
+function renderPush(){const p=$('pushset');if(p)p.innerHTML=pushHTML();rmQueue()}
+/* ---------- reminders: the app tells the server just enough to nudge at the right time (supabase/reminders.sql) ---------- */
+const RMK=[['strava','Strava synced','straight away'],['plan','Today\'s session','morning heads-up'],['train','Log your workout','2 hours after your session time'],['meals','Meals','breakfast 10am, lunch 1:30pm, dinner 7:45pm if empty'],['dojo','Dojo standards','8pm'],['vault','Spending','8:30pm'],['sanctum','Sanctum','9pm'],['streak','Streak on the line','9:15pm'],['weekly','Weekly recap','Sunday 6pm']];
+const rmPrefs=()=>Object.assign({},G.push||{});
+function rmHTML(){const P=rmPrefs();return `<div class="rmset"><p class="small muted" style="margin:10px 0 6px">Pick your nudges. Never before 5:30am or after 9:45pm, at least an hour apart, and none while you're already in the app.</p>${RMK.map(([k,n,w])=>`<label class="rmk"><input type="checkbox" data-rmk="${k}"${P[k]===false?'':' checked'}><span><b>${n}</b><small>${w}</small></span></label>`).join('')}</div>`}
+document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('[data-rmk]');if(!c)return;G.push=rmPrefs();if(c.checked)delete G.push[c.dataset.rmk];else G.push[c.dataset.rmk]=false;saveG();rmQueue(1)});
+const RMTYPE={strength:'Strength session',cardio:'Cardio',long:'Long run',run:'Run',easy:'Easy run',tempo:'Tempo run',intervals:'Intervals',hybrid:'Hybrid session',sport:'Sport',mobility:'Mobility'};
+function rmPlan(){
+ if(DEMO||!S||!S.R)return null;const t=today(),R=S.R,wk=get('hub.week.v1'),days={};
+ for(let i=0;i<7;i++){const d=addD(t,i),di=(pd(d).getDay()+6)%7,w=wk&&Array.isArray(wk.days)?wk.days[di]:null;if(!on('forge',d))continue;
+  let tr=w&&w.type&&w.type!=='rest'?(RMTYPE[w.type]||String(w.type).replace(/^./,c=>c.toUpperCase())):null;const at=w&&/^\d{1,2}:\d\d/.test(w.time||'')?w.time:'17:30';
+  if(i===0){const f=forgeDue(t);if(f&&f.name)tr=String(f.name).replace(/^\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*[·:\-–]?\s*/i,'')||tr}
+  if(tr)days[d]={tr:tr.slice(0,60),at,done:i===0?(R.logs.some(l=>l.date===t)||R.act.some(a=>a.date===t)):false}}
+ const fl=get('hub.foodlog.v1'),E=fl&&fl.days&&fl.days[t]&&Array.isArray(fl.days[t].entries)?fl.days[t].entries:[],m=[0,0,0,0];
+ E.forEach(e=>{let i=Number.isInteger(e.ml)?e.ml:null;if(i==null){const h=new Date(e.t).getHours();i=h<11?0:h<15?1:h<18?2:3}if(i>=0&&i<4)m[i]++});
+ const Q=quests(R,t,G.q,G),q={};['std','sn','track'].forEach(id=>{const x=Q.find(y=>y.id===id&&!y.setup);if(x)q[id]=x.ok?1:0});
+ const z={};ZK.forEach(k=>z[k]=on(k,t));
+ let tz='Australia/Sydney';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}
+ return{tz,prefs:rmPrefs(),days,food:{[t]:m},lab:on('lab',t),t:{d:t,q,streak:S.streak||0,left:Q.filter(x=>!x.extra&&!x.setup&&!x.ok).length,z}}}
+let RMT=0,RMLAST='',RMOPEN=0;
+function rmQueue(now){clearTimeout(RMT);RMT=setTimeout(rmPub,now?300:4000)}
+async function rmPub(){try{if(!PUSHON||!window.MC_SB||DEMO)return;const p=rmPlan();if(!p)return;const j=JSON.stringify(p),vis=document.visibilityState==='visible',stale=vis&&Date.now()-RMOPEN>10*60000;
+ if(j===RMLAST&&!stale)return;const row={...p,updated_at:new Date().toISOString()};if(vis){row.opened_at=row.updated_at;RMOPEN=Date.now()}
+ const{error}=await window.MC_SB.from('push_plan').upsert(row,{onConflict:'user_id'});if(!error)RMLAST=j}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')rmPub();else rmQueue(1)});
+setInterval(()=>{if(document.visibilityState==='visible')rmQueue()},5*60000);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-push]');if(!b)return;if(b.dataset.push==='on')pushOn();else pushOff()});
 function stSetHTML(){if(!SCFG())return '';return `<h3>Connections</h3><p class="small muted">Link your training apps so sessions log themselves.</p><div id="stset">${stravaOn()?stPanelHTML():'<div class="tg"><div><b style="color:var(--ink)">Strava</b><span>Coming soon. Garmin and most watches will connect through it.</span></div></div>'}</div><div id="gmset">${gmPanelHTML()}</div><div id="pushset">${pushHTML()}</div>`}
 function renderStrava(){try{const on=stravaOn()&&!DEMO,c=$('stravacard');if(c){c.hidden=!on;if(on)c.innerHTML=stCardHTML()}const p=$('stset');if(p&&stravaOn())p.innerHTML=stPanelHTML()}catch(e){}}

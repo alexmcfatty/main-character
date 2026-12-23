@@ -14,7 +14,7 @@
     + '#mcload b{font:700 20px Archivo,Arial,sans-serif;color:#f5f2eb;letter-spacing:-.01em}@keyframes mcspin{to{transform:rotate(360deg)}}';
   document.head.appendChild(st);
   // a loading screen straight away, so nobody stares at a blank page while the sign-in library downloads
-  var ld = document.createElement('div'); ld.id = 'mcload'; ld.innerHTML = '<i></i><b>Main character</b><span>Loading…</span>';
+  var ld = document.createElement('div'); ld.id = 'mcload'; ld.innerHTML = '<i></i><b>Stay Delusional</b><span>Loading…</span>';
   document.documentElement.appendChild(ld);
   var gated = document.documentElement.classList.contains('mc-gate');
   // already signed in on this phone: the app is usable as soon as the page is parsed

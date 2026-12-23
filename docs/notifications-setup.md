@@ -1,4 +1,4 @@
-# Turning on "activity synced" notifications (about 10 minutes)
+# Turning on notifications: Strava syncs and reminders (about 15 minutes)
 
 When you upload a run to Strava, Strava tells our server, the server sends a notification to your phone, and tapping it opens the app, where the recap asks for your photo.
 
@@ -26,6 +26,13 @@ SQL Editor → **New query** → paste everything from `supabase/push.sql` → *
 1. **Edge Functions** → **Deploy a new function** → **Via Editor**, name it exactly `strava-hook`.
 2. Paste everything from `supabase/functions/strava-hook/index.ts` → **Deploy function**.
 3. Open the function's settings and turn **Verify JWT OFF** (Strava calls it directly and can't send a token; the function checks callers itself).
+
+## 4b. Reminders (meals, log your workout, evening check-ins)
+1. **SQL Editor** → **New query** → paste everything from `supabase/reminders.sql` → **Run**. This creates the `push_plan` table and a job that runs every 15 minutes. If it complains about `pg_cron` or `pg_net`, switch both on under **Database → Extensions**, then run it again.
+2. **Edge Functions** → **Deploy a new function** → **Via Editor**, name it exactly `reminders`, paste everything from `supabase/functions/reminders/index.ts` → **Deploy function**.
+3. Turn **Verify JWT OFF** for it, as with `strava-hook`. It's safe to leave open: each nudge goes out once a day at most, inside its own time window, so extra calls send nothing extra.
+
+It uses the same VAPID secrets as step 2. Everyone picks their nudges in **Settings → Connections → Notifications**.
 
 ## 5. Put the public key in the app
 Send Claude the **public** key (or paste it into `website/config.js` as `VAPID_PUBLIC_KEY`), and push the site.

@@ -12,9 +12,9 @@ The **Client Secret** is a password. Never paste it into a chat, a file or confi
    - **Application Name:** `Main character`
    - **Category:** `Training`
    - **Club:** leave blank
-   - **Website:** `https://alexmcfatty.github.io/main-character/`
+   - **Website:** `https://staydelusional.app/`
    - **Application Description:** `Gamified self-improvement app. Counts your workouts as training.`
-   - **Authorization Callback Domain:** `alexmcfatty.github.io` (just the domain: no https://, no slash)
+   - **Authorization Callback Domain:** `staydelusional.app` (just the domain: no https://, no slash)
 3. Tick the terms box and tap **Create**. If it asks for an icon, upload `website/pwa/icon-512.png`.
 4. You'll see **Client ID** (a short number) and **Client Secret** (a long code, hidden). Keep this page open for step d.
 

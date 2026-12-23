@@ -1,4 +1,4 @@
-// Main character website: sign-in screen, account switching and connecting the app to Supabase.
+// Stay Delusional website: sign-in screen, account switching and connecting the app to Supabase.
 // Load order (build.py does this): config.js + auth-early.js in <head>; supabase-js, supabase-adapter.js, auth.js at the end.
 (function () {
   const C = window.MC_CONFIG, $ = id => document.getElementById(id);
@@ -45,7 +45,7 @@
     if (!g) { g = document.createElement('div'); g.id = 'mcgate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Sign in'); document.body.appendChild(g); }
     const T = {
       in: ['Welcome back', 'Sign in to pick up where you left off.', 'Sign in'],
-      up: ['Main character', 'Your training, food, habits, money and faith in one place. Free.', 'Create account'],
+      up: ['Stay Delusional', 'Your training, food, habits, money and faith in one place. Free.', 'Create account'],
       reset: ['Reset password', "Enter your email and we'll send you a link.", 'Send link'],
       newpw: ['New password', 'Choose a new password for your account.', 'Save password'],
     }[mode];
@@ -128,7 +128,7 @@
     gate(false);
     loaded();
     try { await connectMainCharacter(sb); }
-    catch (e) { console.error('Main character: could not connect', e); }
+    catch (e) { console.error('Stay Delusional: could not connect', e); }
     addAccountRow(user);
   }
 

@@ -44,7 +44,7 @@ This uses Garmin's **Personal API**: a key you make for your own Garmin data. Ga
 1. Open the website, signed in as you.
 2. **Settings** → **Connections** → **Garmin (personal)** → **Sync now**.
    - The first sync brings in the last 14 days. After that the app syncs by itself when you open it (every 30 minutes at most).
-   - If you see "Coming soon" instead: open https://alexmcfatty.github.io/main-character/?garmin=check once. That re-checks straight away (normally the app checks once a day, or hourly after an error). Still "Coming soon"? Check `OWNER_UID` is your UID exactly (step b) and the function is named `garmin`.
+   - If you see "Coming soon" instead: open https://staydelusional.app/?garmin=check once. That re-checks straight away (normally the app checks once a day, or hourly after an error). Still "Coming soon"? Check `OWNER_UID` is your UID exactly (step b) and the function is named `garmin`.
 3. Your wellness strip (sleep, resting HR, HRV, steps) is on **You** → **Body**. Today's Garmin workout ticks your training directive, and a session that also came through Strava counts once.
 
 ## First-time check (with Claude)

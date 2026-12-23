@@ -27,7 +27,7 @@ HEAD = ('<link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preco
         '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">'
         '<meta name="theme-color" content="#060607"><meta name="apple-mobile-web-app-capable" content="yes">'
         '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">'
-        '<meta name="apple-mobile-web-app-title" content="Main character">'
+        '<meta name="apple-mobile-web-app-title" content="Delusional">'
         '<script src="config.js"></script><script src="auth-early.js"></script>')
 TAIL = (f'<script src="{SUPABASE_JS}"></script><script src="supabase-adapter.js"></script><script src="auth.js"></script>'
         "<script>if('serviceWorker' in navigator&&location.hostname!=='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>")

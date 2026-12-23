@@ -1,6 +1,6 @@
-// Main character service worker: the app opens offline with what it last loaded.
+// Stay Delusional service worker: the app opens offline with what it last loaded.
 // Pages and scripts: network first, cached copy if offline. Supabase calls are never cached.
-const CACHE = 'mc-v3';
+const CACHE = 'mc-v4';
 // Relative to wherever the site is served (GitHub Pages puts it under /main-character/).
 const CORE = ['./', 'index.html', 'train.html', 'fuel.html', 'dojo.html', 'vault.html', 'sanctum.html', 'siege.html',
   'config.js', 'auth-early.js', 'auth.js', 'supabase-adapter.js', 'manifest.webmanifest', 'icon-192.png'];
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data && e.data.text() }; }
-  const title = d.title || 'Main character';
+  const title = d.title || 'Stay Delusional';
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || 'New activity synced. Open the app to bank it.',
     tag: d.tag || 'mc', renotify: true, icon: 'icon-192.png', badge: 'icon-192.png', data: { url: d.url || './#hq' },

@@ -1,4 +1,4 @@
-// Main character: Garmin connection for the app's OWNER ONLY (Supabase Edge Function "garmin").
+// Stay Delusional: Garmin connection for the app's OWNER ONLY (Supabase Edge Function "garmin").
 // Paste this whole file into Supabase → Edge Functions → garmin, then Deploy. Guide: docs/garmin-setup.md
 //
 // Why owner-only: Garmin's Personal API key is for one person's own data. Garmin says it is "not intended for
@@ -54,7 +54,7 @@ const KEY_EXPIRES = (Deno.env.get('GARMIN_KEY_EXPIRES') ?? '').trim();
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 
-const ALLOWED_ORIGINS = ['https://alexmcfatty.github.io'];
+const ALLOWED_ORIGINS = ['https://staydelusional.app', 'https://www.staydelusional.app', 'https://alexmcfatty.github.io'];
 const LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 
 const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });

@@ -1,4 +1,4 @@
-// Main character: Strava webhook + push notifications (Supabase Edge Function "strava-hook").
+// Stay Delusional: Strava webhook + push notifications (Supabase Edge Function "strava-hook").
 // Paste this whole file into Supabase → Edge Functions → new function "strava-hook", then Deploy.
 // Turn "Verify JWT" OFF for this one: Strava calls it directly and can't send a Supabase token. It checks callers itself.
 //
@@ -25,7 +25,7 @@ const VAPID_PUB = env('VAPID_PUBLIC_KEY'), VAPID_PRIV = env('VAPID_PRIVATE_KEY')
 const SUPABASE_URL = env('SUPABASE_URL'), SERVICE_KEY = env('SUPABASE_SERVICE_ROLE_KEY');
 const STRAVA = 'https://www.strava.com';
 const HOOK_URL = `${SUPABASE_URL}/functions/v1/strava-hook`;
-const ALLOWED_ORIGINS = ['https://alexmcfatty.github.io'];
+const ALLOWED_ORIGINS = ['https://staydelusional.app', 'https://www.staydelusional.app', 'https://alexmcfatty.github.io'];
 const LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 
 const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -92,9 +92,19 @@ async function onActivity(ev: Record<string, unknown>) {
   const r = await fetch(`${STRAVA}/api/v3/activities/${Number(ev.object_id)}`, { headers: { Authorization: `Bearer ${tok}` } });
   if (!r.ok) return;                       // not this athlete's activity, deleted, or private to them
   const a = await r.json();
-  await pushTo((link as Link).user_id, {
+  const uid = (link as Link).user_id;
+  // tell the reminders job today's session is covered, so it won't nag "log your workout"
+  const { data: plan } = await admin.from('push_plan').select('days,prefs').eq('user_id', uid).maybeSingle();
+  const day = String(a.start_date_local || '').slice(0, 10);
+  if (plan && /^\d{4}-\d\d-\d\d$/.test(day)) {
+    const days = (plan.days && typeof plan.days === 'object') ? plan.days as Record<string, Record<string, unknown>> : {};
+    days[day] = { ...(days[day] || {}), done: true };
+    await admin.from('push_plan').update({ days }).eq('user_id', uid);
+  }
+  if (plan && plan.prefs && (plan.prefs as Record<string, unknown>).strava === false) return;
+  await pushTo(uid, {
     title: 'Activity synced from Strava',
-    body: `${describe(a)}. Open Main character and post a photo to bank it.`,
+    body: `${describe(a)}. Open Stay Delusional and post a photo to bank it.`,
     tag: 'strava-' + a.id, url: './#hq',
   });
 }
@@ -136,7 +146,7 @@ Deno.serve(async (req) => {
     if (!uid) return json(req, 401, { error: 'Sign in first.' });
     try {
       if (body.action === 'setup') return json(req, 200, await setup());
-      const n = await pushTo(uid, { title: 'Notifications are on', body: "You'll hear from Main character when a Strava activity syncs.", tag: 'mc-test', url: './#hq' });
+      const n = await pushTo(uid, { title: 'Notifications are on', body: "You'll hear from Stay Delusional when a Strava activity syncs.", tag: 'mc-test', url: './#hq' });
       return json(req, 200, { ok: true, sent: n });
     } catch (e) { return json(req, 500, { error: String((e as Error).message || e) }); }
   }

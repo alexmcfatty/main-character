@@ -956,7 +956,7 @@ function wKey(g,k){if(g.lock||g.fin)return;
 function wEnd(g){if(g.over)return;const n=g.rows[g.rows.length-1]===g.ans?g.rows.length:0;let res=null;
  if(g.scored)res=recX('w',[n,g.hard?1:0]);g.over=true;g.key=null;g.T.forEach(clearTimeout);$('mg').dataset.t='word';
  const st=wStats(),mxd=Math.max(1,...st.dist),grid=g.rows.map(r=>wFb(r,g.ans).map(x=>['⬜','🟨','🟩'][x]).join('')).join('\n');
- g.share=`Cipher ${g.scored?'#'+wNo(td()):'(practice)'} ${n||'X'}/6${g.hard?'*':''}\n\n${grid}\n\nMain character`;
+ g.share=`Cipher ${g.scored?'#'+wNo(td()):'(practice)'} ${n||'X'}/6${g.hard?'*':''}\n\n${grid}\n\nStay Delusional`;
  stg().className='mgs';stg().innerHTML=`<div class="mres"><span class="eyebrow">${g.scored?'Cipher #'+wNo(td()):'Practice word · not counted'}</span><b class="mscore sm">${n||'X'}/6</b>`+
  `<p class="muted">${n?(n<=2?'Outstanding.':n<=4?'Nicely done.':'Got there.')+(g.scored?` ${st.n} played.`:''):'The word was'}</p>${n?'':`<p class="wans">${g.ans}</p>`}`+
  (g.scored||st.n?`<div class="mcs"><div><b>${st.pct}%</b><small>Win rate</small></div><div><b>${st.cur}</b><small>Streak</small></div><div><b>${st.mx}</b><small>Best streak</small></div></div><div class="wdist">${st.dist.map((c,i)=>`<div><b>${i+1}</b><span class="${g.scored&&n===i+1?'on':''}" style="width:${Math.max(8,Math.round(100*c/mxd))}%">${c}</span></div>`).join('')}</div>`:'')+
