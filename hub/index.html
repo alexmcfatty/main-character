@@ -2137,7 +2137,8 @@ const LK='hub.log.v1',getL=()=>{const l=get(LK);return l&&l.d?l:{d:{}}};
 const dayL=d=>DEMO?{p:[42,35,28],w:1500,sp:[{a:18,c:'Food'}]}:(getL().d[d]||{});
 const putL=(k,v)=>{const l=getL(),d=today();l.d[d]={...(l.d[d]||{}),[k]:v};put(LK,l)};
 // protein today = quick taps here plus anything logged in the Lab's food tracker (hub.foodlog.v1)
-const labP=d=>{try{const v=get('hub.foodlog.v1'),x=v&&v.days&&v.days[d];return x?Math.round(+x.p||0):0}catch(e){return 0}};
+// protein for one calendar day only: add up that day's own entries (a saved total could be stale), never another day's
+const labP=d=>{try{const v=get('hub.foodlog.v1'),x=v&&v.days&&v.days[d];if(!x)return 0;const E=Array.isArray(x)?x:Array.isArray(x.entries)?x.entries:null;return Math.round(E?E.reduce((t,e)=>t+(+(e&&e.p)||0),0):(+x.p||0))}catch(e){return 0}};
 const sumP=d=>(dayL(d).p||[]).reduce((t,x)=>t+x,0)+labP(d),sumS=d=>(dayL(d).sp||[]).reduce((t,x)=>t+x.a,0);
 // The + menu's protein taps used to stay in hub.log.v1 only, so they never showed in the Lab's Today. Now each tap is a proper entry in the
 // Lab's log (same shape the Lab writes: t, ml, name, kcal, p, c, f, src) and counts once, through labP. Old taps move across once (labMigP).
