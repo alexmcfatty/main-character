@@ -1,6 +1,6 @@
 // Stay Delusional service worker: the app opens offline with what it last loaded.
 // Pages and scripts: network first, cached copy if offline. Supabase calls are never cached.
-const CACHE = 'mc-v4';
+const CACHE = 'mc-v5';
 // Relative to wherever the site is served (GitHub Pages puts it under /main-character/).
 const CORE = ['./', 'index.html', 'train.html', 'fuel.html', 'dojo.html', 'vault.html', 'sanctum.html', 'siege.html',
   'config.js', 'auth-early.js', 'auth.js', 'supabase-adapter.js', 'manifest.webmanifest', 'icon-192.png'];

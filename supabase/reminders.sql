@@ -8,11 +8,11 @@
 create table if not exists public.push_plan (
   user_id    uuid primary key references auth.users on delete cascade default auth.uid(),
   tz         text not null default 'Australia/Sydney',
-  prefs      jsonb not null default '{}'::jsonb,   -- {strava, plan, train, meals, dojo, vault, sanctum, streak, weekly}: false = off
+  prefs      jsonb not null default '{}'::jsonb,   -- {strava, plan, train, meals, dojo, vault, sanctum, streak, checkin, weekly}: false = off
   days       jsonb not null default '{}'::jsonb,   -- {"2026-12-23": {"tr": "Run · 5 km easy", "at": "06:00", "done": false}}
   food       jsonb not null default '{}'::jsonb,   -- {"2026-12-23": [1,0,0,0]}  foods logged at breakfast, lunch, snack, dinner
   lab        boolean not null default true,        -- the Lab is switched on
-  t          jsonb not null default '{}'::jsonb,   -- today's state: {d, q:{std,sn,track}, streak, left, z:{zone:on}}
+  t          jsonb not null default '{}'::jsonb,   -- today's state: {d, q:{std,sn,track}, streak, left, z:{zone:on}, ck:{k,n,m}}
   opened_at  timestamptz,
   sent       jsonb not null default '{}'::jsonb,   -- written by the job: {"d": "2026-12-23", "k": ["food"]}
   updated_at timestamptz default now()

@@ -430,6 +430,25 @@ footer{margin-top:24px;font-size:12px;color:var(--dim)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .rmset{margin-top:4px}.rmk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line,rgba(127,127,127,.18));cursor:pointer}.rmk input{margin-top:3px;width:18px;height:18px;accent-color:var(--forge)}.rmk span{display:flex;flex-direction:column}.rmk small{color:var(--soft,#888);font-size:12px}
 .pcta{margin-top:12px;border-color:rgba(214,181,109,.35)}.pcta p{margin:6px 0 10px}.pcta .row{display:flex;gap:8px;flex-wrap:wrap}
+#stsn{justify-content:center;align-items:center;padding:16px}#stsn .panel{height:auto;max-height:100%;overflow:auto;width:min(480px,100%);border-radius:var(--r3);border:1px solid var(--line2);background:var(--card);box-shadow:var(--e2);padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+#stsn label{display:block;font-weight:600;margin:14px 0 6px}#stsn input[type=number],#stsn input[type=text],#stsn textarea{width:100%;box-sizing:border-box}#stsn textarea{min-height:90px}#stsn .row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:800}
+.stpics{display:flex;gap:10px;margin-top:10px}.stslot{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}.stpic{width:100%;aspect-ratio:3/4;border-radius:14px;border:1px dashed var(--line2);display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--track);color:var(--soft);font-size:13px;padding:0}.stpic img{width:100%;height:100%;object-fit:cover}
+.rate{display:flex;gap:4px;flex-wrap:wrap}.rate button{flex:1 0 34px;min-height:38px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:inherit;font-weight:700}.rate button[aria-pressed=true]{background:var(--brass);color:#111;border-color:var(--brass)}
+.stcta{margin-top:12px;border-color:rgba(214,181,109,.4);background:linear-gradient(135deg,rgba(214,181,109,.10),transparent 60%),var(--card)}.stcta b{display:block;font:700 18px 'Archivo',sans-serif;margin-top:2px}.stcta p{margin:4px 0 10px}.stcta .row{display:flex;gap:8px}
+.stv .sthero{display:flex;flex-direction:column;gap:2px;padding:4px 0 14px;border-bottom:1px solid var(--line2)}.stv .sthero b{font:800 46px/1 'Archivo',sans-serif;color:var(--brass);letter-spacing:-.02em}
+.stz{padding:16px 0;border-bottom:1px solid var(--line2)}.stz:last-child{border-bottom:0}.stzh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.stzh .dx{font:700 15px 'Archivo',sans-serif;color:var(--soft)}
+.cmp{position:relative;width:min(100%,420px,calc(62vh*.75));margin:0 auto;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--track);user-select:none;touch-action:pan-y}.cmp .ca,.cmp .cb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--soft)}.cmp img{width:100%;height:100%;object-fit:cover;display:block}
+.cmp .cline{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--brass);box-shadow:0 0 12px rgba(214,181,109,.7);pointer-events:none}.cmp .cline::after{content:'⟷';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--brass);color:#111;display:flex;align-items:center;justify-content:center;font-weight:800}
+.cmp .cla,.cmp .clb{position:absolute;top:10px;width:auto;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700}.cmp .cla{left:10px;right:auto}.cmp .clb{right:10px;left:auto}.cmp input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.stchips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px}.stchips button{flex:0 0 auto;border:1px solid var(--line2);background:transparent;color:inherit;border-radius:12px;padding:6px 10px;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:flex-start}.stchips small{font-weight:500;color:var(--soft);font-size:11px}.stchips button[aria-pressed=true]{border-color:var(--brass);background:rgba(214,181,109,.12)}
+.stbig{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;margin-top:12px}.stbig b{font:800 32px/1.05 'Archivo',sans-serif;grid-column:1}.stbig span{grid-column:1;color:var(--soft);font-size:13px;margin-top:2px}.stbig .spk{grid-column:2;grid-row:1/3;width:120px;height:34px}
+.stbig .gd,.stbig .dn{color:var(--forge-ok,#5fbf7f)}.stbig .bd{color:#d9735a}.stbig .up{color:var(--ink)}
+.stnext{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.stnote{margin-top:8px;background:var(--track);border-radius:12px;padding:8px 12px}.stnote summary{cursor:pointer;font-weight:700;font-size:13px}.stnote p{white-space:pre-wrap;margin:6px 0 2px;font-size:14px}.stpriv .row{display:flex;gap:8px;flex-wrap:wrap}
+#stcam{position:fixed;inset:0;z-index:62;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom))}
+#stcam .sbox{position:relative;width:min(100%,calc((100dvh - 210px)*.75));aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#111}#stcam video,#stghost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#stcam video.mir{transform:scaleX(-1)}#stghost{opacity:.35;pointer-events:none;filter:grayscale(.2)}
+#stguide{position:absolute;inset:6% 22%;border:2px dashed rgba(214,181,109,.7);border-radius:46% 46% 20% 20%/24% 24% 10% 10%;pointer-events:none}#stcount{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 110px 'Archivo',sans-serif;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+#stcam .stbtns{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:480px}#stcam .stbtns .btn{padding:0 10px;min-height:40px;font-size:13px}#stshut{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:rgba(214,181,109,.55);flex:0 0 auto}#sthint{color:#cfcfcf;font-size:13px;text-align:center;margin:0;max-width:420px}#stgrow{display:flex;align-items:center;gap:8px;color:#cfcfcf;font-size:12px}#stgrow input{width:140px}
 </style>
 <style>
 :root{padding-bottom:0}
@@ -799,6 +818,7 @@ footer{line-height:1.55}
 <div id="extras"></div>
 <div id="siegecta"></div>
 <div id="pushcta"></div>
+<div id="startcta"></div>
 <details class="more" id="fulllist"><summary><b>Full list</b> · every task and what it pays</summary><div id="quests"></div><div class="sweep" id="sweep"></div></details>
 </div>
 <div id="arcbox"></div><div id="whybox"></div>
@@ -810,7 +830,7 @@ footer{line-height:1.55}
 <section class="view" id="v-wire" hidden><div class="wrap" style="padding:16px max(14px,3vw) 60px;max-width:680px"><div class="seg soc" id="soctabs" role="tablist" aria-label="Social"></div><div id="socrivals" hidden><div class="card" id="rivals"><div class="sh"><h2>Rivals</h2><div class="tabs" id="lbtabs"><button data-k="wk" aria-pressed="true">This week</button><button data-k="xp" aria-pressed="false">All time</button><button data-k="st" aria-pressed="false">Streak</button></div></div><div id="divbox"></div><div id="rivbody"><p class="muted small">Connecting…</p></div><div class="h2h" id="h2h" hidden></div></div></div><div id="soccrew" hidden><div class="card" id="crew"><div class="sh"><h2>Groups</h2><span class="small muted" id="crewsub">One per zone, up to 20 each</span></div><div id="crewbody"><p class="muted small">Connecting…</p></div></div></div><div id="wire"></div></div></section>
 <section class="view" id="v-me" hidden><div class="wrap">
 <div class="sh" style="margin-bottom:12px"><h2 style="font-size:28px">You</h2><span style="display:flex;gap:8px;align-items:center"><claude-share></claude-share><button class="btn g s" data-open="settings">Settings</button></span></div>
-<div class="seg soc" id="youtabs"><button data-yt="prog" aria-pressed="true">Progress</button><button data-yt="body" aria-pressed="false">Body</button><button data-yt="wins" aria-pressed="false">Wins</button><button data-yt="cal" aria-pressed="false">Calendar</button></div>
+<div class="seg soc" id="youtabs"><button data-yt="prog" aria-pressed="true">Progress</button><button data-yt="body" aria-pressed="false">Body</button><button data-yt="wins" aria-pressed="false">Wins</button><button data-yt="cal" aria-pressed="false">Calendar</button><button data-yt="start" aria-pressed="false">Start</button></div>
 <div data-yp="prog"><div class="g2"><div><div id="mcard"></div><div class="card" style="margin-top:14px"><div hidden><div class="player">
 <div class="ring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="57" fill="none" stroke="var(--track)" stroke-width="3"/><circle id="ringarc" cx="64" cy="64" r="57" fill="none" stroke="var(--brass)" stroke-width="3" stroke-dasharray="358.1" stroke-dashoffset="358.1"/></svg><div><div><span>Level</span><b id="biglv">1</b></div></div></div>
 <div><div class="small muted">Rank</div><div class="rank" id="rank">Initiate</div><div class="muted small" id="nextlv" style="margin-top:6px"></div><div class="muted small" id="totxp"></div></div>
@@ -824,6 +844,7 @@ footer{line-height:1.55}
 <div id="labs" class="g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"></div></div>
 <div data-yp="body" hidden><div class="card" id="stravacard" hidden></div><div class="card" id="gmcard" hidden></div><div class="g2"><div class="card" id="logcard"></div><div class="card" id="body"></div></div></div>
 <div data-yp="cal" hidden><div class="card" id="hcal"></div></div>
+<div data-yp="start" hidden><div class="card" id="startv"></div></div>
 <div data-yp="wins" hidden><div class="g2"><div class="card"><div class="sh"><h2>Commendations</h2><span class="small muted" id="achn"></span></div><div id="monthbox"></div><div class="ach" id="ach"></div></div><div class="card"><div class="sh"><h2>Attributes</h2><span class="small muted">Each zone builds its own</span></div><div class="attrs" id="attrs"></div></div></div><div class="g2"><div class="card"><div class="sh"><h2>Recent XP</h2></div><div class="feed" id="feed"></div></div></div>
 <footer><button class="btn g s" data-open="points" style="margin:0 6px 8px 0">How points work</button> XP comes from what you log: sessions, sets and personal bests in the Forge, standards kept in the Dojo, monthly check-ins and money levels in the Vault, and today's directives. Sample data in the tools earns nothing. Your logs stay in this browser; only your callsign and XP totals reach the rivals board. <button class="btn g s" id="demoon" style="margin-left:6px">Preview a mid-game save</button></footer></div>
 <p class="crisis">Doing it tough? Talking to someone is a strength move. <b style="color:var(--ink)">Lifeline 13 11 14</b> · <b style="color:var(--ink)">MensLine 1300 78 99 78</b> · Beyond Blue 1300 22 4636. In an emergency call 000.</p>
@@ -840,6 +861,8 @@ footer{line-height:1.55}
 <div id="cam" hidden role="dialog" aria-modal="true" aria-label="Camera"><video id="camv" playsinline muted></video><div class="camb"><button id="camx" class="btn g">Cancel</button><button id="camshut" aria-label="Take photo"></button><button id="camflip" class="btn g" aria-label="Switch camera">Flip</button></div></div>
 <div class="dlg" id="share" hidden role="dialog" aria-modal="true" aria-label="Share"><div class="panel" id="sharep"></div></div>
 <div class="dlg" id="snap" hidden role="dialog" aria-modal="true" aria-label="Post proof"><div class="panel" id="snapp"></div></div>
+<div id="stcam" hidden role="dialog" aria-modal="true" aria-label="Body photo camera"><div class="sbox"><video id="stvid" playsinline muted></video><img id="stghost" alt="" hidden><div id="stguide"></div><div id="stcount" hidden></div></div><label id="stgrow" hidden>Outline<input type="range" id="stgop" min="0" max="70" value="35"></label><p id="sthint"></p><div class="stbtns"><button id="stcx" class="btn g">Cancel</button><button id="sttimer" class="btn g">Timer off</button><button id="stshut" aria-label="Take photo"></button><button id="stflip" class="btn g">Flip</button><button id="stlib" class="btn g">Library</button></div></div>
+<div class="dlg" id="stsn" hidden role="dialog" aria-modal="true" aria-label="Where you started"><div class="panel" id="stsnp"></div></div>
 <div class="dlg" id="strc" hidden role="dialog" aria-modal="true" aria-label="Activity recap"><div class="panel" id="strcp"></div></div>
 <div class="dlg" id="onb" hidden role="dialog" aria-modal="true" aria-label="Set up"><div class="panel" id="onbp"></div></div>
 <div id="toast" aria-live="polite"></div>
@@ -1072,7 +1095,7 @@ function tutShow(i){const el=$('tut')||document.body.appendChild(Object.assign(d
 function tutEnd(){TI=-1;const el=$('tut');if(el)el.remove();if(!DEMO){G.tut=1;saveG()}}
 function tutMaybe(){if(DEMO||G.tut||!G.onb||TI>=0)return;if(document.documentElement.dataset.zone!=='hq'||!$('onb').hidden)return;setTimeout(()=>{if(G.tut||TI>=0||!$('onb').hidden||document.documentElement.dataset.zone!=='hq')return;if(modalUp()){setTimeout(tutMaybe,1500);return}tutShow(0)},900)}
 // the walkthrough waits while a sheet or panel is open: it sits on top of everything and would swallow every tap on the sheet underneath
-const modalUp=()=>['qs','settings','cam','share','snap','onb','lvup','strc'].some(i=>{const e=$(i);return e&&!e.hidden})
+const modalUp=()=>['qs','settings','cam','share','snap','onb','lvup','strc','stsn','stcam'].some(i=>{const e=$(i);return e&&!e.hidden})
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tut]');if(!b)return;e.stopPropagation();if(b.dataset.tut==='skip'||TI>=TUT.length-1)tutEnd();else tutShow(TI+1)},true);
 addEventListener('resize',()=>{if(TI>=0)tutShow(TI)});
 // the Lab asks for a food photo after a meal is logged: count it toward the gated food directive
@@ -1271,7 +1294,7 @@ function render(silent){
  if(!DEMO){const t=today(),sq=quests(S.R,t,G.q,G),zx={};ZK.forEach(z=>zx[z]=Math.round((S.zr&&S.zr[z])||0));const dz={};S.ev.filter(e=>e.date===t).forEach(e=>{if(e.z)dz[e.z]=(dz[e.z]||0)+e.xp});const nq=sq.find(q=>!q.ok&&!q.setup&&!q.extra)||sq.find(q=>!q.ok&&!q.setup),zd={};sq.forEach(q=>{if(q.ok&&!q.extra&&!q.setup)zd[q.z]=1});const yday=addD(t,-1),yq=quests(S.R,yday,G.q,G),sn={date:t,done:sq.filter(q=>q.ok).length,total:sq.length,cd:sq.filter(q=>q.ok&&!q.extra&&!q.setup).length,ct:sq.filter(q=>!q.extra&&!q.setup).length,zd,yd:{date:yday,cd:yq.filter(q=>q.ok&&!q.extra&&!q.setup).length,ct:yq.filter(q=>!q.extra&&!q.setup).length},mode:modeAt(t),next:nq?String(nq.t).replace(/\. .*$/,'').slice(0,40):'',tot:S.tot,streak:S.streak,lv:L,zx,dz,dayXP:S.dayXP[t]||0};if(JSON.stringify(sn)!==JSON.stringify(get('hub.today.v1')))put('hub.today.v1',sn)}
  checkSnaps();
  if(ZK.includes(document.documentElement.dataset.zone)){pushMe();return}
- same($('siegecta'),DEMO?'':siegeBtn());renderPushCta();
+ same($('siegecta'),DEMO?'':siegeBtn());renderPushCta();renderStartCta();
  $('biglv').textContent=L;$('rank').textContent=rankOf(L);$('ringarc').setAttribute('stroke-dashoffset',358.1*(1-pct));
  const nr=nextRank(L);$('nextlv').textContent=`${(need-into).toLocaleString()} XP to level ${L+1}`+(nr?` · ${nr[1]} at level ${nr[0]}`:'');
  $('totxp').textContent=`${S.tot.toLocaleString()} XP total · ${S.perfect} clean sweep${S.perfect===1?'':'s'}`;
@@ -2457,7 +2480,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc!=='opencal')return;const d=String(e.data.d||'');hcOpen(/^\d{4}-\d\d-\d\d$/.test(d)?d:today())});
 // tap a day in Today's week strip to see it in the calendar
 document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('#wkstrip i');if(!i||DEMO)return;const k=[...i.parentNode.children].indexOf(i),d=addD(wkStart(today()),k);if(d<=today())hcOpen(d)});
-$('youtabs').addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(!b)return;if(b.dataset.yt==='cal')setTimeout(hcRender,0);$('youtabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('[data-yp]').forEach(x=>x.hidden=x.dataset.yp!==b.dataset.yt);$('v-me').scrollTop=0});
+$('youtabs').addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(!b)return;if(b.dataset.yt==='cal')setTimeout(hcRender,0);if(b.dataset.yt==='start')setTimeout(stvRender,0);$('youtabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('[data-yp]').forEach(x=>x.hidden=x.dataset.yp!==b.dataset.yt);$('v-me').scrollTop=0});
 const FR={},READY={};
 const themeNow=()=>{const t=G.theme||'dark';return t==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t};
 function skin(z,f){try{const d=f.contentDocument;if(!d||!d.head)return;const lt=themeNow()==='light';d.documentElement.dataset.theme=lt?'light':'dark';const old=d.getElementById('hubskin');if(old)old.remove();if(!d.getElementById('hubfont')){const l=d.createElement('link');l.id='hubfont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&display=swap';d.head.append(l)}const css=((lt?SKINL[z]:SKIN[z])||'')+HF+PRESSCSS+(FIX[z]||'')+(MOB[z]?'@media(max-width:600px){'+MOB[z]+'}':'');if(css){const s=d.createElement('style');s.id='hubskin';s.textContent=css;d.head.append(s)}}catch(e){}}
@@ -2904,8 +2927,132 @@ function pushCtaHTML(){if(!pushCtaOK())return '';const nn='<button class="btn g 
  return `<div class="card pcta"><b>Turn on notifications</b><p class="small muted">Know when a Strava run syncs, get a nudge to log meals and workouts, and a heads-up before your streak breaks. You pick which, and they stay quiet overnight.</p><div class="row"><button class="btn s" data-pcta="on"${PUSHBUSY?' disabled':''}>${PUSHBUSY?'Turning on…':'Turn on'}</button>${nn}</div></div>`}
 function renderPushCta(){const el=$('pushcta');if(el)same(el,pushCtaHTML())}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pcta]');if(!b)return;if(b.dataset.pcta==='on')pushOn();else{const a=G.pushAsk||{};G.pushAsk={n:(a.n||0)+1,at:Date.now()};saveG();renderPushCta()}});
+
+/* ---------- where you started: day-3 snapshot per zone, check-ins at day 30/90/180/365, then vs now in You → Start ---------- */
+// Photos: kept on this phone (IndexedDB) and, unless switched off, backed up to a private folder only this account can open
+// (Supabase storage bucket "start", supabase/start-photos.sql). Numbers, ratings and notes live in hub.game.v1 (your own account).
+const IDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('sd-start',1);r.onupgradeneeded=()=>r.result.createObjectStore('pics');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function picPut(k,v){const db=await IDB();return new Promise((res,rej)=>{const t=db.transaction('pics','readwrite');t.objectStore('pics').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+async function picGet(k){try{const db=await IDB();return await new Promise(res=>{const q=db.transaction('pics').objectStore('pics').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}}
+async function picDel(k){try{const db=await IDB();await new Promise(res=>{const t=db.transaction('pics','readwrite');t.objectStore('pics').delete(k);t.oncomplete=res;t.onerror=res})}catch(e){}}
+async function sbUid(){try{const s=window.MC_SB&&(await window.MC_SB.auth.getSession()).data.session;return s&&s.user&&s.user.id||null}catch(e){return null}}
+const bkOn=()=>G.stBackup!==false;
+async function cloudPut(key,url){if(!bkOn())return false;const uid=await sbUid();if(!uid)return false;try{const{error}=await window.MC_SB.storage.from('start').upload(uid+'/'+key+'.jpg',dataToBlob(url),{upsert:true,contentType:'image/jpeg'});return !error}catch(e){return false}}
+async function picLoad(key){let v=await picGet(key);if(v)return v;const uid=await sbUid();if(!uid)return null;
+ try{const{data}=await window.MC_SB.storage.from('start').download(uid+'/'+key+'.jpg');if(!data)return null;v=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=()=>r(null);fr.readAsDataURL(data)});if(v)picPut(key,v).catch(()=>{});return v}catch(e){return null}}
+const allPicKeys=()=>{const o=[];Object.values(G.start||{}).forEach(x=>(x&&x.e||[]).forEach(e=>(e.pk||[]).forEach(k=>o.push(k))));return o};
+async function backupAll(){let n=0;for(const k of allPicKeys()){const v=await picGet(k);if(v&&await cloudPut(k,v))n++}return n}
+async function cloudWipe(){const uid=await sbUid();if(!uid)return;try{await window.MC_SB.storage.from('start').remove(allPicKeys().map(k=>uid+'/'+k+'.jpg'))}catch(e){}}
+
+const STK={body:{n:'Body',z:['forge','lab'],t:'Your body, day one',p:'Front and side photo plus your weight. Private to you.'},
+ vault:{n:'Money',z:['vault'],t:'Your money, day one',p:'What you had when you started. Check the numbers and fix anything that\'s off.'},
+ dojo:{n:'Discipline',z:['dojo'],t:'Your discipline, day one',p:'Be honest. Nobody else sees this.'},
+ sanctum:{n:'Headspace',z:['sanctum'],t:'Your headspace, day one',p:'A few lines to your future self. Private.'}};
+const MS=[30,90,180,365];
+const ymdOK=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v);
+const SE=k=>{const x=(G.start||{})[k];return x&&Array.isArray(x.e)&&x.e.length?x:null};
+const dIn=d=>Math.round((pd(today())-pd(d))/864e5);
+const dLab=d=>pd(d).toLocaleDateString('en-AU',{day:'numeric',month:'short'});
+function stSince(k){const ds=STK[k].z.filter(z=>on(z)).map(z=>(G.su||{})[z]).filter(ymdOK);return ds.length?ds.sort()[0]:null}
+function stCk(k){const x=SE(k);if(!x)return 0;const t=today();let due=0;for(const m of MS){const md=addD(x.d,m);if(md>t)break;due=x.e.some(e=>e.d>=md)?0:m}return due}
+function stNext(k){const x=SE(k);if(!x)return null;for(const m of MS){const md=addD(x.d,m);if(md>today()&&!x.e.some(e=>e.d>=md))return{m,d:md}}return null}
+function stDue(){if(DEMO||!G.onb)return null;const sz=G.stSnooze||{},t=today();
+ for(const k of Object.keys(STK)){if(!STK[k].z.some(z=>on(z)))continue;if(!SE(k)){const d=stSince(k);if(d&&addD(d,3)<=t&&sz[k]!==t)return{k,m:0};continue}const m=stCk(k);if(m&&sz[k+':'+m]!==t)return{k,m}}return null}
+function renderStartCta(){const el=$('startcta');if(!el)return;const q=stDue();
+ same(el,q?`<div class="card stcta"><span class="k">${q.m?'Day '+q.m+' check-in':'Day 3'} · ${esc(STK[q.k].n)}</span><b>${q.m?'See how far you\'ve come':'Lock in where you started'}</b><p class="small muted">${q.m?'Same photos, same numbers as day one. Thirty seconds.':'Thirty seconds now, and in a few months you\'ll see exactly how far you\'ve come.'}</p><div class="row"><button class="btn s" data-stgo="${q.k}">${q.m?'Check in':'Do it'}</button><button class="btn g s" data-stlater="${q.k}${q.m?':'+q.m:''}">Tomorrow</button></div></div>`:'')}
+// current numbers
+function kgNow(){const l=get('hub.log.v1'),ds=l&&l.d?Object.keys(l.d).filter(d=>+l.d[d].kg>0).sort():[];if(ds.length)return{kg:+l.d[ds[ds.length-1]].kg,d:ds[ds.length-1]};const p=get('hub.profile.v1')||{};return +p.kg>0?{kg:+p.kg,d:''}:null}
+function cashNow(){const l=get('ml.lvl')||{},P=get('ml.port'),inv=P&&Array.isArray(P.h)&&!P.sample?P.h.reduce((a,h)=>a+(+h.q>0?(+h.q)*(+h.p||0):(+h.p||0)),0):0,sav=+l.sav||0,debt=+l.debt||0;return{sav,debt,inv:Math.round(inv),net:Math.round(sav+inv-debt)}}
+function keptPct(from,to){const o=get('ds.v1');if(!o||!o.h||o.sample)return null;let due=0,dn=0;for(let d=from;d<=to;d=addD(d,1)){const D=dueOn(o,d);due+=D.length;dn+=((o.done||{})[d]||[]).filter(id=>D.some(h=>h.id===id)).length}return due?Math.round(dn/due*100):null}
+
+/* ---- body camera: 3:4 frame, faint ghost of day one to line up, self-timer ---- */
+let SCS=null,SCF='user',SCT=0,SCTM=0;
+function scStop(){try{SCS&&SCS.getTracks().forEach(t=>t.stop())}catch(e){}SCS=null;clearInterval(SCTM)}
+async function scStart(){scStop();SCS=await navigator.mediaDevices.getUserMedia({video:{facingMode:SCF,width:{ideal:1440}},audio:false});const v=$('stvid');v.srcObject=SCS;v.classList.toggle('mir',SCF==='user');await v.play()}
+function crop34From(src,w,h,mir){const r=3/4;let sw=w,sh=h;if(w/h>r)sw=h*r;else sh=w/r;const sx=(w-sw)/2,sy=(h-sh)/2,W=Math.min(900,Math.round(sw)),H=Math.round(W/r),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');if(mir){x.translate(W,0);x.scale(-1,1)}x.drawImage(src,sx,sy,sw,sh,0,0,W,H);return cv.toDataURL('image/jpeg',.8)}
+async function crop34(file){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});return crop34From(im,im.naturalWidth,im.naturalHeight,false)}finally{URL.revokeObjectURL(url)}}
+function bodyShot(ghost){return new Promise(async res=>{
+ const pick=()=>{const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{try{res(f.files[0]?await crop34(f.files[0]):null)}catch(e){res(null)}};f.click()};
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return pick();
+ const g=$('stghost');g.hidden=!ghost;if(ghost){g.src=ghost;g.style.opacity=$('stgop').value/100}$('stgrow').hidden=!ghost;$('stguide').hidden=!!ghost;
+ $('sthint').textContent=ghost?'Line yourself up with the faint outline: same spot, same distance, same light.':'Head to knees in the frame, good light, phone at chest height. Prop it up and use the timer.';
+ $('sttimer').textContent=SCT?SCT+'s timer':'Timer off';$('stcount').hidden=true;$('stcam').hidden=false;let busy=0;
+ const done=v=>{scStop();$('stcam').hidden=true;res(v)};
+ const snap=()=>{const v=$('stvid');if(!v.videoWidth)return;done(crop34From(v,v.videoWidth,v.videoHeight,SCF==='user'))};
+ $('stshut').onclick=()=>{if(busy)return;if(!SCT)return snap();busy=1;let n=SCT;const c=$('stcount');c.hidden=false;c.textContent=n;SCTM=setInterval(()=>{n--;if(n<=0){clearInterval(SCTM);c.hidden=true;busy=0;snap()}else c.textContent=n},1000)};
+ $('stcx').onclick=()=>done(null);$('stlib').onclick=()=>{scStop();$('stcam').hidden=true;pick()};
+ $('stflip').onclick=()=>{SCF=SCF==='user'?'environment':'user';scStart().catch(()=>{})};
+ $('sttimer').onclick=()=>{SCT=SCT===0?3:SCT===3?10:0;$('sttimer').textContent=SCT?SCT+'s timer':'Timer off'};
+ $('stgop').oninput=e=>{g.style.opacity=e.target.value/100};
+ try{await scStart()}catch(e){scStop();$('stcam').hidden=true;pick()}})}
+
+/* ---- the snapshot form (day one and every check-in) ---- */
+let STD=null;
+const rateRow=v=>`<div class="rate" role="radiogroup">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-strate="1" data-v="${n}" aria-pressed="${v===n}">${n}</button>`).join('')}</div>`;
+function stOpen(k){const x=SE(k),ck=!!x;STD={k,ck,m:ck?stCk(k):0,pics:[null,null],ghost:[null,null]};
+ if(k==='body'){const w=kgNow();STD.kg=w?w.kg:'';STD.waist='';if(ck){const f=x.e[0];(f.pk||[]).forEach((p,i)=>picLoad(p).then(v=>{if(STD&&STD.k==='body')STD.ghost[i]=v}))}}
+ if(k==='vault')Object.assign(STD,cashNow());
+ if(k==='dojo'||k==='sanctum'){STD.rate=0;STD.quit='';STD.note=''}
+ stDraw();$('stsn').hidden=false}
+function stDraw(){const k=STD.k,M=STK[k],ck=STD.ck,x=SE(k),f=x&&x.e[0];
+ let h=`<span class="k">${ck?(STD.m?'Day '+STD.m+' check-in':'Check-in · day '+dIn(x.d)):'Day one'} · ${esc(M.n)}</span><h2 style="margin:2px 0 0">${ck?'Where you are now':esc(M.t)}</h2><p class="small muted">${ck?'Same as day one, so the comparison is fair.':esc(M.p)}</p>`;
+ if(k==='body'){h+=`<div class="stpics">${['Front','Side'].map((n,i)=>`<div class="stslot"><button type="button" class="stpic" data-stshot="${i}" aria-label="${STD.pics[i]?'Retake':'Take'} ${n.toLowerCase()} photo">${STD.pics[i]?`<img src="${STD.pics[i]}" alt="">`:`<span><b>${n}</b><br>${i?'optional':'tap to take'}</span>`}</button><button type="button" class="lnk small" data-stlibi="${i}">or choose a photo</button></div>`).join('')}</div>
+  <label for="stkg">Weight (kg)</label><input id="stkg" type="number" inputmode="decimal" step="0.1" value="${STD.kg}"><label for="stw">Waist (cm, optional)</label><input id="stw" type="number" inputmode="decimal" step="0.5" value="${STD.waist}" placeholder="${f&&f.waist?'day one: '+f.waist+' cm':'around the belly button'}">`}
+ if(k==='vault')h+=[['sav','Savings (A$)'],['inv','Investments (A$)'],['debt','Debt (A$)']].map(([q,n])=>`<label for="stv-${q}">${n}</label><input id="stv-${q}" type="number" inputmode="decimal" value="${STD[q]}">`).join('');
+ if(k==='dojo')h+=`<label>Your discipline right now, 1 to 10</label>${rateRow(STD.rate)}${ck?(f&&f.quit?`<p class="small muted" style="margin-top:10px">Day one you said you were done with <b>${esc(f.quit)}</b>.</p>`:''):`<label for="stq">One habit you're done with</label><input id="stq" type="text" maxlength="80" value="${esc(STD.quit)}" placeholder="e.g. scrolling in bed">`}`;
+ if(k==='sanctum')h+=`<label>Your headspace right now, 1 to 10</label>${rateRow(STD.rate)}<label for="stn">${ck?'Where you\'re at now':'Where you\'re at, to future you'}</label><textarea id="stn" maxlength="1200" placeholder="Be straight with yourself.">${esc(STD.note)}</textarea>`;
+ h+=`<p class="small err" id="sterr"></p><div class="row"><button class="btn" data-stsave>Lock it in</button><button class="btn g" data-stx>Cancel</button></div>`;
+ $('stsnp').innerHTML=h}
+function stRead(){const v=id=>{const e=$(id);return e?e.value:null},set=(f,id)=>{const x=v(id);if(x!=null)STD[f]=x};if(STD.k==='body'){set('kg','stkg');set('waist','stw')}if(STD.k==='vault')['sav','inv','debt'].forEach(q=>set(q,'stv-'+q));set('quit','stq');set('note','stn')}
+async function stSave(){stRead();const k=STD.k,ck=STD.ck,t=today(),err=m=>{$('sterr').textContent=m};const e={d:t};
+ if(k==='body'){const kg=+STD.kg;if(!STD.pics[0])return err('Take at least the front photo.');if(!(kg>30&&kg<300))return err('Add your weight.');e.kg=Math.round(kg*10)/10;if(+STD.waist>30)e.waist=+STD.waist;e.pk=[];
+  try{for(let i=0;i<2;i++)if(STD.pics[i]){const key='body-'+t+'-'+i;await picPut(key,STD.pics[i]);e.pk.push(key)}}catch(x){return err('Couldn\'t save the photo on this phone.')}}
+ if(k==='vault'){['sav','inv','debt'].forEach(q=>e[q]=Math.max(0,Math.round(+STD[q]||0)));e.net=e.sav+e.inv-e.debt}
+ if(k==='dojo'){if(!STD.rate)return err('Pick a number.');e.rate=STD.rate;if(!ck){e.quit=String(STD.quit||'').trim().slice(0,80);const s0=stSince('dojo');const kp=s0&&keptPct(s0,addD(s0,2));if(kp!=null)e.kept=kp}else{const kp=keptPct(addD(t,-6),t);if(kp!=null)e.kept=kp}}
+ if(k==='sanctum'){if(!STD.rate)return err('Pick a number.');e.rate=STD.rate;e.note=String(STD.note||'').trim().slice(0,1200)}
+ G.start=G.start||{};const x=SE(k);if(x){x.e=[...x.e.filter((y,i)=>i===0||y.d!==t),e]}else G.start[k]={d:t,e:[e]};saveG();
+ const pics=(e.pk||[]).slice();$('stsn').hidden=true;STD=null;renderStartCta();stvRender();toast(ck?'<b>Checked in</b>see it in You → Start':'<b>Locked in</b>see it any time in You → Start','hq');
+ if(pics.length&&bkOn()){let ok=true;for(const p of pics){const v=await picGet(p);if(!v||!await cloudPut(p,v))ok=false}if(!ok)toast('<b>Saved on this phone</b>the private backup will retry later','hq')}}
+document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-stgo],[data-stlater],[data-stsave],[data-stx],[data-strate],[data-stshot],[data-stlibi],[data-stsel],[data-stbk],[data-stwipe]');if(!t)return;
+ if(t.dataset.stgo){stOpen(t.dataset.stgo)}
+ else if(t.dataset.stlater){G.stSnooze={...(G.stSnooze||{}),[t.dataset.stlater]:today()};saveG();renderStartCta()}
+ else if(t.dataset.stsave!=null){t.disabled=true;await stSave();t.disabled=false}
+ else if(t.dataset.stx!=null){$('stsn').hidden=true;STD=null}
+ else if(t.dataset.strate&&STD){stRead();STD.rate=+t.dataset.v;stDraw()}
+ else if(t.dataset.stshot&&STD){stRead();const i=+t.dataset.stshot,v=await bodyShot(STD.ghost[i]);if(v&&STD){STD.pics[i]=v;stDraw()}}
+ else if(t.dataset.stlibi&&STD){stRead();const i=+t.dataset.stlibi,f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{if(!f.files[0]||!STD)return;try{STD.pics[i]=await crop34(f.files[0]);stDraw()}catch(x){}};f.click()}
+ else if(t.dataset.stsel){const[k,i]=t.dataset.stsel.split(':');STSEL[k]=+i;stvRender()}
+ else if(t.dataset.stbk){if(t.dataset.stbk==='on'){G.stBackup=true;saveG();stvRender();const n=await backupAll();toast(n?`<b>Backed up</b>${n} photo${n>1?'s':''}, private to you`:'<b>Backup on</b>new photos go to your private folder','hq')}else{if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Tap again: turn off and delete the backup';return}await cloudWipe();G.stBackup=false;saveG();stvRender();toast('<b>Backup off</b>photos now stay only on this phone','hq')}}
+ else if(t.dataset.stwipe!=null){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Tap again to delete every Start photo for good';return}await cloudWipe();for(const k of allPicKeys())await picDel(k);if(G.start&&G.start.body){delete G.start.body;saveG()}stvRender();renderStartCta();toast('<b>Deleted</b>body photos removed from this phone and the backup','hq')}});
+document.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('[data-cmpr]');if(!r)return;const w=r.closest('.cmp');if(w)w.querySelector('.cb').style.clipPath=`inset(0 ${100-r.value}% 0 0)`;const l=w&&w.querySelector('.cline');if(l)l.style.left=r.value+'%'});
+
+/* ---- You → Start ---- */
+const STSEL={};
+const sgn=(n,u='')=>(n>0?'+':n<0?'−':'±')+Math.abs(n)+u;
+function spark(vals){if(vals.length<2)return'';const mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1,W=120,H=34,pts=vals.map((v,i)=>`${(i/(vals.length-1)*W).toFixed(1)},${(H-3-(v-mn)/r*(H-6)).toFixed(1)}`).join(' ');return`<svg class="spk" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="var(--brass)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+function chips(k,x,sel){return x.e.length>1?`<div class="stchips">${x.e.map((e,i)=>`<button type="button" data-stsel="${k}:${i}" aria-pressed="${i===sel}">${i?'Day '+Math.round((pd(e.d)-pd(x.d))/864e5):'Day 1'}<small>${dLab(e.d)}</small></button>`).join('')}</div>`:''}
+function nextLine(k){const n=stNext(k),c=stCk(k);return c?`<button class="btn s" data-stgo="${k}">Day ${c} check-in</button>`:`<span class="small muted">${n?`Next check-in: day ${n.m}, ${dLab(n.d)}`:'All milestones done.'}</span> <button class="btn g s" data-stgo="${k}">Check in now</button>`}
+function stvRender(){const el=$('startv');if(!el)return;const t=today(),ks=Object.keys(STK),firsts=ks.map(k=>SE(k)).filter(Boolean).map(x=>x.d).sort();
+ let h=`<div class="stv">${firsts.length?`<div class="sthero"><span class="k">Where you started</span><b>Day ${dIn(firsts[0])+1}</b><span class="small muted">since ${pd(firsts[0]).toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})}</span></div>`:`<div class="sthero"><span class="k">Where you started</span><b>Day one</b><span class="small muted">Each zone takes a snapshot 3 days after you set it up, then you check in at day 30, 90, 180 and a year.</span></div>`}`;
+ for(const k of ks){const M=STK[k],x=SE(k),since=stSince(k);if(!M.z.some(z=>on(z))&&!x)continue;
+  h+=`<section class="stz"><div class="stzh"><span class="k">${esc(M.n)}</span>${x?`<span class="dx">Day ${dIn(x.d)+1}</span>`:''}</div>`;
+  if(!x){h+=`<p class="small muted">${since?(addD(since,3)<=t?`Ready now. <button class="btn s" data-stgo="${k}">Lock it in</button>`:`Unlocks ${pd(addD(since,3)).toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'short'})}, 3 days after you set it up.`):`Unlocks 3 days after you set up ${M.z.map(z=>Z[z].n).join(' or ')}.`}</p></section>`;continue}
+  const f=x.e[0],last=x.e.length-1,sel=Math.min(STSEL[k]??last,last),c=x.e[sel];
+  if(k==='body'){const w=kgNow(),live=w&&w.d&&w.d>x.e[last].d?w:null;
+   h+=sel>0?`<div class="cmp"><div class="ca" data-stimg="${esc((c.pk||[])[0]||'')}"></div><div class="cb" data-stimg="${esc((f.pk||[])[0]||'')}" style="clip-path:inset(0 50% 0 0)"></div><div class="cline" style="left:50%"></div><span class="cla">Day 1</span><span class="clb">Day ${Math.round((pd(c.d)-pd(x.d))/864e5)}</span><input type="range" min="0" max="100" value="50" data-cmpr aria-label="Slide to compare day one with day ${Math.round((pd(c.d)-pd(x.d))/864e5)}"></div>`
+    :`<div class="cmp one"><div class="ca" data-stimg="${esc((f.pk||[])[0]||'')}"></div><span class="cla">Day 1</span></div>`;
+   h+=chips(k,x,sel);const kg=sel>0?c.kg:(live?live.kg:null);
+   h+=`<div class="stbig">${kg!=null?`<b class="${kg<f.kg?'dn':'up'}">${sgn(Math.round((kg-f.kg)*10)/10,' kg')}</b><span>${f.kg} → ${kg} kg${sel>0&&c.waist&&f.waist?` · waist ${sgn(c.waist-f.waist,' cm')}`:''}</span>`:`<b>${f.kg} kg</b><span>day one${f.waist?' · '+f.waist+' cm waist':''}</span>`}${spark([...x.e.map(e=>e.kg),...(live?[live.kg]:[])])}</div>`}
+  if(k==='vault'){const has=!!get('ml.lvl'),cn=cashNow(),now=has?cn.net:x.e[last].net,d=now-f.net;
+   h+=`<div class="stbig"><b class="${d>=0?'gd':'bd'}">${d>=0?'+':'−'}${money(Math.abs(d))}</b><span>${money(f.net)} → ${money(now)} net${has?' · live from the Vault':''}</span>${spark([...x.e.map(e=>e.net),...(has?[cn.net]:[])])}</div><p class="small muted" style="margin:6px 0 0">Day one: saved ${money(f.sav)}${f.inv?' · invested '+money(f.inv):''} · debt ${money(f.debt)}</p>`}
+  if(k==='dojo'){const k7=keptPct(addD(t,-6),t),lr=x.e[last].rate;h+=`<div class="stbig"><b class="${lr>=f.rate?'gd':'bd'}">${f.rate} → ${lr}</b><span>discipline out of 10${f.kept!=null||k7!=null?` · standards kept ${f.kept!=null?f.kept+'% first 3 days':''}${f.kept!=null&&k7!=null?', ':''}${k7!=null?k7+'% this week':''}`:''}</span>${spark(x.e.map(e=>e.rate))}</div>${f.quit?`<p class="small" style="margin:6px 0 0">Done with: <b>${esc(f.quit)}</b></p>`:''}`}
+  if(k==='sanctum'){const lr=x.e[last].rate;h+=`<div class="stbig"><b class="${lr>=f.rate?'gd':'bd'}">${f.rate} → ${lr}</b><span>headspace out of 10</span>${spark(x.e.map(e=>e.rate))}</div>${x.e.filter(e=>e.note).map((e,i)=>`<details class="stnote"${i===0?' open':''}><summary>${e===f?'Day 1':'Day '+(Math.round((pd(e.d)-pd(x.d))/864e5))} · ${dLab(e.d)}</summary><p>${esc(e.note)}</p></details>`).join('')}`}
+  h+=`<div class="stnext">${nextLine(k)}</div></section>`}
+ if(SE('body'))h+=`<section class="stz stpriv"><div class="stzh"><span class="k">Photo privacy</span></div><p class="small muted">${bkOn()?'Your body photos are on this phone and backed up to a private folder only your account can open. Nobody else, ever.':'Your body photos are only on this phone. Lose or reset it and they\'re gone.'}</p><div class="row">${bkOn()?'<button class="btn g s" data-stbk="off">Turn off backup</button>':'<button class="btn s" data-stbk="on">Back them up privately</button>'}<button class="btn g s" data-stwipe>Delete all photos</button></div></section>`;
+ el.innerHTML=h+'</div>';
+ el.querySelectorAll('[data-stimg]').forEach(d=>{const key=d.dataset.stimg;if(!key){d.innerHTML='';return}picLoad(key).then(v=>{d.innerHTML=v?`<img src="${v}" alt="">`:'<small>Photo not on this phone</small>'})})}
 /* ---------- reminders: the app tells the server just enough to nudge at the right time (supabase/reminders.sql) ---------- */
-const RMK=[['strava','Strava synced','straight away'],['plan','Today\'s session','morning heads-up'],['train','Log your workout','2 hours after your session time'],['meals','Meals','breakfast 10am, lunch 1:30pm, dinner 7:45pm if empty'],['dojo','Dojo standards','8pm'],['vault','Spending','8:30pm'],['sanctum','Sanctum','9pm'],['streak','Streak on the line','9:15pm'],['weekly','Weekly recap','Sunday 6pm']];
+const RMK=[['strava','Strava synced','straight away'],['plan','Today\'s session','morning heads-up'],['train','Log your workout','2 hours after your session time'],['meals','Meals','breakfast 10am, lunch 1:30pm, dinner 7:45pm if empty'],['dojo','Dojo standards','8pm'],['vault','Spending','8:30pm'],['sanctum','Sanctum','9pm'],['streak','Streak on the line','9:15pm'],['checkin','Progress check-ins','day 3, 30, 90 and 180, at 10am'],['weekly','Weekly recap','Sunday 6pm']];
 const rmPrefs=()=>Object.assign({},G.push||{});
 function rmHTML(){const P=rmPrefs();return `<div class="rmset"><p class="small muted" style="margin:10px 0 6px">Pick your nudges. Never before 5:30am or after 9:45pm, at least an hour apart, and none while you're already in the app.</p>${RMK.map(([k,n,w])=>`<label class="rmk"><input type="checkbox" data-rmk="${k}"${P[k]===false?'':' checked'}><span><b>${n}</b><small>${w}</small></span></label>`).join('')}</div>`}
 document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('[data-rmk]');if(!c)return;G.push=rmPrefs();if(c.checked)delete G.push[c.dataset.rmk];else G.push[c.dataset.rmk]=false;saveG();rmQueue(1)});
@@ -2921,7 +3068,7 @@ function rmPlan(){
  const Q=quests(R,t,G.q,G),q={};['std','sn','track'].forEach(id=>{const x=Q.find(y=>y.id===id&&!y.setup);if(x)q[id]=x.ok?1:0});
  const z={};ZK.forEach(k=>z[k]=on(k,t));
  let tz='Australia/Sydney';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}
- return{tz,prefs:rmPrefs(),days,food:{[t]:m},lab:on('lab',t),t:{d:t,q,streak:S.streak||0,left:Q.filter(x=>!x.extra&&!x.setup&&!x.ok).length,z}}}
+ return{tz,prefs:rmPrefs(),days,food:{[t]:m},lab:on('lab',t),t:{d:t,q,streak:S.streak||0,left:Q.filter(x=>!x.extra&&!x.setup&&!x.ok).length,z,ck:(q=>q?{k:q.k,n:STK[q.k].n,m:q.m}:null)(stDue())}}}
 let RMT=0,RMLAST='',RMOPEN=0;
 function rmQueue(now){clearTimeout(RMT);RMT=setTimeout(rmPub,now?300:4000)}
 async function rmPub(){try{if(!PUSHON||!window.MC_SB||DEMO)return;const p=rmPlan();if(!p)return;const j=JSON.stringify(p),vis=document.visibilityState==='visible',stale=vis&&Date.now()-RMOPEN>10*60000;

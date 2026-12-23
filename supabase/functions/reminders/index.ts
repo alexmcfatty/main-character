@@ -18,7 +18,7 @@ if (VAPID_PUB && VAPID_PRIV) webpush.setVapidDetails(VAPID_SUB, VAPID_PUB, VAPID
 
 const QUIET_FROM = 21 * 60 + 45, QUIET_TO = 5 * 60 + 30; // nothing between 9:45 pm and 5:30 am
 const GAP = 60;      // minutes between two reminders
-const CAP = 7;       // reminders a day at most (Strava alerts don't count)
+const CAP = 8;       // reminders a day at most (Strava alerts don't count)
 const RECENT = 30;   // app opened in the last 30 min: hold the nudge, they're already on it
 
 type Day = { tr?: string; at?: string; done?: boolean };
@@ -65,6 +65,9 @@ function nudges(r: Row, d: string, dow: string): Nudge[] {
     L.push({ k: 'sanctum', from: 21 * 60, to: QUIET_FROM, ok: true, title: 'Before bed', body: 'Three gratitudes and a few lines in the Sanctum.', url: './#sanctum' });
   if (on('streak') && streak >= 2 && left > 0)
     L.push({ k: 'streak', from: 21 * 60 + 15, to: QUIET_FROM, ok: true, title: `${streak}-day streak on the line`, body: `${left} thing${left > 1 ? 's' : ''} left today. Don't hand it back.`, url: './#hq' });
+  const ck = today && T.ck && typeof T.ck === 'object' ? T.ck as { n?: string; m?: number } : null;
+  if (on('checkin') && ck)
+    L.push({ k: 'checkin', from: 10 * 60, to: 20 * 60, ok: true, title: ck.m ? `Day ${ck.m} check-in` : 'Lock in where you started', body: ck.m ? `${ck.n || 'Progress'}: same photos, same numbers as day one. See how far you've come.` : `${ck.n || 'Day 3'}: thirty seconds now, and in a few months you'll see exactly how far you've come.`, url: './#hq' });
   if (on('weekly') && dow === 'Sun')
     L.push({ k: 'weekly', from: 18 * 60, to: 20 * 60 + 30, ok: true, title: 'Week\'s nearly done', body: 'See how you went and set up next week.', url: './#hq' });
   return L;
