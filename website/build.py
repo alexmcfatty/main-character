@@ -46,6 +46,7 @@ for f in EXTRAS:
 # the Lab's food database: downloaded only when someone first searches, then cached on the phone
 shutil.copy(ROOT / 'food' / 'foods-au.json', OUT / 'foods-au.json')
 shutil.copy(ROOT / 'food' / 'foods-extra.json', OUT / 'foods-extra.json')
+shutil.copy(ROOT / 'sanctum' / 'bible-kw.json', OUT / 'bible-kw.json')   # Bible chapter key words (World English Bible, public domain)
 # install files (icon, manifest, offline worker), privacy page and hosting headers
 for f in (WEB / 'pwa').iterdir():
     if f.name == 'icon.svg':

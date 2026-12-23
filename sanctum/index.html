@@ -281,6 +281,12 @@ html.mgon,html.mgon body{overflow:hidden}
 .wans{font:700 28px/1 Archivo,Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .mscore.sm{font-size:clamp(54px,17vw,84px)}
 @media(prefers-reduced-motion:reduce){.wt.fl,.wt.bn,.wr.sh{animation:none}}
+.pvok{font-size:11px;font-weight:700;color:var(--gold,#c8a24a);margin-left:6px}.pvno{font-size:11px;color:var(--soft,#999);margin-left:6px}.pvhint{display:block;color:var(--soft)}
+.pnote{display:block;width:100%;margin-top:6px;min-height:38px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px}
+#rdc{margin:16px 0}.rdbox{padding:16px;border:1px solid var(--line);border-radius:16px}.rdbox h3{margin:4px 0 6px}.rdbar{height:8px;border-radius:99px;background:color-mix(in srgb,currentColor 10%,transparent);overflow:hidden;margin:8px 0 6px}.rdbar i{display:block;height:100%;background:var(--accent,#b98bb0)}
+.rdf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}.rdf label,.rdsum{display:grid;gap:4px;font-size:13px}.rdf input,.rdf select,.rdsum textarea,.rdbox label input{width:100%;min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit}
+.rdsum textarea{min-height:110px;margin-top:4px}.rdbad{color:#d4574b!important}.rdok{margin:10px 0}.seg2{display:flex;gap:8px;margin:10px 0}.opt2{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit}.opt2[aria-pressed=true]{border-color:var(--accent,#b98bb0);font-weight:700}
+.rdfin{margin:10px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold,#c8a24a) 14%,transparent)}
 </style>
 </head>
 <body>
@@ -293,6 +299,7 @@ html.mgon,html.mgon body{overflow:hidden}
 <div class="ch"><h2>Today's practices</h2><span class="small muted" id="date"></span></div>
 <div id="ssm" class="tip" hidden><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18h4v-4h4v-4h4V6h4"/></svg></span><div><b>Start small, then stack</b><span class="small muted" id="ssmt"></span><div class="acts"><button class="btn g sm" type="button" id="ssmok">Got it</button></div></div></div>
 <div id="list"></div>
+<div id="rdc"></div>
 <div class="addrow"><input id="newp" maxlength="50" placeholder="Add a practice" aria-label="New practice"><button class="btn" id="addp">Add</button></div>
 <div class="tools"><button class="btn g" id="edit">Edit list</button><button class="btn g" id="impbtn">Import from Claude</button></div>
 </div>
@@ -353,7 +360,7 @@ let S;try{S=JSON.parse(localStorage.getItem('sn.v1'))}catch(e){}
 if(S&&S.sample){S=null;try{localStorage.removeItem('sn.v1')}catch(e){}}
 if(!S||!Array.isArray(S.p))S={p:[],done:{},g:{},j:{}};
 S.done=S.done||{};S.g=S.g||{};S.j=S.j||{};
-const save=()=>{try{localStorage.setItem('sn.v1',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{syncPV()}catch(e){}try{localStorage.setItem('sn.v1',JSON.stringify(S))}catch(e){}};
 // The hub ticks practices too (Today list and the + sheet), so always start a change from the saved copy, never a stale one in memory
 const fresh=()=>{try{const o=JSON.parse(localStorage.getItem('sn.v1'));if(o&&Array.isArray(o.p))S=o}catch(e){}};
 addEventListener('storage',e=>{if(e.key==='sn.v1'||e.key==null){fresh();render()}});
@@ -368,6 +375,75 @@ function jrecShow(){const el=$('jrec');if(!el)return;const has=(S.p||[]).some(p=
 // burnout guard: early on, nudge people with a long list to lock in a few first. Advice only, never blocks adding.
 function ssmShow(){const el=document.getElementById('ssm');if(!el)return;const n=(S.p||[]).length,days=Object.keys(S.done||{}).filter(k=>(S.done[k]||[]).length).length;el.hidden=!!(S.sample||S.noSS||n<=4||days>=21);if(!el.hidden)document.getElementById('ssmt').textContent='You have '+n+' practices. Going all out in week one is how most people burn out by week three. Lock in 2 or 3 until they run on autopilot (about three weeks), then add more. Your call.'}
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='ssmok'){fresh();S.noSS=1;save();ssmShow()}});
+// ---------- proof: XP only for what you can show ----------
+// pv[date] = practice ids proven that day. Reflect: three gratitudes and a line. Reading: a logged reading with a real summary.
+// The Mind challenge: a scored game. Anything else: ticked plus a short written note (nt[date][id], 3+ words).
+// Ticks alone still keep the streak. Nothing written here is ever shown to anyone else; only the counts are.
+const words=t=>String(t||'').trim().split(/\s+/).filter(w=>/[a-z0-9]/i.test(w)).length;
+const isReadP=p=>!!p&&!/^reflect/i.test(p.n)&&/read|scripture|bible|wisdom|devotion/i.test(p.n);
+const readId=()=>(S.p.find(isReadP)||{}).id;
+function proven(id,d){const p=S.p.find(x=>x.id===id);if(!p)return false;if(id===mindId())return isOn(id,d);if(id===reflectId())return isOn(id,d);
+ if(isReadP(p))return !!(S.rd&&S.rd.log&&S.rd.log[d]&&S.rd.log[d].ok);return isOn(id,d)&&words(((S.nt||{})[d]||{})[id])>=3}
+function syncPV(){if(!S||!Array.isArray(S.p))return;const d=td();S.pv=S.pv||{};
+ const rid=readId();if(rid&&proven(rid,d)){const a=S.done[d]=S.done[d]||[];if(!a.includes(rid))a.push(rid)}
+ S.pv[d]=S.p.filter(p=>proven(p.id,d)).map(p=>p.id);
+ const cut=td(60);Object.keys(S.pv).forEach(k=>{if(k<cut)delete S.pv[k]})}
+
+// ---------- reading plan: the Bible (with your version) or any book, a daily goal, tracked to the last chapter ----------
+// rd = {b:{bible,code,name,ver,unit:'chapter'|'page',total,at,goal,start}, log:{date:{from,to,sum,v:[],ok}}, fin:[{name,ver,end,days}]}
+// The same XP whichever you read: faith is never required for anything.
+let BK=null,BKP=null,RDK='bible';
+const BVER=['NIV','ESV','KJV','NKJV','NLT','CSB','NASB','NRSV','WEB','Other'];
+function bkLoad(){if(BK)return Promise.resolve(BK);if(BKP)return BKP;BKP=fetch('bible-kw.json').then(r=>r.ok?r.json():null).then(j=>{BK=j;return j}).catch(()=>null);return BKP}
+const stemW=w=>{for(const x of ['ings','ing','edly','ed','eth','est','es','s'])if(w.length>x.length+3&&w.endsWith(x))return w.slice(0,-x.length);return w};
+// how many of the chapters' key words (people, places, ideas) the summary mentions (null if the word list isn't loaded)
+function bkHits(code,from,to,text){if(!BK||!BK.kw)return null;const K=new Set();for(let c=from;c<=to;c++)(BK.kw[code+'.'+c]||'').split(' ').forEach(k=>k&&K.add(k));
+ const W=new Set(String(text||'').toLowerCase().replace(/[’']s\b/g,'').match(/[a-z]{4,}/g)||[]);const hit=new Set();W.forEach(w=>{const s=stemW(w);if(K.has(s))hit.add(s)});return hit.size}
+function rdCard(){const el=$('rdc');if(!el)return;if(!S.p.length){el.innerHTML='';return}
+ const faith=S.p.some(p=>/pray|scripture|bible|psalm|devotion|worship/i.test(p.n+' '+(p.s||''))),rd=S.rd||{},b=rd.b,d=td(),lg=(rd.log||{})[d];
+ if(!b){const fin=(rd.fin||[]).slice(-1)[0],justFin=fin&&fin.end===d;
+  el.innerHTML=`<div class="rdbox">${justFin?`<p class="rdfin">✓ You finished <b>${esc(fin.name)}</b>. Pick your next one.</p>`:''}<span class="eyebrow">Reading plan</span><h3>${faith?'Read the Bible or any book, a little every day':'Read a book, a little every day'}</h3><p class="small muted">Set a daily goal and the app tracks you to the end. A short summary of what you read earns the XP. Only you ever see what you write; others only see that you're consistent.</p>
+  ${faith?`<div class="seg2"><button type="button" class="opt2" data-rdk="bible" aria-pressed="${RDK!=='book'}">The Bible</button><button type="button" class="opt2" data-rdk="book" aria-pressed="${RDK==='book'}">Another book</button></div>`:''}
+  ${(faith&&RDK!=='book')?`<div class="rdf"><label>Book<select id="rd-bk">${BK?BK.books.map(x=>`<option value="${x[0]}">${esc(x[1])} · ${x[2]} ch</option>`).join(''):'<option>Loading…</option>'}</select></label><label>Version<select id="rd-ver">${BVER.map(v=>`<option>${v}</option>`).join('')}</select></label><label>Chapters a day<select id="rd-goal">${[1,2,3,4,5].map(n=>`<option ${n===2?'selected':''}>${n}</option>`).join('')}</select></label></div>`
+  :`<div class="rdf"><label>Book title<input id="rd-name" maxlength="80" placeholder="e.g. Meditations"></label><label>Track by<select id="rd-unit"><option value="chapter">Chapters</option><option value="page">Pages</option></select></label><label>How many in total<input id="rd-total" inputmode="numeric" placeholder="e.g. 12"></label><label>A day<input id="rd-goal" inputmode="numeric" value="2"></label></div>`}
+  <button type="button" class="btn" data-rd="start">Start reading</button></div>`;if(faith&&RDK!=='book'&&!BK)bkLoad().then(()=>rdCard());return}
+ const U=b.unit==='page'?'page':'chapter',Us=U+'s',done=Math.min(b.total,b.at-1),pct=Math.round(done/b.total*100),from=Math.min(b.at,b.total),to=Math.min(b.total,b.at+b.goal-1);
+ const strk=(()=>{let n=0,i=lg&&lg.ok?0:1;while(n<400&&((rd.log||{})[td(i)]||{}).ok){n++;i++}return n})();
+ const head=`<span class="eyebrow">Reading plan${b.bible&&b.ver?' · '+esc(b.ver):''}</span><h3>${esc(b.name)}</h3><div class="rdbar"><i style="width:${pct}%"></i></div><p class="small muted">${done} of ${b.total} ${Us} · ${pct}%${strk?` · ${strk}-day streak`:''} · goal ${b.goal} a day</p>`;
+ if(lg&&lg.ok){el.innerHTML=`<div class="rdbox">${head}<p class="rdok">✓ Today: ${lg.to>lg.from?Us:U} ${lg.from}${lg.to>lg.from?'–'+lg.to:''} read and summarised. XP banked.</p><button type="button" class="lnk" data-rd="edit">Edit today's entry</button> · <button type="button" class="lnk" data-rd="change">Change book</button></div>`;return}
+ el.innerHTML=`<div class="rdbox">${head}<p><b>Today: ${to>from?Us:U} ${from}${to>from?'–'+to:''}</b></p>
+  <div class="rdf"><label>Read from<input id="rd-from" inputmode="numeric" value="${(lg&&lg.from)||from}"></label><label>to<input id="rd-to" inputmode="numeric" value="${(lg&&lg.to)||to}"></label></div>
+  <label class="rdsum">What did you read? A short summary in your own words${b.bible?': the people, places and ideas':''}<textarea id="rd-sum" maxlength="3000" placeholder="${b.bible?'e.g. Jesus talks with Nicodemus at night about being born again…':'The main idea, and one thing you\'ll take from it…'}">${esc((lg&&lg.sum)||'')}</textarea></label>
+  ${b.bible?`<label class="small">Two favourite verses (optional, just for you)<input id="rd-v1" maxlength="300" placeholder="e.g. John 3:16, or the words themselves" value="${esc(((lg&&lg.v)||[])[0]||'')}"><input id="rd-v2" maxlength="300" style="margin-top:6px" value="${esc(((lg&&lg.v)||[])[1]||'')}"></label>`:''}
+  <p class="small muted" id="rd-msg">${b.bible?'At least 25 words that mention who or what the chapters are about.':'At least 25 words in your own words.'} Only you see this.</p>
+  <button type="button" class="btn" data-rd="log">Log today's reading</button> <button type="button" class="lnk" data-rd="change">Change book</button></div>`;if(b.bible)bkLoad()}
+function rdStart(){fresh();clearSample();S.rd=S.rd||{log:{},fin:[]};const bible=!!$('rd-bk');let b;
+ if(bible){const bk=BK&&BK.books.find(x=>x[0]===$('rd-bk').value);if(!bk)return;b={bible:1,code:bk[0],name:bk[1],ver:$('rd-ver').value,unit:'chapter',total:bk[2],at:1,goal:+$('rd-goal').value||2,start:td()}}
+ else{const name=String($('rd-name').value||'').trim().slice(0,80),total=parseInt($('rd-total').value),goal=parseInt($('rd-goal').value)||1;if(!name||!(total>0)){($('rd-name').value?$('rd-total'):$('rd-name')).focus();return}
+  b={bible:0,name,unit:$('rd-unit').value==='page'?'page':'chapter',total:Math.min(5000,total),at:1,goal:Math.max(1,Math.min(200,goal)),start:td()}}
+ S.rd.b=b;save();render()}
+async function rdLog(){fresh();const rd=S.rd,b=rd&&rd.b;if(!b)return;const d=td(),msg=$('rd-msg'),sum=String($('rd-sum').value||'').trim();
+ const from=Math.max(1,parseInt($('rd-from').value)||b.at),to=Math.min(b.total,Math.max(from,parseInt($('rd-to').value)||from));
+ const bad=t=>{msg.textContent=t;msg.className='small rdbad'};
+ if(words(sum)<25)return bad(`Write a little more: ${words(sum)} of 25 words.`);
+ const prev=Object.entries(rd.log||{}).filter(([k])=>k!==d).map(([,x])=>String(x.sum||'').toLowerCase().trim());
+ if(prev.includes(sum.toLowerCase()))return bad('That matches an earlier entry. Write about today\'s reading.');
+ if(b.bible){await bkLoad();const h=bkHits(b.code,from,to,sum);if(h!=null&&h<2)return bad(`Mention who or what ${b.name} ${from}${to>from?'–'+to:''} is about: a person, place or idea from the ${to>from?'chapters':'chapter'}.`)}
+ const v=b.bible?[$('rd-v1').value,$('rd-v2').value].map(x=>String(x||'').trim().slice(0,300)).filter(Boolean):[];
+ const was=(rd.log||{})[d];rd.log=rd.log||{};rd.log[d]={from,to,sum,v,ok:1,at:Date.now()};
+ b.at=Math.max(was?1:b.at,to+1);
+ if(b.at>b.total){rd.fin=rd.fin||[];rd.fin.push({name:b.name,ver:b.ver||'',end:d,days:Object.keys(rd.log).filter(k=>k>=b.start).length});rd.b=null}
+ save();render()}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-rd],[data-rdk]');if(!t)return;
+ if(t.dataset.rdk){RDK=t.dataset.rdk;rdCard();return}const a=t.dataset.rd;
+ if(a==='start')rdStart();else if(a==='log')rdLog();
+ else if(a==='edit'){fresh();const lg=S.rd&&S.rd.log[td()];if(lg&&S.rd.b){lg.ok=0;S.rd.b.at=lg.from}save();render()}
+ else if(a==='change'){if(confirm('Stop this book and pick another? Your reading history stays.')){fresh();S.rd.b=null;save();render()}}});
+// the reading summary has to be typed: no pasting (or dropping) text in, so it's in your own words
+['paste','drop'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.id==='rd-sum'){e.preventDefault();const m=$('rd-msg');if(m){m.textContent='Type it in your own words. Pasting is off for summaries.';m.className='small rdbad'}}},true));
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.id==='rd-sum'&&/^insertFromPaste|insertFromDrop/.test(e.inputType||''))e.preventDefault()},true);
+// a written note turns a tick into proof (and XP) for practices you can't otherwise show
+document.addEventListener('change',e=>{const t=e.target;if(!t.classList||!t.classList.contains('pnote'))return;fresh();const d=td();S.nt=S.nt||{};S.nt[d]=S.nt[d]||{};S.nt[d][t.dataset.n]=String(t.value||'').trim().slice(0,300);save();render()});
 function render(){setTimeout(ssmShow,0);setTimeout(jrecShow,0);
  const d=td(),D=due(d);
  $('date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
@@ -377,11 +453,11 @@ function render(){setTimeout(ssmShow,0);setTimeout(jrecShow,0);
  $('newp').placeholder='Add a practice';
  $('samp').innerHTML=!S.p.length?'<div class="choose"><span class="eyebrow">Pick how you want to start</span><div class="ch2"><button class="opt" data-start="mind"><b>Mind only</b><span>Stillness, reading, reflection and learning</span></button><button class="opt" data-start="faith"><b>Faith and mind</b><span>The same, plus prayer and scripture</span></button></div><button class="mcopt" type="button" data-mcopt aria-pressed="'+MCOPT+'"><span class="tg" aria-hidden="true"></span><span><b>Add the daily Mind challenge</b><small>Optional, for Mind only: a 2-minute brain game that ticks itself</small></span></button></div>':(faith?'':'<p class="faith">Faith matters to you? <button class="lnk" data-addfaith="1">Add prayer and scripture</button></p>');
  const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>';
- $('list').innerHTML=S.p.length?S.p.map(p=>{const dueToday=D.includes(p),o=isOn(p.id,d),k=streak(p.id),mind=p.id===mindId(),auto=p.id===reflectId()||mind;return `<div class="pr${dueToday?'':' off'}"><button class="ck" data-t="${esc(p.id)}" aria-pressed="${o}" ${!dueToday||auto?'disabled':''} aria-label="${esc(p.n)}">${CK}</button><div><b>${esc(p.n)}</b>${(dueToday&&p.s)||!dueToday||auto?`<small>${dueToday?esc(p.s||''):'Not today'}${auto?(dueToday&&p.s?' · ':'')+(mind?(o?'Ticked by today\'s games':'Ticks itself when you finish any daily game <button class="lnk" type="button" data-mc="play">Play</button>'):'Ticks itself when you write'):''}</small>`:''}</div><div class="hr"><span class="st${k?' hot':''}">${k}<small>day streak</small></span><button class="del" data-d="${esc(p.id)}" aria-label="Delete ${esc(p.n)}">${BIN}</button></div></div>`}).join(''):'<p class="empty">No practices yet. Pick a starter set above, add your own below, or import from Claude.</p>';
+ $('list').innerHTML=S.p.length?S.p.map(p=>{const dueToday=D.includes(p),o=isOn(p.id,d),k=streak(p.id),mind=p.id===mindId(),auto=p.id===reflectId()||mind;return `<div class="pr${dueToday?'':' off'}"><button class="ck" data-t="${esc(p.id)}" aria-pressed="${o}" ${!dueToday||auto?'disabled':''} aria-label="${esc(p.n)}">${CK}</button><div><b>${esc(p.n)}</b>${dueToday&&o?(proven(p.id,d)?' <span class="pvok">+XP</span>':' <span class="pvno">streak only</span>'):''}${(dueToday&&p.s)||!dueToday||auto?`<small>${dueToday?esc(p.s||''):'Not today'}${auto?(dueToday&&p.s?' · ':'')+(mind?(o?'Ticked by today\'s games':'Ticks itself when you finish any daily game <button class="lnk" type="button" data-mc="play">Play</button>'):'Ticks itself when you write'):''}</small>`:''}${dueToday&&o&&!auto&&isReadP(p)&&!proven(p.id,d)?'<small class="pvhint">Log it in your reading plan below to earn the XP</small>':''}${dueToday&&o&&!auto&&!isReadP(p)?`<input class="pnote" data-n="${esc(p.id)}" maxlength="300" placeholder="Add a line to earn XP: what you prayed for, learned or noticed" value="${esc(((S.nt||{})[d]||{})[p.id]||'')}" aria-label="Note for ${esc(p.n)}">`:''}</div><div class="hr"><span class="st${k?' hot':''}">${k}<small>day streak</small></span><button class="del" data-d="${esc(p.id)}" aria-label="Delete ${esc(p.n)}">${BIN}</button></div></div>`}).join(''):'<p class="empty">No practices yet. Pick a starter set above, add your own below, or import from Claude.</p>';
  const dn=(S.done[d]||[]).filter(id=>D.some(p=>p.id===id)).length,pct=D.length?dn/D.length:0;
  $('pct').textContent=Math.round(pct*100)+'%';$('cnt').textContent=`${dn} of ${D.length} today`;$('arc').setAttribute('stroke-dashoffset',301.6*(1-pct));
  const g=S.g[d]||[];['g0','g1','g2'].forEach((id,i)=>{if(document.activeElement!==$(id))$(id).value=g[i]||''});if(document.activeElement!==$('jr'))$('jr').value=S.j[d]||'';
- mcRender();
+ mcRender();rdCard();
  $('weeks').innerHTML=S.p.map(p=>`<div class="gl"><span>${esc(p.n)}</span><div class="grid">${Array.from({length:28},(_,i)=>{const dd=td(27-i);return `<i class="${isOn(p.id,dd)?'on':''}${i===27?' t':''}"></i>`}).join('')}</div></div>`).join('');
 }
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -863,7 +939,7 @@ async function xr(r,b){if(r==='done')return closeGame();if(r==='chess'||r==='wor
   b.textContent=ok?'Copied. Paste it anywhere':'Copy it from below';vib(10);if(!ok&&!b.nextElementSibling?.matches('.prompt')){const p=document.createElement('div');p.className='prompt';p.style.textAlign='left';p.textContent=G.share;b.after(p);const r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r)}}}
 // the Mind challenge card's extra rows
 function cxHTML(){const m=M(),d=td(),c=m.c[d],w=m.w[d],n=nDone(),b=m.d[d];
- return`<div class="mtd" aria-label="Today's three games"><span class="${b?'on':''}"><i>${b?'✓':'1'}</i>Brain</span><span class="${c?'on':''}"><i>${c?'✓':'2'}</i>Chess</span><span class="${w?'on':''}"><i>${w?'✓':'3'}</i>Word</span><small class="${n>=3?'on':''}">${n>=3?'◆ All three done. +1 Intel bonus for Siege.':'Any one ticks your Mind challenge. All three: +1 Intel in Siege.'}</small></div>`}
+ return`<div class="mtd" aria-label="Today's three games"><span class="${b?'on':''}"><i>${b?'✓':'1'}</i>Brain</span><span class="${c?'on':''}"><i>${c?'✓':'2'}</i>Chess</span><span class="${w?'on':''}"><i>${w?'✓':'3'}</i>Word</span><small class="${n>=3?'on':''}">${n>=3?'◆ All three done. +1 Intel bonus for Siege.':'Any one ticks your Mind challenge. All three: +2 Intel in Siege.'}</small></div>`}
 function cxRows(){const m=M(),d=td(),c=m.c[d],w=m.w[d],p=pzOf(dailyPz(d)),cs=cStreak(),ws=wStreak();
  return`<div class="mx"><div class="mxr"><span class="mci">${CXI.chess}</span><div><b>Gambit</b><small>${PZN[p.n]} · rating ${m.cr||1000}${cs?` · streak ${cs}`:''}</small></div>${c?`<span class="mxd${c[1]>=3?' bad':''}">${c[1]>=3?'Missed':'✓ '+fmtT(c[2])}</span>`:'<button class="btn" type="button" data-cx="chess">Play</button>'}</div>`+
  `<div class="mxr"><span class="mci">${CXI.word}</span><div><b>Cipher</b><small>Daily word #${wNo(d)}${ws?` · streak ${ws}`:''}</small></div>${w?`<span class="mxd${w[0]?'':' bad'}">${w[0]?'✓ '+w[0]+'/6':'X/6'}</span>`:'<button class="btn" type="button" data-cx="word">Play</button>'}</div></div>`}
