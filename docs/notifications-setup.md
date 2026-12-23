@@ -14,7 +14,7 @@ Needs Strava already connected (docs/strava-setup.md). On iPhone, notifications 
 Supabase → **Edge Functions** → **Secrets**. Add:
 - `VAPID_PUBLIC_KEY` = the public key
 - `VAPID_PRIVATE_KEY` = the private key
-- `VAPID_SUBJECT` = `mailto:` followed by an email you read (for example `mailto:you@gmail.com`)
+- `VAPID_SUBJECT`: skip it. No email is needed: the functions use the app's web address. (If you added one already, it's fine to leave it or delete it.)
 - `STRAVA_VERIFY_TOKEN` = any long random word you make up (Strava echoes it back once)
 
 `STRAVA_CLIENT_ID` and `STRAVA_CLIENT_SECRET` are already there from the Strava setup.

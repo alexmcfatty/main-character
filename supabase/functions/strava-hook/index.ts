@@ -6,7 +6,7 @@
 //   STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET   (already there for the "strava" function)
 //   STRAVA_VERIFY_TOKEN                      any long random word you make up; Strava echoes it back once at setup
 //   VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY      from tools/vapid-keys.html (the private one only ever goes here)
-//   VAPID_SUBJECT                            mailto: plus an email you read, e.g. mailto:you@example.com
+//   VAPID_SUBJECT (optional)                 the site's address; leave it out to use https://alexmcfatty.github.io/main-character/ (no email needed)
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase automatically.
 //
 // What calls it:
@@ -21,7 +21,7 @@ import webpush from 'npm:web-push@3.6.7';
 
 const env = (k: string) => Deno.env.get(k) ?? '';
 const CLIENT_ID = env('STRAVA_CLIENT_ID'), CLIENT_SECRET = env('STRAVA_CLIENT_SECRET'), VERIFY = env('STRAVA_VERIFY_TOKEN');
-const VAPID_PUB = env('VAPID_PUBLIC_KEY'), VAPID_PRIV = env('VAPID_PRIVATE_KEY'), VAPID_SUB = env('VAPID_SUBJECT') || 'mailto:hello@example.com';
+const VAPID_PUB = env('VAPID_PUBLIC_KEY'), VAPID_PRIV = env('VAPID_PRIVATE_KEY'), VAPID_SUB = env('VAPID_SUBJECT') || 'https://alexmcfatty.github.io/main-character/';
 const SUPABASE_URL = env('SUPABASE_URL'), SERVICE_KEY = env('SUPABASE_SERVICE_ROLE_KEY');
 const STRAVA = 'https://www.strava.com';
 const HOOK_URL = `${SUPABASE_URL}/functions/v1/strava-hook`;
