@@ -2229,12 +2229,14 @@ const dayName=k=>k===todayK()?'Today':k===addDays(todayK(),-1)?'Yesterday':`${DA
 const lowDay=k=>{const n=dayName(k);return /^(Today|Yesterday)$/.test(n)?n.toLowerCase():n};
 const shortN=n=>String(n).split(', ').slice(0,2).join(', ').slice(0,34);
 /* ---------- display names: AUSNUT "Egg, chicken, whole, raw" reads as "Eggs"; the full name stays in the food sheet ---------- */
-const TIDY_RX=[[/^egg, chicken, (white|albumen)/i,'Egg whites'],[/^egg, chicken, yolk/i,'Egg yolks'],[/^egg, chicken/i,'Eggs'],[/^egg, (duck|emu|quail|goose)/i,m=>cap(m[1].toLowerCase())+' egg'],[/^milk, cow, fluid, rich or creamy/i,'Creamy milk'],[/^milk, cow, fluid, regular fat/i,'Full cream milk'],[/^milk, cow, fluid, reduced fat/i,'Lite milk'],[/^milk, cow, fluid, skim/i,'Skim milk'],[/^milk, cow, fluid/i,'Milk'],[/^cheese, cottage/i,'Cottage cheese'],[/^cheese, cream/i,'Cream cheese'],[/^oats, rolled/i,'Rolled oats'],[/^rice, white/i,'White rice'],[/^rice, brown/i,'Brown rice'],[/^yoghurt, greek/i,'Greek yoghurt'],[/^oil, olive/i,'Olive oil'],[/^bread, sourdough/i,'Sourdough'],[/^beef, mince/i,'Beef mince'],[/^banana, (cavendish|lady finger)/i,'Banana'],[/^potato, /i,'Potato'],[/^sweet potato/i,'Sweet potato'],[/^tuna, canned/i,'Tuna']];
-const TDROP=/^(raw|fresh|peeled|unpeeled|whole|not further defined|commercial|homemade|flesh|fluid|plain|natural|as purchased|drained|no added fat|no fat added|all flavours|all cuts|unflavoured|no fat removed|separable lean|lean|fully trimmed|semi-trimmed|untrimmed|cow|meat|added vitamins.*|B\d.*|Fe & Zn|Ca|E & folate|.*fortified|purchased.*)$/i;
+const TIDY_RX=[[/^egg, chicken, (white|albumen)/i,'Egg whites'],[/^egg, chicken, yolk/i,'Egg yolks'],[/^egg, chicken/i,'Eggs'],[/^egg, (duck|emu|quail|goose)/i,m=>cap(m[1].toLowerCase())+' egg'],[/^milk, cow, fluid, rich or creamy/i,'Creamy milk'],[/^milk, cow, fluid, regular fat/i,'Full cream milk'],[/^milk, cow, fluid, reduced fat/i,'Lite milk'],[/^milk, cow, fluid, skim/i,'Skim milk'],[/^milk, cow, fluid/i,'Milk'],[/^cheese, cottage/i,'Cottage cheese'],[/^cheese, cream/i,'Cream cheese'],[/^oats, rolled/i,'Rolled oats'],[/^rice, white/i,'White rice'],[/^rice, brown/i,'Brown rice'],[/^yoghurt, greek/i,'Greek yoghurt'],[/^oil, olive/i,'Olive oil'],[/^bread, sourdough/i,'Sourdough'],[/^beef, mince/i,'Beef mince'],[/^banana, (cavendish|lady finger)/i,'Banana'],[/^potato, chips, takeaway outlet/i,'Hot chips'],[/^potato, chips/i,'Oven or home chips'],[/^potato, wedges/i,'Potato wedges'],[/^potato, hash brown/i,'Hash brown'],[/^potato, gem, nugget or royal/i,'Potato gems'],[/^potato, mashed/i,'Mashed potato'],[/^potato, scallop/i,'Potato scallop'],[/^potato(?=, )/i,'Potato'],[/^sweet potato/i,'Sweet potato'],[/^tuna, canned/i,'Tuna']];
+const TDROP=/^(raw|fresh|peeled|unpeeled|whole|not further defined|commercial|homemade|flesh|fluid|plain|natural|as purchased|drained|no added fat|no fat added|all flavours|all cuts|unflavoured|no fat removed|(pale|red|white|brown) skin|monounsaturated oil|blended oil|fat not further defined|separable lean|lean|fully trimmed|semi-trimmed|untrimmed|cow|meat|added vitamins.*|B\d.*|Fe & Zn|Ca|E & folate|.*fortified|purchased.*)$/i;
 const TMEAT=new Set('beef lamb pork veal chicken turkey duck goat venison buffalo mutton'.split(' ')),TREORD=new Set('cheese rice bread yoghurt oil juice sauce soup tea flour cream biscuit oats pasta noodles'.split(' ')),TCHEESE=new Set('cottage cream processed string goat blue swiss'.split(' '));
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+/* the database lists every cooking method it covers; say the everyday words instead */
+const plainCook=n=>n.replace(/baked, roasted, fried, stir-fried, grilled or BBQ'd/ig,'baked or roasted').replace(/baked, roasted, fried, grilled or BBQ'd/ig,'baked, grilled or fried').replace(/fried, stir-fried, grilled or BBQ'd/ig,'fried or grilled').replace(/boiled, microwaved or steamed/ig,'boiled or steamed').replace(/baked, roasted, fried, grilled, BBQ'd or deep fried/ig,'fried, grilled or baked').replace(/boiled, casseroled, microwaved, poached, steamed or stewed/ig,'boiled, steamed or stewed').replace(/boiled, microwaved, steamed or poached/ig,'boiled, steamed or poached').replace(/steamed, boiled or microwaved/ig,'boiled or steamed').replace(/, added fat\b/ig,', cooked in oil or butter');
 function tidy(name,key){
-  const [n0,...bb]=String(name||'Food').split(' · '),b=bb.join(' · ');
+  const [n1,...bb]=String(name||'Food').split(' · '),b=bb.join(' · '),n0=plainCook(n1);
   if(String(key||'').startsWith('a:d'))return{t:cap(n0.replace(/\s*\(.*\)\s*$/,'').trim()),d:'',b};/* dishes: the recipe shows in the food sheet */
   if((key&&!String(key).startsWith('a:'))||!n0.includes(', '))return{t:cap(n0.trim()),d:'',b};
   const segs=n0.split(', ').map(x=>x.replace(/\s*\([^)]*\)/g,'').trim()).filter(Boolean);if(!segs.length)return{t:n0,d:'',b};
@@ -2255,8 +2257,8 @@ const QRX=[[/baked, roasted, fried|baked, roasted, grilled|\bcooked\b/,'cooked']
  [/\b(canned|tinned)\b/,'tinned'],[/\b(dried|dehydrated)\b/,'dried'],[/\bfrozen\b/,'frozen'],[/\bgrass[- ]fed\b/,'grass-fed'],[/\bfree[- ]range\b/,'free-range'],[/\bpasture[- ]raised\b/,'pasture-raised'],
  [/\blean\b(?! (and|&) fat)/,'lean'],[/\bskinless\b|skin removed|without skin/,'skinless'],[/\b(unsweetened|no added sugar)\b/,'no added sugar'],[/\bregular fat\b|full[- ]cream/,'full cream'],[/\breduced fat\b/,'reduced fat'],[/\b(skim|fat free)\b/,'skim'],[/\blactose free\b/,'lactose free']];
 function quals(n,key,org){
-  const s=String(n||'').toLowerCase(),T=tidy(n,key),seen=(T.t+' '+T.d).toLowerCase(),out=[];
-  for(const [rx,v] of QRX){if(out.length>=4)break;const m=s.match(rx);if(!m)continue;const w=typeof v==='function'?v(m):v;if(w==='frozen'&&/fresh or frozen/.test(s))continue;if(w==='tinned'&&/canned|tinned/.test(seen))continue;if(w==='cooked'&&out.some(x=>/boiled|grilled|fried|roasted|baked|steamed|braised|stewed|poached/.test(x)))continue;if(!out.includes(w)&&!new RegExp('\\b'+w.replace('-','[- ]')+'\\b').test(seen))out.push(w)}
+  const s=plainCook(String(n||'')).toLowerCase(),T=tidy(n,key),seen=(T.t+' '+T.d).toLowerCase(),out=[];
+  for(const [rx,v] of QRX){if(out.length>=4)break;const m=s.match(rx);if(!m)continue;const w=typeof v==='function'?v(m):v;if(w==='frozen'&&/fresh or frozen/.test(s))continue;if(w==='tinned'&&/canned|tinned/.test(seen))continue;if(/^(cooked|boiled|grilled|fried|roasted|baked|steamed|braised|stewed|poached)$/.test(w)&&/baked|roasted|boiled|fried|grilled|steamed|stewed|poached/.test(seen))continue;if(w==='cooked'&&out.some(x=>/boiled|grilled|fried|roasted|baked|steamed|braised|stewed|poached/.test(x)))continue;if(!out.includes(w)&&!new RegExp('\\b'+w.replace('-','[- ]')+'\\b').test(seen))out.push(w)}
   if(org||/organic/.test(s))out.unshift('organic');
   return[...new Set(out)]
 }
@@ -2281,7 +2283,7 @@ const LEAF='<span class="leaf" role="img" aria-label="Organic" title="Organic"><
 const mchips=(p,c,f)=>`<span class="mcs" aria-label="Protein ${Math.round(p)} g, carbs ${Math.round(c)} g, fat ${Math.round(f)} g"><i class="xp">P ${Math.round(p)}</i><i class="xc">C ${Math.round(c)}</i><i class="xf">F ${Math.round(f)}</i></span>`;
 function resRow(fd,attr,i){
   const T=tidy(fd.n,fd.key),u=unitsOf(fd)[1],kind=/^a:d/.test(fd.key)?'dish':{u:'yours',o:'product',r:'meal',p:'plan food'}[fd.key[0]];
-  return`<li><button type="button" data-${attr}="${i}"><span class="rt"><span><span class="tn">${esc(T.t)}</span>${qtag(quals(fd.n,fd.key,qualOrg(fd)))}${T.d?` <em>${esc(T.d)}</em>`:''}${fd.org?' '+LEAF:''}${PSET.has(fd.key)?'<span class="tag pt">in your pantry</span>':kind?`<span class="tag">${kind}</span>`:''}</span><small>${fd.b?esc(fd.b)+' · ':''}${fmt(fd.k)} kcal · ${r1(fd.p)} g protein per 100 g${u?` · ${esc(amtText({u:u.l}))}`:''}</small></span><span class="plus" aria-hidden="true">+</span></button></li>`
+  return`<li><button type="button" data-${attr}="${i}"><span class="rt"><span><span class="tn">${esc(T.t)}</span>${qtag(quals(fd.n,fd.key,qualOrg(fd)))}${T.d?` <em>${esc(T.d)}</em>`:''}${fd.dq?` <em>${esc(fd.dq)}</em>`:''}${fd.org?' '+LEAF:''}${PSET.has(fd.key)?'<span class="tag pt">in your pantry</span>':kind?`<span class="tag">${kind}</span>`:''}</span><small>${fd.b?esc(fd.b)+' · ':''}${fmt(fd.k)} kcal · ${r1(fd.p)} g protein per 100 g${u?` · ${esc(amtText({u:u.l}))}`:''}</small></span><span class="plus" aria-hidden="true">+</span></button></li>`
 }
 let LOGFIX=false,EDM=false,LPT=0,LOG={v:1,days:{}},TS=null,VIEW=null,LASTK=todayK(),WGT=null,CURTAB='today',LT='search',ADDTO=false,EXTRA=null;
 const viewK=()=>VIEW&&VIEW<todayK()?VIEW:todayK();
@@ -2374,7 +2376,7 @@ const qtoks=q=>words(norm(q).split(/\s+/).map(w=>SYN[w]||w).join(' ')).filter(w=
 function ed1(a,b){if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;let i=0;while(i<la&&i<lb&&a[i]===b[i])i++;
   if(la===lb)return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
   return la>lb?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1)}
-function tokScore(t,ws,qi){let best=0;for(let j=0;j<ws.length;j++){const w=ws[j];let v=w===t?3:w.startsWith(t)?(t.length>=3?2:1.1):t.length>=4&&(ed1(t,w)||(w.length>t.length&&ed1(t,w.slice(0,t.length))))?1:0;if(v){v+=j===0?(qi===0?1.5:.5):j<3?.3:0;if(v>best)best=v}}return best}
+function tokScore(t,ws,qi){let best=0;for(let j=0;j<ws.length;j++){const w=ws[j];let v=w===t?3:w.startsWith(t)?(t.length>=3?2:1.1):t.length>=4&&(ed1(t,w)||(w.length>t.length&&ed1(t,w.slice(0,t.length))))?1:0;if(v){v+=j===0?(qi===0&&v!==1?1.5:.5):j<3?.3:0;if(v>best)best=v}}return best}
 /* everyday staples that should win a plain search (AUSNUT ids): eggs, full-cream milk, white rice, pasta, white bread, Weet-Bix, cheddar, tinned tuna */
 const COMMON=new Set([17101001,19101002,12102002,12401003,12201011,12506005,19401003,15401015]);
 function indexFoods(doc,xdoc){
@@ -2415,14 +2417,36 @@ function search(q){
   const qt=qtoks(q);if(!qt.length)return[];
   const rec=new Set(TS.rec.map(r=>r.food.key)),out=[];
   const qn=norm(q).trim().replace(/\s+/g,' ');
-  const look=(fd,bonus)=>{let s=0;for(let i=0;i<qt.length;i++){let v=tokScore(qt[i],fd.w,i);if(!v&&fd.aw)v=tokScore(qt[i],fd.aw,i)*.9;if(!v){v=fd.mw.length?tokScore(qt[i],fd.mw,9)*.6:0;if(!v)return}s+=v}
+  const look=(fd,bonus)=>{let s=0;for(let i=0;i<qt.length;i++){let v=tokScore(qt[i],fd.w,i);if(!fd.tw)fd.tw=words(tidy(fd.n,fd.key).t);v=Math.max(v||0,tokScore(qt[i],fd.tw,i)||0);if(!v&&fd.aw)v=tokScore(qt[i],fd.aw,i)*.9;if(!v){v=fd.mw.length?tokScore(qt[i],fd.mw,9)*.6:0;if(!v)return}s+=v}
     if(fd.aka&&fd.aka.includes(qn))s+=8;/* "parmi", "snag", "eye fillet": the nickname wins */
     const head=fd.w1&&fd.w1.length&&fd.w1.every(w=>qt.includes(w))?2:0,cook=qt.some(t=>/^(cook|bak|fri|fry|grill|roast|boil|steam|bbq)/.test(t));
-    out.push([s+bonus+head+(cook?0:fd.pop||0)-fd.w.length*.07+(rec.has(fd.key)?2:0)+(PSET.has(fd.key)?3:0)-(fd.grp===32?3:0),fd])};
+    out.push([s+bonus+head+(cook?0:fd.pop||0)+(fd.w1&&fd.w1.length===1?.4:0)-(fd.w.length-(/stir-fried/.test(fd.n)?6:0)-(/microwaved or steamed/.test(fd.n)?3:0)-(/no added fat/.test(fd.n)?3:0))*.07+(rec.has(fd.key)?2:0)+(PSET.has(fd.key)?3:0)-(fd.grp===32?3:0)-(/, skin, /.test(fd.n)&&!qt.includes('skin')?2:0),fd])};
   for(const fd of extras())look(fd,fd.key.startsWith('a:')?0:1);
   if(DB)for(const fd of DB.list)look(fd,0);
   out.sort((a,b)=>b[0]-a[0]||a[1].n.length-b[1].n.length);
-  return out.slice(0,40).map(x=>x[1])
+  return sameFood(out.slice(0,160).map(x=>x[1]),rec).slice(0,40)
+}
+/* Rows that would read the same: nutritionally the same food (red or pale skin, peeled or not) becomes one row, the plainest entry;
+   ones that really differ (added fat, sweetened) say how in fd.dq. */
+const rowLab=fd=>{const T=tidy(fd.n,fd.key);return norm([T.t,quals(fd.n,fd.key,qualOrg(fd)).join(' '),T.d,fd.b||''].join('|'))};
+const alikeF=(a,b)=>Math.abs(a.k-b.k)<=Math.max(8,a.k*.06)&&['p','c','f'].every(k=>Math.abs((a[k]||0)-(b[k]||0))<=Math.max(1.6,(a[k]||0)*.08));
+function sameFood(list,rec){
+  const G=new Map();list.forEach((fd,i)=>{const l=rowLab(fd);G.has(l)||G.set(l,[]);G.get(l).push({fd,i})});
+  const keep=[];
+  for(const g of G.values()){
+    if(g.length===1){keep.push(g[0]);continue}
+    const mine=fd=>rec.has(fd.key)||PSET.has(fd.key)||!fd.key.startsWith('a:'),cl=[];
+    for(const x of g){const c=cl.find(c=>alikeF(c[0].fd,x.fd));c?c.push(x):cl.push([x])}
+    const reps=cl.map(c=>{const b=c.find(x=>mine(x.fd))||[...c].sort((a,b)=>a.fd.n.split(', ').length-b.fd.n.split(', ').length||a.i-b.i)[0];return{fd:b.fd,i:Math.min(...c.map(x=>x.i)),all:c}});
+    if(reps.length>1){
+      const sg=fd=>String(fd.n).split(' · ')[0].split(', ').map(x=>x.trim()).filter(Boolean),S=reps.map(r=>sg(r.fd)),lab=rowLab(reps[0].fd);
+      reps.forEach((r,j)=>{let d=S[j].filter(x=>!S.every(q=>q.includes(x))&&!lab.includes(norm(x).trim()));d=d.slice(-2).map(x=>x.replace(/\s*\([^)]*\)/g,'').toLowerCase());
+        if(!d.length){const pr=[...String(r.fd.n).matchAll(/\(([^)]*)\)/g)].map(m=>m[1].trim()).pop();if(pr&&!reps.every(q=>String(q.fd.n).includes('('+pr+')')))d=[pr.toLowerCase()]}
+        if(!d.length)d=[r.fd.f>=Math.max(...reps.map(q=>q.fd.f))?'higher fat':r.fd.k<=Math.min(...reps.map(q=>q.fd.k))?'lighter':'standard'];r.fd={...r.fd,dq:d.join(', ')}});
+      const seen=new Set();reps.sort((a,b)=>a.i-b.i);for(const r of reps)if(!seen.has(r.fd.dq)){seen.add(r.fd.dq);keep.push(r)}
+    }else keep.push(reps[0])
+  }
+  return keep.sort((a,b)=>a.i-b.i).map(x=>x.fd)
 }
 const srcName=fd=>/^a:u/.test(fd.key)?'USDA FoodData Central':/^a:d/.test(fd.key)?'Dish, worked out from AUSNUT ingredients':({a:'AUSNUT 2023 (FSANZ)',o:'Open Food Facts',u:'Your food',r:'Your recipe',x:'Logged entry',p:'Plan food (AFCD)'})[fd.key[0]]||'';
 function resolveFood(key,fallback){

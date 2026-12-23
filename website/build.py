@@ -55,4 +55,8 @@ for f in (WEB / 'pwa').iterdir():
     if f.name == 'privacy.html':
         data = data.replace(b'CONTACT_EMAIL', CONTACT_EMAIL.encode())
     (OUT / f.name).write_bytes(data)
+# stop the deploy if any training plan stacks sessions too close together
+import subprocess, sys
+if subprocess.run([sys.executable, str(ROOT / 'training' / 'tools' / 'check_spacing.py')]).returncode:
+    sys.exit('Not published: fix the training plan spacing above first')
 print('Built', len(PAGES), 'pages and', len(EXTRAS), 'scripts into', OUT.relative_to(ROOT))
