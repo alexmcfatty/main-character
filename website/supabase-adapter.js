@@ -6,7 +6,8 @@
 // The hub already exposes the two plug points it needs: window.MainCharacterSync and window.MainCharacterSocial.
 //
 // What the database decides, not the phone (see schema.sql):
-//   * who can see friends-only posts and photos (people you've both connected with)
+//   * who can see friends-only posts and photos (two people who follow each other), and a private account's posts
+//   * who follows who, requests, blocks (see follow.sql). Before follow.sql is run, the app falls back to connect requests
 //   * XP, level, streak and weekly XP: the phone only says "I did X" via claim(); the server scores it
 //   * one group per zone, 20 people per group
 
@@ -106,7 +107,7 @@ async function connectMainCharacter(sb) {
       const { data: gp } = await sb.from('group_posts').select('*').order('at', { ascending: false }).limit(200);
       if (e1 || e2) return onErr && onErr(e1 || e2);
       const docs = {}, doc = u => docs[u] = docs[u] || { uid: u, out: {}, req: {} };
-      cs.forEach(c => doc(c.from_uid).req[c.to_uid] = { at: Number(c.at), t: c.t || '' });
+      cs.filter(c => c.ok !== false).forEach(c => doc(c.from_uid).req[c.to_uid] = { at: Number(c.at), t: c.t || '' });
       ms.forEach(m => { const o = doc(m.from_uid).out; (o[m.to_uid] = o[m.to_uid] || []).push({ t: m.t, at: Number(m.at) }); });
       (gp || []).reverse().forEach(x => { const d = doc(x.uid); d.gw = d.gw || {}; (d.gw[x.grp] = d.gw[x.grp] || []).push({ t: x.t, at: Number(x.at) }); if (x.uid === uid) gwUpTo[x.grp] = Math.max(gwUpTo[x.grp] || 0, Number(x.at)); });
       (ck || []).forEach(c => { const d = doc(c.uid); d.ci = c.data && c.data.w ? c.data : null; d.nd = c.nudges || {}; });
@@ -114,6 +115,7 @@ async function connectMainCharacter(sb) {
       onRows(Object.values(docs));
     };
     const go = debounce(load);
+    reloadMsgs = go;
     load();
     const ch = sb.channel('msgs-' + uid)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, go)
@@ -137,7 +139,7 @@ async function connectMainCharacter(sb) {
 
   // 2b. Posts: the hub sends one document {tag, lv, posts:[...]}; here each post is its own row,
   //     and the database decides who can read it.
-  let myPostIds = null;
+  let myPostIds = null, reloadFeed = null, reloadMsgs = null, reloadReacts = null;
   async function putFeed(row) {
     const posts = (row.posts || []).filter(p => p && p.id);
     const rows = posts.map(p => ({ uid, id: String(p.id), vis: p.vis === 'private' ? 'friends' : 'public', data: p }));
@@ -166,6 +168,7 @@ async function connectMainCharacter(sb) {
       onRows(Object.values(docs));
     };
     const go = debounce(load);
+    reloadFeed = go;
     load();
     const ch = sb.channel('posts-' + uid)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, go).subscribe();
@@ -217,9 +220,104 @@ async function connectMainCharacter(sb) {
     return () => sb.removeChannel(ch);
   }
 
+  // 2d. Follows, requests, private accounts, blocks and reports (tables and rules in follow.sql).
+  //     Each action throws an Error with a plain message if it didn't work, so the hub can undo it on screen.
+  const gone = e => !!e && ['PGRST205', 'PGRST202', '42P01', '42883'].includes(e.code);   // follow.sql hasn't been run yet
+  function fail(e) {
+    const m = String((e && e.message) || e);
+    if (/too fast/i.test(m)) throw new Error("That's a lot of follows in a short time. Try again in an hour.");
+    if (/can't follow/i.test(m)) throw new Error("You can't follow this person.");
+    if (/fetch|network|load failed/i.test(m)) throw new Error('Check your connection and try again.');
+    throw new Error('Try again in a moment.');
+  }
+  const ok = r => { if (r.error) fail(r.error); return r.data; };
+  let reloadFollow = null;
+  function watchFollow(onRows, onErr) {
+    let tries = 0, last = 0;
+    const load = async () => {
+      last = Date.now();
+      const [pv, mine, theirs, bl] = await Promise.all([
+        sb.from('accounts').select('uid').eq('private', true),
+        sb.from('connects').select('*').eq('from_uid', uid).order('at', { ascending: false }).limit(1000),
+        sb.from('connects').select('*').eq('to_uid', uid).order('at', { ascending: false }).limit(1000),
+        sb.from('blocks').select('to_uid')]);
+      const e = [pv, mine, theirs, bl].map(x => x.error).find(Boolean);
+      if (e) {
+        if (gone(e)) return onErr && onErr('missing');
+        if (tries++ < 4) setTimeout(load, 3000 * tries);
+        return;
+      }
+      tries = 0;
+      const row = c => ({ ok: c.ok !== false, at: Number(c.at) || 0, okAt: Number(c.ok_at) || 0, t: c.t || '' });
+      const out = {}, inn = {};
+      mine.data.forEach(c => out[c.to_uid] = row(c));
+      theirs.data.forEach(c => inn[c.from_uid] = row(c));
+      onRows({ out, in: inn, priv: pv.data.map(x => x.uid), blocks: bl.data.map(x => x.to_uid) });
+    };
+    const go = debounce(load, 250);
+    const all = () => { go(); [reloadFeed, reloadMsgs, reloadPlayers, reloadReacts].forEach(f => f && f()); };
+    reloadFollow = go;
+    load();
+    // my own private bell: rings when someone follows me, accepts me, or a follow ends
+    const ch = sb.channel('follow-' + uid)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'follow_ping', filter: 'uid=eq.' + uid }, all).subscribe();
+    const vis = () => { if (!document.hidden && Date.now() - last > 60000) all(); };
+    document.addEventListener('visibilitychange', vis);
+    return () => { document.removeEventListener('visibilitychange', vis); sb.removeChannel(ch); };
+  }
+  const fol = {
+    watch: watchFollow,
+    follow: async (to, t) => {
+      const { data, error } = await sb.from('connects').insert({ from_uid: uid, to_uid: to, t: t ? String(t).slice(0, 120) : null, at: Date.now() }).select('ok,at,ok_at').single();
+      if (error && error.code === '23505') { if (reloadFollow) reloadFollow(); return null; }   // already following: refresh and carry on
+      if (error) fail(error);
+      return { ok: data.ok !== false, at: Number(data.at) || Date.now(), okAt: Number(data.ok_at) || 0 };
+    },
+    unfollow: async to => { ok(await sb.from('connects').delete().eq('from_uid', uid).eq('to_uid', to)); },
+    remove: async from => { ok(await sb.from('connects').delete().eq('from_uid', from).eq('to_uid', uid)); },   // also deletes a request
+    accept: async from => { if (!ok(await sb.rpc('follow_accept', { p_from: from }))) { if (reloadFollow) reloadFollow(); } },
+    setPrivate: async on => { ok(await sb.from('accounts').upsert({ uid, private: !!on, updated_at: new Date().toISOString() })); if (reloadFollow) reloadFollow(); },
+    block: async to => { ok(await sb.from('blocks').upsert({ from_uid: uid, to_uid: to }, { onConflict: 'from_uid,to_uid', ignoreDuplicates: true })); },
+    unblock: async to => { ok(await sb.from('blocks').delete().eq('from_uid', uid).eq('to_uid', to)); [reloadPlayers, reloadFeed, reloadMsgs].forEach(f => f && f()); },
+    report: async r => { ok(await sb.from('reports').insert({ from_uid: uid, about_uid: r.u, why: String(r.why || '').slice(0, 300), post_id: r.post ? String(r.post).slice(0, 60) : null, msgs: r.msgs || [] })); },
+    card: async u => { const c = (ok(await sb.rpc('follow_card', { p_uid: u })) || [])[0]; return c ? { followers: c.followers, following: c.following, posts: c.posts, priv: c.private, see: c.can_see } : null; },
+    list: async (u, kind) => (ok(await sb.rpc('follow_list', { p_uid: u, p_kind: kind })) || []).map(x => x.uid),
+    suggest: async () => ok(await sb.rpc('follow_suggest')) || [],
+    posts: async u => {
+      const d = ok(await sb.from('posts').select('id,vis,data').eq('uid', u).order('created_at', { ascending: false }).limit(60)) || [];
+      await signAll(d.map(p => p.data && p.data.img));
+      return d.map(p => ({ ...p.data, id: p.id, vis: p.vis === 'friends' ? 'private' : 'public' }));
+    },
+    // Going private: public photos have open links, so each one moves to the private bucket. Returns the photo's new id.
+    lockPhoto: async id => {
+      if (!id || id.startsWith('f_')) return id;
+      const res = await fetch(sb.storage.from('proof').getPublicUrl(pathOf(id)).data.publicUrl); if (!res.ok) throw new Error('Photo not found');
+      const { error } = await sb.storage.from('proof-friends').upload(pathOf(id), await res.blob(), { contentType: 'image/jpeg' });
+      if (error && !/exists|duplicate/i.test(error.message || '')) fail(error);
+      await signAll(['f_' + id]);
+      return 'f_' + id;
+    },
+    dropPhotos: async ids => { const a = ids.filter(id => id && !id.startsWith('f_') && id.startsWith(uid + '_')).map(pathOf); if (a.length) ok(await sb.storage.from('proof').remove(a)); },
+  };
+
+  // 2e. Likes and comments: the server hands over only the ones on posts you can see.
+  function watchReacts(onRows, onErr) {
+    const load = async () => {
+      let { data, error } = await sb.rpc('reactions');
+      if (gone(error)) ({ data, error } = await sb.from('reacts').select('uid,data'));
+      if (error) return onErr && onErr(error);
+      onRows((data || []).map(r => ({ ...r.data, uid: r.uid })));
+    };
+    const go = debounce(load);
+    reloadReacts = go;
+    load();
+    const ch = sb.channel('reacts-all').on('postgres_changes', { event: '*', schema: 'public', table: 'reacts' }, go).subscribe();
+    return () => sb.removeChannel(ch);
+  }
+
   // 3. Plug it all into the hub
   window.MainCharacterSocial(() => ({
-    kind: 'supabase', me: uid, canUpload: true,
+    kind: 'supabase', me: uid, canUpload: true, fol,
     put: async (table, row) => {
       if (table === 'msgs') return putMsgs(row);
       if (table === 'feed') return putFeed(row);
@@ -231,6 +329,7 @@ async function connectMainCharacter(sb) {
       if (table === 'msgs') return watchMsgs(onRows, onErr);
       if (table === 'feed') return watchFeed(onRows, onErr);
       if (table === 'players') return watchPlayers(onRows, onErr);
+      if (table === 'reacts') return watchReacts(onRows, onErr);
       let rows = {};
       const emit = () => onRows(Object.values(rows));
       sb.from(table).select('uid,data').then(({ data, error }) => {

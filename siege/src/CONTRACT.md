@@ -6,17 +6,20 @@ All `.js` files are joined in name order into **one script block with one shared
 Theme: a dark, gritty night city (Gotham-style mood: rain, searchlights, gothic stone, brass and gold on black). Serious and premium, never campy. **Don't use DC names, logos or the bat symbol** (trademark).
 Rules that never change: no AI or API calls; nothing bought with real money; credits only come from real-life XP and raids; works offline; save key `sg.v1` (synced; old saves must keep loading); A$/metric/Australian English in text.
 
-## Who owns what
-| File | Owner | What's in it |
-|---|---|---|
-| `10-economy.js` | Economy | `B` (buildings), `T` (troops), `ARMY`, `START`, currencies, costs, `life()`, `credits()`, raid allowance, boosts, `enemy(i)` + `NAMES`, any upgrade/research tables, save migration |
-| `30-game.js` | Economy | state, `hud()`, `modal()`, base editing, battle sim `step()`, `startRaid`, `finish`, particle *emitters* (`sparks`, `boom`, `burst`) |
-| `50-input.js` | Economy | click/pointer handlers, resize, visibility, test hooks |
-| `20-art.js` | Art | `layout`, projection `P`/`inv`/`foot`/`prism`/`HU`/`poly`/`onFace`/`windows`, `paintBg`, `weather`, `drawB(o,opt)`, `ruin(o)`, `hpBar`, `cellsOf`, `occ` |
-| `40-fx.js` | FX/UI | `drawTroop(u)`, `scene(dt)` (draw order, fx drawing, overlays), `loop` |
-| `style.css`, `body.html` | FX/UI | look of the HUD, dock, modals, rotate screen. Keep existing ids/classes working: `#cv #top #bar #dock #modal #turn .glass .card .btn .note .stat .stats .tabs .map .modal .res .big .row .ib .st` |
-| `00-base.js` | shared, don't change | helpers `$ esc ymd today get put RM buzz` |
-An owner may add a new file with a new number (for example `25-art-extra.js`, `economy.css`) but never edits another owner's file. If you need something from another part, use the interface below; if it's missing, write a safe fallback and note it in your final report.
+## Who owns what (updated 24 Dec 2026)
+| File | What's in it |
+|---|---|
+| `10-economy.js` | buildings `B`, troops `T`, costs, power, story and rival bases, save migration |
+| `30-game.js` | game state, battle sim, deploying, taps on the map, layout editor |
+| `33-menus.js`, `32-ui.js` | all HUD, dock and screen markup; pictures, info text, `recommend()` |
+| `50-input.js` | taps and buttons, resize, test hooks |
+| `20-art.js` | projection, camera, shared drawing helpers, sprite cache, `drawB`, `arKey` (keep in step with the painters) |
+| `25-art-extra.js`, `26-art-*.js` | building, trap and decor painters; `buildPic(t,l,S)` for menu cards |
+| `22-city.js`, `23-city-props.js` | plaza, city, weather, night and day palettes |
+| `45-fx-troops.js`, `46-heroes.js` | `drawTroop(u)`, the raiders, `heroPortrait(k,lv,S)` |
+| `40-fx.js`, `41-fx-battle.js` | scene draw order, battle effects, placement overlays, end screens |
+| `style.css`, `economy.css`, `zz-ui.css`, `zz-light.css` | look of the HUD and menus; light mode only swaps colour tokens |
+Raiders are original designs. Never make one recognisable as a Marvel or DC character.
 
 ## Fixed roster (both Art and Economy build to this)
 Buildings (`o.t`), each with levels **1 to 5** (`o.l`); every level must look visibly different (Art) and cost/do more (Economy):
@@ -103,8 +106,71 @@ Lightning, Slam and mortar landings use existing kinds (`shot`, `ring`, `p`, `sh
 - **UI**: raid screen tabs `data-rtab="story|rival"`, a crew card `.ec-crew`, and chapter blocks `.ec-ch`. The HUD stat "Raids" is now "Crews" (n/max, tap opens raids).
 
 ### Taps and buttons (round 3)
-- **Tap picking** (`30-game.js` `pickAtXY`): front-most first in the same order `scene()` draws (`x+y+2*sz-1`), testing the painted pixels of each building's cached sprite (Art's `arKey(o)` / `arSpriteHit(o,x,y)` in `20-art.js`), then footprints, then the nearest outline/centre within ~22 px. Keep `arKey` in step with `drawB`. All pointer maths goes through `scr(e)` (canvas CSS px).
+- **Tap picking** (`30-game.js` `pickAtXY`): a barricade whose own ground cell is under the finger beats small decor, traps and the outer edge of a building's picture; a second tap on the same spot picks the barricade behind the selected building. Otherwise: front-most first in the same order `scene()` draws (`x+y+2*sz-1`), testing the painted pixels of each building's cached sprite (Art's `arKey(o)` / `arSpriteHit(o,x,y)` in `20-art.js`), then footprints, then the nearest outline/centre within ~22 px. Keep `arKey` in step with `drawB`. All pointer maths goes through `scr(e)` (canvas CSS px).
 - **Panels** `#top #bar #dock #modal` only touch the DOM when their markup changes (32-ui.js), and `storage` events only react to `sg.v1 hub.today.v1 hub.game.v1 mc.opp`, deferred while a press is held. Don't add timers that rebuild panels.
 - **Disabled buttons** explain themselves on tap (`whyOff` + `#ec-toast`). Give a new disabled button a `title` or a case in `whyOff`.
 - **Safe areas**: CSS uses `var(--sat/--sar/--sab/--sal, env(...))`; `safeAreas()` fills them from the hub page because iOS reports 0 inside the frame.
 - Test hooks: `siegeItems()` (every placed item with screen centre) and `siegeSel()` (selected index or -1).
+
+## Siege 2 engine (24 Dec 2026; wins over the older Economy additions above)
+#### Grid and plot (10-economy.js)
+- `PLOT=[26,28,30,32,34,36,38,40,42,44]` cells by Manor level. `plotOf(M)` → `{n,a,b}` in units (n = width, land is `a..b` on both axes).
+- `myPlot()` → plotOf(your Manor). `curPlot()` → the plot on screen (the battle's, else yours): use it for the camera fit, ground, fence. `BATTLE.plot` = plotOf(e.tl).
+- `inPlot(x,y,sz,p)` → does a building of size sz at x,y sit inside plot p (default yours).
+- Raiders can be dropped up to `DEPLOY_OUT=1.5` units outside the plot.
+
+#### Battle object (read only for art, FX, menus)
+Kept: `b.e b.b b.tr b.fx b.t b.space b.pick b.started b.over b.hero b.slamT b.slamUsed b.traps b.land b.sim`.
+New:
+- `b.T` raid length in seconds (60 / 75 / 90 by tier, + up to 8 from Mind and the Helipad). `b.t` counts down only once `b.started`.
+- `b.plot` {n,a,b}. `b.dogs` `[{x,y,dx,dy,hp,max,atk,lv,home,jump}]`: guard dogs. `atk`>0 just bit; `jump`=1 while crossing a barricade (they hop over). Dead dogs stay with hp<=0 (`dt` counts seconds since death), draw or skip.
+- `b.stolen` credits Kevin has carried off. `b.stats[k]` = `{n,lost,dmg,kills}` per raider kind.
+- `deployMask(b)` → Uint8Array(44*44), index `cy*44+cx`, 1 = can't drop here (within 1 unit of a standing building, or closed in by walls). `b.ver` goes up whenever something falls: use it as the cache key.
+Building fields new in battle: `o.up` (Fuse box: false = hidden, draw the harmless street box; true = popped up; on your own base it is undefined, draw it as the box), `o.stun`, `o.mul`, `o.dk`.
+Raider fields new: `u.slip`>0 seconds on the ground after an oil slick (can't act); `u.slow`>0 seconds slowed by water; `u.kb`>0 seconds being shoved; `u.foe` the dog it is fighting or null; `u.hitW`=1 while attacking a barricade.
+Raider `thief` (Des and Kevin): Des walks (`air:0`) and stops up to 4 units away; Kevin (the ibis) flies over the walls, effect `bird` below.
+
+#### New effects in `BATTLE.fx` (all have `t` = seconds left, `T` = total)
+- `{k:'spray',x,y,z,x2,y2,t,T}` water cannon jet. `{k:'burst',x,y,z,r,t,T,c}` flak burst in the air. `{k:'slip',x,y,r,t,T}` oil slick going off.
+- `{k:'pop',x,y,t,T}` Fuse box popping up. Its zap is `{k:'shot',...,c:T.spark.c,zap:1}` (drawn as lightning already).
+- `{k:'bird',x,y,x2,y2,t,T,got}` Kevin: out for the first half of T, back for the second; `got`=1 carries cash home.
+- `{k:'bite',x,y,t,T}` a dog bite. `{k:'bark',x,y,t,T}` a kennel letting its dogs out.
+- Every defence `shot` also has `src` (building type) so tracers can differ (`src:'gat'` is rapid).
+
+#### Result: `RESULT` (menus)
+Kept: `e stars pct loot intel fw rm better dtr`. New: `time` (s used), `T` (raid length), `end` ('all' everything down, 'time', 'out' no raiders left, 'quit'), `manor` (bool, Manor fell), `best` `{k,n,dmg,kills}` or null, `crew` `[{k,n,used,lost,dmg,kills}]` best first, `stolen` (credits included in loot).
+
+#### Building and wall tools (30-game.js). Each returns a result object: `{ok, why, ...}`; `why` is a ready-to-show sentence when ok is false
+- `fits(t,x,y,skip)` → bool; `fitWhy(t,x,y,skip)` → '' or the reason. `skip` may be a building or an array/Set of buildings.
+- `cellFor(t,e)` → {x,y} under a finger, clamped to the plot. `cellAt(e)`.
+- `placeAt(t,x,y)` → `{ok,why,o,cost}` buys and places one (makes an undo step).
+- `paintStart(t)` then `paintWalls(cells,t)` with `cells=[[x,y],...]` (each move event; repeats are fine) then `paintEnd()`. `paintWalls` → `{n,cost,why,stop}`; `why` set when it stopped at the limit or out of credits (`stop:1`). One undo step per stroke. `lineCells(x1,y1,x2,y2)` → cells of a straight line, longest axis wins (for drag-to-draw).
+- `wallRow(o)` → the straight connected line through a wall (array, in order; at a corner the longer line). `wallAll()` → every wall.
+- `rowCost(list)` → `{n,up,cost,can,capped,maxed,lv}`: pieces, how many can go up a level, credits for one level on all of them, how many of those you can afford now, how many need a higher Manor, how many are at max, lowest level.
+- `upgradeMany(list)` → `{ok,n,cost,left,why}` lowest level first, as many as you can afford.
+- `canMoveMany(list,dx,dy)` → `{ok,why}`; `moveMany(list,dx,dy)` same, and does it. `rotateMany(list)` turns a row 90 degrees round its middle.
+- `moveTo(o,x,y)` → `{ok,why}` one building.
+- `upgrade(o)` → true/false as before.
+- `pushUndo(label)`, `undo()` → `{ok,label,why}`, `undoLabel()` → '' or what Undo would reverse. 30 steps; cleared when a raid starts. The functions above push their own steps.
+- Layouts: `G.lay=[slot|null x3]`, slot `{n,b:[[t,x,y]...]}`. `saveLayout(i,name)`, `loadLayout(i)` → `{ok,why,placed,extra}`, `clearLayout(i)`. `STYLES=[['ring','Ring'],['boxes','Compartments'],['fort','Fortress']]`, `applyStyle(style,seed)` → `{ok,why}` rearranges everything you own; undoable. Nothing is ever lost; what a slot doesn't know about is put in a free spot.
+- Barricades and landmarks can't be sold (nothing can). Landmarks (`o.life=1`) move but have no cost: `upCost(o)` is null.
+
+#### Economy (10-economy.js)
+- `cityValue()` → credits' worth of everything standing. `residents()` people. `lifeLv(t)` landmark level 1 to 6 from the zone's power. `syncLife()` places missing landmarks (runs by itself).
+- `raidTime(tl)` base raid seconds. `T[k].n` short card name, `T[k].full` full name, `T[k].q` the one-line joke, `T[k].role`, `T[k].counter`, `T[k].c` main colour, `T[k].c2` accent. `T.warden.sp1='Rent\'s due'` is the special's name.
+- `armySize()` crew space (10 + yards). The Armoury no longer adds space: say "unlocks raiders and training".
+- `CATS` shop tabs: def, wall, trap, core, deco. `cat:'life'` is never in the shop.
+
+#### Added after the first version
+- `buyWhy(t)` → '' or why you can't buy one more of t (locked, limit, credits), ready to show. `myPlot()`, `inPlot()`. `PLACE_MANY` = types that stay in placing mode.
+- `pickAtXY(x,y)`: a barricade whose own ground cell is under the finger beats small decor, traps and the outer edge of a building's picture. **A second tap on the same spot** while the building in front is selected picks the barricade behind it, so call `pickAt(e)` on every base tap and let it decide (don't treat "tapped the selected building again" as close).
+- `finish(why)`: call `finish('quit')` (or with no argument) from End raid.
+- `camRefit()` (20-art.js patch): call after the plot grows; `upgrade()` already does for the Manor.
+- Undo also covers upgrades (`undoLabel()` = 'Upgrade 12 pieces'). Claiming a goal or starting a raid clears it.
+- Raid length: `BATTLE.T`; tiers 1-2 60 s, 3-5 75 s, 6-10 90 s, plus up to 8.
+- Hub publish format: `{v:4,b,m,tr}`. Snapshots without `v` are still read correctly.
+- `BATTLE` art flags: kennel `o.out===true` once its dogs are loose; Fuse box `o.up` false → true.
+- `siegeFit(seeds)` re-fits the balance after layout or raider changes.
+- Rival snapshots may also send items as `[t,x,y,l]` (half the size).
+- `enemy(i)` returns a fresh copy of `storyBase(i)` (13-story.js), `tip` included.
+- Before the first drop `step()` runs `navWarm(b)`: one route a frame while the player scouts, so the first drop has no path-building hitch.

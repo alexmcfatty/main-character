@@ -1,46 +1,97 @@
 // ---------- input ----------
-document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act]');if(!t)return;const D=t.dataset;
- if(D.act==='close'&&t.classList.contains('modal')&&e.target!==t)return;
- if(D.act==='edit'){editStart();return}
- if(D.act==='esave'){editEnd(true);return}
- if(D.act==='ecancel'){editEnd(false);return}
+const uiClose=()=>{if(MODAL==='info'){MODAL=INFOBACK||'';INFOK='';INFOBACK=''}else{if(MODAL==='hello'&&G.tut==null){G.tut=0;save()}MODAL=''}refresh()};
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act]');if(!t)return;const D=t.dataset,A=D.act;
+ if(A==='close'&&t.classList.contains('modal')&&e.target!==t)return;
+ // layout editor
+ if(EDIT){const E=EDIT;
+  if(A==='esave'){edSave();return}if(A==='ecancel'){edCancel();return}if(A==='eundo'){edStep(-1);return}if(A==='eredo'){edStep(1);return}
+  if(A==='emulti'){E.multi=!E.multi;if(!E.multi)E.sel=new Set();refresh();return}
+  if(A==='eclear'){edToTray(G.b.slice());toast('Everything is in the tray. Undo brings it back.');return}
+  if(A==='eauto'){edAuto();return}if(D.arm){E.arm=E.arm===D.arm?'':D.arm;E.sel=new Set();if(E.arm)toast(uiS(E.arm)===.5?'Drag on the ground to lay them':'Tap or drag on the ground to place it');refresh();return}
+  if(A==='erow'){const o=[...E.sel][0];if(o)E.sel=new Set(wallRow(o));refresh();return}
+  if(A==='etray'){edToTray([...E.sel]);return}if(A==='enone'){E.sel=new Set();refresh();return}
+  if(A==='eturn'){const g=ghFrom([...E.sel]);ghTurn(g);if(!g.ok){toast('No room to turn them there.');return}g.items.forEach(i=>{i.o.x=g.x+i.dx;i.o.y=g.y+i.dy});edMark();refresh();return}
+  if(A!=='undo'&&A!=='tutskip')return}
+ // guide and tips
+ if(A==='tutskip'){MODAL=MODAL==='hello'?'':MODAL;tutStop();return}
+ if(A==='tutagain'){G.tut=0;save();MODAL='hello';refresh();return}
+ if(A==='shut'){UIM.shut=D.k;uiKeep();refresh();return}
+ // placing and moving
+ if(A==='padok'){padOk();return}if(A==='padno'){padNo();return}if(A==='padturn'&&PAD){ghTurn(PAD.gh);refresh();return}
+ if(A==='undo'){doUndo();return}
+ if(D.buy){uiPlace(D.buy);return}
+ if(A==='move'&&SEL){uiMove(ROW||[SEL]);return}
+ if(A==='row'&&SEL){ROW=wallRow(SEL);if(ROW.length<2){ROW=null;toast('This one isn\'t part of a row.')}refresh();return}
+ if(A==='unrow'){ROW=null;refresh();return}
+ if(A==='rowup'&&SEL){WPICK='row';MODAL='up';refresh();return}
+ if(A==='edit'){edStart();return}
+ // screens
  if(D.rtab){RTAB=D.rtab;refresh();return}
- if(D.tab){if(EDIT)editEnd(false);MODAL=D.tab==='base'?'':D.tab;SEL=null;PLACE=null;refresh();return}
- if(D.cat){CAT=D.cat;PLACE=null;refresh();return}
- if(D.act==='how'){MODAL='how';refresh();return}
- if(D.info){INFOBACK=MODAL;INFOK=D.info;MODAL='info';refresh();return}
- if(D.act==='close'){if(MODAL==='info'){MODAL=INFOBACK||'';INFOK='';INFOBACK=''}else MODAL='';refresh();return}
- if(D.act==='exit'){try{parent.location.hash='hq'}catch(x){}return}
- if(D.act==='goal'){goRecommend();refresh();return}
- if(D.buy){PLACE=PLACE===D.buy?null:D.buy;SEL=null;refresh();return}
- if(D.act==='cancel'){if(SEL)delete SEL.moving;SEL=null;PLACE=null;refresh();return}
- if(D.act==='move'&&SEL){SEL.moving=true;refresh();return}
- if(D.act==='up'&&SEL){upgrade(SEL);refresh();return}
- if(D.tup){train(D.tup);refresh();return}
- if(D.claim){claim(D.claim);refresh();return}
- if(D.act==='debrief'){debrief();refresh();return}
- if(D.act==='mind'){mindClaim();refresh();return}
- if(D.act==='kit'){KIT_ON=!KIT_ON&&intel()>=KIT;refresh();return}
- if(D.act==='proj'){buyProject();refresh();return}
- if(D.raid!=null){startRaid(+D.raid);return}
+ if(D.ch){const c=+D.ch,nl=nextLevel();LSEL=nl>=0&&chOf(nl)===c?nl:c*CH;refresh();return}
+ if(D.lv){LSEL=+D.lv;refresh();return}
+ if(D.rv){RSEL=+D.rv;refresh();return}
+ if(A==='reriv'){uiFindRivals();RSEL=0;refresh();return}
+ if(D.sel){TSEL=D.sel;TLOOK=0;refresh();return}
+ if(D.look){TLOOK=+D.look;refresh();return}
+ if(D.lay){LAYK=D.lay;refresh();return}
+ if(A==='shuffle'){LSEED=LSEED%97+5;refresh();return}
+ if(A==='laysave'){const i=+LAYK[1];saveLayout(i,`Layout ${i+1}`);toast('Saved');refresh();return}
+ if(A==='laygo'){const st=UI_STYLES.find(q=>q[0]===LAYK),r=st?applyStyle(LAYK,LSEED):loadLayout(+LAYK[1]);if(r&&r.ok===false){toast(r.why||'That layout wouldn\'t fit.');return}LAYK='now';MODAL='';uiSelClear();camReset();undoToast(`${st?st[1]+' layout':'Layout'} in place`);refresh();return}
+ if(D.lm){MODAL='';TAB='base';uiSelClear();SEL=G.b.find(o=>o.t===D.lm)||null;if(SEL){lookAt(SEL);MODAL='life'}refresh();return}
+ if(D.zone){try{parent.location.hash=D.zone}catch(x){}return}
+ if(D.tab){SCR={};LSEL=TSEL=null;TLOOK=0;RSEL=0;WPICK='one';uiDrop();if(D.go)RTAB=D.go;if(D.tab==='build'||D.tab==='base'){TAB=D.tab;MODAL='';if(D.tab==='build'){const can=c=>Object.keys(B).some(t=>B[t].cat===c&&canBuy(t));if(!can(CAT))CAT=(CATS.find(c=>can(c[0]))||[CAT])[0]}}else{MODAL=D.tab;TAB='base'}uiSelClear();refresh();return}
+ if(A==='goto'){MODAL='';uiDrop();TAB='base';ROW=null;SEL=G.b.find(o=>o.t===D.b)||null;lookAt(SEL);refresh();return}
+ if(A==='claimall'){claimAll();refresh();return}
+ if(D.cat){CAT=D.cat;uiDrop();uiSelClear();TAB='build';MODAL='';refresh();return}
+ if(A==='how'){MODAL='how';refresh();return}
+ if(D.info){INFOBACK=MODAL==='info'?INFOBACK:MODAL;INFOK=D.info;MODAL='info';refresh();return}
+ if(A==='close'){uiClose();return}
+ if(A==='exit'){try{parent.location.hash='hq'}catch(x){}return}
+ if(A==='goal'){goRecommend();refresh();return}
+ if(A==='cancel'){uiDrop();uiSelClear();refresh();return}
+ if(A==='openlife'&&SEL){MODAL='life';refresh();return}
+ if(A==='upsheet'&&SEL){WPICK=ROW?'row':'one';MODAL='up';if(SEL.t==='th')tutDid('up');refresh();return}
+ if(D.wp){WPICK=D.wp;refresh();return}
+ if(A==='up'&&SEL){uiUpgrade();return}
+ if(D.tup){TSEL=D.tup;TLOOK=0;if(train(D.tup))toast(`${T[D.tup].n} is now level ${tLv(D.tup)}`);refresh();return}
+ if(D.claim){const m=MS.find(x=>x[0]===D.claim);if(claim(D.claim))toast(`+${m[3]} Intel`);refresh();return}
+ if(A==='debrief'){const v=debriefVal();if(debrief())toast(`+${v} Intel`);refresh();return}
+ if(A==='mind'){mindClaim();refresh();return}
+ if(A==='kit'){KIT_ON=!KIT_ON&&intel()>=KIT;refresh();return}
+ if(A==='proj'){buyProject();refresh();return}
+ // raids
+ if(D.raid!=null){USCOUT=null;TAB='base';uiSelClear();startRaid(+D.raid);if(BATTLE)tutDid('raid');refresh();if(BATTLE)uiLay();return}
  if(D.tr&&BATTLE){BATTLE.pick=D.tr;document.querySelectorAll('[data-tr]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tr===D.tr));return}
- if(D.act==='slam'&&BATTLE){slam();barUpd();return}
- if(D.act==='end'&&BATTLE){finish();return}
- if(D.act==='back'){RESULT=null;MODAL='raid';RIV=null;refresh();return}
- if(D.act==='home'){RESULT=null;MODAL='';refresh();return}});
-$('cv').addEventListener('pointerdown',e=>{if(MODAL||RESULT||EDIT)return;if(BATTLE)deploy(e);else baseTap(e)});
-addEventListener('resize',()=>{layout();if(EDIT)editDraw()});
+ if(A==='slam'&&BATTLE){slam();barUpd();return}
+ if(A==='endq'&&BATTLE&&!BATTLE.over){MODAL='end';refresh();return}
+ if(A==='end'&&BATTLE){MODAL='';refresh();finish('quit');return}
+ if(A==='back'){RTAB=RESULT&&RESULT.e.rival?'rival':'story';const LAST=RESULT&&!RESULT.stars&&!RESULT.e.rival?RESULT.e.id:null;RESULT=null;MODAL='raid';RIV=null;LSEL=LAST;RSEL=0;SCR={};uiLay(1);refresh();return}
+ if(A==='home'){RESULT=null;MODAL='';TAB='base';uiLay(1);refresh();return}});
+function uiUpgrade(){const o=SEL;if(o.t==='wall'&&WPICK!=='one'){const r=upgradeMany(wallSet(o));if(r.ok)undoToast(`${uiN(r.n,'barricade')} upgraded`);else toast(r.why||'Not enough credits.');buzz([15,30,15]);MODAL='';refresh();return}
+ if(!upgrade(o)){refresh();return}if(o.t==='th'){MODAL='grew';camReset()}else{MODAL='';undoToast(`${B[o.t].n} is now level ${o.l}`)}refresh()}
+// ---- the city: tap to select, double-tap to zoom, tap empty ground to put the menus away ----
+let TAPT=0,TAPX=0,TAPY=0;
+function uiTap(e){const now=Date.now(),dbl=now-TAPT<320&&Math.hypot(e.clientX-TAPX,e.clientY-TAPY)<28;TAPT=dbl?0:now;TAPX=e.clientX;TAPY=e.clientY;
+ if(dbl){const q=scr(e),z0=CAM.z;if(CAM.z>camDefZ()*1.35)camReset();else{camZoom(CAM.z*1.7,q.x,q.y);if(CAM.z<=z0*1.02)camReset()}tagSync();return}
+ const o=pickAt(e),had=SEL||TAB==='build';ROW=null;TAB='base';SEL=o||null;if(SEL)buzz(6);if(SEL||had)refresh()}
+// before the first raider lands: tap a building to see what it is and how far it reaches
+function uiScout(e){const q=scr(e),g=inv(q.x,q.y),L=BATTLE.b.filter(o=>!o.dead&&o.t!=='wall').sort((a,b)=>b.x+b.y+uiS(b.t)-a.x-a.y-uiS(a.t));
+ const hit=L.find(o=>inPoly(pickShape(o),q.x,q.y));if(!hit)return false;USCOUT=USCOUT===hit?null:hit;buzz(6);barUpd();padSync();return true}
+$('cv').addEventListener('pointerdown',e=>{if(MODAL||RESULT||EDIT||PAD)return;if(!BATTLE){uiTap(e);return}
+ if(!BATTLE.uiTip){BATTLE.uiTip=1;barUpd()}if(!BATTLE.started&&uiScout(e))return;const n=BATTLE.tr.length;deploy(e);if(BATTLE&&BATTLE.tr.length>n){if(USCOUT)USCOUT=null;if(!n)barUpd();tutDid('drop');padSync()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(MODAL)uiClose();else if(PAD)padNo();else if(EDIT)return;else if(SEL||TAB==='build'){uiSelClear();TAB='base';refresh()}});
+addEventListener('resize',()=>{uiLay();padSync()});
 // iOS can report the old size for a moment after turning: lay out again once it settles
-addEventListener('orientationchange',()=>{[200,600].forEach(t=>setTimeout(()=>{safeAreas();layout();if(EDIT)editDraw()},t))});
-if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(Math.abs(innerWidth-W)>1||Math.abs(innerHeight-H)>1){safeAreas();layout()}});
+addEventListener('orientationchange',()=>{[200,600].forEach(t=>setTimeout(()=>{safeAreas();uiLay();padSync()},t))});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(Math.abs(innerWidth-W)>1||Math.abs(innerHeight-H)>1){safeAreas();uiLay()}});
 // another tab or the hub changed saved data: reload only what Siege reads, keep the current selection, and never yank a panel mid-tap
 addEventListener('storage',e=>{const k=e&&e.key;if(k&&!['sg.v1','hub.today.v1','hub.game.v1','mc.opp','sn.v1'].includes(k))return;if(!k||k==='hub.game.v1')applyTheme();if(BATTLE||RESULT)return;
- if((!k||k==='sg.v1')&&!EDIT){const raw=localStorage.getItem('sg.v1');let mine='';try{mine=JSON.stringify(G)}catch(x){}
-  if(raw!==mine){const s=SEL&&{t:SEL.t,x:SEL.x,y:SEL.y},mv=SEL&&SEL.moving;G=migrate(get('sg.v1'));SEL=s?G.b.find(o=>o.t===s.t&&o.x===s.x&&o.y===s.y)||null:null;if(SEL&&mv)SEL.moving=true}}
+ if(EDIT)return;if(!k||k==='sg.v1'){const raw=localStorage.getItem('sg.v1');let mine='';try{mine=JSON.stringify(G)}catch(x){}
+  if(raw!==mine){const s=SEL&&{t:SEL.t,x:SEL.x,y:SEL.y},mv=SEL&&SEL.moving;G=migrate(get('sg.v1'));ROW=null;if(PAD&&PAD.mode==='move')uiDrop();SEL=s?G.b.find(o=>o.t===s.t&&o.x===s.x&&o.y===s.y)||null:null;if(SEL&&mv&&PAD)SEL.moving=true}}
  logDay();softRefresh();if(k==='hub.today.v1')setTimeout(nightCheck,600)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else{last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);if(!BATTLE&&!RESULT){logDay();refresh();setTimeout(nightCheck,600)}}});
-logDay();layout();refresh();raf=requestAnimationFrame(loop);setTimeout(nightCheck,900);
-window.siegeRender=()=>{layout();if(!BATTLE&&!RESULT){logDay();refresh()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else{last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);if(!BATTLE&&!RESULT&&!EDIT){logDay();refresh();setTimeout(nightCheck,600)}}});
+logDay();layout();refresh();raf=requestAnimationFrame(loop);tutBegin();setTimeout(nightCheck,900);
+window.siegeRender=()=>{uiLay();if(!BATTLE&&!RESULT&&!EDIT){logDay();refresh()}};
 // test hooks: run a battle forward without waiting for frames; deploy in grid units; read the economy
 window.siegeFast=secs=>{let n=Math.round(secs*60);while(BATTLE&&!BATTLE.over&&n-->0)step(1/60);return BATTLE&&BATTLE.over?{over:1}:BATTLE&&{t:BATTLE.t,pct:pctOf(BATTLE)}};
 window.siegeState=()=>({RESULT,MODAL,BATTLE:!!BATTLE,EDIT:!!EDIT});

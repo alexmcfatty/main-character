@@ -372,13 +372,16 @@ const clearSample=()=>{if(S.sample){delete S.sample;S.done={};S.g={};S.j={}}};
 const due=d=>S.p.filter(p=>!Array.isArray(p.w)||!p.w.length||p.w.includes(dow(d)));
 const isOn=(id,d)=>(S.done[d]||[]).includes(id);
 const streak=id=>{let n=0,i=isOn(id,td())?0:1,guard=0;while(guard++<400){const d=td(i),p=S.p.find(x=>x.id===id);if(p&&Array.isArray(p.w)&&p.w.length&&!p.w.includes(dow(d))){i++;continue}if(!isOn(id,d))break;n++;i++}return n};
-const reflectId=()=>(S.p.find(p=>/^reflect/i.test(p.n))||{}).id;
+// which practices the Reflect box ticks, whatever they're called: 'both' = gratitudes and journal, 'g' = gratitudes only, 'j' = journal only
+const rKind=p=>{const n=String(p&&p.n||''),g=/gratitud|grateful|thankful/i.test(n),j=/journal|diary/i.test(n);return /^reflect/i.test(n)||g&&j?'both':g?'g':j?'j':''};
+const reflectId=()=>(S.p.find(p=>rKind(p))||{}).id;
 // Reflect counts when: three gratitudes, all different, none the same as yesterday's, and a journal entry of 20+ words
 const gNorm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 function reflectState(d){const g=(S.g[d]||[]).map(gNorm),y=new Set(((S.g||{})[td(1)]||[]).map(gNorm).filter(Boolean)),filled=g.filter(Boolean);
  const dup=filled.length!==new Set(filled).size,rep=filled.filter(x=>y.has(x)),jw=String(S.j[d]||'').trim().split(/\s+/).filter(w=>/[a-z0-9]/i.test(w)).length;
- return {filled:filled.length,dup,rep,jw,ok:filled.length===3&&!dup&&!rep.length&&jw>=20}}
-function syncReflect(){const id=reflectId();if(!id)return;const d=td(),ok=reflectState(d).ok,a=S.done[d]=S.done[d]||[],i=a.indexOf(id);if(ok&&i<0)a.push(id);if(!ok&&i>-1)a.splice(i,1)}
+ return {filled:filled.length,dup,rep,jw,g:filled.length===3&&!dup&&!rep.length,j:jw>=20,ok:filled.length===3&&!dup&&!rep.length&&jw>=20}}
+const rOK=(p,st)=>{const k=rKind(p);return k==='g'?st.g:k==='j'?st.j:st.ok};
+function syncReflect(){const d=td(),st=reflectState(d),a=S.done[d]=S.done[d]||[];S.p.filter(p=>rKind(p)).forEach(p=>{const ok=rOK(p,st),i=a.indexOf(p.id);if(ok&&i<0)a.push(p.id);if(!ok&&i>-1)a.splice(i,1)})}
 // journaling is recommended once, never forced: hidden after Add or No thanks, and while the person has no practices yet
 function jrecShow(){const el=$('jrec');if(!el)return;const has=(S.p||[]).some(p=>/reflect|journal/i.test(p.n||''));el.hidden=!!(S.sample||!(S.p||[]).length||has||S.noJ)}
 // burnout guard: early on, nudge people with a long list to lock in a few first. Advice only, never blocks adding.
@@ -389,9 +392,9 @@ document.addEventListener('click',e=>{if(e.target&&e.target.id==='ssmok'){fresh(
 // The Mind challenge: a scored game. Anything else: ticked plus a short written note (nt[date][id], 3+ words).
 // Ticks alone still keep the streak. Nothing written here is ever shown to anyone else; only the counts are.
 const words=t=>String(t||'').trim().split(/\s+/).filter(w=>/[a-z0-9]/i.test(w)).length;
-const isReadP=p=>!!p&&!/^reflect/i.test(p.n)&&/read|scripture|bible|wisdom|devotion/i.test(p.n);
+const isReadP=p=>!!p&&!rKind(p)&&/read|scripture|bible|wisdom|devotion/i.test(p.n);
 const readId=()=>(S.p.find(isReadP)||{}).id;
-function proven(id,d){const p=S.p.find(x=>x.id===id);if(!p)return false;if(id===mindId())return isOn(id,d);if(id===reflectId())return isOn(id,d);
+function proven(id,d){const p=S.p.find(x=>x.id===id);if(!p)return false;if(id===mindId())return isOn(id,d);if(rKind(p))return isOn(id,d);
  if(isReadP(p))return !!(S.rd&&S.rd.log&&S.rd.log[d]&&S.rd.log[d].ok);return isOn(id,d)&&words(((S.nt||{})[d]||{})[id])>=3}
 function syncPV(){if(!S||!Array.isArray(S.p))return;const d=td();S.pv=S.pv||{};
  const rid=readId();if(rid&&proven(rid,d)){const a=S.done[d]=S.done[d]||[];if(!a.includes(rid))a.push(rid)}
@@ -456,7 +459,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.classList||!t.clas
 // ---------- journal and gratitudes: written by you ----------
 // Typing, or "Paste from a journal photo" (your own handwriting, read by your phone). Pasting other text straight in is off.
 ['paste','drop'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&(t.id==='jr'||/^g[012]$/.test(t.id||''))){e.preventDefault();const m=$('rfmsg');if(m){m.textContent=t.id==='jr'?'Type it, or use "Paste from a journal photo" for your handwriting.':'Type your gratitudes in your own words.';m.className='small rdbad'};if(t.id==='jr')$('pastehelp').hidden=false}},true));
-function rfMsg(){const m=$('rfmsg');if(!m||!reflectId())return;const st=reflectState(td());m.className='small '+(st.ok?'rdokc':(st.dup||st.rep.length)?'rdbad':'muted');
+function rfMsg(){const m=$('rfmsg');if(!m||!reflectId())return;const st=reflectState(td()),mine=S.p.filter(p=>rKind(p)),dn=mine.filter(p=>rOK(p,st));if(dn.length===mine.length){m.className='small rdokc';m.textContent='✓ '+dn.map(p=>p.n).join(', ')+' done for today.';return}m.className='small '+(st.ok?'rdokc':(st.dup||st.rep.length)?'rdbad':'muted');
  m.textContent=st.ok?'✓ Reflect done for today.':st.dup?'Two of your gratitudes are the same. Make each one different.':st.rep.length?`"${st.rep[0]}" was one of yesterday's. Find something new to be grateful for.`:st.filled<3?`${st.filled} of 3 gratitudes. Then a journal entry of 20+ words.`:`Journal: ${st.jw} of 20 words.`}
 
 // ---------- look back: a private calendar of everything you wrote ----------
@@ -490,7 +493,7 @@ function render(){setTimeout(ssmShow,0);setTimeout(jrecShow,0);
  $('newp').placeholder='Add a practice';
  $('samp').innerHTML=!S.p.length?'<div class="choose"><span class="eyebrow">Pick how you want to start</span><div class="ch2"><button class="opt" data-start="mind"><b>Mind only</b><span>Stillness, reading, reflection and learning</span></button><button class="opt" data-start="faith"><b>Faith and mind</b><span>The same, plus prayer and scripture</span></button></div><button class="mcopt" type="button" data-mcopt aria-pressed="'+MCOPT+'"><span class="tg" aria-hidden="true"></span><span><b>Add the daily Mind challenge</b><small>Optional, for Mind only: a 2-minute brain game that ticks itself</small></span></button></div>':(faith?'':'<p class="faith">Faith matters to you? <button class="lnk" data-addfaith="1">Add prayer and scripture</button></p>');
  const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>';
- $('list').innerHTML=S.p.length?S.p.map(p=>{const dueToday=D.includes(p),o=isOn(p.id,d),k=streak(p.id),mind=p.id===mindId(),auto=p.id===reflectId()||mind;return `<div class="pr${dueToday?'':' off'}"><button class="ck" data-t="${esc(p.id)}" aria-pressed="${o}" ${!dueToday||auto?'disabled':''} aria-label="${esc(p.n)}">${CK}</button><div><b>${esc(p.n)}</b>${dueToday&&o?(proven(p.id,d)?' <span class="pvok">+XP</span>':' <span class="pvno">streak only</span>'):''}${(dueToday&&p.s)||!dueToday||auto?`<small>${dueToday?esc(p.s||''):'Not today'}${auto?(dueToday&&p.s?' · ':'')+(mind?(o?'Ticked by today\'s games':'Ticks itself when you finish any daily game <button class="lnk" type="button" data-mc="play">Play</button>'):'Ticks itself when you write'):''}</small>`:''}${dueToday&&o&&!auto&&isReadP(p)&&!proven(p.id,d)?'<small class="pvhint">Log it in your reading plan below to earn the XP</small>':''}${dueToday&&o&&!auto&&!isReadP(p)?`<input class="pnote" data-n="${esc(p.id)}" maxlength="300" placeholder="Add a line to earn XP: what you prayed for, learned or noticed" value="${esc(((S.nt||{})[d]||{})[p.id]||'')}" aria-label="Note for ${esc(p.n)}">`:''}</div><div class="hr"><span class="st${k?' hot':''}">${k}<small>day streak</small></span><button class="del" data-d="${esc(p.id)}" aria-label="Delete ${esc(p.n)}">${BIN}</button></div></div>`}).join(''):'<p class="empty">No practices yet. Pick a starter set above, add your own below, or import from Claude.</p>';
+ $('list').innerHTML=S.p.length?S.p.map(p=>{const dueToday=D.includes(p),o=isOn(p.id,d),k=streak(p.id),mind=p.id===mindId(),auto=!!rKind(p)||mind;return `<div class="pr${dueToday?'':' off'}"><button class="ck" data-t="${esc(p.id)}" aria-pressed="${o}" ${!dueToday||auto?'disabled':''} aria-label="${esc(p.n)}">${CK}</button><div><b>${esc(p.n)}</b>${dueToday&&o?(proven(p.id,d)?' <span class="pvok">+XP</span>':' <span class="pvno">streak only</span>'):''}${(dueToday&&p.s)||!dueToday||auto?`<small>${dueToday?esc(p.s||''):'Not today'}${auto?(dueToday&&p.s?' · ':'')+(mind?(o?'Ticked by today\'s games':'Ticks itself when you finish any daily game <button class="lnk" type="button" data-mc="play">Play</button>'):'Ticks itself when you write'):''}</small>`:''}${dueToday&&o&&!auto&&isReadP(p)&&!proven(p.id,d)?'<small class="pvhint">Log it in your reading plan below to earn the XP</small>':''}${dueToday&&o&&!auto&&!isReadP(p)?`<input class="pnote" data-n="${esc(p.id)}" maxlength="300" placeholder="Add a line to earn XP: what you prayed for, learned or noticed" value="${esc(((S.nt||{})[d]||{})[p.id]||'')}" aria-label="Note for ${esc(p.n)}">`:''}</div><div class="hr"><span class="st${k?' hot':''}">${k}<small>day streak</small></span><button class="del" data-d="${esc(p.id)}" aria-label="Delete ${esc(p.n)}">${BIN}</button></div></div>`}).join(''):'<p class="empty">No practices yet. Pick a starter set above, add your own below, or import from Claude.</p>';
  const dn=(S.done[d]||[]).filter(id=>D.some(p=>p.id===id)).length,pct=D.length?dn/D.length:0;
  $('pct').textContent=Math.round(pct*100)+'%';$('cnt').textContent=`${dn} of ${D.length} today`;$('arc').setAttribute('stroke-dashoffset',301.6*(1-pct));
  const g=S.g[d]||[];['g0','g1','g2'].forEach((id,i)=>{if(document.activeElement!==$(id))$(id).value=g[i]||''});if(document.activeElement!==$('jr'))$('jr').value=S.j[d]||'';
@@ -982,6 +985,8 @@ function cxRows(){const m=M(),d=td(),c=m.c[d],w=m.w[d],p=pzOf(dailyPz(d)),cs=cSt
  `<div class="mxr"><span class="mci">${CXI.word}</span><div><b>Cipher</b><small>Daily word #${wNo(d)}${ws?` · streak ${ws}`:''}</small></div>${w?`<span class="mxd${w[0]?'':' bad'}">${w[0]?'✓ '+w[0]+'/6':'X/6'}</span>`:'<button class="btn" type="button" data-cx="word">Play</button>'}</div></div>`}
 // a scored go that was cut off (reload, app closed) still counts, with the score it had reached
 {let t;try{t=JSON.parse(localStorage.getItem('mind.tmp.v1'))}catch(e){}if(t){try{localStorage.removeItem('mind.tmp.v1')}catch(e){}if(t.d===td()&&MT[t.type]&&!M().d[td()]&&(t.n|0)>0)record(t.type,Math.max(0,+t.score||0),.5,t.lvl||1)}}
+// what was already written today counts straight away (also after a practice is renamed or added)
+if(!S.sample){const b=JSON.stringify(S.done[td()]||[]);syncReflect();if(JSON.stringify(S.done[td()]||[])!==b)save()}
 render();
 }
 </script>

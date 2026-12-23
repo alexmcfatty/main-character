@@ -1,21 +1,20 @@
 # Siege economy and balance (owner: Economy)
 
 Code: `10-economy.js` (tables, real-life power, loot, hideouts), `30-game.js` (UI, battle), `35-sim.js` (balance harness), `50-input.js` (hooks).
-Every number below is in those files; change the tables there and re-run the simulation.
+Every number below is in those files (`11-path.js` is the path-finding); change the tables there and re-run the simulation.
 
 ## 1. Design rules
 1. **Real life is the only source of power.** Credits come from XP. Raids need trained crews, and crews come from directives (1 free + 1 per directive, max 4; after the first week, no directive = no crew). Intel comes from raids, the daily debrief (directives + streak) and one-off goals. Nothing can be bought with money and nothing can be farmed: the raid cap is set by real life.
 2. **Small wins daily, a big one weekly early on.** Cheap decor and traps (5 to 30 cr) are affordable every day; a meaningful upgrade every 2 to 4 days; a Manor upgrade about weekly early, slowing later (Clash pacing: fast early town halls, long tail).
 3. **Matched growth, so nothing is nerfed.** Every level multiplies health and damage by the same `GROW = 1.25` for raiders and for defences. New levels and raiders are added by extending tables, never by weakening existing numbers.
-4. **Loot respects difficulty.** Like Clash's loot penalty, hideouts below your Manor pay less, harder ones pay more, and rival raids (real players, or bots until mates join) keep something worth hitting at every level.
+4. **Loot respects difficulty.** Hideouts below your Manor pay less, harder ones pay more, and rival raids (real players, or bots until mates join) keep something worth hitting at every level.
 
-## 2. Research notes (what we borrowed from Clash of Clans and similar)
-- **Loot penalty** (used for story and rivals): Clash pays less when you attack a lower Town Hall. The commonly quoted table is 90% for 1 level lower, 50% for 2, 25% for 3, 5% for 4+, with no penalty at the same or a higher level. Supercell confirms the penalty exists but doesn't publish the numbers. We use the same shape and add a bonus for punching up (+20% per level, up to +60%).
+## 2. Research notes
+- **Loot penalty** (used for story and rivals): the genre standard pays less when you attack a lower level base. The commonly quoted table is 90% for 1 level lower, 50% for 2, 25% for 3, 5% for 4+, with no penalty at the same or a higher level. Supercell confirms the penalty exists but doesn't publish the numbers. We use the same shape and add a bonus for punching up (+20% per level, up to +60%).
 - **Troop unlocks**: troops need a building level *and* a Town Hall level (e.g. the Healer at Barracks 8 / Town Hall 6). Troop *levels* are capped by the Laboratory. We fold both into the Armoury: its level unlocks raider types and caps raider level, and the Armoury itself can't pass your Manor level.
 - **Defence caps by Town Hall**: each Town Hall level raises the max level and the count of each defence. That is our `LVCAP` and `lim` tables.
-- **Daily return**: Clash uses collectors, the daily star bonus and builder time. We can't use passive income (that would be farming without effort), so the daily hooks are the debrief, the first-win bonus, crews trained by directives and today-only zone bonuses.
+- **Daily return**: games in this genre use collectors, the daily star bonus and builder time. We can't use passive income (that would be farming without effort), so the daily hooks are the debrief, the first-win bonus, crews trained by directives and today-only zone bonuses.
 
-Sources: [Clash for Dummies: loot penalty explained](https://clashfordummies.com/2015/06/04/clash-of-clans-loot-penalty-explained), [Clash guides with Dusk: how the loot system works](https://clashguideswithdusk.net/2017/03/how-the-loot-system-works/), [Supercell support: multiplayer and trophies](https://ingame.support.supercell.com/clash-of-clans/en/articles/about-multiplayer-and-trophies.html), [Supercell: Ranked update release notes](https://supercell.com/en/games/clashofclans/blog/release-notes/get-ready-for-ranked-update), [Bloxodes: Clash of Clans troops](https://bloxodes.com/wiki/clash-of-clans/troops), [Zathong: Clash of Clans troops](https://zathong.com/clash-of-clans-troops/), [Supercell: TH14 patch notes (Laboratory caps)](https://supercell.com/en/games/clashofclans/blog/release-notes/full-patch-notes-th14-update), [Supercell: TH12 new troop levels](https://supercell.com/en/games/clashofclans/blog/news/town-hall-12-new-troop-levels/). Sources disagree on some exact numbers, so we use them for the shape, not as figures to copy.
 
 ## 3. Currencies
 | Currency | Earned from | Spent on |
@@ -27,65 +26,77 @@ Sources: [Clash for Dummies: loot penalty explained](https://clashfordummies.com
 Typical day (400 to 700 XP, 2 to 3 directives): about 55 cr from XP, 20 to 35 cr from raids, about 35 to 45 Intel. Raids are capped by directives, so all of it comes from real life.
 **Skipping real life**: after week 1, a day with no directive gives 0 raids and 0 XP, so 0 credits and 0 Intel (no debrief either); readiness then drops (section 6). A player who skips a week loses about 560 cr, about 280 Intel and starts the next week at 70 to 85% crew power.
 
-## 4. Buildings and the Manor
-Manor levels 1 to 8. `LVCAP` (max level of other buildings) by Manor level: 2, 2, 3, 3, 4, 4, 5, 5. The Armoury follows the Manor (Armoury level ≤ Manor level, max 8).
-Costs (credits; first number = build, then each upgrade). The Dojo discount (up to 15%) applies to all of them.
+## 4. Buildings, land and pacing (Siege 2)
+Manor levels 1 to 10. `LVCAP` (max level of other buildings): 2, 2, 3, 3, 4, 4, 5, 5, 6, 6. The Armoury follows the Manor (max 10). Land: `PLOT` 26 to 44 cells square, `plotOf(M)`.
+Costs in credits (first = build, then each upgrade); the Dojo discount (up to 15%) applies. Owned = most at Manor 1..10.
 
-| Item | Costs | Owned at Manor 1..8 |
+| Item | Costs | Owned |
 |---|---|---|
-| Manor | –, 120, 250, 400, 600, 800, 1050, 1350 | 1 |
-| Turret | 30, 40, 70, 120, 190 | 1 2 2 3 3 3 4 4 |
-| Sniper nest (hits flyers) | 45, 55, 90, 150, 230 | 0 1 1 1 2 2 3 3 |
-| Mortar pit (splash, min range 1.6) | 90, 90, 140, 220, 320 | 0 0 1 1 1 2 2 2 |
-| Barricade | 3, 5, 8, 12, 18 | 8 12 16 20 24 28 32 36 |
-| Vault (+4..12% loot each) | 40, 45, 80, 130, 200 | 1 1 1 1 2 2 2 2 |
-| Armoury (crew 20/28/36/44/52/60/68/76) | 60, 60, 110, 180, 280, 400, 550, 720 | 1 |
-| Proximity mine (hidden, 1 use) | 20 | 0 2 2 3 3 4 5 6 |
-| Spike strip (slow + damage) | 30 | 0 0 1 2 2 3 3 4 |
-| Street lamp | 5 | 2 4 6 … 16 |
-| Park bench | 8 | 1 … 8 |
-| Banner (+1% dmg) | 12 | 1 2 2 3 3 4 4 5 |
-| Gargoyle (+1% hp) | 30 | 0 1 2 2 3 3 4 4 |
-| Statue (+1 Intel per win) | 70 | 0 0 1 1 1 2 2 2 |
-| Garage 2×2 (+8% speed) | 200 | from Manor 4 |
-| Helipad 2×2 (+4 s, +3% hp) | 320 | from Manor 6 |
+| Manor (`th`) | 0, 120, 250, 400, 600, 800, 1050, 1300, 1550, 1850 | 1 1 1 1 1 1 1 1 1 1 |
+| Armoury (`barracks`) | 50, 45, 80, 130, 190, 260, 340, 430, 520, 620 | 1 1 1 1 1 1 1 1 1 1 |
+| Crew yard (`yard`) | 45, 30, 45, 65, 95, 135 | 1 1 2 2 3 3 3 4 4 4 |
+| Vault (`vault`) | 40, 30, 45, 70, 100, 145 | 1 1 1 2 2 2 3 3 3 4 |
+| Flats (`flats`) | 10, 7, 10, 15, 22, 32 | 2 3 5 6 8 10 12 14 16 18 |
+| Turret (`cannon`) | 30, 18, 24, 35, 50, 72 | 1 2 2 3 3 4 5 5 6 7 |
+| Sniper nest (`tower`) | 35, 20, 28, 40, 57, 82 | 0 1 2 3 3 4 4 5 6 7 |
+| Mortar pit (`mortar`) | 50, 28, 36, 52, 74, 105 | 0 0 1 1 2 2 3 3 4 4 |
+| Guard kennel (`kennel`) | 35, 20, 28, 40, 56, 80 | 0 0 1 1 1 2 2 2 3 3 |
+| Flak gun (`flak`) | 45, 26, 34, 48, 68, 96 | 0 0 0 1 1 2 2 3 3 4 |
+| Water cannon (`hose`) | 50, 30, 40, 55, 78, 110 | 0 0 0 0 1 1 2 2 3 3 |
+| Fuse box (`coil`) | 60, 33, 44, 60, 84, 120 | 0 0 0 0 0 1 2 2 3 4 |
+| Gatling nest (`gat`) | 95, 52, 70, 95, 130, 180 | 0 0 0 0 0 0 1 1 2 2 |
+| Barricade (`wall`) | 1, 1, 1, 2, 2, 3 | 16 40 68 98 128 156 184 210 236 260 |
+| Proximity mine (`mine`) | 12 | 0 2 3 4 5 6 8 10 12 14 |
+| Spike strip (`spikes`) | 15 | 0 0 2 3 4 5 6 7 8 9 |
+| Oil slick (`oil`) | 18 | 0 0 0 0 2 2 3 3 4 4 |
+| Tree (`tree`) | 4 | 4 6 9 12 15 18 22 26 30 36 |
+| Street lamp (`lamp`) | 5 | 2 4 6 8 10 12 14 16 18 20 |
+| Park bench (`bench`) | 6 | 1 2 3 4 5 6 7 8 9 10 |
+| Banner (`flag`) | 12 | 1 2 2 3 3 4 4 5 6 6 |
+| Gargoyle (`gargoyle`) | 30 | 0 1 2 2 3 3 4 4 5 5 |
+| Statue (`statue`) | 70 | 0 0 1 1 1 2 2 2 3 3 |
+| Fountain (`fountain`) | 55 | 0 0 0 1 1 1 2 2 3 3 |
+| Food truck (`truck`) | 45 | 0 1 1 1 2 2 2 3 3 3 |
+| Billboard (`board`) | 40 | 0 0 1 1 1 2 2 2 3 3 |
+| Basketball court (`court`) | 110 | 0 0 0 0 1 1 1 1 1 1 |
+| Garage (`garage`) | 200 | 0 0 0 1 1 1 1 1 1 1 |
+| Helipad (`helipad`) | 320 | 0 0 0 0 0 1 1 1 1 1 |
 
-Health and damage per level = base × 1.25^(level−1) (`lvl()`), tables generated to level 8 for headroom.
+Landmarks (gym, diner, dojo, office, study): free, one per life zone in use, placed by `syncLife()`, level = `lifeLv(t)`, never go down or away.
+Crew space = 10 + each yard (10, 13, 16, 19, 22, 25 by level): 20 at the start, 110 at the most.
+**Barricades have their own health** (`B.wall.hp`, used as is in battle, no garrison factor): one Davo at the player's level needs about 40 s for one piece at every tier (measured 38 s), two Smokos make a hole.
 
-**Time to a fully built base** (all caps at that Manor maxed, 5% average Dojo discount):
+**Total to own and max everything** (list price, before the Dojo discount), old game in brackets:
 
-| Manor | Full base (cr) | Days at 60 cr/day | 80 cr/day (typical) | 110 cr/day |
-|---|---|---|---|---|
-| 1 | 237 | 4 | 3 | 2 |
-| 2 | 694 | 12 | 9 | 6 |
-| 3 | 1,928 | 32 | 24 | 18 |
-| 4 | 2,938 | 49 | 37 | 27 |
-| 5 | 5,575 | 93 | **70 (10 weeks)** | 51 |
-| 6 | 7,780 | 130 | 97 | 71 |
-| 7 | 12,954 | 216 | 162 | 118 |
-| 8 | 15,172 | 253 | 190 (about 6 months) | 138 |
+| Manor | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Siege 2 | 353 | 821 | 2,135 | 3,479 | 6,226 | 8,710 | 14,259 | 17,108 | 26,633 | 31,253 |
+| before | (309) | (791) | (2,089) | (3,153) | (5,928) | (8,250) | (13,696) | (16,030) | (27,613) | (33,013) |
 
-A player who upgrades the Manor as soon as they can (as Clash players do) hits Manor 2 in 2 days, Manor 3 in about a week, Manor 4 in about 2 to 3 weeks, then slows down. A new player can afford a barricade, lamps or a Turret upgrade in their first session, and the first raid always pays.
-The HUD's goal bar always shows the next Manor upgrade ("Manor 3: 240/400"), then, once maxed, the cheapest remaining upgrade.
+Everything is within -5% to +14% of before. With a 5 to 10% Dojo discount a maxed city costs 28,000 to 30,000.
+**Paced on** 62, 71, 77, 83, 91, 99, 102, 105, 108, 112 credits a day at Manor 1..10 (section 7: 55 from 550 XP, the rest from raids). A greedy player who upgrades the Manor once about half the level is built reaches Manor 2 on day 5, 3 on day 13, 4 on day 28, 5 on day 47, 6 on day 74, 7 on day 102, 8 on day 148, 9 on day 183, 10 on day 256 and has everything around day 296, buying 5 to 10 things a day (many of them 1 to 5 credit pieces of wall or decor).
+A normal defence or city upgrade is 30 to 50 credits (under a day). The dearest single one besides the Manor is the Armoury: 1.5 days' income at Manor 1, 5 days at Manor 10. The next Manor is 2 to 16 days' income.
 
 ## 5. Raiders
-Unlock by Armoury level; raider level is capped by the Armoury level (max 5, `TMAX`). Level = ×1.25 health and damage. Intel to reach levels 2..5 = u, 2u, 3.5u, 6u.
+Unlock by Armoury level; raider level is capped by the Armoury level (max 5, `TMAX`). Level = x1.25 health and damage. Intel to reach levels 2..5 = u, 2u, 3.5u, 6u. Reach is measured from a building's edge.
 
-| Key | Name | Armoury | Space | HP | Dmg/rate | Speed | Role | Countered by | u (Intel) |
+| Key | Name | Armoury | Space | HP | Damage / rate | Reach | Speed | x vs walls | u |
 |---|---|---|---|---|---|---|---|---|---|
-| brawler | Enforcer | 1 | 1 | 130 | 15/0.8 s | 1.15 | frontline, nearest | mortars, mines | 20 |
-| archer | Marksman | 1 | 1 | 50 | 11/0.8 s, range 3 | 1.25 | ranged | turrets, mortars | 20 |
-| breaker | Breacher | 2 | 2 | 70 | 14 ×8 vs walls, splash, dies | 1.6 | opens barricades | Sniper nests | 30 |
-| heavy | Bruiser | 3 | 5 | 650 | 24/1.3 s | 0.7 | tank, defences only | massed turrets | 40 |
-| blur | Blur (speedster) | 4 | 3 | 95 | 12/0.4 s | 3.1 | hits Sniper nests and Mortars first | spikes, turrets | 50 |
-| warden | The Warden (hero) | 4 | 0, one per raid | 1100 | 42/1 s | 1.1 | Slam: 260 dmg r2.4, stuns defences r3.2 for 3 s | wasting the Slam | 60 |
-| glider | Glider (flyer) | 5 | 4 | 230 | 32/1.2 s | 1.4 | flies over walls and traps, defences only | only Sniper nests hit air | 60 |
-| mender | Mender (medic) | 5 | 6 | 280 | heals 26/s in r2.6 | 1.1 | healer, no attack | mortars | 60 |
-| shade | Shade | 6 | 3 | 160 | 40/1.1 s, first hit ×3 | 1.5 | untargetable for 4 s | splash after reveal | 70 |
-| spark | Arc | 7 | 4 | 120 | 26/1.4 s, chains to 3 (×0.7 each) | 1.1 | chain lightning | turrets, mines | 80 |
-| titan | Colossus | 8 | 12 | 1800 | 48/1.6 s, splash, ×3 walls | 0.55 | walks through walls | massed turrets | 90 |
+| brawler | Davo on the Door | 1 | 1 | 130 | 15 / 0.8 s | touch | 1.15 | 1 | 20 |
+| archer | Spirit-Level Nev | 1 | 1 | 50 | 11 / 0.8 s | 3 | 1.25 | 1 | 20 |
+| breaker | Smoko | 2 | 2 | 70 | 14 / 1 s | touch | 1.6 | 32 | 30 |
+| heavy | Big Merv | 3 | 5 | 650 | 24 / 1.3 s | touch | 0.7 | 3 | 40 |
+| blur | Two-Minute Tina | 4 | 3 | 95 | 12 / 0.4 s | touch | 3.1 | 1 | 50 |
+| warden | The Landlord | 4 | 0 | 1100 | 42 / 1 s | touch | 1.1 | 2 | 60 |
+| glider | Squeegee | 5 | 4 | 230 | 32 / 1.2 s | 1.5 | 1.4 | 1 | 60 |
+| mender | Doc Fetlock | 5 | 6 | 280 | heals 26 / 1 s | 2.6 | 1.1 | 1 | 60 |
+| shade | The Audit | 6 | 3 | 160 | 40 / 1.1 s | touch | 1.5 | 1 | 70 |
+| spark | Tripswitch | 7 | 4 | 120 | 26 / 1.4 s | 2.6 | 1.1 | 1 | 80 |
+| titan | Roadworks | 8 | 12 | 1800 | 48 / 1.6 s | touch | 0.55 | 8 | 90 |
+| thief | Des and Kevin | 9 | 4 | 150 | 9 / 2 s | 4 | 1.2 | 1 | 80 |
 
-Maxing every raider costs about 7,250 Intel (about 6 months at 40 a day), a long tail on purpose.
+Targets: Davo, Nev, Doc's patients, Tripswitch, The Audit, The Landlord and Roadworks take the nearest building; Merv and Squeegee the nearest defence; Tina Sniper nests and Mortars; Des and Kevin vaults, flats and landmarks; Smoko the barricade that opens the way to the nearest closed-in building. A walled-in building counts as 1.5 units further away. Hidden Fuse boxes are never picked while anything else stands.
+Kevin brings back 1 credit a peck, at most 30% of that rival tier's repeat loot (1 to 5 credits), x the usual Manor-difference multiplier.
 
 ## 6. Real-life power (the core loop)
 Everything a raider gets from real life is in `power()`:
@@ -94,8 +105,8 @@ Everything a raider gets from real life is in `power()`:
 - **Readiness** = 70% + 30% × min(1, active days in the last 7 / 5). Full for the first week. Missing days soften the crew but never below 70%, so coming back is always worth it (forgiving, not punitive).
 - **Loot** × (1 + vaults) × (1 + Vault power level (max 15) + 10 today + streak 2%/day (max 20)).
 - **Dojo**: building discount = Dojo level/2 (max 10%) + 5% today.
-- **Mind**: +1 s raid time per 4 levels (max +4 s); Warden Slam recharge 10 s − 0.35 s/level (min 3 s); starts charged if done today.
-- **Lab**: Mender healing + 2%/level (max 30%) + 10% today.
+- **Mind**: +1 s raid time per 4 levels (max +4 s); Rent's due (the Landlord's special) recharge 10 s − 0.35 s/level (min 3 s); starts charged if done today.
+- **Lab**: Doc Fetlock's healing + 2%/level (max 30%) + 10% today.
 
 Zone power level = min(20, floor(√(effective zone XP / 40))): 1,000 XP = 5, 4,000 = 10, 9,000 = 15, 16,000 = 20.
 
@@ -112,7 +123,7 @@ Shown to the player: the Power stat in the HUD (crew power % = √((1+hp)(1+dmg)
 
 **Story mode**: 5 chapters × 10 levels = 50 levels (\`NAMES\`, \`CHAPTERS\`). Tier = 1 + floor(level × 8/50), with difficulty (frac 0.6 to 1.0) ramping inside each tier; the 10th level of each chapter is a boss (frac ≥ 0.95). 1 star on a level opens the next. A chapter opens with 18 of the previous chapter's 30 stars (\`CH_GATE\`).
 - Story pays **once**: credits = 50% (\`STORYF\`) of LOOT[tier] × new stars/3; Intel = INTEL[tier] × new stars + 2 × stars. Replays pay nothing.
-- Whole story, every star: about 1,160 cr base (about 1,400 with typical bonuses) plus about 1,000 Intel. Finite and front-loaded, like Clash's goblin map.
+- Whole story, every star: about 1,160 cr base (about 1,400 with typical bonuses) plus about 1,000 Intel. Finite and front-loaded.
 - Simulated (typical effort, raiding at your own level): chapter stars 21.5, 12.3, 19.5, 14.5, 18.8. So chapters 1, 3 and 5 open on the first pass, and chapters 2 and 4 need a Manor upgrade and a replay to reach 18. That's intended: the gate pulls you back to your base.
 
 **Rival raids**: up to 3 opponents from \`mc.opp\` (other players' latest bases, supplied by the hub), matched within ±1 Manor level when possible, then by trophies. With none, 3 bot rivals (Manor −1, same, +1; frac 0.7) stand in, and the screen says "Rivals appear once your mates join". Rival bases get the same hideout strength factors (section 8), so balance is the same. Defenders lose nothing.
@@ -133,78 +144,68 @@ Shown to the player: the Power stat in the HUD (crew power % = √((1+hp)(1+dmg)
 
 Raids are 15 to 45% of income and always need directives (crews), so XP stays the backbone and the pacing in section 4 (built on about 80 cr/day) holds. Story-heavy bursts are capped by stars, gates and the 50-level total. Rival income is the repeatable floor, too small to outpace XP.
 
-**Short sessions on purpose**: a raid lasts 52 s, plus up to 4 s from the Helipad and 4 s from Mind (60 s max). At most 4 crews a day, no idle income, no timers. A full day is 5 to 10 minutes. Siege is a picture of how locked in you are, not a time sink.
+**Short sessions on purpose**: a raid lasts 60 s at tiers 1 and 2, 75 s at 3 to 5 and 90 s at 6 to 10, plus up to 4 s from the Helipad and 4 s from Mind. It ends early when everything is down, or when nobody who can do damage is left and there is no crew space for more. At most 4 crews a day, no idle income, no timers. A full day is 5 to 10 minutes. Siege is a picture of how locked in you are, not a time sink.
 
 **Layout editor**: Edit layout → drag a building to move it (snaps to grid; its footprint shows green or red, and dropping on red puts it back at its last valid spot), drag empty ground to pan (uses Art's `camPan`/`camZoom`; wheel zooms), then Save or Cancel. Tap → Move still works too.
 
-## 8. Hideouts
-`genBase(seed, tier, frac)` is deterministic. A tier-T hideout is a Manor-T base: `lim` × frac of each building (frac 0.6 to 1), levels at `LVCAP[T]` minus random 0 to 1, an inner barricade ring (radius 3) then outer arcs (radius 6), mortars in the middle, turrets and nests around, vaults and the Armoury outside, spikes and hidden mines, lamps, gargoyles and a garage for looks.
-Story: 50 levels (section 7). Bot rivals: frac 0.7. Real rival bases are used as published (cleaned: known types, inside the grid, no overlaps, one Manor).
-Hideout strength (story and rivals) = building stats × `BAL.hp` 1.6 (health) and `BAL.dmg` 2.2 (damage) × per-tier garrison factor `BAL.tt` = 2.22, 2.22, 1.35, 1.51, 1.69, 1.57, 1.14, 1.25 (re-fitted for 60-second raids). These factors were fitted by the simulation so that an at-level typical army averages about 1.75 stars. They compensate for the lumpy unlock schedule (e.g. Manor 3 adds Mortars, Armoury 4 adds the Warden). They only apply to hideouts, never to the player's own stats.
+## 8. Enemy bases
+`genBase(seed, tier, frac)` is deterministic and cached. A tier-T base is a Manor-T base on Manor-T land: `lim` x frac of each building, levels at `LVCAP[T]` minus 0 to 1, laid out by `arrange()` (12-layouts.js) in a style picked by the seed. Story levels take the same buildings through `storyBase(i)` (13-story.js), and `enemy(i)` hands out a copy. Published rival bases are used as they are (`cleanBase`: known types, limits, legal positions, one Manor). Old snapshots are upgraded like old saves.
+Strength of an enemy base = building health x `BAL.hp` 1.6 and defence damage x `BAL.dmg` 2.2, both x the fitted per-tier factor `BAL.tt` = 1.95, 1.22, .72, .94, .9, .92, .57, .82, .55, .57. Barricades don't use these. Never applied to the player's own numbers.
 
 ## 9. Balance simulation
-`window.siegeSim({manorLv, troopLvs, army, targetId | tier+frac, deploy:'spread'|'focused', seed, profile})` runs a full battle with no rendering (same `step()` as live play) and returns {stars, pct}. `window.siegeSimGrid({profile, seeds})` runs every Manor level against every tier. It also runs headless in JavaScriptCore with a DOM stub, which takes about 10 s for the whole grid.
-Assumptions: the army at Manor M is `armyFor(M)` (fills the crew: tanks about 22%, breachers, a Mender, flyers, specials, then Enforcers and Marksmen). Raider level at Manor M is 1, 2, 2, 3, 3, 4, 4, 5 (the Intel pace). Half the runs deploy focused on one side, half spread around; 8 seeds per cell. Hideouts use frac 0.6 to 0.99 across the seeds.
-Profiles: **new** = first week (no boosts, readiness 100%). **none** = no real life (no boosts, readiness 70%). **typ** = a typical week (+20% hp, +18% dmg). **max** = everything done (+45%/+45%, all today bonuses).
+`siegeSim({manorLv, tier+frac | targetId | base, seed, deploy:'focused'|'spread', profile, army, troopLvs})` runs a whole raid with the live `step()` and no drawing. `siegeSimGrid`, and `siegeFit(seeds)` re-fits `BAL.tt`: **run it again after any change to layouts, raiders or defences.**
+The typical player: raider levels 1, 2, 2, 3, 3, 4, 4, 5, 5, 5 at Manor 1..10; crew space from yards at the cap (one level behind on odd Manors); `armyFor(M)`; +20% health, +18% damage. "Focused" (3 runs in 4) looks at three sides and drops on the one with the shortest way in for Davo: tanks, then Smokos, then the crowd. "Spread" drops all the way round.
 
-Average stars (rows = your Manor level, columns = hideout tier):
+Own level, typical player (32 seeds, frac .6 to .99):
 
-### new
-| Manor \ tier | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|---|
-| M1 | 0.88 | 0.13 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| M2 | 2.75 | 0.88 | 0.13 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| M3 | 3.00 | 1.38 | 0.38 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| M4 | 3.00 | 2.63 | 3.00 | 0.63 | 0.25 | 0.00 | 0.13 | 0.13 |
-| M5 | 3.00 | 2.63 | 3.00 | 2.00 | 0.75 | 0.50 | 0.50 | 0.13 |
-| M6 | 3.00 | 3.00 | 3.00 | 3.00 | 1.25 | 1.38 | 0.88 | 0.25 |
-| M7 | 3.00 | 3.00 | 3.00 | 3.00 | 2.13 | 1.63 | 0.88 | 0.63 |
-| M8 | 3.00 | 3.00 | 3.00 | 3.00 | 2.38 | 2.00 | 2.25 | 1.25 |
-### none
-| Manor \ tier | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|---|
-| M1 | 0.50 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| M2 | 1.25 | 0.13 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| M3 | 1.50 | 0.13 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| M4 | 3.00 | 2.13 | 2.25 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| M5 | 3.00 | 2.13 | 2.38 | 0.75 | 0.00 | 0.00 | 0.00 | 0.13 |
-| M6 | 3.00 | 2.38 | 3.00 | 1.63 | 0.25 | 0.38 | 0.25 | 0.13 |
-| M7 | 3.00 | 2.38 | 3.00 | 1.75 | 0.50 | 0.38 | 0.25 | 0.13 |
-| M8 | 3.00 | 2.88 | 3.00 | 2.88 | 1.13 | 0.88 | 0.50 | 0.13 |
-### typ
-| Manor \ tier | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|---|
-| M1 | 2.00 | 0.75 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| M2 | 3.00 | 2.00 | 0.75 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| M3 | 3.00 | 2.13 | 1.75 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| M4 | 3.00 | 2.75 | 3.00 | 1.63 | 0.63 | 0.50 | 0.13 | 0.25 |
-| M5 | 3.00 | 3.00 | 3.00 | 2.88 | 1.88 | 1.00 | 0.88 | 0.13 |
-| M6 | 3.00 | 3.00 | 3.00 | 3.00 | 2.00 | 1.88 | 1.38 | 0.88 |
-| M7 | 3.00 | 3.00 | 3.00 | 3.00 | 2.38 | 2.00 | 1.75 | 1.50 |
-| M8 | 3.00 | 3.00 | 3.00 | 3.00 | 3.00 | 2.25 | 2.75 | 1.75 |
-### max
-| Manor \ tier | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|---|
-| M1 | 2.88 | 1.00 | 0.50 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| M2 | 3.00 | 2.50 | 2.13 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| M3 | 3.00 | 2.63 | 2.63 | 0.13 | 0.00 | 0.00 | 0.00 | 0.00 |
-| M4 | 3.00 | 3.00 | 3.00 | 2.88 | 1.63 | 1.13 | 0.75 | 0.63 |
-| M5 | 3.00 | 3.00 | 3.00 | 3.00 | 2.00 | 1.88 | 1.38 | 1.00 |
-| M6 | 3.00 | 3.00 | 3.00 | 3.00 | 3.00 | 2.38 | 2.38 | 2.13 |
-| M7 | 3.00 | 3.00 | 3.00 | 3.00 | 3.00 | 2.50 | 2.63 | 2.38 |
-| M8 | 3.00 | 3.00 | 3.00 | 3.00 | 3.00 | 3.00 | 3.00 | 2.88 |
+| Manor | Stars | 0 | 1 | 2 | 3 | Length | First wall down |
+|---|---|---|---|---|---|---|---|
+| 1 | 2.13 | 9% | 0% | 59% | 31% | 60 s | 0 s |
+| 2 | 2.00 | 3% | 31% | 28% | 38% | 51 s | 9 s |
+| 3 | 2.03 | 6% | 25% | 28% | 41% | 46 s | 8 s |
+| 4 | 1.94 | 6% | 31% | 25% | 38% | 62 s | 7 s |
+| 5 | 1.94 | 0% | 41% | 25% | 34% | 67 s | 9 s |
+| 6 | 1.91 | 16% | 22% | 19% | 44% | 71 s | 6 s |
+| 7 | 1.91 | 19% | 19% | 16% | 47% | 69 s | 8 s |
+| 8 | 2.16 | 6% | 19% | 28% | 47% | 75 s | 6 s |
+| 9 | 1.81 | 16% | 22% | 28% | 34% | 79 s | 7 s |
+| 10 | 1.88 | 9% | 28% | 28% | 34% | 78 s | 8 s |
 
-Reading it:
-- **At level, typical** (diagonal): 1.75 to 2.0 stars. ✓
-- **2+ tiers above**: under 1 star (e.g. M3 vs T5 0.00, M5 vs T7 0.75, M6 vs T8 0.88). ✓
-- **2+ tiers below**: 3 stars almost everywhere (M7 vs T5 2.4 and M8 vs T6 2.25 are the toughest "easy" ones). With the loot penalty, those pay 50% or less anyway.
-- **Effort is crucial**: with no real-life effort (none), at-level raids average 0.0 to 0.5 stars from Manor 3 up; with full effort (max) they average 2.0 to 2.9. Real life is worth about a full tier of strength.
+Average stars, typical (rows = your Manor, columns = enemy tier; 16 seeds, so about +-.25):
 
-To add a level, raider or defence later: extend the tables (`lvl()` already goes to 8, `ARMY`, `LVCAP`, `lim`, `T`), add the new raider to `armyFor`, re-run `siegeSimGrid` and re-fit only `BAL.tt` for the new tier. Existing numbers never need to go down.
+```
+      T1   T2   T3   T4   T5   T6   T7   T8   T9   T10
+M 1 2.25 1.69 0.25 0.06   .    .    .    .    .    . 
+M 2 2.88 1.94 0.63 0.13 0.00   .    .    .    .    . 
+M 3 3.00 3.00 1.94 0.44 0.13 0.19   .    .    .    . 
+M 4 3.00 3.00 3.00 1.69 0.88 0.63 0.44   .    .    . 
+M 5   .  3.00 3.00 2.69 2.06 1.31 1.63 0.25   .    . 
+M 6   .    .  3.00 3.00 2.75 2.00 2.06 0.31 0.50   . 
+M 7   .    .    .  3.00 2.56 1.69 2.06 0.50 0.31 0.56
+M 8   .    .    .    .  3.00 2.88 2.94 2.06 2.31 2.00
+M 9   .    .    .    .    .  2.88 3.00 2.06 1.75 1.50
+M10   .    .    .    .    .    .  3.00 2.31 2.31 1.88
+```
+- Everything done in real life (`max`): 2.2 to 2.9 at your own level. Nothing done (`none`): 0.3 to 1.1. Real life is still worth more than a tier.
+- Two tiers down: 2.3 to 3.0. Two tiers up: usually 0.1 to 0.6, but 1.6 for Manor 5. **Soft spot:** Manor 8 gets about 2.0 against tier 10, because raider levels stop at 5 from Manor 8 on. Raider levels 6 to 8 (roadmap) would fix it.
 
-## 10. Save (sg.v1, version 2)
-v1 saves load without loss: buildings keep type and level, and are moved by +4,+4 to centre them on the new 18×18 block. spent/loot/used/best/raids/wins are kept. New fields with defaults: intel, iearn, tl (raider levels), ms (goals claimed), fw (first win date), deb (debrief date), log (days active, last 14), born (first play date), tr and trBest (trophies), rv (rival wins). The hub publishes `sg.v1` as your rival base, so `G.b` is always the saved layout. Edit mode only saves on Save.
+**Do walls matter?** Same buildings, same places, 40 seeds a row at frac .95, typical player, average stars (Manor falls %):
 
+| Manor | Rooms as laid out | Same walls scattered | No walls | Every room given gaps |
+|---|---|---|---|---|
+| 2 | 1.18 (55%) | 1.30 (65%) | 1.13 (58%) | 1.20 (63%) |
+| 3 | 0.98 (40%) | 1.55 (63%) | 1.37 (65%) | 1.47 (70%) |
+| 5 | 1.30 (53%) | 1.85 (68%) | 1.88 (68%) | 1.75 (65%) |
+| 6 | 0.90 (20%) | 1.37 (45%) | 1.55 (55%) | 1.55 (55%) |
+| 8 | 1.43 (53%) | 1.97 (70%) | 1.70 (65%) | 1.60 (63%) |
+| 10 | 1.08 (22%) | 1.53 (55%) | 1.52 (60%) | 1.32 (43%) |
+
+Closed rooms cost the raider 0.4 stars on average, and the Manor falls 41% of the time instead of 61%. Manor 2 has too few walls for it to show. Scattered walls are worth nothing. Exception: the Fortress style at Manor 3 (1.90, Manor falls 75%) is worse than no walls.
+
+## 10. Save (sg.v1, version 4)
+v1 to v3 upgrade in `migrate()` / `toV4()`: every building and level kept, each old barricade becomes four pieces of the same level, free Crew yards and half the Flats added, everything laid out again inside the plot. spent, loot, Intel, stars, goals, trophies untouched. The old save is copied to `sg.v1.old` once. Every load also repairs a base (off the grid, overlapping, outside the land, no Manor or two): bad items move to the nearest free spot, nothing is dropped. New field: `lay` (3 layout slots). Landmarks carry `life:1`.
+
+# History
 ## Balance pass, 23 Dec 2026 (all 10 fixes from docs/research/2026-12-22/siege-economy.md)
 1. Rival loot `RIVALF` .2 → .1. Loot bonuses (vaults + Vault zone + today + streak) add up, capped at +40% (`LOOT_CAP`).
 2. Crews follow the share of today's core directives (hub `cd/ct`): 1 for the first, +1 at 25/50/80%, max 4. Custom and bonus directives don't count.

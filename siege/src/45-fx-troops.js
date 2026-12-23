@@ -1,66 +1,63 @@
-// ---------- FX: unlockable archetype troops (original designs, no real heroes) ----------
-// Archetype comes from T[k].look (if Economy sets it) or the key/name; unknown kinds get a neat generic fxCrew look.
-const FX_ARCH_KEYS=['speed','titan','fly','shade','spark','medic','hero'];
+// ---------- Raiders on the map: which pose, when, and where (figures: 46-heroes.js and 47-*.js) ----------
+// Unknown troop kinds borrow a figure by archetype, so nothing is ever invisible.
 const FX_ARCHC={};
-function fxArch(k){if(FX_ARCHC[k])return FX_ARCHC[k];const t=T[k]||{},s=((t.look||'')+' '+k+' '+(t.n||'')).toLowerCase();let a='generic';
- if(k==='brawler'||k==='archer'||k==='breaker'||k==='heavy')a=k;
- else if(t.hero)a='hero';else if(t.air||t.fly)a='fly';else if(t.tg==='heal'||t.heal)a='medic';else if(t.chain)a='spark';else if(t.cloak)a='shade';
- else if(/speed|dash|blur|runner|bolt/.test(s))a='speed';else if(/titan|giant|coloss|juggern/.test(s))a='titan';
- else if(/fly|air|wing|glide|hawk|raven/.test(s))a='fly';else if(/shade|ghost|stealth|phantom|shadow/.test(s))a='shade';
- else if(/spark|volt|shock|storm|tesla|zap|arc/.test(s))a='spark';else if(/medic|heal|doc|mend/.test(s))a='medic';else if(/hero|champ|captain|legend|knight|warden/.test(s))a='hero';
- return FX_ARCHC[k]=a}
-const FX_ARCH_COL={speed:'#ffd34d',titan:'#c96f3b',fly:'#8fd3ff',shade:'#9b7cff',spark:'#5fe0ff',medic:'#5fe39a',hero:'#f1d999',generic:'#d6b56d'};
-const fxArchScale=a=>a==='titan'?1.9:a==='hero'?1.35:a==='speed'?.95:a==='fly'?1.05:1;
-const fxAir=u=>{const t=T[u.k]||{};return !!(u.fly||u.air||t.air||t.fly||fxArch(u.k)==='fly')};
-// draws an archetype at feet X,Y (already lifted for flyers)
-function fxCrewX(a,X,Y,s,fxs,back,ph,moving,aq,lv,tilt,col){
- const r=tw*.2*s,L=fxClamp(lv|0,1,5),trim=FX_LVC[L-1],sw=moving?Math.sin(ph):0,bob=moving?Math.abs(Math.cos(ph))*r*.12:0;
- cx.save();cx.translate(X,Y);if(tilt)cx.rotate(tilt);cx.scale(fxs<0?-1:1,1);cx.lineCap='round';cx.lineJoin='round';
- const lean=a==='speed'&&moving?.35:a==='fly'?.5:0;
- const big=a==='titan',hip=-r*(big?1.1:.95)-bob,sh=hip-r*(big?1.2:1.0),hy=sh-r*(big?.4:.5),lw=r*(big?.48:.28),step=sw*r*(a==='speed'?.6:.38);
- const body=a==='shade'?'#1c1830':a==='titan'?'#3a3d46':a==='hero'?'#2a2e3a':'#2b2f39';
- if(lean){cx.rotate(lean*.5)}
- // speedster afterimages
- if(a==='speed'&&moving&&!RM){cx.fillStyle=col;for(let i=1;i<=2;i++){cx.globalAlpha=.16/i;cx.beginPath();cx.ellipse(-i*r*.45,sh+r*.5,r*.32,r*.55,0,0,FX_TAU);cx.fill()}
-  cx.strokeStyle=col;cx.globalAlpha=.7;cx.lineWidth=Math.max(1,r*.05);cx.beginPath();for(let i=0;i<3;i++){const yy=sh+r*(.15+i*.38),o=((TIME*6+i*.37)%1)*r*.4;cx.moveTo(-r*.55-o,yy);cx.lineTo(-r*(1.3+i*.25)-o,yy)}cx.stroke();cx.globalAlpha=1}
- // legs (flyers trail theirs)
- if(a==='fly'){fxLimb(-r*.1,hip,-r*.55,-r*.05,lw,'#1d2027');fxLimb(r*.1,hip,-r*.35,r*.02,lw,'#2a2e36')}
- else{fxLimb(-r*.12,hip,-r*.12-step,-r*.02,lw,'#15171c');fxLimb(r*.12,hip,r*.12+step,-r*.02,lw,'#262a32')}
- // capes
- if(a==='hero'||a==='fly'){const fl=Math.sin(TIME*7+ph)*r*.15,len=a==='fly'?1.7:1.0;fxShape([-r*.45,sh+r*.02,r*.3,sh+r*.02,-r*(.3+len*.5),hip+r*.9,-r*(.9+len*.7)+fl,hip+r*(.5-len*.2)],a==='hero'?'#6a1f22':'#1d2a3a');
-  if(L>=3){cx.strokeStyle=trim;cx.lineWidth=Math.max(1,r*.06);cx.beginPath();cx.moveTo(-r*(.3+len*.5),hip+r*.9);cx.lineTo(-r*(.9+len*.7)+fl,hip+r*(.5-len*.2));cx.stroke()}}
- if(a==='shade'){const fl=Math.sin(TIME*4+ph);fxShape([-r*.5,sh,r*.45,sh,r*.7,-r*.05,r*.2+fl*r*.1,-r*.25,-r*.1,-r*.02,-r*.45-fl*r*.1,-r*.22,-r*.75,-r*.04],'#15122a')}
- // torso
- if(big){fxShape([-r*.9,sh,r*.9,sh,r*.66,hip+r*.15,-r*.66,hip+r*.15],body);fxEll(-r*.8,sh+r*.08,r*.36,r*.26,'#555a65');fxEll(r*.8,sh+r*.08,r*.36,r*.26,'#6a707c');if(L>=3){fxEll(r*.8,sh+r*.02,r*.36,r*.1,trim)}
-  cx.strokeStyle='rgba(255,150,80,.55)';cx.lineWidth=Math.max(1,r*.05);cx.beginPath();cx.moveTo(-r*.3,sh+r*.3);cx.lineTo(-r*.05,sh+r*.6);cx.lineTo(r*.25,sh+r*.4);cx.stroke()}
- else if(a==='hero'){fxShape([-r*.62,sh,r*.62,sh,r*.42,hip+r*.2,-r*.42,hip+r*.2],body);fxShape([0,sh+r*.2,r*.24,sh+r*.38,0,sh+r*.7,-r*.24,sh+r*.38],col)}
- else{fxShape([-r*.48,sh,r*.48,sh,r*.42,hip+r*.25,-r*.45,hip+r*.25],body)}
- cx.fillStyle='rgba(255,255,255,.07)';cx.fillRect(r*.05,sh+r*.1,r*(big?.6:.32),hip-sh);
- cx.strokeStyle=col;cx.globalAlpha=.6;cx.lineWidth=Math.max(1,r*.09);cx.beginPath();cx.moveTo(r*(big?.9:.48),sh);cx.lineTo(r*(big?.66:.42),hip+r*.2);cx.stroke();cx.globalAlpha=1;
- if(L>=2){cx.fillStyle=trim;cx.fillRect(-r*(big?.66:.45),hip-r*.08,r*(big?1.32:.9),r*.13)}
- // arms + signature
- const shX=r*(big?.78:.4),shY=sh+r*.2;
- if(a==='titan'){const dn=aq>=0?(aq<.45?-Math.sin(aq/.45*1.57)*r*1.1:fxLerp(-r*1.1,r*.3,Math.min(1,(aq-.45)/.2))):sw*r*.15;fxEll(shX+r*.25,shY+r*.62+dn,r*.3,r*.26,'#5a5f6a');fxEll(-shX*.3,shY+r*.66-dn*.3,r*.26,r*.23,'#3e424b');if(aq>.45&&aq<.75)fxGlow(shX+r*.3,shY+r*.8,r*2,'#ffb070',.6)}
- else if(a==='spark'){const hx=shX+r*.55,hy2=shY+r*.15;fxLimb(shX,shY,hx,hy2,r*.2,'#1b1f27');fxGlow(hx,hy2,r*(.7+(aq>=0?.8*(1-aq):0)),col,.9);
-  if(!RM){cx.strokeStyle='#e8fbff';cx.lineWidth=Math.max(1,r*.05);cx.beginPath();for(let i=0;i<3;i++){let px=hx,py=hy2;cx.moveTo(px,py);const an=TIME*20+i*2.1;for(let j=0;j<3;j++){px+=Math.cos(an+j)*r*.25+(Math.random()-.5)*r*.2;py+=Math.sin(an+j)*r*.25+(Math.random()-.5)*r*.2;cx.lineTo(px,py)}}cx.stroke()}}
- else if(a==='medic'){fxLimb(shX,shY,shX+r*.5,shY+r*.2,r*.2,'#1b1f27');fxEll(shX+r*.6,shY+r*.22,r*.2,r*.24,'#cfeee0');fxGlow(shX+r*.6,shY+r*.22,r*.8,col,.8);cx.fillStyle=col;cx.fillRect(-r*.45,sh+r*.35,r*.9,r*.12)}
- else if(a==='shade'){const ex=aq>=0?Math.sin(aq*Math.PI)*r*.5:0;fxLimb(shX,shY,shX+r*.5+ex,shY+r*.25,r*.16,'#15122a');fxLimb(shX+r*.5+ex,shY+r*.25,shX+r*1.1+ex,shY,r*.08,'#c9c2ff');if(aq>=0&&aq<.4)fxGlow(shX+r*1.1,shY,r*.9,col,1)}
- else if(a==='fly'){fxLimb(shX,shY,shX+r*.9,shY-r*.15,r*.2,'#1b1f27');fxGlow(shX+r*.95,shY-r*.15,r*.35+(aq>=0?r*.8*(1-aq):0),col,.8)}
- else if(a==='hero'){let ang=-.3+sw*.3;if(aq>=0)ang=aq<.35?fxLerp(-.3,-2.4,aq/.35):fxLerp(-2.4,.7,Math.min(1,(aq-.35)/.3));const hx=shX+Math.cos(ang+1.57)*r*.7,hy2=shY+Math.sin(ang+1.57)*r*.7;fxLimb(shX,shY,hx,hy2,r*.24,'#20242d');
-  const bx=hx+Math.cos(ang+1.3)*r*1.2,by=hy2+Math.sin(ang+1.3)*r*1.2;fxLimb(hx,hy2,bx,by,r*.14,'#e9e2cf');fxGlow(bx,by,r*.5,col,.6);if(aq>.4&&aq<.75)fxGlow(bx,by,r*1.4,col,.9)}
- else{let ang=-.4+sw*.35;if(aq>=0)ang=aq<.35?fxLerp(-.4,-2,aq/.35):fxLerp(-2,.5,Math.min(1,(aq-.35)/.3));fxLimb(shX,shY,shX+Math.cos(ang+1.57)*r*.8,shY+Math.sin(ang+1.57)*r*.8,r*.22,'#1b1f27')}
- // heads
- const hr=r*(big?.34:.4);
- if(a==='titan'){fxEll(0,hy,hr*1.1,hr,'#4a4e58');if(!back){cx.fillStyle=col;cx.fillRect(hr*.05,hy-hr*.1,hr*.9,hr*.2);fxGlow(hr*.5,hy,hr*1.4,col,.6)}}
- else if(a==='speed'||a==='spark'||a==='fly'){fxEll(0,hy,hr,hr*.95,'#2a2e38');fxShape([-hr,hy-hr*.2,hr*.2,hy-hr*1.05,hr*.9,hy-hr*.5,-hr*.2,hy-hr*.4],a==='speed'?col:'#20242d');
-  if(!back){cx.fillStyle=a==='speed'?'#111':col;cx.fillRect(hr*.15,hy-hr*.1,hr*.75,hr*.22);if(a!=='speed')fxGlow(hr*.5,hy,hr,col,.5)}}
- else if(a==='hero'){fxEll(0,hy,hr,hr,'#2a2e38');fxShape([-hr*1.05,hy-hr*.25,hr*1.05,hy-hr*.25,hr*.7,hy-hr*.95,-hr*.7,hy-hr*.95],col);if(!back){cx.fillStyle='#fff6da';cx.fillRect(hr*.15,hy,hr*.25,hr*.12);cx.fillRect(hr*.55,hy,hr*.25,hr*.12);fxGlow(hr*.5,hy+hr*.05,hr*1.1,col,.5)}}
- else{fxShape([-hr*1.1,hy+hr*.6,-hr*.85,hy-hr*.9,0,hy-hr*1.4,hr*.95,hy-hr*.6,hr*1.05,hy+hr*.7],a==='shade'?'#1c1830':'#252832');if(!back){fxEll(hr*.3,hy+hr*.08,hr*.6,hr*.6,'#050507');cx.fillStyle=col;cx.fillRect(hr*.12,hy-hr*.02,hr*.24,hr*.12);cx.fillRect(hr*.5,hy-hr*.02,hr*.24,hr*.12);fxGlow(hr*.45,hy+hr*.03,hr*.9,col,.5)}}
- cx.restore()}
-function fxCrewAny(u,X,Y,s,fxs,back,ph,mv,aq,tilt){const a=fxArch(u.k);if(a==='brawler'||a==='archer'||a==='breaker'||a==='heavy')fxCrew(u.k,X,Y,s,fxs,back,ph,mv,aq,u.lv||1,tilt);
- else fxCrewX(a,X,Y,s,fxs,back,ph,mv,aq,u.lv||1,tilt,(T[u.k]&&T[u.k].c)||FX_ARCH_COL[a])}
-const fxKScale=k=>{const a=fxArch(k);return a==='heavy'?1.4:a==='breaker'?1.05:a==='brawler'||a==='archer'?1:fxArchScale(a)};
-// extra effect kinds for unlockable troops (drawn inside the additive pass). Fields as in CONTRACT.md "Economy additions".
+function fxArch(k){if(FX_ARCHC[k])return FX_ARCHC[k];const t=T[k]||{};return FX_ARCHC[k]=t.hero?'hero':t.air||t.fly?'fly':t.tg==='heal'||t.heal?'medic':t.chain?'spark':t.cloak?'shade':t.spd>2.4?'speed':t.sp>9?'titan':'generic'}
+const fxAir=u=>{const t=T[u.k]||{};return !!(u.air||u.fly||t.air||t.fly)};
+const fxKScale=k=>HERO.h(k);
+// attack timing: seconds of wind-up before the hit, seconds after it, and where in the animation the hit lands
+const CR_AT={brawler:[.3,.42,.58],archer:[.28,.46,.46],breaker:[.2,.5,.4],heavy:[.55,.6,.58],blur:[.13,.24,.6],warden:[.42,.52,.6],glider:[.4,.55,.56],mender:[.34,.5,.56],shade:[.36,.5,.56],spark:[.42,.55,.54],titan:[.72,.7,.6],thief:[.2,.5,.34]};
+// how far one full run cycle carries each of them, in units
+const CR_ST={brawler:.8,archer:.92,breaker:.62,heavy:.72,blur:1.45,warden:.95,mender:.66,shade:.95,spark:.86,titan:.92,thief:.66,glider:1.6};
+// Draws a raider at feet X,Y (already lifted for flyers); s = standing height in tile widths. Also draws the knocked-out exit:
+// the battle scene hands over each fallen raider once a frame, tipping `tilt` from 0 as it fades.
+function fxCrewAny(u,X,Y,s,fxs,back,ph,mv,aq,tilt){
+ if(tilt){crewKO(u,tilt);return}const q=ph/FX_TAU;
+ if(aq>=0)HERO.draw(u.k,u.lv||1,X,Y,s,fxs,back,'atk',aq);
+ else HERO.draw(u.k,u.lv||1,X,Y,s,fxs,back,mv?'run':'idle',mv?q-Math.floor(q):RM?.1:(TIME*.5+(u._sd||0))%1)}
+// sits down with a thump, waves it off, fades. The exit runs on its own clock, longer than the scene's old .7 s tumble
+const CR_KO=2.1;
+function crewKO(u,tilt){let e;const c=FX_CORPSE.find(c=>c.u===u);if(c){if(!c._k){c._k=1;c.t=CR_KO;crewSay(u,'ko')}e=1-c.t/CR_KO}else e=Math.min(1,Math.abs(tilt)/1.4);e=fxClamp(e,0,1);
+ const [X,Y]=P(u.x,u.y),fxs=u.dx-u.dy>=0?1:-1,q=Math.min(1,e*1.25),fall=fxAir(u)?tw*.75*Math.max(0,1-(e/.22)*(e/.22)):0,H=HERO.h(u.k);
+ cx.globalAlpha=e<.8?1:Math.max(0,(1-e)/.2);fxEll(X,Y,tw*H*.3,tw*H*.13,'rgba(10,12,28,.42)');HERO.draw(u.k,u.lv||1,X,Y-fall,H,fxs,false,'ko',RM?.6:q);cx.globalAlpha=1}
+// the raid is won: from the last blow until the result card is closed (worked out once a frame)
+let crewWT=-1,crewWV=false;
+function crewWon(){if(crewWT===TIME)return crewWV;crewWT=TIME;const b=BATTLE;return crewWV=b?!!(b.over&&fxStars(b).some(Boolean)):!!(RESULT&&RESULT.stars>0)}
+// u is a live raider. Only underscore fields are written here: gameplay values are never touched.
+// u.idle=1 crew standing about at home, u.win=1 victory, u.slip>0 flat on their back in the oil
+function drawTroop(u){const [X,Y0]=P(u.x,u.y),k=u.k,D=HERO.D(k),H=HERO.h(k)*(u.idle?.82:1),big=HERO.h(k)>1.07,cv0=cx.canvas;
+ if(cv0&&cv0.id!=='cv'){crewPic(u,X,Y0,H);return} // small menu pictures
+ const home=!!u.idle,air=fxAir(u)&&!home;
+ if(u._t0==null){u._t0=TIME;u._sd=Math.random()*9;if(!home){crewSay(u,'deploy');if(!RM)for(let i=0;i<5;i++){const an=Math.random()*FX_TAU;fxP('smk',u.x,u.y,.05,Math.cos(an)*.6,Math.sin(an)*.6,.1,.6,'',.16)}}}
+ if(u._sd==null)u._sd=Math.random()*9;
+ const age=TIME-u._t0,pop=RM||age>.3?1:Math.max(.05,fxEaseBack(age/.3)),sd=u._sd,at=u.atk||0,A=CR_AT[k]||CR_AT.brawler,fast=u.k==='blur'?.42:1;
+ // moving? distance drives the legs, so feet don't slide; a short memory hides single still frames
+ const d=u._lx==null?0:Math.hypot(u.x-u._lx,u.y-u._ly);u._lx=u.x;u._ly=u.y;if(d>1e-4&&d<1){u._mt=TIME;u._ph=(u._ph||sd)+Math.min(d/(CR_ST[k]||.8),.09)}const mv=u._mt!=null&&TIME-u._mt<.09;
+ // the hit: rising edge of u.atk, or the cooldown jumping up. Before it, wind up while the cooldown runs out
+ let aq=-1,busy=false;if(!home){if((at>0&&!(u._pa>0))||(u.cd!=null&&u._pcd!=null&&u.cd>u._pcd+.05)){u._at=TIME;if(k==='thief')u._kv=TIME+1.5}
+  const t=u._at==null?9:TIME-u._at,fol=A[1];busy=u.fight!=null?!!u.fight:!mv&&t<2.5;if(t<fol)aq=A[2]+(1-A[2])*t/fol;else if(busy&&u.cd!=null&&u.cd<A[0]&&u.cd>0)aq=A[2]*(1-u.cd/A[0]);if(mv&&t>fol*.6&&k!=='glider')aq=-1}
+ u._pa=at;u._pcd=u.cd;
+ // took a hit: a short recoil, not on every bullet
+ if(u._hp!=null&&u.hp<u._hp-.01){if(!u._h1){u._h1=1;crewSay(u,'hit')}if(!(TIME-u._hf<.55))u._hf=TIME}u._hp=u.hp;
+ const sxd=u.dx-u.dy;if(Math.abs(sxd)>.12||u._fx==null)u._fx=sxd>=0?1:-1;const fxs=u._fx,syd=u.dx+u.dy;if(u._bk==null||Math.abs(syd+.25)>.12)u._bk=syd<-.25;let back=u._bk&&!home;
+ const win=u.win||crewWon(),lift=air?tw*(.75+(RM?0:.05*Math.sin(TIME*2.2+sd))):0,r=tw*H*(k==='glider'?.2:big?.33:.25),Y=Y0-lift;
+ fxEll(X,Y0,r,r*.42,air?'rgba(10,12,28,.3)':'rgba(10,12,28,.45)');
+ let pose,q,tilt=0,sx=pop,sy=pop;
+ if(u.slip>0&&!air){if(u._sl==null)u._sl=TIME;const t=TIME-u._sl;pose='slip';q=RM?.5:u.slip<.4?.82+.18*(1-u.slip/.4):t<.32?t/.32*.2:.2+(t*.55%1)*.6;back=false;if(!RM)for(let i=0;i<3;i++){const a=TIME*4+i*2.1;fxEll(X-fxs*tw*.42+Math.cos(a)*tw*.13,Y0-tw*.42+Math.sin(a)*tw*.05,1.5,1.5,'#ffe3a8')}}
+ else{u._sl=null;if(win){pose='win';q=RM?.2:(TIME*.55+sd)%1;back=false;if(u.win||!crewSay.w){crewSay.w=1;crewSay(u,'win')}}
+  else if(aq>=0){pose='atk';q=aq}
+  else if(mv){pose=k==='thief'&&TIME<u._kv?'runk':home&&D.grun?'grun':'run';q=u._ph%1}
+  else if(busy&&k!=='thief'){pose='atk';q=0}
+  else if(air){pose='idle';q=RM?.1:(TIME*.5+sd)%1}
+  else{const per=home?8+sd*.6:6.5+sd*.5,t=RM?9:(TIME+sd*7)%per,g=home&&D.gidle;if(k==='thief'&&TIME<u._kv){pose='wait';q=(TIME*.5+sd)%1}else if(t<2.9){pose=g?'gfid':'fid';q=t/2.9;if(home&&t<.1)crewSay(u,'home')}else{pose=g?'gidle':'idle';q=RM?.1:(TIME*.5+sd)%1}}
+  if(!RM&&u._hf!=null&&TIME-u._hf<.2&&pose!=='win'){const f=Math.sin((TIME-u._hf)/.2*Math.PI);tilt=-fxs*.13*f*(big?.5:1);sx=1+.05*f;sy=1-.07*f}}
+ const hid=u.cloak>0;if(hid)cx.globalAlpha=RM?.4:.36+.12*Math.sin(TIME*7+sd);
+ HERO.draw(k,u.lv||1,X,Y,H,fxs,back,pose,q,tilt,sx===1?0:sx,sy);cx.globalAlpha=1;
+ if(mv&&!RM&&!air&&!home&&(k==='blur'||big)&&Math.random()<(k==='blur'?.22:.1))fxP('smk',u.x,u.y,0,0,0,.08,.4,'',k==='blur'?.08:.13);
+ crewMark(u,X,Y-tw*H*pop);
+ if(!home&&u.hp<u.max&&!win){const f=u.hp/u.max;fxBar(X,Y-tw*H*(pose==='slip'?.5:1.06)-4,f,tw*(big?.5:.38),f>.5?'#6fbf8f':f>.25?'#e0a94a':'#e0565b')}}
+// the whole figure on a small canvas, however it was set up
+function crewPic(u,X,Y,H){const z=Math.min(H*tw,Y*.9)/H/100,M=cx.canvas.width,s=HERO.render(u.k,u.lv||1,false,'idle',.1,z,z>1.1),wide=u.k==='glider'?Math.min(1,M*.96/(124*z)):1;fxEll(X,Y,24*z,9*z,'rgba(10,12,28,.45)');cx.drawImage(s.c,X-s.ax*wide,Y-s.ay*wide,s.w*wide,s.h*wide)}
+// effects the battle scene hands over: chains of lightning, healing rings, shockwaves, beams
 function fxZig(x1,y1,x2,y2,seg,amp){cx.moveTo(x1,y1);for(let i=1;i<seg;i++){const q=i/seg;cx.lineTo(fxLerp(x1,x2,q)+(Math.random()-.5)*amp,fxLerp(y1,y2,q)+(Math.random()-.5)*amp)}cx.lineTo(x2,y2)}
 function fxExtra(f){const k=f.k;
  if(k==='zap'||k==='chain'||k==='arc'||k==='bolt'||k==='lightning'){const pts=f.pts||[[f.x,f.y,f.z||tw*.3],[f.x2,f.y2,f.z2||tw*.3]],l=fxClamp(f.t/(f.T||.2),0,1),c=f.c||'#5fe0ff';
