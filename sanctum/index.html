@@ -333,7 +333,7 @@ html.mgon,html.mgon body{overflow:hidden}
 <div class="mg" id="mg" hidden role="dialog" aria-modal="true" aria-labelledby="mgt">
 <div class="mgh"><div><span class="eyebrow" id="mgk"></span><h2 id="mgt"></h2></div><button class="mgx" type="button" id="mgx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="mgp" id="mgp" hidden><i><span id="mgbar"></span></i><span id="mgst"></span></div>
-<div class="mquit" id="mquit" hidden><b>End today's go now?</b><span class="small muted">Your score so far counts as today's scored go. The clock is still running.</span><div><button class="btn g" type="button" data-mq="keep">Keep playing</button><button class="btn" type="button" data-mq="end">End and score it</button></div></div>
+<div class="mquit" id="mquit" hidden><b>End today's go now?</b><span class="small muted">Your score so far counts as today's scored go once you've answered a round. The clock is still running.</span><div><button class="btn g" type="button" data-mq="keep">Keep playing</button><button class="btn" type="button" data-mq="end">End and score it</button></div></div>
 <div class="mgs" id="mgs"></div>
 </div>
 <div class="toast" id="toast" role="status" hidden><span id="tmsg"></span><button type="button" id="tund">Undo</button></div>
@@ -475,7 +475,7 @@ function record(type,score,ratio,lvl){fresh();const m=M(),d=td();if(m.d[d])retur
  if(st>0&&st%7===0)bonus='streak';
  else if(pb&&!Object.entries(m.bonus).some(([k,v])=>hasTok(v,'pb')&&dayNo(d)-dayNo(k)<7))bonus='pb';
  if(bonus)addTok(d,bonus);
- const tr=trio();syncMind();save();try{localStorage.removeItem('sn.mind.tmp')}catch(e){}render();
+ const tr=trio();syncMind();save();try{localStorage.removeItem('mind.tmp.v1')}catch(e){}render();
  return{...m.d[d],pb,prev,nl,bonus,st,first,trio:tr}}
 function mcRender(){const el=$('mcbody');if(!el)return;const m=M(),r=m.d[td()],t=r?r.type:todayType(),b=mBest(t),lv=m.lv[t]||1,st=mStreak(),has=!!mindId();
  const h=cxHTML()+`<div class="mct"><span class="mci">${MI[t]}</span><div><b>${r?'Brain game done':esc(MT[t].n)}</b><small>${r?`${esc(MT[t].n)} · ${r.score>=b&&b>0&&Object.values(m.d).filter(x=>x&&x.type===t).length>1?'personal best · ':''}level ${r.lvl}`:`${MT[t].k} · about 2 minutes · level ${lv}`}</small></div></div>`+
@@ -496,11 +496,11 @@ const vib=p=>{try{navigator.vibrate&&(!navigator.userActivation||navigator.userA
 const stg=()=>$('mgs');
 function flash(ok){const s=stg();s.classList.remove('ok','bad');void s.offsetWidth;s.classList.add(ok?'ok':'bad');vib(ok?12:[30,40,30]);clearTimeout(flash.t);flash.t=setTimeout(()=>s.classList.remove('ok','bad'),280)}
 function prog(f,txt){$('mgp').hidden=false;$('mgbar').style.width=Math.max(0,Math.min(1,f))*100+'%';$('mgst').textContent=txt}
-const tmpSave=()=>{if(G&&G.scored&&MT[G.type])try{localStorage.setItem('sn.mind.tmp',JSON.stringify({d:td(),type:G.type,score:G.score,lvl:G.lvl}))}catch(e){}};
+const tmpSave=()=>{if(G&&G.scored&&MT[G.type])try{localStorage.setItem('mind.tmp.v1',JSON.stringify({d:td(),type:G.type,score:G.score,lvl:G.lvl,n:G.n||0}))}catch(e){}};
 const KP=last=>`<div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-k="${n}">${n}</button>`).join('')}<button type="button" data-k="del" aria-label="Delete">⌫</button><button type="button" data-k="0">0</button>${last||'<span></span>'}</div>`;
 function mkG(type,scored){const lvl=M().lv[type]||1;return{type,scored,lvl,f:1+.15*(lvl-1),score:0,started:false,over:false,T:[],key:null,
  after(ms,fn){const g=this,id=setTimeout(()=>{if(G===g&&!g.over)fn()},ms);g.T.push(id);return id},
- add(p){this.score=Math.max(0,this.score+Math.round(p*this.f));tmpSave()}}}
+ add(p){this.score=Math.max(0,this.score+Math.round(p*this.f));this.n=(this.n||0)+1;tmpSave()}}}
 function clock(g,sec,done){const t0=Date.now(),tick=()=>{const left=sec-(Date.now()-t0)/1000;if(left<=0){prog(0,'Time');return done()}prog(left/sec,Math.ceil(left)+' s left');g.after(200,tick)};tick()}
 function openGame(type,scored){fresh();if(scored&&M().d[td()])scored=false;if(G){G.over=true;G.T.forEach(clearTimeout)}
  G=mkG(type,scored);const b=mBest(type);
@@ -510,7 +510,7 @@ function openGame(type,scored){fresh();if(scored&&M().d[td()])scored=false;if(G)
 function closeGame(){if(G&&G.cs&&!G.done)G.cs();if(G){G.over=true;G.T.forEach(clearTimeout)}G=null;$('mg').hidden=true;$('mquit').hidden=true;document.documentElement.classList.remove('mgon');render();const f=$('mc').querySelector('[data-mc=play],.chip');f&&f.focus({preventScroll:true})}
 function askClose(){if(G&&G.scored&&G.started&&!G.over&&!G.keep)$('mquit').hidden=false;else closeGame()}
 function endGame(ratio,detail){if(!G||G.over)return;const g=G;g.over=true;g.key=null;g.T.forEach(clearTimeout);$('mgp').hidden=true;$('mquit').hidden=true;
- ratio=Math.max(0,Math.min(1,ratio||0));const res=g.scored?record(g.type,g.score,ratio,g.lvl):null;showResult(g,ratio,detail,res)}
+ ratio=Math.max(0,Math.min(1,ratio||0));const res=g.scored&&(g.n||0)>0?record(g.type,g.score,ratio,g.lvl):null;if(g.scored&&!(g.n>0))try{localStorage.removeItem('mind.tmp.v1')}catch(e){}showResult(g,ratio,detail,res)}
 function showResult(g,ratio,detail,res){const best=mBest(g.type),has=!!mindId(),pb=res?res.pb:false;$('mg').dataset.t=g.type;
  const lvTxt=res&&res.nl!==g.lvl?(res.nl>g.lvl?'Level up':'Eased off'):'Level';
  stg().className='mgs';stg().innerHTML=`<div class="mres"><span class="eyebrow">${g.scored?"Today's score":'Practice score · not counted'}</span><b class="mscore" id="msc">0</b>`+
@@ -628,9 +628,9 @@ const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const triRow=fresh3=>{const n=nDone();return n>=3?`<div class="gold"><i>◆</i><span><b>All three done today.</b> ${fresh3?'A +1 Intel bonus is unlocked for Siege.':'Your +1 Intel bonus for Siege is in.'}</span></div>`:`<div><i>${n}/3</i><span>Brain game, Gambit and Cipher. Finish all three today for a small Intel bonus in Siege.</span></div>`};
 const tickRow=first=>mindId()?`<div><i>✓</i><span><b>Mind challenge ${first?'ticked':'already ticked'}.</b> ${first?'It counts toward your Sanctum XP today.':'One tick a day, however many of the three you play.'}</span></div>`:'<div><i>+</i><span>Add Mind challenge to your practices and any of the three daily games ticks it. <button class="lnk" type="button" data-mr="add">Add it and tick today</button></span></div>';
 // save a scored result for chess or word; returns {first, trio}
-function recX(k,val,fn){fresh();const m=M(),d=td();if(m[k][d])return{dup:1};const first=nDone()===0;m[k][d]=val;if(fn)fn(m);const tr=trio();syncMind();save();try{localStorage.removeItem('sn.mind.cw')}catch(e){}render();return{first,trio:tr}}
-const cwGet=()=>{try{const t=JSON.parse(localStorage.getItem('sn.mind.cw'));return t&&t.d===td()?t:{d:td()}}catch(e){return{d:td()}}};
-const cwSet=(k,v)=>{const t=cwGet();t[k]=v;try{localStorage.setItem('sn.mind.cw',JSON.stringify(t))}catch(e){}};
+function recX(k,val,fn){fresh();const m=M(),d=td();if(m[k][d])return{dup:1};const first=nDone()===0;m[k][d]=val;if(fn)fn(m);const tr=trio();syncMind();save();try{const t=cwGet();delete t[k];localStorage.setItem('mind.cw.v1',JSON.stringify(t))}catch(e){}render();return{first,trio:tr}}
+const cwGet=()=>{try{const t=JSON.parse(localStorage.getItem('mind.cw.v1'));return t&&t.d===td()?t:{d:td()}}catch(e){return{d:td()}}};
+const cwSet=(k,v)=>{const t=cwGet();t[k]=v;try{localStorage.setItem('mind.cw.v1',JSON.stringify(t))}catch(e){}};
 
 // ---------- chess engine: 0x88 board (row 0 = rank 8), pieces 1-6 = P N B R Q K, white +, black − ----------
 const CH=(()=>{
@@ -868,7 +868,7 @@ function cxRows(){const m=M(),d=td(),c=m.c[d],w=m.w[d],p=pzOf(dailyPz(d)),cs=cSt
  return`<div class="mx"><div class="mxr"><span class="mci">${CXI.chess}</span><div><b>Gambit</b><small>${PZN[p.n]} · rating ${m.cr||1000}${cs?` · streak ${cs}`:''}</small></div>${c?`<span class="mxd${c[1]>=3?' bad':''}">${c[1]>=3?'Missed':'✓ '+fmtT(c[2])}</span>`:'<button class="btn" type="button" data-cx="chess">Play</button>'}</div>`+
  `<div class="mxr"><span class="mci">${CXI.word}</span><div><b>Cipher</b><small>Daily word #${wNo(d)}${ws?` · streak ${ws}`:''}</small></div>${w?`<span class="mxd${w[0]?'':' bad'}">${w[0]?'✓ '+w[0]+'/6':'X/6'}</span>`:'<button class="btn" type="button" data-cx="word">Play</button>'}</div></div>`}
 // a scored go that was cut off (reload, app closed) still counts, with the score it had reached
-{let t;try{t=JSON.parse(localStorage.getItem('sn.mind.tmp'))}catch(e){}if(t){try{localStorage.removeItem('sn.mind.tmp')}catch(e){}if(t.d===td()&&MT[t.type]&&!M().d[td()])record(t.type,Math.max(0,+t.score||0),.5,t.lvl||1)}}
+{let t;try{t=JSON.parse(localStorage.getItem('mind.tmp.v1'))}catch(e){}if(t){try{localStorage.removeItem('mind.tmp.v1')}catch(e){}if(t.d===td()&&MT[t.type]&&!M().d[td()]&&(t.n|0)>0)record(t.type,Math.max(0,+t.score||0),.5,t.lvl||1)}}
 render();
 }
 </script>

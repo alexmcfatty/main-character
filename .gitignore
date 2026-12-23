@@ -7,3 +7,8 @@ __pycache__/
 # personal plans and local backups stay off the public repo
 plans/hybrid-34wk/
 training/backups/
+
+# Private: online money sprint, research and reports
+online-10k/
+reports/
+research_notes/

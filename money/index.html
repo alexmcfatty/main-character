@@ -511,6 +511,37 @@ function plan(v,extra=0){
   return{lv:4,free,m:0,fig:v.match==='no'?'Check your super':gbp(amt)+' a month',line:v.match==='no'?'Your employer has to pay the super guarantee on top of your wage. Check it\'s landing, roll any old accounts into one so you\'re not paying fees twice (myGov shows them all), and look at your fund\'s fees and investment option. Then set up a monthly investment.':`Set up an automatic monthly investment on payday. ${gbp(amt)} a month at about 7% a year could grow to around ${gbp(fv(amt,20))} in 20 years.`,tip:'Many Australians invest through low-cost ETFs on a share-trading platform, and some add extra to super. Learn how fees and tax work before you choose.'}}
  return{lv:5,free,m:0,fig:gbp(fv(v.inv,20)),line:`Your ${gbp(v.inv)} a month at about 7% a year could be around that in 20 years. Every extra A$100 a month adds about ${gbp(fv(100,20))}.`,tip:'Now it\'s about income: raise your rate, add a side income and put every pay rise into investing before you get used to spending it.'};
 }
+
+// ---------- matched betting course (the owner's own product) ----------
+// Shown only to people it fits: real numbers in, no bad debt, a full emergency fund (level 5+), spare savings that cover
+// the course and a starting bank twice over, and real monthly surplus. 18+ and a self-check before the link.
+// Never shows bookmaker names, offers or affiliate links (NSW inducement law, 2027 commission ban). Change prices here.
+const MB={price:1500,bank:2500,url:'https://matchedbtracker.com/join/',key:'ml.mb'};
+const mbS=()=>load(MB.key)||{};
+function mbFits(){if(sample||!v||!cur)return null;const st=mbS();if(st.no||st.hide)return null;if(st.snooze&&Date.now()<st.snooze)return null;
+ const need=MB.price+MB.bank,spare=v.sav-Math.max(2000,v.ess*3);
+ if(cur.lv<4||v.debt>0||spare<need*2||cur.free<500)return null;return {need,spare}}
+function mbCard(){const f=mbFits();if(!f){const st=mbS();return st.hide&&!st.no?`<p class="small muted" style="margin:14px 0 0 56px">Matched betting course hidden. <button class="inl y" data-mb="show" style="background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer">Show it</button></p>`:''}
+ const st=mbS(),pct=Math.max(1,Math.round(f.need/v.sav*100));
+ return `<div class="panel mbc" style="margin:18px 0 0;padding:18px 20px;border:1px solid var(--y);border-radius:16px;position:relative;z-index:1;background:var(--card)">
+ <span class="eyebrow">Unlocked for you · 18+</span>
+ <h2 style="margin-top:6px">Your money's ready to work. Matched betting is the obvious next step.</h2>
+ <p style="margin-top:10px">No bad debt, a full emergency fund and ${gbp(Math.round(f.spare))} spare on top. That's exactly who this suits: people who don't need the money, so they can follow the method calmly.</p>
+ <p style="margin-top:10px">Matched betting uses bookmakers' own bonus bets, with a matching lay bet on the exchange, so most of the risk is locked out before the race starts. It's maths and process, not tipping or luck.</p>
+ <p style="margin-top:10px">The course walks you through every bet with a tracker and a coach. <b>Premium has a money-back guarantee:</b> if you haven't made back what you paid plus A$500 in profit by checkpoint 10, you get your course fee back.</p>
+ <p style="margin-top:10px">It's a one-time ${gbp(MB.price)} for the course plus about ${gbp(MB.bank)} as a starting bank you keep and grow: ${gbp(f.need)} all up, roughly ${pct}% of your savings. Your safety net stays untouched.</p>
+ ${st.ok?'':`<div class="mbq" style="margin-top:14px;display:grid;gap:8px">
+  <label class="small" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="mb-18" style="margin-top:3px"> I'm 18 or older.</label>
+  <label class="small" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="mb-ok" style="margin-top:3px"> I'm not self-excluded on BetStop, and betting isn't causing me problems.</label></div>`}
+ <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><button class="btn" data-mb="go">See the course</button><button class="ghost" data-mb="later">Not now</button><button class="ghost" data-mb="no">Betting's not for me</button></div>
+ <p class="small muted" style="margin-top:12px">General information, not financial advice. Main character's founder runs this course. Profit isn't guaranteed: results vary, a mistake or a losing bet can cost money, and bookmakers can limit your account. Bonus offers depend on bookmakers, and Australian gambling law changes on 1 January 2027. The guarantee refunds the course fee only, not betting losses. Gambling winnings are generally not taxed for individuals; check your situation with a tax agent. For free and confidential support call 1800 858 858 or visit gamblinghelponline.org.au. Self-exclude at betstop.gov.au.</p>
+ </div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(!b)return;const a=b.dataset.mb,st=mbS();
+ if(a==='go'){if(!st.ok){const y=$('mb-18'),k=$('mb-ok');if(!y||!k||!y.checked||!k.checked){const q=b.closest('.mbc').querySelector('.mbq');if(q){q.style.outline='2px solid var(--y)';q.style.borderRadius='10px';q.style.padding='8px'}return}st.ok=Date.now();save(MB.key,st)}
+  window.open(MB.url,'_blank','noopener');levels();return}
+ if(a==='later'){st.snooze=Date.now()+30*864e5;save(MB.key,st);levels();return}
+ if(a==='no'){st.hide=1;save(MB.key,st);levels();return}
+ if(a==='show'){delete st.hide;delete st.snooze;save(MB.key,st);levels();return}});
 let cur,v;
 function levels(){
  const f=$('p-freq').value;$('p-day-w').hidden=f!=='m';$('p-anc-w').hidden=!['w','2w','4w'].includes(f);$('p-none').hidden=f!=='lwd';
@@ -519,7 +550,7 @@ function levels(){
  if(!sample){clearTimeout(window.__lvT);const L=cur.lv;window.__lvT=setTimeout(()=>{try{localStorage.setItem('hub.money.lv',String(L))}catch(e){}},1500)}
  $('l-samp').textContent=sample?'Start with your take-home pay. Everything saves in this browser.':'';
  $('sp-tot').textContent=gbp(v.ess+v.fun);$('sp-split').textContent=`needs ${gbp(v.ess)} · wants ${gbp(v.fun)}`;
- $('ladder').innerHTML=LV.map((l,i)=>[l,i]).reverse().filter(([l,i])=>i>=cur.lv).map(([l,i])=>i===cur.lv?`<div class="rung now"><span class="n">${i+1}</span><div><span class="lv">You're on level ${i+1} of 6</span><b class="lt">${l[0]}</b></div><div class="nm"><span class="eyebrow">Your next move</span><span class="fig">${esc(cur.fig)}</span><p>${esc(cur.line)}</p><p class="small muted" style="margin-top:8px">${esc(cur.tip)}</p></div></div>`:`<div class="rung${i<cur.lv?' done':''}"><span class="n">${i<cur.lv?'✓':i+1}</span><div><b>${l[0]}</b><br><span class="small muted">${l[1]}</span></div>${i<cur.lv?'<span class="tag">Done</span>':''}</div>`).join('')+(cur.lv>0?`<p class="small done-note">✓ Behind you: ${LV.slice(0,cur.lv).map(l=>l[0]).join(' · ')}</p>`:'');
+ $('ladder').innerHTML=LV.map((l,i)=>[l,i]).reverse().filter(([l,i])=>i>=cur.lv).map(([l,i])=>i===cur.lv?`<div class="rung now"><span class="n">${i+1}</span><div><span class="lv">You're on level ${i+1} of 6</span><b class="lt">${l[0]}</b></div><div class="nm"><span class="eyebrow">Your next move</span><span class="fig">${esc(cur.fig)}</span><p>${esc(cur.line)}</p><p class="small muted" style="margin-top:8px">${esc(cur.tip)}</p></div></div>`:`<div class="rung${i<cur.lv?' done':''}"><span class="n">${i<cur.lv?'✓':i+1}</span><div><b>${l[0]}</b><br><span class="small muted">${l[1]}</span></div>${i<cur.lv?'<span class="tag">Done</span>':''}</div>`).join('')+(cur.lv>0?`<p class="small done-note">✓ Behind you: ${LV.slice(0,cur.lv).map(l=>l[0]).join(' · ')}</p>`:'')+mbCard();
  const seg=[['Needs',v.ess,'#6b7482'],['Wants',v.fun,'#c98bff'],['Debt',v.dpay,'var(--r)'],['Investing',v.inv,'var(--bl)'],[cur.free<0?'Overspent':'Spare',Math.abs(cur.free),cur.free<0?'repeating-linear-gradient(45deg,var(--r) 0 5px,transparent 5px 10px)':'var(--g)']].filter(s=>s[1]>0);
  const tot=seg.reduce((t,s)=>t+s[1],0)||1;
  $('flow').innerHTML=seg.map(s=>`<i style="width:${s[1]/tot*100}%;background:${s[2]}" title="${s[0]}: ${gbp(s[1])}"></i>`).join('');

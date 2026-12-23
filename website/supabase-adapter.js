@@ -74,18 +74,30 @@ async function connectMainCharacter(sb) {
   // Here they become private rows (connects, messages) that only the two people involved can read.
   let sentUpTo = 0; const gwUpTo = {};
   async function putMsgs(row) {
-    const reqs = Object.entries(row.req || {}).map(([to, r]) => ({ from_uid: uid, to_uid: to, t: r.t || null, at: r.at }));
-    if (reqs.length) { const { error } = await sb.from('connects').upsert(reqs, { onConflict: 'from_uid,to_uid' }); if (error) throw error; }
-    if (row.ci || row.nd) {
-      const { error } = await sb.from('checkins').upsert({ uid, data: row.ci || {}, nudges: row.nd || {} }); if (error) throw error;
-      if (row.ci && row.ci.w) claim('checkin', String(row.ci.w));
-    }
+    // Each section runs on its own, so one refusal (say, a friend request) never blocks messages, posts or check-ins.
+    let firstErr = null; const step = async f => { try { await f(); } catch (e) { firstErr = firstErr || e; } };
+    await step(async () => {
+      // connects has no UPDATE policy, so a repeat upsert must skip rows that already exist instead of updating them
+      const reqs = Object.entries(row.req || {}).map(([to, r]) => ({ from_uid: uid, to_uid: to, t: r.t || null, at: r.at }));
+      if (reqs.length) { const { error } = await sb.from('connects').upsert(reqs, { onConflict: 'from_uid,to_uid', ignoreDuplicates: true }); if (error) throw error; }
+    });
+    await step(async () => {
+      if (row.ci || row.nd) {
+        const { error } = await sb.from('checkins').upsert({ uid, data: row.ci || {}, nudges: row.nd || {} }); if (error) throw error;
+        if (row.ci && row.ci.w) claim('checkin', String(row.ci.w));
+      }
+    });
     for (const [k, posts] of Object.entries(row.gw || {})) {   // gw = {groupKey: [{t, at}]}
-      const newPosts = (posts || []).filter(x => x.at > (gwUpTo[k] || 0)).map(x => ({ uid, grp: k, t: x.t, at: x.at }));
-      if (newPosts.length) { const { error } = await sb.from('group_posts').insert(newPosts); if (error) throw error; gwUpTo[k] = Math.max(...newPosts.map(x => x.at)); }
+      await step(async () => {
+        const newPosts = (posts || []).filter(x => x.at > (gwUpTo[k] || 0)).map(x => ({ uid, grp: k, t: x.t, at: x.at }));
+        if (newPosts.length) { const { error } = await sb.from('group_posts').insert(newPosts); if (error) throw error; gwUpTo[k] = Math.max(...newPosts.map(x => x.at)); }
+      });
     }
-    const fresh = Object.entries(row.out || {}).flatMap(([to, a]) => (a || []).filter(m => m.at > sentUpTo).map(m => ({ from_uid: uid, to_uid: to, t: m.t, at: m.at })));
-    if (fresh.length) { const { error } = await sb.from('messages').insert(fresh); if (error) throw error; sentUpTo = Math.max(...fresh.map(m => m.at)); }
+    await step(async () => {
+      const fresh = Object.entries(row.out || {}).flatMap(([to, a]) => (a || []).filter(m => m.at > sentUpTo).map(m => ({ from_uid: uid, to_uid: to, t: m.t, at: m.at })));
+      if (fresh.length) { const { error } = await sb.from('messages').insert(fresh); if (error) throw error; sentUpTo = Math.max(...fresh.map(m => m.at)); }
+    });
+    if (firstErr) throw firstErr;
   }
   function watchMsgs(onRows, onErr) {
     const load = async () => {
