@@ -635,6 +635,11 @@ fieldset legend .inf{margin-left:4px}
 #vtabs [role=tab]::after,#ltabs [role=tab]::after,#lgSlot button::after,.seg3 button::after,.dnav::after,.swap::after,.mhow summary::after,.inf::after,.mch .add::after,.lnk::after,.ented::after,#lgX::after,.ico::after,label.tick::after,.btn::after,.av>summary::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);border-radius:inherit}
 .dnav{min-width:44px;min-height:44px}.mhow summary{min-height:44px}
 #lgSlot{padding-top:8px;padding-bottom:8px;margin-bottom:7px}/* the slot row scrolls sideways, which clips the hit areas: room for them inside */
+#rcp{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}#rcp[hidden]{display:none!important}
+.rcpp{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:var(--r) var(--r) 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:var(--sh2)}
+.rcph{display:flex;justify-content:space-between;align-items:center}.rcpx{width:36px;height:36px;border-radius:50%;border:0;background:var(--fill2);color:var(--ink);font-size:20px}
+.rcpp h3{margin:6px 0 4px;font-size:22px}.rcpp h4{margin:16px 0 6px;font-size:15px}.rcpi,.rcps{margin:0;padding-left:20px;display:grid;gap:6px}.rcpi b{margin-right:6px}
+.rcpa{display:flex;gap:8px;margin-top:18px}.rcpa .btn{flex:1}.rcpa .btn.g{background:var(--fill2);color:var(--ink);box-shadow:none}.upn .gr{cursor:pointer}
 </style>
 </head>
 <body>
@@ -2960,6 +2965,20 @@ function howPrep(m){
   return{min:h.min,steps:[`Batch cook ${n>1?n+' portions':'it'} in one go and split into ${n>1?n+' containers':'a container'}. Amounts below are one portion; Prep day has the totals.`,...h.steps,cold?'Keep it in the fridge and eat it cold, straight from the container.':'To eat: reheat 2–3 min in the microwave, stir, then another minute until steaming hot right through. Add fruit or salad fresh.']}
 }
 function refreshPlanCards(){if(WEEK[SEL]&&WEEK[SEL].length)$('meals').innerHTML=mealsHTML();renderUpNext()}
+// ---------- recipe popup (tap the Up next meal) ----------
+function openRecipe(di,j){const m=(WEEK[di]||[])[j];if(!m)return;const keep=SEL;SEL=di;let h;try{h=howPrep(m)}finally{SEL=keep}
+ let o=$('rcp');if(!o){o=document.createElement('div');o.id='rcp';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Recipe');document.body.appendChild(o);
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-rcpx]'))closeRecipe()})}
+ const done=pkSet(LOG.days[todayK()]).has(pkOf(m));
+ o.innerHTML=`<div class="rcpp"><div class="rcph"><span class="ey">${tm(m.t)} · ${esc(m.name)}</span><button type="button" class="rcpx" data-rcpx aria-label="Close">×</button></div>
+ <h3>${esc(m.title)}</h3><p class="muted">${fmt(m.tot.k)} kcal · ${Math.round(m.tot.p)} g protein · ${Math.round(m.tot.c||0)} g carbs · ${Math.round(m.tot.f||0)} g fat</p>
+ <h4>Ingredients</h4><ul class="rcpi">${m.items.map(i=>`<li>${itemText(i)}</li>`).join('')}</ul>
+ <h4>How to make it <span class="muted">· about ${h.min} min</span></h4><ol class="rcps">${h.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+ <div class="rcpa">${done?'<span class="done">Logged ✓</span>':`<button type="button" class="btn" data-ate="${di}:${j}" data-rcpx>Ate it</button>`}<button type="button" class="btn g" data-rcpx>Close</button></div></div>`;
+ o.hidden=false;document.documentElement.classList.add('rcpon');try{parent.postMessage({mc:'sheet',open:true},location.origin)}catch(e){}}
+function closeRecipe(){const o=$('rcp');if(o)o.hidden=true;document.documentElement.classList.remove('rcpon');try{parent.postMessage({mc:'sheet',open:false},location.origin)}catch(e){}}
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-rcp]');if(!g||e.target.closest('[data-ate]'))return;const [di,j]=g.dataset.rcp.split(':').map(Number);openRecipe(di,j)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('rcp')&&!$('rcp').hidden)closeRecipe();const g=e.target.closest&&e.target.closest('[data-rcp]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.click()}});
 function renderUpNext(){
   const k=viewK(),el=$('upNext');
   if(k!==todayK()||!WEEK.length){el.innerHTML='';return}
@@ -2967,7 +2986,7 @@ function renderUpNext(){
   if(!day.length){el.innerHTML='';return}
   if(!left.length){el.innerHTML=`<p class="upd">Every planned meal is logged today. Locked in. <button type="button" class="lnk" data-go="plan">See the plan</button></p>`;return}
   const now=nowMin(),m=left.find(x=>x.t>=now-90)||left[left.length-1];
-  el.innerHTML=`<div class="upn"><div class="gr"><span class="ey">Up next · ${tm(m.t)} ${esc(m.name)}</span><span class="nm">${esc(m.title)}</span><small>${fmt(m.tot.k)} kcal · ${Math.round(m.tot.p)} g protein · <button type="button" class="lnk" data-go="plan">Plan</button></small></div><button type="button" class="btn" data-ate="${di}:${day.indexOf(m)}">Ate it</button></div>`;
+  el.innerHTML=`<div class="upn"><div class="gr" role="button" tabindex="0" data-rcp="${di}:${day.indexOf(m)}" aria-label="See the recipe for ${esc(m.title)}"><span class="ey">Up next · ${tm(m.t)} ${esc(m.name)}</span><span class="nm">${esc(m.title)}</span><small>${fmt(m.tot.k)} kcal · ${Math.round(m.tot.p)} g protein · <span class="lnk">Recipe</span></small></div><button type="button" class="btn" data-ate="${di}:${day.indexOf(m)}">Ate it</button></div>`;
 }
 
 /* ---------- Today ---------- */
