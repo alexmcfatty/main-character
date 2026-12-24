@@ -278,7 +278,7 @@ function grPlot(g,M,p,list,net,flat,scrn){const C=grCol(M),day=CT.day,T5=Math.mi
  g.restore();
  // light: cool middle, warm wash round the Manor that grows with it
  if(!day&&th0){const X=th0.x+1,Y=th0.y+1.4,R0=2.4+.42*M,w=g.createRadialGradient(X,Y,.4,X,Y,R0);w.addColorStop(0,`rgba(255,190,110,${.10+.012*M})`);w.addColorStop(.5,`rgba(255,180,100,${.04+.006*M})`);w.addColorStop(1,'rgba(255,180,100,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=w;g.beginPath();g.rect(a,a,n,n);g.clip();g.fillRect(X-R0,Y-R0,R0*2,R0*2);g.restore()}
- scrn();if(T5<=1){const k=T5?.5:1;for(let i=0;i<spots.length;i++)if(M===1?i>3:i>6&&i%2<k*2){grWeed(spots[i][0],spots[i][1],i,M<=2?1.5:1);if(M<=2&&i%3===0)grScrap(spots[i][0],spots[i][1],i)}}flat()}
+ scrn();if(T5<=1){const k=T5?.5:1;for(let i=0;i<spots.length;i++)if(M===1?i>3&&i%2:i>6&&i%2<k*2){grWeed(spots[i][0],spots[i][1],i,M<=2?1.5:1);if(M<=2&&i%3===0)grScrap(spots[i][0],spots[i][1],i)}}flat()}
 
 // ---------- weather (over everything) ----------
 const RAIN=[...Array(46)].map((_,i)=>({x:Math.random(),y:Math.random(),s:.7+Math.random()*.7,n:i%7===0}));

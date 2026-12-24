@@ -83,7 +83,7 @@ function grEdge(g,M,p,net){const day=CT.day,C=grCol(M),T5=Math.min(4,(M-1)>>1),{
  // back fence first, then junk from back to front, then the plot's kerb
  if(ring>=1){grFence([0,0],[N,0],11);grFence([0,0],[0,N],12)}
  const junk=fr=>{if(ring>0)for(const [k,x,y,s] of GR_SPOTS){if((x>b||y>b)!==fr)continue;const m=k==='sign'?.85:.62;if(x>a-m&&x<b+m&&y>a-m&&y<b+m||x<.5||y<.5||x>N-.5||y>N-.5||inG(x,y,1.6))continue;const q=P(x,y);cx.fillStyle='rgba(0,0,0,.28)';cx.beginPath();cx.ellipse(q[0],q[1],tw*.42,tw*.2,0,0,7);cx.fill();GR_JUNK[k](x,y,rng(s),s%3?'FOR LEASE':'COMING SOON');if(s%2)grWeed(x+.35,y+.3,s)}};junk(false);
- if(ring>0){const r=rng(405);for(let i=0;i<150;i++){const x=.3+r()*(N-.6),y=.3+r()*(N-.6);if(x>a-.25&&x<b+.25&&y>a-.25&&y<b+.25)continue;grWeed(x,y,i,1.15)}}
+ if(ring>0){const r=rng(405);for(let i=0;i<70;i++){const x=.3+r()*(N-.6),y=.3+r()*(N-.6);if(x>a-.25&&x<b+.25&&y>a-.25&&y<b+.25)continue;grWeed(x,y,i,1.15)}}
  // the kerb: a low raised lip on the two near sides, a line on the far ones
  const kh=tw*[.05,.07,.09,.1,.11][T5],kc=[day?'#8a7a62':'#5a4a3a',day?'#a8705a':'#7a4c3e',day?'#cdbd98':'#8f8060',day?'#d6ccb4':'#8d8a86',day?'#e3d6b6':'#a3906c'][T5],m={t:arSh(kc,.22),l:kc,r:arSh(kc,-.35),pat:0},w=.14;
  const run=(x0,y0,x1,y1)=>{const alX=y0===y1,len=alX?x1-x0:y1-y0,st=T5===0?1:len;for(let i=0;i<len-.01;i+=st){const u=Math.min(st,len-i),mis=rng(i*17+x0*3+y0*5+M)();if(M===1?mis<.5:M===2&&mis<.22)continue;const j=T5===0?(rng(i*7+x0+y0)()-.5)*.05:0;arBox(alX?x0+i+(T5?0:.03):x0+j,alX?y0+j:y0+i+(T5?0:.03),alX?u-(T5?0:.06):w,alX?w:u-(T5?0:.06),0,kh,m,{rim:false,pat:0})}if(M>2)arLn(alX?[Pz(x0,y0+w,kh),Pz(x1,y0+w,kh)]:[Pz(x0+w,y0,kh),Pz(x0+w,y1,kh)],T5===4?arRGBA(C.k,.95):arRGBA(arSh(kc,.45),.7),Math.max(.8,tw*.022))};

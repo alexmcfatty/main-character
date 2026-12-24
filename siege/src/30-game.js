@@ -121,8 +121,8 @@ function buyProject(){if(!projOpen())return false;const c=projCost();if(credits(
 // ---------- battle ----------
 const solid=list=>list.filter(o=>!B[o.t].walk);
 // one battle, live or simulated. pw = power() numbers, lv(k) = raider level
-function makeBattle(e,pw,lv,space,sim){const tx=Math.pow(BAL.tier,e.tl-1)*BAL.tt[e.tl-1],mk=o=>{const hp=o.t==='wall'?Math.round(B.wall.hp[o.l-1]*BAL.wall):Math.round(B[o.t].hp[o.l-1]*BAL.hp*tx),q={...o,hp,max:hp,mul:BAL.dmg*tx,cd:RND()*.5,stun:0};if(B[o.t].hid)q.up=false;return q};
- const T0=raidTime(e.tl)+Math.min(8,pw.time||0);
+function makeBattle(e,pw,lv,space,sim){const st=e.id>=0&&e.id<STORY_N&&!e.rival,tx=Math.pow(BAL.tier,e.tl-1)*BAL.tt[e.tl-1]*(st?STORY_K[e.id]:1),mk=o=>{const hp=o.t==='wall'?Math.round(B.wall.hp[o.l-1]*BAL.wall):Math.round(B[o.t].hp[o.l-1]*BAL.hp*tx),q={...o,hp,max:hp,mul:BAL.dmg*tx,cd:RND()*.5,stun:0};if(B[o.t].hid)q.up=false;return q};
+ const T0=(st?storyTime:raidTime)(e.tl)+Math.min(8,pw.time||0);
  const b={e,b:e.b.filter(o=>!B[o.t].trap).map(mk),traps:e.b.filter(o=>B[o.t].trap).map(o=>({...o,arm:0})),land:[],tr:[],dogs:[],fx:[],t:T0,T:T0,tx,plot:plotOf(e.tl),stats:{},stolen:0,stealMax:Math.ceil(LOOT[e.tl-1]*RIVALF*.3),quiet:0,space,pick:'brawler',bo:pw,lv,started:false,over:false,sim:!!sim,hero:null,slamT:pw.slam?0:pw.slamCd,slamUsed:false};
  b.total=b.b.filter(o=>B[o.t].tgt).length;navNew(b);return b}
 function startRaid(id){if(!raidsLeft())return;if(id<200&&!storyOpen(id))return;const e=hideout(id);if(!e)return;

@@ -162,6 +162,7 @@ function raidSide(e){const left=raidsLeft(),p=power(),lp=lootPreview(e),h=uiHard
   ${uiGuard(e.b)}
   ${done?'<p class="hint">Cleared with 3 stars. Raiding it again pays nothing.</p>':uiPays(lp.cr,lp.iv,e.rival?trophyDelta(3,G.tr,e.rival.tr):null,s?'Still to win':'Win up to')}
   ${e.rival?`<p class="hint">Win and gain ${trophyDelta(1,G.tr,e.rival.tr)} to ${trophyDelta(3,G.tr,e.rival.tr)} trophies. Lose and drop ${-trophyDelta(0,G.tr,e.rival.tr)}.</p>`:tip?`<p class="hint tipl">${ic('eye')}${esc(tip)}</p>`:''}
+  ${!e.rival&&open&&!done&&e.tl>thL()?`<p class="hint">Built for Manor ${e.tl}. Yours is ${thL()}, so 3 stars will be hard until you upgrade.</p>`:''}
   <button class="line pw" data-tab="power">${ic('power')}<span>Crew strength</span><b>${powPct(p)}%</b>${ic('back','fwd')}</button>`;
  const foot=!open?`<button class="btn wide" disabled title="${esc(why)}">${ic('lock')}Locked</button><p class="cap">${esc(why)}</p>`
   :left?`<div class="go2">${done?'':`<button class="kitb" data-act="kit" aria-pressed="${kit}" aria-label="Field kit: 10% stronger this raid, ${KIT} Intel" ${kitOk||KIT_ON?'':'disabled title="Not enough Intel for a field kit."'}><b>${ic(kit?'tick':'kit')}Kit +10%</b>${uiCost(KIT,'iv',!kitOk)}</button>`}<button class="btn wide red" data-raid="${e.id}">${ic('raid')}Attack<small>uses 1 crew</small></button></div>`

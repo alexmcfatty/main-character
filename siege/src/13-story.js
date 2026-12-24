@@ -71,6 +71,9 @@ function storyFair(b,ck){if(!ck)return true;const R=laRead(b,(b.find(o=>o.t==='t
  if(ck.mouth&&!of(ck.mouth).some(o=>{const q=c(o);return holes.some(h=>laD(h[0]+.5-q[0],h[1]+.5-q[1])<=7)}))return false;
  if(ck.trap&&!holes.some(h=>b.some(o=>B[o.t].cat==='trap'&&Math.max(Math.abs(o.x*2-h[0]),Math.abs(o.y*2-h[1]))<=1)))return false;
  return true}
+// How strong each level's defences and buildings are, next to the usual for its Manor. Fitted by simulation (ECONOMY.md, "Story levels") so that a player
+// who has only just reached that Manor can take all 3 stars. Refit after changing raiders, defences or layouts.
+const STORY_K=[0.71,0.73,0.83,0.55,0.63,0.68,0.59,0.47,0.67,0.44,0.54,0.44,0.55,0.55,0.54,0.51,0.77,0.58,0.54,0.36,0.5,0.45,0.58,0.63,0.59,0.59,0.63,0.47,0.41,0.63,0.63,0.63,0.66,0.67,0.54,0.59,0.59,0.59,0.89,0.55,0.62,0.73,0.59,0.68,0.61,0.55,0.55,0.67,0.63,0.58];
 const STORY_MEMO={};
 // {id,tl,name,b,tip}, kept and handed out again like genBase's (copy before changing it). Pass e to lay out a list you already have; otherwise it asks genBase with the same numbers enemy() uses.
 function storyBase(i,e){const q=STORY[i];if(!e){const f=i*STORY_M/STORY_N%1;e=genBase(9001+i*77,tierOf(i),i%CH===CH-1?Math.max(.95,.6+.4*f):.6+.4*f,NAMES[i],i)}if(!q)return e;

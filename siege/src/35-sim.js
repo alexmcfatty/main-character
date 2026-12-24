@@ -30,7 +30,7 @@ function simRun(o){const M=o.manorLv||1,pw=SIM_PW[o.profile||'typ'],tl=o.troopLv
  const keep=BATTLE,keepR=RND;RND=rng(seed*7+3);
  const b=makeBattle(e,pw,k=>tl[k]||SIM_TL[M-1],999,true);BATTLE=b;let el=0;const dt=1/20;
  try{b.plan=simPlan(e,army,o.deploy||'focused',rng(seed*13+5));
-  while(!b.over&&el<150){for(const p of b.plan)if(!p.done&&p.at<=el){p.done=1;b.pick=p.k;if(!deployAt(p.x,p.y)){const d=Math.hypot(p.x-N/2,p.y-N/2)||1;b.pick=p.k;for(let q=1;q<9&&!deployAt(p.x+(p.x-N/2)/d*q*.5,p.y+(p.y-N/2)/d*q*.5);q++);}}
+  while(!b.over&&el<b.T+15){for(const p of b.plan)if(!p.done&&p.at<=el){p.done=1;b.pick=p.k;if(!deployAt(p.x,p.y)){const d=Math.hypot(p.x-N/2,p.y-N/2)||1;b.pick=p.k;for(let q=1;q<9&&!deployAt(p.x+(p.x-N/2)/d*q*.5,p.y+(p.y-N/2)/d*q*.5);q++);}}
    if(b.hero&&b.hero.hp>0&&!b.slamUsed&&b.slamT<=0){let k=0;for(const x of b.b)if(!x.dead&&B[x.t].rng&&dist(b.hero,ctr(x))<3)k++;if(k>=2||k&&b.hero.hp<b.hero.max*.5)slam()}
    step(dt);el+=dt;if(o.watch)o.watch(b,el)}
   if(!b.over)finish('time')}finally{BATTLE=keep;RND=keepR}

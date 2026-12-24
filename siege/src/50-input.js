@@ -73,10 +73,10 @@ function uiUpgrade(){const o=SEL;if(o.t==='wall'&&WPICK!=='one'){const r=upgrade
 // ---- the city: tap to select, double-tap to zoom, tap empty ground to put the menus away ----
 let TAPT=0,TAPX=0,TAPY=0;
 // a thumb is bigger than most things in a packed city: remember what else was under it (one barricade is enough, they share rows)
-function nearTap(e,sel){const q=scr(e),R=20,L=[];let w=null,wd=R;
+function nearTap(e,sel){const q=scr(e),R=10,L=[];let w=null,wd=R;
  for(const o of G.b){if(o===sel)continue;const s=B[o.t].sz||1,wall=o.t==='wall',d=polyDist(wall?foot(o.x,o.y,s,0):pickShape(o),q.x,q.y);if(d>R)continue;
   if(wall){if(d<wd){wd=d;w=o}}else{const c=P(o.x+s/2,o.y+s/2);L.push({o,d:d+Math.hypot(q.x-c[0],q.y-c[1]+pickH(o)*.4)*.35})}}
- L.sort((a,b)=>a.d-b.d);const out=L.map(k=>k.o).slice(0,w&&sel.t!=='wall'?3:4);if(w&&sel.t!=='wall')out.push(w);return [sel,...out]}
+ L.sort((a,b)=>a.d-b.d);const out=L.map(k=>k.o).slice(0,w&&sel.t!=='wall'?1:2);if(w&&sel.t!=='wall')out.push(w);return [sel,...out]}
 function uiTap(e){const now=Date.now(),dbl=now-TAPT<320&&Math.hypot(e.clientX-TAPX,e.clientY-TAPY)<28;TAPT=dbl?0:now;TAPX=e.clientX;TAPY=e.clientY;
  if(dbl){const q=scr(e),z0=CAM.z;if(CAM.z>camDefZ()*1.35)camReset();else{camZoom(CAM.z*1.7,q.x,q.y);if(CAM.z<=z0*1.02)camReset()}tagSync();return}
  const o=pickAt(e),had=SEL||TAB==='build';ROW=null;TAB='base';SEL=o||null;NEAR=o?nearTap(e,o):[];if(SEL)buzz(6);if(SEL||had)refresh()}

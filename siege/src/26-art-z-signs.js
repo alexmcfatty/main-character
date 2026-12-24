@@ -17,11 +17,11 @@ const SGP={gym:[.5,.44,[.75,.84,.93,1.02,1.1,1.18],.26,.23],dojo:[.5,.5,[.95,1.0
 const SGT={};
 function sgTile(t){if(SGT[t])return SGT[t];const c=document.createElement('canvas');c.width=c.height=192;const g=c.getContext('2d');g.setTransform(6.4,0,0,6.4,96,96);g.fillStyle=g.strokeStyle='#fff6e2';SGI[t](g);return SGT[t]=c}
 // the first sign is house paint on an old board, nailed to a stick; level 2 is the real thing, chipped and faded
-function sgRough(t,l,x,y,z,h,r,c){const old=arMix(c,'#7a6a56',l===1?.42:.22);kBody(()=>{const p=bzP(x,y,z+h),X=p[0],Y=p[1]-r*.75,a=(t.charCodeAt(1)%2?1:-1)*(l===1?.17:.07);bzPole(x,y,z,h,l===1?'#6b4c30':'#4a4a4e',.05);cx.save();cx.translate(X,Y);cx.rotate(a);
+function sgRough(t,l,x,y,z,h,r,c){const old=arMix(c,'#7a6a56',l===1?.42:.22);kBody(()=>{const p=bzP(x,y,z+h),X=p[0],Y=p[1]-r*.75,a=(t.charCodeAt(1)%2?1:-1)*(l===1?.08:.04);bzPole(x,y,z,h,l===1?'#6b4c30':'#4a4a4e',.05);cx.save();cx.translate(X,Y);cx.rotate(a);
   if(l===1){cx.fillStyle='#8a663e';for(let i=0;i<3;i++){const w=r*(1.06+[.06,-.05,.02][i]);cx.fillRect(-w,-r+i*r*.68,w*2,r*.64)}cx.fillStyle=old;cx.beginPath();cx.arc(0,0,r*.86,0,7);cx.fill();cx.fillStyle='rgba(20,14,16,.5)';for(const q of [-.34,.34])cx.fillRect(-r*1.02,r*q-r*.03,r*2.04,r*.055)}
   else{cx.fillStyle='#c4b48e';cx.beginPath();cx.arc(0,0,r*1.1,0,7);cx.fill();cx.fillStyle=old;cx.beginPath();cx.arc(0,0,r*.94,0,7);cx.fill()}
   cx.globalAlpha=.93;cx.drawImage(sgTile(t),-r*.88,-r*.88,r*1.76,r*1.76);cx.globalAlpha=1;cx.fillStyle='rgba(110,58,28,.6)';for(const [u,v,q] of l===1?[[-.7,.5,.13],[.62,-.62,.1],[.5,.7,.12]]:[[-.72,.5,.1],[.66,-.55,.08]]){cx.beginPath();cx.arc(r*u,r*v,r*q,0,7);cx.fill()}cx.restore()})}
-function arSign(t,l){const p0=SGP[t],L=kLv(l),x=p0[0],y=p0[1],z=p0[2][L-1],h=p0[3],r=p0[4]*tw*.8,c=SGC[t];if(l<=2)return sgRough(t,l,x,y,z,h,r,c);
+function arSign(t,l){const p0=SGP[t],L=kLv(l),x=p0[0],y=p0[1],z=p0[2][L-1],h=p0[3],r=p0[4]*tw*.8,c=SGC[t];if(l<=2)return sgRough(t,l,x,y,z,h*(l===1?.55:.8),r*(l===1?.72:.86),c);
  kBody(()=>{bzPole(x,y,z,h,'#38425e',.05);const p=bzP(x,y,z+h),X=p[0],Y=p[1]-r*.75,d=(k,f,ox0,oy0)=>{cx.fillStyle=f;cx.beginPath();cx.arc(X+(ox0||0),Y+(oy0||0),r*k,0,7);cx.fill()};
   d(1.12,arMix(c,'#0c1026',.6),tw*.035,tw*.014);d(1.12,L>=5?'#f0c869':'#f3e6c6');const g=cx.createLinearGradient(0,Y-r,0,Y+r);g.addColorStop(0,arMix(c,'#ffffff',.2));g.addColorStop(1,arMix(c,'#0c1026',.14));d(.95,g);
   cx.drawImage(sgTile(t),X-r*.98,Y-r*.98,r*1.96,r*1.96);kGl(X,Y,r*2,arMix(c,'#ffe0b0',.5),.16)})}

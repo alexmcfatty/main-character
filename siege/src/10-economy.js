@@ -178,6 +178,7 @@ const myPlot=()=>plotOf(thL());
 function curPlot(){try{const b=BATTLE||fxStage();if(b&&b.plot)return b.plot}catch(e){}return myPlot()} // the land on screen: the battle's, else yours
 const inPlot=(x,y,s,p)=>{p=p||myPlot();return x>=p.a&&y>=p.a&&x+s<=p.b&&y+s<=p.b};
 const raidTime=tl=>tl<=2?60:tl<=5?75:90;
+const storyTime=tl=>tl<=2?120:tl<=5?150:180; // story raids get room to finish the job: running out of time shouldn't be what costs the third star
 const residents=()=>G.b.reduce((a,o)=>a+(o.t==='flats'?B.flats.res[Math.min(6,o.l)-1]:0),0);
 const capL=(t,m)=>t==='th'?MAXM:t==='barracks'?Math.min(B[t].max,m||thL()):Math.min(B[t].max||6,LVCAP[(m||thL())-1]);
 const price=c=>c==null?null:Math.max(1,Math.round(c*(1-power().disc/100)));   // Dojo discount

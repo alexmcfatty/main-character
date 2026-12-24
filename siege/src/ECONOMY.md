@@ -144,7 +144,7 @@ Shown to the player: the Power stat in the HUD (crew power % = √((1+hp)(1+dmg)
 
 Raids are 15 to 45% of income and always need directives (crews), so XP stays the backbone and the pacing in section 4 (built on about 80 cr/day) holds. Story-heavy bursts are capped by stars, gates and the 50-level total. Rival income is the repeatable floor, too small to outpace XP.
 
-**Short sessions on purpose**: a raid lasts 60 s at tiers 1 and 2, 75 s at 3 to 5 and 90 s at 6 to 10, plus up to 4 s from the Helipad and 4 s from Mind. It ends early when everything is down, or when nobody who can do damage is left and there is no crew space for more. At most 4 crews a day, no idle income, no timers. A full day is 5 to 10 minutes. Siege is a picture of how locked in you are, not a time sink.
+**Short sessions on purpose** (story raids get 120, 150 and 180 s since 24 Dec, see "Story levels" at the end; this is for rivals): a raid lasts 60 s at tiers 1 and 2, 75 s at 3 to 5 and 90 s at 6 to 10, plus up to 4 s from the Helipad and 4 s from Mind. It ends early when everything is down, or when nobody who can do damage is left and there is no crew space for more. At most 4 crews a day, no idle income, no timers. A full day is 5 to 10 minutes. Siege is a picture of how locked in you are, not a time sink.
 
 **Layout editor**: Edit layout → drag a building to move it (snaps to grid; its footprint shows green or red, and dropping on red puts it back at its last valid spot), drag empty ground to pan (uses Art's `camPan`/`camZoom`; wheel zooms), then Save or Cancel. Tap → Move still works too.
 
@@ -232,3 +232,8 @@ v1 to v3 upgrade in `migrate()` / `toV4()`: every building and level kept, each 
 The first barricades count for much more than the last few (value goes with the square of the share missing), so a nearly full set is never the pick over a gun.
 
 Same credits a day, always buying the suggestion, old picker against new: Manor 2 to 10 on day 5, 11, 26, 43, 78, 110, 167, 196, 287 (old) and 3, 8, 22, 34, 59, 79, 122, 147, 245 (new). The same crews then raided both bases (14 seeds, `BAL.tt` = 1). Share wrecked, old / new: day 10 100/100, day 30 65/71, day 60 80/67, day 100 47/22, day 160 44/32, day 220 22/20.
+
+## Story levels, 24 Dec 2026
+Every story level can be taken with 3 stars at its own Manor. Tested with a cautious player: first half of a tier = only just reached that Manor (last Manor's Armoury, yards and raider levels), +10% health, +9% damage, 95% ready; levels 1 to 4 no bonuses at all.
+Before: 6 raids a level, 3 stars came up on only a few of the 50, and running out of time was the usual reason early on. Now: `storyTime` gives 120 s (Manor 1-2), 150 s (3-5) and 180 s (6-8), and `STORY_K[level]` scales that level's buildings and defences. Fitted by halving the gap (20 raids a step, 85% 3-star target), then eased 7 to 26%.
+Fresh check, 30 raids a level landing on one side: 3 stars in 87 to 100% on every level, usually 30 to 85 s. Landing all the way round with no plan: 33 to 100% (12 raids a level). Rival raids and night raids are unchanged. The scouting card says so when a level is built for a higher Manor than yours.

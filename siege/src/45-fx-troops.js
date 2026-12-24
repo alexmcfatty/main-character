@@ -33,7 +33,7 @@ function drawTroop(u){const [X,Y0]=P(u.x,u.y),k=u.k,D=HERO.D(k),H=HERO.h(k)*HERO
  if(u._sd==null)u._sd=Math.random()*9;
  const age=TIME-u._t0,pop=RM||age>.3?1:Math.max(.05,fxEaseBack(age/.3)),sd=u._sd,at=u.atk||0,A=CR_AT[k]||CR_AT.brawler,fast=u.k==='blur'?.42:1;
  // moving? distance drives the legs, so feet don't slide; a short memory hides single still frames
- const d=u._lx==null?0:Math.hypot(u.x-u._lx,u.y-u._ly);u._lx=u.x;u._ly=u.y;if(d>1e-4&&d<1){u._mt=TIME;u._ph=(u._ph||sd)+Math.min(d/(CR_ST[k]||.8),.09)}const mv=u._mt!=null&&TIME-u._mt<.09;
+ const d=u._lx==null?0:Math.hypot(u.x-u._lx,u.y-u._ly);u._lx=u.x;u._ly=u.y;if(d>1e-4&&d<1){u._mt=TIME;u._ph=(u._ph||sd)+Math.min(d/((CR_ST[k]||.8)*HERO.sz(u.lv)),.09)}const mv=u._mt!=null&&TIME-u._mt<.09;
  // the hit: rising edge of u.atk, or the cooldown jumping up. Before it, wind up while the cooldown runs out
  let aq=-1,busy=false;if(!home){if((at>0&&!(u._pa>0))||(u.cd!=null&&u._pcd!=null&&u.cd>u._pcd+.05)){u._at=TIME;if(k==='thief')u._kv=TIME+1.5}
   const t=u._at==null?9:TIME-u._at,fol=A[1];busy=u.fight!=null?!!u.fight:!mv&&t<2.5;if(t<fol)aq=A[2]+(1-A[2])*t/fol;else if(busy&&u.cd!=null&&u.cd<A[0]&&u.cd>0)aq=A[2]*(1-u.cd/A[0]);if(mv&&t>fol*.6&&k!=='glider')aq=-1}
