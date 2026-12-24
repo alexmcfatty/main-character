@@ -991,7 +991,7 @@ const SYNC_SKIP=new Set(['hub.sync.v1']);
 function mergeG(r){const tot=G.tot,lv=G.lv,su={...(r.su||{})},ach={...(r.ach||{})};
  Object.entries(G.su||{}).forEach(([z,d])=>{if(d&&(!su[z]||(su[z]!=='pre'&&d!=='pre'&&d<su[z])||d==='pre'))su[z]=d});
  Object.entries(G.ach||{}).forEach(([k,d])=>{if(d&&(!ach[k]||d<ach[k]))ach[k]=d});
- Object.assign(G,r,{su,ach});if(tot!=null)G.tot=tot;if(lv!=null)G.lv=lv;if(G.suInit||r.suInit)G.suInit=1}
+ Object.assign(G,r,{su,ach,tr:{...(r.tr||{}),...(G.tr||{})}});if(tot!=null)G.tot=tot;if(lv!=null)G.lv=lv;if(G.suInit||r.suInit)G.suInit=1}
 // Logs that two devices can both add to are merged, never replaced: a stale copy (an old tab, a laptop that was asleep) must not wipe
 // what the phone logged. Food merges entry by entry (day + time id). Deletions are remembered in v.del so they stay deleted;
 // a re-added entry carries r (when) and beats the deletion. hub.log.v1 merges day by day.
@@ -1171,16 +1171,54 @@ const TUT=[
  ['#tabs a[href="#wire"]','Social','Proof and mates','Post proof, follow your mates, join groups and call out the slackers.'],
  ['.pcta','Notifications','Nudges that keep you honest','Turn them on for Strava syncs and reminders to log meals and workouts. You choose which ones.'],
  ['#badge','Level','Climb the ranks','Level up for new ranks, card metals and badges. Start with a few things and stack more once they stick: consistency beats going all out and burning out.']];
-let TI=-1;
-function tutShow(i){const el=$('tut')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'tut'}));
- let st=TUT[i],t=null;while(st&&!(t=document.querySelector(st[0]))&&i<TUT.length-1){i++;st=TUT[i]}
- if(!st||!t){tutEnd();return}TI=i;t.scrollIntoView({block:'nearest'});const r=t.getBoundingClientRect(),pad=6,below=r.top+r.height/2<innerHeight/2;
- el.innerHTML=`<div class="hole" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px"></div><div class="tip" role="dialog" aria-label="Walkthrough" style="top:${below?Math.min(innerHeight-224,r.bottom+14):Math.max(12,r.top-190)}px"><div class="k">${esc(st[1])} · ${i+1} of ${TUT.length}</div><h3>${esc(st[2])}</h3><p>${esc(st[3])}</p><div class="row"><div class="dots">${TUT.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="btn g" data-tut="skip">Skip</button><button class="btn" data-tut="next">${i===TUT.length-1?'Let\'s go':'Next'}</button></div></div>`}
-function tutEnd(){TI=-1;const el=$('tut');if(el)el.remove();if(!DEMO){G.tut=1;saveG();TAGT=setTimeout(tagAsk,1200)}}
+// Section guides: the first time someone opens a section, two or three short steps point at what matters there. Once each (G.tr), skippable,
+// and Settings can bring them back. Siege has its own playable guide (siege/src/34-pad.js). Selectors are looked up inside the zone's frame;
+// a step whose target isn't on screen is left out.
+const TOURS={
+ forge:[['#v-today .two, #v-today .hero, #v-today .restd','Today\'s session is always first','Open the Forge and it\'s here. Type your weight and reps, tick each set, then finish. Use the arrows to look back or see what\'s coming.'],
+  ['#t-plan','See the whole program','One week at a time. Tap a session for the details, or the week to jump ahead.'],
+  ['#t-programs','Change it any time','Pick another program, or bring in your own plan from Claude.']],
+ lab:[['#logOpen, #vt-today','Log what you eat','On Today, search a food, scan a barcode or quick add the numbers. Foods you eat often come up first.'],
+  ['#vt-plan','Meals sorted for you','A day of eating that fits your target, with recipes.'],
+  ['#vt-setup','Make it yours','Set your diet, your budget and the foods you won\'t eat. The plan sticks to it.']],
+ dojo:[['#list','Your daily standards','Tap one when it\'s done. Do them most days and the streak builds.'],
+  ['.add','Add your own','Start with a few. Three you do beat ten you skip.']],
+ vault:[['#ladder, #strip','Six money levels','From out of the red to empire. You always see the one move that takes you up.'],
+  ['#lv-form','Put in your numbers','Rough is fine. Pay, savings and any debt are enough to find your level.']],
+ sanctum:[['#list','Your daily practices','Tick one when it\'s done. Add a line about it to earn the XP.'],
+  ['#mc','Train your mind','Three short games, new every day.'],
+  ['.refl','Reflect','Write three things you\'re grateful for. The journal is there if you want it, and only you can read it.']],
+ wire:[['#wire .comp','Post your proof','A photo of the work earns XP. Choose Public or Only me before you post.'],
+  ['[data-soc="people"]','Find your mates','Search their callsign and follow them. You\'ll see suggestions here too.'],
+  ['[data-soc="rivals"]','See who\'s ahead','Check the leaderboard and see how your XP stacks up.']],
+ me:[['#youtabs','Everything you\'ve done','Your level, body, wins and calendar, all in one place.'],
+  ['#v-me [data-open="settings"]','Set it up your way','Turn sections on or off, choose what you focus on, and pick your notifications.']]};
+let TI=-1,TK='';
+const tutL=()=>TK?TOURS[TK].map(x=>[x[0],{wire:'Social',me:'You'}[TK]||Z[TK].n,x[1],x[2]]):TUT,tutDoc=()=>TK&&FR[TK]?FR[TK].contentDocument:document;
+// selectors in order of preference, separated by commas: the first one that's visible wins
+const tutEl=q=>{try{for(const x of q.split(', ')){const e=[...tutDoc().querySelectorAll(x)].find(e=>e.offsetWidth&&e.offsetHeight);if(e)return e}}catch(e){}return null};
+function tutShow(i){const L=tutL();let st=L[i],t=null;
+ while(st&&!(t=TK?tutEl(st[0]):document.querySelector(st[0]))&&i<L.length-1){i++;st=L[i]}
+ if(!st||!t){tutEnd();return}TI=i;
+ const el=$('tut')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'tut'})),fr=TK&&FR[TK]?FR[TK].getBoundingClientRect():{left:0,top:0};
+ t.scrollIntoView({block:t.offsetHeight>innerHeight*.45?'start':TK?'center':'nearest'});if(TK&&t.offsetHeight>innerHeight*.45){const w=tutDoc().defaultView;w.scrollBy(0,-(TK==='wire'||TK==='me'?70:110))}
+ let r=t.getBoundingClientRect();const pad=6,lo=54,hi=innerHeight-70;let x=r.left+fr.left,y=r.top+fr.top,w=r.width,h=r.height;
+ if(TK){if(y<lo&&h>120){h-=lo-y;y=lo}h=Math.min(h,Math.max(60,innerHeight*.46),Math.max(44,hi-y));x=Math.max(8,x);w=Math.min(w,innerWidth-16-Math.max(0,x-8))}
+ el.innerHTML=`<div class="hole" style="left:${x-pad}px;top:${y-pad}px;width:${w+pad*2}px;height:${h+pad*2}px"></div><div class="tip" role="dialog" aria-label="Walkthrough"><div class="k">${esc(st[1])} · ${i+1} of ${L.length}</div><h3>${esc(st[2])}</h3><p>${esc(st[3])}</p><div class="row"><div class="dots">${L.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>${i===L.length-1?'':'<button class="btn g" data-tut="skip">Skip</button>'}<button class="btn" data-tut="next">${i===L.length-1?(TK?'Got it':'Let\'s go'):'Next'}</button></div></div>`;
+ const tip=el.querySelector('.tip'),th=tip.offsetHeight,below=y+h+14+th<innerHeight-10;tip.style.top=(below?y+h+14:Math.max(12,y-th-14))+'px'}
+function tutEnd(){TI=-1;const el=$('tut'),k=TK;TK='';if(el)el.remove();if(DEMO)return;if(k){G.tr=Object.assign({},G.tr,{[k]:1});saveG();return}G.tut=1;saveG();TAGT=setTimeout(tagAsk,1200)}
+let TOURT=0;
+// waits until the section has loaded and nothing is open on top of it, and gives up if they've moved on
+function tourMaybe(k,n=0){clearTimeout(TOURT);if(TI>=0&&TK&&TK!==k){TI=-1;TK='';const el=$('tut');if(el)el.remove()}
+ if(DEMO||!G.onb||!TOURS[k]||(G.tr&&G.tr[k])||n>40)return;
+ TOURT=setTimeout(()=>{if(document.documentElement.dataset.zone!==k||TI>=0||(G.tr&&G.tr[k]))return;
+  const z=ZK.includes(k);let busy=modalUp()||document.hidden||(z&&!FR[k])||!!focusedInput();
+  if(!busy&&z)try{const d=FR[k].contentDocument;busy=!!d.querySelector('dialog[open],#sheet:not([hidden]),#logger:not([hidden]),#imp:not([hidden])')||!TOURS[k][0][0].split(', ').some(q=>[...d.querySelectorAll(q)].some(e=>e.offsetWidth))}catch(e){busy=true}
+  if(busy){tourMaybe(k,n+1);return}TK=k;tutShow(0)},n?700:600)}
 function tutMaybe(){if(DEMO||G.tut||!G.onb||TI>=0)return;if(document.documentElement.dataset.zone!=='hq'||!$('onb').hidden)return;setTimeout(()=>{if(G.tut||TI>=0||!$('onb').hidden||document.documentElement.dataset.zone!=='hq')return;if(modalUp()){setTimeout(tutMaybe,1500);return}tutShow(0)},900)}
 // the walkthrough waits while a sheet or panel is open: it sits on top of everything and would swallow every tap on the sheet underneath
 const modalUp=()=>['qs','settings','cam','share','snap','onb','lvup','strc','stsn','stcam','fsheet'].some(i=>{const e=$(i);return e&&!e.hidden})
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tut]');if(!b)return;e.stopPropagation();if(b.dataset.tut==='skip'||TI>=TUT.length-1)tutEnd();else tutShow(TI+1)},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tut]');if(!b)return;e.stopPropagation();if(b.dataset.tut==='skip'||TI>=tutL().length-1)tutEnd();else tutShow(TI+1)},true);
 addEventListener('resize',()=>{if(TI>=0)tutShow(TI)});
 // the Lab asks for a food photo after a meal is logged: count it toward the gated food directive
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc!=='snapfood'||DEMO)return;const Q=quests(S.R,today(),G.q,G),q=Q.find(x=>x.id==='fuel'&&!hasPic(G,today(),'fuel'))||Q.find(x=>x.id==='protein'&&!hasPic(G,today(),'protein'))||Q.find(x=>x.id==='fuel')||Q.find(x=>x.id==='protein');
@@ -2895,7 +2933,7 @@ function show(v){
  $('hq').hidden=v!=='hq';$('v-wire').hidden=v!=='wire';$('v-me').hidden=v!=='me';$('v-zones').hidden=v!=='zones';const wasSiege=!$('v-siege').hidden;$('v-siege').hidden=v!=='siege';if(v==='siege')mountSiege();else if(wasSiege)uprightCheck(true);ZK.forEach(z=>{const el=$('v-'+z);el.hidden=z!==v;if(z===v&&!FR[z])mount(z,el)});
  nav();if(v==='hq'||v==='me'||v==='zones')render(true);if(v==='wire'){render(true);renderWire()}
  try{history.replaceState(null,'','#'+v)}catch(x){}
- vpSoon(30)
+ vpSoon(30);tourMaybe(v)
 }
 // Siege lives in siege.html, mounted like a zone (same-origin frame) but outside the zone list: it has no XP of its own.
 let SG=null,UPR=false;
@@ -2961,7 +2999,7 @@ function settingsHTML(){
  <textarea id="bpaste" placeholder="Paste a save code to restore it" style="min-height:70px"></textarea><p><button class="btn g s" id="brestore">Restore</button> <span id="bmsg"></span></p>
  <h3>Other</h3>
  <div class="tg"><div><b style="color:var(--ink)">Sound</b><span>A quiet tone when you earn XP.</span></div><button class="sw" role="switch" aria-checked="${!G.mute}" id="soundsw" aria-label="Sound"></button></div>
- <p style="margin-top:14px"><button class="btn g s" id="replay">Replay the intro</button></p>`;
+ <p style="margin-top:14px"><button class="btn g s" id="replay">Replay the intro</button> <button class="btn g s" id="retour">Show the section guides again</button></p>`;
 }
 function pointsHTML(){const n=ZON().length;return `<div class="small muted" style="margin-top:8px">
  <p><b style="color:var(--ink)">Every zone is worth the same:</b> up to 100 points a day for the core action, plus 50 for doing it properly.</p>
@@ -3003,6 +3041,7 @@ $('settings').addEventListener('click',e=>{
  if(t.id==='tagsave'){G.tag=$('tagset').value.trim().slice(0,20);saveG();lastPush='';toast('<b>Saved</b>callsign updated','hq')}
  if(t.id==='bcopy'){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(BACKUP_KEYS(k))o[k]=localStorage.getItem(k)}}catch(x){}copyText('MC1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))),null)}
  if(t.id==='brestore'){const m=$('bmsg');try{const raw=$('bpaste').value.trim();if(!raw.startsWith('MC1.'))throw new Error('That is not a Stay Delusional save code.');const o=JSON.parse(decodeURIComponent(escape(atob(raw.slice(4)))));if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Replace everything on this device?';return}Object.entries(o).forEach(([k,v])=>{if(BACKUP_KEYS(k))localStorage.setItem(k,v)});m.className='ok';m.textContent='Restored. Reloading…';setTimeout(()=>location.reload(),600)}catch(err){m.className='err';m.textContent=err.message||'That code could not be read.'}}
+ if(t.id==='retour'){G.tr={};saveG();$('settings').hidden=true;toast('<b>Guides are back</b>Each one shows the next time you open that section.');tourMaybe(document.documentElement.dataset.zone);return}
  if(t.id==='replay'){$('settings').hidden=true;onb(0)}
 });
 $('settings').addEventListener('change',e=>{const r=e.target.closest('.cd');if(!r)return;const c=G.custom.find(x=>x.id===r.dataset.id);if(!c)return;const f=e.target.dataset.f;c[f]=f==='xp'?Math.max(10,Math.min(100,+e.target.value||40)):e.target.value.trim().slice(0,60);saveG()});
