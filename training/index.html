@@ -382,7 +382,7 @@ function guessM(n){const t=[[/bench|chest|fly|push-up|dip/i,'Chest'],[/row|pull|
 // ---------- state ----------
 const K='tb.v2';
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}try{publishToday()}catch(e){}};
+const save=()=>{if(QUIET)return;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}try{publishToday()}catch(e){}};
 function exsFor(p,w,di){const ph=phaseOf(p,w),ds=daysFor(p,w),d=ds[di]||ds[0],half=isDl(ph);
  return d[1].map(e=>{const v=viewEx(p,e);return {orig:e[0],n:v[0],sets:half?Math.max(1,Math.ceil(e[1]/2)):e[1],reps:String(v[2]),rest:e[3]??90,note:v[4]||''}})}
 // What the person actually does: their own swap first, then a stand-in for kit they don't have.
@@ -1522,8 +1522,11 @@ function publishWeek(){try{const p=prog();if(!p||!S.active)return;let cur=null;t
  out.forEach(o=>{if(o.type!=='rest'&&!o.time)o.time=o.type==='long'?'07:00':'17:30';if(o.type==='rest'){o.dur='';if(o.mob)o.note='Mobility'}if(o.mob&&o.type!=='rest')(o.also=o.also||[]).push('mobility');delete o.mob;if(o.also){o.note='Also: '+o.also.join(', ');delete o.also}});
  const w={v:1,src:'forge',pid:p.id,week:a.week,days:out};const strip=x=>JSON.stringify({...x,updated:0});if(cur&&strip(cur)===strip(w))return;
  w.updated=Date.now();localStorage.setItem('hub.week.v1',JSON.stringify(w))}catch(e){}}
-function publishToday(){if(QUIET||!S||!S.active)return;publishWeek();const p=prog();if(!p)return;const a=S.active,T=logDay();
- const base={v:1,updated:Date.now(),date:T,pid:p.id,program:p.name,week:a.week,weeks:p.weeks,day:a.day,doneToday:S.logs.some(l=>!l.sample&&l.date===T),catchUp:catchUp(),backdate:{yesterday:addDay(T,-1),creditLeft:Math.max(0,BACKCAP-S.logs.filter(l=>!l.sample&&l.back&&!l.late&&l.at&&logDay(Date.parse(l.at))>=addDay(T,-6)).length)},raceDate:a.raceDate||''};
+// today's own sessions and which are still to do, worked out on a copy so nothing moves: a two-session day is only done when both are
+function todayLeft(){const keep=S;try{QUIET=true;S=JSON.parse(JSON.stringify(S));delete S.active.go;const t=todayPlan(),a=S.active,p=prog(),sk=a.sk&&a.sk.d===t.T?a.sk.l:[],L=t.list.filter(i=>!sk.includes(i));
+  return{n:L.length+S.logs.filter(l=>l.date===t.T&&l.replaced).length,left:L.filter(i=>!doneIn(p,a.week,i)).map(i=>sName(t.ds[i][0]))}}catch(e){return{n:0,left:[]}}finally{S=keep;QUIET=false}}
+function publishToday(){if(QUIET||!S||!S.active)return;publishWeek();const p=prog();if(!p)return;const a=S.active,T=logDay(),any=S.logs.some(l=>!l.sample&&l.date===T),tl=a.complete?{n:0,left:[]}:todayLeft(),more=any&&tl.n>1?tl.left:[];
+ const base={v:1,updated:Date.now(),date:T,pid:p.id,program:p.name,week:a.week,weeks:p.weeks,day:a.day,doneToday:any&&!more.length,two:tl.n>1?tl:null,catchUp:catchUp(),backdate:{yesterday:addDay(T,-1),creditLeft:Math.max(0,BACKCAP-S.logs.filter(l=>!l.sample&&l.back&&!l.late&&l.at&&logDay(Date.parse(l.at))>=addDay(T,-6)).length)},raceDate:a.raceDate||''};
  if(a.complete){const nx=nextOf(p);try{localStorage.setItem('tb.today',JSON.stringify({...base,state:'block-complete',next:nx?{id:nx.id,name:nx.name,block:nx.block}:null}))}catch(e){}return}
  const E=exsNow();let dry=null;const keep=S,keepOpen=OPEN;
  try{QUIET=true;S=JSON.parse(JSON.stringify(S));dry=logPlanned()}catch(e){dry=null}finally{S=keep;OPEN=keepOpen;QUIET=false}

@@ -50,7 +50,7 @@ textarea{min-height:110px;resize:vertical;font-size:14px;line-height:1.45}
 .gear.tbtn{border-color:transparent;color:var(--soft);margin-right:-8px}.gear.tbtn:hover{color:var(--ink)}.gear.tbtn svg{width:20px;height:20px}
 .gear svg{width:20px;height:20px}
 @media(max-width:560px){.chip.t2{display:none}.lvtxt .small{display:none}}
-#cam{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column}#cam video{flex:1;min-height:0;width:100%;object-fit:cover}.camb{display:flex;justify-content:space-between;align-items:center;padding:16px 20px calc(16px + env(safe-area-inset-bottom))}.camb .btn.g{color:#fff;border-color:#444}#camshut{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.25)}
+#cam{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column}#cam video{flex:1;min-height:0;width:100%;object-fit:cover}.camb{display:flex;justify-content:space-between;align-items:center;padding:16px 20px calc(16px + env(safe-area-inset-bottom))}#camv.mir{transform:scaleX(-1)}.camr{width:52px;height:52px;flex:0 0 auto;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}#camshut{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.25)}
 .arcbar{height:6px;background:var(--s3);border-radius:3px;overflow:hidden;margin:8px 0 4px}.arcbar i{display:block;height:100%;background:var(--brass)}
 .arcwk{display:flex;gap:3px;margin-top:6px}.arcwk i{flex:1;height:8px;border-radius:2px;background:var(--s3)}.arcwk i.h{background:var(--brass)}.arcwk i.m{background:var(--s3);outline:1px dashed var(--soft);outline-offset:-1px}.arcwk i.n{outline:1px solid var(--ink);outline-offset:1px}
 #sharep img.story{display:block;width:min(100%,300px);margin:12px auto;border-radius:10px;border:1px solid var(--line)}
@@ -448,7 +448,7 @@ footer{margin-top:24px;font-size:12px;color:var(--dim)}
 #stcam{position:fixed;inset:0;z-index:62;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom))}
 #stcam .sbox{position:relative;width:min(100%,calc((100dvh - 210px)*.75));aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#111}#stcam video,#stghost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#stcam video.mir{transform:scaleX(-1)}#stghost{opacity:.35;pointer-events:none;filter:grayscale(.2)}
 #stguide{position:absolute;inset:6% 22%;border:2px dashed rgba(214,181,109,.7);border-radius:46% 46% 20% 20%/24% 24% 10% 10%;pointer-events:none}#stcount{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 110px 'Archivo',sans-serif;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
-#stcam .stbtns{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:480px}#stcam .stbtns .btn{padding:0 10px;min-height:40px;font-size:13px}#stshut{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:rgba(214,181,109,.55);flex:0 0 auto}#sthint{color:#cfcfcf;font-size:13px;text-align:center;margin:0;max-width:420px}#stgrow{display:flex;align-items:center;gap:8px;color:#cfcfcf;font-size:12px}#stgrow input{width:140px}
+#stcam .stbtns{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:480px}#stcam .stbtns .btn{padding:0 10px;min-height:40px;font-size:13px;color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);box-shadow:none}#stcam .camr{width:44px;height:44px}#stshut{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:rgba(214,181,109,.55);flex:0 0 auto}#sthint{color:#cfcfcf;font-size:13px;text-align:center;margin:0;max-width:420px}#stgrow{display:flex;align-items:center;gap:8px;color:#cfcfcf;font-size:12px}#stgrow input{width:140px}
 .cqs{margin-top:10px}.cqs .chips2{margin:6px 0 0}.cqs .chips2 button{min-height:44px}.cqs [aria-pressed=true]{border-color:var(--c,var(--brass));background:color-mix(in srgb,var(--c,#d6b56d) 18%,transparent);font-weight:700}.cqn{display:flex;gap:8px;align-items:center;margin-top:8px}.cqn[hidden]{display:none}.cqn input{width:110px}
 </style>
 <style>
@@ -922,10 +922,10 @@ footer{line-height:1.55}
 <nav id="tabs" aria-label="Main"></nav>
 <div id="qs" hidden><div class="qsb" data-qx="1"></div><div class="qsp" id="qsp" role="dialog" aria-modal="true" aria-label="Log something" tabindex="-1"></div></div>
 <div class="dlg" id="settings" hidden role="dialog" aria-modal="true" aria-label="Settings"><div class="panel" id="setp"></div></div>
-<div id="cam" hidden role="dialog" aria-modal="true" aria-label="Camera"><video id="camv" playsinline muted></video><div class="camb"><button id="camx" class="btn g">Cancel</button><button id="camshut" aria-label="Take photo"></button><button id="camflip" class="btn g" aria-label="Switch camera">Flip</button></div></div>
+<div id="cam" hidden role="dialog" aria-modal="true" aria-label="Camera"><video id="camv" playsinline muted></video><div class="camb"><button id="camx" class="camr" aria-label="Close camera"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="camshut" aria-label="Take photo"></button><button id="camflip" class="camr" aria-label="Switch camera"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.300-4L3.500 9.500M3.500 4.500v5h5M4 13a8 8 0 0 0 14.300 4l2.200-2.500M20.500 19.500v-5h-5"/></svg></button></div></div>
 <div class="dlg" id="share" hidden role="dialog" aria-modal="true" aria-label="Share"><div class="panel" id="sharep"></div></div>
 <div class="dlg" id="snap" hidden role="dialog" aria-modal="true" aria-label="Post proof"><div class="panel" id="snapp"></div></div>
-<div id="stcam" hidden role="dialog" aria-modal="true" aria-label="Body photo camera"><div class="sbox"><video id="stvid" playsinline muted></video><img id="stghost" alt="" hidden><div id="stguide"></div><div id="stcount" hidden></div></div><label id="stgrow" hidden>Outline<input type="range" id="stgop" min="0" max="70" value="35"></label><p id="sthint"></p><div class="stbtns"><button id="stcx" class="btn g">Cancel</button><button id="sttimer" class="btn g">Timer off</button><button id="stshut" aria-label="Take photo"></button><button id="stflip" class="btn g">Flip</button><button id="stlib" class="btn g">Library</button></div></div>
+<div id="stcam" hidden role="dialog" aria-modal="true" aria-label="Body photo camera"><div class="sbox"><video id="stvid" playsinline muted></video><img id="stghost" alt="" hidden><div id="stguide"></div><div id="stcount" hidden></div></div><label id="stgrow" hidden>Outline<input type="range" id="stgop" min="0" max="70" value="35"></label><p id="sthint"></p><div class="stbtns"><button id="stcx" class="camr" aria-label="Close camera"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="sttimer" class="btn g">Timer off</button><button id="stshut" aria-label="Take photo"></button><button id="stflip" class="camr" aria-label="Switch camera"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.300-4L3.500 9.500M3.500 4.500v5h5M4 13a8 8 0 0 0 14.300 4l2.200-2.500M20.500 19.500v-5h-5"/></svg></button><button id="stlib" class="btn g">Library</button></div></div>
 <div class="dlg" id="stsn" hidden role="dialog" aria-modal="true" aria-label="Where you started"><div class="panel" id="stsnp"></div></div>
 <div class="dlg" id="strc" hidden role="dialog" aria-modal="true" aria-label="Activity recap"><div class="panel" id="strcp"></div></div>
 <div class="dlg" id="onb" hidden role="dialog" aria-modal="true" aria-label="Set up"><div class="panel" id="onbp"></div></div>
@@ -1092,10 +1092,16 @@ function readAll(){
 }
 // The Forge runs sessions in order, while the week view maps them to weekdays. If you're behind (or started off-calendar),
 // the Forge's next session can be due today on a weekday the plan calls rest: then today is a training day, as the Forge says.
+// Two sessions on the plan and one still to go: the Forge publishes today's; G.tl remembers it for later days, and logging the rest late clears it
+const trainLeft=(R,d)=>{if(DEMO)return null;if(d===today()){const T=get('tb.today');return T&&T.date===d&&T.two&&T.two.n>1&&T.two.left.length?T.two:null}
+ const x=(G.tl||{})[d];if(!x)return null;const k=x.left.length-R.logs.filter(l=>l.date===d&&l.back).length;return k>0?{n:x.n,left:x.left.slice(-k)}:null};
+// the hub logged one of today's sessions itself: what's left of the day (the Forge fills in the rest when it loads)
+const afterOne=T=>{const L=T.two?T.two.left.filter(n=>n!==String(T.name||'').replace(/^\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*(am|pm)?\s*[-–·:]\s*/i,'')):[];return L.length?{...T,date:today(),name:L[0],items:[],summary:'',fallback:null,doneToday:false,two:{...T.two,left:L}}:{...T,date:today(),doneToday:true,two:null}};
+const forgeAgain=()=>{const T=get('tb.today');if(T&&T.two&&!T.fallback)setTimeout(()=>{try{mount('forge',$('v-forge')).then(()=>render(true))}catch(e){}},400)};
 const forgeDue=d=>{if(DEMO||d!==today())return null;let T=null;try{T=JSON.parse(localStorage.getItem('tb.today')||'null')}catch(e){}
  if(!T||T.state!=='planned'||!T.date||T.date>d||(T.date===d&&T.doneToday)||!T.name||/rest|recovery|mobility/i.test(T.name))return null;
  // an older snapshot still names the next session, as long as nothing has been logged in the Forge since it was taken
- try{const lg=(JSON.parse(localStorage.getItem('tb.v2')||'{}').logs)||[];if(lg.some(l=>!l.sample&&(+l.id>(+T.updated||0)||l.date===d)))return null}catch(e){}
+ try{const lg=(JSON.parse(localStorage.getItem('tb.v2')||'{}').logs)||[];if(lg.some(l=>!l.sample&&(+l.id>(+T.updated||0)&&T.fallback||l.date===d&&!T.two)))return null}catch(e){}
  const m=String(T.name).match(/^\s*(mon|tue|wed|thu|fri|sat|sun)/i),wi=m?['mon','tue','wed','thu','fri','sat','sun'].indexOf(m[1].toLowerCase()):-1,di=(pd(d).getDay()+6)%7;
  return wi<=di?T:null};
 const trainDay=(wk,d)=>{const i=(pd(d).getDay()+6)%7;const days=wk&&wk.days||[{type:'strength'},{type:'strength'},{type:'rest'},{type:'strength'},{type:'strength'},{type:'cardio'},{type:'rest'}];return (days[i]||{}).type!=='rest'};
@@ -1246,7 +1252,7 @@ const SN_PROOF_FROM='2026-12-23';
 const snDone=(k,src,d)=>!src?[]:k==='sn'&&d>=SN_PROOF_FROM&&src.pv?((src.pv||{})[d]||[]):((src.done||{})[d]||[]);
 function quests(R,d,Gq,cfg){
  const sv=R.gps&&R.gps[d],svv=sv?(R.gpv&&R.gpv[d])||'strava':'',svn=SRCN[svv]||'Strava',done=new Set(Gq[d]||[]),Q=[],gt=gateOn(cfg,d),pic=id=>!gt||hasPic(cfg,d,id);
- if(on('forge',d)){const trained=R.logs.some(l=>l.date===d)||R.act.some(a=>a.date===d),onTime=R.logs.some(l=>l.date===d&&!l.back)||R.act.some(a=>a.date===d&&!a.back),bk=trained&&!onTime&&!pic('train');Q.push(trainDay(R.wk,d)||forgeDue(d)?{id:'train',z:'forge',t:'Train. Log a session in the Forge',xp:bk?60:100,auto:1,ok:trained&&(pic('train')||bk),logged:trained&&!pic('train')&&!bk,late:bk,gate:gt,via:svv,sub:bk?'Logged the next day · base XP, no photo bonus':sv&&pic('train')?'Done via '+svn+' · '+sv:sv&&gt?'Synced from '+svn+' · '+sv+'. Post a photo to bank it':gt&&trained&&!pic('train')?'Logged. Post the photo to count it.':gt?'Log it, then post a photo to count it':'',go:'forge'}:{id:'recover',z:'forge',t:'Recover. 20 minutes of walking or mobility',xp:100,ok:done.has('recover')||trained,...(sv?{via:svv,sub:'Done via '+svn+' · '+sv}:{})})}
+ if(on('forge',d)){const trained=R.logs.some(l=>l.date===d)||R.act.some(a=>a.date===d),onTime=R.logs.some(l=>l.date===d&&!l.back)||R.act.some(a=>a.date===d&&!a.back),bk=trained&&!onTime&&!pic('train'),tl=trained?trainLeft(R,d):null;Q.push(trainDay(R.wk,d)||forgeDue(d)?{id:'train',z:'forge',t:'Train. Log a session in the Forge',xp:bk?60:100,auto:1,ok:trained&&(pic('train')||bk)&&!tl,part:tl&&(pic('train')||bk)?tl:null,logged:trained&&!pic('train')&&!bk,late:bk,gate:gt,via:svv,sub:tl&&(pic('train')||bk)?`${tl.n-tl.left.length} of ${tl.n} done. Still to go: ${tl.left.join(', ')}`:bk?'Logged the next day · base XP, no photo bonus':sv&&pic('train')?'Done via '+svn+' · '+sv:sv&&gt?'Synced from '+svn+' · '+sv+'. Post a photo to bank it':gt&&trained&&!pic('train')?'Logged. Post the photo to count it.':gt?'Log it, then post a photo to count it':'',go:'forge'}:{id:'recover',z:'forge',t:'Recover. 20 minutes of walking or mobility',xp:100,ok:done.has('recover')||trained,...(sv?{via:svv,sub:'Done via '+svn+' · '+sv}:{})})}
  const FZ=(cfg.fz||{})[d];
  // FZ[k]: the ids that were due that day ('setup' or null when there were none), so later edits to the list never reach back
  const fzq=(id,z,k,t,setT,setSub,go,lbl)=>{const v=FZ[k];if(v===null||!on(z,d))return;if(v==='setup'||!Array.isArray(v)){Q.push({id,z,t:setT,xp:100,auto:1,ok:false,frac:0,setup:1,sub:setSub,go});return}const src=k==='std'?R.ds:R.sn,dn=snDone(k,src,d).filter(x=>v.includes(x)).length,pct=v.length?dn/v.length:0;Q.push({id,z,t,xp:100,auto:1,ok:pct>=.8,frac:pct,sub:`${dn} of ${v.length} ${lbl}`,go})};
@@ -1298,7 +1304,7 @@ function compute(){
   const FL=Q.some(q=>q.floor);
   if(FL)Q.forEach(q=>{if(q.ok)z1(q.z,FLOORXP,'Floor: '+q.t)});else{
   // core and excellence per zone (each zone tops out at 150 raw)
-  if(zs.includes('forge')&&!(Q.find(q=>q.id==='train')||{}).logged){const s=sess[d];if(s){z1('forge',XPR.core,'Session: '+(s[0].name||'workout'));const all=s.every(L=>!L.planned&&(L.ex||[]).every(e=>(e.sets||[]).every(x=>x&&x[2]))),ot=s.some(L=>!L.back),fr=s.every(L=>L.pid==='other'),fm=s.reduce((t,L)=>t+(+L.dur||0),0);if(prDay[d])z1('forge',XPR.exc,'Personal best: '+prDay[d][0]);else if(fr){if(fm>=30&&ot)z1('forge',XPR.exc,fm+' minutes moving')}else if(all&&ot)z1('forge',XPR.exc,'Full session, nothing skipped')}else if(actDay[d]){const A=actDay[d],m=A.reduce((t,a)=>t+(+a.min||0),0),a0=A.find(devSrc)||A[0];z1('forge',XPR.core,'Activity: '+(devSrc(a0)&&a0.lbl?a0.lbl+' · via '+SRCN[a0.src]:actLabel(a0)));if(m>=30&&A.some(a=>!a.back))z1('forge',XPR.exc,m+' minutes moving')}else if(Q.find(q=>q.id==='recover'&&q.ok)){z1('forge',XPR.core,'Recovery done');z1('forge',XPR.exc,'Rest day done right')}}
+  if(zs.includes('forge')&&!(Q.find(q=>q.id==='train')||{}).logged){const s=sess[d];if(s){z1('forge',XPR.core,'Session: '+(s[0].name||'workout'));const all=s.every(L=>!L.planned&&(L.ex||[]).every(e=>(e.sets||[]).every(x=>x&&x[2]))),ot=s.some(L=>!L.back),fr=s.every(L=>L.pid==='other'),fm=s.reduce((t,L)=>t+(+L.dur||0),0);if(prDay[d])z1('forge',XPR.exc,'Personal best: '+prDay[d][0]);else if(fr){if(fm>=30&&ot)z1('forge',XPR.exc,fm+' minutes moving')}else if(all&&ot&&!(Q.find(q=>q.id==='train')||{}).part)z1('forge',XPR.exc,'Full session, nothing skipped')}else if(actDay[d]){const A=actDay[d],m=A.reduce((t,a)=>t+(+a.min||0),0),a0=A.find(devSrc)||A[0];z1('forge',XPR.core,'Activity: '+(devSrc(a0)&&a0.lbl?a0.lbl+' · via '+SRCN[a0.src]:actLabel(a0)));if(m>=30&&A.some(a=>!a.back))z1('forge',XPR.exc,m+' minutes moving')}else if(Q.find(q=>q.id==='recover'&&q.ok)){z1('forge',XPR.core,'Recovery done');z1('forge',XPR.exc,'Rest day done right')}}
   if(zs.includes('dojo')){const q=Q.find(q=>q.id==='std');if(q&&q.frac>0){z1('dojo',XPR.core*q.frac,'Standards kept: '+Math.round(q.frac*100)+'%');const dn=(R.ds.done[d]||[]).length;ticks+=dn;if(q.frac>=1){perfStd++;z1('dojo',XPR.exc,'Every standard kept')}}}
   if(zs.includes('sanctum')){const q=Q.find(q=>q.id==='sn');if(q&&q.frac>0){z1('sanctum',XPR.core*q.frac,'Practices kept: '+Math.round(q.frac*100)+'%');if(q.frac>=1){snPerfect++;z1('sanctum',XPR.exc,'Every practice kept')}}}
   ['lab','vault'].forEach(z=>{if(!zs.includes(z))return;const qs=Q.filter(q=>q.z===z&&!q.extra);qs.forEach(q=>{if(q.ok)z1(z,q.xp,q.t)});if(qs.length&&qs.every(q=>q.ok))z1(z,XPR.exc,z==='lab'?'Fuel on point':'Money on point')});
@@ -1308,7 +1314,7 @@ function compute(){
   let ex=0;Q.filter(q=>q.extra&&q.ok).forEach(q=>{const v=Math.min(XPR.extra,XPR.extraCap-ex);if(v>0){ex+=v;add(d,q.z,v,(q.bonus?'Bonus: ':'')+q.t)}});
   const n=Q.filter(q=>q.ok).length;
   if(!FL&&Q.length&&n===Q.length){perfect++;add(d,'hq',XPR.sweep,'Clean sweep')}
-  const M=MD(modeAt(d)),good=Q.length&&n>=(FL?Q.length:M.need(Q.length)),y=dayState[addD(d,-1)];
+  const M=MD(modeAt(d)),hit=n+Q.filter(q=>q.part).length,good=Q.length&&hit>=(FL?Q.length:M.need(Q.length)),y=dayState[addD(d,-1)];
   if(wkStart(d)===d)wkGood=0;
   // Never miss twice: one miss cracks the streak and the next good day repairs it (+25 Comeback). Two in a row resets it.
   if(good){if(y==='cr'){comebacks++;add(d,'hq',25,'Comeback: never missed twice')}streak++;daysDone++;if(!FL)wkGood++;dayState[d]=FL?'fl':'g'}
@@ -1422,6 +1428,7 @@ function celebrate(n,z,pS){xpFloat(n,z,CELAT);CELAT=null;
 function render(silent){
  setupCheck();setTimeout(tutMaybe,0);setTimeout(tryInvite,50);
  const pS=S?{st:S.streak,lv:S.lv,day:S.dayState&&S.dayState[today()]}:null;
+ if(!DEMO){const t=today(),x=trainLeft({logs:[]},t),o=(G.tl||{})[t];if(JSON.stringify(x||0)!==JSON.stringify(o||0)){const c=addD(t,-8),k=Object.fromEntries(Object.entries(G.tl||{}).filter(([d])=>d>c&&d!==t));G.tl=x?{...k,[t]:x}:k;saveG()}}
  planWatch();S=compute();rmQueue();const L=S.lv,into=S.tot-cum(L),need=cum(L+1)-cum(L),pct=into/need;
  $('badge').textContent=L;$('rankline').textContent=`Level ${L} · ${rankOf(L)}`;$('xpline').textContent=`${into.toLocaleString()} / ${need.toLocaleString()} XP`;
  $('xpbar').innerHTML=[...ZK,'hq'].map(z=>{const share=S.tot?(S.zr[z]||0)/S.tot:0;return `<i style="width:${pct*share*100}%;background:var(--${z})"></i>`}).join('');
@@ -1854,13 +1861,19 @@ function openSnapKey(k){const i=snapItems().find(x=>x.k===k);if(i)openSnap(i)}
 let PICKF=null;
 function pickPhoto(cap){return new Promise(res=>{if(PICKF)PICKF(null);const f=document.createElement('input');f.type='file';f.accept='image/*';if(cap)f.setAttribute('capture',cap);f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
  const end=x=>{if(PICKF!==end)return;PICKF=null;res(x);setTimeout(()=>f.remove(),0)};PICKF=end;f.addEventListener('change',()=>end((f.files&&f.files[0])||null));f.addEventListener('cancel',()=>end(null));document.body.appendChild(f);f.click()})}
-let CAMS=null,CAMFACE='environment';
+let CAMS=null,CAMFACE='environment',CAMMIR=false;
+// iPhones forget a web app's camera permission about a minute after it closes and on every launch, so a live camera in the page asks
+// again and again. Photos there open the phone's own camera instead (capture = camera only, no gallery), which needs no web permission.
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1&&!/Android/.test(navigator.userAgent));
+const IOSAPP=IOS&&(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches);
+const canPick=()=>!navigator.userActivation||navigator.userActivation.isActive;
 function camClose(){try{CAMS&&CAMS.getTracks().forEach(t=>t.stop())}catch(e){}CAMS=null;$('cam').hidden=true}
-async function camStart(){try{CAMS&&CAMS.getTracks().forEach(t=>t.stop())}catch(e){}CAMS=await navigator.mediaDevices.getUserMedia({video:{facingMode:CAMFACE,width:{ideal:1600}},audio:false});const v=$('camv');v.srcObject=CAMS;await v.play()}
+async function camStart(){try{CAMS&&CAMS.getTracks().forEach(t=>t.stop())}catch(e){}CAMS=await navigator.mediaDevices.getUserMedia({video:{facingMode:CAMFACE,width:{ideal:1600}},audio:false});const v=$('camv'),t=CAMS.getVideoTracks()[0],f=t&&t.getSettings&&t.getSettings().facingMode;CAMMIR=(f||CAMFACE)==='user';v.classList.toggle('mir',CAMMIR);v.srcObject=CAMS;await v.play()}
 function takePhoto(){return new Promise(async res=>{
  const fallback=async()=>{const x=await pickPhoto('environment');if(!x)return res(null);try{const url=URL.createObjectURL(x);res(await fromSrc(url,true))}catch(e){res(null)}};
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return fallback();
- $('cam').hidden=false;$('camshut').onclick=()=>{const v=$('camv'),cv=document.createElement('canvas');cv.width=v.videoWidth;cv.height=v.videoHeight;cv.getContext('2d').drawImage(v,0,0);camClose();fromSrc(cv.toDataURL('image/jpeg',.9)).then(res)};
+ if(IOS&&!canPick()){toast('<b>Tap the photo button again</b>to open your camera','hq');return res(null)}
+ if(IOS||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return fallback();
+ $('cam').hidden=false;$('camshut').onclick=()=>{const v=$('camv'),cv=document.createElement('canvas');if(!v.videoWidth)return;cv.width=v.videoWidth;cv.height=v.videoHeight;const x=cv.getContext('2d');if(CAMMIR){x.translate(cv.width,0);x.scale(-1,1)}x.drawImage(v,0,0);camClose();fromSrc(cv.toDataURL('image/jpeg',.9)).then(res)};
  $('camx').onclick=()=>{camClose();res(null)};$('camflip').onclick=()=>{CAMFACE=CAMFACE==='environment'?'user':'environment';camStart().catch(()=>{})};
  try{await camStart()}catch(e){camClose();fallback()}})}
 async function fromSrc(src,revoke){const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});const out=k=>{const m=Math.min(1,k/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*m);cv.height=Math.round(im.height*m);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',k>500?.72:.6)};const r={img:out(900),th:out(360)};if(revoke)URL.revokeObjectURL(src);return r}
@@ -1870,7 +1883,7 @@ async function savePhoto(d){const b=dataToBlob(d),f=new File([b],'stay-delusiona
  try{const dl=window.claude&&await window.claude.use('downloads');if(dl){await dl.save({filename:f.name,data:b});return}}catch(e){}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}catch(e){toast('<b>Could not save</b>','hq')}}
 // one tap: open the camera first, then the post sheet with the photo already in it
-async function snapCamera(i){const r=await takePhoto();if(!r)return;openSnap(i);SNAP.img=r.img;SNAP.th=r.th;drawSnap()}
+async function snapCamera(i){if(IOS&&!canPick()){openSnap(i);return}const r=await takePhoto();if(!r)return;openSnap(i);SNAP.img=r.img;SNAP.th=r.th;drawSnap()}
 function openSnap(i){SNAP={...i,img:null,th:null,vis:i.vis||G.vis,sure:0,words:!PHOTO(i.k),need:gKey(i.k)&&gateOn(G,today())&&!(i.k.startsWith('a:')&&quests(S.R,today(),S.Gq,S.cfg).some(q=>q.id==='recover'))};if(SNAP.need)SNAP.vis='public';drawSnap();$('snap').hidden=false;const f=$('snapp').querySelector('.shot');if(f)f.focus()}
 // one-tap extras for a training post. Only things that are ours or typed by the person: their plan, how it felt, streak and PBs
 // from the Forge, and a distance or time they enter. Never pre-filled from Strava or Garmin, whose numbers may only be shown to that person.
@@ -2662,7 +2675,7 @@ const buzz=()=>{try{navigator.vibrate&&navigator.userActivation&&navigator.userA
 function qSet(id,yes){const d=today(),a=G.q[d]=G.q[d]||[],i=a.indexOf(id);if(yes&&i<0)a.push(id);if(!yes&&i>-1)a.splice(i,1);saveG()}
 const same=(el,h)=>{if(el._h===h)return false;el._h=h;el.innerHTML=h;return true};
 // how far each zone is today, 0 to 1
-function zoneDay(z,Q){const qs=Q.filter(q=>q.z===z&&!q.extra);if(!qs.length)return null;const f=q=>q.ok?1:q.logged?.7:q.setup?0:q.id==='protein'?Math.min(.95,sumP(today())/pTgt()):q.frac||0;return{qs,f:qs.reduce((t,q)=>t+f(q),0)/qs.length,ok:qs.every(q=>q.ok),setup:qs.some(q=>q.setup),floor:qs.some(q=>q.floor)}}
+function zoneDay(z,Q){const qs=Q.filter(q=>q.z===z&&!q.extra);if(!qs.length)return null;const f=q=>q.ok?1:q.logged?.7:q.part?(q.part.n-q.part.left.length)/q.part.n:q.setup?0:q.id==='protein'?Math.min(.95,sumP(today())/pTgt()):q.frac||0;return{qs,f:qs.reduce((t,q)=>t+f(q),0)/qs.length,ok:qs.every(q=>q.ok),setup:qs.some(q=>q.setup),floor:qs.some(q=>q.floor)}}
 const TF={},CL={};
 const JW={forge:'#ff7d7f',lab:'#5fe0aa',dojo:'#8db0ff',vault:'#ffdb85',sanctum:'#d0a6ff'};
 function skyline(zs,done){const W=360,H=222,gy=204,full=zs.length&&done===zs.length;let o='';
@@ -2715,14 +2728,14 @@ function renderDay(Q,n,needN){
  const now=new Date(),t=today(),w=wkStart(t),zs=ZON().map(z=>({z,...(zoneDay(z,Q)||{none:1})})).filter(x=>!x.none),done=zs.filter(x=>x.ok).length;
  $('dayt').textContent=now.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'short'});
  same($('wkstrip'),[...Array(7)].map((_,i)=>{const d=addD(w,i),st=S.dayState[d],c=d>t?'f':({g:'g',fl:'fl',sh:'sh',cr:'cr'}[st]||'');return `<i class="${c}${d===t?' t':''}">${'MTWTFSS'[i]}<b>${c==='g'?'✓':pd(d).getDate()}</b></i>`}).join(''));
- const T=S.tgtHP,x=S.wkXP[w]||0,left=needN-n;
+ const T=S.tgtHP,x=S.wkXP[w]||0,left=needN-n-Q.filter(q=>q.part).length;
  const line=n>=Q.length&&Q.length?'The whole city is lit. Day won.':left<=0?'Today counts. Anything more is a bonus.':S.streak>0?`${left} more to keep it alive`:`${left} more and today counts`;
  same($('dring'),`<div class="city">${skyline(zs,done)}<div class="ov"><div><div class="sk"><b>${S.streak}</b><span>day streak${S.shields?' <span class="shield">'+shieldSvg.repeat(S.shields)+'</span>':''}</span></div><div class="ln">${line}</div></div><button class="rk" data-go="me">${rankOf(S.lv)}<small>Level ${S.lv}</small></button></div>${$('boss').hidden?'':`<div class="wk"><div class="wt"><span>This week</span><span>${x.toLocaleString()} of ${T.toLocaleString()} XP</span></div><div class="wb"><i style="width:${Math.min(100,x/T*100)}%"></i></div></div>`}</div>`);
  const nextZ=(zs.find(q=>!q.ok&&!q.setup)||zs.find(q=>!q.ok)||{}).z;
  const L=dayL(t),tl=zs.map(q=>{const Zn=Z[q.z].n.replace('The ','');let b='',sub='',at=`data-tile="${q.z}"`;const q0=q.qs[0];
   if(q.floor){b=q0.ok?'Done':'2 minutes';sub=esc(q0.t);at=`data-q="${esc(q0.id)}"`}
   else if(q.setup){const su=q.qs.find(x=>String(x.id).startsWith('su:'));b=su?(su.ready?'Confirm · +':'Set it up · +')+su.xp:'Set it up';sub=su?(su.ready?'Check your setup and bank the XP':esc(SUN[q.z][1])):q.z==='dojo'?'Pick your daily standards':'Pick your daily practices';at=su&&su.ready?`data-qs="suconf:${q.z}"`:`data-go="${q.z}"`}
-  else if(q.z==='forge'){const last=S.R.logs.filter(l=>l.date===t).pop(),ac=S.R.act.filter(a=>a.date===t).pop();b=q.ok?(last?esc(last.name||'Trained'):ac?esc(devSrc(ac)&&ac.lbl||actLabel(ac)):q0.id==='recover'?'Recovered':'Trained'):q0.logged?'Snap it':q0.id==='recover'?'Rest day':'Train';sub=q.ok?(q0.via?'Banked via '+(SRCN[q0.via]||'Strava'):'Banked for today'):q0.logged?(q0.via?'Synced from '+(SRCN[q0.via]||'Strava')+'. One photo banks it':'Session logged. One photo banks it'):q0.id==='recover'?'Walk or stretch for 20 minutes':myEvent()&&myEvent().rd&&!DEMO?`${EVENTS[myEvent().ev]} in ${Math.max(0,Math.round((pd(myEvent().rd)-pd(t))/864e5))} days`:(x=>x&&x.pick)(get('tb.v2'))?'Pick your race and date':(T=>T&&T.state==='planned'&&T.date<=t&&T.name?esc(String(T.name).replace(/^\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*(am|pm)?\s*-\s*/i,'').slice(0,40))+(T.items&&T.items.length===1&&T.items[0].reps?' · '+esc(String(T.items[0].reps).slice(0,20)):''):"Start today's session")(get('tb.today'))}
+  else if(q.z==='forge'){const last=S.R.logs.filter(l=>l.date===t).pop(),ac=S.R.act.filter(a=>a.date===t).pop();b=q.ok?(last?esc(stName(last.name||'Trained')):ac?esc(devSrc(ac)&&ac.lbl||actLabel(ac)):q0.id==='recover'?'Recovered':'Trained'):q0.logged?'Snap it':q0.part?`${q0.part.n-q0.part.left.length} of ${q0.part.n} done`:q0.id==='recover'?'Rest day':'Train';sub=q0.part?'Still to go: '+esc(q0.part.left.join(', ')):q.ok?(q0.via?'Banked via '+(SRCN[q0.via]||'Strava'):'Banked for today'):q0.logged?(q0.via?'Synced from '+(SRCN[q0.via]||'Strava')+'. One photo banks it':'Session logged. One photo banks it'):q0.id==='recover'?'Walk or stretch for 20 minutes':myEvent()&&myEvent().rd&&!DEMO?`${EVENTS[myEvent().ev]} in ${Math.max(0,Math.round((pd(myEvent().rd)-pd(t))/864e5))} days`:(x=>x&&x.pick)(get('tb.v2'))?'Pick your race and date':(T=>T&&T.state==='planned'&&T.date<=t&&T.name?esc(String(T.name).replace(/^\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*(am|pm)?\s*-\s*/i,'').slice(0,40))+(T.items&&T.items.length===1&&T.items[0].reps?' · '+esc(String(T.items[0].reps).slice(0,20)):''):"Start today's session")(get('tb.today'))}
   else if(q.z==='lab'){const p=sumP(t),T=pTgt(),pr=q.qs.find(x=>x.id==='protein');b=`${p}<small> / ${T} g</small>`;sub=q.ok?'Food done':p>=T&&pr&&!pr.ok?'Target hit. Snap a meal to bank it':pr&&pr.ok?'Protein banked. Ate to plan?':'protein so far'}
   else if(q.z==='vault'){const m=sumS(t);b=money(m);sub=q.ok?'Tracked, no impulse buys':(L.sp||[]).length?'Any impulse buys?':'Tap to add a spend'}
   else{const src=q.z==='dojo'?S.R.ds:S.R.sn,due=src?dueOn(src,t):[],dn=due.filter(h=>((src.done||{})[t]||[]).includes(h.id)),nxh=due.find(h=>!dn.includes(h));b=`${dn.length}<small> of ${due.length}</small>`;sub=q.ok?(dn.length<due.length?'Enough for today':'All kept'):nxh&&nxh.n?'Next: '+esc(nxh.n):'Tap to tick'}
@@ -2746,7 +2759,7 @@ const tday=()=>new Date().getHours()<4?addD(today(),-1):today();
 function backLeft(){const T=get('tb.today'),wk=addD(today(),-6),hub=getV().a.filter(a=>a.back&&!a.late&&(a.at||'').slice(0,10)>=wk).length+new Set([...getSt().acts.filter(a=>a.back&&!a.late&&(a.seen||'')>=wk).map(a=>a.start_date_local.slice(0,10)),...getGm().acts.filter(a=>a.back&&!a.late&&(a.seen||'')>=wk).map(a=>a.start.slice(0,10))]).size;
  const f=T&&T.backdate&&T.backdate.creditLeft!=null?T.backdate.creditLeft:2;return Math.max(0,f-hub)}
 function trainQ(t){return quests(S.R,t,G.q,G).find(x=>x.z==='forge'&&!x.extra)}
-function rewardLine(t){const q=trainQ(t);if(!q||q.ok||q.logged)return '';return gateOn(G,t)?`Then post a photo · +${QXP} XP`:`+${QXP} XP`}
+function rewardLine(t){const q=trainQ(t);if(!q||q.ok||q.logged||q.part)return '';return gateOn(G,t)?`Then post a photo · +${QXP} XP`:`+${QXP} XP`}
 function recentActs(){const seen=new Set(),out=[];[...getV().a].reverse().forEach(a=>{if(a.src!=='manual'||!a.type)return;const k=a.type+'|'+a.min+'|'+(a.km||'');if(seen.has(k)||out.length>=3)return;seen.add(k);out.push(a)});return out}
 const actName=a=>a.type[0].toUpperCase()+a.type.slice(1)+' '+a.min+' min'+(a.km?' · '+a.km+' km':'');
 // Logging another day (up to 7 back) follows the same late-logging rule: yesterday earns base XP and keeps the streak while the week's
@@ -2797,8 +2810,8 @@ function quickDone(note){const T=get('tb.today'),t=tday();if(!T||T.date!==t||T.s
  const fb=T.fallback,tb=get('tb.v2');if(!fb||!fb.log||!tb)return {ok:false,reason:'open the Forge to log it'};
  if(fb.clearSample){tb.logs=(tb.logs||[]).filter(l=>!l.sample);if(tb.bw)tb.bw=tb.bw.filter(b=>!b.sample)}
  const log={...JSON.parse(JSON.stringify(fb.log)),id:Date.now(),date:t};if(note)log.notes=note;
- tb.logs=[...(tb.logs||[]),log];tb.active=fb.active;put('tb.v2',tb);put('tb.today',{...T,doneToday:true});
- Object.keys(FR).includes('forge')&&(FR.forge=null,READY.forge=null,($('v-forge')||{}).innerHTML='');
+ tb.logs=[...(tb.logs||[]),log];tb.active=fb.active;put('tb.v2',tb);put('tb.today',afterOne(T));
+ Object.keys(FR).includes('forge')&&(FR.forge=null,READY.forge=null,($('v-forge')||{}).innerHTML='');forgeAgain();
  const vol=(log.ex||[]).reduce((a,x)=>a+(x.sets||[]).reduce((b,z)=>b+((+z[0]||0)*(parseFloat(z[1])||0)),0),0);
  return {ok:true,name:log.name||T.name,sets:(log.ex||[]).reduce((a,x)=>a+(x.sets||[]).length,0),volume:Math.round(vol),unit:'kg',prs:[]}}
 // After a save: the button turns into a tick, XP and streak animate via render(), then the camera (photo rule) or close.
@@ -2998,7 +3011,7 @@ function show(v){
  document.documentElement.dataset.zone=v;if(SHEETZ!==v&&TABH.has('sheet')){SHEETZ='';tabsHide('sheet',false)}if(TABH.has('kb')&&!focusedInput())tabsHide('kb',false);
  $('hq').hidden=v!=='hq';$('v-wire').hidden=v!=='wire';$('v-me').hidden=v!=='me';$('v-zones').hidden=v!=='zones';const wasSiege=!$('v-siege').hidden;$('v-siege').hidden=v!=='siege';if(v==='siege')mountSiege();else if(wasSiege)uprightCheck(true);ZK.forEach(z=>{const el=$('v-'+z);el.hidden=z!==v;if(z===v&&!FR[z])mount(z,el)});
  nav();if(v==='hq'||v==='me'||v==='zones')render(true);if(v==='wire'){render(true);renderWire()}
- try{history.replaceState(null,'','#'+v)}catch(x){}
+ if(!IOSAPP)try{history.replaceState(null,'','#'+v)}catch(x){} // iPhones drop camera permission when a Home Screen app's address changes
  vpSoon(30);tourMaybe(v)
 }
 // Siege lives in siege.html, mounted like a zone (same-origin frame) but outside the zone list: it has no XP of its own.
@@ -3277,7 +3290,7 @@ function stPlanKind(T){const n=(T.items||[]).map(e=>e.n||'').join(' ');if(stGoal
 // today's planned Forge session, as long as no planned session has been logged since the snapshot was taken
 function stPlan(){let T=null;try{T=JSON.parse(localStorage.getItem('tb.today')||'null')}catch(e){}const t=today(),tb=get('tb.v2');
  if(!T||T.state!=='planned'||!T.fallback||!T.fallback.log||!T.date||T.date>t||!tb)return null;
- if((tb.logs||[]).some(l=>!l.sample&&l.pid!=='other'&&(+l.id>(+T.updated||0)||l.date===t)))return null;return T}
+ if((tb.logs||[]).some(l=>!l.sample&&l.pid!=='other'&&(+l.id>(+T.updated||0)||l.date===t&&!T.two)))return null;return T}
 function tbWrite(fn){const tb=get('tb.v2');if(!tb)return null;const r=fn(tb);put('tb.v2',tb);if(Object.keys(FR).includes('forge')){FR.forge=null;READY.forge=null;const el=$('v-forge');if(el)el.innerHTML=''}return r}
 const stMeta=a=>{const m={src:'strava',sid:a.id,at:new Date().toISOString()},d=Math.round((+a.moving_time||0)/60);if(d)m.dur=d;if(a.average_heartrate)m.hr=Math.round(a.average_heartrate);return m};
 const stAmt=a=>{const km=(+a.distance||0)/1000,mins=Math.round((+a.moving_time||0)/60);return km>=.1?String(Math.round(km*100)/100)+' km':mins?mins+' min':'done'};
@@ -3290,12 +3303,12 @@ function stLogPlan(a,T,ex){return tbWrite(tb=>{if((tb.logs||[]).some(l=>String(l
  if(T.fallback.clearSample){tb.logs=(tb.logs||[]).filter(l=>!l.sample);if(tb.bw)tb.bw=tb.bw.filter(b=>!b.sample)}
  const L={...JSON.parse(JSON.stringify(T.fallback.log)),id:Date.now(),date:today(),notes:'Synced from Strava · '+stLabel(a),...stMeta(a)};delete L.planned;delete L.quick;
  L.ex=ex||(L.ex||[]).map(x=>({n:x.n,sets:(x.sets||[]).map(z=>[z[0],/km|min|done/i.test(String(z[1]))||!(+z[1])?stAmt(a):z[1],1])}));
- tb.logs=[...(tb.logs||[]),L];tb.active=T.fallback.active;put('tb.today',{...T,date:today(),doneToday:true});return L})}
-function stReplaced(T,L){tbWrite(tb=>{tb.active=T.fallback.active;const x=(tb.logs||[]).find(l=>L&&l.id===L.id);if(x){x.replaced=stName(T.name);x.notes=(x.notes||'')+' · replaced '+stName(T.name)}});put('tb.today',{...T,date:today(),doneToday:true})}
+ tb.logs=[...(tb.logs||[]),L];tb.active=T.fallback.active;put('tb.today',afterOne(T));forgeAgain();return L})}
+function stReplaced(T,L){tbWrite(tb=>{const s=tb.active&&tb.active.sk;tb.active={...T.fallback.active,...(T.two&&T.day!=null?{sk:{d:today(),w:T.week,l:[...(s&&s.d===today()&&s.w===T.week?s.l:[]),T.day]}}:{})};const x=(tb.logs||[]).find(l=>L&&l.id===L.id);if(x){x.replaced=stName(T.name);x.notes=(x.notes||'')+' · replaced '+stName(T.name)}});put('tb.today',afterOne(T));forgeAgain()}
 // what an activity counts as. Logs it straight away where the answer is clear; asks only when it isn't
 function stDecide(a){const k=stKind(a.sport_type||a.type),tb=get('tb.v2')||{},t=today();if((tb.logs||[]).some(l=>String(l.sid)===String(a.id)))return null;
  const mine=(tb.logs||[]).filter(l=>!l.sample&&l.date===t&&!l.sid&&l.pid!=='other').pop();
- if(k==='gym'&&mine){tbWrite(tb=>{const L=tb.logs.find(l=>l.id===mine.id);if(L){L.sid=a.id;if(!L.dur)L.dur=Math.round((+a.moving_time||0)/60);if(a.average_heartrate)L.hr=Math.round(a.average_heartrate);L.notes=(L.notes?L.notes+' · ':'')+'Strava '+stLabel(a)}});return {v:'attached',name:stName(mine.name)}}
+ const T2=stPlan();if(k==='gym'&&mine&&!(T2&&T2.two&&stPlanKind(T2)==='gym')){tbWrite(tb=>{const L=tb.logs.find(l=>l.id===mine.id);if(L){L.sid=a.id;if(!L.dur)L.dur=Math.round((+a.moving_time||0)/60);if(a.average_heartrate)L.hr=Math.round(a.average_heartrate);L.notes=(L.notes?L.notes+' · ':'')+'Strava '+stLabel(a)}});return {v:'attached',name:stName(mine.name)}}
  const T=stPlan();if(!T)return {v:'extra',L:stLogExtra(a),k,rest:!trainDay(S.R.wk,t)};
  const pk=stPlanKind(T),pn=stName(T.name);
  if(k==='gym'&&pk==='gym')return {v:'gymlog',T,pn,k};
@@ -3451,8 +3464,9 @@ async function scStart(){scStop();SCS=await navigator.mediaDevices.getUserMedia(
 function crop34From(src,w,h,mir){const r=3/4;let sw=w,sh=h;if(w/h>r)sw=h*r;else sh=w/r;const sx=(w-sw)/2,sy=(h-sh)/2,W=Math.min(900,Math.round(sw)),H=Math.round(W/r),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');if(mir){x.translate(W,0);x.scale(-1,1)}x.drawImage(src,sx,sy,sw,sh,0,0,W,H);return cv.toDataURL('image/jpeg',.8)}
 async function crop34(file){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});return crop34From(im,im.naturalWidth,im.naturalHeight,false)}finally{URL.revokeObjectURL(url)}}
 function bodyShot(ghost){return new Promise(async res=>{
- const pick=async()=>{const x=await pickPhoto();try{res(x?await crop34(x):null)}catch(e){res(null)}};
+ const pick=async cap=>{const x=await pickPhoto(cap);try{res(x?await crop34(x):null)}catch(e){res(null)}};
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return pick();
+ if(IOS&&!ghost)return pick(SCF); // only the day-one outline needs the camera inside the page
  const g=$('stghost');g.hidden=!ghost;if(ghost){g.src=ghost;g.style.opacity=$('stgop').value/100}$('stgrow').hidden=!ghost;$('stguide').hidden=!!ghost;
  $('sthint').textContent=ghost?'Line yourself up with the faint outline: same spot, same distance, same light.':'Head to knees in the frame, good light, phone at chest height. Prop it up and use the timer.';
  $('sttimer').textContent=SCT?SCT+'s timer':'Timer off';$('stcount').hidden=true;$('stcam').hidden=false;let busy=0;
@@ -3540,8 +3554,8 @@ function rmPlan(){
  if(DEMO||!S||!S.R)return null;const t=today(),R=S.R,wk=get('hub.week.v1'),days={};
  for(let i=0;i<7;i++){const d=addD(t,i),di=(pd(d).getDay()+6)%7,w=wk&&Array.isArray(wk.days)?wk.days[di]:null;if(!on('forge',d))continue;
   let tr=w&&w.type&&w.type!=='rest'?(RMTYPE[w.type]||String(w.type).replace(/^./,c=>c.toUpperCase())):null;const at=w&&/^\d{1,2}:\d\d/.test(w.time||'')?w.time:'17:30';
-  if(i===0){const f=forgeDue(t);if(f&&f.name)tr=String(f.name).replace(/^\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*[·:\-–]?\s*/i,'')||tr}
-  if(tr)days[d]={tr:tr.slice(0,60),at,done:i===0?(R.logs.some(l=>l.date===t)||R.act.some(a=>a.date===t)):false}}
+  if(i===0){const f=forgeDue(t);if(f&&f.name)tr=String(f.name).replace(/^\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*(am|pm)?\s*[·:\-–]?\s*/i,'')||tr}
+  if(tr)days[d]={tr:tr.slice(0,60),at,done:i===0?(R.logs.some(l=>l.date===t)||R.act.some(a=>a.date===t))&&!trainLeft(R,t):false}}
  const fl=get('hub.foodlog.v1'),E=fl&&fl.days&&fl.days[t]&&Array.isArray(fl.days[t].entries)?fl.days[t].entries:[],m=[0,0,0,0];
  E.forEach(e=>{let i=Number.isInteger(e.ml)?e.ml:null;if(i==null){const h=new Date(e.t).getHours();i=h<11?0:h<15?1:h<18?2:3}if(i>=0&&i<4)m[i]++});
  const Q=quests(R,t,G.q,G),q={};['std','sn','track'].forEach(id=>{const x=Q.find(y=>y.id===id&&!y.setup);if(x)q[id]=x.ok?1:0});
