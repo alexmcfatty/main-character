@@ -839,6 +839,7 @@ footer{line-height:1.55}
 #fsheet{justify-content:center;align-items:flex-end;z-index:30}
 #fsheet .panel{height:auto;max-height:90%;width:min(480px,100%);border:1px solid var(--line2);border-bottom:0;border-radius:var(--r3) var(--r3) 0 0;background:var(--card);box-shadow:var(--e2);padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}
 #fsheet .btn{width:100%;min-height:48px}#fsheet p{margin:4px 0 8px;line-height:1.45}#fsheet h2{font-size:var(--fs-xl);margin:0}
+.sgh{font:600 var(--fs-s)/1.2 "Archivo",sans-serif;margin:16px 0 8px}.sgf{display:grid;gap:8px;position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom,0px));background:var(--card);padding:14px 0 calc(18px + env(safe-area-inset-bottom,0px));margin-bottom:calc(-18px - env(safe-area-inset-bottom,0px));margin-top:8px}.sgc{margin:4px 0 0}.sgc button i{font-style:normal;margin-left:8px;color:var(--soft)}
 .fsh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 @media(min-width:700px){#fsheet{align-items:center}#fsheet .panel{border-radius:var(--r3);border-bottom:1px solid var(--line2)}}
 @media(prefers-reduced-motion:no-preference){#fsheet:not([hidden]) .panel{animation:fsin .2s cubic-bezier(.2,.8,.2,1)}}@keyframes fsin{from{transform:translateY(24px);opacity:0}}
@@ -2332,22 +2333,48 @@ function actPage(){if(!ACTP){ACTP=(+G.actAt||0)||1;}const A=actItems(),R=fReqs()
  const N=A.filter(x=>x.at>ACTP),O=A.filter(x=>x.at<=ACTP),sec=(t,L)=>L.length?`<h3 class="sech2">${t}</h3><div role="list">${L.map(row).join('')}</div>`:'';
  return `<div class="card fp">${fBack}<h2 class="fpn">Activity</h2>${R.length?`<h3 class="sech2">Follow requests<span class="dot">${R.length}</span></h3><div role="list">${R.map(reqRow).join('')}</div>`:''}${sec('New',N)}${sec(N.length||R.length?'Earlier':'Recent',O)}${A.length||R.length?'':'<div class="fempty"><b>Nothing yet</b><p class="small muted">New followers, likes and comments show up here.</p><button type="button" class="btn s" data-fgo="">Find people</button></div>'}</div>`}
 // find people
-async function loadSug(){if(FSUG.load||(FSUG.at&&Date.now()-FSUG.at<3e5))return;FSUG.load=1;try{const M={};(await DB.fol.suggest()).forEach(x=>M[x.uid]=x);FSUG.m=M;const o=FSUG.l||[],had=new Set(o.map(x=>x.u));FSUG.l=[...o,...folSug().filter(x=>!had.has(x.u))].slice(0,10)}catch(e){}FSUG.at=Date.now();FSUG.load=0;if(WF==='people'&&!CHAT)renderWire()}
+async function loadSug(){if(FSUG.load||(FSUG.at&&Date.now()-FSUG.at<3e5))return;FSUG.load=1;try{const M={};(await Promise.race([DB.fol.suggest(),new Promise((_,no)=>setTimeout(no,5000))])).forEach(x=>M[x.uid]=x);FSUG.m=M;const o=FSUG.at?(FSUG.l||[]).slice(0,FSUG.n||10):[],had=new Set(o.map(x=>x.u));FSUG.l=[...o,...folSug().filter(x=>!had.has(x.u))]}catch(e){}FSUG.at=Date.now();FSUG.load=0;if(WF==='people'&&!CHAT)renderWire()}
 function folSug(){const mates=new Set(crewMates().map(p=>p.uid)),mg=new Set(myGroups().map(g=>g.k)),pf=G.pf||{};
  return Object.values(PLAYERS).filter(p=>p&&p.tag&&p.uid!==ME&&!p.hid&&!fOut(p.uid)&&!fBl(p.uid)).map(p=>{const s=FSUG.m[p.uid],by=fBy(p.uid),m=pf.open&&p.pf?matchOf(p):null,mok=m&&m.why.length;let sc=0,why='';
   if(mok){sc+=Math.min(6,m.s);why=m.why.slice(0,2).join(' · ')}if(mates.has(p.uid)){sc+=4;const g=Object.values(p.grps||{}).find(g=>g&&mg.has(g.k));why='In '+(g?g.n:'your group')+' with you'}
-  if(s){sc+=4+s.n;why=`Followed by ${fTag(s.via)}${s.n>1?` and ${s.n-1} other${s.n>2?'s':''}`:''}`}if(by){sc+=9;why='Follows you'}if(!sc&&p.pf&&quietDays(p)<=7){sc=.1;why='Active this week'}return{u:p.uid,sc,why}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc||seed(a.u+today())-seed(b.u+today())).slice(0,10)}
+  if(s){sc+=4+s.n;why=`Followed by ${fTag(s.via)}${s.n>1?` and ${s.n-1} other${s.n>2?'s':''}`:''}`}if(by){sc+=9;why='Follows you'}const q=quietDays(p);if(q<=7){sc+=.5;if(!why)why='Active this week'}else if(q>30)sc-=2;if(p.pf)sc+=.2;return{u:p.uid,sc,why}}).sort((a,b)=>b.sc-a.sc||seed(a.u+today())-seed(b.u+today()))}
+// Recommended: the player picks the criteria (kept in G.sugf). With none picked it's everyone, best matches first. Picked ones are hard limits;
+// when nobody fits them all we say so, then show who comes closest. Goals, state and age work both ways: you share yours to filter by theirs.
+const SGK=['g','st','ag','fz'],SGL={near:'Around my level',up:'Ahead of me'},SG1={ac:'Active this week',mu:'Followed by people I follow',gp:'In my groups',ev:'Same race or event'};
+const sgF=()=>{const f=G.sugf||{},o={...f};SGK.forEach(k=>o[k]=Array.isArray(f[k])?f[k]:[]);if(!(G.pf||{}).open)o.g=o.st=o.ag=[];if(!myEvent())o.ev=0;return o};
+// one line per criterion picked: [key, words for the chip, does this person fit, words for their row]
+function sgTests(p,f){const b=p.pf||{},T=[],any=(k,L,has,say)=>{if(!L.length)return;const hit=L.filter(has);T.push([k,L.length>2?`${say(L[0])} +${L.length-1}`:L.map(say).join(' or '),hit.length>0,hit.slice(0,2).map(say).join(' and ')])},id=x=>x,zn=z=>Z[z]?Z[z].n.replace('The ',''):z;
+ any('g',f.g,x=>(b.g||[]).includes(x),id);any('st',f.st,x=>b.st===x,id);any('ag',f.ag,x=>b.ag===x,x=>'Age '+x);any('fz',f.fz,x=>(p.fz||[]).includes(x),x=>zn(x)+' focus');
+ const d=(+p.lv||1)-(S?S.lv:1);if(SGL[f.lv])T.push(['lv',SGL[f.lv],f.lv==='near'?Math.abs(d)<=3:d>0,'Level '+(+p.lv||1)]);
+ if(f.ac)T.push(['ac',SG1.ac,quietDays(p)<=7,'Active this week']);if(f.mu){const s=FSUG.m[p.uid];T.push(['mu',SG1.mu,!!s,s?'Followed by '+fTag(s.via):''])}
+ if(f.gp)T.push(['gp',SG1.gp,Object.values(p.grps||{}).some(g=>g&&myGroups().some(m=>m.k===g.k)),'In your group']);
+ if(f.ev){const e=myEvent();T.push(['ev','Also doing '+EVENTS[e.ev],p.ev===e.ev,'Doing '+EVENTS[e.ev]])}return T}
+function sgPick(){const f=sgF(),n=sgTests({},f).length,L=sugList();if(!n)return{n,all:L,near:[]};const R=L.map(x=>{const T=sgTests(PLAYERS[x.u],f),h=T.filter(t=>t[2]);return{...x,h:h.length,why:h.map(t=>t[3]).filter(Boolean).slice(0,3).join(' · ')||x.why}});
+ return{n,all:R.filter(x=>x.h===n),near:R.filter(x=>x.h&&x.h<n).sort((a,b)=>b.h-a.h)}}
+function recHTML(){if(!FSUG.at)return '<div class="sech"><h3>Recommended</h3></div><p class="small muted">Finding people…</p>';const {n,all,near}=sgPick(),T=sgTests({},sgF()),N=FSUG.n||10,row=x=>frow(x.u,x.why),box=L=>`<div class="fbox" role="list">${L.map(row).join('')}</div>`;
+ return `<div class="sech"><h3>Recommended</h3><button type="button" class="linkb" data-sgo="1">${n?'Edit criteria':'Choose criteria'}</button></div>
+ ${n?`<div class="chips2 sgc" role="group" aria-label="Criteria you picked">${T.map(t=>`<button type="button" data-sgx="${t[0]}" aria-label="Remove ${esc(t[1])}">${esc(t[1])}<i aria-hidden="true">×</i></button>`).join('')}</div>`:`<p class="small muted" style="margin:0">${all.length?'Everyone here, best matches first.':''}</p>`}
+ ${all.length?box(all.slice(0,N))+(all.length>N?`<button type="button" class="linkb" data-sgmore="1">Show more (${all.length-N} left)</button>`:''):n?`<div class="fempty"><b>No one fits ${n>2?`all ${n} yet`:n>1?'both yet':'that yet'}</b><p class="small muted">Take one off, or check back as more people join.</p></div>`:`<div class="fempty"><b>${Object.keys(PLAYERS).length>1?'You\'ve seen everyone':'You\'re early'}</b><p class="small muted">New people show up here as they join.</p></div>`}
+ ${!all.length&&near.length?`<h3 class="sech2">Closest</h3>${box(near.slice(0,10).map(x=>({...x,why:`${x.h} of ${n}: ${x.why}`})))}`:''}`}
+const sgBtn=()=>{const {n,all,near}=sgPick();return n?(all.length?`Show ${all.length} ${all.length===1?'person':'people'}`:near.length?'No exact fit. Show closest':'No one fits yet'):'Show everyone'};
+function sgSheet(){const f=sgF(),pf=G.pf||{},grp=(t,k,L,say)=>`<h3 class="sgh">${t}</h3><div class="chips2" role="group" aria-label="${t}">${L.map(x=>`<button type="button" data-sg="${k}" data-v="${esc(x)}" aria-pressed="${Array.isArray(f[k])?f[k].includes(x):f[k]===x}">${esc(say?say(x):x)}</button>`).join('')}</div>`,one=['ac','mu',...(myGroups().length?['gp']:[]),...(myEvent()?['ev']:[])];
+ fsheet(`<h2 id="fsh">Who do you want to meet?</h2><p class="small muted">Pick as many as you like. Pick none to see everyone.</p>
+ ${pf.open?grp('Working on','g',GOALS)+grp('Where','st',STATES)+grp('Age','ag',AGES):`<button type="button" class="prow" data-sgpf="1"><span class="pm"><b>Goals, state and age</b><span class="small">Add yours to filter by theirs</span></span><span class="chev" aria-hidden="true">›</span></button>`}
+ ${grp('Focused on','fz',ZON(),z=>Z[z].n.replace('The ',''))}${grp('Level','lv',Object.keys(SGL),x=>SGL[x])}
+ <h3 class="sgh">More</h3><div class="chips2" role="group" aria-label="More">${one.map(k=>`<button type="button" data-sg="${k}" aria-pressed="${!!f[k]}">${SG1[k]}</button>`).join('')}</div>
+ <div class="sgf"><button type="button" class="btn" id="sgdo" data-sgd="1">${sgBtn()}</button><button type="button" class="btn g" data-sgclr="1">Clear all</button></div>`)}
+function sgSet(k,v){const f=G.sugf={...(G.sugf||{})};if(SGK.includes(k)){const L=Array.isArray(f[k])?f[k]:[];f[k]=v==null?[]:L.includes(v)?L.filter(x=>x!==v):[...L,v]}else if(k==='lv')f.lv=v==null||f.lv===v?'':v;else f[k]=v==='0'||f[k]?0:1;FSUG.n=10;saveG()}
 // the list holds still while you're on the page, so a second tap never lands on whoever moved up
 function sugList(){if(!FSUG.l||(!FSUG.l.length&&FSUG.at))FSUG.l=folSug();return FSUG.l.filter(x=>PLAYERS[x.u]&&!fBl(x.u))}
 function srchRows(){const q=lc(FQ).replace(/^@/,'');if(!q)return '';const L=Object.values(PLAYERS).filter(p=>p&&p.tag&&!fBl(p.uid)&&lc(p.tag).includes(q)).sort((a,b)=>(lc(b.tag)===q)-(lc(a.tag)===q)||lc(b.tag).startsWith(q)-lc(a.tag).startsWith(q)||(+b.xp||0)-(+a.xp||0));
  return L.length?`<div role="list">${L.slice(0,30).map(p=>frow(p.uid)).join('')}</div>${L.length>30?'<p class="small muted">Keep typing to narrow it down.</p>':''}`:`<div class="fempty"><b>No one called “${esc(FQ.trim())}”</b><p class="small muted">Check the spelling, or send them your link.</p><button type="button" class="btn s" data-fshare="1">Share my profile</button></div>`}
 const tagCard=()=>`<div class="card" style="margin-bottom:12px"><h3 style="font-size:18px">Pick a callsign</h3><p class="small muted" style="margin:4px 0 10px">It's the name people see when you follow them. Then you can follow and be followed.</p><div class="join"><input id="ftag" maxlength="20" autocomplete="off" placeholder="Callsign, e.g. Nightshift" aria-label="Callsign"><button type="button" class="btn" data-ftag="1">Save</button></div></div>`;
 function folHome(prof,ci,msgs){const pf=G.pf||{};if(PFE&&G.tag)return `<div class="fp"><button type="button" class="linkb back" data-fpfx="1">‹ Back</button>${prof}<p style="margin:12px 0 0"><button type="button" class="linkb" data-fset="tagset">Change callsign</button></p></div>`;
- setTimeout(loadSug,0);const R=fReqs(),SG=G.tag?sugList():[];
+ setTimeout(loadSug,0);const R=fReqs(),SG=!!G.tag;
  return `${G.tag?`<div class="fme">${pfl(ME,`${avr(G.tag,S?S.lv:1,'','',ME)}<span class="pm"><b>${esc(G.tag)}${fPriv(ME)?fLock:''}</b><span class="small">${fnum(fIds('in').length)} follower${fIds('in').length===1?'':'s'} · ${fnum(fIds('out').length)} following</span></span>`,'gr')}${actBtn()}</div>`:tagCard()}
  <input id="fq" class="fsrch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="20" placeholder="Search callsigns" aria-label="Search for people by callsign" value="${esc(FQ)}"><div id="fsr" aria-live="polite">${srchRows()}</div>
  <div id="fhome"${FQ.trim()?' hidden':''}>${R.length?`<button type="button" class="prow" data-fgo="#act">${avr(fTag(R[0]),(PLAYERS[R[0]]||{}).lv,'','',R[0])}<span class="pm"><b>Follow requests</b><span class="small">${esc(fTag(R[0]))}${R.length>1?` and ${R.length-1} other${R.length>2?'s':''}`:''}</span></span><span class="dot">${R.length}</span><span class="chev" aria-hidden="true">›</span></button>`:''}
- ${G.tag?msgs:''}${SG.length?`<div class="sech"><h3>Suggested for you${ib('fsug','How suggestions work')}</h3></div>${ibp('fsug','<p>People followed by people you follow, in your groups, or working on the same goals. Then active people who\'ve set up a profile.</p>')}<div class="fbox" role="list">${SG.map(x=>frow(x.u,x.why)).join('')}</div>`:''}${G.tag?ci:''}
+ ${G.tag?msgs:''}${SG?recHTML():''}${G.tag?ci:''}
  ${G.tag&&!pf.open?'<button type="button" class="prow" data-pfe="1"><span class="pm"><b>Get better matches</b><span class="small">Add your goals and a line about you</span></span><span class="chev" aria-hidden="true">›</span></button>':''}
  ${G.tag?`<div class="card finv"><b>Bring your mates</b><p class="small muted">Send your profile link. It opens your profile, and they can follow you once they've signed up.</p><button type="button" class="btn" data-fshare="1">Share my profile</button></div>`:''}</div>`}
 function folRoute(){if(CHAT.startsWith('#p:'))return (G.tag?'':tagCard())+profPage(CHAT.slice(3));if(CHAT.startsWith('#f:')){const i=CHAT.lastIndexOf(':');return listPage(CHAT.slice(3,i),CHAT.slice(i+1)==='following'?'following':'followers')}if(CHAT==='#act')return actPage();
@@ -2391,6 +2418,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
  if(d.fdel){rmFol(d.fdel);return}
  if(d.frm){fsheet(`${fsHead(d.frm)}<p class="small muted">Remove ${esc(fTag(d.frm))} as a follower? They won't be told.${fFr(d.frm)?' Messages between you will close.':''}</p><button class="btn dg" data-fs="rm" data-u="${esc(d.frm)}">Remove</button><button class="btn g" data-fs="x">Cancel</button>`);return}
  if(d.fshare){shareProf(ME);return}
+ if(d.sgo){sgSheet();return}
+ if(d.sg){sgSet(d.sg,d.v);const f=sgF(),on=Array.isArray(f[d.sg])?f[d.sg].includes(d.v):d.v?f[d.sg]===d.v:!!f[d.sg];if(d.sg==='lv')b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));else b.setAttribute('aria-pressed',on);$('sgdo').textContent=sgBtn();return}
+ if(d.sgx){sgSet(d.sgx,SGK.includes(d.sgx)||d.sgx==='lv'?null:'0');renderWire();return}
+ if(d.sgclr){G.sugf={};FSUG.n=10;saveG();sgSheet();renderWire();return}
+ if(d.sgd){fsClose();renderWire();return}
+ if(d.sgpf){fsClose();PFE=1;renderWire();return}
+ if(d.sgmore){FSUG.n=(FSUG.n||10)+20;renderWire();return}
  if(d.fretry){loadProf(d.fretry,1);renderWire();return}
  if(d.frl){FLS={};renderWire();return}
  if(d.fedit){fgo('');PFE=1;renderWire();return}
