@@ -545,7 +545,7 @@ function restScreen(t){const p=prog(),a=S.active,u=upNext(t),ds=t.ds,nm=u.next>=
  const row=(i,lab)=>`<button class="nx" data-act="day" data-day="${i}"><span><small>${esc(lab)}</small>${esc(sName(ds[i][0]))}</span><b>Do it today</b></button>`;
  $('v-today').innerHTML=`${dayNav()}${spaceCard(p)}<section class="restd"><div class="rmid"><div class="kick">Week ${t.early?a.week-1:a.week} of ${p.weeks}</div>
  <h2>${done?'Done for today':'Rest day'}</h2><p>${done?(t.did.length?t.did.map(l=>esc(sName(l.name))).join(' and ')+' logged. Eat, sleep, go again.':'Nothing left on the plan today.'):'Nothing on the plan today. Recovery is where the work pays off.'}</p>
- ${t.mode==='rest'?'<ul class="rl"><li>Sleep 8 hours</li><li>Hit your protein</li><li>An easy walk or stretch if you\'re stiff</li></ul>':''}</div>
+ ${t.mode==='rest'?'<ul class="rl"><li>Sleep 8 hours</li><li>Hit your protein</li><li>An easy walk or stretch if you\'re stiff</li></ul>'+(window.parent!==window?'<button class="btn" data-act="showrest" style="margin-top:14px">Show your rest day for XP</button>':''):''}</div>
  <div class="rbot">${u.missed.map(i=>row(i,'Missed '+WDN[WDI(ds[i][0])])).join('')}${nm?(u.next>=0?row(u.next,u.when?'Next up · '+u.when:'Next up'):`<div class="nx"><span><small>Next up · ${esc(u.when)}</small>${esc(sName(nm))}</span></div>`):''}
  ${moreRow()}</div></section>`}
 // ---------- day by day: arrows to look back at what you did and ahead at what's coming ----------
@@ -1594,6 +1594,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case 'day':TDV=null;S.active.day=+t.dataset.day;S.active.go=logDay();OPEN={};try{dclose()}catch(e){}save();show('today');scrollTo(0,0);break;
  case 'dayin':S.active.day=+t.dataset.day;OPEN={};save();today();break;
  case 'pickday':pickDay();break;
+ case 'showrest':try{window.parent.postMessage({mc:'rest'},location.origin)}catch(x){}break;
  case 'backtoday':delete S.active.go;OPEN={};save();today();scrollTo(0,0);break;
  case 'cu-later':S.catchDone=(catchUp()||{}).date;CUNO=false;save();today();break;
  case 'finish':finish(t);break;

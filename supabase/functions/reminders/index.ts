@@ -57,6 +57,8 @@ function nudges(r: Row, d: string, dow: string): Nudge[] {
     L.push({ k: 'lunch', from: 13 * 60 + 30, to: 16 * 60, ok: !meals[1], title: 'Lunch logged?', body: 'Get it in the Lab while you remember what it was.', url: './#lab' });
     L.push({ k: 'dinner', from: 19 * 60 + 45, to: QUIET_FROM, ok: !meals[3], title: 'Log dinner', body: 'Close out the day\'s food. Protein target is waiting.', url: './#lab' });
   }
+  if (on('snap') && today && Number(T.ph) > 0)
+    L.push({ k: 'snap', from: 18 * 60 + 30, to: QUIET_FROM, ok: true, title: 'Your XP needs a photo', body: Number(T.ph) > 1 ? `${Number(T.ph)} things today still need a photo to count.` : 'One photo and it counts. Takes ten seconds.', url: './#hq' });
   if (on('dojo') && z('dojo') && today && q.std === 0)
     L.push({ k: 'dojo', from: 20 * 60, to: QUIET_FROM, ok: true, title: 'Standards check', body: 'Tick off what you kept today in the Dojo.', url: './#dojo' });
   if (on('vault') && z('vault') && today && q.track === 0)

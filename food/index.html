@@ -323,7 +323,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:34px;background-ima
 .tag{border:0;background:var(--tint);padding:1px 7px}
 .toast{border-radius:14px;padding:10px 10px 10px 16px;box-shadow:var(--sh2);font-weight:500}
 .toast button{border:0;background:color-mix(in srgb,var(--bg) 18%,transparent);border-radius:9px;color:inherit}
-#ents .mcf{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 2px}#ents .btn.sm{min-height:44px;padding:6px 14px;font-size:14px}.snapb .cam{width:18px;height:18px;margin-right:6px;vertical-align:-3px}
+#ents .mcf{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 14px}#ents .btn.sm{min-height:44px;padding:6px 14px;font-size:14px}.snapb .cam{width:18px;height:18px;margin:0 6px 0 0;vertical-align:-3px;background:none;border-radius:0;overflow:visible}
 .snapok{font-size:12px;color:var(--gold);margin-left:8px;white-space:nowrap}.mgd{font-size:14px;margin:8px 0 0;color:var(--soft)}.mgd .lnk{margin-left:8px}
 .msel{flex:none;width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer}.msel span{width:22px;height:22px;border:2px solid var(--soft);border-radius:6px;display:block}
 .msel[aria-pressed=true] span{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 3px var(--bg)}
@@ -2774,16 +2774,23 @@ function editLoggedMeal(t){
 const inHub=()=>{try{return window.parent!==window}catch(e){return false}};
 /* the hub keeps photo proof in hub.game.v1: pl[day]['q:protein'|'q:fuel'] */
 function foodPic(){try{const g=JSON.parse(localStorage.getItem('hub.game.v1')||'{}'),L=isObj(g.pl)&&isObj(g.pl[todayK()])?g.pl[todayK()]:{};return!!(L['q:protein']||L['q:fuel'])}catch(e){return false}}
+/* which of today's meals have a photo. mp[day][meal] = post id, set by the hub. A food photo posted without a meal (from Today or Social)
+   goes to the last meal logged before it was taken; if nothing was, no meal claims it */
+function mealPics(){const o={};try{const g=JSON.parse(localStorage.getItem('hub.game.v1')||'{}'),k=todayK(),M=isObj(g.mp)&&isObj(g.mp[k])?g.mp[k]:{},L=isObj(g.pl)&&isObj(g.pl[k])?g.pl[k]:{},known=Object.values(M),E=((LOG.days[k]||{}).entries||[]);
+ for(const i in M)if(M[i])o[i]=1;
+ for(const q of ['q:protein','q:fuel']){const id=L[q];if(!id||known.includes(id))continue;const at=parseInt(id,36),e=E.filter(x=>x.t<=at).sort((a,b)=>b.t-a.t)[0];if(e)o[e.ml??mlOf(new Date(e.t).getHours()*60)]=1}}catch(e){}return o}
+const MEALXP=()=>todayK()>='2026-12-25'?25:0;
+const picKey=()=>(foodPic()?1:0)+Object.keys(mealPics()).join('');
 /* ask once logging is finished: when the logger closes, after Log meal, or straight away for one-step logs (Ate it, quick add) */
 let SNAPP=[];
 function snapPend(ml){SNAPP=[...SNAPP.filter(x=>x!==ml),ml];if($('logger').hidden)setTimeout(snapFlush,0)}
 function snapFlush(){if(!SNAPP.length)return;const ml=SNAPP[SNAPP.length-1];SNAPP=[];snapAsk(ml)}
-function snapAsk(ml,force){try{if(!inHub()||foodPic())return;const k='lab.snapask',d=todayK();let o=JSON.parse(localStorage.getItem(k)||'{}');if(!isObj(o)||o.d!==d||!isObj(o.n))o={d,n:{}};
+function snapAsk(ml,force){try{if(!inHub()||(MEALXP()?mealPics()[ml]:foodPic()))return;const k='lab.snapask',d=todayK();let o=JSON.parse(localStorage.getItem(k)||'{}');if(!isObj(o)||o.d!==d||!isObj(o.n))o={d,n:{}};
  const c=+o.n[ml]||0;if(c>=3&&!force)return;o.n[ml]=c+1;localStorage.setItem(k,JSON.stringify(o));/* Later only snoozes: the next food logged to this meal asks again */
- setTimeout(()=>{if(foodPic())return;let b=$('snapAsk');if(!b){b=document.createElement('div');b.id='snapAsk';document.body.appendChild(b)}
- b.innerHTML=`<span>${esc(ML[ml]==='Snacks'?'Snack':ML[ml])} logged. Snap your plate to earn the food XP.</span><button type="button" class="btn" data-snapgo>Snap it</button><button type="button" class="lnk" data-snapno>Later</button>`;b.hidden=false},700)}catch(e){}}
-document.addEventListener('click',e=>{const b=$('snapAsk');if(e.target.closest('[data-snapgo],[data-snapslot]')){if(b)b.hidden=true;try{window.parent.postMessage({mc:'snapfood'},location.origin)}catch(x){}}else if(b&&e.target.closest('[data-snapno]'))b.hidden=true});
-let PICLAST=null;const picCheck=()=>{const p=foodPic();if(p===PICLAST)return;PICLAST=p;if(p){const b=$('snapAsk');if(b)b.hidden=true}renderTrack()};
+ setTimeout(()=>{if(MEALXP()?mealPics()[ml]:foodPic())return;let b=$('snapAsk');if(!b){b=document.createElement('div');b.id='snapAsk';document.body.appendChild(b)}
+ b.innerHTML=`<span>${esc(ML[ml]==='Snacks'?'Snack':ML[ml])} logged. Snap your plate ${MEALXP()?'for +25 XP':'to earn the food XP'}.</span><button type="button" class="btn" data-snapgo="${ml}">Snap it</button><button type="button" class="lnk" data-snapno>Later</button>`;b.dataset.ml=ml;b.hidden=false},700)}catch(e){}}
+document.addEventListener('click',e=>{const b=$('snapAsk');const go=e.target.closest('[data-snapgo],[data-snapslot]');if(go){if(b)b.hidden=true;try{window.parent.postMessage({mc:'snapfood',ml:+(go.dataset.snapslot??go.dataset.snapgo)},location.origin)}catch(x){}}else if(b&&e.target.closest('[data-snapno]'))b.hidden=true});
+let PICLAST=null;const picCheck=()=>{const p=picKey();if(p===PICLAST)return;PICLAST=p;const b=$('snapAsk');if(b&&(MEALXP()?mealPics()[b.dataset.ml]:foodPic()))b.hidden=true;renderTrack()};
 addEventListener('storage',e=>{if(e.key==='hub.game.v1')picCheck()});addEventListener('focus',picCheck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)picCheck()});
 /* ---------- make it a meal: separate foods in a slot become one meal entry, same totals, same time ---------- */
 let MSEL=new Set(),MERGED=null;
@@ -3102,10 +3109,10 @@ function renderTrack(){
     <div class="hm">${row('Protein',D.p,dt.p,'var(--p)')}${row('Carbs',D.c,dt.c,'var(--c)')}${row('Fat',D.f,dt.f,'var(--f)')}</div></div>
     <div class="hfoot"><span><b>${fmt(D.kcal)}</b> eaten of <b>${fmt(dt.kcal)}</b> kcal</span><span>${DAYS[dowOf(k)]} · ${esc(TYPED[dt.w.type]||'training day')}</span></div>`;
   const groups=[[],[],[],[]];for(const e of D.entries)groups[e.ml??mlOf(new Date(e.t).getHours()*60)].push(e);
-  const hub=inHub()&&k===todayK(),pic=hub&&foodPic();if(hub)PICLAST=pic;
+  const hub=inHub()&&k===todayK(),pics=hub?mealPics():{};if(hub)PICLAST=picKey();
   $('ents').innerHTML=groups.map((g,i)=>{const kc=g.reduce((s,e)=>s+e.kcal,0),pr=g.reduce((s,e)=>s+e.p,0),mg=g.filter(mergeable).length,mm=MERGED&&MERGED.k===k&&g.some(e=>e.t===MERGED.t);
-    const foot=[!EDM&&mg>=2?`<button type="button" class="btn ghost sm" data-mkmeal="${i}">Make it a meal</button>`:'',hub&&!pic&&g.length?`<button type="button" class="btn ghost sm snapb" data-snapslot="${i}">${CAMI} Snap this meal</button>`:''].filter(Boolean).join('');
-    return`<section class="mcard${g.length?'':' empty'}" aria-label="${ML[i]}"><div class="mch"><h3>${ML[i]}</h3>${g.length?`<span class="tot"><b>${fmt(kc)}</b> kcal · ${Math.round(pr)} g P</span>`:''}${hub&&pic&&g.length?'<span class="snapok" title="Food photo in today">✓ Photo</span>':''}<button type="button" class="add" data-addml="${i}" aria-label="Log food to ${ML[i].toLowerCase()}">${PLUS}</button></div>${g.length?`<ul class="erows">${g.map(entRow).join('')}</ul>`:''}${mm?`<div class="mgd"><p>Now one meal.${MERGED.saved?'':' <button type="button" class="lnk" data-msave>Save to my meals</button>'} <button type="button" class="lnk" data-mundo>Undo</button></p>${MERGED.named?'':`<div class="mgn"><label for="mgN">${MERGED.orig.length>=3?'Name this meal?':'Name it (optional)'}</label><div class="row2"><input id="mgN" type="text" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" data-1p-ignore data-lpignore="true" enterkeyhint="done" placeholder="${esc((entryAt(MERGED.k,MERGED.t)||{}).name||'')}"><button type="button" class="btn sm" data-mname>Save name</button></div></div>`}</div>`:''}${foot?`<div class="mcf">${foot}</div>`:''}</section>`}).join('')
+    const foot=[!EDM&&mg>=2?`<button type="button" class="btn ghost sm" data-mkmeal="${i}">Make it a meal</button>`:'',hub&&!pics[i]&&g.length?`<button type="button" class="btn ghost sm snapb" data-snapslot="${i}">${CAMI} Snap this meal${MEALXP()?' · +25 XP':''}</button>`:''].filter(Boolean).join('');
+    return`<section class="mcard${g.length?'':' empty'}" aria-label="${ML[i]}"><div class="mch"><h3>${ML[i]}</h3>${g.length?`<span class="tot"><b>${fmt(kc)}</b> kcal · ${Math.round(pr)} g P</span>`:''}${pics[i]&&g.length?'<span class="snapok" title="This meal has a photo">✓ Photo</span>':''}<button type="button" class="add" data-addml="${i}" aria-label="Log food to ${ML[i].toLowerCase()}">${PLUS}</button></div>${g.length?`<ul class="erows">${g.map(entRow).join('')}</ul>`:''}${mm?`<div class="mgd"><p>Now one meal.${MERGED.saved?'':' <button type="button" class="lnk" data-msave>Save to my meals</button>'} <button type="button" class="lnk" data-mundo>Undo</button></p>${MERGED.named?'':`<div class="mgn"><label for="mgN">${MERGED.orig.length>=3?'Name this meal?':'Name it (optional)'}</label><div class="row2"><input id="mgN" type="text" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" data-1p-ignore data-lpignore="true" enterkeyhint="done" placeholder="${esc((entryAt(MERGED.k,MERGED.t)||{}).name||'')}"><button type="button" class="btn sm" data-mname>Save name</button></div></div>`}</div>`:''}${foot?`<div class="mcf">${foot}</div>`:''}</section>`}).join('')
     +(EDM&&MSEL.size?`<div class="mselbar"><span>${MSEL.size} selected</span><button type="button" class="btn sm" data-mergesel${MSEL.size<2?' disabled':''}>Merge into one meal</button></div>`:'')
     +(D.entries.length?`<p class="swhint">${EDM?'Tap − to delete. Tick two or more foods to merge them into one meal.':'Tap a food to change or delete it. Swipe left, or press and hold, to delete.'}</p>`:'');
   $('ents').classList.toggle('editing',EDM&&!!D.entries.length);
