@@ -320,11 +320,11 @@ html.mgon,html.mgon body{overflow:hidden}
 <div class="ch"><h2>Reflect</h2><span class="small muted">Saved as you type</span></div>
 <h3>Three things I'm grateful for</h3>
 <div class="gr"><label class="gi"><span aria-hidden="true">1</span><input id="g0" maxlength="80" placeholder="Something that went right" aria-label="Gratitude 1"></label><label class="gi"><span aria-hidden="true">2</span><input id="g1" maxlength="80" placeholder="Someone you're glad of" aria-label="Gratitude 2"></label><label class="gi"><span aria-hidden="true">3</span><input id="g2" maxlength="80" placeholder="A small win" aria-label="Gratitude 3"></label></div>
-<h3 style="margin-top:6px">Today's journal</h3>
+<h3 style="margin-top:6px">Today's journal <span class="small muted" style="font-weight:400">optional</span></h3>
 <div class="jt"><button class="btn g" type="button" id="pastephoto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Paste from a journal photo</button><button class="ib" type="button" id="pastehow" aria-label="How it works" aria-controls="pastehelp">i</button></div>
 <p class="help" id="pastehelp" hidden><b>Fastest on iPhone:</b> open the Camera and point it at your page. Tap the <b>text icon</b> (bottom right, a small box with lines) → <b>Select All</b> → <b>Copy</b>. Come back here and tap <b>Paste from a journal photo</b>. Already took a photo? Open it in Photos and do the same.<br><b>Android:</b> open the Camera or Google Lens → <b>Text</b> → <b>Select all</b> → <b>Copy</b>, then tap Paste from a journal photo.<br>Your phone reads the handwriting itself; nothing is uploaded. Typing works too. Pasting straight into the box is off, so your journal stays in your own words.</p>
 <textarea id="jr" maxlength="6000" placeholder="What did today teach you? What are you carrying into tomorrow?"></textarea>
-<p class="small muted" id="rfmsg">Three different gratitudes (not the same as yesterday's) and a journal entry of 20+ words count as Reflect.</p>
+<p class="small muted" id="rfmsg">Three different gratitudes (not the same as yesterday's) tick Reflect. The journal is optional.</p>
 </div>
 </div>
 </div>
@@ -355,8 +355,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const td=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dow=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c).getDay()};
 // Two starter sets: belief is welcome, never required. Both pay the same XP (the hub scores the share of your own list done).
-const MIND=[['Stillness','10 minutes, no phone, no noise'],['Read','20 pages of a book that makes you think'],['Reflect','Three gratitudes and one line, written below'],['Learn something','20 minutes of a course, lecture or skill'],['Phone-free first hour','No scrolling until you are up and going']];
-const DEF=[['Pray','Start or end the day talking to God'],['Read scripture or wisdom','A chapter, a psalm or a few pages'],['Stillness','10 minutes, no phone, no noise'],['Reflect','Three gratitudes and one line, written below'],['Learn something','20 minutes of a book, course or lecture']];
+const MIND=[['Stillness','10 minutes, no phone, no noise'],['Read','20 pages of a book that makes you think'],['Reflect','Three things you\'re grateful for, written below'],['Learn something','20 minutes of a course, lecture or skill'],['Phone-free first hour','No scrolling until you are up and going']];
+const DEF=[['Pray','Start or end the day talking to God'],['Read scripture or wisdom','A chapter, a psalm or a few pages'],['Stillness','10 minutes, no phone, no noise'],['Reflect','Three things you\'re grateful for, written below'],['Learn something','20 minutes of a book, course or lecture']];
 // sn.v1: { sample?, p:[{id,n,s,w?,auto?}], done:{date:[ids]}, g:{date:[3]}, j:{date:text}, mind? } · w = weekdays it applies to, 0 = Sunday
 // mind = { d:{date:{type,score,best,lvl,r}}, lv:{type:1-10}, bonus:{date:'pb'|'streak'|'trio', joined by +}, c:{date:[puzzle,slips,secs]}, cr, w:{date:[guesses,hard]}, wh? } · see plans/mind-challenge-siege.md
 let S;try{S=JSON.parse(localStorage.getItem('sn.v1'))}catch(e){}
@@ -372,12 +372,14 @@ const clearSample=()=>{if(S.sample){delete S.sample;S.done={};S.g={};S.j={}}};
 const due=d=>S.p.filter(p=>!Array.isArray(p.w)||!p.w.length||p.w.includes(dow(d)));
 const isOn=(id,d)=>(S.done[d]||[]).includes(id);
 const streak=id=>{let n=0,i=isOn(id,td())?0:1,guard=0;while(guard++<400){const d=td(i),p=S.p.find(x=>x.id===id);if(p&&Array.isArray(p.w)&&p.w.length&&!p.w.includes(dow(d))){i++;continue}if(!isOn(id,d))break;n++;i++}return n};
-// which practices the Reflect box ticks, whatever they're called: 'both' = gratitudes and journal, 'g' = gratitudes only, 'j' = journal only
-const rKind=p=>{const n=String(p&&p.n||''),g=/gratitud|grateful|thankful/i.test(n),j=/journal|diary/i.test(n);return /^reflect/i.test(n)||g&&j?'both':g?'g':j?'j':''};
+// which practices the Reflect box ticks, whatever they're called: 'g' = three gratitudes (Reflect: journaling is recommended, never forced),
+// 'j' = journal only, 'both' = a practice whose own name asks for gratitudes and a journal
+const rKind=p=>{const n=String(p&&p.n||''),g=/gratitud|grateful|thankful/i.test(n),j=/journal|diary/i.test(n);return g&&j?'both':j&&!/^reflect/i.test(n)?'j':g||/^reflect/i.test(n)?'g':''};
 const reflectId=()=>(S.p.find(p=>rKind(p))||{}).id;
-// Reflect counts when: three gratitudes, all different, none the same as yesterday's, and a journal entry of 20+ words
+// g: three gratitudes, all different, none the same as the day before's. j: a journal entry of 20+ words
 const gNorm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-function reflectState(d){const g=(S.g[d]||[]).map(gNorm),y=new Set(((S.g||{})[td(1)]||[]).map(gNorm).filter(Boolean)),filled=g.filter(Boolean);
+const dayBefore=d=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()-1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+function reflectState(d){const g=(S.g[d]||[]).map(gNorm),y=new Set(((S.g||{})[dayBefore(d)]||[]).map(gNorm).filter(Boolean)),filled=g.filter(Boolean);
  const dup=filled.length!==new Set(filled).size,rep=filled.filter(x=>y.has(x)),jw=String(S.j[d]||'').trim().split(/\s+/).filter(w=>/[a-z0-9]/i.test(w)).length;
  return {filled:filled.length,dup,rep,jw,g:filled.length===3&&!dup&&!rep.length,j:jw>=20,ok:filled.length===3&&!dup&&!rep.length&&jw>=20}}
 const rOK=(p,st)=>{const k=rKind(p);return k==='g'?st.g:k==='j'?st.j:st.ok};
@@ -388,7 +390,7 @@ function jrecShow(){const el=$('jrec');if(!el)return;const has=(S.p||[]).some(p=
 function ssmShow(){const el=document.getElementById('ssm');if(!el)return;const n=(S.p||[]).length,days=Object.keys(S.done||{}).filter(k=>(S.done[k]||[]).length).length;el.hidden=!!(S.sample||S.noSS||n<=4||days>=21);if(!el.hidden)document.getElementById('ssmt').textContent='You have '+n+' practices. Going all out in week one is how most people burn out by week three. Lock in 2 or 3 until they run on autopilot (about three weeks), then add more. Your call.'}
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='ssmok'){fresh();S.noSS=1;save();ssmShow()}});
 // ---------- proof: XP only for what you can show ----------
-// pv[date] = practice ids proven that day. Reflect: three gratitudes and a line. Reading: a logged reading with a real summary.
+// pv[date] = practice ids proven that day. Reflect: three gratitudes. Reading: a logged reading with a real summary.
 // The Mind challenge: a scored game. Anything else: ticked plus a short written note (nt[date][id], 3+ words).
 // Ticks alone still keep the streak. Nothing written here is ever shown to anyone else; only the counts are.
 const words=t=>String(t||'').trim().split(/\s+/).filter(w=>/[a-z0-9]/i.test(w)).length;
@@ -459,8 +461,13 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.classList||!t.clas
 // ---------- journal and gratitudes: written by you ----------
 // Typing, or "Paste from a journal photo" (your own handwriting, read by your phone). Pasting other text straight in is off.
 ['paste','drop'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&(t.id==='jr'||/^g[012]$/.test(t.id||''))){e.preventDefault();const m=$('rfmsg');if(m){m.textContent=t.id==='jr'?'Type it, or use "Paste from a journal photo" for your handwriting.':'Type your gratitudes in your own words.';m.className='small rdbad'};if(t.id==='jr')$('pastehelp').hidden=false}},true));
-function rfMsg(){const m=$('rfmsg');if(!m||!reflectId())return;const st=reflectState(td()),mine=S.p.filter(p=>rKind(p)),dn=mine.filter(p=>rOK(p,st));if(dn.length===mine.length){m.className='small rdokc';m.textContent='✓ '+dn.map(p=>p.n).join(', ')+' done for today.';return}m.className='small '+(st.ok?'rdokc':(st.dup||st.rep.length)?'rdbad':'muted');
- m.textContent=st.ok?'✓ Reflect done for today.':st.dup?'Two of your gratitudes are the same. Make each one different.':st.rep.length?`"${st.rep[0]}" was one of yesterday's. Find something new to be grateful for.`:st.filled<3?`${st.filled} of 3 gratitudes. Then a journal entry of 20+ words.`:`Journal: ${st.jw} of 20 words.`}
+function rfMsg(){const m=$('rfmsg');if(!m)return;const st=reflectState(td()),mine=S.p.filter(p=>rKind(p)),dn=mine.filter(p=>rOK(p,st)),K=mine.filter(p=>!dn.includes(p)).map(rKind),bad=st.dup||st.rep.length;
+ if(!mine.length){if(!S.p.length)return;m.className='small muted';if(st.g)m.innerHTML='Saved. Reflect isn\'t on your list, so it doesn\'t count yet. <button class="lnk" type="button" data-rfadd="1">Add Reflect</button>';else m.textContent='Saved here, just for you.';return}
+ const ok=dn.length?'✓ '+dn.map(p=>p.n).join(', ')+' done for today.':'';
+ if(!K.length){m.className='small rdokc';m.textContent=ok+(st.jw?'':' Journal too if you feel like it.');return}
+ const needG=K.some(k=>k!=='j')&&!st.g,todo=needG?(st.dup?'Two of your gratitudes are the same. Make each one different.':st.rep.length?`"${st.rep[0]}" was one of yesterday's. Find something new to be grateful for.`:`${st.filled} of 3 gratitudes.`):`Journal: ${st.jw} of 20 words.`;
+ m.className='small '+(needG&&bad?'rdbad':ok?'rdokc':'muted');m.textContent=(ok?ok+' ':'')+todo}
+$('rfmsg').addEventListener('click',e=>{if(!e.target.closest('[data-rfadd]'))return;fresh();S.p.push({id:'p'+Date.now().toString(36),n:'Reflect',s:'Three things you\'re grateful for, written below'});syncReflect();save();render()});
 
 // ---------- look back: a private calendar of everything you wrote ----------
 let CALM=null,CALD=null;
@@ -517,7 +524,7 @@ $('edit').addEventListener('click',()=>{const on=$('left').classList.toggle('edi
 let wT=0;const writeSave=()=>{clearTimeout(wT);fresh();clearSample();const d=td();S.g[d]=['g0','g1','g2'].map(x=>$(x).value);S.j[d]=$('jr').value;syncReflect();save();render()};
 // paste text copied from a photo (iPhone Live Text): tidy line breaks, then save like typing would
 const tidy=t=>String(t||'').replace(/\r/g,'').replace(/[^\S\n]+/g,' ').replace(/([^.!?:;\n])\n(?!\n)/g,'$1 ').replace(/\n{3,}/g,'\n\n').replace(/[\u0000-\u0008\u000b-\u001f]/g,'').trim();
-$('jrec').addEventListener('click',e=>{const b=e.target.closest('[data-jrec]');if(!b)return;fresh();if(b.dataset.jrec==='add'){S.p.push({id:'p'+Date.now().toString(36),n:'Reflect',s:'Gratitudes and a few lines, written below'})}else S.noJ=1;save();render()});
+$('jrec').addEventListener('click',e=>{const b=e.target.closest('[data-jrec]');if(!b)return;fresh();if(b.dataset.jrec==='add'){S.p.push({id:'p'+Date.now().toString(36),n:'Reflect',s:'Three things you\'re grateful for, written below'})}else S.noJ=1;save();render()});
 $('pastehow').addEventListener('click',()=>{$('pastehelp').hidden=!$('pastehelp').hidden;$('pastehow').setAttribute('aria-expanded',!$('pastehelp').hidden)});
 $('pastephoto').addEventListener('click',async()=>{const j=$('jr');let t='';try{t=await navigator.clipboard.readText()}catch(e){}
  if(!t){$('pastehelp').hidden=false;j.focus();return}const add=tidy(t);j.value=(j.value.trim()?j.value.trim()+'\n\n':'')+add;j.dispatchEvent(new Event('input',{bubbles:true}));j.dispatchEvent(new Event('change',{bubbles:true}))});
@@ -531,7 +538,7 @@ Turn what I tell you below into a list of practices. Rules:
 - "name": 50 characters at most. "note": one short line (under 90 characters) with the target or the why.
 - Respect my faith and wording exactly as I describe it. If I don't follow a religion, keep it to mind and character practices.
 - Only add "days" when a practice is not daily, e.g. church on Sunday. Allowed values: "mon","tue","wed","thu","fri","sat","sun".
-- If you want the app to tick a practice automatically when I write my gratitudes and journal line, name it starting with "Reflect".
+- If you want the app to tick a practice automatically when I write my gratitudes or journal, name it starting with "Reflect" (three gratitudes tick it) or "Journal" (a journal entry of 20+ words ticks it).
 - The app has a two-minute daily brain game. If I'd like it as a practice, add one named exactly "Mind challenge"; it ticks itself when I finish the game.
 - If anything essential is missing, ask me first.
 
@@ -986,6 +993,9 @@ function cxRows(){const m=M(),d=td(),c=m.c[d],w=m.w[d],p=pzOf(dailyPz(d)),cs=cSt
 // a scored go that was cut off (reload, app closed) still counts, with the score it had reached
 {let t;try{t=JSON.parse(localStorage.getItem('mind.tmp.v1'))}catch(e){}if(t){try{localStorage.removeItem('mind.tmp.v1')}catch(e){}if(t.d===td()&&MT[t.type]&&!M().d[td()]&&(t.n|0)>0)record(t.type,Math.max(0,+t.score||0),.5,t.lvl||1)}}
 // what was already written today counts straight away (also after a practice is renamed or added)
+// 24 Dec 2026: Reflect used to need a 20-word journal too. Refresh its note, and give back the last three days where the gratitudes were written.
+if(!S.sample&&!S.rf3){S.rf3=1;S.p.forEach(p=>{if(/^(Three gratitudes and one line|Gratitudes and a few lines), written below$/.test(p.s||''))p.s='Three things you\'re grateful for, written below'});
+ [1,2,3].forEach(i=>{const d=td(i),st=reflectState(d);S.p.filter(p=>rKind(p)==='g').forEach(p=>{if(!st.g)return;const a=S.done[d]=S.done[d]||[];if(a.includes(p.id))return;a.push(p.id);S.pv=S.pv||{};const v=S.pv[d]=S.pv[d]||[];if(!v.includes(p.id))v.push(p.id)})});save()}
 if(!S.sample){const b=JSON.stringify(S.done[td()]||[]);syncReflect();if(JSON.stringify(S.done[td()]||[])!==b)save()}
 render();
 }
