@@ -269,6 +269,8 @@ button:active:not(:disabled){transform:scale(.96)}
 .seg3{display:inline-grid;grid-template-columns:repeat(3,auto);gap:3px;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:3px}
 .seg3 button{background:none;border:0;color:var(--soft);border-radius:6px;min-height:40px;padding:4px 12px;font-size:14px;font-weight:600}
 .seg3 button[aria-pressed=true]{background:var(--gold);color:#0a0b0d}
+.seg3.two{grid-template-columns:1fr 1fr;display:grid;margin-top:8px}
+.orgt{border:0;border-radius:99px;background:var(--fill);color:var(--soft);font-family:inherit;font-size:12.5px;font-weight:600;line-height:1;letter-spacing:0;padding:0 10px;min-height:30px;margin:0 8px 0 0;flex:none;position:relative}.orgt::after{content:'';position:absolute;inset:-7px -4px}#shop li>label{flex:1;min-width:0}#shop li>b{flex:none;text-align:right}#shop li:has(.orgt)>b small{display:block}.orgt[aria-pressed=true]{background:var(--tint);color:var(--gold)}
 .tierl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .cost{margin:10px 0 4px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:100px;margin-top:6px}
@@ -634,8 +636,8 @@ fieldset legend .inf{margin-left:4px}
 /* Tap targets: every control is at least 44 px to hit (Apple's minimum). The look stays tight: an invisible hit area
    centred on the control grows it to 44 x 44 where it is drawn smaller. */
 #vtabs [role=tab],#ltabs [role=tab],#lgSlot button,.seg3 button,.dnav,.swap,.mhow summary,.inf,.mch .add,.lnk,.ented,#lgX,.ico,label.tick,.btn,.av>summary{position:relative}
-#vtabs [role=tab]::after,#ltabs [role=tab]::after,#lgSlot button::after,.seg3 button::after,.dnav::after,.swap::after,.mhow summary::after,.inf::after,.mch .add::after,.lnk::after,.ented::after,#lgX::after,.ico::after,label.tick::after,.btn::after,.av>summary::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);border-radius:inherit}
-.dnav{min-width:44px;min-height:44px}.mhow summary{min-height:44px}
+#vtabs [role=tab]::after,#ltabs [role=tab]::after,#lgSlot button::after,.seg3 button::after,.dnav::after,.swap::after,.mhow summary::after,.inf::after,.mch .add::after,.lnk::after,.ented::after,#lgX::after,.ico::after,label.tick::after,.btn::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);border-radius:inherit}
+.dnav{min-width:44px;min-height:44px}.mhow summary,.av>summary{min-height:44px}
 #lgSlot{padding-top:8px;padding-bottom:8px;margin-bottom:7px}/* the slot row scrolls sideways, which clips the hit areas: room for them inside */
 #rcp{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}#rcp[hidden]{display:none!important}
 .rcpp{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:var(--r) var(--r) 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:var(--sh2)}
@@ -869,8 +871,11 @@ fieldset legend .inf{margin-left:4px}
     </div>
     <p class="note" id="milkNote" hidden></p>
   </fieldset>
+  <fieldset><legend class="lab">Meat, dairy, fruit and veg</legend>
+    <div class="seg3 two" role="group" aria-label="Regular or organic"><button type="button" data-orgall="0">Regular</button><button type="button" data-orgall="1">Organic</button></div>
+    <p class="note">What you usually buy. You can switch any single food when you log it or shop.</p>
+  </fieldset>
   <label class="sl" style="margin-top:4px"><input type="checkbox" id="nosoy"><span>No soy (no tofu, tempeh or soy milk)</span></label>
-  <label class="sl"><input type="checkbox" id="organic"><span>I mostly buy organic</span></label>
   <p class="note" id="soyNote" hidden></p>
 </form>
 </div></details>
@@ -953,12 +958,12 @@ fieldset legend .inf{margin-left:4px}
 {
 const F={
 milk:{n:'Full-cream milk',k:66,p:3.3,c:4.7,f:3.9,cat:'d',ml:1},
-egg:{n:'Pasture-raised eggs',k:143,p:12.6,c:.7,f:9.5,cat:'d',u:['egg','eggs',55]},
-yolk:{n:'Egg yolks (pasture-raised)',k:322,p:15.9,c:3.6,f:26.5,cat:'d',u:['yolk','yolks',17]},
+egg:{n:'Eggs',k:143,p:12.6,c:.7,f:9.5,cat:'d',u:['egg','eggs',55]},
+yolk:{n:'Egg yolks',k:322,p:15.9,c:3.6,f:26.5,cat:'d',u:['yolk','yolks',17]},
 rump:{n:'Eye fillet or rump, minced fresh for tartare',k:150,p:22,c:0,f:7,cat:'m'},
 steak:{n:'Sirloin (porterhouse) steak',k:165,p:21,c:0,f:9,cat:'m'},
 ribeye:{n:'Scotch fillet (ribeye)',k:230,p:19,c:0,f:17,cat:'m'},
-mince:{n:'Grass-fed beef mince (15% fat)',k:215,p:18.6,c:0,f:15,cat:'m'},
+mince:{n:'Beef mince (15% fat)',k:215,p:18.6,c:0,f:15,cat:'m'},
 lmince:{n:'Lean beef mince (5% fat)',k:137,p:21,c:0,f:5.5,cat:'m'},
 roo:{n:'Kangaroo steak',k:98,p:22,c:0,f:1,cat:'m'},
 liver:{n:'Beef or lamb liver',k:135,p:20.4,c:3.9,f:3.6,cat:'m'},
@@ -970,10 +975,10 @@ yog:{n:'Full-fat Greek yoghurt',k:95,p:9,c:4,f:5,cat:'d'},
 kefir:{n:'Kefir',k:64,p:3.5,c:4.5,f:3.5,cat:'d',ml:1},
 cottage:{n:'Cottage cheese',k:98,p:11,c:3.4,f:4.3,cat:'d'},
 cheddar:{n:'Vintage cheddar',k:416,p:25,c:.1,f:34.9,cat:'d'},
-butter:{n:'Grass-fed butter',k:717,p:.9,c:.1,f:81,cat:'d'},
+butter:{n:'Butter',k:717,p:.9,c:.1,f:81,cat:'d'},
 tallow:{n:'Beef tallow',k:900,p:0,c:0,f:100,cat:'x'},
 oil:{n:'Extra virgin olive oil',k:884,p:0,c:0,f:100,cat:'x',ml:1},
-honey:{n:'Raw honey',k:304,p:.3,c:82,f:0,cat:'x'},
+honey:{n:'Honey',k:304,p:.3,c:82,f:0,cat:'x'},
 banana:{n:'Bananas',k:89,p:1.1,c:22.8,f:.3,cat:'v',u:['banana','bananas',120]},
 mango:{n:'Mango',k:60,p:.8,c:15,f:.4,cat:'v'},
 berries:{n:'Berries',k:57,p:.7,c:14.5,f:.3,cat:'v'},
@@ -1079,7 +1084,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------- Hormone-friendly whole food (sources: lab-research-1/2/3 notes) ---------- */
 /* extra foods, per 100 g raw. AFCD = FSANZ Australian Food Composition Database; USDA where AFCD has none */
 Object.assign(F,{
-chuck:{n:'Beef chuck (grass-fed)',k:180,p:21.7,c:0,f:10.4,cat:'m'},
+chuck:{n:'Beef chuck',k:180,p:21.7,c:0,f:10.4,cat:'m'},
 lamb:{n:'Lamb leg, lean',k:113,p:21.1,c:0,f:3.2,cat:'m'},
 heart:{n:'Beef heart',k:112,p:17.7,c:.1,f:3.9,cat:'m'},
 oyster:{n:'Oysters (Sydney rock or Pacific)',k:68,p:10.6,c:3,f:2,cat:'m',u:['oyster','oysters',12]},
@@ -1555,8 +1560,8 @@ function prepKey(m){
 /* ---------- budget tiers change the food, not just the price ----------
    Tight: cheapest protein per gram (mince, drumsticks, eggs, tinned fish, milk, oats, rice, potatoes, bananas).
    Standard: mince, chicken, eggs, steak, kangaroo, tinned fish, salmon now and then.
-   Premium: scotch fillet, wild fish, barramundi, oysters, lamb, kefir, organic meat, eggs and dairy. */
-const TIERL={tight:'Tight: mince, drumsticks, eggs, tinned fish, oats, rice, potatoes and bananas. Cheapest protein per gram.',std:'Standard: mince, chicken, eggs, steak, kangaroo and tinned fish, with salmon a couple of times a week.',prem:'Premium: scotch fillet, wild salmon, barramundi, oysters, lamb and kefir. Organic meat, eggs and dairy.'};
+   Premium: scotch fillet, wild fish, barramundi, oysters, lamb, kefir. Organic is a separate choice (A.organic). */
+const TIERL={tight:'Tight: mince, drumsticks, eggs, tinned fish, oats, rice, potatoes and bananas. Cheapest protein per gram.',std:'Standard: mince, chicken, eggs, steak, kangaroo and tinned fish, with salmon a couple of times a week.',prem:'Premium: scotch fillet, wild salmon, barramundi, oysters, lamb and kefir.'};
 const TSW={tight:{chicken:'drum',chuck:'mince',ribeye:'mince',salmon:'tsalmon',barra:'tuna',berries:'banana',mango:'banana'},
   std:{barra:'chicken',lamb:'mince',mussel:'tsalmon',mackerel:'tsalmon',kefir:'yog',ghee:'butter',tallow:'butter',heart:'mince'},
   prem:{steak:'ribeye',chicken:'barra',drum:'lamb',tsalmon:'salmon',tuna:'salmon',lmince:'roo',sardine:'salmon',oil:'butter'}};
@@ -1799,7 +1804,7 @@ function render(){
 }
 /* ---------- budget: price estimates (A$ per kg, or per litre for milks) ----------
    Typical Australian supermarket shelf prices, checked Dec 2026. ESTIMATES ONLY: prices move with season and specials.
-   [Tight = home brand or on special, Standard = regular supermarket price, Premium = grass-fed, free-range, pasture-raised or organic] */
+   [Tight = home brand or on special, Standard = regular supermarket price, Premium = better brands and cuts] */
 const PRICE_DATE='Dec 2026';
 const PRICE={milk:[1.55,1.8,3.4],rawmilk:[3,4,6],litemilk:[1.55,1.8,3],lfmilk:[2.5,3,3.6],soymilk:[2,2.6,3.5],egg:[8.3,10.5,16.5],yolk:[8.3,10.5,16.5],
  rump:[24,29,42],steak:[26,33,48],ribeye:[38,45,65],mince:[11,13,22],lmince:[14,17,26],roo:[17,19,24],liver:[8,11,16],heart:[9,12,16],
@@ -1811,7 +1816,7 @@ const PRICE={milk:[1.55,1.8,3.4],rawmilk:[3,4,6],litemilk:[1.55,1.8,3],lfmilk:[2
 const TI={tight:0,std:1,prem:2};
 const priceOf=id=>{const p=PRICE[id];return p?p[TI[A.tier]??1]:null};
 /* organic: same food, same macros; fresh produce, meat, eggs and dairy typically cost about 30–50% more (estimate: +40%) */
-const ORG_PREM=1.4,orgCat=id=>(A.organic&&/^[mdv]$/.test(F[id].cat))||(A.tier==='prem'&&/^[md]$/.test(F[id].cat));
+const ORG_PREM=1.4,/* wild kangaroo and seafood aren't sold as organic */orgAble=id=>/^[mdv]$/.test(F[id].cat)&&!/^(roo|salmon|barra|mackerel|oyster|mussel)$/.test(id),orgCat=id=>orgAble(id)&&(TS&&TS.org?orgOn('p:'+(id==='yolk'?'egg':id)):!!A.organic);
 const costOf=(id,g)=>{const p=priceOf(id);return p==null?0:p*g/1000*(orgCat(id)?ORG_PREM:1)};
 function weekCost(){/* one week of the current plan, from the grams it actually uses */
   let t=0,miss=0;WEEK.forEach(day=>day.forEach(m=>m.items.forEach(({id,g})=>{const c=priceOf(id);if(c==null)miss++;else t+=c*g/1000*(orgCat(id)?ORG_PREM:1)})));
@@ -1821,14 +1826,14 @@ function shopTot(){const n=+A.weeks||1,tot={};WEEK.forEach(day=>day.forEach(m=>m
 function shopList(){
   const tot=shopTot();
   const groups={};
-  for(const id in tot)(groups[F[id].cat]=groups[F[id].cat]||[]).push([F[id].n,qty(id,tot[id]),costOf(id,tot[id]),orgCat(id)]);
+  for(const id in tot)(groups[F[id].cat]=groups[F[id].cat]||[]).push([F[id].n,qty(id,tot[id]),costOf(id,tot[id]),orgCat(id),orgAble(id)&&(A.organic||orgCat(id))?id:'']);
   return Object.keys(CAT).filter(c=>groups[c]).map(c=>[CAT[c],groups[c]]);
 }
 const OPENC=new Set();
 document.addEventListener('toggle',e=>{const c=e.target.dataset&&e.target.dataset.cat;if(c){if(e.target.open)OPENC.add(c);else OPENC.delete(c)}},true);
 function renderShop(){
   const tk=(TS&&TS.tick)||{},L=shopList(),n=L.reduce((a,[,r])=>a+r.filter(([x])=>tk[x]).length,0);
-  $('shop').innerHTML=L.map(([h,rows])=>`<details class="av shopc"${OPENC.has(h)?' open':''} data-cat="${esc(h)}"><summary><b>${h}</b><span>${rows.filter(([x])=>tk[x]).length}/${rows.length} ticked</span></summary><ul>${rows.map(([nm,q,cost,org])=>`<li${tk[nm]?' class="got"':''}><label class="sl"><input type="checkbox" data-shop="${esc(nm)}"${tk[nm]?' checked':''}><span>${esc(nm)}${org?'<span class="tag">organic</span>':''}</span></label><b>${esc(q)}${cost?` <small class="muted">~$${cost<10?cost.toFixed(2):Math.round(cost)}</small>`:''}</b></li>`).join('')}</ul></details>`).join('')+`<p class="muted small">For ${A.weeks==='2'?'two weeks':'one week'} of the plan. Tick things off as you shop.${n?` <button type="button" class="lnk" id="untick">Untick all (${n})</button>`:''}</p>`;
+  $('shop').innerHTML=L.map(([h,rows])=>`<details class="av shopc"${OPENC.has(h)?' open':''} data-cat="${esc(h)}"><summary><b>${h}</b><span>${rows.filter(([x])=>tk[x]).length}/${rows.length} ticked</span></summary><ul>${rows.map(([nm,q,cost,org,oid])=>`<li${tk[nm]?' class="got"':''}><label class="sl"><input type="checkbox" data-shop="${esc(nm)}"${tk[nm]?' checked':''}><span>${esc(nm)}</span></label>${oid?`<button type="button" class="orgt" data-shorg="${oid}" aria-pressed="${org}" aria-label="${esc(nm)}: ${org?'organic. Tap for regular':'regular. Tap for organic'}">${org?'Organic':'Regular'}</button>`:''}<b>${esc(q)}${cost?` <small class="muted">~$${cost<10?cost.toFixed(2):Math.round(cost)}</small>`:''}</b></li>`).join('')}</ul></details>`).join('')+`<p class="muted small">For ${A.weeks==='2'?'two weeks':'one week'} of the plan. Tick things off as you shop.${n?` <button type="button" class="lnk" id="untick">Untick all (${n})</button>`:''}</p>`;
   renderCost();renderPantry();
 }
 /* ---------- hormone nutrient check, ready-made days, guide sections ---------- */
@@ -1903,7 +1908,7 @@ function sync(){
     ds.value=d.dur||'60';$(`w${i}time`).disabled=ds.disabled=d.type==='rest'});
   renderWkSrc();
   {const t=$('howTr');if(t)t.hidden=!W.days.some(d=>d.type!=='rest')}
-  $('nosoy').checked=A.nosoy!==false;$('organic').checked=!!A.organic;
+  $('nosoy').checked=A.nosoy!==false;document.querySelectorAll('[data-orgall]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.orgall===+!!A.organic)));
   for(const [k,o] of[['burnMode',P],['goal',P],['eatFor',A],['style',A],['meals',A],['milk',A],['am',A]]){const e=document.querySelector(`input[name=${k}][value="${o[k]}"]`);if(e)e.checked=true}
   document.querySelectorAll('[data-prep]').forEach(b=>b.setAttribute('aria-pressed',(A.prep||[]).includes(b.dataset.prep)));
   $('knownBox').classList.toggle('hide',P.burnMode!=='known');
@@ -1927,7 +1932,6 @@ function applyField(el,final,e){
     if(wm[2]==='type'&&el.value!=='rest'){if(!d.time)d.time='17:30';if(!d.dur)d.dur='60'}saveW();if(wm[2]==='type'){SEL=+wm[1];sync()}else renderWkSrc()}
   else if(k==='kg'){if(!final)return;const v=parseFloat(String(el.value).replace(',','.'));if(!(v>=35&&v<=250)){el.value=got('kg')?P.kg:'';return}ENTERED.add('kg');recordWeighIn(r1(v));return}
   else if(k==='nosoy'){A.nosoy=el.checked;POOL={};saveA()}
-  else if(k==='organic'){A.organic=el.checked;saveA()}
   else if(k in PDEF){P[k]=el.value;saveP();if(k==='burnMode')sync()}
   else if(k in ADEF){A[k]=el.value;if(k==='milk')POOL={};saveA()}
   else return;
@@ -1950,10 +1954,11 @@ document.addEventListener('click',e=>{if(!e.target.closest('#useProg'))return;
   $('wkSrc').insertAdjacentHTML('beforeend',`<span role="status">${had?'Back on your program.':'The Forge fills in your program next time it opens.'}</span>`)});
 $('sameTime').addEventListener('click',()=>{const f=W.days.find(d=>d.type!=='rest');if(!f)return;manualW();W.days.forEach(d=>{if(d.type!=='rest'){d.time=f.time;d.dur=f.dur}});saveW();sync();render()});
 $('meals').addEventListener('click',e=>{const b=e.target.closest('.swap');if(!b)return;const m=WEEK[SEL][+b.dataset.j],[di,kk]=pickKey(SEL,m.k,m.pp);setPick(di,kk,(m.pi+1)%m.nl);saveA();render();document.querySelector(`.swap[data-j="${b.dataset.j}"]`)?.focus()});
+document.querySelectorAll('[data-orgall]').forEach(b=>b.addEventListener('click',()=>{A.organic=b.dataset.orgall==='1';TS.org={};saveTS();saveA();sync();render();toast(A.organic?'Foods now default to organic':'Foods now default to regular')}));
 $('shuffle').addEventListener('click',()=>{for(const m of WEEK[SEL]){if(m.pp)continue;const n=m.nl;let r=Math.floor(Math.random()*n);if(n>1&&r===m.pi)r=(r+1)%n;setPick(SEL,m.k,r)}saveA();render()});
 $('copy').addEventListener('click',async()=>{
   const tk=(TS&&TS.tick)||{},some=Object.keys(tk).length>0,L=shopList().map(([h,rows])=>[h,rows.filter(([n])=>!tk[n])]).filter(([,r])=>r.length);
-  const txt=(some?'Still to buy':'Shopping list')+' ('+(A.weeks==='2'?'2 weeks':'1 week')+')\n'+L.map(([h,rows])=>'\n'+h+'\n'+rows.map(([n,q])=>'- '+n+': '+q).join('\n')).join('\n');
+  const txt=(some?'Still to buy':'Shopping list')+' ('+(A.weeks==='2'?'2 weeks':'1 week')+')\n'+L.map(([h,rows])=>'\n'+h+'\n'+rows.map(([n,q,,org])=>'- '+n+(org?' (organic)':'')+': '+q).join('\n')).join('\n');
   try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied'}catch(e){$('copied').textContent='Copy blocked here. Select the list and copy it.'}
   setTimeout(()=>$('copied').textContent='',2500);
 });
@@ -2264,7 +2269,7 @@ function quals(n,key,org){
   if(org||/organic/.test(s))out.unshift('organic');
   return[...new Set(out)]
 }
-const qualOrg=fd=>fd.key&&fd.key.startsWith('a:')?orgOn(fd.key):!!fd.org;
+const qualOrg=fd=>orgOf(fd);
 const qtag=q=>q.length?`<span class="ql">${esc(q.join(', '))}</span>`:'';
 const FRAC={0.25:'¼',0.5:'½',0.75:'¾'},qtyS=q=>{const w=Math.floor(q),f=r1(q-w);return FRAC[f]?(w||'')+FRAC[f]:String(r1(q))};
 const plural=w=>/s$/i.test(w)?w:/[^aeiou]y$/i.test(w)?w.slice(0,-1)+'ies':/(ch|sh|x|to)$/i.test(w)?w+'es':w+'s';
@@ -2352,10 +2357,12 @@ function loadTS(){
   const its=a=>(Array.isArray(a)?a:[]).filter(i=>isObj(i)&&okFood(i.food)&&fin(i.g,20000));
   return{v:1,fav,cust,rec:(Array.isArray(o.rec)?o.rec:[]).filter(r=>isObj(r)&&okFood(r.food)).slice(0,60),
     recipes:(Array.isArray(o.recipes)?o.recipes:[]).filter(r=>isObj(r)&&r.id&&r.n).map(r=>({id:String(r.id),n:String(r.n).slice(0,60),sv:Math.max(1,Math.min(50,Math.round(+r.sv)||1)),items:its(r.items)})),
-    tick:isObj(o.tick)?o.tick:{},org:isObj(o.org)?o.org:{},draft:isObj(o.draft)&&Array.isArray(o.draft.items)?{...o.draft,items:its(o.draft.items)}:null}
+    tick:isObj(o.tick)?Object.fromEntries(Object.entries(o.tick).map(([k,v])=>[OLDN[k]||k,v])):{},org:isObj(o.org)?o.org:{},draft:isObj(o.draft)&&Array.isArray(o.draft.items)?{...o.draft,items:its(o.draft.items)}:null}
 }
 const saveTS=()=>{EXTRA=null;try{localStorage.setItem(TSK,JSON.stringify(TS))}catch(e){toast("Couldn't save: this browser's storage is full.")}};
 const calc=(fd,g)=>{const x=g/100;return{kcal:fd.k*x,p:fd.p*x,c:fd.c*x,f:fd.f*x,m:Array.isArray(fd.m)?fd.m.map(v=>v==null?null:v*x):null}};
+/* plan foods had organic-style names once: keep shopping ticks made under the old ones */
+var OLDN={'Pasture-raised eggs':'Eggs','Grass-fed beef mince (15% fat)':'Beef mince (15% fat)','Grass-fed butter':'Butter','Raw honey':'Honey','Beef chuck (grass-fed)':'Beef chuck'};
 const snap=fd=>({key:fd.key,n:fd.n,...(fd.b?{b:fd.b}:{}),...(fd.org?{org:1}:{}),k:fd.k,p:fd.p,c:fd.c,f:fd.f,m:fd.m||null,ms:fd.ms||[],...(fd.code?{code:fd.code}:{})});
 const entryAt=(day,t)=>((LOG.days[day]||{}).entries||[]).find(e=>e.t===t);
 function addEntry(e,day){
@@ -2393,7 +2400,7 @@ const amtLabel=(q,u)=>u.l==='g'?`${r1(q)} g`:`${r1(q)===1?'':r1(q)+' × '}${u.l}
 function logFood(fd,g,u,q){
   if(!(g>0))return;g=Math.min(g,5000);
   const v=calc(fd,g),src={a:'search',o:'scan',u:'custom',r:'recipe'}[fd.key[0]]||'search';
-  const org=fd.key.startsWith('a:')?orgOn(fd.key):!!fd.org;
+  const org=orgOf(fd);
   const r=addEntry({name:fd.n+(fd.b?' · '+fd.b:''),kcal:v.kcal,p:v.p,c:v.c,f:v.f,m:v.m,g,u:amtLabel(q,u),key:fd.key,src,...(org?{org:1}:{})});
   if(fd.key.startsWith('o:')&&fd.code&&!offCache()[fd.code])putOff(fd.code,snap(fd));
   remember(fd,q,u.l);renderPicks();
@@ -2582,7 +2589,10 @@ function saveCustom(e){
 
 /* ---------- the serving sheet ---------- */
 let SHT=null;
+const pmode=m=>/^p/.test(m);
 const unitsOf=fd=>[{l:'g',g:1},...(fd.ms||[]).filter(x=>Array.isArray(x)&&+x[1]>0).map(([l,g])=>({l:String(l),g:+g}))];
+/* regular or organic: your last pick for that food, else what you usually buy */
+const orgKey=k=>/^[apu]:/.test(k||''),orgOf=fd=>orgKey(fd.key)?orgOn(fd.key):!!fd.org;
 const orgOn=key=>TS.org[key]!=null?!!TS.org[key]:!!A.organic;
 function openSheet(fd,o={}){
   if(!fd)return;
@@ -2591,11 +2601,11 @@ function openSheet(fd,o={}){
   else if(o.ul){const i=units.findIndex(u=>u.l===o.ul);if(i>=0){ui=i;q=+o.q>0?+o.q:1}}
   else if(o.g){q=r1(o.g)}
   else if(units.length>1){const m=units.findIndex((u,i)=>i&&/medium|regular/.test(u.l));ui=m>0?m:1;q=1}
-  SHT={fd,units,ui,q,mode:o.mode||(PADD?'pantry':ADDTO?'recipe':'log'),t:o.t,day:o.day,pid:o.pid};
+  SHT={fd,units,ui,q,mode:o.mode||(PADD?'pantry':ADDTO?'recipe':'log'),t:o.t,day:o.day,pid:o.pid,org:o.org!=null?!!o.org:orgOf(fd)};
   const fav=!!TS.fav[fd.key],canFav=!/^(recipe|pantry|pedit)$/.test(SHT.mode)&&!fd.key.startsWith('x:');
   $('sbox').innerHTML=`<div class="shh"><h3 id="shN">${esc(tidy(fd.n,fd.dk||fd.key).t)}</h3>${canFav?`<button type="button" class="ico" id="shFav" aria-pressed="${fav}" aria-label="Favourite">${fav?'★':'☆'}</button>`:''}<button type="button" class="ico" id="shX" aria-label="Close">&times;</button></div>
   ${tidy(fd.n,fd.dk||fd.key).t!==fd.n?`<p class="shfull">${esc(fd.n)}</p>`:''}<p class="note">${fd.org?LEAF+' ':''}${fd.b?esc(fd.b)+' · ':''}${esc(srcName(fd))} · per 100 g: ${fmt(fd.k)} kcal, ${r1(fd.p)} g protein</p>${fd.rec&&fd.rec.length?`<p class="note rec"><b>What's in it</b> (one serve, ${fmt(fd.rec.reduce((a,x)=>a+x[1],0))} g): ${fd.rec.map(([n,g,k])=>`${fmt(g)} g ${esc(tidy(n,k).t.toLowerCase())}`).join(', ')}.</p>`:''}${fd.key==='a:19101005'?`<p class="note">${RAWLINE}</p>`:''}
-  ${fd.key.startsWith('a:')&&!pm?`<div class="bh" style="margin-top:6px"><label class="sl"><input type="checkbox" id="shOrg"${orgOn(fd.key)?' checked':''}><span>Organic</span></label><button type="button" class="inf" aria-expanded="false" aria-controls="shOrgI" aria-label="About organic">i</button></div><p class="note" id="shOrgI" hidden>Same macros as regular; the difference is how it's grown.</p>`:''}
+  ${orgKey(fd.dk||fd.key)&&!pm?`<div class="seg3 two" role="group" aria-label="Regular or organic"><button type="button" data-so="0" aria-pressed="${!SHT.org}">Regular</button><button type="button" data-so="1" aria-pressed="${SHT.org}">Organic</button></div>`:''}
   <div class="amt"><button type="button" id="shMinus" aria-label="Less">−</button><input id="shQ" inputmode="decimal" autocomplete="off" aria-label="Amount"><button type="button" id="shPlus" aria-label="More">+</button></div>
   <select id="shU" aria-label="Unit" style="margin-top:6px">${units.map((x,i)=>`<option value="${i}">${esc(x.l==='g'?'grams':x.l==='kg'?'kg':x.l+(/\d\s?g\)/.test(x.l)?'':' ('+r1(x.g)+' g)'))}</option>`).join('')}</select>
   <div class="shm" id="shM"></div><p class="note" id="shLeft" style="margin:0 0 10px"></p>
@@ -2621,8 +2631,9 @@ function sheetGo(){
     savePan();const nm=tidy(fd.n,fd.key).t;closeSheet();
     if(PADD&&!$('logger').hidden){closeLogger();showTab('shop')}
     const pq=$('panQ');if(pq){pq.value=''}panRefresh();toast(mode==='pedit'?'Updated':`Added ${nm} to what you bought`);return}
+  if(!pmode(mode)&&mode!=='edit'&&orgKey(fd.key)&&SHT.org!==orgOn(fd.key)){TS.org[fd.key]=SHT.org;saveTS()}
   if(mode==='recipe'){TS.draft=TS.draft||{n:'',items:[]};TS.draft.items.push({food:snap(fd),g:r1(g),q,ul:u.l});saveTS();closeSheet();remember(fd,q,u.l);mbScan(false);if(MB){MBSAVE=0;renderMB()}else openMB();toast(`Added ${tidy(fd.n,fd.key).t}`);return}
-  if(mode==='edit'){const e=entryAt(SHT.day,SHT.t);if(e){const v=calc(fd,g);Object.assign(e,{kcal:Math.round(v.kcal),p:r1(v.p),c:r1(v.c),f:r1(v.f),g:r1(g),u:amtLabel(q,u)});if(v.m)e.m=v.m.map(x=>x==null?null:r1(x));saveLog();renderTrack();toast('Updated')}closeSheet();return}
+  if(mode==='edit'){const e=entryAt(SHT.day,SHT.t);if(e){const v=calc(fd,g);Object.assign(e,{kcal:Math.round(v.kcal),p:r1(v.p),c:r1(v.c),f:r1(v.f),g:r1(g),u:amtLabel(q,u)});if(orgKey(fd.dk||fd.key)){if(SHT.org)e.org=1;else delete e.org}if(v.m)e.m=v.m.map(x=>x==null?null:r1(x));saveLog();renderTrack();toast('Updated')}closeSheet();return}
   closeSheet();logFood(fd,g,u,q);
 }
 function closeSheet(){$('sheet').hidden=true;SHT=null;lockScroll()}
@@ -2633,7 +2644,7 @@ function editEntry(t){
   if(!e.g)return openQuickEdit(e,k);
   let fd=e.key&&resolveFood(e.key);
   if(!fd){const x=100/e.g;fd={key:'x:'+t,dk:e.key||'',n:e.name,k:e.kcal*x,p:e.p*x,c:e.c*x,f:e.f*x,m:e.m?e.m.map(v=>v==null?null:v*x):null,ms:[]}}
-  openSheet(fd,{mode:'edit',t,day:k,g:e.g});
+  openSheet(fd,{mode:'edit',t,day:k,g:e.g,org:!!e.org});
 }
 
 /* Quick add and planned entries have no grams: edit their numbers directly, or delete */
@@ -2743,7 +2754,7 @@ function mbAdd(fd){
 function mbSetQ(i,q){const it=TS.draft.items[i];if(!it)return;const {u}=mbUnits(it);it.ul=u.l;it.q=r1(q);it.g=r1(Math.min(q*u.g,5000));saveTS();MBSAVE=0}
 function logMeal(name,items,s=1,o={}){
   const t=itemsTot(items,s),its=items.map(it=>{const g=r1(it.g*s),v=calc(it.food,g);return{key:it.food.key,n:it.food.n,...(it.food.b?{b:it.food.b}:{}),g,q:r1(it.q*s),ul:it.ul,kcal:v.kcal,p:v.p,c:v.c,f:v.f}});
-  const org=items.length&&items.every(it=>it.food.key.startsWith('a:')?orgOn(it.food.key):!!it.food.org);
+  const org=items.length&&items.every(it=>orgOf(it.food));
   const base={name,kcal:t.kcal,p:t.p,c:t.c,f:t.f,m:t.m,src:'meal',items:its,...(org?{org:1}:{})};
   if(o.et){const e=entryAt(o.ed,o.et);if(e){const x=cleanEntry({...base,t:e.t,ml:LSLOT??e.ml});for(const k of Object.keys(e))delete e[k];Object.assign(e,x);saveLog();renderTrack();toast('Meal updated');return true}}
   const r=addEntry(base);setTimeout(snapFlush,0);if(r){refreshPlanCards();toast(`Logged ${shortN(name)}: ${fmt(t.kcal)} kcal`,()=>removeEntry(r.day,r.t))}return!!r
@@ -3160,22 +3171,23 @@ function renderWt(){
 }
 
 /* ---------- budget and money tips ---------- */
-const TIPS=[['Organic from the markets','Buy organic at farmers markets near closing time and in season, when growers would rather sell than cart it home. Same food, fair price.'],['Buy in bulk and freeze','Mince, chicken and bread freeze well. Split big packs into meal-sized bags, flatten mince so it thaws fast, date the bags and use frozen meat within about 3 months.'],
+const TIPS=[['Buy in bulk and freeze','Mince, chicken and bread freeze well. Split big packs into meal-sized bags, flatten mince so it thaws fast, date the bags and use frozen meat within about 3 months.'],
 ['Stock up on half-price specials','Tuna, rice, oats, olive oil and coffee go half price on a regular cycle. Buy enough to last until the next one, and compare the unit price per kg on the shelf tag, not the pack price.'],
 ['Frozen veg is just as good','Frozen vegetables are picked and frozen at their peak, so they keep their nutrients. They cost less per kg and never go off in the fridge.'],
 ['Home brand for staples','Milk, oats, rice, eggs, tinned fish, frozen veg and butter are near-identical in home brand. Put the savings into better meat.'],
 ["Buy what's in season",'In-season fruit and veg are cheaper and taste better: stone fruit and mangoes in summer, apples and citrus in winter. Bananas are good value most of the year.'],
 ['Butchers and markets, late in the day','Local butchers do bulk packs and cheaper cuts (chuck, shin, mince), and farmers and markets mark produce down near closing. Ask what is good value that week.'],
 ['Cook in batches','Cook two or three days of protein and rice or potatoes in one go. Prep like you mean it: no takeaway nights, and the portions here are easy to hit.'],
-['Spend it on protein and veg first','Protein is what turns training into muscle. Fruit and veg bring the fibre and micronutrients behind energy and recovery. A few extra dollars a week here costs less than one takeaway meal.']];
+['Spend it on protein and veg first','Protein is what turns training into muscle. Fruit and veg bring the fibre and micronutrients behind energy and recovery. A few extra dollars a week here costs less than one takeaway meal.'],
+['Organic for less','If you like organic, try farmers markets near closing time and in season, when growers would rather sell than cart it home. If the budget is tight, regular does the job.']];
 function tierHTML(){return`<div class="seg3" role="group" aria-label="Budget">${Object.entries(TIERS).map(([k,n])=>`<button type="button" data-tier="${k}" aria-pressed="${A.tier===k}">${n}</button>`).join('')}</div>`}
 const tierLine=()=>`<p class="tiern">${esc(TIERL[A.tier]||TIERL.std)}</p>`;
 function renderCost(){
   if(!WEEK.length)return;
-  const c=weekCost(),txt={tight:'Cheap protein (eggs, tinned fish, chicken thighs and drumsticks, mince, legumes), home brand and frozen veg. No steak, salmon or premium extras.',std:'Regular supermarket prices: mince, chicken, eggs, steak and kangaroo, tinned fish, salmon now and then. Leaves out oysters and scotch fillet.',prem:'Scotch fillet over sirloin, barramundi and salmon over chicken and tins, more oysters, lamb and kefir. Priced as grass-fed, pasture-raised and wild, with meat, eggs and dairy organic (about 40% more).'}[A.tier];
+  const c=weekCost(),txt={tight:'Cheap protein (eggs, tinned fish, chicken thighs and drumsticks, mince, legumes), home brand and frozen veg. No steak, salmon or premium extras.',std:'Regular supermarket prices: mince, chicken, eggs, steak and kangaroo, tinned fish, salmon now and then. Leaves out oysters and scotch fillet.',prem:'Scotch fillet over sirloin, barramundi and salmon over chicken and tins, more oysters, lamb and kefir. Priced as the better brands and cuts.'}[A.tier];
   $('tierP').innerHTML=`<div class="tierl"><span class="lab" style="margin:0">Budget</span>${tierHTML()}<span class="muted small">~A$${Math.round(c.week)}/wk</span></div>${tierLine()}`;
   const key='egg drum chicken mince lmince tuna sardine tsalmon salmon steak roo yog milk rawmilk cottage cheddar lentil beans tofu liver'.split(' ').filter(id=>F[id]&&PRICE[id]&&!nope(id)&&!(A.style!=='bal'&&/^(lentil|beans|tofu)$/.test(id))).map(id=>[id,priceOf(id)*10/F[id].p]).sort((a,b)=>a[1]-b[1]).slice(0,12);
-  $('costBox').innerHTML=`${tierHTML()}${tierLine()}<p class="cost"><b>About A$${Math.round(c.week)} a week</b><span class="muted small">A$${c.day.toFixed(2)} a day${A.organic||A.tier==='prem'?' · organic':''}</span> <button type="button" class="inf" aria-expanded="false" aria-controls="costI" aria-label="How the cost is worked out">i</button></p>
+  $('costBox').innerHTML=`${tierHTML()}${tierLine()}<p class="cost"><b>About A$${Math.round(c.week)} a week</b><span class="muted small">A$${c.day.toFixed(2)} a day${A.organic?' · mostly organic':''}</span> <button type="button" class="inf" aria-expanded="false" aria-controls="costI" aria-label="How the cost is worked out">i</button></p>
     <p class="note" id="costI" hidden>${txt} Estimated from typical Australian supermarket prices (${PRICE_DATE}) for the grams this plan uses, before pack sizes and what's already in the pantry.${A.organic?' Organic adds about 40% to fresh meat, eggs, dairy, fruit and veg (typically 30–50%).':''} An estimate: prices move with seasons and specials.</p>
     <details class="mic"><summary><b>Protein for your money</b><span>cheapest first</span></summary><p class="note pfcap">What 100 g of protein costs from each food.</p><ol class="pfm">${key.map(([id,v])=>`<li><span>${esc(F[id].n)}</span><b>A$${v.toFixed(2)}</b><span class="pb"><i style="width:${Math.max(6,key[0][1]/v*100)}%"></i></span></li>`).join('')}</ol></details>`;
   $('tips').innerHTML=`<details class="mic"><summary><b>Eat like a king on a budget</b><span>${TIPS.length} tips</span></summary><ul class="lst">${TIPS.map(([t,d],i)=>`<li style="flex-wrap:wrap"><span class="gr">${t}</span><button type="button" class="inf" aria-expanded="false" aria-controls="tip${i}" aria-label="More: ${esc(t)}">i</button><p class="note" id="tip${i}" hidden style="flex-basis:100%;margin:0 0 6px">${d}</p></li>`).join('')}</ul></details>`;
@@ -3286,6 +3298,8 @@ function initTrack(){
   $('sheet').addEventListener('click',e=>{
     if(e.target===$('sheet')||e.target.closest('#shX'))return closeSheet();
     if(!SHT)return;
+    const so=e.target.closest('[data-so]');
+    if(so){SHT.org=so.dataset.so==='1';$('sbox').querySelectorAll('[data-so]').forEach(b=>b.setAttribute('aria-pressed',String(b===so)));return}
     const u=SHT.units[SHT.ui];
     if(e.target.closest('#shMinus')||e.target.closest('#shPlus')){const up=!!e.target.closest('#shPlus'),step=u.l==='g'?(SHT.q<(up?45:50)?5:10):.5;SHT.q=Math.max(0,r1(SHT.q+(up?step:-step)));$('shQ').value=SHT.q;updSheet()}
     else if(e.target.closest('#shFav')){const fd=SHT.fd,b=$('shFav');if(TS.fav[fd.key])delete TS.fav[fd.key];else TS.fav[fd.key]=snap(fd);saveTS();const on=!!TS.fav[fd.key];b.setAttribute('aria-pressed',on);b.textContent=on?'★':'☆';renderPicks()}
@@ -3294,7 +3308,7 @@ function initTrack(){
     else if(e.target.closest('#shDel')){const {day,t}=SHT;closeSheet();const x=removeEntry(day,t);if(x){refreshPlanCards();toast(`Deleted ${tidy(x.name,x.key).t}`,()=>{restoreEntry(day,x);refreshPlanCards()})}}
   });
   $('sheet').addEventListener('input',e=>{if(e.target.id==='shQ'&&SHT){const v=parseFloat(String(e.target.value).replace(',','.'));SHT.q=isFinite(v)&&v>0?v:0;updSheet()}});
-  $('sheet').addEventListener('change',e=>{if(e.target.id==='shOrg'&&SHT){TS.org[SHT.fd.key]=e.target.checked;saveTS();return}if(e.target.id==='shU'&&SHT){const old=SHT.units[SHT.ui],ni=+e.target.value,nu=SHT.units[ni];SHT.q=nu.l==='g'?Math.round(SHT.q*old.g):old.l==='g'?1:SHT.q;SHT.ui=ni;$('shQ').value=SHT.q;updSheet()}});
+  $('sheet').addEventListener('change',e=>{if(e.target.id==='shU'&&SHT){const old=SHT.units[SHT.ui],ni=+e.target.value,nu=SHT.units[ni];SHT.q=nu.l==='g'?Math.round(SHT.q*old.g):old.l==='g'?1:SHT.q;SHT.ui=ni;$('shQ').value=SHT.q;updSheet()}});
   $('sheet').addEventListener('keydown',e=>{if(e.key==='Enter'&&SHT&&SHT.mode==='qedit'&&/^qe/.test(e.target.id)){e.preventDefault();qeSave();return}if(e.key==='Enter'&&e.target.id==='shQ'){e.preventDefault();if(!$('shLog').disabled)sheetGo()}});
   $('rBox').addEventListener('click',e=>{
     const t=e.target.closest('button');if(!t)return;const r=TS.recipes.find(x=>x.id===(t.dataset.rsv||t.dataset.rlog||t.dataset.redit||t.dataset.rdel));if(!r)return;
@@ -3304,7 +3318,7 @@ function initTrack(){
     else if(t.dataset.redit)openMB({n:r.n,id:r.id,items:JSON.parse(JSON.stringify(r.items)).map(it=>({...it,g:r1(it.g/r.sv),q:r1(it.q/r.sv)}))});
   });
   document.addEventListener('click',e=>{
-    const b=e.target.closest('[data-del],[data-edit],[data-ate],[data-unate],[data-go],[data-tier],[data-addx],.inf,#untick,#setupGo');if(!b)return;
+    const b=e.target.closest('[data-del],[data-edit],[data-ate],[data-unate],[data-go],[data-tier],[data-addx],[data-shorg],.inf,#untick,#setupGo');if(!b)return;
     if(b.dataset.del){const k=viewK(),x=removeEntry(k,+b.dataset.del);if(x){refreshPlanCards();toast(`Deleted ${x.items?shortN(x.name):tidy(x.name,x.key).t}`,()=>{restoreEntry(k,x);refreshPlanCards()})}}
     else if(b.dataset.edit)editEntry(+b.dataset.edit);
     else if(b.dataset.ate){const [di,j]=b.dataset.ate.split(':').map(Number);logPlanned(di,j)}
@@ -3313,6 +3327,7 @@ function initTrack(){
     else if(b.dataset.tier){A.tier=b.dataset.tier;POOL={};saveA();render()}
     else if(b.hasAttribute('data-addx')){mbScan(false);if(MB)$('logger').scrollTop=0}
     else if(b.classList.contains('inf')){const t=$(b.getAttribute('aria-controls'));if(t){t.hidden=!t.hidden;b.setAttribute('aria-expanded',!t.hidden)}}
+    else if(b.dataset.shorg){const k='p:'+b.dataset.shorg;TS.org[k]=!orgOn(k);saveTS();renderShop();document.querySelector(`[data-shorg="${b.dataset.shorg}"]`)?.focus()}
     else if(b.id==='untick'){const old=TS.tick;TS.tick={};saveTS();renderShop();toast('Unticked everything',()=>{TS.tick=old;saveTS();renderShop()})}
     else if(b.id==='setupGo'&&BODY.some(k=>!got(k))){const k=BODY.find(k=>!got(k));toast('Add your age, height and weight first');$('dProf').open=true;$(k).focus()}
     else if(b.id==='setupGo'){P.confirmed=Date.now();saveP();try{localStorage.removeItem('lab.profdraft')}catch(x){}saveW();saveA();renderSetup();showTab('today');toast('Setup saved. Locked in.')}
