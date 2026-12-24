@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Training blocks</title>
 <meta name="claude:search" content="A free, evidence-based workout tracker with research-backed training programs split into blocks: strength, powerbuilding, muscle, aesthetic physique, fat loss, first 5K, hybrid athlete, athletic power, home bodyweight and calisthenics. Pick a program with the goal finder, see each program's full plan and the research behind it, then log sets with suggested weights, exercise swaps, warm-ups, a plate calculator and a rest timer, track strength trends, consistency, volume per muscle and bodyweight, train for an event (5 km to marathon, City2Surf, trail ultra, triathlon to Ironman, ocean swim, gran fondo, Hyrox, OCR, Kokoda, powerlifting meet, fight camp, ADF and police fitness tests) with pre-built plans by level or goal time, follow-on 12-week blocks for every program plus hybrid running-and-lifting tracks, and import your own program from a Claude prompt. Matte black and brass, like a private gym or a billionaire's training cave.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,11 +63,15 @@ label{display:block;font-size:14px;font-weight:600;color:var(--soft)}
 .ring b{font:700 28px "Saira Condensed",sans-serif;display:block}.ring small{font-size:12px;color:var(--soft)}
 .rule{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;border-left:3px solid var(--gold);background:var(--goldbg);border-radius:0 10px 10px 0;padding:9px 14px;font-size:15px;margin-top:16px}
 .rule b{color:var(--goldl)}
-.days{display:flex;gap:6px;overflow-x:auto;margin:14px -4px 0;padding:2px 4px 4px;scrollbar-width:thin}
-.days button{flex:none;text-align:left;border:1px solid var(--line);background:var(--s2);border-radius:12px;padding:7px 13px;min-height:48px;line-height:1.2}
-.days button small{display:block;font-size:12px;color:var(--dim)}
-.days button.done small{color:var(--good);font-weight:700}
-.days button[aria-current=true]{border-color:var(--gold);background:var(--goldbg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:var(--s2);border:1px solid var(--line)}
+.two button{border:0;background:none;border-radius:12px;min-height:54px;padding:8px 12px;text-align:left;font-weight:600;color:var(--soft);line-height:1.25}.two small{display:block;font-size:12px;font-weight:500;color:var(--dim)}
+.two button[aria-current=true]{background:var(--s1,var(--s3));color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.more{display:grid;gap:8px;margin-top:14px}
+.restd{min-height:calc(100dvh - 190px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:8px 0 20px;max-width:640px;margin:0 auto}
+.restd .rmid{flex:1;display:flex;flex-direction:column;justify-content:center}.restd h2{font-size:clamp(44px,14vw,72px);line-height:1;margin:10px 0 14px}.restd p{color:var(--soft);font-size:17px;line-height:1.5;margin:0;max-width:38ch}
+.rl{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:16px}.rl li{display:flex;gap:10px;align-items:center}.rl li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+.nx{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--s2);border-radius:14px;padding:12px 16px;min-height:62px;font-weight:600;margin-bottom:8px}.nx small,.plist small,.li small{display:block;font-size:13px;font-weight:500;color:var(--soft)}.nx b{flex:none;font-size:14px;color:var(--goldl)}
+.plist{display:grid;gap:8px;margin-top:12px}.plist button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--s2);border-radius:12px;padding:10px 14px;min-height:54px;font-weight:600}
 .ex-h{display:flex;justify-content:space-between;gap:14px;align-items:start}
 .ex-h>:first-child{flex:1 1 0;min-width:0}.ex-h h3{overflow-wrap:break-word}
 .ex-h .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
@@ -459,40 +463,80 @@ function exCard(e,i,D){
 }
 // the exercise search: the whole library plus every name you've ever logged (your own exercises included)
 function exList(){const d=$('exlist');if(!d)return;const names=[...new Set([...Object.keys(EX),...S.logs.flatMap(L=>(L.ex||[]).map(x=>x.n))])].filter(Boolean).sort();if(d.childElementCount===names.length)return;d.innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('')}
+// ---------- which sessions belong to today ----------
+// Plans that name their days ("Thu AM - Easy run") follow the calendar: the Forge opens on today's session or sessions, and a day with none is
+// a rest day. Plans without day names run in order, and rest on the days the training week marks as rest. a.go = the date someone chose to
+// train anyway or picked another session; a.sk = sessions skipped today.
+const WDN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const sName=n=>String(n||'').replace(/^\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*(am|pm)?\s*[-–·:]\s*/i,'')||String(n||'');
+const sPart=n=>{const m=String(n||'').match(/^\s*[a-z]+\s+(am|pm)\b/i);return m?(m[1].toLowerCase()==='am'?'Morning':'Evening'):''};
+const byDay=p=>w=>{const d=daysFor(p,w)||[];return d.length>0&&d.every(x=>WDI(x[0])>=0)};
+function todayPlan(){const p=prog(),a=S.active,T=logDay(),wd=(pd(T).getDay()+6)%7,mon=addDay(T,-wd),real=S.logs.filter(l=>l.pid===p.id&&!l.sample),lab=byDay(p)(a.week);
+ // a new calendar week: a named-day plan moves on to its next week, once yesterday's question is settled
+ if(lab&&a.go!==T&&a.week<p.weeks&&!catchUp()&&real.some(l=>l.week===a.week&&l.date<mon)&&!real.some(l=>l.week===a.week&&l.date>=mon)){a.week++;a.day=0;save()}
+ const ds=daysFor(p,a.week);if(a.day>=ds.length)a.day=0;
+ const sk=a.sk&&a.sk.d===T?a.sk.l:[],did=real.filter(l=>l.date===T);
+ if(a.go===T)return{T,wd,ds,mode:'go',list:[a.day],did};
+ // brand new on a built-in program: start at the first session, whatever day it is. Your own and race plans keep to their calendar from day one
+ if(!real.length&&!p.custom&&!sk.length)return{T,wd,ds,mode:'train',list:[a.day],did};
+ if(!lab){let rest=false;try{const W=JSON.parse(localStorage.getItem('hub.week.v1'));rest=!!(W&&W.days&&W.days[wd]&&W.days[wd].type==='rest')}catch(e){}
+  return did.length||sk.length?{T,wd,ds,mode:'done',list:[],did}:{T,wd,ds,mode:rest&&real.length?'rest':'train',list:[a.day],did}}
+ // the week was finished early: the rest of this calendar week is free
+ const early=a.week>1&&!real.some(l=>l.week===a.week)&&real.some(l=>l.week===a.week-1&&l.date>=mon);
+ const list=early?[]:ds.map((d,i)=>i).filter(i=>WDI(ds[i][0])===wd),left=list.filter(i=>!doneIn(p,a.week,i)&&!sk.includes(i));
+ if(left.length){if(!left.includes(a.day)){a.day=left[0];save()}return{T,wd,ds,mode:'train',list,did}}
+ return{T,wd,ds,mode:did.length?'done':list.length?'off':'rest',list,did,early}}
+// the next session after today, and any missed ones from earlier this week
+function upNext(t){const p=prog(),a=S.active,ds=t.ds,open=ds.map((d,i)=>i).filter(i=>!doneIn(p,a.week,i));if(!byDay(p)(a.week))return{next:a.day,when:'',missed:[]};
+ if(t.early){const i=open[0]??0,w=WDI(ds[i][0]);return{next:i,when:t.wd===6&&!w?'Tomorrow':'Next '+WDN[w],missed:[]}}
+ const later=open.filter(i=>WDI(ds[i][0])>t.wd),missed=open.filter(i=>WDI(ds[i][0])<t.wd);
+ if(later.length){const w=WDI(ds[later[0]][0]);return{next:later[0],when:w===t.wd+1?'Tomorrow':WDN[w],missed}}
+ const nd=a.week<p.weeks?daysFor(p,a.week+1):null;return{next:-1,name:nd?nd[0][0]:'',when:nd?(WDI(nd[0][0])===0&&t.wd===6?'Tomorrow':'Next '+WDN[WDI(nd[0][0])]):'',missed}}
+function moreRow(){return `<div class="more"><button class="btn ghost" data-act="fw">Log a different workout</button><button class="btn ghost" data-act="lp">Log another day</button><button class="btn ghost" data-act="pickday">Do another session</button></div>`}
+function pickDay(){const p=prog(),a=S.active,ds=daysFor(p,a.week);dlg(`<div class="dh"><h3>Pick a session</h3><button class="x" data-act="close" aria-label="Close">×</button></div><p class="small muted">Week ${a.week} of ${p.weeks}. It opens as today's session.</p><div class="plist">${ds.map((d,i)=>`<button data-act="day" data-day="${i}"><span>${WDI(d[0])>=0?`<small>${WDN[WDI(d[0])]}${sPart(d[0])?' '+sPart(d[0]).toLowerCase():''}</small>`:''}${esc(sName(d[0]))}</span>${doneIn(p,a.week,i)?'<span class="ok">✓ Done</span>':''}</button>`).join('')}</div>`)}
+function restScreen(t){const p=prog(),a=S.active,u=upNext(t),ds=t.ds,nm=u.next>=0?ds[u.next][0]:u.name,done=t.mode==='done'||t.mode==='off';
+ const row=(i,lab)=>`<button class="nx" data-act="day" data-day="${i}"><span><small>${esc(lab)}</small>${esc(sName(ds[i][0]))}</span><b>Do it today</b></button>`;
+ $('v-today').innerHTML=`${spaceCard(p)}<section class="restd"><div class="rmid"><div class="kick">${WDN[t.wd]} · Week ${t.early?a.week-1:a.week} of ${p.weeks}</div>
+ <h2>${done?'Done for today':'Rest day'}</h2><p>${done?(t.did.length?t.did.map(l=>esc(sName(l.name))).join(' and ')+' logged. Eat, sleep, go again.':'Nothing left on the plan today.'):'Nothing on the plan today. Recovery is where the work pays off.'}</p>
+ ${t.mode==='rest'?'<ul class="rl"><li>Sleep 8 hours</li><li>Hit your protein</li><li>An easy walk or stretch if you\'re stiff</li></ul>':''}</div>
+ <div class="rbot">${u.missed.map(i=>row(i,'Missed '+WDN[WDI(ds[i][0])])).join('')}${nm?(u.next>=0?row(u.next,u.when?'Next up · '+u.when:'Next up'):`<div class="nx"><span><small>Next up · ${esc(u.when)}</small>${esc(sName(nm))}</span></div>`):''}
+ ${moreRow()}</div></section>`}
 function today(){exList();
  if(S.active.complete&&nextOf(prog())){doneCard();return}
- const p=prog(),a=S.active,ds=daysFor(p,a.week);if(a.day>=ds.length)a.day=0;
+ if(catchUp()&&S.active.go!==logDay()){$('v-today').innerHTML=`<section class="restd"><div class="rmid">${catchCard()}</div><div class="rbot"><button class="btn ghost" data-act="cu-later">Not now, show me today</button></div></section>`;return}
+ const t=todayPlan();if(t.mode!=='train'&&t.mode!=='go'){restScreen(t);return}
+ const p=prog(),a=S.active,ds=daysFor(p,a.week);
  const ph=phaseOf(p,a.week),D=draft(),E=exsNow(),[d,n]=counts();
  const mins=Math.max(15,Math.round(E.reduce((t,e)=>{const r=String(e.reps),h=r.match(/(\d+(?:\.\d+)?)\s*h/),m=r.match(/(\d+)\s*min/),s=r.match(/^(\d+)\s*s\b/),km=r.match(/(\d+(?:\.\d+)?)\s*km/),me=r.match(/^(\d+)\s*m\b/);return t+e.sets*(Math.min(e.rest,240)+(h||m?(h?h[1]*3600:0)+(m?m[1]*60:0):s?+s[1]:km?km[1]*240:me?me[1]*1.5:40))},0)/300)*5);
  const real=S.logs.filter(l=>l.pid===p.id&&!l.sample).length;
- $('v-today').innerHTML=`<div class="today"><div class="col">${catchCard()}${spaceCard(p)}
- <section class="box hero"><div class="hero-top"><div><div class="kick">${esc(p.name)} · Week ${a.week} of ${p.weeks}${a.raceDate&&a.raceDate>=td()?` · <span style="color:var(--ink)">race in ${Math.round((pd(a.raceDate)-pd(td()))/864e5)} days</span>`:''}</div><h2>${esc(ds[a.day][0])}</h2>
+ $('v-today').innerHTML=`<div class="today"><div class="col">${spaceCard(p)}${t.list.length>1?`<div class="two" role="group" aria-label="Today's sessions">${t.list.map(i=>`<button data-act="dayin" data-day="${i}" aria-current="${i===a.day}"><small>${sPart(ds[i][0])||'Session '+(t.list.indexOf(i)+1)}${doneIn(p,a.week,i)?' · ✓ done':''}</small>${esc(sName(ds[i][0]))}</button>`).join('')}</div>`:''}
+ <section class="box hero"><div class="hero-top"><div><div class="kick">${(t.mode==='go')&&WDI(ds[a.day][0])>=0&&WDI(ds[a.day][0])!==t.wd?WDN[WDI(ds[a.day][0])]+"'s session, today":WDN[t.wd]} · Week ${a.week} of ${p.weeks}${a.raceDate&&a.raceDate>=td()?` · <span style="color:var(--ink)">race in ${Math.round((pd(a.raceDate)-pd(td()))/864e5)} days</span>`:''}</div><h2>${esc(sName(ds[a.day][0]))}</h2>
  <div class="stats"><span><b>${E.length}</b>exercises</span><span><b>${E.reduce((t,e)=>t+e.sets,0)}</b>sets</span><span><b>~${mins}</b>min</span></div></div>
  <div class="ring" id="ring">${ring(d,n)}</div></div>
  <div class="rule"><b>${esc(ph[0])} block</b><span>${esc(ph[3])}</span></div>
- <div class="days" role="group" aria-label="Pick a day">${ds.map((x,i)=>{const dn=doneIn(p,a.week,i);return `<button data-act="day" data-day="${i}" class="${dn?'done':''}" aria-current="${i===a.day}">${esc(x[0])}<small>${dn?'✓ Done':i===a.day?'Today':'Day '+(i+1)}</small></button>`}).join('')}</div>
  ${S.logs.some(l=>l.sample)?'<p class="small dim" style="margin-top:12px">You are seeing five weeks of sample history so the app opens mid-use. It clears when you finish your first real session, and you start from week 1.</p>':''}
  </section>
- <button class="btn ghost lp-cta" data-act="lp">+ Log another day or session</button>
- <button class="btn ghost lp-cta" data-act="fw" style="margin-top:8px">Did a different workout today?</button>
  ${E.map((e,i)=>exCard(e,i,D)).join('')}
  <button class="btn ghost wide" data-act="addex">+ Add an exercise</button>
  <div class="box"><label for="notes">Session notes</label><textarea id="notes" placeholder="Sleep, energy, anything that felt off">${esc(D.notes||'')}</textarea></div>
  ${whenBox()}
  <button class="btn wide" data-act="finish" id="finish">Finish session</button>
- <div class="endrow"><button class="link" data-act="skip">Skip this day</button></div>
+ <div class="endrow"><button class="link" data-act="skip">Skip this session</button>${t.mode==='go'?'<button class="link" data-act="backtoday">Back to today</button>':''}</div>
+ ${moreRow()}
  </div>
  <aside class="col side">
  <div class="box"><h3>Your ${p.weeks}-week plan</h3><p class="small muted" style="margin:-4px 0 14px">${real} sessions logged. The white line is this week.</p>${timeline(p,a.week)}
  <div class="endrow"><button class="link" data-act="goplan" data-id="${p.id}">See the full plan and the research</button></div></div>
- <div class="box"><h3>Week ${a.week}</h3>${ds.map((x,i)=>`<div class="li"><span>${esc(x[0])}</span>${doneIn(p,a.week,i)?'<span class="ok">✓ Done</span>':i===a.day?'<b>Today</b>':'<span class="dim">To do</span>'}</div>`).join('')}</div>
+ <div class="box"><h3>Week ${a.week}</h3>${ds.map((x,i)=>`<div class="li"><span>${WDI(x[0])>=0?`<small>${WDN[WDI(x[0])]}${sPart(x[0])?' '+sPart(x[0]).toLowerCase():''}</small>`:''}${esc(sName(x[0]))}</span>${doneIn(p,a.week,i)?'<span class="ok">✓ Done</span>':i===a.day?'<b>Today</b>':'<span class="dim">To do</span>'}</div>`).join('')}</div>
  <div class="box"><h3>How to progress</h3><ul class="why small">${(p.rules||[]).slice(0,5).map(r=>`<li>${esc(r)}</li>`).join('')}<li>Your next weight is filled in for you. Tick each set as you finish it: that starts the rest timer and tells the app whether to add weight next time.</li></ul></div>
  </aside></div>`;
 }
 const seqOf=p=>p.seq||p.id;
 const blocks=s=>P.filter(x=>!x.custom&&seqOf(x)===s).sort((x,y)=>(x.block||1)-(y.block||1));
 const nextOf=p=>p.custom?null:blocks(seqOf(p)).find(x=>(x.block||1)===(p.block||1)+1)||null;
-function advance(){const p=prog(),a=S.active,n=daysFor(p,a.week).length;let i=a.day+1;while(i<n&&doneIn(p,a.week,i))i++;if(i<n){a.day=i;return}a.day=0;a.week++;if(a.week>p.weeks){const nx=nextOf(p);if(nx){a.week=p.weeks;a.complete=1;(QUIET?()=>{}:toast)('Block complete. Your next block is ready.')}else{a.week=1;(QUIET?()=>{}:toast)('Program complete. Run it again a little heavier, or pick a new one.')}}}
+function advance(){const p=prog(),a=S.active;delete a.go;const n=daysFor(p,a.week).length;let i=a.day+1;while(i<n&&doneIn(p,a.week,i))i++;if(i<n){a.day=i;return}a.day=0;a.week++;if(a.week>p.weeks){const nx=nextOf(p);if(nx){a.week=p.weeks;a.complete=1;(QUIET?()=>{}:toast)('Block complete. Your next block is ready.')}else{a.week=1;(QUIET?()=>{}:toast)('Program complete. Run it again a little heavier, or pick a new one.')}}}
+// sessions on the same weekday belong together; plans without day names stay Day 1, Day 2...
+function dayGroups(L){const out=[];L.forEach((d,i)=>{const w=L.every(x=>WDI(x[0])>=0)?WDI(d[0]):-1,g=w>=0&&out.find(x=>x.w===w);if(g)g.d.push(d);else out.push({w,t:w>=0?WDN[w]:'Day '+(i+1),d:[d]})});return out}
 function doneCard(){const p=prog(),nx=nextOf(p),B=blocks(seqOf(p)),real=S.logs.filter(l=>l.pid===p.id&&!l.sample);
  $('v-today').innerHTML=`<div class="box hero"><div class="kick">${esc(p.name)} · complete</div><h2>Block ${p.block||1} done.</h2>
  <div class="stats"><span><b>${real.length}</b>sessions</span><span><b>${real.reduce((t,L)=>t+setsDone(L),0)}</b>sets</span><span><b>${(real.reduce((t,L)=>t+vol(L),0)/1000).toFixed(1)}</b>tonnes</span></div>
@@ -536,7 +580,7 @@ function fwSave(){const ex=[...document.querySelectorAll('.fwx')].map(b=>({n:Str
 let ALLP=0,PV=null,PPH=0;
 const GEN=['Warm up: 5 minutes of easy cardio, then 2–4 lighter sets of your first lift (tap Warm-up on any lift).','RPE 8 means you could have done 2 more reps. RPE 7 means 3 more. "RIR" is reps in reserve.','Rest the full time on heavy lifts. Short rests cost strength.','"AMRAP" means as many good reps as possible. "/side" means each side.','Sleep 7–9 hours and eat about 1.6–2.2 g of protein per kg of bodyweight each day.'];
 function planText(p){return [`${p.name.toUpperCase()} · ${p.days} days a week · ${p.weeks} weeks · ${p.level}`,p.sum,'','WHY IT WORKS',...(p.why||[]).map(x=>'- '+x),'','HOW TO RUN IT',...(p.rules||[]).map(x=>'- '+x),'','BLOCKS',...p.phases.map(f=>`- ${f[0]} (${wks(f).toLowerCase()}): ${f[3]}`),
- ...p.phases.filter(f=>f[4]).map(f=>`\n== ${f[0]}, ${wks(f).toLowerCase()} ==\n`+f[4].map((d,i)=>`Day ${i+1}: ${d[0]}\n`+d[1].map(e=>viewEx(p,e)).map(e=>`  - ${e[0]}: ${e[1]} × ${e[2]}${e[3]?', rest '+fmtRest(e[3]):''}${e[4]?', '+e[4]:''}`).join('\n')).join('\n'))].join('\n')}
+ ...p.phases.filter(f=>f[4]).map(f=>`\n== ${f[0]}, ${wks(f).toLowerCase()} ==\n`+f[4].map((d,i)=>`${WDI(d[0])>=0?'':`Day ${i+1}: `}${d[0]}\n`+d[1].map(e=>viewEx(p,e)).map(e=>`  - ${e[0]}: ${e[1]} × ${e[2]}${e[3]?', rest '+fmtRest(e[3]):''}${e[4]?', '+e[4]:''}`).join('\n')).join('\n'))].join('\n')}
 function plan(){
  const p=byId(PV)||prog(),cur=p.id===S.active.pid,pd=p.phases.map((f,i)=>[f,i]).filter(([f])=>f[4]);if(PPH>=pd.length)PPH=0;const [f]=pd[PPH];
  $('v-plan').innerHTML=`<div class="picker" role="group" aria-label="Choose a program">${P.filter(x=>x.custom||(x.block||1)===1&&(ALLP||!S.kit||x.id===seqOf(p)||x.id===seqOf(prog())||!doable(x,S.kit).miss)).map(x=>`<button data-act="pv" data-id="${x.id}" aria-pressed="${x===p||(!p.custom&&!x.custom&&x.id===seqOf(p))}">${esc(x.name)}${x.id===S.active.pid||(!x.custom&&seqOf(prog())===x.id&&!prog().custom)?' ·  current':''}</button>`).join('')}${S.kit&&S.kit.k!=='gym'?`<button data-act="allp" aria-pressed="false">${ALLP?'Only what I can do':'Show all'}</button>`:''}</div>
@@ -549,7 +593,7 @@ function plan(){
  ${p.why&&p.why.length?`<div class="sec"><h3>Why it works</h3><div class="box"><ul class="why">${p.why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`:''}
  <div class="sec"><h3>How the ${p.weeks} weeks run</h3><div class="box">${timeline(p,cur?S.active.week:0)}</div></div>
  <div class="sec"><h3>The sessions</h3>${pd.length>8?`<div style="max-width:340px;margin-bottom:12px"><label for="pph-sel">Show week</label><select id="pph-sel">${pd.map(([g],i)=>`<option value="${i}" ${i===PPH?'selected':''}>${wks(g)} · ${esc(g[0])}</option>`).join('')}</select></div>`:pd.length>1?`<div class="seg" role="group" aria-label="Choose a block">${pd.map(([g],i)=>`<button data-act="pph" data-i="${i}" aria-pressed="${i===PPH}">${esc(g[0])} · ${wks(g).replace('Weeks','wk').replace('Week','wk')}</button>`).join('')}</div>`:''}
- <div class="daygrid">${f[4].map((d,i)=>`<div class="box dayc"><h3><span>Day ${i+1}</span>${esc(d[0])}</h3>${d[1].map(e=>viewEx(p,e)).map(e=>`<div class="li"><span>${esc(e[0])}${e[4]||e[3]?`<small>${[e[4],e[3]?'rest '+fmtRest(e[3]):''].filter(Boolean).map(esc).join(' · ')}</small>`:''}</span><b>${e[1]} × ${esc(e[2])}</b></div>`).join('')}</div>`).join('')}</div></div>
+ <div class="daygrid">${dayGroups(f[4]).map(g=>`<div class="box dayc">${g.d.map((d,n)=>`<h3${n?' style="margin-top:18px"':''}><span>${n?'':esc(g.t)}${n||!sPart(d[0])?'':' · '}${sPart(d[0])}</span>${esc(sName(d[0]))}</h3>${d[1].map(e=>viewEx(p,e)).map(e=>`<div class="li"><span>${esc(e[0])}${e[4]||e[3]?`<small>${[e[4],e[3]?'rest '+fmtRest(e[3]):''].filter(Boolean).map(esc).join(' · ')}</small>`:''}</span><b>${e[1]} × ${esc(e[2])}</b></div>`).join('')}`).join('')}</div>`).join('')}</div></div>
  <div class="sec"><h3>How to run it</h3><div class="box"><ul class="why">${[...(p.rules||[]),...GEN].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
 }
 // ---------- programs ----------
@@ -977,8 +1021,8 @@ function catchUp(){const p=prog(),a=S.active;if(!p||a.complete||S.logs.some(l=>l
  const d=(daysFor(p,a.week)||[])[a.day];if(!d)return null;const yw=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][pd(Y).getDay()];if(!new RegExp('^'+yw+'\\b').test(d[0]))return null;
  if(S.logs.some(l=>!l.sample&&l.date===Y))return null;return {date:Y,name:d[0]}}
 let CUNO=false;
-function catchCard(){const c=catchUp();if(!c)return '';if(CUNO)return `<div class="box" style="border-color:var(--gold)"><b>No worries. Do ${esc(c.name.replace(/^\w+ - /,''))} today, or skip it?</b><div class="acts" style="margin-top:10px"><button class="btn" data-act="cu-today">Do it today</button><button class="btn ghost" data-act="cu-skip">Skip it</button></div></div>`;
- return `<div class="box" style="border-color:var(--gold)"><b>You had ${esc(c.name)} planned yesterday. Did you do it?</b><div class="acts" style="margin-top:10px"><button class="btn" data-act="cu-yes">Yes, as planned</button><button class="btn ghost" data-act="cu-diff">Yes, but different</button><button class="btn ghost" data-act="cu-no">No, I missed it</button></div></div>`}
+function catchCard(){const c=catchUp();if(!c)return '';if(CUNO)return `<div class="box" style="border-color:var(--gold)"><b>No worries. Do ${esc(sName(c.name))} today, or skip it?</b><div class="acts" style="margin-top:10px"><button class="btn" data-act="cu-today">Do it today</button><button class="btn ghost" data-act="cu-skip">Skip it</button></div></div>`;
+ return `<div class="box" style="border-color:var(--gold)"><b>You had ${esc(sName(c.name))} planned yesterday. Did you do it?</b><div class="acts" style="margin-top:10px"><button class="btn" data-act="cu-yes">Yes, as planned</button><button class="btn ghost" data-act="cu-diff">Yes, but different</button><button class="btn ghost" data-act="cu-no">No, I missed it</button></div></div>`}
 // ---------- log a past or other session ----------
 // Up to 7 days back (and today). Any program, any week and day, or a free activity (gym, run, ride...).
 // The same late-logging rule as everywhere: yesterday counts in full (2 a week), older goes to history only.
@@ -1152,6 +1196,9 @@ function publishToday(){if(QUIET||!S||!S.active)return;publishWeek();const p=pro
   // Fallback when the Forge isn't loaded: push log into tb.v2.logs (new id and date), set tb.v2.active to active, and if clearSample drop sample logs and bw.
   fallback:dry&&dry.ok?{log:dry.log,active:dry.active,clearSample:dry.clearSample}:null};
  try{localStorage.setItem('tb.today',JSON.stringify(snap))}catch(e){}}
+// the hub calls this when someone comes back to the Forge: land on today, and refresh if the day has changed. A workout in progress is left alone.
+let SEEN='';
+window.forgeHome=()=>{const T=logDay();if(VIEW!=='today'||SEEN!==T){show('today');scrollTo(0,0)}SEEN=T};
 window.forgeToday=()=>{publishToday();try{return JSON.parse(localStorage.getItem('tb.today'))}catch(e){return null}};
 window.forgeQuickLog=(note,opt)=>{const r=logPlanned(note,opt&&opt.when);if(r.ok){OPEN={};save();try{show(VIEW)}catch(e){}}return r};
 // ---------- routing & events ----------
@@ -1206,9 +1253,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case 'fw-save':fwSave();break
  case 'fw-rep':{if(FWL){advance();save();today();toast('Plan moved on: today\'s session counted as replaced.')}dclose();FWL=null;break}
  case 'fw-keep':dclose();FWL=null;toast('Today\'s session is still on.');today();break
- case 'day':S.active.day=+t.dataset.day;OPEN={};save();today();break;
+ case 'day':S.active.day=+t.dataset.day;S.active.go=logDay();OPEN={};try{dclose()}catch(e){}save();show('today');scrollTo(0,0);break;
+ case 'dayin':S.active.day=+t.dataset.day;OPEN={};save();today();break;
+ case 'pickday':pickDay();break;
+ case 'backtoday':delete S.active.go;OPEN={};save();today();scrollTo(0,0);break;
+ case 'cu-later':S.catchDone=(catchUp()||{}).date;CUNO=false;save();today();break;
  case 'finish':finish(t);break;
- case 'skip':advance();OPEN={};save();today();scrollTo(0,0);break;
+ case 'skip':{const a=S.active,T=logDay();a.sk={d:T,l:[...(a.sk&&a.sk.d===T?a.sk.l:[]),a.day]}}advance();OPEN={};save();today();scrollTo(0,0);break;
  case 'goplan':PV=t.dataset.id;PPH=0;show('plan');scrollTo(0,0);break;
  case 'view':show(t.dataset.v);scrollTo(0,0);break;
  case 'pv':PV=t.dataset.id;PPH=0;plan();break;
@@ -1234,9 +1285,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case 'allp':ALLP=!ALLP;plan();break;
  case 'when':WHEN=t.dataset.w;if(WHEN!=='earlier')WHENDATE='';today();$('finish')?.scrollIntoView({block:'center'});break;
  case 'cu-yes':{const r=logPlanned('Done as planned (logged the next day)','yesterday');if(r.ok){OPEN={};save();today();scrollTo(0,0);toast(r.late?'Logged for yesterday, as history (back-date limit reached)':'Logged for yesterday. Nice work.')}break}
- case 'cu-diff':WHEN='yesterday';S.catchDone=(catchUp()||{}).date;save();today();$('finish')?.scrollIntoView({block:'center'});toast('Log what you did below. When is set to Yesterday.');break;
+ case 'cu-diff':WHEN='yesterday';S.active.go=logDay();S.catchDone=(catchUp()||{}).date;save();today();$('finish')?.scrollIntoView({block:'center'});toast('Log what you did below. When is set to Yesterday.');break;
  case 'cu-no':CUNO=true;today();break;
- case 'cu-today':S.catchDone=(catchUp()||{}).date;CUNO=false;save();today();toast('It stays as today\'s session');break;
+ case 'cu-today':S.catchDone=(catchUp()||{}).date;S.active.go=logDay();CUNO=false;save();today();toast('It stays as today\'s session');break;
  case 'cu-skip':{S.catchDone=(catchUp()||{}).date;CUNO=false;advance();OPEN={};save();today();scrollTo(0,0);toast('Skipped. On to the next session.');break}
  case 'lp':lpOpen();break;
  case 'lpmore':LP.done=null;LP.note='';LP.name='';LP.mins='';LP.km='';lpRender();break;
@@ -1273,7 +1324,7 @@ try{let ch=0;(S.custom||[]).forEach((p,i)=>{if(!p.event)return;const from=spaceF
  if(br&&(p.version||p.weeks)===p.weeks){const np=buildEvent(ev,br,p.weeks,p.raceDate);fitEvent(np,ev,kitSet(K_()));p.phases=p.phases.map((f,k)=>f[1]>=from&&np.phases[k]&&np.phases[k][1]===f[1]?np.phases[k]:f);Object.assign(p.lib=p.lib||{},np.lib)}else respaceProg(p,from);ch++});if(ch){syncCustom();save()}}catch(e){}
 try{publishToday()}catch(e){}
 const go=()=>{const v=location.hash.slice(1);show(V.includes(v)?v:'today')};
-go();addEventListener('hashchange',go);
+go();SEEN=logDay();addEventListener('hashchange',go);
 // Set by the hub's first-run setup: open on the race list, at the right kind of event, until a race or program is started.
 if(S.pick){const c=S.pick;show('programs');setTimeout(()=>{const h=[...document.querySelectorAll('.evcat')].find(x=>x.textContent===c)||$('evs');if(h){h.style.scrollMarginTop='140px';h.scrollIntoView({block:'start'})}},80)}
 }

@@ -2,7 +2,7 @@
 <html lang="en-AU" data-zone="hq">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Stay Delusional</title>
 <meta name="claude:search" content="A self-improvement command centre that joins up to four tools you can switch on or off: training (the Forge), nutrition (the Lab), daily standards (the Dojo) and money (the Vault). Logging earns XP toward a level and rank, with daily directives you can customise, a streak chain with shields, a weekly target, commendations, a rivals board for invited friends, and prompts for bringing your own plan in from Claude. Matte black and graphite with brass detail, like a private operations dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -992,18 +992,41 @@ function mergeG(r){const tot=G.tot,lv=G.lv,su={...(r.su||{})},ach={...(r.ach||{}
  Object.entries(G.su||{}).forEach(([z,d])=>{if(d&&(!su[z]||(su[z]!=='pre'&&d!=='pre'&&d<su[z])||d==='pre'))su[z]=d});
  Object.entries(G.ach||{}).forEach(([k,d])=>{if(d&&(!ach[k]||d<ach[k]))ach[k]=d});
  Object.assign(G,r,{su,ach});if(tot!=null)G.tot=tot;if(lv!=null)G.lv=lv;if(G.suInit||r.suInit)G.suInit=1}
-const SYNC={adapter:null,meta:get('hub.sync.v1')||{},pushing:false,
+// Logs that two devices can both add to are merged, never replaced: a stale copy (an old tab, a laptop that was asleep) must not wipe
+// what the phone logged. Food merges entry by entry (day + time id). Deletions are remembered in v.del so they stay deleted;
+// a re-added entry carries r (when) and beats the deletion. hub.log.v1 merges day by day.
+const jp=s=>{try{const v=JSON.parse(s);return v&&typeof v==='object'?v:null}catch(e){return null}};
+const canon=v=>Array.isArray(v)?'['+v.map(canon).join()+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>k+':'+canon(v[k])).join()+'}':JSON.stringify(v);
+const foodDays=v=>{const o={};Object.entries(v&&v.days||{}).forEach(([d,x])=>{const E=Array.isArray(x)?x:x&&Array.isArray(x.entries)?x.entries:[];E.forEach(e=>{if(e&&e.t)o[d+'|'+e.t]=e})});return o};
+const foodSig=v=>canon([foodDays(v),v&&v.del||{}]);
+function mergeFood(a,b){const nw=(+a.updated||0)>=(+b.updated||0)?a:b,od=nw===a?b:a,N=foodDays(nw),O=foodDays(od),del={...(od.del||{})};
+ Object.entries(nw.del||{}).forEach(([k,t])=>{del[k]=Math.max(+del[k]||0,+t||0)});
+ const out={...od,...nw,v:1,days:{},updated:Math.max(+a.updated||0,+b.updated||0),del};
+ [...new Set([...Object.keys(N),...Object.keys(O)])].forEach(k=>{let e=N[k]||O[k];if(N[k]&&O[k]&&(+O[k].r||0)>(+N[k].r||0))e=O[k];if(del[k]&&del[k]>=(+e.r||0))return;const d=k.slice(0,10);(out.days[d]=out.days[d]||{entries:[]}).entries.push(e)});
+ Object.values(out.days).forEach(D=>{D.entries.sort((x,y)=>x.t-y.t);labTot(D)});return out}
+const emptyDay=x=>!x||!Object.keys(x).length;
+function mergeLog(a,b){/* b is the newer copy */const d={...(a.d||{})};Object.entries(b.d||{}).forEach(([k,x])=>{if(!emptyDay(x)||emptyDay(d[k]))d[k]=x});return{...a,...b,d}}
+const MERGE={'hub.foodlog.v1':{ok:v=>!!v&&!!v.days&&typeof v.days==='object',sig:foodSig,mix:(l,r)=>mergeFood(l,r)},'hub.log.v1':{ok:v=>!!v&&!!v.d&&typeof v.d==='object',sig:canon,mix:(l,r,rNew)=>rNew?mergeLog(l,r):mergeLog(r,l)}};
+const SYNC={adapter:null,pulled:0,meta:get('hub.sync.v1')||{},pushing:false,
  hash(v){let h=2166136261;for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+':'+v.length},
  keys(){const a=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(SYNC_RX.test(k)&&!SYNC_SKIP.has(k))a.push(k)}}catch(e){}return a},
- scan(){let ch=0;const seen=new Set();this.keys().forEach(k=>{seen.add(k);let v=null;try{v=localStorage.getItem(k)}catch(e){}const h=this.hash(v||''),m=this.meta[k];if(!m||m.h!==h){this.meta[k]={h,at:Date.now(),dirty:1};ch++}});
+ scan(){let ch=0;const seen=new Set();const disk=jp(localStorage.getItem('hub.sync.v1'))||{};this.keys().forEach(k=>{seen.add(k);let v=null;try{v=localStorage.getItem(k)}catch(e){}const h=this.hash(v||''),m=this.meta[k];if(!m||m.h!==h){const o=disk[k];if(o&&o.h===h){this.meta[k]=o;return}/* another tab already recorded this change */this.meta[k]={h,at:Date.now(),dirty:1};ch++}});
   Object.keys(this.meta).forEach(k=>{if(!seen.has(k)&&!this.meta[k].del){this.meta[k]={h:null,at:Date.now(),dirty:1,del:1};ch++}});
   if(ch){put('hub.sync.v1',this.meta);this.push()}return ch},
- async push(){if(!this.adapter||this.pushing)return;const d=Object.entries(this.meta).filter(([,m])=>m.dirty);if(!d.length)return;this.pushing=true;
-  try{await this.adapter.push(d.map(([k,m])=>({key:k,value:m.del?null:localStorage.getItem(k),at:m.at,del:!!m.del})));d.forEach(([k])=>{if(this.meta[k])delete this.meta[k].dirty});put('hub.sync.v1',this.meta)}catch(e){}this.pushing=false},
- apply(rows){let n=0;(rows||[]).forEach(r=>{if(!r||!SYNC_RX.test(r.key)||SYNC_SKIP.has(r.key))return;const m=this.meta[r.key];if(m&&m.at>=r.at)return;try{if(r.value==null)localStorage.removeItem(r.key);else localStorage.setItem(r.key,r.value)}catch(e){return}this.meta[r.key]=r.value==null?{h:null,at:r.at,del:1}:{h:this.hash(r.value),at:r.at};n++});
-  if(n){put('hub.sync.v1',this.meta);Object.keys(FR).forEach(z=>{FR[z]=null;READY[z]=null;const el=$('v-'+z);if(el)el.innerHTML=''});mergeG(get('hub.game.v1')||{});show(document.documentElement.dataset.zone||'hq')}return n},
- async connect(adapter){this.adapter=adapter;this.scan();try{this.apply(await adapter.pull())}catch(e){}if(adapter.onChange)adapter.onChange(rows=>this.apply(rows));this.push();try{dispatchEvent(new Event('mc:synced'))}catch(e){}}};
+ async push(){if(!this.adapter||this.pushing||(!this.pulled&&!(await this.pull())))return;if(this.pushing)return;const d=Object.entries(this.meta).filter(([,m])=>m.dirty);if(!d.length)return;let ok=0;this.pushing=true;
+  try{await this.adapter.push(d.map(([k,m])=>({key:k,value:m.del?null:localStorage.getItem(k),at:m.at,del:!!m.del})));d.forEach(([k,m])=>{if(this.meta[k]===m)delete m.dirty});put('hub.sync.v1',this.meta);ok=1}catch(e){}this.pushing=false;if(ok&&Object.values(this.meta).some(m=>m.dirty))this.push()},
+ apply(rows){let n=0,mine=0;(rows||[]).forEach(r=>{if(!r||!SYNC_RX.test(r.key)||SYNC_SKIP.has(r.key))return;const m=this.meta[r.key],M=MERGE[r.key];
+  if(M&&r.value!=null){let cur=null;try{cur=localStorage.getItem(r.key)}catch(e){}const L=jp(cur),R=jp(r.value);
+   if(M.ok(L)&&M.ok(R)){const x=M.mix(L,R,!(m&&m.at>=r.at)),s=M.sig(x),toR=s===M.sig(R),toL=s===M.sig(L),out=toR?r.value:toL?cur:JSON.stringify(x);
+    try{if(out!==cur)localStorage.setItem(r.key,out)}catch(e){return}this.meta[r.key]=toR?{h:this.hash(out),at:r.at}:{h:this.hash(out),at:Math.max(Date.now(),+r.at+1),dirty:1};if(!toR)mine=1;if(!toL)n++;else put('hub.sync.v1',this.meta);return}}
+  if(m&&m.at>=r.at)return;try{if(r.value==null)localStorage.removeItem(r.key);else localStorage.setItem(r.key,r.value)}catch(e){return}this.meta[r.key]=r.value==null?{h:null,at:r.at,del:1}:{h:this.hash(r.value),at:r.at};n++});
+  if(n){put('hub.sync.v1',this.meta);Object.keys(FR).forEach(z=>{FR[z]=null;READY[z]=null;const el=$('v-'+z);if(el)el.innerHTML=''});mergeG(get('hub.game.v1')||{});show(document.documentElement.dataset.zone||'hq')}if(mine)this.push();return n},
+ // download first, always: nothing is uploaded until the account's own copy has been read and merged
+ async pull(){if(!this.adapter)return 0;if(this.pulling)return this.pulling;return this.pulling=(async()=>{try{const R=await this.adapter.pull();this.pulled=Date.now();this.apply(R);return 1}catch(e){return 0}finally{this.pulling=null}})()},
+ async connect(adapter){this.scan();this.adapter=adapter;await this.pull();if(adapter.onChange)adapter.onChange(rows=>this.apply(rows));this.push();try{dispatchEvent(new Event('mc:synced'))}catch(e){}}};
 window.MainCharacterSync=SYNC;
+// coming back to a phone or laptop that was asleep: live updates were missed, so fetch before anything here is saved over them
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SYNC.pulled&&Date.now()-SYNC.pulled>60000)SYNC.pull()});
 // ---------- Strava data (hub.strava.v1, synced like every hub.* key) ----------
 // {athlete:{id,name}|null, last: ms of the last good sync, acts:[Strava's own fields, trimmed, plus seen/back/late]}.
 // back/late are fixed the first time an activity arrives, by the late-logging rule (see stAdd). Shape: plans/strava-forge-handoff.md
@@ -2527,7 +2550,7 @@ function labLoad(){const v=get(LABK);return v&&typeof v==='object'&&v.days&&type
 function labSave(v){v.v=1;v.updated=Date.now();put(LABK,v)}
 function labAddP(g,d,at){const v=labLoad(),D=labDay(v,d||today());let t=at||Date.now();while(D.entries.some(e=>e.t===t))t++;D.entries.push({t,ml:mealNow(new Date(t)),name:'Quick protein '+g+' g',kcal:Math.round(g*4),p:g,c:0,f:0,src:'quick'});labTot(D);labSave(v);return t}
 function lastQP(d){const D=(labLoad().days||{})[d||today()],E=D&&Array.isArray(D.entries)?D.entries:[];for(let i=E.length-1;i>=0;i--)if(E[i].src==='quick'&&QPRX.test(E[i].name||''))return E[i];return null}
-function labUndoP(){const v=labLoad(),D=labDay(v,today()),e=lastQP();if(!e)return 0;D.entries=D.entries.filter(x=>x.t!==e.t);labTot(D);labSave(v);return +e.p||0}
+function labUndoP(){const v=labLoad(),D=labDay(v,today()),e=lastQP();if(!e)return 0;D.entries=D.entries.filter(x=>x.t!==e.t);v.del={...(v.del||{}),[today()+'|'+e.t]:Date.now()};labTot(D);labSave(v);return +e.p||0}
 function labMigP(){if(DEMO)return;try{const l=getL(),cut=addD(today(),-59);let ch=0;Object.keys(l.d).forEach(d=>{const P=l.d[d]&&l.d[d].p;if(!Array.isArray(P)||!P.length)return;if(d>=cut){const base=pd(d);base.setHours(12,0,0,0);P.forEach((g,i)=>{if(+g>0)labAddP(+g,d,d===today()?Date.now()-(P.length-i)*1000:base.getTime()+i*1000)})}delete l.d[d].p;ch=1});if(ch)put(LK,l)}catch(e){}}
 const pTgt=()=>{if(G.ptgt)return G.ptgt;const k=+((get('hub.profile.v1')||{}).kg);return k>30?Math.round(k*2/5)*5:160};
 const money=x=>'A$'+(x%1?x.toFixed(2):x.toLocaleString());
@@ -2812,7 +2835,12 @@ document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest
 $('youtabs').addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(!b)return;if(b.dataset.yt==='cal')setTimeout(hcRender,0);if(b.dataset.yt==='start')setTimeout(stvRender,0);$('youtabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('[data-yp]').forEach(x=>x.hidden=x.dataset.yp!==b.dataset.yt);$('v-me').scrollTop=0});
 const FR={},READY={};
 const themeNow=()=>{const t=G.theme||'dark';return t==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t};
-function skin(z,f){try{const d=f.contentDocument;if(!d||!d.head)return;const lt=themeNow()==='light';d.documentElement.dataset.theme=lt?'light':'dark';const old=d.getElementById('hubskin');if(old)old.remove();if(!d.getElementById('hubfont')){const l=d.createElement('link');l.id='hubfont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&display=swap';d.head.append(l)}const css=((lt?SKINL[z]:SKIN[z])||'')+HF+PRESSCSS+(FIX[z]||'')+(MOB[z]?'@media(max-width:600px){'+MOB[z]+'}':'');if(css){const s=d.createElement('style');s.id='hubskin';s.textContent=css;d.head.append(s)}}catch(e){}}
+// The app behaves like an app: no pinch or double-tap zoom anywhere except Siege, which zooms its own map. iPhones ignore the viewport
+// setting in Safari, so the pinch gesture is stopped too. Scrolling is untouched. Phone text-size settings still work.
+const NOZOOM='html,body,body *{touch-action:pan-x pan-y}';
+function noZoom(d){if(!d||d.__nz)return;d.__nz=1;['gesturestart','gesturechange'].forEach(t=>d.addEventListener(t,e=>e.preventDefault(),{passive:false}));d.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});d.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false})}
+noZoom(document);document.head.insertAdjacentHTML('beforeend','<style>'+NOZOOM+'</style>');
+function skin(z,f){try{const d=f.contentDocument;if(!d||!d.head)return;noZoom(d);if(!d.getElementById('nz')){const n=d.createElement('style');n.id='nz';n.textContent=NOZOOM;d.head.append(n)}const lt=themeNow()==='light';d.documentElement.dataset.theme=lt?'light':'dark';const old=d.getElementById('hubskin');if(old)old.remove();if(!d.getElementById('hubfont')){const l=d.createElement('link');l.id='hubfont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&display=swap';d.head.append(l)}const css=((lt?SKINL[z]:SKIN[z])||'')+HF+PRESSCSS+(FIX[z]||'')+(MOB[z]?'@media(max-width:600px){'+MOB[z]+'}':'');if(css){const s=d.createElement('style');s.id='hubskin';s.textContent=css;d.head.append(s)}}catch(e){}}
 const ICO={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'};
 function applyTheme(){const lt=themeNow()==='light';document.documentElement.dataset.theme=lt?'light':'dark';const ic=$('themeico');if(ic)ic.innerHTML=lt?ICO.moon:ICO.sun;const tb=$('themebtn');if(tb)tb.setAttribute('aria-label',lt?'Switch to dark mode':'Switch to light mode');Object.entries(FR).forEach(([z,f])=>{if(f)skin(z,f)})}
 try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{if(G.theme==='auto')applyTheme()})}catch(e){}
@@ -2861,6 +2889,7 @@ function mount(z,el){
 }
 function show(v){
  if(v!=='hq'&&v!=='wire'&&v!=='me'&&v!=='zones'&&v!=='siege'&&!(ZK.includes(v)&&on(v)))v='hq';
+ if(v==='forge'&&document.documentElement.dataset.zone!=='forge'&&FR.forge)try{FR.forge.contentWindow.forgeHome()}catch(e){}
  if(ZK.includes(v)&&G.lastZone!==v){G.lastZone=v;saveG()}
  document.documentElement.dataset.zone=v;if(SHEETZ!==v&&TABH.has('sheet')){SHEETZ='';tabsHide('sheet',false)}if(TABH.has('kb')&&!focusedInput())tabsHide('kb',false);
  $('hq').hidden=v!=='hq';$('v-wire').hidden=v!=='wire';$('v-me').hidden=v!=='me';$('v-zones').hidden=v!=='zones';const wasSiege=!$('v-siege').hidden;$('v-siege').hidden=v!=='siege';if(v==='siege')mountSiege();else if(wasSiege)uprightCheck(true);ZK.forEach(z=>{const el=$('v-'+z);el.hidden=z!==v;if(z===v&&!FR[z])mount(z,el)});
@@ -3512,7 +3541,8 @@ document.addEventListener('change',e=>{if(!e.target||e.target.id!=='gmexp')retur
 if(STMSG)setTimeout(()=>toast(STMSG,'forge'),600);
 if(STRET)setTimeout(()=>{const b=document.querySelector('#youtabs [data-yt="body"]');if(b)b.click()},50);
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
-labMigP();
+// on the website this waits until the account's own copy is in: run on an old copy first, it stamped that copy as the newest
+if(window.MC_CONFIG)addEventListener('mc:synced',()=>{if(SYNC.pulled){labMigP();SYNC.scan()}});else labMigP();
 show(location.hash.slice(1)||'hq');
 if(!G.onb)onb(0);
 connect();
