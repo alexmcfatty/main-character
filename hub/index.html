@@ -3709,6 +3709,8 @@ document.addEventListener('change',e=>{if(!e.target||e.target.id!=='gmexp')retur
 if(STMSG)setTimeout(()=>toast(STMSG,'forge'),600);
 if(STRET)setTimeout(()=>{const b=document.querySelector('#youtabs [data-yt="body"]');if(b)b.click()},50);
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.mc==='go')show(String(e.data.v||'hq').replace(/^#/,''))});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.mc==='go')show(String(e.data.v||'hq'))}); // a tapped notification
 // on the website this waits until the account's own copy is in: run on an old copy first, it stamped that copy as the newest
 if(window.MC_CONFIG)addEventListener('mc:synced',()=>{if(SYNC.pulled){labMigP();SYNC.scan()}});else labMigP();
 show(location.hash.slice(1)||'hq');

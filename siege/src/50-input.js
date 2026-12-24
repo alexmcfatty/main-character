@@ -39,7 +39,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act
  if(A==='laysave'){const i=+LAYK[1];saveLayout(i,`Layout ${i+1}`);toast('Saved');refresh();return}
  if(A==='laygo'){const st=UI_STYLES.find(q=>q[0]===LAYK),r=st?applyStyle(LAYK,LSEED):loadLayout(+LAYK[1]);if(r&&r.ok===false){toast(r.why||'That layout wouldn\'t fit.');return}LAYK='now';MODAL='';uiSelClear();camReset();undoToast(`${st?st[1]+' layout':'Layout'} in place`);refresh();return}
  if(D.lm){MODAL='';TAB='base';uiSelClear();SEL=G.b.find(o=>o.t===D.lm)||null;if(SEL){lookAt(SEL);MODAL='life'}refresh();return}
- if(D.zone){try{parent.location.hash=D.zone}catch(x){}return}
+ // ask the app to switch: changing its address does nothing when the address already names that page (iPhone Home Screen app)
+ if(D.zone){try{parent.postMessage({mc:'go',v:D.zone},location.origin)}catch(x){}return}
  if(D.tab){SCR={};LSEL=TSEL=null;TLOOK=0;RSEL=0;WPICK='one';uiDrop();if(D.go)RTAB=D.go;if(D.tab==='build'||D.tab==='base'){TAB=D.tab;MODAL='';if(D.tab==='build'){const can=c=>Object.keys(B).some(t=>B[t].cat===c&&canBuy(t));if(!can(CAT))CAT=(CATS.find(c=>can(c[0]))||[CAT])[0]}}else{MODAL=D.tab;TAB='base'}uiSelClear();refresh();return}
  if(A==='goto'){MODAL='';uiDrop();TAB='base';ROW=null;SEL=G.b.find(o=>o.t===D.b)||null;lookAt(SEL);refresh();return}
  if(A==='gotoup'){const o=G.b.find(q=>q.t===D.b);if(!o)return;const back=MODAL==='army'&&D.b==='barracks';uiDrop();TAB='base';ROW=null;SEL=o;lookAt(o);WPICK='one';MODAL='up';UPBACK=back?o:null;refresh();return}
@@ -48,7 +49,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act
  if(A==='how'){MODAL='how';refresh();return}
  if(D.info){INFOBACK=MODAL==='info'?INFOBACK:MODAL;INFOK=D.info;MODAL='info';refresh();return}
  if(A==='close'){UPBACK=null;uiClose();return}
- if(A==='exit'){try{parent.location.hash='hq'}catch(x){}return}
+ if(A==='exit'){try{parent.postMessage({mc:'go',v:'hq'},location.origin)}catch(x){}return}
  if(A==='goal'){UPBACK=null;goRecommend();refresh();return}
  if(A==='cancel'){uiDrop();uiSelClear();refresh();return}
  if(A==='openlife'&&SEL){MODAL='life';refresh();return}

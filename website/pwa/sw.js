@@ -31,7 +31,7 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   const url = new URL((e.notification.data && e.notification.data.url) || './#hq', self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
-    for (const c of list) { if (c.url.startsWith(self.registration.scope)) { c.focus(); c.navigate && c.navigate(url); return; } }
+    for (const c of list) { if (c.url.startsWith(self.registration.scope)) { c.focus(); c.postMessage({ mc: 'go', v: new URL(url).hash.slice(1) || 'hq' }); c.navigate && c.navigate(url); return; } }
     return self.clients.openWindow(url);
   }));
 });
