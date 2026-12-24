@@ -1758,11 +1758,16 @@ function nextSnap(){if(!$('snap').hidden||!$('settings').hidden||!$('onb').hidde
 function openSnapKey(k){const i=snapItems().find(x=>x.k===k);if(i)openSnap(i)}
 // Camera only: photos come from a live camera, never the gallery. Where the browser won't give the page a camera
 // (some embedded views), phones fall back to the system camera via capture; desktops without one can't post photos.
+// Every photo picker goes through here. The input sits in the page until a photo is picked: iPhones can drop one that isn't
+// attached while the picker is open, and then nothing happens. Resolves to the file, or null if they backed out.
+let PICKF=null;
+function pickPhoto(cap){return new Promise(res=>{if(PICKF)PICKF(null);const f=document.createElement('input');f.type='file';f.accept='image/*';if(cap)f.setAttribute('capture',cap);f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+ const end=x=>{if(PICKF!==end)return;PICKF=null;res(x);setTimeout(()=>f.remove(),0)};PICKF=end;f.addEventListener('change',()=>end((f.files&&f.files[0])||null));f.addEventListener('cancel',()=>end(null));document.body.appendChild(f);f.click()})}
 let CAMS=null,CAMFACE='environment';
 function camClose(){try{CAMS&&CAMS.getTracks().forEach(t=>t.stop())}catch(e){}CAMS=null;$('cam').hidden=true}
 async function camStart(){try{CAMS&&CAMS.getTracks().forEach(t=>t.stop())}catch(e){}CAMS=await navigator.mediaDevices.getUserMedia({video:{facingMode:CAMFACE,width:{ideal:1600}},audio:false});const v=$('camv');v.srcObject=CAMS;await v.play()}
 function takePhoto(){return new Promise(async res=>{
- const fallback=()=>{const f=document.createElement('input');f.type='file';f.accept='image/*';f.setAttribute('capture','environment');f.onchange=async()=>{const x=f.files[0];if(!x)return res(null);try{const url=URL.createObjectURL(x);res(await fromSrc(url,true))}catch(e){res(null)}};f.click()};
+ const fallback=async()=>{const x=await pickPhoto('environment');if(!x)return res(null);try{const url=URL.createObjectURL(x);res(await fromSrc(url,true))}catch(e){res(null)}};
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return fallback();
  $('cam').hidden=false;$('camshut').onclick=()=>{const v=$('camv'),cv=document.createElement('canvas');cv.width=v.videoWidth;cv.height=v.videoHeight;cv.getContext('2d').drawImage(v,0,0);camClose();fromSrc(cv.toDataURL('image/jpeg',.9)).then(res)};
  $('camx').onclick=()=>{camClose();res(null)};$('camflip').onclick=()=>{CAMFACE=CAMFACE==='environment'?'user':'environment';camStart().catch(()=>{})};
@@ -2547,7 +2552,7 @@ function avSetHTML(){const has=okAv(G.av);return `<div class="avset">${avr(G.tag
 function avDone(msg){saveG();lastPush='';try{pushMe()}catch(e){}render(true);if(document.documentElement.dataset.zone==='wire')renderWire();try{if(!$('settings').hidden)drawSet()}catch(e){}toast(`<b>${msg}</b>`,'hq')}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-avpick],[data-avrm]');if(!b)return;e.preventDefault();e.stopPropagation();if(DEMO){toast('<b>Back to your save first</b>','hq');return}
  if(b.dataset.avrm){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Remove it?';return}G.av='';avDone('Photo removed');return}
- const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{const x=f.files&&f.files[0];if(!x)return;try{const d=await avCrop(x);if(!okAv(d))throw 0;G.av=d;avDone('Photo saved')}catch(err){toast('<b>Photo failed</b>try another image','hq')}};f.click()},true);
+ pickPhoto().then(async x=>{if(!x)return;let d;try{d=await avCrop(x);if(!okAv(d))throw 0}catch(err){toast('<b>Couldn\'t open that photo</b>try another one, or a screenshot of it','hq');return}G.av=d;avDone('Photo saved')})},true);
 // (i) buttons: explainers stay folded until asked for; open ones survive re-renders
 const IBO=new Set();
 const ib=(id,label)=>`<button type="button" class="ib" data-ib="${id}" aria-controls="ibp-${id}" aria-expanded="${IBO.has(id)}" aria-label="${esc(label||'More info')}">i</button>`;
@@ -3277,7 +3282,7 @@ async function scStart(){scStop();SCS=await navigator.mediaDevices.getUserMedia(
 function crop34From(src,w,h,mir){const r=3/4;let sw=w,sh=h;if(w/h>r)sw=h*r;else sh=w/r;const sx=(w-sw)/2,sy=(h-sh)/2,W=Math.min(900,Math.round(sw)),H=Math.round(W/r),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');if(mir){x.translate(W,0);x.scale(-1,1)}x.drawImage(src,sx,sy,sw,sh,0,0,W,H);return cv.toDataURL('image/jpeg',.8)}
 async function crop34(file){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});return crop34From(im,im.naturalWidth,im.naturalHeight,false)}finally{URL.revokeObjectURL(url)}}
 function bodyShot(ghost){return new Promise(async res=>{
- const pick=()=>{const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{try{res(f.files[0]?await crop34(f.files[0]):null)}catch(e){res(null)}};f.click()};
+ const pick=async()=>{const x=await pickPhoto();try{res(x?await crop34(x):null)}catch(e){res(null)}};
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return pick();
  const g=$('stghost');g.hidden=!ghost;if(ghost){g.src=ghost;g.style.opacity=$('stgop').value/100}$('stgrow').hidden=!ghost;$('stguide').hidden=!!ghost;
  $('sthint').textContent=ghost?'Line yourself up with the faint outline: same spot, same distance, same light.':'Head to knees in the frame, good light, phone at chest height. Prop it up and use the timer.';
@@ -3325,7 +3330,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.c
  else if(t.dataset.stx!=null){$('stsn').hidden=true;STD=null}
  else if(t.dataset.strate&&STD){stRead();STD.rate=+t.dataset.v;stDraw()}
  else if(t.dataset.stshot&&STD){stRead();const i=+t.dataset.stshot,v=await bodyShot(STD.ghost[i]);if(v&&STD){STD.pics[i]=v;stDraw()}}
- else if(t.dataset.stlibi&&STD){stRead();const i=+t.dataset.stlibi,f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{if(!f.files[0]||!STD)return;try{STD.pics[i]=await crop34(f.files[0]);stDraw()}catch(x){}};f.click()}
+ else if(t.dataset.stlibi&&STD){stRead();const i=+t.dataset.stlibi;pickPhoto().then(async x=>{if(!x||!STD)return;try{STD.pics[i]=await crop34(x);stDraw()}catch(e){}})}
  else if(t.dataset.stsel){const[k,i]=t.dataset.stsel.split(':');STSEL[k]=+i;stvRender()}
  else if(t.dataset.stbk){if(t.dataset.stbk==='on'){G.stBackup=true;saveG();stvRender();const n=await backupAll();toast(n?`<b>Backed up</b>${n} photo${n>1?'s':''}, private to you`:'<b>Backup on</b>new photos go to your private folder','hq')}else{if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Tap again: turn off and delete the backup';return}await cloudWipe();G.stBackup=false;saveG();stvRender();toast('<b>Backup off</b>photos now stay only on this phone','hq')}}
  else if(t.dataset.stwipe!=null){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Tap again to delete every Start photo for good';return}await cloudWipe();for(const k of allPicKeys())await picDel(k);if(G.start&&G.start.body){delete G.start.body;saveG()}stvRender();renderStartCta();toast('<b>Deleted</b>body photos removed from this phone and the backup','hq')}});
