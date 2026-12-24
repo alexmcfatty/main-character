@@ -192,13 +192,16 @@ function raidScreen(){const rv=RTAB==='rival';let e,main;
 // ---- raiders ----
 let TLOOK=0; // a level being previewed, 0 = the real one
 const tPicL=(k,l,cls)=>`<span class="pic ${cls||''}" data-pic="t|${k}|${l}"></span>`;
+// held back by the Armoury: offer the upgrade that fixes it (the Manor first, if that's what's holding the Armoury back), not a trip to the building
+function armNext(need){const a=armL(),m=a>=capL('barracks'),t=m?'th':'barracks',o=G.b.find(q=>q.t===t);
+ return `<button class="btn wide" data-act="gotoup" data-b="${t}">Upgrade ${m?'Manor':'Armoury'} to ${(o?o.l:a)+1} ${o?uiCost(upCost(o),'cr'):''}</button><p class="cap">${need}${m?` The next one needs Manor ${thL()+1} first.`:''}</p>`}
 function armyScreen(){const al=armL(),iv=intel(),can=trainable(),k=TSEL||can[0]||Object.keys(T).find(tOpen),t=T[k],lv=tLv(k),open=tOpen(k),look=TLOOK||lv,s=tStat(k,lv),up=open&&lv<TMAX,n=up?tStat(k,lv+1):null,c=up?t.up[lv-1]:0,capd=up&&lv>=tCap(),poor=up&&!capd&&iv<c;
  const mx=tStat(k,TMAX),row=(icon,nm,q)=>uiStat(icon,nm,fmt(s[q]),n?`+${fmt(Math.round(n[q]*10)/10-Math.round(s[q]*10)/10)}`:null,[s[q],n?n[q]:s[q],mx[q]]);
  const side=`<div class="hero">${tPicL(k,open?look:1,'xl'+(open?'':' dark'))}<div class="hero-t"><h3>${esc(t.n)}</h3>${open?`<em>Level ${lv}</em>`:`<em class="ec-lv">${ic('lock')}Armoury ${t.unlock}</em>`}${t.q?`<q>${esc(t.q.replace(/^["“]|["”]$/g,''))}</q>`:''}</div></div>${open?`<div class="lvs" role="group" aria-label="See each level">${[1,2,3,4,5].map(l=>`<button data-look="${l}" aria-pressed="${l===look}" class="${l<=lv?'on':''}" aria-label="Level ${l}">${l}</button>`).join('')}</div>`:''}
   <p class="role">${esc(t.role)}</p>
   <ul class="facts">${row('heart','Health','hp')}${t.heal?row('kit','Heals a second','heal'):row('hit','Damage a hit','dmg')}${uiFact(ic('crew')+'Crew space',t.hero?'None, 1 per raid':t.sp)}${uiFact(ic('shield')+(t.hero?'Tip':'Weak to'),esc(t.counter),'txt')}</ul>`;
- const foot=!open?`<button class="btn wide" data-act="goto" data-b="barracks">Go to Armoury</button><p class="cap">Unlocks at Armoury ${t.unlock}. Yours is ${al}.</p>`
-  :!up?`<span class="tag ok wide">${ic('tick')}Max level</span>`:capd?`<button class="btn wide" data-act="goto" data-b="barracks">Go to Armoury</button><p class="cap">Level ${lv+1} needs Armoury ${lv+1}.</p>`
+ const foot=!open?`${armNext(`Unlocks at Armoury ${t.unlock}. Yours is ${al}.`)}`
+  :!up?`<span class="tag ok wide">${ic('tick')}Max level</span>`:capd?`${armNext(`Training to level ${lv+1} needs Armoury ${lv+1}. Yours is ${al}.`)}`
   :`<button class="btn wide" data-tup="${k}" ${poor?'disabled':''}>Train to level ${lv+1} ${uiCost(c,'iv')}</button>${poor?`<p class="cap">${fmt(c-iv)} more Intel needed. Win it in raids.</p>`:''}`;
  return uiSheet({full:1,t:'Raiders',s:`<span class="opt">Armoury ${al} · </span>${armySize()} crew space`,r:`<button class="x flat" data-info="army" aria-label="How training works">${ic('help')}</button>`+uiWallet('iv'),b:uiSplit('army',side,foot,`<div class="roster">${Object.keys(T).map(q=>{const o=tOpen(q),l=tLv(q);return `<button class="hc${o?'':' is-lock'}" data-sel="${q}" aria-pressed="${q===k}">${tPic(q)}<b>${uiShort(q)}</b>${o?`<small>Level ${l}</small>`:`<small>${ic('lock')}Armoury ${T[q].unlock}</small>`}${can.includes(q)?`<em class="upb" aria-label="Can train">${ic('up')}</em>`:''}</button>`}).join('')}</div>`)})}
 
@@ -219,7 +222,7 @@ function upScreen(){const o=SEL;if(!o)return '';const t=B[o.t],l=o.l,nx=upCost(o
    <div class="col"><div class="lbl">Manor ${l+1} unlocks</div><div class="unl">${lo?`<span class="ub"><i>${ic('up')}</i><b>Level ${LVCAP[l]}</b><small>upgrades</small></span>`:''}<span class="ub">${bPic('barracks',Math.min(10,l+1))}<b>Armoury ${l+1}</b><small>${esc(Object.keys(T).filter(k=>T[k].unlock===l+1).map(k=>T[k].n).join(', ')||'level')}</small></span>${g.map(x=>`<span class="ub${x.nw?' nw':''}">${bPic(x.t,1)}<b>${esc(B[x.t].n)}</b><small>${x.nw?'New':'+'+x.n}</small></span>`).join('')}</div></div></div>`}
  else{const nu=o.t==='barracks'&&next?Object.keys(T).filter(k=>T[k].unlock===l+1):[];
   body=`<div class="cols even"><div class="col">${pics}${extra}</div><div class="col">${stats}${nu.length?`<div class="lbl">Unlocks</div><div class="unl two">${nu.map(k=>`<span class="ub nw">${tPicL(k,1)}<b>${uiShort(k)}</b><small>${esc((T[k].q||'New raider').replace(/^["“]|["”]$/g,''))}</small></span>`).join('')}</div>`:`<p class="hint">${esc(t.d)}</p>`}</div></div>`}
- const foot=done?`<span class="tag ok wide">${ic('tick')}Max level</span>`:lockN?`<p class="cap">${ic('lock')}Level ${l+1} needs Manor ${lockN}. Yours is ${thL()}.</p><button class="btn" data-act="goto" data-b="th">Go to Manor</button>`
+ const foot=done?`<span class="tag ok wide">${ic('tick')}Max level</span>`:lockN?`<p class="cap">${ic('lock')}Level ${l+1} needs Manor ${lockN}. Yours is ${thL()}.</p><button class="btn" data-act="gotoup" data-b="th">Upgrade Manor</button>`
   :`<p class="cap">${poor?`You have ${fmt(c)} credits. ${cost?`${fmt(cost-c)} more to go: `:''}earn them with real-life XP and raids.`:'Done straight away. No waiting.'}</p><button class="btn" id="go-up" data-act="up" ${poor?'disabled':''}>${cta}${cost!=null?' '+uiCost(cost,'cr'):''}</button>`;
  return uiSheet({t:done?t.n:`Upgrade ${t.n}`,cls:'pop up'+(isM?' wide':''),r:uiWallet('cr'),b:`<div class="solo" data-scroll="up">${body}</div><footer class="ft end">${foot}</footer>`})}
 // a new Manor level is the big moment: say what opened

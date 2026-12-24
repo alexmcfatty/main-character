@@ -42,16 +42,17 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act
  if(D.zone){try{parent.location.hash=D.zone}catch(x){}return}
  if(D.tab){SCR={};LSEL=TSEL=null;TLOOK=0;RSEL=0;WPICK='one';uiDrop();if(D.go)RTAB=D.go;if(D.tab==='build'||D.tab==='base'){TAB=D.tab;MODAL='';if(D.tab==='build'){const can=c=>Object.keys(B).some(t=>B[t].cat===c&&canBuy(t));if(!can(CAT))CAT=(CATS.find(c=>can(c[0]))||[CAT])[0]}}else{MODAL=D.tab;TAB='base'}uiSelClear();refresh();return}
  if(A==='goto'){MODAL='';uiDrop();TAB='base';ROW=null;SEL=G.b.find(o=>o.t===D.b)||null;lookAt(SEL);refresh();return}
+ if(A==='gotoup'){const o=G.b.find(q=>q.t===D.b);if(!o)return;const back=MODAL==='army'&&D.b==='barracks';uiDrop();TAB='base';ROW=null;SEL=o;lookAt(o);WPICK='one';MODAL='up';UPBACK=back?o:null;refresh();return}
  if(A==='claimall'){claimAll();refresh();return}
  if(D.cat){CAT=D.cat;uiDrop();uiSelClear();TAB='build';MODAL='';refresh();return}
  if(A==='how'){MODAL='how';refresh();return}
  if(D.info){INFOBACK=MODAL==='info'?INFOBACK:MODAL;INFOK=D.info;MODAL='info';refresh();return}
- if(A==='close'){uiClose();return}
+ if(A==='close'){UPBACK=null;uiClose();return}
  if(A==='exit'){try{parent.location.hash='hq'}catch(x){}return}
- if(A==='goal'){goRecommend();refresh();return}
+ if(A==='goal'){UPBACK=null;goRecommend();refresh();return}
  if(A==='cancel'){uiDrop();uiSelClear();refresh();return}
  if(A==='openlife'&&SEL){MODAL='life';refresh();return}
- if(A==='upsheet'&&SEL){WPICK=ROW?'row':'one';MODAL='up';if(SEL.t==='th')tutDid('up');refresh();return}
+ if(A==='upsheet'&&SEL){UPBACK=null;WPICK=ROW?'row':'one';MODAL='up';if(SEL.t==='th')tutDid('up');refresh();return}
  if(D.wp){WPICK=D.wp;refresh();return}
  if(A==='up'&&SEL){uiUpgrade();return}
  if(D.tup){TSEL=D.tup;TLOOK=0;if(train(D.tup))toast(`${T[D.tup].n} is now level ${tLv(D.tup)}`);refresh();return}
@@ -68,8 +69,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act
  if(A==='end'&&BATTLE){MODAL='';refresh();finish('quit');return}
  if(A==='back'){RTAB=RESULT&&RESULT.e.rival?'rival':'story';const LAST=RESULT&&!RESULT.stars&&!RESULT.e.rival?RESULT.e.id:null;RESULT=null;MODAL='raid';RIV=null;LSEL=LAST;RSEL=0;SCR={};uiLay(1);refresh();return}
  if(A==='home'){RESULT=null;MODAL='';TAB='base';uiLay(1);refresh();return}});
+let UPBACK=null; // the Armoury, when its upgrade was opened from Raiders: go back there after
 function uiUpgrade(){const o=SEL;if(o.t==='wall'&&WPICK!=='one'){const r=upgradeMany(wallSet(o));if(r.ok)undoToast(`${uiN(r.n,'barricade')} upgraded`);else toast(r.why||'Not enough credits.');buzz([15,30,15]);MODAL='';refresh();return}
- if(!upgrade(o)){refresh();return}if(o.t==='th'){MODAL='grew';camReset()}else{MODAL='';undoToast(`${B[o.t].n} is now level ${o.l}`)}refresh()}
+ if(!upgrade(o)){refresh();return}if(o.t==='th'){MODAL='grew';camReset()}else{MODAL=UPBACK===o?'army':'';UPBACK=null;undoToast(`${B[o.t].n} is now level ${o.l}`)}refresh()}
 // ---- the city: tap to select, double-tap to zoom, tap empty ground to put the menus away ----
 let TAPT=0,TAPX=0,TAPY=0;
 // a thumb is bigger than most things in a packed city: remember what else was under it (one barricade is enough, they share rows)
