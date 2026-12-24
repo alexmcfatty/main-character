@@ -366,7 +366,7 @@ const B={
  office:{n:'The Office',c:'#b8995c',cat:'life',z:'vault',tgt:1,sz:1.5,asz:1,h:.9,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by looking after your money. It grows as your Vault power grows.'},
  study:{n:'The Study',c:'#8b6fa8',cat:'life',z:'sanctum',tgt:1,sz:1.5,asz:1,h:.6,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by quiet time, reading and reflection. It grows as your Mind power grows.'},
  cannon:{n:'Turret',c:'#b24a4a',cat:'def',tgt:1,sz:1.5,asz:1,h:.34,hp:lvl(420),dmg:lvl(12),rng:4.2,rate:.8,cost:[30,18,24,35,50,72],lim:[1,2,2,3,3,4,5,5,6,7],d:'Heavy rounds at anything close on the ground.'},
- tower:{n:'Sniper nest',c:'#5580b8',cat:'def',tgt:1,air:1,sz:1.5,asz:1,h:1.15,hp:lvl(360),dmg:lvl(8),rng:5.8,rate:.6,cost:[35,20,28,40,57,82],lim:[0,1,2,3,3,4,4,5,6,7],d:'Long range, with a searchlight. Hits flyers too.'},
+ tower:{n:'Sniper nest',c:'#5580b8',cat:'def',tgt:1,air:1,sz:1.5,asz:1,h:1.15,hp:lvl(360),dmg:lvl(8),rng:5.8,rate:.6,cost:[35,20,28,40,57,82],lim:[0,1,2,3,3,4,4,5,6,7],d:'Nev keeps watch up here. Long range, and he hits flyers too.'},
  mortar:{n:'Mortar pit',c:'#bd8840',cat:'def',tgt:1,sz:1.5,asz:1,h:.3,hp:lvl(450),dmg:lvl(22),rng:6.6,min:2,splash:1.2,rate:3.5,flight:1.1,cost:[50,28,36,52,74,105],lim:[0,0,1,1,2,2,3,3,4,4],d:'Lobs shells that hit every raider nearby. Can\'t hit anything right next to it.'},
  kennel:{n:'Guard kennel',c:'#8a6a45',cat:'def',tgt:1,sz:1,asz:1,h:.3,hp:lvl(320),dogs:3,dmg:lvl(9),rng:5.5,rate:.7,cost:[35,20,28,40,56,80],lim:[0,0,1,1,1,2,2,2,3,3],d:'Lets out three guard dogs when raiders on foot come close.'},
  flak:{n:'Flak gun',c:'#6f8f5a',cat:'def',tgt:1,air:2,sz:1.5,asz:1,h:.45,hp:lvl(380),dmg:lvl(20),rng:5.6,splash:1.1,rate:1.2,cost:[45,26,34,48,68,96],lim:[0,0,0,1,1,2,2,3,3,4],d:'Bursts in the air. Only hits flyers, but hits them hard.'},
@@ -2034,9 +2034,12 @@ function bzSmoke(p,sz,sd,n,sp,al){if(RM)return;const s=bzPuffS(),ga=cx.globalAlp
 const bzGlow=(x,y,r,c,a)=>{const ga=cx.globalAlpha,k=cx.globalCompositeOperation;cx.globalCompositeOperation='lighter';fxGlow(x,y,r,c,a*ga*(LT()?.45:1));cx.globalAlpha=ga;cx.globalCompositeOperation=k};
 // a turning part, drawn once per direction: paint(angle, level) draws it at the middle of a 1x1 tile standing on the ground
 const BZDIR=36,BZLK=new WeakMap();
-function bzHead(o,t,L,z,paint,o2={}){let an=o.ang;const root=o;
+// where a turning part points: at its target, or idly looking about
+function bzAim(o,o2={}){let an=o.ang;
  if(an==null){// idle: look somewhere, wait, look somewhere else
   const sd=(o.x*3.1+o.y*1.7),T=RM?0:TIME*.17+sd,i=Math.floor(T),f=bzCl((T-i)*9,0,1),r=k=>{const v=Math.sin((k+sd)*12.9898)*43758.5;return (v-Math.floor(v)-.5)*(o2.idle||1.7)};an=(o2.rest==null?.75:o2.rest)+r(i-1)+(r(i)-r(i-1))*f}
+ return an}
+function bzHead(o,t,L,z,paint,o2={}){const an=bzAim(o,o2);
  const a=an-Math.PI/4,i=((Math.round(a/(Math.PI*2)*BZDIR)%BZDIR)+BZDIR)%BZDIR,A=i/BZDIR*Math.PI*2,st=o2.st||0,key='H|'+t+'|'+L+'|'+i+(st?'|'+st:''),sp=arSprite(key,1,()=>paint(A,L,st),o2.up||.62,.3),rc=(o2.rec||0)*bzCl((o.flash||0)*8,0,1);
  const x=o.x-Math.cos(A)*rc,y=o.y-Math.sin(A)*rc,p=P(x,y),k=tw/sp.tw;cx.drawImage(sp.c,p[0]-sp.ax*k,p[1]-sp.ay*k-z*tw*.62,sp.w*k,sp.h*k);
  if(o.hit>0){const ga=cx.globalAlpha;cx.globalCompositeOperation='lighter';cx.globalAlpha=ga*Math.min(1,o.hit/.15)*.22;cx.drawImage(sp.c,p[0]-sp.ax*k,p[1]-sp.ay*k-z*tw*.62,sp.w*k,sp.h*k);cx.globalAlpha=ga;cx.globalCompositeOperation='source-over'}
@@ -2402,7 +2405,7 @@ function bzTuHead(A,L){const R=BZK.cannon,g=bzGm(L,'#3a4060',.2),k=.92+.04*L,fr2
   if(fr2){body();guns()}else{guns();body()}})}
 ARLIVE.cannon=(o,l)=>{const L=kLv(l),z=bzTuH(L),A=bzHead(o,'cannon',L,z,bzTuHead,{rec:.05,up:.75});if(o.flash>0){const f=.5+.022*L;bzFlash(bzAt(o,A,f,0,z+.2),bzAt(o,A,f+.3,0,z+.22),o.flash,.34)}};
 
-// ---------- Sniper nest: a tall blind on legs with one patient person in it ----------
+// ---------- Sniper nest: a tall blind on legs with Nev in it ----------
 const bzNeH=L=>[.6,.66,.72,.78,.84,.9][L-1];
 const bzNeW=L=>L<3?bzWl(L):{...bzWl(L),c:arMix(bzWl(L).c,'#5a76ac',[0,0,0,.42,.5,.52][L-1])};
 function arTower(l,o){const L=kLv(l),W=bzNeW(L),R=BZK.tower,H=bzNeH(L);bzBase(L,1,{k:.74,cast:.22});
@@ -2418,15 +2421,15 @@ function arTower(l,o){const L=kLv(l),W=bzNeW(L),R=BZK.tower,H=bzNeH(L);bzBase(L,
 // drawn over the turning part: the front rail
 function bzNestTop(o,L){const H=bzNeH(L),W=bzNeW(L),R=BZK.tower,sp=arSprite('NT|'+L,1,()=>kBody(()=>{const wl={c:L<=2?'#a87444':arMix(W.c,'#fff0d8',.05),pat:L<=2?'vpl':L<=4?'stone':0},ph=.17,a=bzBox(.84,.1,.06,.8,0,ph,wl),b=bzBox(.1,.84,.8,.06,0,ph,wl);for(const f of [b.l,a.r])bzIn(f,(w,h)=>{bqR(0,h*.3,w,h*.4,R);bqR(0,h-3,w,3,bzTrim(L))});if(L>=3)for(const [x,y] of [[.84,.84],[.08,.84],[.84,.08]])bzBox(x-.02,y-.02,.1,.1,0,ph+.05,{c:W.tr},{top:L>=5?bzTrim(L):undefined})}),.55,.2),p=P(o.x,o.y),k=tw/sp.tw,go=()=>cx.drawImage(sp.c,p[0]-sp.ax*k,p[1]-sp.ay*k-(H+.06)*tw*.62,sp.w*k,sp.h*k);go();
  if(o.hit>0){const ga=cx.globalAlpha;cx.globalCompositeOperation='lighter';cx.globalAlpha=ga*Math.min(1,o.hit/.15)*.22;go();cx.globalAlpha=ga;cx.globalCompositeOperation='source-over'}}
-// the shooter: big flat cap, blue coat, a rifle longer than they are
-function bzNeHead(A,L){const c='#35588f',at=(f,s,z)=>bzAt({x:0,y:0},A,f,s,z),fr2=Math.cos(A)+Math.sin(A)>-.1;kBody(()=>{const gun=()=>{const w=.036+.003*L,[p,q]=bzTub(A,-.1,.56+.02*L,.07,.25,.27,w*1.3,w,L>=6?'#5a6a94':'#6a6f80');arBand2(p[0],p[1],q[0],q[1],0,.34,w*1.9*tw,'#7a4a2c');arBand2(p[0],p[1],q[0],q[1],.93,1,w*1.7*tw,L>=5?bzTrim(L):'#3a4060');const a=at(.05,.07,.315),b=at(.22,.07,.32);arLn([a,b],'#20284a',tw*.045);arLn([a,b],L>=5?bzTrim(L):'#8f95a8',tw*.022)};
-   const man=()=>{const b=P(.5,.5),px=b[0],py=b[1];cx.fillStyle=arSh(c,-.3);arRR(px-tw*.115,py-tw*.2,tw*.23,tw*.22,tw*.07);cx.fill();cx.fillStyle=c;arRR(px-tw*.115,py-tw*.2,tw*.17,tw*.2,tw*.06);cx.fill();const h=at(.05,.0,.38);cx.fillStyle='#d99a72';cx.beginPath();cx.arc(h[0],h[1],tw*.088,0,7);cx.fill();cx.fillStyle='#efc09a';cx.beginPath();cx.arc(h[0]-tw*.02,h[1]-tw*.01,tw*.06,0,7);cx.fill();const k=at(.03,0,.46),e=at(.17,0,.43);cx.fillStyle='#6a4a3a';cx.beginPath();cx.ellipse(k[0],k[1],tw*.105,tw*.062,0,0,7);cx.fill();cx.fillStyle='#8a6248';cx.beginPath();cx.ellipse(k[0]-tw*.015,k[1]-tw*.018,tw*.08,tw*.042,0,0,7);cx.fill();arLn([k,e],'#6a4a3a',tw*.06)};
-   if(fr2){man();gun()}else{gun();man()}})}
+// Nev on watch, crossbow up. His look follows the Manor (two Manor levels a look), not your raider training
+const bzNevLv=()=>{const b=typeof BATTLE!=='undefined'&&BATTLE&&!BATTLE.sim?BATTLE:typeof fxStage==='function'?fxStage():null;return Math.min(5,Math.ceil((b&&b.e&&b.e.tl||thL())/2))};
+function bzNev(o,L,A,z){const lv=bzNevLv(),X=Math.cos(A)-Math.sin(A),Y=(Math.cos(A)+Math.sin(A))/2,d=X<0?-1:1,act=o.ang!=null||o.flash>0,p=bzP(o.x+.62,o.y+.62,z),h=.33+.02*lv;
+ HERO.draw('archer',lv,p[0],p[1],h,d,false,act?'atk':'idle',act?.3+.45*(1-bzCl((o.flash||0)*8,0,1)):(TIME*.35+o.x*.3)%1,act?d*bzCl(Math.atan2(Y,Math.abs(X)),-.3,.3):0,1,1)}
 ARLIVE.tower=(o,l)=>{const L=kLv(l),z=bzNeH(L)+.06,act=o.ang!=null;
  // searchlight sweeping the street, from a cached beam
- const A=bzHead(o,'tower',L,z,bzNeHead,{rec:.03,up:.72,idle:2.6});
+ const A=bzAim(o,{idle:2.6})-Math.PI/4;
  if(!BPIC&&!LT()&&L>=2){const g=bzAt(o,A,act?2.1:1.5,0,0),lp=bzAt(o,A,.2,0,z+.1),rx=tw*(act?.36:.28),vx=g[0]-lp[0],vy=g[1]-lp[1],vl=Math.hypot(vx,vy)||1,nx=-vy/vl,ny=vx/vl,ga=cx.globalAlpha;cx.globalCompositeOperation='lighter';cx.globalAlpha=ga*(act?.13:.075);poly([[lp[0]+nx,lp[1]+ny],[g[0]+nx*rx,g[1]+ny*rx*.5],[g[0]-nx*rx,g[1]-ny*rx*.5],[lp[0]-nx,lp[1]-ny]],'#c8d8f4');cx.beginPath();cx.ellipse(g[0],g[1],rx,rx*.5,0,0,7);cx.fill();cx.globalAlpha=ga;cx.globalCompositeOperation='source-over'}
- if(o.flash>0)bzFlash(bzAt(o,A,.6,.07,z+.27),bzAt(o,A,.86,.07,z+.28),o.flash,.24,'#ffe6b0');bzNestTop(o,L)};
+ bzNev(o,L,A,z);bzNestTop(o,L)};
 
 // ---------- Mortar pit: a sandbagged hole with a drainpipe of a barrel ----------
 const bzMoH=L=>[.17,.19,.21,.23,.25,.27][L-1];
@@ -3166,7 +3169,7 @@ function editWire(c){
  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
  c.addEventListener('wheel',e=>{if(!EDIT)return;e.preventDefault();if(typeof camZoom==='function'&&typeof CAM!=='undefined')camZoom(CAM.z*Math.exp(-e.deltaY*.0016),e.clientX,e.clientY);editDraw()},{passive:false})}
 
-// ---------- UI helpers: info pop-ups, troop portraits, back buttons, the recommended next upgrade ----------
+// ---------- UI helpers: info pop-ups, troop portraits, back buttons (the suggested upgrade is picked in 37-advice.js) ----------
 let INFOK='',INFOBACK='';
 const IBTN=k=>`<button class="ec-i" data-info="${k}" aria-label="More info">${ic('info')}</button>`;
 
@@ -3193,26 +3196,10 @@ function picSet(el){const u=PICU[el.dataset.pic];if(!u){el.classList.add('no');r
 function fillPics(root){root.querySelectorAll('[data-pic]').forEach(el=>{if(PICU[el.dataset.pic]!=null)picSet(el);else PICQ.push(el)});if(PICQ.length&&!PICT)PICT=setTimeout(picStep,16)}
 function picStep(){PICT=0;const t0=performance.now();while(PICQ.length&&performance.now()-t0<10){const el=PICQ.shift();if(!el.isConnected)continue;picUrl(el.dataset.pic);picSet(el)}if(PICQ.length)PICT=setTimeout(picStep,16)}
 
-// The single best thing to save for next, like a coach would pick: not just the next Manor.
-// Scores value per credit: new and upgraded defences and the Armoury first, the Manor once this level is mostly built, decor last.
-function recommend(){const m=thL(),cr=credits(),cands=[];
- const W={cannon:4,tower:4,mortar:4.2,barracks:5,vault:3,wall:1.3,mine:2.2,spikes:2,garage:1.4,helipad:1.4};
- const w=t=>W[t]!=null?W[t]:B[t].cat==='def'?4:B[t].cat==='trap'?2:B[t].cat==='core'?2.5:.6;
- G.b.forEach(o=>{if(o.t==='th')return;const c=upCost(o);if(c==null||o.l>=capL(o.t))return;cands.push({n:`Upgrade ${B[o.t].n} to level ${o.l+1}`,cost:c,s:w(o.t)*(1+.15*(capL(o.t)-o.l)),act:{k:'up',o},
-  why:o.t==='wall'?'Holds raiders up for longer.':o.t==='barracks'?'Bigger crews and stronger raiders.':B[o.t].cat==='def'?'Makes your base harder to wreck.':o.t==='vault'?'More loot from every raid.':'Steady progress on your base.'})});
- Object.keys(B).forEach(t=>{if(t==='th')return;const lim=limOf(t);if(!lim||count(t)>=lim)return;const c=buyCost(t);cands.push({n:t==='flats'?'Build more flats':t==='spikes'?'Lay a Spike strip':t==='wall'?'Lay more barricades':`Build ${/^[AEIOU]/.test(B[t].n)?'an':'a'} ${B[t].n}`,cost:c,s:w(t)*1.25,act:{k:'buy',t},
-  why:t==='wall'?'Slows raiders and shields your defences.':B[t].cat==='def'?'The biggest boost to your base right now.':B[t].cat==='trap'?'Catches raiders off guard.':B[t].cat==='deco'?'A small perk and some style.':'Adds to your base.'})});
- if(m<MAXM){const core=G.b.filter(o=>B[o.t].cat!=='deco'&&o.t!=='th'),built=core.length?core.filter(o=>o.l>=capL(o.t)).length/core.length:1,slots=Object.keys(B).filter(t=>t!=='th'&&B[t].cat!=='deco').reduce((a,t)=>a+Math.max(0,limOf(t)-count(t)),0);
-  cands.push({n:`Upgrade your Manor to level ${m+1}`,cost:price(B.th.cost[m]),s:(built>=.6&&slots<=2?7:built>=.4?3.5:1.6),act:{k:'th'},why:'Unlocks more buildings and higher levels.'})}
- if(!cands.length)return null;
- // barricades, traps and decor are so cheap that they always won on value: rate them as if they cost more, so the pick is never trivial
- const small=c=>{const t=c.act.t||(c.act.o&&c.act.o.t);return t&&(t==='wall'||B[t].cat==='trap'||B[t].cat==='deco')};
- cands.forEach(c=>{c.v=c.s/Math.sqrt(Math.max(small(c)?160:6,c.cost));if(c.cost<=cr)c.v*=1.15;if(c.cost>cr+700)c.v*=.4});
- cands.sort((a,b)=>b.v-a.v);const r=cands[0];r.have=cr;return r}
 function lookAt(o){if(!o||typeof camCenter!=='function')return;const s=B[o.t].sz||1;camCenter(o.x+s/2,o.y+s/2);if(typeof camMoved==='function')camMoved()}
 function goRecommend(){const r=recommend();MODAL='';uiDrop();uiSelClear();TAB='base';if(!r)return;
  if(r.act.k==='buy'){CAT=B[r.act.t].cat;uiPlace(r.act.t);return}
- SEL=r.act.k==='up'?r.act.o:G.b.find(o=>o.t==='th')||null;WPICK='one';if(SEL){lookAt(SEL);MODAL='up'}}
+ SEL=r.act.k==='up'?r.act.o:G.b.find(o=>o.t==='th')||null;WPICK=r.act.all?'all':'one';if(SEL){lookAt(SEL);MODAL='up'}}
 
 // Re-rendering a panel with the same markup used to replace every button under the finger, so a tap that landed during a
 // background refresh (the hub syncing or writing its own data) never became a click. Only touch the DOM when the markup changes.
@@ -3310,9 +3297,10 @@ function nextStep(){const w=rewards(),r=recommend(),tr=trainable(),nl=nextLevel(
  if(!r&&credits()>=projCost())return {k:'proj'+G.proj,pic:`<span class="pic icon">${ic('star')}</span>`,t:'Restore the city',s:'Everything is built. Light up another district.',a:'data-tab="goals"'};
  if(tr.length)return {k:'tr'+tr[0]+tLv(tr[0]),pic:tPic(tr[0]),t:`Train ${T[tr[0]].n}`,s:`Level ${tLv(tr[0])+1}: more health and damage.`,a:'data-tab="army"'};
  if(left){const i=nl<0?-1:nl;return {k:'raid'+i,pic:bPic('th',i<0?thL():tierOf(i)),t:i<0?'Raid a rival':`Raid ${NAMES[i]}`,s:`${uiN(left,'crew')} ready. Win credits and Intel.`,a:'data-tab="raid"'}}
- const save=r?`${fmt(Math.max(0,r.cost-r.have))} more credits: ${r.n.charAt(0).toLowerCase()+r.n.slice(1)}.`:'';
+ // nothing left to spend on or raid today: show what to save for, so credits don't trickle away on small things
+ if(r){const o=r.act.o,t=r.act.k==='th'?'th':o?o.t:r.act.t;return {k:'save'+r.n,h:`Save up: ${fmt(Math.max(0,r.have))} of ${fmt(r.cost)}`,pic:bPic(t,r.act.k==='th'?thL()+1:o?o.l+1:1),t:r.n,s:r.why,a:'data-act="goal"'}}
  return raidsMax()<4?{k:'crew',pic:`<span class="pic icon">${ic('list')}</span>`,t:'Earn another crew',s:lifePrompt(),a:'data-act="exit"'}
-  :{k:'done',pic:`<span class="pic icon">${ic('tick')}</span>`,t:'Raids done for today',s:save||'New crews tomorrow.',a:'data-act="exit"'}}
+  :{k:'done',pic:`<span class="pic icon">${ic('tick')}</span>`,t:'Raids done for today',s:'New crews tomorrow.',a:'data-act="exit"'}}
 
 // ---- battle ----
 let ENDQ=false; // asking "end the raid?"
@@ -3354,7 +3342,7 @@ function hud(){const top=$('top'),dock=$('dock'),mode=BATTLE?'battle':EDIT?'edit
  <div class="tuck"><button class="rb exit" data-act="exit" aria-label="Exit Siege, back to the app">${ic('out')}<span>Exit</span></button><button class="hlp" data-act="how" aria-label="How it works">${ic('help')}</button></div>`;
  const c=credits();
  if(mode==='shop'){dock.innerHTML=shopDock(c);padSync();return}
- const n=raidsLeft(),af=uiAfford(),s=nextStep(),chip=SEL||tutOn()||UIM.shut===s.k?'':`<div class="next glass"><button class="next-b" ${s.a}>${s.pic}<span><small>Next step</small><b>${esc(s.t)}</b></span>${ic('back','fwd')}</button><button class="next-x" data-act="shut" data-k="${esc(s.k)}" aria-label="Hide this tip">${ic('x')}</button></div>`;
+ const n=raidsLeft(),af=uiAfford(),s=nextStep(),chip=SEL||tutOn()||UIM.shut===s.k?'':`<div class="next glass"><button class="next-b" ${s.a}>${s.pic}<span><small>${s.h||'Next step'}</small><b>${esc(s.t)}</b></span>${ic('back','fwd')}</button><button class="next-x" data-act="shut" data-k="${esc(s.k)}" aria-label="Hide this tip">${ic('x')}</button></div>`;
  dock.innerHTML=`<button class="bigb raid" id="go-raid" data-tab="raid" aria-label="Raid, ${uiN(n,'crew')} ready">${ic('raid')}<b>Raid</b><em class="num${n?'':' off'}">${ic('crew')}${n}</em></button>
  ${SEL?nearDock()+selDock(SEL,c):chip}
  <button class="bigb build" id="go-build" data-tab="build" aria-label="Build${af?`, ${af} things you can afford`:''}">${ic('build')}<b>Build</b>${af?`<em class="num">${af>99?'99+':af}</em>`:''}</button>`;padSync()}
@@ -3529,7 +3517,7 @@ function goalsScreen(){const w=rewards(),r=recommend(),dd=G.deb===today(),d=G.de
   :r?`<button class="btn wide" data-act="goal">${r.have>=r.cost?(r.act.k==='buy'?'Build it':'Upgrade it'):'Show me'}</button><p class="cap">${esc(r.n)}</p>`:'<p class="cap">All caught up.</p>';
  const rows=MS.map(([id,n,f,v])=>{const done=!!G.ms[id],ok=!done&&f(),p=done||ok?null:goalProg(id);return {id,n,v,done,ok,p,f:p?p[0]/p[1]:0}}),open=rows.filter(x=>!x.done).sort((a,b)=>b.ok-a.ok||b.f-a.f),done=rows.filter(x=>x.done);
  const main=`${pj?`<div class="save">${ic('star')}<div><b>Restore the city</b><span>Everything is built. Light up another district for +${PROJ_INTEL} Intel. Looks only.</span>${uiMeter(credits()/pc)}</div><strong>${CR}${fmt(Math.min(Math.max(0,credits()),pc))}/${fmt(pc)}</strong></div>`:''}
- ${r?`<div class="save">${bPic(r.act.k==='th'?'th':r.act.o?r.act.o.t:r.act.t,r.act.k==='th'?thL()+1:r.act.o?r.act.o.l+1:1)}<div><small>Next step</small><b>${esc(r.n)}</b>${uiMeter(r.have/r.cost)}</div><strong>${CR}${r.have>=r.cost?fmt(r.cost):`${fmt(Math.max(0,r.have))}/${fmt(r.cost)}`}</strong></div>`:''}
+ ${r?`<div class="save">${bPic(r.act.k==='th'?'th':r.act.o?r.act.o.t:r.act.t,r.act.k==='th'?thL()+1:r.act.o?r.act.o.l+1:1)}<div><small>${r.have>=r.cost?'Best next upgrade':'Best next upgrade: save for it'}</small><b>${esc(r.n)}</b><span>${esc(r.why)}</span>${uiMeter(r.have/r.cost)}</div><strong>${CR}${r.have>=r.cost?fmt(r.cost):`${fmt(Math.max(0,r.have))}/${fmt(r.cost)}`}</strong></div>`:''}
  <div class="gl">${open.map(x=>`<div class="${x.ok?'ok':''}"><div><b>${esc(x.n)}</b>${x.p?`${uiMeter(x.f)}<span>${fmt(x.p[0])} of ${fmt(x.p[1])}</span>`:x.ok?'<span>Done</span>':''}</div>${x.ok?`<button class="btn" data-claim="${x.id}">+${x.v}${IN}</button>`:`<strong>+${x.v}${IN}</strong>`}</div>`).join('')}</div>
  ${done.length?`<details class="fold"><summary>Finished goals (${done.length})${ic('back','dn')}</summary><div class="gl">${done.map(x=>`<div class="done"><div><b>${esc(x.n)}</b></div>${ic('tick','good')}</div>`).join('')}</div></details>`:''}`;
  return uiSheet({full:1,t:'Goals',s:`${done0} of ${MS.length} finished`,r:uiWallet('iv'),b:uiSplit('goals',side,foot,main)})}
@@ -3883,6 +3871,51 @@ function nightRaid(){if(BATTLE||RESULT||EDIT)return false;if(G.def&&G.def.d===to
  G.loot+=cr;G.intel+=iv;G.iearn+=iv;save();return true}
 // show the report once, when nothing else is open
 function nightCheck(){if(nightRaid()||(G.def&&G.def.d===today()&&!G.def.seen)){if(!MODAL&&!RESULT&&!BATTLE&&!EDIT&&!SEL&&!PLACE){MODAL='night';G.def.seen=1;save();refresh()}}}
+
+// ---------- the suggested upgrade ----------
+// Rates everything you could buy by real strength gained per credit, so the pick is the best next move even when that means saving up.
+// Strength is counted in "level 1 Turrets". A defence is worth sqrt(damage a second x health), more with longer reach.
+// Barricades are judged as a whole set (one stronger piece changes nothing), the next Manor by what it lets you build.
+// Checked in the raid simulator against the old picker: see "Suggested upgrade" in ECONOMY.md.
+const ADV={fx:{kennel:.5,mortar:3,flak:.6,hose:5},      // damage that isn't a plain single hit: dogs die, shells splash, flak only hits flyers, water stalls
+ day:55,raid:[7,16,22,28,36,44,47,50,53,57],            // credits a day at each Manor: real life + raids (ECONOMY.md section 4)
+ eff:.011,                                              // strength a typical credit buys, to value future credits
+ wall:.15};                                             // a full set of closed barricades, as a share of all your defences
+const advRaw=t=>{const d=B[t];return Math.sqrt(d.dmg[0]/d.rate*(d.dogs||1)*(ADV.fx[t]||1)*d.hp[0])*Math.sqrt(d.rng/B.cannon.rng)*(d.air===1?1.1:1)};
+const advV=t=>advRaw(t)/advRaw('cannon');
+const advFull=m=>DEFS.reduce((a,t)=>a+limOf(t,m)*advV(t),0)*Math.pow(GROW,LVCAP[m-1]-1);   // every defence built and topped up at Manor m
+// strength gained by taking a t from level l to l+1 (l = 0: a new one) at Manor m
+function advGain(t,l,m){const D=advFull(m),A=D*.8,d=B[t],c=d.cost[Math.min(l,d.cost.length-1)];
+ if(d.cat==='def')return advV(t)*(l?Math.pow(GROW,l)-Math.pow(GROW,l-1):1);
+ if(t==='yard')return A*.7*(d.space[l]-(l?d.space[l-1]:0))/armySize();
+ if(t==='barracks')return A*((l<TMAX?.125:0)+.1*Object.keys(T).filter(k=>T[k].unlock===l+1).length);
+ if(t==='vault')return (d.loot[l]-(l?d.loot[l-1]:0))*ADV.raid[m-1]*21*ADV.eff;       // three weeks of extra loot
+ if(d.cat==='trap')return .008*c;
+ const p=d.perk||{};if(d.perk)return Math.max(.0002*c,p.intel?.002*c:A*(.001*((p.dmg||0)+(p.hp||0))+.001*(p.spd||0)+.004*(p.time||0)));
+ return (t==='flats'?.0015:.0002)*c}
+const advWallHp=l=>B.wall.hp[l]/B.wall.hp[l-1]-1;
+// everything on offer at Manor m. next = only what Manor m+1 adds
+function advOpts(m,next){const out=[],M=next?m+1:m,add=(t,l,n,o)=>out.push({t,l,n,o,c:B[t].cost[l]*n,g:advGain(t,l,M)*n}),W=ADV.wall*advFull(M),wl=limOf('wall',M);
+ Object.keys(B).forEach(t=>{if(t==='th'||t==='wall'||B[t].cat==='life')return;const from=next?Math.max(count(t),limOf(t,m)):count(t),n=limOf(t,M)-from;if(n>0)for(let i=0;i<(next?n:1);i++)add(t,0,1)});
+ const low={};G.b.forEach(o=>{const t=o.t;if(t==='th'||t==='wall'||B[t].cat==='life'||o.l>=(B[t].max||6)||o.l>=capL(t,M)||next&&o.l<capL(t,m))return;if(next)add(t,o.l,1,o);else if(!low[t]||o.l<low[t].l)low[t]=o});
+ Object.keys(low).forEach(t=>add(t,low[t].l,1,low[t]));
+ // the first walls close the rooms, the last few hardly matter: hence the square
+ const have=count('wall'),miss=wl-Math.max(have,next?limOf('wall',m):0),top=LVCAP[M-1];if(miss>0)out.push({t:'wall',l:0,n:miss,c:miss,g:W*(miss/wl)**2/Math.pow(GROW,top-1)});
+ const by={};G.b.forEach(o=>{if(o.t==='wall'&&o.l<capL('wall',M)&&!(next&&o.l<capL('wall',m)))(by[o.l]=by[o.l]||[]).push(o)});
+ const l=Math.min(...Object.keys(by).map(Number));if(isFinite(l)){const q=by[l];out.push({t:'wall',l,n:q.length,o:q[0],c:B.wall.cost[l]*q.length,g:W*q.length/wl*Math.pow(GROW,l-top)*advWallHp(l)})}
+ return out}
+// the next Manor is worth its best run of new things, with the price of the Manor shared across them
+function advManor(m){let g=advFull(m)*.0125,c=B.th.cost[m],best=g/c;advOpts(m,true).sort((a,b)=>b.g/b.c-a.g/a.c).forEach(x=>{g+=x.g;c+=x.c;best=Math.max(best,g/c)});return best}
+function recommend(){const m=thL(),cr=credits(),off=1-power().disc/100,inc=ADV.day+ADV.raid[m-1],P1=c=>Math.max(1,Math.round(c*off));
+ const all=advOpts(m).map(x=>({...x,cost:x.t==='wall'?P1(x.c/x.n)*x.n:P1(x.c),e:x.g/x.c}));if(m<MAXM)all.push({t:'th',cost:price(B.th.cost[m]),e:advManor(m)});
+ if(!all.length)return null;
+ // a small nudge towards what you can have sooner: 2% a day of saving
+ all.forEach(x=>{x.v=x.e/(1+.02*Math.max(0,x.cost-cr)/inc)});const x=all.sort((a,b)=>b.v-a.v)[0],d=B[x.t],an=/^[AEIOU]/.test(d.n)?'an':'a',up=x.l>0;let n,why,act;
+ if(x.t==='th'){const nu=manorUnlocks(m).slice(0,3);n=`Upgrade your Manor to level ${m+1}`;act={k:'th'};why=`Opens up ${nu.slice(0,-1).join(', ')} and ${nu[nu.length-1]}. Worth more than anything left at this level.`}
+ else if(x.t==='wall'){act=up?{k:'up',o:x.o,all:1}:{k:'buy',t:'wall'};n=up?`Upgrade ${x.n} ${x.n>1?'barricades':'barricade'} to level ${x.l+1}`:`Lay ${x.n} more ${x.n>1?'barricades':'barricade'}`;why=up?'Your guns are ahead of your walls now. This buys them more time to shoot.':'Closed rooms around your guns are cheap and slow every raid down.'}
+ else{act=up?{k:'up',o:x.o}:{k:'buy',t:x.t};n=up?`Upgrade ${d.n} to level ${x.l+1}`:x.t==='flats'?'Build more flats':`Build ${an} ${d.n}`;
+  why=d.cat==='def'?(up?'25% more damage and health. The most strength for your credits right now.':'A whole extra defence beats any upgrade at this price.'):x.t==='barracks'?(()=>{const k=Object.keys(T).find(q=>T[q].unlock===x.l+1);return k?`Unlocks ${T[k].n}${x.l<TMAX?` and level ${x.l+1} raiders`:''}.`:'Lets your raiders train further.'})():x.t==='yard'?`Room for ${d.space[x.l]-(up?d.space[x.l-1]:0)} more crew on every raid.`:x.t==='vault'?'More credits from every raid, so everything after it comes sooner.':d.cat==='trap'?'A cheap surprise for anyone who gets in.':d.perk?'A small boost to every raid.':'Finishes off this level.'}
+ return {n,why,act,cost:x.cost,have:cr,num:x.n||1,e:x.e}}
 
 // ---------- FX: troops, battle effects, fxOverlays, render loop (FX/UI owner) ----------
 // Everything is drawn through P() and sized by tw, so camera pan/zoom just works.
@@ -5288,6 +5321,8 @@ HERO.portrait=function(k,lv,S0){const i=IMG.faces;if(!i||!i.ok)return old.portra
 HERO.warm=function(list,ms){if(list)list.forEach(([k])=>load(k));return KEYS.every(k=>!IMG[k]||IMG[k].ok||IMG[k].bad)||old.warm.call(this,null,1)};
 // menu cards are kept once drawn, so swap them when the close-ups arrive; then fetch the raiders this player can use
 load('faces',()=>{for(const k in PICU)if(k.startsWith('t|'))delete PICU[k];document.querySelectorAll('[data-pic^="t|"]').forEach(e=>{picUrl(e.dataset.pic);picSet(e)})});
+// Nev also stands in the Sniper nests: redraw their menu pictures once he's here
+load('archer',()=>{for(const k in PICU)if(k.startsWith('b|tower'))delete PICU[k];for(const k in BPICS)if(k.startsWith('tower|'))delete BPICS[k];document.querySelectorAll('[data-pic^="b|tower"]').forEach(e=>{picUrl(e.dataset.pic);picSet(e)})});
 setTimeout(()=>{try{KEYS.filter(k=>tOpen(k)).forEach(k=>load(k))}catch(e){}},400)}
 
 // ---------- input ----------

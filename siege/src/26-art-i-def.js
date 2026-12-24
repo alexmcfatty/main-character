@@ -21,7 +21,7 @@ function bzTuHead(A,L){const R=BZK.cannon,g=bzGm(L,'#3a4060',.2),k=.92+.04*L,fr2
   if(fr2){body();guns()}else{guns();body()}})}
 ARLIVE.cannon=(o,l)=>{const L=kLv(l),z=bzTuH(L),A=bzHead(o,'cannon',L,z,bzTuHead,{rec:.05,up:.75});if(o.flash>0){const f=.5+.022*L;bzFlash(bzAt(o,A,f,0,z+.2),bzAt(o,A,f+.3,0,z+.22),o.flash,.34)}};
 
-// ---------- Sniper nest: a tall blind on legs with one patient person in it ----------
+// ---------- Sniper nest: a tall blind on legs with Nev in it ----------
 const bzNeH=L=>[.6,.66,.72,.78,.84,.9][L-1];
 const bzNeW=L=>L<3?bzWl(L):{...bzWl(L),c:arMix(bzWl(L).c,'#5a76ac',[0,0,0,.42,.5,.52][L-1])};
 function arTower(l,o){const L=kLv(l),W=bzNeW(L),R=BZK.tower,H=bzNeH(L);bzBase(L,1,{k:.74,cast:.22});
@@ -37,15 +37,15 @@ function arTower(l,o){const L=kLv(l),W=bzNeW(L),R=BZK.tower,H=bzNeH(L);bzBase(L,
 // drawn over the turning part: the front rail
 function bzNestTop(o,L){const H=bzNeH(L),W=bzNeW(L),R=BZK.tower,sp=arSprite('NT|'+L,1,()=>kBody(()=>{const wl={c:L<=2?'#a87444':arMix(W.c,'#fff0d8',.05),pat:L<=2?'vpl':L<=4?'stone':0},ph=.17,a=bzBox(.84,.1,.06,.8,0,ph,wl),b=bzBox(.1,.84,.8,.06,0,ph,wl);for(const f of [b.l,a.r])bzIn(f,(w,h)=>{bqR(0,h*.3,w,h*.4,R);bqR(0,h-3,w,3,bzTrim(L))});if(L>=3)for(const [x,y] of [[.84,.84],[.08,.84],[.84,.08]])bzBox(x-.02,y-.02,.1,.1,0,ph+.05,{c:W.tr},{top:L>=5?bzTrim(L):undefined})}),.55,.2),p=P(o.x,o.y),k=tw/sp.tw,go=()=>cx.drawImage(sp.c,p[0]-sp.ax*k,p[1]-sp.ay*k-(H+.06)*tw*.62,sp.w*k,sp.h*k);go();
  if(o.hit>0){const ga=cx.globalAlpha;cx.globalCompositeOperation='lighter';cx.globalAlpha=ga*Math.min(1,o.hit/.15)*.22;go();cx.globalAlpha=ga;cx.globalCompositeOperation='source-over'}}
-// the shooter: big flat cap, blue coat, a rifle longer than they are
-function bzNeHead(A,L){const c='#35588f',at=(f,s,z)=>bzAt({x:0,y:0},A,f,s,z),fr2=Math.cos(A)+Math.sin(A)>-.1;kBody(()=>{const gun=()=>{const w=.036+.003*L,[p,q]=bzTub(A,-.1,.56+.02*L,.07,.25,.27,w*1.3,w,L>=6?'#5a6a94':'#6a6f80');arBand2(p[0],p[1],q[0],q[1],0,.34,w*1.9*tw,'#7a4a2c');arBand2(p[0],p[1],q[0],q[1],.93,1,w*1.7*tw,L>=5?bzTrim(L):'#3a4060');const a=at(.05,.07,.315),b=at(.22,.07,.32);arLn([a,b],'#20284a',tw*.045);arLn([a,b],L>=5?bzTrim(L):'#8f95a8',tw*.022)};
-   const man=()=>{const b=P(.5,.5),px=b[0],py=b[1];cx.fillStyle=arSh(c,-.3);arRR(px-tw*.115,py-tw*.2,tw*.23,tw*.22,tw*.07);cx.fill();cx.fillStyle=c;arRR(px-tw*.115,py-tw*.2,tw*.17,tw*.2,tw*.06);cx.fill();const h=at(.05,.0,.38);cx.fillStyle='#d99a72';cx.beginPath();cx.arc(h[0],h[1],tw*.088,0,7);cx.fill();cx.fillStyle='#efc09a';cx.beginPath();cx.arc(h[0]-tw*.02,h[1]-tw*.01,tw*.06,0,7);cx.fill();const k=at(.03,0,.46),e=at(.17,0,.43);cx.fillStyle='#6a4a3a';cx.beginPath();cx.ellipse(k[0],k[1],tw*.105,tw*.062,0,0,7);cx.fill();cx.fillStyle='#8a6248';cx.beginPath();cx.ellipse(k[0]-tw*.015,k[1]-tw*.018,tw*.08,tw*.042,0,0,7);cx.fill();arLn([k,e],'#6a4a3a',tw*.06)};
-   if(fr2){man();gun()}else{gun();man()}})}
+// Nev on watch, crossbow up. His look follows the Manor (two Manor levels a look), not your raider training
+const bzNevLv=()=>{const b=typeof BATTLE!=='undefined'&&BATTLE&&!BATTLE.sim?BATTLE:typeof fxStage==='function'?fxStage():null;return Math.min(5,Math.ceil((b&&b.e&&b.e.tl||thL())/2))};
+function bzNev(o,L,A,z){const lv=bzNevLv(),X=Math.cos(A)-Math.sin(A),Y=(Math.cos(A)+Math.sin(A))/2,d=X<0?-1:1,act=o.ang!=null||o.flash>0,p=bzP(o.x+.62,o.y+.62,z),h=.33+.02*lv;
+ HERO.draw('archer',lv,p[0],p[1],h,d,false,act?'atk':'idle',act?.3+.45*(1-bzCl((o.flash||0)*8,0,1)):(TIME*.35+o.x*.3)%1,act?d*bzCl(Math.atan2(Y,Math.abs(X)),-.3,.3):0,1,1)}
 ARLIVE.tower=(o,l)=>{const L=kLv(l),z=bzNeH(L)+.06,act=o.ang!=null;
  // searchlight sweeping the street, from a cached beam
- const A=bzHead(o,'tower',L,z,bzNeHead,{rec:.03,up:.72,idle:2.6});
+ const A=bzAim(o,{idle:2.6})-Math.PI/4;
  if(!BPIC&&!LT()&&L>=2){const g=bzAt(o,A,act?2.1:1.5,0,0),lp=bzAt(o,A,.2,0,z+.1),rx=tw*(act?.36:.28),vx=g[0]-lp[0],vy=g[1]-lp[1],vl=Math.hypot(vx,vy)||1,nx=-vy/vl,ny=vx/vl,ga=cx.globalAlpha;cx.globalCompositeOperation='lighter';cx.globalAlpha=ga*(act?.13:.075);poly([[lp[0]+nx,lp[1]+ny],[g[0]+nx*rx,g[1]+ny*rx*.5],[g[0]-nx*rx,g[1]-ny*rx*.5],[lp[0]-nx,lp[1]-ny]],'#c8d8f4');cx.beginPath();cx.ellipse(g[0],g[1],rx,rx*.5,0,0,7);cx.fill();cx.globalAlpha=ga;cx.globalCompositeOperation='source-over'}
- if(o.flash>0)bzFlash(bzAt(o,A,.6,.07,z+.27),bzAt(o,A,.86,.07,z+.28),o.flash,.24,'#ffe6b0');bzNestTop(o,L)};
+ bzNev(o,L,A,z);bzNestTop(o,L)};
 
 // ---------- Mortar pit: a sandbagged hole with a drainpipe of a barrel ----------
 const bzMoH=L=>[.17,.19,.21,.23,.25,.27][L-1];

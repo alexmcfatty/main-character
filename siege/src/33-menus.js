@@ -37,9 +37,10 @@ function nextStep(){const w=rewards(),r=recommend(),tr=trainable(),nl=nextLevel(
  if(!r&&credits()>=projCost())return {k:'proj'+G.proj,pic:`<span class="pic icon">${ic('star')}</span>`,t:'Restore the city',s:'Everything is built. Light up another district.',a:'data-tab="goals"'};
  if(tr.length)return {k:'tr'+tr[0]+tLv(tr[0]),pic:tPic(tr[0]),t:`Train ${T[tr[0]].n}`,s:`Level ${tLv(tr[0])+1}: more health and damage.`,a:'data-tab="army"'};
  if(left){const i=nl<0?-1:nl;return {k:'raid'+i,pic:bPic('th',i<0?thL():tierOf(i)),t:i<0?'Raid a rival':`Raid ${NAMES[i]}`,s:`${uiN(left,'crew')} ready. Win credits and Intel.`,a:'data-tab="raid"'}}
- const save=r?`${fmt(Math.max(0,r.cost-r.have))} more credits: ${r.n.charAt(0).toLowerCase()+r.n.slice(1)}.`:'';
+ // nothing left to spend on or raid today: show what to save for, so credits don't trickle away on small things
+ if(r){const o=r.act.o,t=r.act.k==='th'?'th':o?o.t:r.act.t;return {k:'save'+r.n,h:`Save up: ${fmt(Math.max(0,r.have))} of ${fmt(r.cost)}`,pic:bPic(t,r.act.k==='th'?thL()+1:o?o.l+1:1),t:r.n,s:r.why,a:'data-act="goal"'}}
  return raidsMax()<4?{k:'crew',pic:`<span class="pic icon">${ic('list')}</span>`,t:'Earn another crew',s:lifePrompt(),a:'data-act="exit"'}
-  :{k:'done',pic:`<span class="pic icon">${ic('tick')}</span>`,t:'Raids done for today',s:save||'New crews tomorrow.',a:'data-act="exit"'}}
+  :{k:'done',pic:`<span class="pic icon">${ic('tick')}</span>`,t:'Raids done for today',s:'New crews tomorrow.',a:'data-act="exit"'}}
 
 // ---- battle ----
 let ENDQ=false; // asking "end the raid?"
@@ -81,7 +82,7 @@ function hud(){const top=$('top'),dock=$('dock'),mode=BATTLE?'battle':EDIT?'edit
  <div class="tuck"><button class="rb exit" data-act="exit" aria-label="Exit Siege, back to the app">${ic('out')}<span>Exit</span></button><button class="hlp" data-act="how" aria-label="How it works">${ic('help')}</button></div>`;
  const c=credits();
  if(mode==='shop'){dock.innerHTML=shopDock(c);padSync();return}
- const n=raidsLeft(),af=uiAfford(),s=nextStep(),chip=SEL||tutOn()||UIM.shut===s.k?'':`<div class="next glass"><button class="next-b" ${s.a}>${s.pic}<span><small>Next step</small><b>${esc(s.t)}</b></span>${ic('back','fwd')}</button><button class="next-x" data-act="shut" data-k="${esc(s.k)}" aria-label="Hide this tip">${ic('x')}</button></div>`;
+ const n=raidsLeft(),af=uiAfford(),s=nextStep(),chip=SEL||tutOn()||UIM.shut===s.k?'':`<div class="next glass"><button class="next-b" ${s.a}>${s.pic}<span><small>${s.h||'Next step'}</small><b>${esc(s.t)}</b></span>${ic('back','fwd')}</button><button class="next-x" data-act="shut" data-k="${esc(s.k)}" aria-label="Hide this tip">${ic('x')}</button></div>`;
  dock.innerHTML=`<button class="bigb raid" id="go-raid" data-tab="raid" aria-label="Raid, ${uiN(n,'crew')} ready">${ic('raid')}<b>Raid</b><em class="num${n?'':' off'}">${ic('crew')}${n}</em></button>
  ${SEL?nearDock()+selDock(SEL,c):chip}
  <button class="bigb build" id="go-build" data-tab="build" aria-label="Build${af?`, ${af} things you can afford`:''}">${ic('build')}<b>Build</b>${af?`<em class="num">${af>99?'99+':af}</em>`:''}</button>`;padSync()}
@@ -256,7 +257,7 @@ function goalsScreen(){const w=rewards(),r=recommend(),dd=G.deb===today(),d=G.de
   :r?`<button class="btn wide" data-act="goal">${r.have>=r.cost?(r.act.k==='buy'?'Build it':'Upgrade it'):'Show me'}</button><p class="cap">${esc(r.n)}</p>`:'<p class="cap">All caught up.</p>';
  const rows=MS.map(([id,n,f,v])=>{const done=!!G.ms[id],ok=!done&&f(),p=done||ok?null:goalProg(id);return {id,n,v,done,ok,p,f:p?p[0]/p[1]:0}}),open=rows.filter(x=>!x.done).sort((a,b)=>b.ok-a.ok||b.f-a.f),done=rows.filter(x=>x.done);
  const main=`${pj?`<div class="save">${ic('star')}<div><b>Restore the city</b><span>Everything is built. Light up another district for +${PROJ_INTEL} Intel. Looks only.</span>${uiMeter(credits()/pc)}</div><strong>${CR}${fmt(Math.min(Math.max(0,credits()),pc))}/${fmt(pc)}</strong></div>`:''}
- ${r?`<div class="save">${bPic(r.act.k==='th'?'th':r.act.o?r.act.o.t:r.act.t,r.act.k==='th'?thL()+1:r.act.o?r.act.o.l+1:1)}<div><small>Next step</small><b>${esc(r.n)}</b>${uiMeter(r.have/r.cost)}</div><strong>${CR}${r.have>=r.cost?fmt(r.cost):`${fmt(Math.max(0,r.have))}/${fmt(r.cost)}`}</strong></div>`:''}
+ ${r?`<div class="save">${bPic(r.act.k==='th'?'th':r.act.o?r.act.o.t:r.act.t,r.act.k==='th'?thL()+1:r.act.o?r.act.o.l+1:1)}<div><small>${r.have>=r.cost?'Best next upgrade':'Best next upgrade: save for it'}</small><b>${esc(r.n)}</b><span>${esc(r.why)}</span>${uiMeter(r.have/r.cost)}</div><strong>${CR}${r.have>=r.cost?fmt(r.cost):`${fmt(Math.max(0,r.have))}/${fmt(r.cost)}`}</strong></div>`:''}
  <div class="gl">${open.map(x=>`<div class="${x.ok?'ok':''}"><div><b>${esc(x.n)}</b>${x.p?`${uiMeter(x.f)}<span>${fmt(x.p[0])} of ${fmt(x.p[1])}</span>`:x.ok?'<span>Done</span>':''}</div>${x.ok?`<button class="btn" data-claim="${x.id}">+${x.v}${IN}</button>`:`<strong>+${x.v}${IN}</strong>`}</div>`).join('')}</div>
  ${done.length?`<details class="fold"><summary>Finished goals (${done.length})${ic('back','dn')}</summary><div class="gl">${done.map(x=>`<div class="done"><div><b>${esc(x.n)}</b></div>${ic('tick','good')}</div>`).join('')}</div></details>`:''}`;
  return uiSheet({full:1,t:'Goals',s:`${done0} of ${MS.length} finished`,r:uiWallet('iv'),b:uiSplit('goals',side,foot,main)})}

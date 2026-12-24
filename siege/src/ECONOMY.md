@@ -225,3 +225,10 @@ v1 to v3 upgrade in `migrate()` / `toV4()`: every building and level kept, each 
 - Story hideouts stay on tiers 1–8 (`STORY_M`). Rivals and bots can be tier 9–10. LOOT adds 116/138, INTEL adds 12/14.
 - BAL.tt[8..9] = .95/.94, fitted by headless sim so a typical player at that level averages ~1.75 stars (24 seeds).
 - Raider levels 6–8 are still roadmap.
+
+## Suggested upgrade (37-advice.js), 24 Dec 2026
+`recommend()` picks the most strength per credit, affordable or not, with a small penalty (2% a day) for having to save. Strength is in level 1 Turrets: sqrt(damage a second x health) x sqrt(reach). Barricades are rated as a whole set, the next Manor by its best run of new things over the price of the Manor plus those things.
+
+The first barricades count for much more than the last few (value goes with the square of the share missing), so a nearly full set is never the pick over a gun.
+
+Same credits a day, always buying the suggestion, old picker against new: Manor 2 to 10 on day 5, 11, 26, 43, 78, 110, 167, 196, 287 (old) and 3, 8, 22, 34, 59, 79, 122, 147, 245 (new). The same crews then raided both bases (14 seeds, `BAL.tt` = 1). Share wrecked, old / new: day 10 100/100, day 30 65/71, day 60 80/67, day 100 47/22, day 160 44/32, day 220 22/20.

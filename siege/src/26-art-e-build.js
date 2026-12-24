@@ -170,9 +170,12 @@ function bzSmoke(p,sz,sd,n,sp,al){if(RM)return;const s=bzPuffS(),ga=cx.globalAlp
 const bzGlow=(x,y,r,c,a)=>{const ga=cx.globalAlpha,k=cx.globalCompositeOperation;cx.globalCompositeOperation='lighter';fxGlow(x,y,r,c,a*ga*(LT()?.45:1));cx.globalAlpha=ga;cx.globalCompositeOperation=k};
 // a turning part, drawn once per direction: paint(angle, level) draws it at the middle of a 1x1 tile standing on the ground
 const BZDIR=36,BZLK=new WeakMap();
-function bzHead(o,t,L,z,paint,o2={}){let an=o.ang;const root=o;
+// where a turning part points: at its target, or idly looking about
+function bzAim(o,o2={}){let an=o.ang;
  if(an==null){// idle: look somewhere, wait, look somewhere else
   const sd=(o.x*3.1+o.y*1.7),T=RM?0:TIME*.17+sd,i=Math.floor(T),f=bzCl((T-i)*9,0,1),r=k=>{const v=Math.sin((k+sd)*12.9898)*43758.5;return (v-Math.floor(v)-.5)*(o2.idle||1.7)};an=(o2.rest==null?.75:o2.rest)+r(i-1)+(r(i)-r(i-1))*f}
+ return an}
+function bzHead(o,t,L,z,paint,o2={}){const an=bzAim(o,o2);
  const a=an-Math.PI/4,i=((Math.round(a/(Math.PI*2)*BZDIR)%BZDIR)+BZDIR)%BZDIR,A=i/BZDIR*Math.PI*2,st=o2.st||0,key='H|'+t+'|'+L+'|'+i+(st?'|'+st:''),sp=arSprite(key,1,()=>paint(A,L,st),o2.up||.62,.3),rc=(o2.rec||0)*bzCl((o.flash||0)*8,0,1);
  const x=o.x-Math.cos(A)*rc,y=o.y-Math.sin(A)*rc,p=P(x,y),k=tw/sp.tw;cx.drawImage(sp.c,p[0]-sp.ax*k,p[1]-sp.ay*k-z*tw*.62,sp.w*k,sp.h*k);
  if(o.hit>0){const ga=cx.globalAlpha;cx.globalCompositeOperation='lighter';cx.globalAlpha=ga*Math.min(1,o.hit/.15)*.22;cx.drawImage(sp.c,p[0]-sp.ax*k,p[1]-sp.ay*k-z*tw*.62,sp.w*k,sp.h*k);cx.globalAlpha=ga;cx.globalCompositeOperation='source-over'}

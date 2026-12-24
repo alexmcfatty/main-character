@@ -1,4 +1,4 @@
-// ---------- UI helpers: info pop-ups, troop portraits, back buttons, the recommended next upgrade ----------
+// ---------- UI helpers: info pop-ups, troop portraits, back buttons (the suggested upgrade is picked in 37-advice.js) ----------
 let INFOK='',INFOBACK='';
 const IBTN=k=>`<button class="ec-i" data-info="${k}" aria-label="More info">${ic('info')}</button>`;
 
@@ -25,26 +25,10 @@ function picSet(el){const u=PICU[el.dataset.pic];if(!u){el.classList.add('no');r
 function fillPics(root){root.querySelectorAll('[data-pic]').forEach(el=>{if(PICU[el.dataset.pic]!=null)picSet(el);else PICQ.push(el)});if(PICQ.length&&!PICT)PICT=setTimeout(picStep,16)}
 function picStep(){PICT=0;const t0=performance.now();while(PICQ.length&&performance.now()-t0<10){const el=PICQ.shift();if(!el.isConnected)continue;picUrl(el.dataset.pic);picSet(el)}if(PICQ.length)PICT=setTimeout(picStep,16)}
 
-// The single best thing to save for next, like a coach would pick: not just the next Manor.
-// Scores value per credit: new and upgraded defences and the Armoury first, the Manor once this level is mostly built, decor last.
-function recommend(){const m=thL(),cr=credits(),cands=[];
- const W={cannon:4,tower:4,mortar:4.2,barracks:5,vault:3,wall:1.3,mine:2.2,spikes:2,garage:1.4,helipad:1.4};
- const w=t=>W[t]!=null?W[t]:B[t].cat==='def'?4:B[t].cat==='trap'?2:B[t].cat==='core'?2.5:.6;
- G.b.forEach(o=>{if(o.t==='th')return;const c=upCost(o);if(c==null||o.l>=capL(o.t))return;cands.push({n:`Upgrade ${B[o.t].n} to level ${o.l+1}`,cost:c,s:w(o.t)*(1+.15*(capL(o.t)-o.l)),act:{k:'up',o},
-  why:o.t==='wall'?'Holds raiders up for longer.':o.t==='barracks'?'Bigger crews and stronger raiders.':B[o.t].cat==='def'?'Makes your base harder to wreck.':o.t==='vault'?'More loot from every raid.':'Steady progress on your base.'})});
- Object.keys(B).forEach(t=>{if(t==='th')return;const lim=limOf(t);if(!lim||count(t)>=lim)return;const c=buyCost(t);cands.push({n:t==='flats'?'Build more flats':t==='spikes'?'Lay a Spike strip':t==='wall'?'Lay more barricades':`Build ${/^[AEIOU]/.test(B[t].n)?'an':'a'} ${B[t].n}`,cost:c,s:w(t)*1.25,act:{k:'buy',t},
-  why:t==='wall'?'Slows raiders and shields your defences.':B[t].cat==='def'?'The biggest boost to your base right now.':B[t].cat==='trap'?'Catches raiders off guard.':B[t].cat==='deco'?'A small perk and some style.':'Adds to your base.'})});
- if(m<MAXM){const core=G.b.filter(o=>B[o.t].cat!=='deco'&&o.t!=='th'),built=core.length?core.filter(o=>o.l>=capL(o.t)).length/core.length:1,slots=Object.keys(B).filter(t=>t!=='th'&&B[t].cat!=='deco').reduce((a,t)=>a+Math.max(0,limOf(t)-count(t)),0);
-  cands.push({n:`Upgrade your Manor to level ${m+1}`,cost:price(B.th.cost[m]),s:(built>=.6&&slots<=2?7:built>=.4?3.5:1.6),act:{k:'th'},why:'Unlocks more buildings and higher levels.'})}
- if(!cands.length)return null;
- // barricades, traps and decor are so cheap that they always won on value: rate them as if they cost more, so the pick is never trivial
- const small=c=>{const t=c.act.t||(c.act.o&&c.act.o.t);return t&&(t==='wall'||B[t].cat==='trap'||B[t].cat==='deco')};
- cands.forEach(c=>{c.v=c.s/Math.sqrt(Math.max(small(c)?160:6,c.cost));if(c.cost<=cr)c.v*=1.15;if(c.cost>cr+700)c.v*=.4});
- cands.sort((a,b)=>b.v-a.v);const r=cands[0];r.have=cr;return r}
 function lookAt(o){if(!o||typeof camCenter!=='function')return;const s=B[o.t].sz||1;camCenter(o.x+s/2,o.y+s/2);if(typeof camMoved==='function')camMoved()}
 function goRecommend(){const r=recommend();MODAL='';uiDrop();uiSelClear();TAB='base';if(!r)return;
  if(r.act.k==='buy'){CAT=B[r.act.t].cat;uiPlace(r.act.t);return}
- SEL=r.act.k==='up'?r.act.o:G.b.find(o=>o.t==='th')||null;WPICK='one';if(SEL){lookAt(SEL);MODAL='up'}}
+ SEL=r.act.k==='up'?r.act.o:G.b.find(o=>o.t==='th')||null;WPICK=r.act.all?'all':'one';if(SEL){lookAt(SEL);MODAL='up'}}
 
 // Re-rendering a panel with the same markup used to replace every button under the finger, so a tap that landed during a
 // background refresh (the hub syncing or writing its own data) never became a click. Only touch the DOM when the markup changes.

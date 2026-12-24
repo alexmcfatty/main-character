@@ -48,4 +48,6 @@ HERO.portrait=function(k,lv,S0){const i=IMG.faces;if(!i||!i.ok)return old.portra
 HERO.warm=function(list,ms){if(list)list.forEach(([k])=>load(k));return KEYS.every(k=>!IMG[k]||IMG[k].ok||IMG[k].bad)||old.warm.call(this,null,1)};
 // menu cards are kept once drawn, so swap them when the close-ups arrive; then fetch the raiders this player can use
 load('faces',()=>{for(const k in PICU)if(k.startsWith('t|'))delete PICU[k];document.querySelectorAll('[data-pic^="t|"]').forEach(e=>{picUrl(e.dataset.pic);picSet(e)})});
+// Nev also stands in the Sniper nests: redraw their menu pictures once he's here
+load('archer',()=>{for(const k in PICU)if(k.startsWith('b|tower'))delete PICU[k];for(const k in BPICS)if(k.startsWith('tower|'))delete BPICS[k];document.querySelectorAll('[data-pic^="b|tower"]').forEach(e=>{picUrl(e.dataset.pic);picSet(e)})});
 setTimeout(()=>{try{KEYS.filter(k=>tOpen(k)).forEach(k=>load(k))}catch(e){}},400)}
