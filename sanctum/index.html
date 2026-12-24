@@ -355,7 +355,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const td=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dow=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c).getDay()};
 // Two starter sets: belief is welcome, never required. Both pay the same XP (the hub scores the share of your own list done).
-const MIND=[['Stillness','10 minutes, no phone, no noise'],['Read','20 pages of a book that makes you think'],['Reflect','Three things you\'re grateful for, written below'],['Learn something','20 minutes of a course, lecture or skill'],['Phone-free first hour','No scrolling until you are up and going']];
+const MIND=[['Stillness','10 minutes, no phone, no noise'],['Read','20 pages of a book that makes you think'],['Reflect','Three things you\'re grateful for, written below'],['Learn something','20 minutes of a course, lecture or skill'],['No socials first hour','No scrolling. Straight into work or your side hustle is fine']];
 const DEF=[['Pray','Start or end the day talking to God'],['Read scripture or wisdom','A chapter, a psalm or a few pages'],['Stillness','10 minutes, no phone, no noise'],['Reflect','Three things you\'re grateful for, written below'],['Learn something','20 minutes of a book, course or lecture']];
 // sn.v1: { sample?, p:[{id,n,s,w?,auto?}], done:{date:[ids]}, g:{date:[3]}, j:{date:text}, mind? } · w = weekdays it applies to, 0 = Sunday
 // mind = { d:{date:{type,score,best,lvl,r}}, lv:{type:1-10}, bonus:{date:'pb'|'streak'|'trio', joined by +}, c:{date:[puzzle,slips,secs]}, cr, w:{date:[guesses,hard]}, wh? } · see plans/mind-challenge-siege.md
@@ -993,6 +993,8 @@ function cxRows(){const m=M(),d=td(),c=m.c[d],w=m.w[d],p=pzOf(dailyPz(d)),cs=cSt
 // a scored go that was cut off (reload, app closed) still counts, with the score it had reached
 {let t;try{t=JSON.parse(localStorage.getItem('mind.tmp.v1'))}catch(e){}if(t){try{localStorage.removeItem('mind.tmp.v1')}catch(e){}if(t.d===td()&&MT[t.type]&&!M().d[td()]&&(t.n|0)>0)record(t.type,Math.max(0,+t.score||0),.5,t.lvl||1)}}
 // what was already written today counts straight away (also after a practice is renamed or added)
+// the phone itself is fine (people start work on it); it's the scrolling that costs the morning
+if(!S.sample&&S.p.some(p=>p.n==='Phone-free first hour')){S.p.forEach(p=>{if(p.n==='Phone-free first hour'){p.n='No socials first hour';if(!p.s||/^No scrolling until/.test(p.s))p.s='No scrolling. Straight into work or your side hustle is fine'}});save()}
 // 24 Dec 2026: Reflect used to need a 20-word journal too. Refresh its note, and give back the last three days where the gratitudes were written.
 if(!S.sample&&!S.rf3){S.rf3=1;S.p.forEach(p=>{if(/^(Three gratitudes and one line|Gratitudes and a few lines), written below$/.test(p.s||''))p.s='Three things you\'re grateful for, written below'});
  [1,2,3].forEach(i=>{const d=td(i),st=reflectState(d);S.p.filter(p=>rKind(p)==='g').forEach(p=>{if(!st.g)return;const a=S.done[d]=S.done[d]||[];if(a.includes(p.id))return;a.push(p.id);S.pv=S.pv||{};const v=S.pv[d]=S.pv[d]||[];if(!v.includes(p.id))v.push(p.id)})});save()}

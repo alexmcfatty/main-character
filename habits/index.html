@@ -65,6 +65,7 @@ input:focus,textarea:focus{border-color:var(--acc);outline:0;box-shadow:0 0 0 3p
 .habit b{font-size:16px;font-weight:600;display:block;line-height:1.3}
 .habit.done b{color:var(--soft)}
 .habit small{color:var(--soft);font-size:13px;display:block;margin-top:2px;line-height:1.4}
+.ph{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-4px 0 -10px;padding:0;border:0;background:none;color:var(--acc);font-weight:600;font-size:13px}.ph svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.editing .ph{display:none}.habit small.phd{color:var(--acc);font-weight:600}
 .dl{font-weight:600;color:var(--ink)}
 .hr{display:flex;align-items:center;gap:4px}
 .streak{display:flex;flex-direction:column;align-items:center;min-width:48px;font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:17px;line-height:1;color:var(--dim)}
@@ -168,6 +169,8 @@ footer{padding-block:20px 28px;color:var(--soft);font-size:13px}
 <h1>Daily standards</h1>
 <p class="date" id="date"></p>
 <div id="ssm" class="tip" hidden><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h4v-4h4v-4h4V6h4"/></svg></span><div><b>Start small, then stack</b><span class="small muted" id="ssmt"></span><div class="acts"><button class="btn g sm" type="button" id="ssmok">Got it</button></div></div></div>
+<div id="dup" class="tip" hidden><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></span><div><b>Already covered</b><span class="small muted" id="dupt"></span><div class="acts"><button class="btn sm" type="button" data-dup="go">Tidy up</button><button class="btn g sm" type="button" data-dup="keep">Keep both</button></div></div></div>
+<div id="sup" class="tip" hidden><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5a5 5 0 01-7-7l10-10a5 5 0 017 7zM8.5 8.5l7 7"/></svg></span><div><b>Take supplements?</b><span class="small muted">Add it as a daily standard. Tick it, or snap a photo to prove it.</span><div class="acts"><button class="btn sm" type="button" data-sup="add">Add it</button><button class="btn g sm" type="button" data-sup="no">No thanks</button></div></div></div>
 <div class="card" id="list"></div>
 <div class="add"><div class="addrow"><input id="new" placeholder="Add a standard" aria-label="New habit"><button class="btn" id="addb">Add</button></div><div class="tools"><button class="btn g" id="edit">Edit list</button><button class="btn g" id="impb">Import from Claude</button></div></div>
 </div>
@@ -206,13 +209,24 @@ footer{padding-block:20px 28px;color:var(--soft);font-size:13px}
 <footer class="wrap">Your ticks are saved in this browser only. Aim for consistency, not perfection: 80% of days is a great month.</footer>
 <script>
 {
+// Everything has one home, so nothing is asked for twice: training, walks and steps in the Forge, protein in the Lab, spending in the Vault,
+// reading and the social-free morning in the Sanctum. A third entry names that zone: the Dojo only offers it when the zone is switched off.
 const PACKS=[
-['Fitness',[['Train or walk 30 min','Any movement counts'],['10,000 steps','Or your own step target'],['Hit protein target','About 1.6–2.2 g per kg'],['Stretch 10 minutes','After training or before bed']]],
-['Sleep',[['In bed by 11pm','Same time every night'],['No screens 30 min before bed','Read instead'],['Morning daylight 10 min','Sets your body clock'],['No caffeine after 2pm','Caffeine lasts hours']]],
-['Focus',[['No phone for first 30 min','Start the day on purpose'],['One deep-work block','90 minutes, notifications off'],['Read 10 pages','Any book'],['Plan tomorrow tonight','Write the top 3 tasks']]],
-['Nutrition',[['2 litres of water','More on training days'],['2 fruit and 5 veg serves','A veg serve is about 75 g'],['Cook at home','At least one meal'],['No sugary drinks','Swap for sparkling water']]],
-['Money',[['Log every dollar spent','Awareness first'],['One hour on a side hustle','Build income outside your job'],['No impulse buys','Wait 48 hours on anything over A$50'],['Learn one money skill','A video, a chapter, a course lesson']]],
-['Discipline',[['Up at the same time','Weekends too'],['Cold shower','Start uncomfortable on purpose'],['Do the hardest task first','Before checking messages'],['No porn, no doomscrolling','Protect your attention']]]];
+['Body',[['Take supplements','Whatever you already take. Prove it with a photo if you like'],['2 litres of water','More on training days'],['Stretch 10 minutes','After training or before bed'],['Train or walk 30 min','Any movement counts','forge'],['10,000 steps','Or your own step target','forge'],['Hit protein target','About 1.6–2.2 g per kg','lab']]],
+['Sleep',[['In bed by 11pm','Same time every night'],['No screens 30 min before bed','Wind down properly'],['Morning daylight 10 min','Sets your body clock'],['No caffeine after 2pm','Caffeine lasts hours']]],
+['Focus',[['One deep-work block','90 minutes, notifications off'],['Do the hardest task first','Before checking messages'],['Plan tomorrow tonight','Write the top 3 tasks'],['No socials first hour','No scrolling. Straight into work is fine','sanctum'],['Read 10 pages','Any book','sanctum']]],
+['Nutrition',[['2 fruit and 5 veg serves','A veg serve is about 75 g'],['Cook at home','At least one meal'],['No sugary drinks','Swap for sparkling water']]],
+['Money',[['One hour on a side hustle','Build income outside your job'],['Learn one money skill','A video, a chapter, a course lesson'],['Log every dollar spent','Awareness first','vault'],['No impulse buys','Wait 48 hours on anything over A$50','vault']]],
+['Discipline',[['Up at the same time','Weekends too'],['Cold shower','Start uncomfortable on purpose'],['No porn, no doomscrolling','Protect your attention']]]];
+const zoneOn=z=>{try{const g=JSON.parse(localStorage.getItem('hub.game.v1'));return !(g&&g.zones&&g.zones[z]===false)}catch(e){return true}};
+const packOf=L=>L.filter(x=>!x[2]||!zoneOn(x[2]));
+const isSupp=n=>/supplement|creatine|vitamin|fish oil|magnesium/i.test(n||'');
+// [home zone, its name, why it's already covered, what counts as the same thing]
+const HOMES=[['forge','Forge','your training is logged there',/\b(train(ing)?|walk(s|ing)?|run(s|ning)?|jog(ging)?|cardio|work ?outs?|gym|swim(ming)?|cycl(e|ing)|bike)\b|\d ?k? steps\b|\bsteps? (goal|target)/i],
+ ['lab','Lab','it tracks your food',/\bprotein\b|\bcalories\b/i],['vault','Vault','it tracks your spending',/impulse|(log|track).{0,14}(dollar|spend|expens)/i],
+ ['sanctum','Sanctum','that\'s where your reading lives',/^read(ing)?\b(?!.*(e-?mails?|messages|news|contract))|\bread(ing)? (\d|a |my )/i],
+ ['sanctum','Sanctum','it\'s one of your practices there',/gratitude|grateful|journal|stillness|meditat|\bpray|\b(no|not?hing|avoid|without)\b.{0,12}(phone|social|scroll).{0,24}(first|morning|wak)|(phone|social|scroll)\w*[- ]free.{0,16}(first|morning|hour)/i]];
+const homeOf=n=>/\bbed\b|business|hustle|client|leads?\b|\bads?\b|\bdog\b|\bbag\b|clothes|shoes|notes|website|content/i.test(n)||isSupp(n)?null:HOMES.find(h=>h[3].test(n)&&zoneOn(h[0]))||null;
 const td=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=i=>document.getElementById(i);
@@ -236,13 +250,27 @@ const dayPct=d=>{const L=dueOn(d);return L.length?L.filter(h=>on(h.id,d)).length
 const nid=()=>'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 // burnout guard: early on, nudge people with a long list to lock in a few first. Advice only, never blocks adding.
 function ssmShow(){const el=document.getElementById('ssm');if(!el)return;const n=(S.h||[]).length,days=Object.keys(S.done||{}).filter(k=>(S.done[k]||[]).length).length;el.hidden=!!(S.sample||S.noSS||n<=4||days>=21);if(!el.hidden)document.getElementById('ssmt').textContent='You have '+n+' standards. Going all out in week one is how most people burn out by week three. Lock in 2 or 3 until they run on autopilot (about three weeks), then add more. Your call.'}
-document.addEventListener('click',e=>{if(e.target&&e.target.id==='ssmok'){S.noSS=1;save();ssmShow()}});
-function render(){setTimeout(ssmShow,0);
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='ssmok'){S.noSS=1;save();tips()}});
+// one tip at a time: a double-up first, then supplements, then "start small"
+const dups=()=>S.sample?[]:S.h.filter(h=>!(S.dupOK||[]).includes(h.id)&&homeOf(h.n));
+function tips(){const D=dups(),sp=!D.length&&!S.noSup&&S.h.length>0&&!S.h.some(h=>isSupp(h.n));$('dup').hidden=!D.length;$('sup').hidden=!sp;
+ if(D.length){const Z=[...new Set(D.map(h=>homeOf(h.n)[1]))];$('dupt').textContent=D.length===1?`"${D[0].n}" belongs in the ${Z[0]}: ${homeOf(D[0].n)[2]}. Take it off this list so you only do it once?`:`${D.map(h=>'"'+h.n+'"').join(', ')} already live in the ${Z.length>1?Z.slice(0,-1).join(', the ')+' and the '+Z[Z.length-1]:Z[0]}. Take them off this list so you only do each once?`}
+ if(D.length||sp)$('ssm').hidden=true;else ssmShow()}
+// taking one off never loses it: a reading or Sanctum habit moves across if the Sanctum doesn't have one like it yet
+function tidyUp(){fresh();const D=dups();if(!D.length)return;const h0=S.h.slice();let sn=null,sn0=localStorage.getItem('sn.v1');try{sn=JSON.parse(sn0)}catch(e){}if(sn&&(sn.sample||!Array.isArray(sn.p)))sn=null;let mv=0;
+ const drop=D.filter(h=>{const H=homeOf(h.n);if(H[0]!=='sanctum')return true;if(sn&&sn.p.some(p=>H[3].test(p.n||'')||(/gratitude|grateful|journal/i.test(h.n)&&/^reflect/i.test(p.n||''))))return true;if(!sn)return false;sn.p.push({id:'p'+Date.now().toString(36)+mv++,n:h.n,s:h.s||'',...(h.w&&h.w.length?{w:h.w}:{})});return true});
+ const held=D.filter(h=>!drop.includes(h));if(held.length)S.dupOK=[...(S.dupOK||[]),...held.map(h=>h.id)];
+ if(mv)try{localStorage.setItem('sn.v1',JSON.stringify(sn))}catch(e){return}S.h=S.h.filter(h=>!drop.includes(h));save();render();if(!drop.length)return;
+ lastDel={all:h0,sn:mv?sn0:null,ids:drop.map(h=>h.id)};$('tmsg').textContent=mv===drop.length?'Moved to the Sanctum':'Tidied up';$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(hideToast,8000)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dup],[data-sup],[data-ph]');if(!b)return;
+ if(b.dataset.ph){try{parent.postMessage({mc:'snapsupp',id:b.dataset.ph},location.origin)}catch(x){}return}
+ if(b.dataset.dup==='go'){tidyUp();return}fresh();if(b.dataset.dup)S.dupOK=[...(S.dupOK||[]),...dups().map(h=>h.id)];else if(b.dataset.sup==='add')add(PACKS[0][1][0][0],'Whatever you already take');else S.noSup=1;save();render()});
+function render(){setTimeout(tips,0);
  $('date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
  const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 3.2-1.2 5-2.8 6.9C7.6 10.8 6 12.6 6 15.4 6 19 8.7 22 12 22s6-2.8 6-6.4c0-2.3-1-4.2-2.3-5.6-.2 1.7-1 2.9-2.2 3.4.3-3.6-.4-8.3-1.5-11.4z"/></svg>',BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>';
  $('list').innerHTML=S.h.length?S.h.map(h=>{const k=streak(h),o=on(h.id,td()),r=!due(h,td()),dl=dayLabel(h.w);
   const days=`<span class="days" role="group" aria-label="Days for ${esc(h.n)}">${ORD.map(i=>`<button data-h="${esc(h.id)}" data-w="${i}" aria-pressed="${!dl||h.w.includes(i)}">${DN[i]}</button>`).join('')}</span>`;
-  return `<div class="habit${r?' rest':''}${o?' done':''}"><button class="chk" aria-pressed="${o}" data-t="${esc(h.id)}" aria-label="Mark ${esc(h.n)} done">${CK}</button><div><b>${esc(h.n)}</b>${dl||h.s?`<small>${dl?`<span class="dl">${r?'Rest day · ':''}${esc(dl)}</span>${h.s?' · ':''}`:''}${esc(h.s||'')}</small>`:''}</div><div class="hr"><span class="streak${k?' hot':''}" aria-label="${k} day streak"><span class="fl">${FL}${k}</span><small>streak</small></span><button class="del" data-d="${esc(h.id)}" aria-label="Delete ${esc(h.n)}">${BIN}</button></div>${days}</div>`}).join(''):'<div class="empty"><div class="ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Set your first standard</b><p>One small thing you do every day, no matter what. Add your own below or start from a pack.</p><button class="btn g" type="button" data-go="packsh">Browse starter packs</button></div>';
+  return `<div class="habit${r?' rest':''}${o?' done':''}"><button class="chk" aria-pressed="${o}" data-t="${esc(h.id)}" aria-label="Mark ${esc(h.n)} done">${CK}</button><div><b>${esc(h.n)}</b>${dl||h.s?`<small>${dl?`<span class="dl">${r?'Rest day · ':''}${esc(dl)}</span>${h.s?' · ':''}`:''}${esc(h.s||'')}</small>`:''}${isSupp(h.n)&&!r&&parent!==window?(((S.px||{})[td()]||[]).includes(h.id)?'<small class="phd">Photo added</small>':`<button class="ph" type="button" data-ph="${esc(h.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add a photo</button>`):''}</div><div class="hr"><span class="streak${k?' hot':''}" aria-label="${k} day streak"><span class="fl">${FL}${k}</span><small>streak</small></span><button class="del" data-d="${esc(h.id)}" aria-label="Delete ${esc(h.n)}">${BIN}</button></div>${days}</div>`}).join(''):'<div class="empty"><div class="ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Set your first standard</b><p>One small thing you do every day, no matter what. Add your own below or start from a pack.</p><button class="btn g" type="button" data-go="packsh">Browse starter packs</button></div>';
  const p=dayPct(td()),L=dueOn(td()),n=L.filter(h=>on(h.id,td())).length;
  $('pct').textContent=Math.round(p*100)+'%';$('cnt').textContent=!S.h.length?' No standards yet':L.length?` ${n} of ${L.length} done today`:' Rest day: nothing due today';
  $('arc').setAttribute('stroke-dashoffset',314.16*(1-p));
@@ -251,7 +279,7 @@ function render(){setTimeout(ssmShow,0);
  $('msg').textContent=!S.h.length?'Add your first standard and tick it today to start a streak.':`7-day average ${Math.round(avg*100)}%. `+(avg>=.8?'Excellent consistency. Keep the bar where it is.':avg>=.5?'Solid. Pick the one habit you miss most and make it easier.':'Too many standards at once? Cut to the two that matter most.');
  $('grid').innerHTML=S.h.map(h=>`<div class="gl"><span class="small">${esc(h.n)}</span><div class="cells">${Array.from({length:28},(_,i)=>`<i class="${on(h.id,td(27-i))?'on':''}${due(h,td(27-i))?'':' off'}${i===27?' t':''}"></i>`).join('')}</div></div>`).join('');
  $('samp').textContent='Each square is a day, today on the right.'+(S.h.some(h=>h.w&&h.w.length)?' Outlined squares are rest days.':'')+(S.h.length?'':' Your standards show here once you add them.');
- $('packs').innerHTML=PACKS.map(([n,L],i)=>{const have=L.every(x=>S.h.some(h=>h.n.toLowerCase()===x[0].toLowerCase()));return `<div class="pack card"><div class="ph"><h3>${esc(n)}</h3><span>${L.length} standards</span></div><ul>${L.map(x=>`<li>${esc(x[0])}</li>`).join('')}</ul><button class="btn ${have?'q':'g'}" data-p="${i}"${have?' disabled':''}>${have?'Added':`Add ${esc(n.toLowerCase())} pack`}</button></div>`}).join('');
+ $('packs').innerHTML=PACKS.map(([n,L0],i)=>{const L=packOf(L0),have=L.every(x=>S.h.some(h=>h.n.toLowerCase()===x[0].toLowerCase()));return `<div class="pack card"><div class="ph"><h3>${esc(n)}</h3><span>${L.length} standards</span></div><ul>${L.map(x=>`<li>${esc(x[0])}</li>`).join('')}</ul><button class="btn ${have?'q':'g'}" data-p="${i}"${have?' disabled':''}>${have?'Added':`Add ${esc(n.toLowerCase())} pack`}</button></div>`}).join('');
 }
 const clearSample=()=>{if(S.sample){S.done={};delete S.sample}};
 $('list').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
@@ -262,21 +290,23 @@ $('list').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)
 let lastDel=null,tTimer=0;
 const hideToast=()=>{clearTimeout(tTimer);$('toast').hidden=true;lastDel=null};
 function showUndo(h,i){lastDel={h,i};$('tmsg').textContent=`Deleted "${h.n}"`;$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(hideToast,6000)}
-$('tund').addEventListener('click',()=>{if(!lastDel)return;const {h,i}=lastDel;if(!S.h.some(x=>x.id===h.id))S.h.splice(Math.min(i,S.h.length),0,h);save();render();hideToast();const b=document.querySelector(`[data-t="${CSS.escape(h.id)}"]`);b&&b.focus()});
+$('tund').addEventListener('click',()=>{if(!lastDel)return;if(lastDel.all){const L=lastDel;fresh();S.h=[...L.all,...S.h.filter(h=>!L.all.some(x=>x.id===h.id))];S.dupOK=[...(S.dupOK||[]),...L.ids];if(L.sn!=null)localStorage.setItem('sn.v1',L.sn);save();render();hideToast();return}const {h,i}=lastDel;if(!S.h.some(x=>x.id===h.id))S.h.splice(Math.min(i,S.h.length),0,h);save();render();hideToast();const b=document.querySelector(`[data-t="${CSS.escape(h.id)}"]`);b&&b.focus()});
 $('toast').addEventListener('mouseenter',()=>clearTimeout(tTimer));$('toast').addEventListener('mouseleave',()=>{if(lastDel)tTimer=setTimeout(hideToast,3000)});
+const DN30='No phone for first 30 min';if(S.h.some(h=>h.n===DN30)){S.h.forEach(h=>{if(h.n===DN30)h.n='No socials for first 30 min'});save()}
 const add=(n,s)=>{if(!n||S.h.some(h=>h.n.toLowerCase()===n.toLowerCase()))return;S.h.push({id:nid(),n,s:s||''})};
 $('addb').addEventListener('click',()=>{const v=$('new').value.trim();if(v){fresh();add(v);$('new').value='';save();render()}});
 $('new').addEventListener('keydown',e=>{if(e.key==='Enter')$('addb').click()});
 $('edit').addEventListener('click',()=>{const l=$('left').classList.toggle('editing');$('edit').textContent=l?'Done editing':'Edit list'});
-$('packs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const i=b.dataset.p;fresh();PACKS[i][1].forEach(x=>add(x[0],x[1]));save();render()});
+$('packs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const i=b.dataset.p;fresh();packOf(PACKS[i][1]).forEach(x=>add(x[0],x[1]));save();render()});
 
 /* ---------- Import from Claude ---------- */
 const PROMPT=`I use a free daily habit tracker called Daily standards (the Dojo). It holds a short list of standards: actions I tick off each day to build streaks. Each standard has a name, a short note, and optionally the days of the week it applies to. A standard with no days applies every day.
 
 Turn my goals or routine (below) into a list of standards. Rules:
-- 3 to 10 standards is ideal, 20 at most. Each must be a clear action I can tick off as done or not done today, e.g. "Train 45 min", not "Get fit".
+- 3 to 10 standards is ideal, 20 at most. Each must be a clear action I can tick off as done or not done today, e.g. "Stretch 10 minutes", not "Get flexible".
 - "name": 60 characters at most. "note": one short line (under 100 characters) with the target or the reason.
-- Only add "days" when a standard is not daily, e.g. training days. Allowed values: "mon", "tue", "wed", "thu", "fri", "sat", "sun".
+- Leave out training, walking, running, steps, protein, spending, reading, gratitude and journaling unless I ask for them here: other parts of the app already track those.
+- Only add "days" when a standard is not daily. Allowed values: "mon", "tue", "wed", "thu", "fri", "sat", "sun".
 - Use Australian English, metric units, and A$ for any money.
 - If something essential is missing (for example which days I train, or what I'm working towards), ask me first and send the JSON only once you have it.
 
@@ -286,9 +316,9 @@ When ready, reply with one JSON object only, no commentary and no code fences, i
   "app": "dojo",
   "v": 1,
   "standards": [
-    { "name": "Train 45 min", "note": "Ironman base: swim, bike or run", "days": ["mon", "wed", "fri", "sat"] },
+    { "name": "One hour on a side hustle", "note": "Phone in another room", "days": ["mon", "wed", "fri", "sat"] },
     { "name": "In bed by 10pm", "note": "8 hours before the 6am alarm" },
-    { "name": "Read 10 pages", "note": "Any book" }
+    { "name": "Take supplements", "note": "With breakfast" }
   ]
 }
 

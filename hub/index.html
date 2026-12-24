@@ -365,7 +365,7 @@ details.sx{border-top:1px solid var(--line);margin-top:4px}details.sx>summary{cu
 .inl .hud{font-size:24px!important}.inl h2{font-size:20px!important}
 .sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .sub button{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);border-radius:99px;padding:4px 10px 4px 6px;min-height:32px;font-size:13px;color:var(--ink)}
-.sub button i{width:16px;height:16px;border-radius:50%;border:1px solid var(--c);display:inline-block}
+.sub .spx{padding:4px 10px;border-style:dashed;color:var(--soft)}.sub button i{width:16px;height:16px;border-radius:50%;border:1px solid var(--c);display:inline-block}
 .sub button[aria-pressed=true] i{background:var(--c)}
 .sub button[aria-pressed=true]{color:var(--soft)}
 .demo{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--brass);border-radius:4px;padding:10px 14px;margin-bottom:16px}
@@ -951,11 +951,11 @@ const TONES={plain:{n:'Plain',d:'Straight to the point. Everyday directives, no 
 const TL={plain:1,driven:2,full:3};
 const tone=()=>TL[DEMO?'driven':(G&&G.tone)||'plain']||1;
 const hy=(plain,hype)=>tone()>1?hype:plain;
-const EDGY=new Set(['Train with full intent: no phone between sets','No phone for the first hour','Call someone and ask how they really are','Do the hardest task before 11am']);
+const EDGY=new Set(['Train with full intent: no phone between sets','No socials for the first hour','Call someone and ask how they really are','Do the hardest task before 11am']);
 const BONUS_OLD=[['Cold shower','dojo'],['10 minute walk outside','forge'],['Read 10 pages','dojo'],['Drink 2 litres of water','lab'],['No phone for the first 30 minutes','dojo'],['Learn one money skill','vault'],['Cook a meal at home','lab'],['Message someone you respect','dojo'],['Plan tomorrow tonight','dojo'],['Stretch for 10 minutes','forge'],['Track every dollar today','vault'],['One hour on a side hustle','vault'],['In bed by 11pm','dojo'],['No sugary drinks','lab'],['Five minutes of silence or prayer','sanctum'],['Write three things you are grateful for','sanctum'],['Read a chapter of something that matters','sanctum']];
-const BONUS=[['10 minute walk outside','forge',1],['Read 10 pages','dojo',1],['Drink 2 litres of water','lab',1],['Cook a meal at home','lab',1],['Plan tomorrow tonight','dojo',1],['Stretch for 10 minutes','forge',1],['Track every dollar today','vault',1],['In bed by 11pm','dojo',1],['No sugary drinks','lab',1],['Write three things you are grateful for','sanctum',1],['Read a chapter of something that matters','sanctum',1],
- ['Cold shower','dojo',2],['No phone for the first 30 minutes','dojo',2],['Learn one money skill','vault',2],['One hour on a side hustle','vault',2],['Five minutes of silence or prayer','sanctum',2],['Message someone you respect','dojo',2],
- ['Three-minute cold shower, no flinching','dojo',3],['No phone until midday','dojo',3],['Do the one thing you have been avoiding','dojo',3],['Walk 15,000 steps','forge',3],['Pitch one person on your side hustle','vault',3],['Tell someone your goal out loud','sanctum',3]];
+const BONUS=[['Drink 2 litres of water','lab',1],['Cook a meal at home','lab',1],['Plan tomorrow tonight','dojo',1],['Stretch for 10 minutes','forge',1],['In bed by 11pm','dojo',1],['No sugary drinks','lab',1],['Read a chapter of something that matters','sanctum',1],
+ ['Cold shower','dojo',2],['No socials for the first hour','dojo',2],['Learn one money skill','vault',2],['One hour on a side hustle','vault',2],['Five minutes of silence or prayer','sanctum',2],['Message someone you respect','dojo',2],
+ ['Three-minute cold shower, no flinching','dojo',3],['No socials until midday','dojo',3],['Do the one thing you have been avoiding','dojo',3],['Pitch one person on your side hustle','vault',3],['Tell someone your goal out loud','sanctum',3]];
 const seed=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
 const G0=get('hub.game.v1')||{};
 let G={q:{},seen:{},ach:{},lv:0,tot:-1,mute:false,tag:'',rival:'',zones:{forge:true,lab:true,dojo:true,vault:true,sanctum:true},onb:false,why:'',whyAt:'',custom:[],bonus:true,mode:'steady',stakes:{},deb:{},vis:'public',prio:{},...G0};
@@ -1074,11 +1074,11 @@ function loadVitals(j){if(j.app&&j.app!=='vitals')throw new Error('That reply is
 const SAMPLE=null; // no in-app AI calls: watch screenshots go through the copy-prompt route
 const actLabel=a=>String(a.type||'workout').replace(/^./,c=>c.toUpperCase())+(+a.km?' '+(+a.km).toFixed(1)+' km':+a.min?' '+(+a.min)+' min':'');
 // Focus zones get one extra stretch directive a day from these
-const FOCUS={forge:['Add 10 minutes of mobility after training','Walk 8,000 steps','Train with full intent: no phone between sets','Get outside for 20 minutes of daylight'],
+const FOCUS={forge:['Add 10 minutes of mobility after training','Pick one lift or distance to beat next session','Train with full intent: no phone between sets','Get outside for 20 minutes of daylight'],
  lab:['Drink 2 litres of water','Two serves of veg with every main meal','No takeaway today','Prep tomorrow\'s lunch tonight'],
- dojo:['Do the hardest task before 11am','No phone for the first hour','Make your bed and clear your desk','Plan tomorrow before bed'],
- vault:['One hour on a side hustle','Cancel or review one subscription','Move A$20 into savings','Read 10 pages about money'],
- sanctum:['Ten minutes of silence','Write three gratitudes before bed','Read one chapter of scripture or wisdom','Call someone and ask how they really are']};
+ dojo:['Do the hardest task before 11am','No socials for the first hour','Make your bed and clear your desk','Plan tomorrow before bed'],
+ vault:['One hour on a side hustle','Cancel or review one subscription','Move A$20 into savings','Learn one money skill'],
+ sanctum:['Ten minutes of silence','Read one chapter of scripture or wisdom','Call someone and ask how they really are']};
 // Floor Day: on a rough day, 2-minute versions keep the streak alive for 25 XP each. 4 a month, never 2 in a row.
 const FLOOR={forge:'Two minutes: 20 squats, or a walk round the block',lab:'Eat one proper meal with protein in it',dojo:'Keep your one most important standard',vault:"Spend nothing you don't need",sanctum:'One minute of silence, or one gratitude'};
 const FLOORMAX=4,FLOORXP=25;
@@ -1094,7 +1094,12 @@ function planWatch(){if(DEMO)return 0;const d=today();if(!G.qt||G.qt.d!==d)G.qt=
  if(hit)saveG();return hit}
 function planLine(q,Q){if(DEMO||q.extra||!S)return '';const p=planOf(q.z);if(!p)return '';if(Q.find(x=>x.z===q.z&&!x.extra)!==q)return '';const fired=((G.ph||{})[today()]||{})[q.z],miss=planMiss(q.z);
  return `<div class="plan">Plan: <b>${p.w?'When '+esc(p.w)+', ':''}${esc(p.t)}</b>${p.at?' · '+esc(p.at):''}${fired?' · fired, +15%':''}${miss>=3&&!fired?` · <span class="risk">hasn't fired ${miss} times this week.</span> <button class="linkb" data-open="plans">Rewrite it</button>`:''}</div>`}
-function bonusFor(d){const pool=BONUS.filter(b=>on(b[1],d)&&b[2]<=tone()).flatMap(b=>pr(b[1],d)==='focus'?[b,b,b]:pr(b[1],d)==='light'?[]:[b]);return pool.length?pool[seed(d)%pool.length]:null}
+// today's extras never repeat something already on the person's own lists, or each other
+const THEME=[/\bread|chapter/i,/water/i,/cold shower/i,/phone|social|scroll/i,/\bbed by|in bed/i,/plan tomorrow|tomorrow night/i,/side hustle/i,/money skill/i,/stretch|mobility/i,/silence|stillness|meditat|pray/i,/hard(est)? |avoiding/i,/sugary/i,/cook|lunch/i,/veg/i,/daylight|outside/i,/supplement/i];
+const themeOf=t=>THEME.findIndex(r=>r.test(t||''));
+function myThemes(d){const s=new Set();if(d!==today()||DEMO)return s;[(get('ds.v1')||{}).h,(get('sn.v1')||{}).p,G.custom].forEach(L=>(Array.isArray(L)?L:[]).forEach(h=>s.add(themeOf(h&&(h.n||h.t)))));s.delete(-1);return s}
+const freshOnes=(L,used,txt)=>{const o=L.filter(x=>!used.has(themeOf(txt(x))));return o.length?o:L};
+function bonusFor(d,used){const pool=freshOnes(BONUS.filter(b=>on(b[1],d)&&b[2]<=tone()),used||new Set(),b=>b[0]).flatMap(b=>pr(b[1],d)==='focus'?[b,b,b]:pr(b[1],d)==='light'?[]:[b]);return pool.length?pool[seed(d)%pool.length]:null}
 // ---------- XP design ----------
 // Every zone is worth the same: up to 100 core + 50 excellence = 150 a day.
 // Zone points are scaled so people running fewer zones can still compete:
@@ -1183,9 +1188,9 @@ function quests(R,d,Gq,cfg){
   const pShort=(()=>{if(d!==today())return false;try{const p=sumP(d);return p>0&&p<pTgt()}catch(e){return false}})();
   Q.push({id:'protein',z:'lab',t:'Hit your protein target',xp:50,ok:done.has('protein')&&pic('protein')&&!pShort,gate:gt,sub:gt?'Tap to snap your food':''});if(!lite('lab'))Q.push({id:'fuel',z:'lab',t:'Eat to plan',xp:50,ok:done.has('fuel')&&pic('fuel'),gate:gt,sub:gt?'Tap to snap your meal':''})}
  if(on('vault',d)){Q.push({id:'spend',z:'vault',t:'Zero impulse spending',xp:50,ok:done.has('spend')});if(!lite('vault'))Q.push({id:'track',z:'vault',t:"Log today's spending",xp:50,ok:done.has('track')})}
- ZK.forEach(z=>{if(on(z,d)&&pr(z,d)==='focus'){const P=FOCUS[z].filter(t=>tone()>1||!EDGY.has(t)),f=P[seed('f'+z+d)%P.length];Q.push({id:'f:'+z,z,t:f,xp:XPR.extra,ok:done.has('f:'+z),extra:1,focus:1})}});
+ const used=myThemes(d);ZK.forEach(z=>{if(on(z,d)&&pr(z,d)==='focus'){const P=freshOnes(FOCUS[z].filter(t=>tone()>1||!EDGY.has(t)),used,t=>t),f=P[seed('f'+z+d)%P.length];if(d===today()&&themeOf(f)>=0)used.add(themeOf(f));Q.push({id:'f:'+z,z,t:f,xp:XPR.extra,ok:done.has('f:'+z),extra:1,focus:1})}});
  (cfg.custom||[]).forEach(c=>{if(c.t&&on(c.z,d))Q.push({id:'c:'+c.id,z:c.z,t:c.t,xp:XPR.extra,ok:done.has('c:'+c.id),extra:1,custom:1})});
- if(cfg.bonus){const b=bonusFor(d);if(b)Q.push({id:'bonus',z:b[1],t:b[0],xp:XPR.extra,ok:done.has('bonus'),extra:1,bonus:1})}
+ if(cfg.bonus){const b=bonusFor(d,used);if(b)Q.push({id:'bonus',z:b[1],t:b[0],xp:XPR.extra,ok:done.has('bonus'),extra:1,bonus:1})}
  if(cfg&&cfg.suInit){const su=cfg.su||{};ZK.forEach(z=>{if(!on(z,d))return;const xp=SUXP(z,d),drop=()=>{for(let i=Q.length-1;i>=0;i--)if(Q[i].z===z&&Q[i].setup)Q.splice(i,1)};
   if(su[z]===d){drop();Q.unshift({id:'su:'+z,z,t:SUN[z][0],xp,ok:true,sub:'Set up · +'+xp+' XP',go:z})}
   else if(!su[z]&&d===today()){drop();const rd=isSetUp(z);Q.unshift({id:'su:'+z,z,t:rd?'Confirm your '+Z[z].n.replace('The ','')+' setup':SUN[z][0],xp,ok:false,setup:1,ready:rd,sub:(rd?'Check it, confirm it, bank it':SUN[z][1])+' · +'+xp+' XP once',go:z})}})}
@@ -1731,10 +1736,10 @@ function commentsHTML(uid,p){const k=uid+':'+p.id,L=commentsOf(uid,p),open=OPENC
 // tasks you can photograph trigger the prompt; the rest (prayer, standards, spending) can be shared in words
 const PHOTOY=new Set(['train','recover','protein','fuel','track']);
 const PROOFY=q=>(q.ok||q.logged)&&!q.setup&&q.id!=='spend';
-const PHOTO=k=>k.startsWith('a:')||PHOTOY.has(k.slice(2));
+const PHOTO=k=>k.startsWith('a:')||k==='x:supps'||PHOTOY.has(k.slice(2));
 const postedKeys=()=>new Set(myProofs().filter(p=>p.d===today()).map(p=>p.qk));
 function subTicks(q){if(DEMO||!S)return '';const d=today();
- if(q.id==='std'&&S.R.ds&&q.t.startsWith('Keep')){const due=dueOn(S.R.ds,d),dn=new Set(S.R.ds.done[d]||[]);return `<div class="sub">${due.map(h=>`<button data-tick="ds:${esc(h.id)}" aria-pressed="${dn.has(h.id)}"><i></i>${esc(h.n||'Standard')}</button>`).join('')}</div>`}
+ if(q.id==='std'&&S.R.ds&&q.t.startsWith('Keep')){const due=dueOn(S.R.ds,d),dn=new Set(S.R.ds.done[d]||[]);return `<div class="sub">${due.map(h=>`<button data-tick="ds:${esc(h.id)}" aria-pressed="${dn.has(h.id)}"><i></i>${esc(h.n||'Standard')}</button>${isSupp(h.n)&&!((S.R.ds.px||{})[d]||[]).includes(h.id)?`<button type="button" class="spx" data-supp="${esc(h.id)}" aria-label="Add a photo: ${esc(h.n)}">Add a photo</button>`:''}`).join('')}</div>`}
  if(q.id==='sn'&&S.R.sn&&q.t.startsWith('Keep')){const due=dueOn(S.R.sn,d),dn=new Set(S.R.sn.done[d]||[]);return `<div class="sub">${due.map(h=>`<button data-tick="sn:${esc(h.id)}" aria-pressed="${dn.has(h.id)}"><i></i>${esc(h.n||'Practice')}${h.id===snReflectId({p:S.R.sn.h})&&!dn.has(h.id)?' · write it':h.id===snMindId({p:S.R.sn.h})&&!dn.has(h.id)?' · play it':''}</button>`).join('')}</div>`}
  return ''}
 // a tick on Command writes straight into the Dojo or Sanctum data, then reloads that tool if it's open so it can't overwrite it
@@ -1745,6 +1750,12 @@ const snReflectId=o=>((o&&o.p||[]).find(p=>p&&/^reflect/i.test(p.n||''))||{}).id
 const snMindId=o=>((o&&o.p||[]).find(p=>p&&(p.auto==='mind'||/^mind challenge/i.test(p.n||'')))||{}).id;
 const mindToday=()=>{try{const m=(get('sn.v1')||{}).mind,x=m&&m.d&&m.d[today()];return x&&x.score!=null?x:null}catch(e){return null}};
 function openMind(){try{closeQ()}catch(e){}show('sanctum');mount('sanctum',$('v-sanctum')).then(f=>{setTimeout(()=>{try{const b=f&&f.contentDocument.querySelector('[data-mc="play"]');if(b)b.click()}catch(e){}},200)})}
+// supplements: tick it, or prove it with a photo. The photo goes to friends unless they choose public, and ticks the standard once posted.
+const isSupp=n=>/supplement|creatine|vitamin|fish oil|magnesium/i.test(n||'');
+function suppSnap(id){const o=get('ds.v1'),h=o&&(o.h||[]).find(x=>x.id===id);if(!h||DEMO)return;try{closeQ()}catch(e){}snapCamera({k:'x:supps',z:'dojo',label:'Supplements taken',xp:0,vis:'private',supp:id})}
+function suppDone(id){const o=get('ds.v1');if(!o||!(o.h||[]).some(x=>x.id===id))return;const d=today(),add=(k)=>{o[k]=o[k]||{};const a=o[k][d]=o[k][d]||[];if(!a.includes(id))a.push(id)};add('done');add('px');Object.keys(o.px).forEach(k=>{if(k<addD(d,-14))delete o.px[k]});put('ds.v1',o);if(FR.dojo){FR.dojo=null;READY.dojo=null;const el=$('v-dojo');if(el)el.innerHTML='';if(document.documentElement.dataset.zone==='dojo')show('dojo')}SYNC.scan();render()}
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.mc==='snapsupp')suppSnap(String(e.data.id||''))});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-supp]');if(!b)return;e.preventDefault();e.stopPropagation();suppSnap(b.dataset.supp)},true);
 function tickSub(key){const[app,id]=[key.slice(0,2),key.slice(3)],k=app==='ds'?'ds.v1':'sn.v1',z=app==='ds'?'dojo':'sanctum',o=get(k);if(!o)return;
  if(app==='sn'&&id===snMindId(o)){if(((o.done||{})[today()]||[]).includes(id)||mindToday()){toast('<b>Mind challenge done</b>'+(mindToday()?'scored '+mindToday().score+' · ':'')+'practise any time in the Sanctum','sanctum');try{closeQ()}catch(e){}show('sanctum')}else openMind();return}
  if(app==='sn'&&id===snReflectId(o)){toast('<b>Reflect ticks itself</b>Write three gratitudes in the Sanctum','sanctum');try{closeQ()}catch(e){}show('sanctum');return}const d=today();o.done=o.done||{};const a=o.done[d]=o.done[d]||[],i=a.indexOf(id);if(i>-1)a.splice(i,1);else{a.push(id);sfx('q')}put(k,o);if(FR[z]){FR[z]=null;READY[z]=null;const el=$('v-'+z);if(el)el.innerHTML=''}SYNC.scan();render()}
@@ -1780,7 +1791,7 @@ async function savePhoto(d){const b=dataToBlob(d),f=new File([b],'stay-delusiona
  try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}catch(e){toast('<b>Could not save</b>','hq')}}
 // one tap: open the camera first, then the post sheet with the photo already in it
 async function snapCamera(i){const r=await takePhoto();if(!r)return;openSnap(i);SNAP.img=r.img;SNAP.th=r.th;drawSnap()}
-function openSnap(i){SNAP={...i,img:null,th:null,vis:G.vis,sure:0,words:!PHOTO(i.k),need:gKey(i.k)&&gateOn(G,today())&&!(i.k.startsWith('a:')&&quests(S.R,today(),S.Gq,S.cfg).some(q=>q.id==='recover'))};if(SNAP.need)SNAP.vis='public';drawSnap();$('snap').hidden=false;const f=$('snapp').querySelector('.shot');if(f)f.focus()}
+function openSnap(i){SNAP={...i,img:null,th:null,vis:i.vis||G.vis,sure:0,words:!PHOTO(i.k),need:gKey(i.k)&&gateOn(G,today())&&!(i.k.startsWith('a:')&&quests(S.R,today(),S.Gq,S.cfg).some(q=>q.id==='recover'))};if(SNAP.need)SNAP.vis='public';drawSnap();$('snap').hidden=false;const f=$('snapp').querySelector('.shot');if(f)f.focus()}
 // one-tap extras for a training post. Only things that are ours or typed by the person: their plan, how it felt, streak and PBs
 // from the Forge, and a distance or time they enter. Never pre-filled from Strava or Garmin, whose numbers may only be shown to that person.
 const isTrainPost=x=>!!x&&x.z==='forge'&&/^(q:train|x:train|a:)/.test(x.k);
@@ -1801,7 +1812,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cqv'){e.preventDefault();cqAdd()}});
 document.addEventListener('input',e=>{if(e.target.id==='snap-cap')chipSync()});
 function drawSnap(){const x=SNAP,z=ZK.includes(x.z)?x.z:'hq';$('snap').style.setProperty('--c',`var(--${z})`);
- $('snapp').innerHTML=`<div class="small" style="color:var(--c)">${z==='hq'?'Done':Z[z].n} · +${x.xp} XP</div>${x.recap||''}<h2 style="font-size:25px;margin-top:4px">${x.need?'Post it to count it':x.words?'Share it':hy('Add a photo','Proof or it didn\'t happen')}</h2><p style="margin:6px 0 0">${esc(x.label)}</p>
+ $('snapp').innerHTML=`<div class="small" style="color:var(--c)">${z==='hq'?'Done':Z[z].n}${x.xp?` · +${x.xp} XP`:''}</div>${x.recap||''}<h2 style="font-size:25px;margin-top:4px">${x.need?'Post it to count it':x.words?'Share it':hy('Add a photo','Proof or it didn\'t happen')}</h2><p style="margin:6px 0 0">${esc(x.label)}</p>
  <button class="shot" id="snap-cam" type="button">${x.img?`<img src="${x.img}" alt="Your photo" style="max-width:100%;max-height:260px;border-radius:4px">`:(x.words?'<b>Take a photo</b><span class="small muted">Optional. A few words is enough for this one.</span>':'<b>Take the photo</b><span class="small muted">Gym, plate, page, screen. Whatever shows it\'s done.</span>')}</button>${x.img?'<p style="margin:6px 0 0;display:flex;gap:6px;flex-wrap:wrap"><button class="btn g s" id="snap-cam2">Retake</button><button class="btn g s" id="snap-save">Save to camera roll</button></p>':''}
  <input id="snap-cap" maxlength="140" placeholder="${x.words?'What did you do? e.g. Prayed for 15 minutes before work':'Caption (optional)'}" aria-label="Caption">${snapChipHTML(x)}
  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap">${x.need?`<span class="small muted">${pubN()==='Public'?'Posts publicly':'Posts to your followers'}</span>`:`<div class="seg" role="group" aria-label="Who sees it"><button data-sv="public" aria-pressed="${x.vis==='public'}">${pubN()}</button><button data-sv="private" aria-pressed="${x.vis==='private'}">${VL()}</button></div>`}<button class="btn" id="snap-post" ${x.img||x.words?'':'disabled style="opacity:.45"'}>${x.img?'Post · +'+XPR.proof+' XP':'Post'}</button></div>
@@ -1818,7 +1829,7 @@ $('snap').addEventListener('click',async e=>{const b=e.target.closest('button');
  if(b.id==='snap-save'){savePhoto(SNAP.img);return}
  if(b.dataset.sv){SNAP.vis=b.dataset.sv;const c=$('snap-cap').value;drawSnap();$('snap-cap').value=c;chipSync();return}
  if(b.id==='snap-skip'){if(!SNAP.sure&&!SNAP.words&&!SNAP.need){SNAP.sure=1;const c=$('snap-cap').value;drawSnap();$('snap-cap').value=c;chipSync();return}const d=today();G.snapSkip={[d]:[...((G.snapSkip||{})[d]||[]),SNAP.k]};saveG();closeSnap();return}
- if(b.id==='snap-post'&&(SNAP.img||SNAP.words)){if(!SNAP.img&&!($('snap-cap').value||'').trim()){toast('<b>Add a few words</b>what did you do?','hq');return}b.disabled=true;b.textContent='Posting…';b.classList.add('busy');const x=SNAP;await makePost({k:x.k,z:x.z,label:x.label,xp:x.xp,cap:($('snap-cap').value||'').trim().slice(0,140),vis:x.vis,img:x.img,th:x.th});closeSnap()}});
+ if(b.id==='snap-post'&&(SNAP.img||SNAP.words)){if(!SNAP.img&&!($('snap-cap').value||'').trim()){toast('<b>Add a few words</b>what did you do?','hq');return}b.disabled=true;b.textContent='Posting…';b.classList.add('busy');const x=SNAP;await makePost({k:x.k,z:x.z,label:x.label,xp:x.xp,cap:($('snap-cap').value||'').trim().slice(0,140),vis:x.vis,img:x.img,th:x.th});if(x.supp&&x.img)suppDone(x.supp);closeSnap()}});
 
 // ---------- For you: rank by engagement, freshness and your own taste ----------
 // score = engagement × freshness × affinity to the poster × interest in the zone × new-to-you
@@ -2689,7 +2700,7 @@ function drawQ(){const t=today(),L=dayL(t),p=$('qsp'),z=(QI[QK]||[])[1]||'hq';p.
  if(QK==='sleep'){const x=getV().s.find(a=>a.date===t);h=qH('Sleep','sanctum')+`<div class="qst"><button data-qn="-0.5" aria-label="Less">−</button><input id="qv" inputmode="decimal" value="${x&&x.h||7.5}" aria-label="Hours slept last night"><button data-qn="0.5" aria-label="More">+</button></div><p class="small muted" style="text-align:center;margin:2px 0 0">hours last night${x&&x.src==='claude'?' · from your watch':''}</p><button class="btn wide" data-qsave="sleep">Save</button>`}
  if(QK==='work')h=workSheet(t);
  if(String(QK).startsWith('suconf:')){const z=QK.slice(7),L=suSummary(z),xp=SUXP(z,t);h=qH('Confirm your setup',z)+`<p class="small muted" style="margin:0 0 10px">${esc(Z[z].n)}: make sure this is right before you bank it.</p><div class="wcard" style="--forge:var(--${z})">${L.map(([k,v])=>`<div class="ql" style="min-height:38px"><span class="muted">${esc(k)}</span><span style="margin-left:auto;text-align:right">${esc(v)}</span></div>`).join('')}</div><button class="btn wide" data-suok="${z}">Looks right · bank +${xp} XP</button><button class="btn g wide" data-qgo="${z}">Change something</button>`}
- if(QK==='dojo'||QK==='sanctum'){const src=QK==='dojo'?S.R.ds:S.R.sn,due=src?dueOn(src,t):[],dn=new Set(src&&(src.done||{})[t]||[]);h=qH(QK==='dojo'?'Standards':'Practices',QK)+due.map(x=>`<button class="xt" data-qtick="${QK==='dojo'?'ds':'sn'}:${esc(x.id)}" aria-pressed="${dn.has(x.id)}" style="--c:var(--${QK});min-height:54px;font-size:17px"><i style="width:28px;height:28px">${dn.has(x.id)?'✓':''}</i><span>${esc(x.n||'Untitled')}${QK==='sanctum'&&x.id===snReflectId({p:src.h})&&!dn.has(x.id)?'<small style="display:block;font-size:13px;color:var(--soft)">Ticks itself when you write in the Sanctum</small>':QK==='sanctum'&&x.id===snMindId({p:src.h})&&!dn.has(x.id)?'<small style="display:block;font-size:13px;color:var(--soft)">Tap to play today\'s challenge · ticks itself when you finish</small>':''}</span></button>`).join('')+open(QK,QK==='dojo'?'Edit my standards':'Journal and gratitude')}
+ if(QK==='dojo'||QK==='sanctum'){const src=QK==='dojo'?S.R.ds:S.R.sn,due=src?dueOn(src,t):[],dn=new Set(src&&(src.done||{})[t]||[]);h=qH(QK==='dojo'?'Standards':'Practices',QK)+due.map(x=>`<button class="xt" data-qtick="${QK==='dojo'?'ds':'sn'}:${esc(x.id)}" aria-pressed="${dn.has(x.id)}" style="--c:var(--${QK});min-height:54px;font-size:17px"><i style="width:28px;height:28px">${dn.has(x.id)?'✓':''}</i><span>${esc(x.n||'Untitled')}${QK==='sanctum'&&x.id===snReflectId({p:src.h})&&!dn.has(x.id)?'<small style="display:block;font-size:13px;color:var(--soft)">Ticks itself when you write in the Sanctum</small>':QK==='sanctum'&&x.id===snMindId({p:src.h})&&!dn.has(x.id)?'<small style="display:block;font-size:13px;color:var(--soft)">Tap to play today\'s challenge · ticks itself when you finish</small>':''}</span></button>${QK==='dojo'&&isSupp(x.n)&&!((src.px||{})[t]||[]).includes(x.id)?`<button class="xt" data-supp="${esc(x.id)}" style="min-height:46px;padding-left:42px;font-size:15px;font-weight:600;color:var(--dojo)">Add a photo</button>`:''}`).join('')+open(QK,QK==='dojo'?'Edit my standards':'Journal and gratitude')}
  const st=p.scrollTop;p.innerHTML=h;p.scrollTop=st}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qs],[data-tile],#qs button,[data-qx]');if(!b)return;const D=b.dataset,v=()=>parseFloat(String(($('qv')||{}).value||'').replace(/[^0-9.]/g,''));
  if(D.qs){openQ(D.qs);return}
