@@ -78,7 +78,7 @@ async function pushTo(uid: string, payload: Record<string, unknown>): Promise<nu
   let sent = 0;
   for (const s of data ?? []) {
     try { await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify(payload), { TTL: 3 * 3600, urgency: 'normal' }); sent++; }
-    catch (e) { const c = (e as { statusCode?: number }).statusCode; if (c === 404 || c === 410) await admin.from('push_subs').delete().eq('endpoint', s.endpoint); }
+    catch (e) { const c = (e as { statusCode?: number }).statusCode; if (c === 404 || c === 410) await admin.from('push_subs').delete().eq('endpoint', s.endpoint); else console.warn('push failed', c, String((e as { body?: string }).body || e).slice(0, 200)); }
   }
   return sent;
 }
@@ -101,7 +101,8 @@ async function run(): Promise<number> {
     const due = nudges(r, d, dow).filter(x => x.ok && !k.includes(x.k) && min >= x.from && min < x.to);
     if (!due.length) continue;
     const x = due.sort((a, b) => a.to - b.to)[0];   // the one whose window closes soonest
-    await pushTo(r.user_id, { title: x.title, body: x.body, tag: 'mc-' + x.k, url: x.url });
+    const got = await pushTo(r.user_id, { title: x.title, body: x.body, tag: 'mc-' + x.k, url: x.url });
+    if (!got) continue; // nothing reached a phone: don't count it as sent, try again next time
     await admin.from('push_plan').update({ sent: { d, k: [...k, x.k], last: new Date().toISOString() } }).eq('user_id', r.user_id);
     n++;
   }

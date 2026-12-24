@@ -3366,31 +3366,46 @@ const pushKey=()=>(SCFG()||{}).VAPID_PUBLIC_KEY||'';
 const pushIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)&&!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
 const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 let PUSHON=null,PUSHBUSY=0,PUSHERR='';
-async function pushCheck(){try{if(!pushOK()||!pushKey())return;const r=await navigator.serviceWorker.getRegistration();const s=r&&await r.pushManager.getSubscription();PUSHON=!!s&&Notification.permission==='granted'}catch(e){PUSHON=false}renderPush()}
+async function pushCheck(){try{if(!pushOK()||!pushKey())return;const r=await navigator.serviceWorker.getRegistration();const s=r&&await r.pushManager.getSubscription();PUSHON=!!s&&Notification.permission==='granted'}catch(e){PUSHON=false}renderPush();pushHeal()}
 function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
 async function hookCall(action){const c=SCFG(),sb=window.MC_SB;const{data}=await sb.auth.getSession(),tk=data&&data.session&&data.session.access_token;if(!tk)throw new Error('Sign in first');
  const r=await fetch(c.HOOK_FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk,apikey:c.SUPABASE_KEY},body:JSON.stringify({action})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Server error');return j}
+// A phone can quietly lose its sign-up (app re-added to the Home Screen, or iOS drops it) while everything still looks on. So each time
+// the app opens: still allowed and not turned off by them means sign up again if needed, and make sure the server has this phone's address.
+let PUSHLOST=0,PUSHTEST='';
+const pushSave=sub=>{const j=sub.toJSON();return window.MC_SB.from('push_subs').upsert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,120)},{onConflict:'endpoint'})};
+async function pushSub(){const reg=await navigator.serviceWorker.ready,key=b64u(pushKey()),mk=()=>reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});let sub=await reg.pushManager.getSubscription();
+ const old=sub&&sub.options&&sub.options.applicationServerKey;if(old&&String(new Uint8Array(old))!==String(key)){await sub.unsubscribe();sub=null}
+ if(!sub)sub=await mk();let r=await pushSave(sub);
+ if(r.error&&r.error.code==='42501'){await sub.unsubscribe();sub=await mk();r=await pushSave(sub)} // this phone was signed up under another account
+ if(r.error)throw new Error('Could not save: '+r.error.message);return sub}
+async function pushHeal(n){try{if(DEMO||!pushKey()||!pushOK()||pushIOS()||G.pushOffUser||PUSHBUSY)return;
+ const sb=window.MC_SB,ses=sb&&(await sb.auth.getSession()).data.session;if(!ses){if((n||0)<8)setTimeout(()=>pushHeal((n||0)+1),2500);return}
+ if(Notification.permission==='granted'){await pushSub();PUSHON=true;PUSHLOST=0;renderPush();return}
+ if(Notification.permission==='default'&&matchMedia('(pointer: coarse)').matches){const{data}=await sb.from('push_subs').select('endpoint').limit(1);if(data&&data.length){PUSHLOST=1;renderPush()}}
+}catch(e){if(!PUSHON){PUSHLOST=1;renderPush()}}}
+async function pushTest(){PUSHTEST='Sending…';renderPush();try{await pushSub();const r=await hookCall('test');PUSHTEST=r.sent?'Sent. It should show within a few seconds. Nothing? Check Focus is off, and Stay Delusional is allowed under Notifications in your phone settings.':"The server couldn't reach this phone. Turn notifications off and on again."}catch(e){PUSHTEST="Couldn't send: "+(e.message||'try again')}renderPush()}
 async function pushOn(){if(PUSHBUSY)return;PUSHBUSY=1;PUSHERR='';renderPush();
  try{const perm=await Notification.requestPermission();if(perm!=='granted')throw new Error(perm==='denied'?'Notifications are blocked. Allow them for Stay Delusional in your phone settings.':'Not allowed this time.');
-  const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(pushKey())});
-  const j=sub.toJSON(),{error}=await window.MC_SB.from('push_subs').upsert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,120)},{onConflict:'endpoint'});if(error)throw new Error('Could not save: '+error.message);
-  try{await hookCall('setup')}catch(e){}try{await hookCall('test')}catch(e){}PUSHON=true;if(G.pushOffUser){delete G.pushOffUser;saveG()}toast('<b>Notifications on</b>a test one is on its way','forge')}
+  await pushSub();
+  try{await hookCall('setup')}catch(e){}let ok=0;try{ok=(await hookCall('test')).sent}catch(e){}PUSHON=true;PUSHLOST=0;if(G.pushOffUser){delete G.pushOffUser;saveG()}toast(ok?'<b>Notifications on</b>a test one is on its way':"<b>Notifications on</b>but the test didn't send. Try Send a test in Settings",'forge')}
  catch(e){PUSHERR=e.message||'Something went wrong';PUSHON=false}PUSHBUSY=0;renderPush()}
 async function pushOff(){try{const r=await navigator.serviceWorker.getRegistration(),s=r&&await r.pushManager.getSubscription();if(s){await window.MC_SB.from('push_subs').delete().eq('endpoint',s.endpoint);await s.unsubscribe()}}catch(e){}PUSHON=false;G.pushOffUser=1;saveG();renderPush()}
 function pushHTML(){if(!pushKey()||DEMO)return '';
  const head='<b style="color:var(--ink)">Notifications</b>';
  if(pushIOS())return `<div class="tg"><div>${head}<span>On iPhone, add Stay Delusional to your Home Screen first (Share → Add to Home Screen), then open it from there to turn these on.</span></div></div>`;
  if(!pushOK())return `<div class="tg"><div>${head}<span>This browser can't show notifications.</span></div></div>`;
- return `<div class="tg"><div>${head}<span>Strava syncs, today's session, log-your-workout and meal nudges, and evening check-ins. You choose which.${PUSHERR?` <span class="err">${esc(PUSHERR)}</span>`:''}</span></div>${PUSHON?'<button class="btn g s" data-push="off">Turn off</button>':`<button class="btn g s" data-push="on"${PUSHBUSY?' disabled':''}>${PUSHBUSY?'Turning on…':'Turn on'}</button>`}</div>${PUSHON?rmHTML():''}`}
+ return `<div class="tg"><div>${head}<span>Strava syncs, today's session, log-your-workout and meal nudges, and evening check-ins. You choose which.${PUSHERR?` <span class="err">${esc(PUSHERR)}</span>`:''}</span></div>${PUSHON?'<button class="btn g s" data-push="off">Turn off</button>':`<button class="btn g s" data-push="on"${PUSHBUSY?' disabled':''}>${PUSHBUSY?'Turning on…':'Turn on'}</button>`}</div>${PUSHON?`<p class="small muted" style="margin:8px 0 0"><button type="button" class="linkb" data-push="test">Send a test</button>${PUSHTEST?` ${esc(PUSHTEST)}`:''}</p>`+rmHTML():''}`}
 function renderPush(){const p=$('pushset');if(p)p.innerHTML=pushHTML();renderPushCta();rmQueue()}
 /* Today card: ask once, again after a week, then never. Never for someone who turned them off, or blocked them. */
-function pushCtaOK(){if(DEMO||!G.onb||!pushKey()||G.pushOffUser||PUSHON!==false&&!pushIOS())return false;if(!pushIOS()&&(!pushOK()||Notification.permission==='denied'))return false;
+function pushCtaOK(){if(DEMO||!G.onb||!pushKey()||G.pushOffUser||PUSHON!==false&&!pushIOS())return false;if(PUSHLOST)return Notification.permission!=='denied';if(!pushIOS()&&(!pushOK()||Notification.permission==='denied'))return false;
  const a=G.pushAsk||{};return(a.n||0)<2&&(!a.at||Date.now()-a.at>7*864e5)}
 function pushCtaHTML(){if(!pushCtaOK())return '';const nn='<button class="btn g s" data-pcta="no">Not now</button>';
  if(pushIOS())return `<div class="card pcta"><b>Get your nudges</b><p class="small muted">On iPhone, notifications only work from the Home Screen app. Tap Share, then <b>Add to Home Screen</b>, and open it from there.</p><div class="row">${nn}</div></div>`;
+ if(PUSHLOST)return `<div class="card pcta"><b>Notifications dropped off this phone</b><p class="small muted">One tap puts them back. This can happen after re-adding the app to your Home Screen.</p><div class="row"><button class="btn s" data-pcta="on"${PUSHBUSY?' disabled':''}>${PUSHBUSY?'Turning on…':'Turn back on'}</button>${nn}</div></div>`;
  return `<div class="card pcta"><b>Turn on notifications</b><p class="small muted">Know when a Strava run syncs, get a nudge to log meals and workouts, and a heads-up before your streak breaks. You pick which, and they stay quiet overnight.</p><div class="row"><button class="btn s" data-pcta="on"${PUSHBUSY?' disabled':''}>${PUSHBUSY?'Turning on…':'Turn on'}</button>${nn}</div></div>`}
 function renderPushCta(){const el=$('pushcta');if(el)same(el,pushCtaHTML())}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pcta]');if(!b)return;if(b.dataset.pcta==='on')pushOn();else{const a=G.pushAsk||{};G.pushAsk={n:(a.n||0)+1,at:Date.now()};saveG();renderPushCta()}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pcta]');if(!b)return;if(b.dataset.pcta==='on')pushOn();else{PUSHLOST=0;const a=G.pushAsk||{};G.pushAsk={n:(a.n||0)+1,at:Date.now()};saveG();renderPushCta()}});
 
 /* ---------- where you started: day-3 snapshot per zone, check-ins at day 30/90/180/365, then vs now in You → Start ---------- */
 // Photos: kept on this phone (IndexedDB) and, unless switched off, backed up to a private folder only this account can open
@@ -3540,7 +3555,7 @@ async function rmPub(){try{if(!PUSHON||!window.MC_SB||DEMO)return;const p=rmPlan
  const{error}=await window.MC_SB.from('push_plan').upsert(row,{onConflict:'user_id'});if(!error)RMLAST=j}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')rmPub();else rmQueue(1)});
 setInterval(()=>{if(document.visibilityState==='visible')rmQueue()},5*60000);
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-push]');if(!b)return;if(b.dataset.push==='on')pushOn();else pushOff()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-push]');if(!b)return;if(b.dataset.push==='on')pushOn();else if(b.dataset.push==='test')pushTest();else pushOff()});
 function stSetHTML(){if(!SCFG())return '';return `<h3>Connections</h3><p class="small muted">Link your training apps so sessions log themselves.</p><div id="stset">${stravaOn()?stPanelHTML():'<div class="tg"><div><b style="color:var(--ink)">Strava</b><span>Coming soon. Garmin and most watches will connect through it.</span></div></div>'}</div><div id="gmset">${gmPanelHTML()}</div><div id="pushset">${pushHTML()}</div>`}
 function renderStrava(){try{const on=stravaOn()&&!DEMO,c=$('stravacard');if(c){c.hidden=!on;if(on)c.innerHTML=stCardHTML()}const p=$('stset');if(p&&stravaOn())p.innerHTML=stPanelHTML()}catch(e){}}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-strava]');if(!b||DEMO)return;const k=b.dataset.strava;
