@@ -298,6 +298,13 @@ html[data-theme=light],html[data-theme=light] body{background:#dfe4ea}
 #modal:not(:empty)~#ec-toast{top:calc(var(--T) + 2px)}
 [data-mode=battle] #ec-toast{top:calc(var(--T) + 104px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+
+/* visiting someone else's block: look, tap a building, leave. Works upright too */
+[data-mode=visit] #turn{display:none!important}
+.vx{position:absolute;right:0;top:0;height:44px;display:flex;align-items:center;gap:6px;padding:0 16px 0 12px;font:700 14px var(--disp);color:var(--ink)}.vx .ic{width:18px;height:18px}
+.vf{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:20px;min-height:54px;padding:8px 20px;white-space:nowrap}.vf i{font-style:normal;text-align:center}.vf b{display:block;font:700 17px/1.2 var(--disp)}.vf span{display:block;font-size:12px;color:var(--soft)}
+[data-mode=visit] .tgt{max-width:min(240px,58vw)}
+@media (max-width:420px){.vf{gap:14px;padding:8px 14px}}
 </style>
 </head>
 <body>
@@ -315,8 +322,13 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>ymd(new Date());
-const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// Visit mode: the hub opens this page with window.SIEGE_VISIT = {tag, sb} so someone can look around another player's block.
+// Every read and write goes through get and put, so a visit can't see or touch your own save. Traps stay secret, like in a raid.
+const VIS=window.SIEGE_VISIT||null;
+const VSAVE=VIS&&(()=>{const s=VIS.sb||{},b=(Array.isArray(s.b)?s.b:[]).slice(0,700).map(o=>Array.isArray(o)?{t:o[0],x:o[1],y:o[2],l:o[3]}:o).filter(o=>o&&!['mine','spikes','oil'].includes(o.t));
+ return JSON.stringify({v:(s.v|0)>=4||b.some(o=>o.t==='yard')?4:3,b,tr:s.tr|0,tl:s.tl||{},raids:1})})();
+const get=k=>{if(VIS)return k==='sg.v1'?JSON.parse(VSAVE):null;try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const put=(k,v)=>{if(VIS)return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const buzz=p=>{try{navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive&&navigator.vibrate(p||12)}catch(e){}};
 
@@ -3331,6 +3343,9 @@ function hud(){const top=$('top'),dock=$('dock'),mode=BATTLE?'battle':EDIT?'edit
  dock.className='d-'+mode;$('bar').hidden=!BATTLE;
  // entrance motion only when the dock really changes to something else
  const dk=mode+(mode==='sel'?[SEL.t,SEL.x,SEL.y,!!ROW]:mode==='shop'?CAT:'');dock.classList.toggle('still',dk===LASTDK);LASTDK=dk;
+ if(VIS){document.documentElement.dataset.mode='visit';const n=String(VIS.tag||'Someone'),st=VIS.sb&&VIS.sb.st|0,wn=VIS.sb&&VIS.sb.rv|0;
+  top.innerHTML=`<div class="tgt glass"><b>${esc(n)}'s block</b><span>Manor ${thL()} · ${leagueOf(G.tr).n} league</span></div><button class="vx glass" data-act="exit">${ic('x')}<span>Done</span></button>`;
+  dock.innerHTML=`<div class="vf glass">${[[fmt(cityValue()),'City value'],[fmt(residents()),'Residents'],[G.b.filter(q=>DEFS.includes(q.t)).length,'Defences'],...(st?[[st,'Raid stars']]:[]),...(wn?[[wn,'Rivals beaten']]:[])].slice(0,4).map(([v,l])=>`<i><b>${v}</b><span>${l}</span></i>`).join('')}</div>`;padSync();return}
  if(RESULT){top.innerHTML=dock.innerHTML='';$('bar').hidden=true;padSync();return}
  if(BATTLE){const e=BATTLE.e;top.innerHTML=`<div class="tgt glass"><b>${esc(e.name)}</b><span>${e.rival?leagueOf(e.rival.tr).n+' league':'Level '+(e.id+1)} · Manor ${e.tl}</span><span class="lt" id="b-loot"></span></div>`;
   dock.innerHTML=battleDock();barUpd();padSync();return}
@@ -3798,7 +3813,7 @@ const UITUT=[
  {k:'up',t:'Make it stronger',s:'Tap your Manor, then Upgrade, to see what the next level brings.',n:()=>SEL&&SEL.t==='th'?'Now tap Upgrade':'',at:()=>SEL&&SEL.t==='th'?'[data-act=upsheet]':()=>G.b.find(o=>o.t==='th'),wait:()=>!!BATTLE||!!RESULT},
  {k:'life',t:'Real life powers all of it',s:'Finish today\'s directives in the app to earn credits and crews. See you after.',at:()=>null,end:1}];
 const tutOn=()=>G.tut!=null&&G.tut<UITUT.length;
-function tutBegin(force){if(!force&&(G.tut!=null||G.raids>0||G.spent>0||thL()>1)){return}G.tut=0;save();MODAL='hello';refresh()}
+function tutBegin(force){if(VIS)return;if(!force&&(G.tut!=null||G.raids>0||G.spent>0||thL()>1)){return}G.tut=0;save();MODAL='hello';refresh()}
 function tutDid(k){if(!tutOn())return;const i=UITUT.findIndex(s=>s.k===(k==='place'?'move':k));if(i<0||i<G.tut)return;G.tut=i+1;save()}
 function tutStop(){G.tut=UITUT.length;save();refresh()}
 // where the bubble sits: beside a button, over a building, or up top
@@ -3874,7 +3889,7 @@ function nightRaid(){if(BATTLE||RESULT||EDIT)return false;if(G.def&&G.def.d===to
  G.def={d:today(),stars:r.stars,pct:r.pct,cr,iv,fell:nm((r.fell||[]).slice(0,3)),stood:nm(r.stood||[]),seen:0};
  G.loot+=cr;G.intel+=iv;G.iearn+=iv;save();return true}
 // show the report once, when nothing else is open
-function nightCheck(){if(nightRaid()||(G.def&&G.def.d===today()&&!G.def.seen)){if(!MODAL&&!RESULT&&!BATTLE&&!EDIT&&!SEL&&!PLACE){MODAL='night';G.def.seen=1;save();refresh()}}}
+function nightCheck(){if(VIS)return;if(nightRaid()||(G.def&&G.def.d===today()&&!G.def.seen)){if(!MODAL&&!RESULT&&!BATTLE&&!EDIT&&!SEL&&!PLACE){MODAL='night';G.def.seen=1;save();refresh()}}}
 
 // ---------- the suggested upgrade ----------
 // Rates everything you could buy by real strength gained per credit, so the pick is the best next move even when that means saving up.
@@ -5362,7 +5377,7 @@ const CREWRUN={"brawler":[[82,153,108,186,119,219,144,212,82,186,41,182,27,207,2
 
 // ---------- input ----------
 const uiClose=()=>{if(MODAL==='info'){MODAL=INFOBACK||'';INFOK='';INFOBACK=''}else{if(MODAL==='hello'&&G.tut==null){G.tut=0;save()}MODAL=''}refresh()};
-document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act]');if(!t)return;const D=t.dataset,A=D.act;
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act]');if(!t)return;const D=t.dataset,A=D.act;if(VIS){if(A==='exit')try{parent.siegeVisitEnd()}catch(x){}return}
  if(A==='close'&&t.classList.contains('modal')&&e.target!==t)return;
  // layout editor
  if(EDIT){const E=EDIT;
@@ -5449,7 +5464,7 @@ function uiScout(e){const q=scr(e),g=inv(q.x,q.y),L=BATTLE.b.filter(o=>!o.dead&&
  const hit=L.find(o=>inPoly(pickShape(o),q.x,q.y));if(!hit)return false;USCOUT=USCOUT===hit?null:hit;buzz(6);barUpd();padSync();return true}
 $('cv').addEventListener('pointerdown',e=>{if(MODAL||RESULT||EDIT||PAD)return;if(!BATTLE){uiTap(e);return}
  if(!BATTLE.uiTip){BATTLE.uiTip=1;barUpd()}if(!BATTLE.started&&uiScout(e))return;const n=BATTLE.tr.length;deploy(e);if(BATTLE&&BATTLE.tr.length>n){if(USCOUT)USCOUT=null;if(!n)barUpd();tutDid('drop');padSync()}});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(MODAL)uiClose();else if(PAD)padNo();else if(EDIT)return;else if(SEL||TAB==='build'){uiSelClear();TAB='base';refresh()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(VIS){try{parent.siegeVisitEnd()}catch(x){}return}if(MODAL)uiClose();else if(PAD)padNo();else if(EDIT)return;else if(SEL||TAB==='build'){uiSelClear();TAB='base';refresh()}});
 addEventListener('resize',()=>{uiLay();padSync()});
 // iOS can report the old size for a moment after turning: lay out again once it settles
 addEventListener('orientationchange',()=>{[200,600].forEach(t=>setTimeout(()=>{safeAreas();uiLay();padSync()},t))});
@@ -5464,6 +5479,8 @@ logDay();layout();refresh();raf=requestAnimationFrame(loop);tutBegin();setTimeou
 window.siegeRender=()=>{uiLay();if(!BATTLE&&!RESULT&&!EDIT){logDay();refresh()}};
 // test hooks: run a battle forward without waiting for frames; deploy in grid units; read the economy
 window.siegeFast=secs=>{let n=Math.round(secs*60);while(BATTLE&&!BATTLE.over&&n-->0)step(1/60);return BATTLE&&BATTLE.over?{over:1}:BATTLE&&{t:BATTLE.t,pct:pctOf(BATTLE)}};
+// a picture of the block for a profile card
+window.siegeShot=(w,h)=>scoutPaint({b:G.b,M:thL(),opt:{w,h}});
 window.siegeState=()=>({RESULT,MODAL,BATTLE:!!BATTLE,EDIT:!!EDIT});
 window.siegeDeploy=(k,x,y)=>{if(!BATTLE)return false;if(k)BATTLE.pick=k;return deployAt(x,y)};
 window.siegeEcon=()=>{const g=nextGoal(),p=power();return {credits:credits(),intel:intel(),manor:thL(),armoury:armL(),army:armySize(),troops:{...G.tl},raidsLeft:raidsLeft(),stars:starsTot(),trophies:G.tr,league:leagueOf(G.tr).n,spent:G.spent,rank:rankOf(G.spent).n,goal:g&&{n:g.n,cost:g.cost},power:{pct:powPct(p),hp:p.hp,dmg:p.dmg,ready:p.ready,zones:p.z,today:p.td,disc:p.disc,loot:p.loot}}};

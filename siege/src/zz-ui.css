@@ -5,3 +5,10 @@
 #modal:not(:empty)~#ec-toast{top:calc(var(--T) + 2px)}
 [data-mode=battle] #ec-toast{top:calc(var(--T) + 104px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+
+/* visiting someone else's block: look, tap a building, leave. Works upright too */
+[data-mode=visit] #turn{display:none!important}
+.vx{position:absolute;right:0;top:0;height:44px;display:flex;align-items:center;gap:6px;padding:0 16px 0 12px;font:700 14px var(--disp);color:var(--ink)}.vx .ic{width:18px;height:18px}
+.vf{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:20px;min-height:54px;padding:8px 20px;white-space:nowrap}.vf i{font-style:normal;text-align:center}.vf b{display:block;font:700 17px/1.2 var(--disp)}.vf span{display:block;font-size:12px;color:var(--soft)}
+[data-mode=visit] .tgt{max-width:min(240px,58vw)}
+@media (max-width:420px){.vf{gap:14px;padding:8px 14px}}

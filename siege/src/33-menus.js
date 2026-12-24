@@ -71,6 +71,9 @@ function hud(){const top=$('top'),dock=$('dock'),mode=BATTLE?'battle':EDIT?'edit
  dock.className='d-'+mode;$('bar').hidden=!BATTLE;
  // entrance motion only when the dock really changes to something else
  const dk=mode+(mode==='sel'?[SEL.t,SEL.x,SEL.y,!!ROW]:mode==='shop'?CAT:'');dock.classList.toggle('still',dk===LASTDK);LASTDK=dk;
+ if(VIS){document.documentElement.dataset.mode='visit';const n=String(VIS.tag||'Someone'),st=VIS.sb&&VIS.sb.st|0,wn=VIS.sb&&VIS.sb.rv|0;
+  top.innerHTML=`<div class="tgt glass"><b>${esc(n)}'s block</b><span>Manor ${thL()} · ${leagueOf(G.tr).n} league</span></div><button class="vx glass" data-act="exit">${ic('x')}<span>Done</span></button>`;
+  dock.innerHTML=`<div class="vf glass">${[[fmt(cityValue()),'City value'],[fmt(residents()),'Residents'],[G.b.filter(q=>DEFS.includes(q.t)).length,'Defences'],...(st?[[st,'Raid stars']]:[]),...(wn?[[wn,'Rivals beaten']]:[])].slice(0,4).map(([v,l])=>`<i><b>${v}</b><span>${l}</span></i>`).join('')}</div>`;padSync();return}
  if(RESULT){top.innerHTML=dock.innerHTML='';$('bar').hidden=true;padSync();return}
  if(BATTLE){const e=BATTLE.e;top.innerHTML=`<div class="tgt glass"><b>${esc(e.name)}</b><span>${e.rival?leagueOf(e.rival.tr).n+' league':'Level '+(e.id+1)} · Manor ${e.tl}</span><span class="lt" id="b-loot"></span></div>`;
   dock.innerHTML=battleDock();barUpd();padSync();return}

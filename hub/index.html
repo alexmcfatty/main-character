@@ -821,6 +821,18 @@ footer{line-height:1.55}
 .frt{font:600 var(--fs-xs)/1 Inter,sans-serif;color:var(--soft);background:var(--fill);border-radius:var(--rp);padding:5px 9px;margin-left:4px}
 .fpr{margin:3px 0 0}.fpb{margin:8px 0 0;font-size:var(--fs-b);line-height:1.45}
 .fpa{display:flex;gap:8px;margin:14px 0 0}.fpa .btn{flex:1;min-height:44px;font-size:var(--fs-b)}.fpa .off{opacity:.5}
+.so{display:grid;gap:10px;margin:16px 0 0}
+.sot{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--r2);background:var(--card)}.sot span{padding:11px 4px;text-align:center;font-size:12px;line-height:1.3;color:var(--muted)}.sot span+span{border-left:1px solid var(--line)}.sot b{display:block;font:700 19px/1.2 "Archivo",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.sov{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:var(--fs-s)}.sov p{margin:0;line-height:1.4}.sov .linkb{flex:none;min-height:44px}
+.sob,.soa{display:block;width:100%;padding:0;border:1px solid var(--line2);border-radius:var(--r2);background:var(--card);color:var(--ink);text-align:left;overflow:hidden;font:inherit}
+.sop{display:block;aspect-ratio:9/5;background:var(--fill)}.sop img{display:block;width:100%;height:100%;object-fit:cover}
+.sobt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px}.sobt b{display:block;font:600 var(--fs-b)/1.3 "Archivo",sans-serif}.sobt small,.soh small{font-size:13px;color:var(--muted)}.sobt em{flex:none;font:600 14px Inter,sans-serif;padding:9px 14px;border-radius:99px;background:var(--ink);color:var(--card)}
+.soa{padding:12px 14px 14px}.soh{display:flex;justify-content:space-between;align-items:baseline}.soh b{font:600 var(--fs-b)/1.3 "Archivo",sans-serif}
+.sog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.sog>span{text-align:center;min-width:0}.sog svg{width:44px;height:44px}.sog b{display:block;margin-top:5px;font:500 12px/1.25 Inter,sans-serif}
+.soz{display:flex;gap:6px;flex-wrap:wrap}.soz span{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;font-size:13px;border-radius:99px;background:color-mix(in srgb,var(--c) 11%,var(--card))}.soz b{color:var(--c);font-weight:700}
+.acl{display:grid;margin:10px 0 14px}.acr{display:flex;align-items:center;gap:12px;padding:10px 0}.acr+.acr{border-top:1px solid var(--line)}.acr svg{width:34px;height:34px;flex:none}.acr span{flex:1;min-width:0}.acr b{display:block;font-weight:600;line-height:1.3}.acr small{font-size:13px;color:var(--muted);line-height:1.35;display:block}.acr em{flex:none;font-style:normal;font-size:12px;color:var(--muted)}.acr.lock b{color:var(--muted)}.ach3{font:600 var(--fs-b) "Archivo",sans-serif;margin:6px 0 0}
+.sgvisit{position:fixed;inset:0;z-index:60;background:#030405;color:#eee}.sgvisit iframe{width:100%;height:100%;border:0;display:block}.sgvisit .ld{position:absolute;inset:0;display:grid;place-content:center;justify-items:center}
+.sgshot{position:fixed;left:0;top:0;width:844px;height:390px;opacity:0;pointer-events:none;z-index:-1;overflow:hidden}.sgshot iframe{width:100%;height:100%;border:0}
 .fvw{margin:18px 0 10px}
 .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border-radius:var(--r2);overflow:hidden}
 .fgrid>*{aspect-ratio:1;border:0;padding:0;background:var(--card);color:var(--ink);overflow:hidden;position:relative;display:block;width:100%}
@@ -1371,7 +1383,14 @@ const ACH=[
  ['all4','hq','Full spectrum','Earn XP in every zone you run, in one day',s=>[+s.allOn,1]],
  ['boss','hq','Target down','Neutralise a weekly target',s=>[s.bosses,1]],
  ['l10','hq','Double digits','Reach level 10',s=>[s.lv,10]],
- ['l20','hq','Commander','Reach level 20',s=>[s.lv,20]]];
+ ['l20','hq','Commander','Reach level 20',s=>[s.lv,20]],
+ ['l30','hq','Main character','Reach level 30',s=>[s.lv,30]],
+ ['st100','hq','Hundred club','100-day streak',s=>[s.bestStreak,100]],
+ ['m5','hq','Landlord','Reach Manor level 5 in Siege',()=>[sgM(),5]],
+ ['m10','hq','Owns the city','Reach Manor level 10 in Siege',()=>[sgM(),10]]];
+const sgM=()=>{const g=!DEMO&&get('sg.v1');return Math.max(0,...(g&&Array.isArray(g.b)?g.b.filter(o=>o&&o.t==='th').map(o=>+o.l||1):[0]))};
+// hardest first: what a profile puts at the front
+const ACHR=['l30','m10','st100','l20','sn30','fifty','tick100','st30','m5','perf7','l10','pr10','act10','sleep7','st7','boss','all4','pstd','iron','perf','ten','sn1','pr1','lab','tick','first'];
 const got=(a,s)=>{const[v,n]=a[4](s);return v>=n};
 const icon=(z,ok)=>`<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2l10 5.8v12.4L14 26 4 20.2V7.8z" fill="none" stroke="${ok?`var(--${z})`:'var(--lock)'}" stroke-width="1.5"/><path d="M14 8.5l1.7 3.6 3.9.5-2.9 2.7.8 3.9-3.5-1.9-3.5 1.9.8-3.9-2.9-2.7 3.9-.5z" fill="${ok?`var(--${z})`:'var(--lock)'}"/></svg>`;
 const shieldSvg=`<svg viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1l6 2.5v5C14 13 11 16 8 17 5 16 2 13 2 8.5v-5z" fill="none" stroke="var(--brass)" stroke-width="1.4"/><path d="M8 4.5v9" stroke="var(--brass)" stroke-width="1.2"/></svg>`;
@@ -2045,9 +2064,11 @@ function snCons(){try{const o=get('sn.v1');if(!o||o.sample)return null;const t=t
  let rc=0,jd=0;for(let k=0;k<7;k++){const d=addD(t,-k),x=lg[d];if(x&&x.ok)rc+=Math.max(1,(+x.to||0)-(+x.from||0)+1);if(String(J[d]||'').trim()||(G3[d]||[]).filter(v=>v&&String(v).trim()).length===3)jd++}
  const u=o.rd&&o.rd.b&&o.rd.b.unit==='page'?'pages':'chapters';return rs||rc||jd?{rs,rc,ru:u,jd,bf:(o.rd&&o.rd.fin||[]).length}:null}catch(e){return null}}
 const csHTML=c=>c?`<p class="small muted" style="margin:6px 0 0">${[c.rs?`Reading: ${+c.rs}-day streak`:'',c.rc?`${+c.rc} ${c.ru==='pages'?'pages':'chapters'} this week`:'',c.bf?`${+c.bf} book${c.bf===1?'':'s'} finished`:'',c.jd?`Journal ${+c.jd} of 7 days`:''].filter(Boolean).map(esc).join(' · ')}</p>`:'';
-function myCard(){const wk=wkKeys(),h={};wk.forEach(k=>h[k]=S.wkXP[k]||0);return{uid:ME,tag:G.tag,av:okAv(G.av)?G.av:'',pf:G.pf&&G.pf.open?{g:(G.pf.g||[]).slice(0,5),st:G.pf.st||'',ag:G.pf.ag||'',bio:G.pf.bio||'',pr:(G.pf.pr||[]).filter(x=>x&&x.a).slice(0,2)}:null,hid:G.pf&&G.pf.open===false?1:'',fz:ZON().filter(z=>pr(z)==='focus'),ev:(myEvent()||{}).ev||'',rd:(myEvent()||{}).rd||'',grps:G.grps||{},wz:Object.fromEntries(ZK.map(z=>[z,zoneWk(z)])),la:lastActive(),cs:snCons(),tgt:S.tgtHP,nods:G.nodsOut||{},gifts:G.giftsOut||{},nz:S.nz,md:G.mode,div:(()=>{try{return divisionOf(S).t}catch(e){return 1}})(),lv:S.lv,xp:S.tot,st:S.streak,wk:wk[0],wkXP:h[wk[0]],hist:h,zx:S.zx,sb:sgSnap()}}
+function myCard(){const wk=wkKeys(),h={};wk.forEach(k=>h[k]=S.wkXP[k]||0);return{uid:ME,tag:G.tag,av:okAv(G.av)?G.av:'',pf:G.pf&&G.pf.open?{g:(G.pf.g||[]).slice(0,5),st:G.pf.st||'',ag:G.pf.ag||'',bio:G.pf.bio||'',pr:(G.pf.pr||[]).filter(x=>x&&x.a).slice(0,2)}:null,hid:G.pf&&G.pf.open===false?1:'',fz:ZON().filter(z=>pr(z)==='focus'),ev:(myEvent()||{}).ev||'',rd:(myEvent()||{}).rd||'',grps:G.grps||{},wz:Object.fromEntries(ZK.map(z=>[z,zoneWk(z)])),la:lastActive(),cs:snCons(),tgt:S.tgtHP,nods:G.nodsOut||{},gifts:G.giftsOut||{},nz:S.nz,md:G.mode,div:(()=>{try{return divisionOf(S).t}catch(e){return 1}})(),lv:S.lv,xp:S.tot,st:S.streak,wk:wk[0],wkXP:h[wk[0]],hist:h,zx:S.zx,ach:achPub(),sb:sgSnap()}}
+// achievements others can see. Money ones stay on your phone, and a private account shares none
+const achPub=()=>DEMO||FOLS===null||fPriv(ME)?{}:Object.fromEntries(Object.entries(G.ach||{}).filter(([k])=>{const a=ACH.find(x=>x[0]===k);return a&&a[1]!=='vault'}));
 // Siege: my base for rival raids (others attack a copy; nothing is ever taken from me)
-function sgSnap(){const g=get('sg.v1');if(!g||!Array.isArray(g.b))return null;const th=g.b.find(o=>o.t==='th');return {v:g.v||undefined,b:g.b.slice(0,700).map(o=>({t:o.t,x:o.x,y:o.y,l:o.l})),n:g.v>=3?22:18,m:th?th.l:1,tr:g.tr||0}}
+function sgSnap(){const g=get('sg.v1');if(!g||!Array.isArray(g.b))return null;const th=g.b.find(o=>o.t==='th');return {v:g.v||undefined,b:g.b.slice(0,700).map(o=>({t:o.t,x:o.x,y:o.y,l:o.l})),n:g.v>=3?22:18,m:th?th.l:1,tr:g.tr||0,st:Object.entries(g.best||{}).reduce((a,[k,v])=>+k<200?a+(+v||0):a,0),rv:g.rv|0,tl:g.tl||{}}}
 // On the website the server's numbers (XP, level, streak, weekly XP, groups) win over this phone's for the shared boards.
 const meCard=()=>{const v=FOK()&&PLAYERS[ME]&&PLAYERS[ME].srv;return v?{...myCard(),...v,srv:v}:myCard()};
 function pushMe(){
@@ -2283,6 +2304,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   let bsel=$('ng-b').value,b='',bn='';if(bsel==='+'){bn=($('ng-bn').value||'').trim().slice(0,24);if(!bn){toast('<b>Name the band</b>','hq');return}b=ME+'~'+gslug(bn)}else if(bsel){b=bsel;const A=allGroups();bn=(Object.values(A).find(a=>a.meta.b===b)||{meta:{}}).meta.bn||''}
   G.grps={...(G.grps||{}),[z]:{k,n,f:($('ng-f').value||'').trim().slice(0,40),g:$('ng-g').value||'',ev:z==='forge'?($('ng-e').value||''):'',o:ME,b,bn}};saveG();lastPush='';NGZ=NGB='';render(true);CHAT='#g:'+k;renderWire();toast(`<b>${esc(n)} started</b>${bn?'added to '+esc(bn)+', ':''}it shows in People for others`,z);return}
  if(b.dataset.gband){const z=b.dataset.gband,g=(G.grps||{})[z];if(!g||g.o!==ME)return;let v=$('gb-sel').value,bb='',bn='';if(v==='+'){bn=($('gb-new').value||'').trim().slice(0,24);if(!bn){toast('<b>Name the band</b>','hq');return}bb=ME+'~'+gslug(bn)}else if(v){bb=v;bn=(Object.values(allGroups()).find(a=>a.meta.b===v)||{meta:{}}).meta.bn||''}G.grps={...G.grps,[z]:{...g,b:bb,bn}};saveG();lastPush='';render(true);renderWire();toast('<b>Band saved</b>','hq');return}
+ if(b.dataset.visit){siegeVisit(b.dataset.visit);return}
+ if(b.dataset.achs){achSheet(b.dataset.achs);return}
  if(b.dataset.nod||b.dataset.gift){const p=PLAYERS[b.dataset.nod||b.dataset.gift];if(!p)return;const d=today();
   if(b.dataset.nod){G.nodsOut={...(G.nodsOut||{}),[p.uid]:d};(G.nodLog=G.nodLog||[]).push({u:p.uid,tag:p.tag,d});toast(`<b>Nod sent</b>${esc(p.tag)} sees it next time they open the hub`,'hq')}
   else{if(S.shields<1)return;G.giftsOut={...(G.giftsOut||{}),[p.uid]:d};(G.giftLog=G.giftLog||[]).push({u:p.uid,tag:p.tag,d});toast(`<b>Shield given</b>to ${esc(p.tag)}`,'hq')}
@@ -2359,6 +2382,49 @@ async function loadProf(u,fresh){const c=PROF[u]=PROF[u]||{};if(c.load||(!fresh&
  try{const[cd,ps]=await Promise.all([DB.fol.card(u),u===ME?null:DB.fol.posts(u)]);c.card=cd;c.base=fFol(u);if(ps)c.posts=ps;c.at=Date.now()}catch(e){c.err=1}
  c.load=0;if(CHAT==='#p:'+u||CHAT===u)renderWire()}
 const fPosts=u=>(u===ME?myProofs():(PROF[u]&&PROF[u].posts)||(FEED[u]||{}).posts||[]).filter(p=>p&&p.id).slice().sort((a,b)=>(+b.at||0)-(+a.at||0));
+// ---------- the show-off half of a profile: numbers, their block, their best achievements ----------
+const SHOT={};let SGH='',SHQ=Promise.resolve();
+const sbOk=p=>!!(p&&p.sb&&Array.isArray(p.sb.b)&&p.sb.b.length);
+const shotK=(u,p)=>u+'|'+(themeNow()==='light'?1:0)+'|'+p.sb.m+'|'+p.sb.b.length+'|'+p.sb.b.reduce((a,o)=>(a*31+(o.l|0)*7+(o.x*2|0)*3+(o.y*2|0))|0,7);
+// Siege in its own frame, handed one player's block to look at (see VIS in siege/src/00-base.js): it can't read or write my save
+async function sgFrame(host,p){if(!SGH){const r=await fetch('siege.html');if(!r.ok)throw 0;SGH=await r.text()}
+ const v=JSON.stringify({tag:p.tag||'Someone',sb:p.sb}).replace(/</g,'\\u003c'),f=document.createElement('iframe');f.title='Siege';host.append(f);const d=f.contentDocument;d.open();d.write(SGH.replace(/<head>/i,m=>m+'<script>window.SIEGE_VISIT='+v+'<\/script>'));d.close();
+ try{const l=d.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&display=swap';d.head.append(l)}catch(e){}return f}
+function shotGet(u,p){const k=shotK(u,p);if(SHOT[k])return;SHOT[k]='…';SHQ=SHQ.then(async()=>{const h=document.createElement('div');h.className='sgshot';h.setAttribute('aria-hidden','true');h.inert=true;document.body.append(h);
+ try{const f=await sgFrame(h,p);SHOT[k]=f.contentWindow.siegeShot(720,400)}catch(e){delete SHOT[k]}h.remove();
+ document.querySelectorAll('[data-shot]').forEach(el=>{if(el.dataset.shot===k)el.innerHTML=SHOT[k]?`<img src="${SHOT[k]}" alt="">`:''})})}
+let VISF=null;
+async function siegeVisit(u){const p=PLAYERS[u];if(!sbOk(p)||VISF)return;buzz();const h=document.createElement('div');h.className='sgvisit';h.innerHTML='<div class="ld"><i></i>Opening the gates…</div>';document.body.append(h);VISF={h,back:document.activeElement};
+ try{const f=await sgFrame(h,p);if(!VISF||VISF.h!==h){return}h.querySelector('.ld').remove();f.focus()}catch(e){siegeVisitEnd();toast("<b>Couldn't open their block</b>check your connection",'hq')}}
+window.siegeVisitEnd=()=>{const v=VISF;VISF=null;if(!v)return;v.h.remove();uprightCheck(true);try{v.back&&v.back.isConnected&&v.back.focus({preventScroll:true})}catch(e){}};
+function achOf(u,p){const me=u===ME,h={...(me?G.ach:p.ach)};if(!me){const m=sbOk(p)?+p.sb.m||1:0;[['l10',p.lv>=10],['l20',p.lv>=20],['l30',p.lv>=30],['m5',m>=5],['m10',m>=10],['st7',p.st>=7],['st30',p.st>=30],['st100',p.st>=100]].forEach(([k,ok])=>{if(ok&&!h[k])h[k]=1})}
+ return ACHR.filter(k=>h[k]).map(k=>({a:ACH.find(x=>x[0]===k),d:h[k]})).filter(x=>x.a)}
+// how many people hold one, once enough players share theirs for it to mean something
+function achHeld(k){const L=Object.values(PLAYERS).filter(q=>q&&q.tag&&q.ach&&Object.keys(q.ach).length);return L.length>=5?[L.filter(q=>q.ach[k]).length,L.length]:null}
+function achSheet(u){const me=u===ME,p=me?meCard():PLAYERS[u];if(!p)return;const H=achOf(u,p),mine=G.ach||{},n=esc(fTag(u)),row=(a,d,ok,t)=>`<div class="acr${ok?'':' lock'}">${icon(a[1],ok)}<span><b>${esc(a[2])}</b><small>${esc(a[3])}${typeof d==='string'?' · '+pd(d).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}):''}</small></span>${t?`<em>${t}</em>`:''}</div>`;
+ const held=k=>{const h=achHeld(k);return h&&h[0]?`${h[0]} of ${h[1]} have it`:''},left=ACHR.filter(k=>!H.some(x=>x.a[0]===k)).map(k=>ACH.find(a=>a[0]===k)).filter(a=>a&&on(a[1]));
+ const miss=me?0:H.filter(x=>!mine[x.a[0]]).length;
+ fsheet(`${fsHead(u,`${H.length} achievement${H.length===1?'':'s'}`)}${!me&&miss?`<p class="small muted">${miss} of these ${miss===1?'is':'are'} still up for grabs for you.</p>`:''}<div class="acl">${H.map(x=>row(x.a,x.d,1,me?held(x.a[0]):mine[x.a[0]]?'You too':S&&on(x.a[1])?(([v,n])=>n>1&&v>0?`You: ${Math.min(v,n).toLocaleString()} of ${n.toLocaleString()}`:'Up for grabs')(x.a[4](S)):'')).join('')}</div>${me&&left.length?`<h3 class="ach3">Still to earn</h3><div class="acl">${left.map(a=>row(a,0,0,'')).join('')}</div>`:''}<button class="btn g" data-fs="x">Close</button>`)}
+// Comparing people only ever points forward: a gap you can close, said as a daily target; else the next thing they have that's closest for you
+const achNear=A=>A.filter(x=>!(G.ach||{})[x.a[0]]&&on(x.a[1])).map(x=>{const[v,n]=x.a[4](S);const b0=/^[lm]\d/.test(x.a[0])?1:0;return{a:x.a,v:Math.min(+v||0,n),n,r:(v-b0)/(n-b0)}}).reverse().filter(x=>x.r<1).sort((a,b)=>b.r-a.r)[0];
+function pushLine(u,p,A,wk,v){const n=esc(p.tag||'They'),end=addD(wkStart(today()),6),left=Math.max(1,Math.round((pd(end)-pd(today()))/864e5)+1),gap=wk-v,day=Math.ceil((gap+1)/left/10)*10,best=Math.max(100,...[...Array(14)].map((_,i)=>+S.dayXP[addD(today(),-i)]||0)),q=achNear(A);
+ if(wk>0&&gap>0&&day<=best)return `<b>${n} is within reach.</b> ${day.toLocaleString()} XP ${left>1?'a day until Sunday':'today'} puts you in front, and you've got that in you.`;
+ if(q&&q.r>0)return `<b>${esc(q.a[2])} is next for you.</b> ${n} has it, and you're ${q.v.toLocaleString()} of ${q.n.toLocaleString()} there.`;
+ if(q)return `<b>${esc(q.a[2])} is next for you.</b> ${n} started from zero too. ${esc(q.a[3])}.`;
+ if(v>0&&gap<0)return `<b>You're setting the pace this week.</b> Give ${n} something to chase.`;
+ return ''}
+function showOff(u,p,me,pv){const wk=pWk(p),B=board0(),pos=B.findIndex(x=>x.uid===u)+1,A=achOf(u,p),mine=G.ach||{},v=S?pWk(me?p:meCard()):0;
+ const T=[wk>0&&pos&&(me||pos<=10)?['#'+pos,'on the board']:0,wk>0?[fnum(wk),'XP this week']:0,+p.st>1?[p.st,'day streak']:0,+p.xp>0?[fnum(+p.xp),'total XP']:0].filter(Boolean).slice(0,4);
+ const vs=me||!G.tag||!S?'':pushLine(u,p,A,wk,v);
+ const zx=p.zx||{},Zs=ZK.filter(z=>+zx[z]>0).map(z=>[z,alvOf(+zx[z])]).sort((a,b)=>b[1]-a[1]||zx[b[0]]-zx[a[0]]);
+ const sb=sbOk(p)?p.sb:null,k=sb&&shotK(u,p),lg=sb?LEAGUES[leagueI(+sb.tr||0)][1]:'';if(sb)setTimeout(()=>shotGet(u,p),60);
+ const im=k&&SHOT[k]&&SHOT[k]!=='…'?`<img src="${SHOT[k]}" alt="">`:'';
+ return `<section class="so">${T.length?`<div class="sot">${T.map(([n,l])=>`<span><b>${n}</b>${l}</span>`).join('')}</div>`:''}
+ ${vs?`<div class="sov"><p>${vs}</p>${G.rival===u?'<span class="small muted">Race is on</span>':`<button type="button" class="linkb" data-rival="${esc(u)}" data-h2h="1">Race them</button>`}</div>`:''}
+ ${sb?`<button type="button" class="sob" ${me?'data-go="siege"':`data-visit="${esc(u)}"`} aria-label="${me?'Open your block in Siege':`Look around ${esc(p.tag)}'s block`}"><span class="sop" data-shot="${esc(k)}">${im}</span><span class="sobt"><span><b>Manor ${esc(sb.m||1)}</b><small>${lg} league${+sb.st?` · ${esc(sb.st)} raid stars`:''}</small></span><em>${me?'Open Siege':'Look around'}</em></span></button>`:''}
+ ${A.length?`<button type="button" class="soa" data-achs="${esc(u)}"><span class="soh"><b>Achievements</b><small>${A.length} earned</small></span><span class="sog">${A.slice(0,4).map(x=>`<span>${icon(x.a[1],1)}<b>${esc(x.a[2])}</b></span>`).join('')}</span></button>${me&&pv?'<p class="small muted">Hidden from others while your account is private.</p>':''}`:''}
+ ${Zs.length?`<div class="soz" aria-label="Zone levels">${Zs.map(([z,l])=>`<span style="--c:var(--${z})"><b>${l}</b>${esc(Z[z].n.replace('The ',''))}</span>`).join('')}</div>`:''}</section>`}
+const board0=()=>Object.values(PLAYERS).filter(q=>q&&q.tag&&!fBl(q.uid)).sort((a,b)=>pWk(b)-pWk(a));
 function profPage(u){const me=u===ME,p=me?(S&&G.tag?meCard():{tag:G.tag||'You',lv:S?S.lv:1}):PLAYERS[u],c=PROF[u]||{},cd=c.card;
  if(fBl(u))return `<div class="card fp">${fBack}<div class="fempty"><b>You blocked ${esc(fTag(u))}</b><p class="small muted">You can't see each other here.</p>${fbtn(u,1)}</div></div>`;
  if(!p||(c.at&&!cd))return `<div class="card fp">${fBack}<div class="fempty"><b>Profile not available</b><p class="small muted">${RSTATE==='on'?'They may have changed their callsign or closed their account.':'Still loading. Give it a second.'}</p></div></div>`;
@@ -2376,8 +2442,8 @@ function profPage(u){const me=u===ME,p=me?(S&&G.tag?meCard():{tag:G.tag||'You',l
  ${!me&&(FOLS.in[u]&&fRow('in',u)&&!fRow('in',u).ok)?reqRow(u):''}
  ${g&&(fFr(u)||!fOut(u))?`<p style="margin:4px 0 0"><button type="button" class="linkb" data-finv="${esc(u)}" data-gk="${esc(g.k)}">Invite to ${esc(g.n)}</button></p>`:''}
  ${me&&pv?`<p class="small muted" style="margin:10px 0 0">Your account is private: only followers you accept see your posts. <button type="button" class="linkb" data-fset="privacy">Change</button></p>`:''}
- ${!see?`<div class="fempty line">${fLock}<b>This account is private</b><p class="small muted">${fOut(u)?`You'll see ${esc(p.tag)}'s posts once they accept your request.`:`Follow ${esc(p.tag)} to ask to see their posts.`}</p></div>`
- :`<div class="fvw seg full" role="group" aria-label="How posts show"><button type="button" data-fv="grid" aria-pressed="${FV==='grid'}">Grid</button><button type="button" data-fv="list" aria-pressed="${FV==='list'}">Posts</button></div>
+ ${!see?`<div class="fempty line">${fLock}<b>This account is private</b><p class="small muted">${fOut(u)?`You'll see ${esc(p.tag)}'s posts, block and achievements once they accept your request.`:`Follow ${esc(p.tag)} to ask to see their posts, block and achievements.`}</p></div>`
+ :`${showOff(u,p,me,pv)}<div class="fvw seg full" role="group" aria-label="How posts show"><button type="button" data-fv="grid" aria-pressed="${FV==='grid'}">Grid</button><button type="button" data-fv="list" aria-pressed="${FV==='list'}">Posts</button></div>
  ${PS.length?FV==='grid'?`<div class="fgrid">${PS.slice(0,60).map(x=>{const src=imgSrc(x),z=ZK.includes(x.z)?x.z:'hq',k=u+':'+x.id;return `<button type="button" data-fpk="${esc(k)}" style="--c:var(--${z})" aria-label="${esc(postLabel(x))}">${src?`<img src="${src}" alt="" loading="lazy">`:`<span><i>${z==='hq'?'Proof':esc(Z[z].n.replace('The ',''))}</i>${esc(x.cap||postLabel(x))}</span>`}</button>`}).join('')}</div>`:PS.slice(0,30).map(x=>postHTML(item(x))).join('')
  :c.err&&!me?`<div class="fempty"><b>Couldn't load posts</b><p class="small muted">Check your connection.</p><button type="button" class="btn g s" data-fretry="${esc(u)}">Try again</button></div>`:!me&&!c.at?'<div class="fgrid" aria-busy="true"><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>':`<div class="fempty"><b>No posts yet</b><p class="small muted">${me?'Finish something today and post the proof. It shows here.':esc(p.tag)+' hasn\'t posted anything you can see.'}</p></div>`}`}</div>`}
 // a person in a list: tap the name for their profile, button on the right
@@ -2462,7 +2528,7 @@ function privSetHTML(){if(!FON())return '';const B=G.blocked||[];return `<h3 id=
  ${B.length?`<p class="small muted" style="margin-top:12px">Blocked</p>${B.map(u=>`<div class="frow"><span class="gr pfl"><span class="pm"><b>${esc(fTag(u))}</b></span></span>${fbtn(u)}</div>`).join('')}`:''}`}
 async function setPriv(on){if(FBUSY.has('priv'))return;FBUSY.add('priv');OPS.priv=on;const paint=()=>{document.querySelectorAll('[data-fpriv]').forEach(b=>b.setAttribute('aria-checked',fPriv(ME)));if(document.documentElement.dataset.zone==='wire')renderWire()};paint();
  try{await DB.fol.setPrivate(on);on?FOLS.priv.add(ME):FOLS.priv.delete(ME);if(!on)fReqs().forEach(u=>{FOLS.in[u]={...FOLS.in[u],ok:true,okAt:Date.now()}});toast(on?'<b>Your account is private</b>your followers stay, new ones have to ask':'<b>Your account is public</b>anyone can follow you','hq')}catch(e){fOops(e)}
- OPS.priv=null;FBUSY.delete('priv');paint();nav();if(fPriv(ME))lockPhotos()}
+ OPS.priv=null;FBUSY.delete('priv');paint();nav();lastPush='';pushMe();if(fPriv(ME))lockPhotos()}
 // photos on public posts have open links, so going private moves them to the private bucket
 async function lockPhotos(){if(PRVB||!FON())return;const todo=myProofs().filter(p=>p.vis!=='private'&&p.img&&!p.img.startsWith('f_'));if(!todo.length)return;PRVB=1;const done={};let bad=0;
  for(const p of todo)try{done[p.img]=await DB.fol.lockPhoto(p.img)}catch(e){bad++}

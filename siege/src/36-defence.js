@@ -12,4 +12,4 @@ function nightRaid(){if(BATTLE||RESULT||EDIT)return false;if(G.def&&G.def.d===to
  G.def={d:today(),stars:r.stars,pct:r.pct,cr,iv,fell:nm((r.fell||[]).slice(0,3)),stood:nm(r.stood||[]),seen:0};
  G.loot+=cr;G.intel+=iv;G.iearn+=iv;save();return true}
 // show the report once, when nothing else is open
-function nightCheck(){if(nightRaid()||(G.def&&G.def.d===today()&&!G.def.seen)){if(!MODAL&&!RESULT&&!BATTLE&&!EDIT&&!SEL&&!PLACE){MODAL='night';G.def.seen=1;save();refresh()}}}
+function nightCheck(){if(VIS)return;if(nightRaid()||(G.def&&G.def.d===today()&&!G.def.seen)){if(!MODAL&&!RESULT&&!BATTLE&&!EDIT&&!SEL&&!PLACE){MODAL='night';G.def.seen=1;save();refresh()}}}

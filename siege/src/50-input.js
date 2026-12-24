@@ -1,6 +1,6 @@
 // ---------- input ----------
 const uiClose=()=>{if(MODAL==='info'){MODAL=INFOBACK||'';INFOK='';INFOBACK=''}else{if(MODAL==='hello'&&G.tut==null){G.tut=0;save()}MODAL=''}refresh()};
-document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act]');if(!t)return;const D=t.dataset,A=D.act;
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act]');if(!t)return;const D=t.dataset,A=D.act;if(VIS){if(A==='exit')try{parent.siegeVisitEnd()}catch(x){}return}
  if(A==='close'&&t.classList.contains('modal')&&e.target!==t)return;
  // layout editor
  if(EDIT){const E=EDIT;
@@ -87,7 +87,7 @@ function uiScout(e){const q=scr(e),g=inv(q.x,q.y),L=BATTLE.b.filter(o=>!o.dead&&
  const hit=L.find(o=>inPoly(pickShape(o),q.x,q.y));if(!hit)return false;USCOUT=USCOUT===hit?null:hit;buzz(6);barUpd();padSync();return true}
 $('cv').addEventListener('pointerdown',e=>{if(MODAL||RESULT||EDIT||PAD)return;if(!BATTLE){uiTap(e);return}
  if(!BATTLE.uiTip){BATTLE.uiTip=1;barUpd()}if(!BATTLE.started&&uiScout(e))return;const n=BATTLE.tr.length;deploy(e);if(BATTLE&&BATTLE.tr.length>n){if(USCOUT)USCOUT=null;if(!n)barUpd();tutDid('drop');padSync()}});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(MODAL)uiClose();else if(PAD)padNo();else if(EDIT)return;else if(SEL||TAB==='build'){uiSelClear();TAB='base';refresh()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(VIS){try{parent.siegeVisitEnd()}catch(x){}return}if(MODAL)uiClose();else if(PAD)padNo();else if(EDIT)return;else if(SEL||TAB==='build'){uiSelClear();TAB='base';refresh()}});
 addEventListener('resize',()=>{uiLay();padSync()});
 // iOS can report the old size for a moment after turning: lay out again once it settles
 addEventListener('orientationchange',()=>{[200,600].forEach(t=>setTimeout(()=>{safeAreas();uiLay();padSync()},t))});
@@ -102,6 +102,8 @@ logDay();layout();refresh();raf=requestAnimationFrame(loop);tutBegin();setTimeou
 window.siegeRender=()=>{uiLay();if(!BATTLE&&!RESULT&&!EDIT){logDay();refresh()}};
 // test hooks: run a battle forward without waiting for frames; deploy in grid units; read the economy
 window.siegeFast=secs=>{let n=Math.round(secs*60);while(BATTLE&&!BATTLE.over&&n-->0)step(1/60);return BATTLE&&BATTLE.over?{over:1}:BATTLE&&{t:BATTLE.t,pct:pctOf(BATTLE)}};
+// a picture of the block for a profile card
+window.siegeShot=(w,h)=>scoutPaint({b:G.b,M:thL(),opt:{w,h}});
 window.siegeState=()=>({RESULT,MODAL,BATTLE:!!BATTLE,EDIT:!!EDIT});
 window.siegeDeploy=(k,x,y)=>{if(!BATTLE)return false;if(k)BATTLE.pick=k;return deployAt(x,y)};
 window.siegeEcon=()=>{const g=nextGoal(),p=power();return {credits:credits(),intel:intel(),manor:thL(),armoury:armL(),army:armySize(),troops:{...G.tl},raidsLeft:raidsLeft(),stars:starsTot(),trophies:G.tr,league:leagueOf(G.tr).n,spent:G.spent,rank:rankOf(G.spent).n,goal:g&&{n:g.n,cost:g.cost},power:{pct:powPct(p),hp:p.hp,dmg:p.dmg,ready:p.ready,zones:p.z,today:p.td,disc:p.disc,loot:p.loot}}};

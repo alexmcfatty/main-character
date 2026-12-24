@@ -185,7 +185,7 @@ const UITUT=[
  {k:'up',t:'Make it stronger',s:'Tap your Manor, then Upgrade, to see what the next level brings.',n:()=>SEL&&SEL.t==='th'?'Now tap Upgrade':'',at:()=>SEL&&SEL.t==='th'?'[data-act=upsheet]':()=>G.b.find(o=>o.t==='th'),wait:()=>!!BATTLE||!!RESULT},
  {k:'life',t:'Real life powers all of it',s:'Finish today\'s directives in the app to earn credits and crews. See you after.',at:()=>null,end:1}];
 const tutOn=()=>G.tut!=null&&G.tut<UITUT.length;
-function tutBegin(force){if(!force&&(G.tut!=null||G.raids>0||G.spent>0||thL()>1)){return}G.tut=0;save();MODAL='hello';refresh()}
+function tutBegin(force){if(VIS)return;if(!force&&(G.tut!=null||G.raids>0||G.spent>0||thL()>1)){return}G.tut=0;save();MODAL='hello';refresh()}
 function tutDid(k){if(!tutOn())return;const i=UITUT.findIndex(s=>s.k===(k==='place'?'move':k));if(i<0||i<G.tut)return;G.tut=i+1;save()}
 function tutStop(){G.tut=UITUT.length;save();refresh()}
 // where the bubble sits: beside a button, over a building, or up top
