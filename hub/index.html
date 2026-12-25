@@ -949,7 +949,7 @@ const Z={
  forge:{n:'The Forge',a:'Strength',src:'train.html',d:'Training programs, set logging, personal bests.',imp:'Your own training block: lifting, running, triathlon, any sport.'},
  lab:{n:'The Lab',a:'Fuel',src:'fuel.html',d:'Calorie and protein targets, meal plans built around training.',imp:'Your own targets, meal plan or foods.'},
  dojo:{n:'The Dojo',a:'Discipline',src:'dojo.html',d:'Set your standards, see each one\'s streak and record. Tick them on Today.',imp:'Your own standards and routines.'},
- vault:{n:'The Vault',a:'Wealth',src:'vault.html',d:'Money levels, spending, portfolio and monthly check-ins.',imp:'Your pay, spending, debts and investments.'},
+ vault:{n:'The Vault',a:'Wealth',src:'vault.html',d:'Spending, weekly money goals and net worth.'},
  sanctum:{n:'The Sanctum',a:'Mind',src:'sanctum.html',d:'The mind, and faith if it\'s yours: stillness, reading, gratitude and journal. Tick practices on Today.',imp:'Your own practices, in your own words and faith if you have one.'}};
 const ZK=Object.keys(Z);
 const cum=L=>75*L*(L-1);
@@ -1212,8 +1212,9 @@ const TOURS={
   ['#vt-setup','Make it yours','Set your diet, your budget and the foods you won\'t eat. The plan sticks to it.']],
  dojo:[['#list','Your daily standards','Tap one when it\'s done. Do them most days and the streak builds.'],
   ['.add','Add your own','Start with a few. Three you do beat ten you skip.']],
- vault:[['#ladder, #strip','Six money levels','From out of the red to empire. You always see the one move that takes you up.'],
-  ['#lv-form','Put in your numbers','Rough is fine. Pay, savings and any debt are enough to find your level.']],
+ vault:[['#left','Your week','Set a weekly limit and always see what\'s left to spend.'],
+  ['#log','Log it in seconds','Type the amount, tap what it was. Tap another day to fix it up.'],
+  ['#goals','Weekly goals','Money put aside, extra off debt, side income. Each one you hit earns XP.']],
  sanctum:[['#list','Your daily practices','Tick one when it\'s done. Add a line about it to earn the XP.'],
   ['#mc','Train your mind','Three short games, new every day.'],
   ['.refl','Reflect','Write three things you\'re grateful for. The journal is there if you want it, and only you can read it.']],
@@ -1341,6 +1342,7 @@ function compute(){
  const ms=(date,z,pts,label)=>add(date,z,pts*bOn,label,pts);
  const byWk={};R.logs.filter(L=>!gateOn(cfg,L.date)||L.back||hasPic(cfg,L.date,'train')||(R.gps&&R.gps[L.date])).forEach(L=>{const w=wkStart(L.date);byWk[w]=(byWk[w]||0)+1});
  let ironWeeks=0;if(on('forge'))Object.entries(byWk).forEach(([w,n])=>{if(n>=3){ironWeeks++;ms(addD(w,6)>today()?today():addD(w,6),'forge',150,'Iron week: '+n+' sessions')}});
+ if(on('vault'))vWeeks().forEach(x=>ms(x.d,'vault',50,'Weekly goal: '+x.n));
  if(on('vault')){R.chk.forEach(c=>{if(!c||!c.m)return;const d=c.m+'-28'>today()?today():c.m+'-28';ms(d,'vault',150,'Monthly money check-in');if(c.side>0)ms(d,'vault',50,'Side income earned');if(c.inv>0)ms(d,'vault',30,'Invested this month')});
   // money levels pay only for levels climbed after the Vault setup is confirmed (where you started doesn't count)
   if(R.mlv!=null&&(DEMO||(G.su&&G.su.vault))){const b0=DEMO?0:G.su.vault==='pre'?0:(G.mlvBase!=null?G.mlvBase:R.mlv);for(let i=b0+1;i<=R.mlv;i++){const key='mlv'+i;if(!seen[key])seen[key]=today();ms(seen[key],'vault',300,'Money level '+(i+1)+' reached')}}}
@@ -2662,10 +2664,18 @@ const MOB={
  forge:`header{display:flex!important;align-items:center;flex-direction:row-reverse}header .top{padding:0 8px 0 0!important;margin:0!important;flex:none}header .brand{display:none!important}header .icon{width:40px;height:44px;border:0;background:none}header nav{flex:1;min-width:0;padding:0 24px 0 4px!important;margin:0!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}nav button{font-size:17px;padding:8px 10px;min-height:44px}`,
  lab:`header{display:none!important}.jump{padding-block:4px!important}.jump a{border-color:transparent;padding:10px}`,
  dojo:`h1,.date{display:none!important}.top{padding-block:12px 16px!important;gap:16px!important}`,
- vault:`.top .wrap{padding:0 8px!important;display:block}.mark{display:none!important}nav{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}nav a{flex:none;padding:11px 9px}nav{padding-right:28px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}.top+.band{padding-top:16px!important}h1,h1+p.muted{display:none!important}`,
+ vault:`.top .wrap{padding:0 16px!important}`,
  sanctum:`.wrap{padding-top:12px!important}h1,h1+p.muted{display:none!important}.top{margin-top:8px!important}`};
 // ---------- quick log: numbers people track every day, kept by the hub in hub.log.v1 {d: {p:[g], w:ml, sp:[{a,c}], kg}} ----------
 const LK='hub.log.v1',getL=()=>{const l=get(LK);return l&&l.d?l:{d:{}}};
+// ---------- weekly money goals: targets in ml.wk {w:{monday:{lim,save,debt,side}}}, entries in the day log as mv:[{k,a}] ----------
+const VWKGATE='2026-12-28',VGN={save:'money put aside',debt:'extra off debt',side:'side income'};
+const vGoals=ws=>{const w=(get('ml.wk')||{}).w||{},k=Object.keys(w).filter(x=>x<=ws).sort().pop();return k?w[k]:{}};
+const vSpent=ws=>[...Array(7)].reduce((t,_,i)=>t+(dayL(addD(ws,i)).sp||[]).filter(x=>x.c!=='Bills').reduce((a,x)=>a+(+x.a||0),0),0);
+function vWeeks(){if(DEMO)return[];const out=[],t=today();for(let w=VWKGATE;w<=t;w=addD(w,7)){const g=vGoals(w),D=[...Array(7)].map((_,i)=>addD(w,i));
+ Object.keys(VGN).forEach(k=>{if(!(+g[k]>0))return;let sum=0;for(const d of D){if(d>t)break;sum+=(dayL(d).mv||[]).filter(x=>x.k===k).reduce((a,x)=>a+(+x.a||0),0);if(sum>=+g[k]-.001){out.push({d,n:VGN[k]});break}}});
+ if(+g.lim>0&&D[6]<t&&vSpent(w)<=+g.lim&&D.filter(d=>(G.q[d]||[]).includes('track')).length>=5)out.push({d:D[6],n:'under your spending limit'})}return out}
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc!=='vlog'||DEMO)return;const d=e.data;if(d.d===today()){if('track' in d)qSet('track',!!d.track);if('spend' in d)qSet('spend',!!d.spend)}SYNC.scan();render()});
 const dayL=d=>DEMO?{p:[42,35,28],w:1500,sp:[{a:18,c:'Food'}]}:(getL().d[d]||{});
 const putL=(k,v)=>{const l=getL(),d=today();l.d[d]={...(l.d[d]||{}),[k]:v};put(LK,l)};
 // protein today = quick taps here plus anything logged in the Lab's food tracker (hub.foodlog.v1)
@@ -2867,7 +2877,7 @@ function drawQ(){const t=today(),L=dayL(t),p=$('qsp'),z=(QI[QK]||[])[1]||'hq';p.
  if(QK==='spend'){const A=L.sp||[],Q=quests(S.R,t,G.q,G),im=Q.find(q=>q.id==='spend'),wk=[...Array(7)].map((_,i)=>sumS(addD(wkStart(t),i))).reduce((a,b)=>a+b,0);
   h=qH('Spend','vault')+`<input id="qv" inputmode="decimal" placeholder="A$0" value="${esc(QA)}" aria-label="Amount in dollars" style="font:600 36px 'Archivo',sans-serif;height:70px;text-align:center"><p class="small muted" style="margin:8px 0">Type the amount, then tap what it was.</p><div class="qc">${['Food','Coffee','Transport','Going out','Shopping','Bills','Other'].map(c=>`<button data-qcat="${c}" style="flex-basis:86px">${c}</button>`).join('')}</div>
   ${A.length?`<div style="margin-top:12px">${A.map((x,i)=>`<div class="ql"><span>${esc(x.c)}</span><span style="margin-left:auto">${money(x.a)}</span><button data-qdel="${i}" aria-label="Remove ${esc(x.c)}">×</button></div>`).join('')}</div>`:'<button class="btn g wide" data-qno="1">Spent nothing today</button>'}
-  ${im?`<button class="btn ${im.ok?'g':''} wide" data-qimp="1">${im.ok?'✓ No impulse buys':'No impulse buys today'}</button>`:''}<p class="small muted" style="margin:12px 0 0">${money(Math.round(wk*100)/100)} this week</p>`}
+  ${im?`<button class="btn ${im.ok?'g':''} wide" data-qimp="1">${im.ok?'✓ No impulse buys':'No impulse buys today'}</button>`:''}<p class="small muted" style="margin:12px 0 0">${(()=>{const w=wkStart(t),l=+vGoals(w).lim||0,x=l-vSpent(w);return l&&!DEMO?(x<0?money(Math.round(-x*100)/100)+' over your limit this week':money(Math.round(x*100)/100)+' left this week'):money(Math.round(wk*100)/100)+' this week'})()}</p>`}
  if(QK==='weight'){const P=get('hub.profile.v1')||{},H=Object.entries(getL().d).filter(([,x])=>x.kg).sort((a,b)=>a[0].localeCompare(b[0])),last=H.length?H[H.length-1][1].kg:+P.kg||80;
   const K=H.slice(-14).map(x=>x[1].kg),lo=Math.min(...K),hi=Math.max(...K);
   h=qH('Weight','forge')+`<div class="qst"><button data-qn="-0.1" aria-label="Less">−</button><input id="qv" inputmode="decimal" value="${last}" aria-label="Weight in kilograms"><button data-qn="0.1" aria-label="More">+</button></div><p class="small muted" style="text-align:center;margin:2px 0 0">kg</p>${K.length>1?`<svg viewBox="0 0 300 60" style="width:100%;margin-top:10px" role="img" aria-label="Last ${K.length} weigh-ins"><polyline fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round" points="${K.map((k,i)=>(6+i*288/(K.length-1)).toFixed(1)+','+(52-(k-lo)/((hi-lo)||1)*44).toFixed(1)).join(' ')}"/></svg><p class="small muted" style="margin:0">${(K[K.length-1]-K[0]>0?'+':'')+(K[K.length-1]-K[0]).toFixed(1)} kg over ${K.length} weigh-ins</p>`:''}<button class="btn wide" data-qsave="kg">Save</button>`}
@@ -2927,7 +2937,7 @@ function renderZones(){const t=today(),w=wkStart(t),Q=quests(S.R,t,S.Gq,S.cfg),d
  const ln={forge(){const n=S.R.logs.filter(l=>l.date>=w).length+S.R.act.filter(a=>a.date>=w).length,e=myEvent(),l=[...S.R.logs].sort((a,b)=>a.date.localeCompare(b.date)).pop();return (e&&e.rd&&!DEMO?`${EVENTS[e.ev]} in ${Math.max(0,Math.round((pd(e.rd)-pd(t))/864e5))} days · `:'')+`${n} session${n===1?'':'s'} this week`+(l?`<br><span class="muted">Last: ${esc(l.name||'Session')}, ${l.date===t?'today':pd(l.date).toLocaleDateString('en-AU',{weekday:'long'})}</span>`:`<br><span class="muted">${(x=>x&&x.pick)(get('tb.v2'))?'Next: pick your race and date':(x=>x&&x.active&&x.active.pid&&!(x.logs||[]).some(l=>l.sample))(get('tb.v2'))?'Your program is ready: week 1, day 1':'Pick a program to start'}</span>`)},
   lab(){return `${sumP(t)} of ${pTgt()} g protein today<br><span class="muted">Meal plans, targets and shopping list</span>`},
   dojo(){const d=S.R.ds?dueOn(S.R.ds,t):[],n=d.filter(h=>(S.R.ds.done[t]||[]).includes(h.id)).length;return d.length?`${n} of ${d.length} kept today<br><span class="muted">Your standards and their streaks</span>`:'Set your daily standards'},
-  vault(){const m=ds.filter(d=>d>=w).reduce((a,d)=>a+sumS(d),0);return `${money(Math.round(m*100)/100)} spent this week<br><span class="muted">${S.mlv?'Money level '+(S.mlv+1):'Budget, portfolio and money levels'}</span>`},
+  vault(){const m=ds.filter(d=>d>=w).reduce((a,d)=>a+sumS(d),0);return `${money(Math.round(m*100)/100)} spent this week<br><span class="muted">${S.mlv?'Money level '+(S.mlv+1):'Spending, weekly goals and net worth'}</span>`},
   sanctum(){const d=S.R.sn?dueOn(S.R.sn,t):[],n=d.filter(h=>(S.R.sn.done[t]||[]).includes(h.id)).length;const mt=mindToday();return d.length?`${n} of ${d.length} done today${mt?' · Mind challenge '+esc(mt.score):''}<br><span class="muted">Practices, gratitude and journal</span>`:'Choose your practices'}};
  same($('zones'),ZON().map(z=>{const v=ds.map(d=>S.ev.reduce((a,e)=>a+(e.z===z&&e.date===d?e.xp:0),0)),m=Math.max(1,...v);return `<a class="zc2" href="#${z}" style="--c:var(--${z})"><div class="zr"><div><h3>${Z[z].n}</h3><p>${ln[z]()}</p></div><div class="zb" role="img" aria-label="XP over the last 7 days">${v.map(x=>`<i class="${x?'':'z'}" style="height:${Math.round(x/m*100)}%"></i>`).join('')}</div></div></a>`}).join('')+(DEMO?'':`<div style="margin-top:12px">${siegeBtn()}</div>`)+(DEMO?'':ZK.filter(z=>!on(z)).map(z=>`<div class="zoff" style="--c:var(--${z})"><div><b>${Z[z].n}</b><span>${Z[z].d}</span></div><button class="btn g s" data-zon="${z}" aria-label="Turn on ${Z[z].n}">Turn on</button></div>`).join(''))+`<p class="small muted" style="margin:14px 2px 0">Turn zones on or off, or bring your own plan from Claude, in <button class="linkb" data-open="settings">Settings</button>.</p>`)}
 function renderLogCard(){const t=today(),ds=[...Array(7)].map((_,i)=>addD(t,i-6)),H=Object.entries(DEMO?{}:getL().d).filter(([,x])=>x.kg).sort((a,b)=>a[0].localeCompare(b[0])),T=pTgt(),bar=(f,g,c)=>`<div class="mini">${ds.map(d=>{const v=f(d);return `<div><i class="${v>=g?'ok':''}" style="height:${Math.min(1,v/g)*100}%;${v>=g?'background:var(--'+c+')':''}"></i>${'SMTWTFS'[pd(d).getDay()]}</div>`}).join('')}</div>`;
@@ -3096,8 +3106,8 @@ function settingsHTML(){
  <p class="small muted" style="margin-top:14px"><b style="color:var(--ink);font-weight:500">Get Claude to write them.</b> Copy this prompt into Claude, add your goals at the end, then paste Claude's reply below.</p>
  <div class="prompt" id="cprompt">${esc(CPROMPT)}</div><p><button class="btn g s" id="ccopy">Copy prompt</button></p>
  <textarea id="cpaste" placeholder="Paste Claude's reply here"></textarea><p><button class="btn s" id="cimp">Load directives</button> <span id="cmsg"></span></p>
- <h3>Bring your own plan</h3><p class="small muted">Each zone has its own prompt for Claude, so you can load a plan you've built yourself, like an Ironman block, a meal plan or your whole budget.</p>
- ${ZON().map(z=>`<div class="tg" style="--c:var(--${z})"><div><b>${Z[z].n}</b><span>${Z[z].imp}</span></div><button class="btn g s" data-imp="${z}">Open import</button></div>`).join('')}
+ <h3>Bring your own plan</h3><p class="small muted">Each zone has its own prompt for Claude, so you can load a plan you've built yourself, like an Ironman block or a meal plan.</p>
+ ${ZON().filter(z=>Z[z].imp).map(z=>`<div class="tg" style="--c:var(--${z})"><div><b>${Z[z].n}</b><span>${Z[z].imp}</span></div><button class="btn g s" data-imp="${z}">Open import</button></div>`).join('')}
  ${stSetHTML()}
  ${privSetHTML()}
  <h3>Sharing</h3><p class="small muted">Who sees your proof posts by default. You can change it on each post.</p>
@@ -3116,7 +3126,7 @@ function settingsHTML(){
 }
 function pointsHTML(){const n=ZON().length;return `<div class="small muted" style="margin-top:8px">
  <p><b style="color:var(--ink)">Every zone is worth the same:</b> up to 100 points a day for the core action, plus 50 for doing it properly.</p>
- <p>The Forge: a logged session, or recovery on a rest day (100). Every set done, a personal best, or a proper rest day (+50). Two sessions planned: the second adds +50 with its own photo. Rest days need a photo of how you recovered.<br>The Dojo: points for each standard kept that day (up to 100). All of them (+50).<br>The Lab: hit protein (50), and 25 for every meal you log with a photo, up to 4 a day.<br>The Vault: no impulse spending (50), log your spending (50). Both (+50).<br>The Sanctum: points for each practice kept that day (up to 100). All of them (+50).</p>
+ <p>The Forge: a logged session, or recovery on a rest day (100). Every set done, a personal best, or a proper rest day (+50). Two sessions planned: the second adds +50 with its own photo. Rest days need a photo of how you recovered.<br>The Dojo: points for each standard kept that day (up to 100). All of them (+50).<br>The Lab: hit protein (50), and 25 for every meal you log with a photo, up to 4 a day.<br>The Vault: no impulse spending (50), log your spending (50). Both (+50). From 28 December, +50 for each weekly money goal you hit.<br>The Sanctum: points for each practice kept that day (up to 100). All of them (+50).</p>
  <p><b style="color:var(--ink)">Balanced for fewer zones.</b> Zone points are multiplied so a smaller setup can keep up: 5 ÷ the zones in play, times a breadth rate. Running all five earns the top rate. One zone earns 78% of it, two 85%, three 91%, four 96%. So someone who goes all in on one zone finishes a little behind someone who goes all in on five, never miles behind.</p>
  <p>You run ${n} zone${n>1?'s':''}, so your zone points count ×${SCALE(n).toFixed(2)}. A Dojo day with no standards due sits out, and the others count for more that day. Switching zones changes things from today on; past days keep the zones you ran then.</p>
  <p><b style="color:var(--ink)">Never miss twice.</b> One missed day cracks your streak instead of ending it. Make the next day count and it's repaired, with +25 Comeback XP. Two misses in a row reset it (a shield saves one). Days done is a lifetime count and never resets.</p><p><b style="color:var(--ink)">Floor days.</b> On a rough day, swap in 2-minute versions that keep the streak alive for 25 XP each. Four a month, never two in a row, no sweep or streak bonus.</p><p><b style="color:var(--ink)">Your priorities.</b> Each zone's points are weighted Focus ×1.6, Core ×1, Light ×0.6, then rebalanced so your daily total stays the same. Ranking a zone higher makes more of your points depend on it.</p>
