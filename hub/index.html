@@ -173,6 +173,10 @@ button,a,[role=button],summary,label.btn,input[type=checkbox],input[type=radio]{
 @keyframes prin{from{transform:translate(-50%,-30px) scale(.9);opacity:0}}
 @keyframes prout{to{transform:translate(-50%,-30px);opacity:0}}
 @keyframes fade{0%{opacity:0}15%{opacity:1}85%{opacity:1}100%{opacity:0}}
+.dpc{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c,var(--brass));border-radius:14px;padding:12px 14px;margin:0 0 10px;color:var(--ink);min-height:64px}.dpc>span{min-width:0}.dpc b{display:block;font:600 17px/1.2 "Archivo",sans-serif}.dpc small{display:block;font-size:13px;line-height:1.35;color:var(--soft);margin-top:3px}.dpc .dpk{margin:0 0 3px;color:var(--ink);font-weight:600}.dpc em{flex:none;font-style:normal;font-size:13px;color:var(--soft)}.dpc i{font-style:normal;font-size:22px;color:var(--soft)}
+.dpr{display:grid;grid-template-columns:62px 20px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;min-height:50px;color:var(--ink)}.dpl .dpr:last-child{border:0}.dpr time{font-size:14px;line-height:20px;color:var(--soft);white-space:nowrap}.dpr i{width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--c);display:grid;place-items:center;font-style:normal;font-size:11px;color:#0a0b0d}.dpr b{display:block;font:600 16px/20px "Archivo",sans-serif}.dpr small{display:block;font-size:13.5px;line-height:1.35;color:var(--soft);margin-top:2px}.dpr.ok i{background:var(--c)}.dpr.ok b{color:var(--soft);font-weight:500}.dpr.nx i{background:var(--c)}.dpr.nx time{color:var(--ink);font-weight:600}
+.dpw{margin:0;padding:10px 0 10px 102px;font-size:13.5px;color:var(--soft);border-bottom:1px solid var(--line)}.dpl .dpw:last-child{border:0}.dph{font:600 15px "Archivo",sans-serif;margin:16px 0 8px}
+.dpt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dpt label{min-width:0}.dpt span{display:block;font-size:14px;margin-bottom:5px}.dpt input{width:100%;min-width:0;min-height:50px;font-size:17px;-webkit-appearance:none;appearance:none}.dpd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.dpd button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font-weight:600}.dpd button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#171208}
 .qh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.qh h2{font-size:21px}.qh button{width:44px;height:44px;background:none;border:0;font-size:24px;color:var(--soft)}
 .qm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.qm button{--c:var(--brass);background:var(--s2);border:1px solid var(--line);border-radius:12px;min-height:84px;padding:10px 4px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.qm svg{width:26px;height:26px;color:var(--c)}.qm button:active{background:var(--s3)}
 .qbig{font-stretch:118%!important;font:400 48px/1 "Archivo",sans-serif}.qbig small{font-size:19px;color:var(--soft)}
@@ -880,6 +884,7 @@ footer{line-height:1.55}
 <div id="nextact"></div>
 <div id="dring"></div>
 <div id="photodue"></div>
+<div id="dplan"></div>
 <div class="tiles" id="tiles"></div>
 <div id="extras"></div>
 <div id="siegecta"></div>
@@ -1485,7 +1490,7 @@ function render(silent){
  if(!DEMO&&tg0&&n<needN&&yst==='cr')na=`<div class="next" style="--c:var(--brass);margin-bottom:8px"><div><span class="small">Never miss twice</span><b>Yesterday cracked your ${S.streak}-day streak</b><span class="small">Make today count and it's repaired, plus +25 Comeback XP. Miss again and it resets.${floorOK().ok?' Rough day? Take a floor day below.':''}</span></div></div>`+na;
  else if(!DEMO&&tg0&&n<needN&&yst==='m'&&S.streak===0&&S.daysDone>0)na=`<div class="next" style="--c:var(--brass);margin-bottom:8px"><div><span class="small">Back in</span><b>${S.daysDone} days done, and that never resets</b><span class="small">The streak starts again with one thing. Pick the easiest directive and do it now.</span></div></div>`+na;
  $('nextact').innerHTML=na;
- renderDay(Q,n,needN);
+ renderDay(Q,n,needN);try{renderPlan()}catch(e){console.warn('day plan',e)}
  $('quests').innerHTML=Q.map(q=>`<div class="quest ${q.ok?'done':''}" style="--c:var(--${q.z})"><button class="qb ${q.auto?'auto':''}" data-q="${esc(q.id)}" aria-pressed="${!!q.ok}" aria-label="${q.auto?'Opens '+Z[q.z].n:'Mark done'}: ${esc(q.t)}">${q.ok?'✓':''}</button><div><div class="z">${Z[q.z].n}${q.auto?' · ticks itself when you log it':''}${q.bonus?' · bonus':''}${q.custom?' · yours':''}</div><div class="qt">${esc(q.t)}</div>${q.sub&&(!q.ok||q.via)?`<div class="small muted">${esc(q.sub)}</div>`:''}${subTicks(q)}${planLine(q,Q)}</div><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="xp">+${q.rx!=null?q.rx:q.xp}</span>${proofBtn(q)}</span></div>`).join('');
  const fo=DEMO?{ok:false}:floorOK(),isF=Q.some(q=>q.floor);
  $('sweep').className='sweep'+(Q.length&&n===Q.length&&!isF?' on':'');$('sweep').innerHTML=Q.length&&n===Q.length?'<span>Clean sweep. Every directive cleared.</span><b class="hud" style="font-size:16px">+100 XP</b>':`<span>Clear all ${Q.length} for a clean sweep</span><b class="hud" style="font-size:16px;color:var(--brass)">+100 XP</b>`;
@@ -2773,11 +2778,81 @@ function renderDay(Q,n,needN){
  const addT=!DEMO&&G.st&&zs.length<3?`<button class="tile add${zs.some(x=>x.z==='forge')===(zs.length%2===0)?'':' w'}" data-go="zones"><span class="tb">+ Add a zone</span><span class="ts">When you're ready for more</span></button>`:'';
  if(same($('tiles'),tl.map(x=>x.h).join('')+addT))requestAnimationFrame(()=>requestAnimationFrame(()=>{tl.forEach(x=>{const e=$('tiles').querySelector(`[data-z="${x.z}"]`);if(e)e.style.setProperty('--f',x.f);TF[x.z]=x.f})}));
  const E=Q.filter(q=>q.extra);same($('extras'),E.map(q=>`<button class="xt" data-q="${esc(q.id)}" aria-pressed="${!!q.ok}" style="--c:var(--${q.z})"><i>${q.ok?'✓':''}</i><span>${esc(q.t)}</span><em>+${q.xp}</em></button>`).join(''))}
+// ---------- Your day: today's sessions, meals, habits and money in order, fitted around wake, bed and work ----------
+// Worked out fresh from what each zone already holds, so nothing here is saved except G.dp (the person's own times). It never adds tasks of its own
+// beyond the goals they set: habits come from their lists, meals from their protein target, money from their weekly goals.
+const DM=s=>{const m=/^(\d{1,2}):(\d\d)$/.exec(s||'');return m?+m[1]*60+ +m[2]:null},DT=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60);return (h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?'am':'pm')},R5=m=>Math.round(m/5)*5,R15=m=>Math.round(m/15)*15;
+const DPSLOT=n=>/tomorrow|\bin bed|\bbed by|before bed|asleep|evening|night|reflect|grat|journal|examen|screens? off|stretch|\bread\b/i.test(n)&&!/morning/i.test(n)?'pm':/morning|wake|make (your|my|the) bed|cold shower|sunlight|daylight|first (hour|\d+)|before (\d+ ?am|noon|work)|hard(est)?\b|supplement|creatine|vitamin|pray|stillness|meditat/i.test(n)?'am':'any';
+function dayPlan(){const P=G.dp;if(DEMO||!P||!S||!S.R)return null;const t=today(),Q=quests(S.R,t,G.q,G),I=[],up=DM(P.up),dow=pd(t).getDay();let bed=DM(P.bed);if(up==null||bed==null)return null;if(bed<=up)bed+=1440;
+ const nw=new Date(),now=nw.getHours()*60+nw.getMinutes(),zon=ZON(),add=(at,z,n,s,ok,act)=>zon.includes(z)&&I.push({at,z,n,s:s||'',ok:!!ok,act});
+ if(Q.some(q=>q.floor)){Q.filter(q=>q.floor).forEach(q=>add(null,q.z,q.t,'',q.ok,`data-dpx="${esc(q.id)}"`));return{I,now,up,bed,floor:1}}
+ let wf=null,wt=null;if(P.wf&&P.wt&&(P.wd||[]).includes(dow)){wf=DM(P.wf);wt=DM(P.wt);if(wt<=wf)wt+=1440}
+ const pa=z=>{const p=planOf(z);return p?DM(p.at):null};
+ // training
+ const f=Q.find(q=>q.id==='train'||q.id==='recover'),T=get('tb.today'),wk=get('hub.week.v1'),wd=(wk&&wk.days||[])[(dow+6)%7]||{};let tr=[];
+ if(f&&f.id==='recover')add(R15(wt!=null?Math.min(wt+45,bed-150):up+(bed-up)*.6),'forge','Rest day: recover','A walk, a stretch or a swim, 20 minutes',f.ok,f.logged?'data-pdue="q:recover"':f.gate&&!f.ok?'data-qs="rest"':'data-qgo="forge"');
+ else if(f){const own=T&&T.date===t&&T.state==='planned'&&!T.doneToday,two=own&&T.two&&T.two.n>1?T.two:null,nm=x=>stName(x||'')||'Train',names=f.ok||f.logged&&!two?[]:two?two.left:[own?T.name:'Train'],n=two?two.n:1,off=two?n-two.left.length:0;
+  if(f.ok||f.logged||off){const l=S.R.logs.filter(x=>x.date===t&&!x.xt).pop(),lt=l&&+l.id>1e12&&ymd(new Date(+l.id))===t?new Date(+l.id):null;add(lt?R5(lt.getHours()*60+lt.getMinutes()):up+30,'forge',l?nm(l.name):'Training',f.logged?'Logged. Needs its photo':'Done',!f.logged,f.logged?'data-pdue="q:train"':'data-qgo="forge"')}
+  names.forEach((x,i)=>{const len=Math.max(20,Math.min(240,own&&nm(T.name)===nm(x)&&+T.mins||60)),mornOK=wf==null||up+30+len<=wf-30,am=up+30,noon=wf!=null&&len>50?null:R15(up+(bed-up)*.38),pm=R15(Math.min(wt!=null?wt+45:Math.max(up+(bed-up)*.66,up+60),bed-60-len)),k=off+i;let at,why='';
+   const fix=n<2?pa('forge'):null,pref=n>1?(k?'pm':'am'):P.tr||(DM(wd.time)!=null&&DM(wd.time)<720?'am':'pm');
+   if(fix!=null)at=fix;else if(pref==='am'){at=mornOK?am:pm;if(!mornOK)why=n>1?'':'Too long to fit before work'}else if(pref==='mid'){at=noon==null?pm:noon;if(noon==null)why='Too long for a lunch break'}else at=pm;
+   // missed its time: move it to the next spot that fits today
+   if(names.length===1&&at+60<now){let a2=R15(Math.max(now+30,off?0:pm));if(wt!=null&&a2<wt+45&&a2+len>wf)a2=R15(wt+45);if(a2+len<=bed-45){why='Moved from '+DT(at);at=a2}}
+   // two sessions never land on top of each other
+   if(tr.length&&at<tr[tr.length-1].e+180)at=Math.min(tr[tr.length-1].e+180,bed-60-len);
+   tr.push({s:at,e:at+len});add(at,'forge',nm(x),`About ${len} min${why?' · '+why:''}`,0,'data-qs="work"')})}
+ // meals: what's left of the protein target, shared across the meals still to come
+ if(on('lab',t)){const v=get('hub.foodlog.v1'),E=v&&v.days&&v.days[t]&&Array.isArray(v.days[t].entries)?v.days[t].entries:[],had=new Set(E.map(mealSlot)),A=tr.find(x=>x.s<up+240),B=tr.find(x=>x.s>=up+240);
+  let br=A?A.e+15:up+45;if(wf!=null&&br>wf-10&&up<wf)br=Math.max(up+15,A?A.e+5:wf-20);let lu=R15(Math.max(up+(bed-up)*.39,br+150));const nn=tr.find(x=>x.s<lu+30&&x.e>lu-30&&x.s>=up+180);if(nn)lu=R5(nn.e+10);const di=Math.min(R15(Math.max(bed-180,B?B.e+30:0)),bed-45);let sn=B&&B.s-75>lu+60?B.s-75:R15((lu+di)/2);
+  const M=[[0,R5(br),A?'Refuel after training':''],[1,lu,nn?'Refuel after training':B&&B.s-lu<150&&B.s>lu?'Carbs for the session coming up':''],[2,R5(sn),B&&sn<B.s?'Fuel before training':''],[3,di,B&&di>=B.e&&di-B.e<180?'Refuel after training':'']],known=!!(G.ptgt||+((get('hub.profile.v1')||{}).kg)>30),left=Math.max(0,pTgt()-sumP(t)),open=M.filter(m=>!had.has(m[0])&&m[1]>now-60),W=m=>m[0]===2?.6:1,tw=open.reduce((a,m)=>a+W(m),0)||1;
+  M.forEach(m=>{const h=had.has(m[0]),o=open.includes(m),g=Math.min(60,R5(left*W(m)/tw));add(m[1],'lab',MEALN[m[0]],h?'Logged':o?[known&&g>=5?`About ${g} g protein`:known?'Protein target hit':'Get some protein in',m[2]].filter(Boolean).join(' · '):'Not logged',h,'data-qlab="log"')})}
+ // habits, split by when they make sense. "Any time" ones sit in one row at the bottom
+ [['dojo','ds','standards'],['sanctum','sn','practices']].forEach(([z,k,w])=>{const src=S.R[k];if(!on(z,t)||!src)return;const dn=new Set((src.done||{})[t]||[]),G3={am:[],pm:[],any:[]},fx=pa(z);dueOn(src,t).forEach(h=>G3[DPSLOT(h.n||'')].push(h));
+  const at={am:up+(z==='dojo'?0:15),pm:bed-(z==='dojo'?45:30),any:null},lb={am:'Morning ',pm:'Evening ',any:'All-day '};
+  if(fx!=null){const a=[].concat(G3.am,G3.pm,G3.any);G3.am=a;G3.pm=[];G3.any=[];at.am=fx;lb.am=z==='dojo'?'Dojo ':'Sanctum '}
+  ['am','pm','any'].forEach(s=>{const L=G3[s];if(!L.length)return;const d=L.filter(h=>dn.has(h.id)).length,rest=L.filter(h=>!dn.has(h.id));add(at[s],z,L.length===1?L[0].n||'Untitled':lb[s]+w,L.length===1?'':(d?d+' of '+L.length+' done. ':'')+(rest.length?rest:L).map(h=>h.n).join(', '),d===L.length,`data-qs="${z}"`)})});
+ // money
+ if(on('vault',t)){const w=wkStart(t),g=vGoals(w),dl=7-(dow+6)%7,mv=k=>[...Array(7)].reduce((a,_,i)=>a+(dayL(addD(w,i)).mv||[]).filter(x=>x.k===k).reduce((b,x)=>b+(+x.a||0),0),0),V=Q.filter(q=>q.z==='vault'&&!q.extra&&!q.setup),x=(+g.lim||0)-vSpent(w),sv=(+g.save||0)-mv('save'),B=[];
+  if(+g.lim)B.push(x>0?`${money(Math.floor(x))} left this week${dl>1?', about '+money(Math.floor(x/dl))+' a day':''}`:'Over your limit this week, so keep it tight');if(sv>0)B.push(money(Math.ceil(sv))+' still to put aside');
+  if(V.length)add(bed-60,'vault',"Log today's spending",B.join(' · '),V.every(q=>q.ok),'data-qs="spend"');
+  const si=(+g.side||0)-mv('side'),last=Math.max(...I.filter(i=>i.at!=null&&(i.z==='forge'||i.n==='Dinner')).map(i=>i.at),wt||0,up)+60;if(si>0&&last+60<=bed-60)add(R15(last),'vault','An hour on your side income',money(Math.ceil(si))+' to go this week',0,'data-qgo="vault"')}
+ Q.filter(q=>q.extra&&!(q.id.startsWith('f:vault')&&I.some(i=>/side income/.test(i.n)))).forEach(q=>{const s=DPSLOT(q.t);add(s==='am'?up+20:s==='pm'?bed-50:null,q.z,q.t,'Bonus · +'+q.xp+' XP',q.ok,`data-dpx="${esc(q.id)}"`)});
+ I.sort((a,b)=>(a.at==null?1e5:a.at)-(b.at==null?1e5:b.at));
+ return{I,now,up,bed,wf,wt}}
+// what to do now: something due in the last 2 hours or the next 15 minutes, otherwise the next thing coming up
+function dpNext(D){const L=D.I.filter(i=>!i.ok&&i.at!=null),n=L.filter(i=>i.at<=D.now+15&&i.at>D.now-120).pop();return n?{i:n,now:1}:(x=>x?{i:x}:null)(L.find(i=>i.at>D.now))}
+function renderPlan(){const el=$('dplan');if(!el)return;if(DEMO||!S||!S.R||!inPlay(quests(S.R,today(),G.q,G)).length){same(el,'');return}
+ if(!G.dp){same(el,'<button class="dpc" data-qs="dayset"><span><b>Plan my day</b><small>Your training, meals, habits and money in order</small></span><i aria-hidden="true">›</i></button>');return}
+ const D=dayPlan();if(!D){same(el,'');return}const x=dpNext(D),left=D.I.filter(i=>!i.ok).length;
+ same(el,`<button class="dpc" data-qs="day"${x?` style="--c:var(--${x.i.z})"`:''}><span><small class="dpk">${x?x.now?'Now':'Next · '+DT(x.i.at):'Your day'}</small><b>${x?esc(x.i.n):left?left+' still to do':'All done. Rest up'}</b>${x&&x.i.s?`<small>${esc(x.i.s)}</small>`:''}</span><em>Your day ›</em></button>`)}
+function dpSheet(){const D=dayPlan();if(!D)return '';const x=dpNext(D),hrs=(1440-(D.bed-D.up))/60,row=i=>`<button class="dpr${i.ok?' ok':''}${x&&x.i===i?' nx':''}" ${i.act} style="--c:var(--${i.z})"><time>${i.at==null?'':DT(i.at)}</time><i>${i.ok?'✓':''}</i><span><b>${esc(i.n)}</b>${i.s&&!i.ok?`<small>${esc(i.s)}</small>`:''}</span></button>`,A=D.I.filter(i=>i.at!=null),B=D.I.filter(i=>i.at==null);
+ let h=qH('Your day');if(D.floor)return h+'<p class="small muted" style="margin:0 0 8px">Floor day: just the 2-minute versions.</p>'+B.map(row).join('');
+ let w=D.wf==null;h+='<div class="dpl">';A.forEach(i=>{if(!w&&i.at>=D.wf){w=true;h+=`<p class="dpw">Work or uni, ${DT(D.wf)} to ${DT(D.wt)}</p>`}h+=row(i)});if(!w)h+=`<p class="dpw">Work or uni, ${DT(D.wf)} to ${DT(D.wt)}</p>`;
+ h+=`<p class="dpw">Lights out ${DT(D.bed)} · ${Math.round(hrs*10)/10} hours in bed${hrs<7?'. Aim for at least 7':''}</p></div>`;
+ if(B.length)h+=`<p class="dph">Any time today</p><div class="dpl">${B.map(row).join('')}</div>`;
+ return h+'<button class="btn g wide" data-qs="dayset">Change my times</button>'}
+let DPF=null;
+const dpRead=()=>{if(!DPF)return;['up','bed','wf','wt'].forEach(k=>{const e=$('dp-'+k);if(e)DPF[k]=e.value})};
+function dpForm(){if(!DPF)DPF=G.dp?{...G.dp,wd:[...(G.dp.wd||[])],work:G.dp.wf?1:0}:{up:'',bed:'',wf:'',wt:'',wd:[1,2,3,4,5],work:null,tr:''};const F=DPF,c=(a,k,l)=>`<button data-dps="${a}" aria-pressed="${!!k}">${l}</button>`,ti=(k,l)=>`<label><span>${l}</span><input type="time" id="dp-${k}" value="${esc(F[k]||'')}"></label>`;
+ return qH(G.dp?'My times':'Plan my day')+`<p class="small muted" style="margin:0 0 12px">${G.dp?'Your day gets built around these.':'Your day gets built around these. You only do this once.'}</p><div class="dpt">${ti('up','I wake up')}${ti('bed','I go to bed')}</div>
+ <p class="dph">Work or uni on set days?</p><div class="chips2">${c('w1',F.work===1,'Yes')}${c('w0',F.work===0,'No')}</div>${F.work?`<div class="dpt" style="margin-top:10px">${ti('wf','Starts')}${ti('wt','Finishes')}</div><div class="dpd" role="group" aria-label="Which days">${[1,2,3,4,5,6,0].map(d=>c('d'+d,F.wd.includes(d),'SMTWTFS'[d]).replace('<button',`<button aria-label="${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d]}"`)).join('')}</div>`:''}
+ ${on('forge')?`<p class="dph">Best time to train</p><div class="chips2">${c('tam',F.tr==='am','Morning')}${c('tmid',F.tr==='mid','Lunch')}${c('tpm',F.tr==='pm','Afternoon or evening')}</div>`:''}
+ <button class="btn wide" data-dps="save">${G.dp?'Save':'Build my day'}</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dps],[data-dpx]');if(!b||DEMO)return;e.stopPropagation();
+ if(b.dataset.dpx){const id=b.dataset.dpx,q=quests(S.R,today(),G.q,G).find(x=>x.id===id);if(!q)return;qSet(id,!q.ok);if(!q.ok)sfx('q');buzz();render();drawQ();return}
+ dpRead();const a=b.dataset.dps,F=DPF;if(!F)return;
+ if(a==='w1'||a==='w0')F.work=+a[1];else if(a[0]==='d'){const d=+a[1];F.wd=F.wd.includes(d)?F.wd.filter(x=>x!==d):[...F.wd,d]}else if(a[0]==='t')F.tr=a.slice(1);
+ else if(a==='save'){const no=(t,s)=>toast(`<b>${t}</b>${s}`,'hq');if(DM(F.up)==null||DM(F.bed)==null)return no('Add your times','when you wake up and go to bed');
+  const aw=(DM(F.bed)-DM(F.up)+1440)%1440;if(aw<600||aw>1290)return no('Check your times','that leaves '+Math.round(aw/6)/10+' hours awake');
+  if(F.work&&(DM(F.wf)==null||DM(F.wt)==null||!F.wd.length))return no('Add your hours','start, finish and which days');
+  G.dp={up:F.up,bed:F.bed,wf:F.work?F.wf:'',wt:F.work?F.wt:'',wd:F.wd,tr:F.tr};DPF=null;saveG();render();QK='day';drawQ();$('qsp').scrollTop=0;return}
+ drawQ()},true);
+setInterval(()=>{if(document.visibilityState==='visible'&&!DEMO)try{renderPlan()}catch(e){}},60000);
 // ---------- the sheet behind the + button and the tiles ----------
 const QI={food:['Protein','lab','<path d="M7 3v8a3 3 0 0 0 3 3v7M4 3v5a3 3 0 0 0 3 3M10 3v5a3 3 0 0 1-3 3M17 21v-7h-2c0-6 1-10 4-11v18"/>'],spend:['Spend','vault','<circle cx="12" cy="12" r="9"/><path d="M15 9c-.5-1.200-1.700-1.800-3-1.800-1.700 0-3 .8-3 2.300 0 3.200 6 1.600 6 4.800 0 1.600-1.300 2.500-3 2.500-1.500 0-2.700-.7-3.200-2M12 5.500v13"/>'],work:['Workout','forge','<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>'],dojo:['Standards','dojo','<path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8M5 20h2"/>'],weight:['Weight','forge','<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9a5.500 5.500 0 0 1 8 0l-2.500 2.500h-3z"/>'],water:['Water','dojo','<path d="M12 3c4 5 6 7.500 6 11a6 6 0 0 1-12 0c0-3.500 2-6 6-11z"/>'],sleep:['Sleep','sanctum','<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/>'],sanctum:['Practices','sanctum','<path d="M12 3v18M7 8h10"/>']};
 let QK='',QW={type:'run',min:30,km:'',kmo:0,day:0,early:0,note:''},QA='',QE='',QBUSY=0;
 const qH=(t,c)=>`<div class="qh" style="--c:var(--${c||'hq'})"><h2 style="color:var(--c)">${t}</h2><button data-qx="1" aria-label="Close">×</button></div>`;
-function openQ(k){if(DEMO){toast('<b>Preview</b>go back to your save to log','hq');return}QK=k;QA='';if(k==='work'){QE='';QW.rep=0;QW.day=0;QW.early=0;const T=get('tb.today');if(on('forge')&&!FR.forge&&(!T||!T.backdate||T.date!==tday()||T.state!=='planned'&&T.state!=='block-complete'))mount('forge',$('v-forge')).then(()=>{if(QK==='work')drawQ()})}drawQ();const was=$('qs').hidden;$('qs').hidden=false;if(was){const p=$('qsp');p.classList.remove('out');p.classList.add('fresh');setTimeout(()=>p.classList.remove('fresh'),700);p.focus({preventScroll:true})}if(k==='spend'){const i=$('qv');if(i)i.focus({preventScroll:true})}}
+function openQ(k){DPF=null;if(DEMO){toast('<b>Preview</b>go back to your save to log','hq');return}QK=k;QA='';if(k==='work'){QE='';QW.rep=0;QW.day=0;QW.early=0;const T=get('tb.today');if(on('forge')&&!FR.forge&&(!T||!T.backdate||T.date!==tday()||T.state!=='planned'&&T.state!=='block-complete'))mount('forge',$('v-forge')).then(()=>{if(QK==='work')drawQ()})}drawQ();const was=$('qs').hidden;$('qs').hidden=false;if(was){const p=$('qsp');p.classList.remove('out');p.classList.add('fresh');setTimeout(()=>p.classList.remove('fresh'),700);p.focus({preventScroll:true})}if(k==='spend'){const i=$('qv');if(i)i.focus({preventScroll:true})}}
 function closeQ(anim){QK='';QBUSY=0;const p=$('qsp');if(anim&&!$('qs').hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){p.classList.add('out');setTimeout(()=>{p.classList.remove('out');if(!QK)$('qs').hidden=true},260)}else $('qs').hidden=true}
 // ---------- Workout sheet ----------
 // Today's planned session from the Forge (tb.today) up top with one-tap "Done as planned"; anything else below.
@@ -2804,7 +2879,7 @@ function renderDue(){const D=photoDue(),el=$('photodue');if(!el)return;const n=D
  same(el,D.length?`<div class="pdue"><p class="k">${n?n===1?'1 photo needed to get your XP':n+' photos needed to get your XP':'Resting counts too'}</p>${D.map(x=>`<div class="pdr"><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><button class="btn" data-pdue="${x.k}"><span>${CAMI}${x.rest?'Show it':'Take photo'}</span><em>+${x.xp} XP</em></button></div>`).join('')}</div>`:'');
  if(n!==PHN){PHN=n;nav()}}
 function dueGo(k){const x=photoDue().find(q=>q.k===k)||photoDue()[0];if(!x)return;if(x.rest)openQ('rest');else snapCamera({k:x.k,z:x.z,label:x.label,xp:x.xp,ml:x.ml})}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pdue],[data-qrest]');if(!b)return;e.stopPropagation();if(b.dataset.pdue){dueGo(b.dataset.pdue);return}closeQ();snapCamera({k:'q:recover',z:'forge',label:'Rest day: '+b.dataset.qrest,xp:100})},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pdue],[data-qrest]');if(!b)return;e.stopPropagation();if(b.dataset.pdue){if(b.closest('#qs'))closeQ();dueGo(b.dataset.pdue);return}closeQ();snapCamera({k:'q:recover',z:'forge',label:'Rest day: '+b.dataset.qrest,xp:100})},true);
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc!=='rest'||DEMO||!S)return;const D=photoDue();if(D.some(x=>x.rest))openQ('rest');else if(D[0]&&D[0].z==='forge')dueGo(D[0].k);else toast('<b>Nothing to add</b>your Forge is sorted for today','forge')});
 function trainQ(t){return quests(S.R,t,G.q,G).find(x=>x.z==='forge'&&!x.extra)}
 function rewardLine(t){const q=trainQ(t);if(!q||q.ok||q.logged||q.part)return '';return gateOn(G,t)?`Then post a photo · +${QXP} XP`:`+${QXP} XP`}
@@ -2880,6 +2955,7 @@ function drawQ(){const t=today(),L=dayL(t),p=$('qsp'),z=(QI[QK]||[])[1]||'hq';p.
   <p class="small muted" style="margin:10px 0 0">Rough is fine. A palm of meat is about 30 g, two eggs 12 g, a glass of milk 9 g.</p>
   ${on('lab')&&gateOn(G,t)?pic&&!(mealOn(t)&&mealsLeft(t).length)?`<p class="small" style="margin:12px 0 0;color:var(--lab)">✓ ${mealOn(t)&&mealsN(G,t)>1?mealsN(G,t)+' meal photos':'Meal photo'} posted today</p>`:'<button class="btn wide" data-qsnap="1">Snap a meal</button><p class="small muted" style="margin:6px 0 0">'+(mealOn(t)?'Every meal you log with a photo earns +'+MEALXP+' XP, up to 4 a day.':'One photo a day banks your food.')+'</p>':''}
   ${fu&&!(gateOn(G,t)&&mealOn(t))?`<button class="btn g wide" data-qfuel="1">${fu.ok?'✓ Ate to plan':'I ate to plan today'}</button>`:''}${lastQP()?`<p class="small muted" style="margin:10px 0 0">Each tap shows in the Lab's Today as a quick add.</p><p style="margin:6px 0 0"><button class="linkb" data-qundo="p">Undo +${lastQP().p} g</button> · <button class="linkb" data-qtgt="1">Change target</button></p>`:'<p style="margin:10px 0 0"><button class="linkb" data-qtgt="1">Change target</button></p>'}`}
+ if(QK==='day')h=G.dp?dpSheet():dpForm();if(QK==='dayset')h=dpForm();
  if(QK==='rest')h=qH('Rest day','forge')+`<p style="margin:0 0 12px">Resting is part of the plan, so it pays the same as training. Pick what you did, then take a photo.</p><div class="qc">${['Walk','Stretch','Easy swim','Foam roll','Sauna or ice','Nap or feet up'].map(x=>`<button data-qrest="${x}" style="flex-basis:44%">${x}</button>`).join('')}</div><p class="small muted" style="margin:12px 0 0">The path, the mat, the pool, the couch. You don't have to be in it.</p>`;
  if(QK==='tgt')h=qH('Protein target','lab')+`<div class="qst"><button data-qn="-5" aria-label="Less">−</button><input id="qv" inputmode="numeric" value="${pTgt()}" aria-label="Grams a day"><button data-qn="5" aria-label="More">+</button></div><button class="btn wide" data-qsave="tgt">Save</button>`;
  if(QK==='water'){const m=L.w||0;h=qH('Water','dojo')+`<div class="qbig">${(m/1000).toFixed(m%1000?2:1)}<small> L today</small></div><div class="qc" style="margin-top:14px">${[250,500,750,1000].map(x=>`<button data-qw="${x}">+${x<1000?x+' ml':'1 L'}</button>`).join('')}</div>${m?'<p style="margin:10px 0 0"><button class="linkb" data-qundo="w">Reset today</button></p>':''}`}
