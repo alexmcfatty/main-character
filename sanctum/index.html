@@ -366,7 +366,7 @@ if(!S||!Array.isArray(S.p))S={p:[],done:{},g:{},j:{}};
 S.done=S.done||{};S.g=S.g||{};S.j=S.j||{};
 const save=()=>{try{syncPV()}catch(e){}try{localStorage.setItem('sn.v1',JSON.stringify(S))}catch(e){}};
 // The hub ticks practices too (Today list and the + sheet), so always start a change from the saved copy, never a stale one in memory
-const fresh=()=>{try{const o=JSON.parse(localStorage.getItem('sn.v1'));if(o&&Array.isArray(o.p))S=o}catch(e){}};
+let WDAY='';const fresh=()=>{try{const o=JSON.parse(localStorage.getItem('sn.v1'));if(o&&Array.isArray(o.p))S=o}catch(e){}};
 addEventListener('storage',e=>{if(e.key==='sn.v1'||e.key==null){fresh();render()}});
 const clearSample=()=>{if(S.sample){delete S.sample;S.done={};S.g={};S.j={}}};
 const due=d=>S.p.filter(p=>!Array.isArray(p.w)||!p.w.length||p.w.includes(dow(d)));
@@ -383,7 +383,7 @@ function reflectState(d){const g=(S.g[d]||[]).map(gNorm),y=new Set(((S.g||{})[da
  const dup=filled.length!==new Set(filled).size,rep=filled.filter(x=>y.has(x)),jw=String(S.j[d]||'').trim().split(/\s+/).filter(w=>/[a-z0-9]/i.test(w)).length;
  return {filled:filled.length,dup,rep,jw,g:filled.length===3&&!dup&&!rep.length,j:jw>=20,ok:filled.length===3&&!dup&&!rep.length&&jw>=20}}
 const rOK=(p,st)=>{const k=rKind(p);return k==='g'?st.g:k==='j'?st.j:st.ok};
-function syncReflect(){const d=td(),st=reflectState(d),a=S.done[d]=S.done[d]||[];S.p.filter(p=>rKind(p)).forEach(p=>{const ok=rOK(p,st),i=a.indexOf(p.id);if(ok&&i<0)a.push(p.id);if(!ok&&i>-1)a.splice(i,1)})}
+function syncReflect(d=td()){const st=reflectState(d),a=S.done[d]=S.done[d]||[];S.p.filter(p=>rKind(p)).forEach(p=>{const ok=rOK(p,st),i=a.indexOf(p.id);if(ok&&i<0)a.push(p.id);if(!ok&&i>-1)a.splice(i,1)})}
 // journaling is recommended once, never forced: hidden after Add or No thanks, and while the person has no practices yet
 function jrecShow(){const el=$('jrec');if(!el)return;const has=(S.p||[]).some(p=>/reflect|journal/i.test(p.n||''));el.hidden=!!(S.sample||!(S.p||[]).length||has||S.noJ)}
 // burnout guard: early on, nudge people with a long list to lock in a few first. Advice only, never blocks adding.
@@ -503,7 +503,7 @@ function render(){setTimeout(ssmShow,0);setTimeout(jrecShow,0);
  $('list').innerHTML=S.p.length?S.p.map(p=>{const dueToday=D.includes(p),o=isOn(p.id,d),k=streak(p.id),mind=p.id===mindId(),auto=!!rKind(p)||mind;return `<div class="pr${dueToday?'':' off'}"><button class="ck" data-t="${esc(p.id)}" aria-pressed="${o}" ${!dueToday||auto?'disabled':''} aria-label="${esc(p.n)}">${CK}</button><div><b>${esc(p.n)}</b>${dueToday&&o?(proven(p.id,d)?' <span class="pvok">+XP</span>':' <span class="pvno">streak only</span>'):''}${(dueToday&&p.s)||!dueToday||auto?`<small>${dueToday?esc(p.s||''):'Not today'}${auto?(dueToday&&p.s?' · ':'')+(mind?(o?'Ticked by today\'s games':'Ticks itself when you finish any daily game <button class="lnk" type="button" data-mc="play">Play</button>'):'Ticks itself when you write'):''}</small>`:''}${dueToday&&o&&!auto&&isReadP(p)&&!proven(p.id,d)?'<small class="pvhint">Log it in your reading plan below to earn the XP</small>':''}${dueToday&&o&&!auto&&!isReadP(p)?`<input class="pnote" data-n="${esc(p.id)}" maxlength="300" placeholder="One line for XP" value="${esc(((S.nt||{})[d]||{})[p.id]||'')}" aria-label="Note for ${esc(p.n)}"><small class="pvhint">${/pray/i.test(p.n)?'What did you pray for?':/learn/i.test(p.n)?'What did you learn?':/social|scroll|phone/i.test(p.n)?'What did you do instead?':/still|silen|medit/i.test(p.n)?'What did you notice?':'How did it go?'} ${proven(p.id,d)?'XP earned.':'A few words earns the XP.'}</small>`:''}</div><div class="hr"><span class="st${k?' hot':''}">${k}<small>day streak</small></span><button class="del" data-d="${esc(p.id)}" aria-label="Delete ${esc(p.n)}">${BIN}</button></div></div>`}).join(''):'<p class="empty">No practices yet. Pick a starter set above, add your own below, or import from Claude.</p>';
  const dn=(S.done[d]||[]).filter(id=>D.some(p=>p.id===id)).length,pct=D.length?dn/D.length:0;
  $('pct').textContent=Math.round(pct*100)+'%';$('cnt').textContent=`${dn} of ${D.length} today`;$('arc').setAttribute('stroke-dashoffset',301.6*(1-pct));
- const g=S.g[d]||[];['g0','g1','g2'].forEach((id,i)=>{if(document.activeElement!==$(id))$(id).value=g[i]||''});if(document.activeElement!==$('jr'))$('jr').value=S.j[d]||'';
+ const g=S.g[d]||[];const wr=/^(g[012]|jr)$/.test((document.activeElement||{}).id||''),roll=WDAY!==d,stay=roll&&WDAY&&wr;if(!stay)WDAY=d;if(!stay)['g0','g1','g2'].forEach((id,i)=>{if(roll||document.activeElement!==$(id))$(id).value=g[i]||''});if(!stay&&(roll||document.activeElement!==$('jr')))$('jr').value=S.j[d]||'';
  mcRender();rdCard();rfMsg();calCard();
  $('weeks').innerHTML=S.p.map(p=>`<div class="gl"><span>${esc(p.n)}</span><div class="grid">${Array.from({length:28},(_,i)=>{const dd=td(27-i);return `<i class="${isOn(p.id,dd)?'on':''}${i===27?' t':''}"></i>`}).join('')}</div></div>`).join('');
 }
@@ -521,7 +521,10 @@ $('addp').addEventListener('click',()=>{const v=$('newp').value.trim();if(!v)ret
 $('newp').addEventListener('keydown',e=>{if(e.key==='Enter')$('addp').click()});
 $('edit').addEventListener('click',()=>{const on=$('left').classList.toggle('editing');$('edit').textContent=on?'Done':'Edit list'});
 // writing: save once typing pauses (or the field loses focus), not on every key, so the hub isn't re-scoring half a word
-let wT=0;const writeSave=()=>{clearTimeout(wT);fresh();clearSample();const d=td();S.g[d]=['g0','g1','g2'].map(x=>$(x).value);S.j[d]=$('jr').value;syncReflect();save();render()};
+// WDAY = the day the words on screen belong to. The Home Screen app can stay open overnight, so they're always saved to that day, then a
+// new day starts with empty boxes. Someone still writing over midnight finishes the day they started.
+let wT=0;const wrote=()=>{S.g=S.g||{};S.j=S.j||{};const g=S.g[WDAY]||[];return ['g0','g1','g2'].some((x,i)=>$(x).value!==(g[i]||''))||$('jr').value!==(S.j[WDAY]||'')};
+const writeSave=()=>{clearTimeout(wT);wT=0;fresh();if(!wrote())return;clearSample();const d=WDAY;S.g[d]=['g0','g1','g2'].map(x=>$(x).value);S.j[d]=$('jr').value;syncReflect(d);save();render()};
 // paste text copied from a photo (iPhone Live Text): tidy line breaks, then save like typing would
 const tidy=t=>String(t||'').replace(/\r/g,'').replace(/[^\S\n]+/g,' ').replace(/([^.!?:;\n])\n(?!\n)/g,'$1 ').replace(/\n{3,}/g,'\n\n').replace(/[\u0000-\u0008\u000b-\u001f]/g,'').trim();
 $('jrec').addEventListener('click',e=>{const b=e.target.closest('[data-jrec]');if(!b)return;fresh();if(b.dataset.jrec==='add'){S.p.push({id:'p'+Date.now().toString(36),n:'Reflect',s:'Three things you\'re grateful for, written below'})}else S.noJ=1;save();render()});
@@ -529,6 +532,8 @@ $('pastehow').addEventListener('click',()=>{$('pastehelp').hidden=!$('pastehelp'
 $('pastephoto').addEventListener('click',async()=>{const j=$('jr');let t='';try{t=await navigator.clipboard.readText()}catch(e){}
  if(!t){$('pastehelp').hidden=false;j.focus();return}const add=tidy(t);j.value=(j.value.trim()?j.value.trim()+'\n\n':'')+add;j.dispatchEvent(new Event('input',{bubbles:true}));j.dispatchEvent(new Event('change',{bubbles:true}))});
 ['g0','g1','g2','jr'].forEach(id=>{$(id).addEventListener('input',()=>{clearTimeout(wT);wT=setTimeout(writeSave,800)});$(id).addEventListener('change',writeSave)});
+const dayRoll=back=>{if(document.hidden){if(wT)writeSave();return}if(WDAY===td())return;const a=document.activeElement;if(a&&/^(g[012]|jr)$/.test(a.id)){if(!back)return;a.blur()}if(wT)writeSave();fresh();render()};
+document.addEventListener('visibilitychange',()=>dayRoll(1));setInterval(dayRoll,30000);
 addEventListener('pagehide',()=>{if(wT)writeSave()});
 // ---------- import from Claude ----------
 const PROMPT=`I use a free daily practice tracker called The Sanctum, for faith and the mind. It holds a short list of practices I tick off each day: things like prayer, scripture or other reading, stillness, gratitude, journaling and learning.
@@ -998,6 +1003,11 @@ if(!S.sample&&S.p.some(p=>p.n==='Phone-free first hour')){S.p.forEach(p=>{if(p.n
 // 24 Dec 2026: Reflect used to need a 20-word journal too. Refresh its note, and give back the last three days where the gratitudes were written.
 if(!S.sample&&!S.rf3){S.rf3=1;S.p.forEach(p=>{if(/^(Three gratitudes and one line|Gratitudes and a few lines), written below$/.test(p.s||''))p.s='Three things you\'re grateful for, written below'});
  [1,2,3].forEach(i=>{const d=td(i),st=reflectState(d);S.p.filter(p=>rKind(p)==='g').forEach(p=>{if(!st.g)return;const a=S.done[d]=S.done[d]||[];if(a.includes(p.id))return;a.push(p.id);S.pv=S.pv||{};const v=S.pv[d]=S.pv[d]||[];if(!v.includes(p.id))v.push(p.id)})});save()}
+// 26 Dec 2026: an app left open overnight could save the day before's words again under the new day. Take those copies out once (the original
+// day keeps them): whole-entry copies from the last week, and any box today that is word for word yesterday's.
+if(!S.sample&&!S.rf4){S.rf4=1;S.g=S.g||{};S.j=S.j||{};for(let i=0;i<7;i++){const d=td(i),y=td(i+1),g=S.g[d]||[],yg=S.g[y]||[],same=k=>!!g[k]&&g[k]===yg[k],jj=!!S.j[d]&&S.j[d]===S.j[y];
+ if(!i){if(g.length)S.g[d]=g.map((x,k)=>same(k)?'':x);if(jj)S.j[d]=''}
+ else if(g.some(Boolean)&&JSON.stringify(g)===JSON.stringify(yg)&&(S.j[d]||'')===(S.j[y]||'')){delete S.g[d];delete S.j[d]}}save()}
 if(!S.sample){const b=JSON.stringify(S.done[td()]||[]);syncReflect();if(JSON.stringify(S.done[td()]||[])!==b)save()}
 render();
 }

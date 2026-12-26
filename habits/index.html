@@ -238,6 +238,8 @@ const save=()=>{try{localStorage.setItem('ds.v1',JSON.stringify(S))}catch(e){}};
 // The hub ticks standards too (Today list and the + sheet), so always start a change from the saved copy, never a stale one in memory
 const fresh=()=>{try{const o=JSON.parse(localStorage.getItem('ds.v1'));if(o&&Array.isArray(o.h))S=o}catch(e){}};
 addEventListener('storage',e=>{if(e.key==='ds.v1'||e.key==null){fresh();render()}});
+// the app can stay open overnight: show the new day's list
+let DAY0=td();const wake=()=>{if(document.hidden||DAY0===td())return;DAY0=td();fresh();render()};document.addEventListener('visibilitychange',wake);setInterval(wake,30000);
 const on=(id,d)=>(S.done[d]||[]).includes(id);
 // optional weekdays per habit: h.w = [0..6] (JS getDay, 0 = Sunday); missing = every day
 const DK=['sun','mon','tue','wed','thu','fri','sat'],DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ORD=[1,2,3,4,5,6,0];

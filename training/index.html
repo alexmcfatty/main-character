@@ -1753,6 +1753,8 @@ try{let ch=0;(S.custom||[]).forEach((p,i)=>{if(!p.event)return;const from=spaceF
 try{publishToday()}catch(e){}
 const go=()=>{const v=location.hash.slice(1);show(V.includes(v)?v:'today')};
 go();SEEN=logDay();addEventListener('hashchange',go);
+// the app can stay open overnight: move Today on to the new day, unless something is open or being typed
+const wake=()=>{if(document.hidden||VIEW!=='today'||SEEN===logDay()||$('dlg').open||RT||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))return;window.forgeHome()};document.addEventListener('visibilitychange',wake);setInterval(wake,30000);
 // Set by the hub's first-run setup: open on the race list, at the right kind of event, until a race or program is started.
 if(S.pick){const c=S.pick;show('programs');setTimeout(()=>{const h=[...document.querySelectorAll('.evcat')].find(x=>x.textContent===c)||$('evs');if(h){h.style.scrollMarginTop='140px';h.scrollIntoView({block:'start'})}},80)}
 }

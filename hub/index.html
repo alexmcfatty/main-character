@@ -1041,6 +1041,8 @@ const SYNC={adapter:null,pulled:0,meta:get('hub.sync.v1')||{},pushing:false,
 window.MainCharacterSync=SYNC;
 // coming back to a phone or laptop that was asleep: live updates were missed, so fetch before anything here is saved over them
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SYNC.pulled&&Date.now()-SYNC.pulled>60000)SYNC.pull()});
+// the app can stay open overnight: redraw Today for the new day
+let DAY0=today();const dayWake=()=>{if(document.hidden||DAY0===today())return;DAY0=today();SYNC.scan();render()};document.addEventListener('visibilitychange',dayWake);setInterval(dayWake,30000);
 // ---------- Strava data (hub.strava.v1, synced like every hub.* key) ----------
 // {athlete:{id,name}|null, last: ms of the last good sync, acts:[Strava's own fields, trimmed, plus seen/back/late]}.
 // back/late are fixed the first time an activity arrives, by the late-logging rule (see stAdd). Shape: plans/strava-forge-handoff.md
