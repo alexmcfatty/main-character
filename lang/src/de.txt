@@ -21,9 +21,13 @@ x: Wein / fein
 x: Zoo / so
 s: s, st and sp | s before a vowel buzzes like z. st and sp at the start are "sht" and "shp". | Sonne ; Straße ; spät ; Stadt
 x: reisen / reißen
+s: Hard endings | At the end of a word, d sounds like t, b like p and g like k. And a final e is never silent: it's a soft "uh". | Hund ; gelb ; Tag ; bitte
+x: Hund / Hunde
+x: bitte / bitter
+x: Tag / Tage
 
 == First contact
-# Meeting someone | Say hello, swap names and ask how someone is
+#1 Meeting someone | Say hello, swap names and ask how someone is
 g: What's going on? | Two people meet for the first time | Two colleagues are working | Someone is buying bread
 d: Lena: Hi! Ich bin Lena. Und du? = Hi! I'm Lena. And you?
 d: Tom: Hallo Lena. Ich heiße Tom. = Hello Lena. My name's Tom.
@@ -69,7 +73,7 @@ t: Lena | At a hostel bar in Berlin | Get to know Lena and find out how she's go
 > Bis später! / Tschüss! / Bis bald! / Mach's gut
 m: Introduce yourself out loud in the mirror, start to finish, without stopping.
 
-# Ordering at a café | Order a drink and something to eat, and pay
+#2 Ordering at a café | Order a drink and something to eat, and pay
 g: What does Tom order? | A coffee and a piece of cake | A beer and a pretzel | Two teas
 d: Kellnerin: Hallo! Was darf's sein? = Hello! What'll it be?
 d: Tom: Ich hätte gern einen Kaffee, bitte. = I'd like a coffee, please.
@@ -115,7 +119,7 @@ t: Frau Weber | At a bakery café in Leipzig | Order a drink and something to ea
 + Danke schön, schönen Tag noch! = Thank you, have a nice day!
 m: Next time you order a coffee, say the whole order in German in your head first.
 
-# When you don't understand | Slow someone down, ask what a word means and keep going in German
+#3 When you don't understand | Slow someone down, ask what a word means and keep going in German
 g: What does Tom ask for? | That the man speaks more slowly | A map | The toilet
 d: Mann: Entschuldigung, wissen Sie, wann der Laden zumacht? = Excuse me, do you know when the shop closes?
 d: Tom: Tut mir leid, das habe ich nicht verstanden. = Sorry, I didn't understand that.
@@ -161,7 +165,58 @@ t: Herr Krause | At a tram stop in Dresden | Keep the chat alive without switchi
 > Vielen Dank, auf Wiedersehen / Danke, tschüss / Danke schön, schönen Tag noch / Danke / Auf Wiedersehen
 m: Pick three things near you and ask out loud: "Wie sagt man … auf Deutsch?" Then look them up.
 
-# Small talk | Say where you're from, how long you're staying and what you think of the place
+#21 The basics | Ask for a toilet, say what you need and be polite about it
+g: What does Tom need first? | A toilet | A taxi | A doctor
+d: Tom: Hallo, Entschuldigung. Gibt es hier eine Toilette? = Hello, excuse me. Is there a toilet here?
+d: Miriam: Ja, im Café da drüben, hinten rechts. = Yes, in the café over there, at the back on the right.
+d: Tom: Danke. Ist es offen? = Thanks. Is it open?
+d: Miriam: Ja, es ist den ganzen Tag offen. = Yes, it's open all day.
+d: Tom: Super. Ich habe echt Durst. = Great. I'm really thirsty.
+d: Miriam: Hier, ich habe Wasser. Brauchst du noch etwas? = Here, I've got water. Do you need anything else?
+d: Tom: Nein, das ist alles. Vielen Dank! = No, that's all. Thank you very much!
+d: Miriam: Gern geschehen. Schönen Tag noch! = You're welcome. Have a nice day!
+p: Wo ist die Toilette? / Wo ist die Toilette, bitte? / Wo ist hier die Toilette? / Entschuldigung, wo ist die Toilette? = Where's the toilet? | Friends say "das Klo". On doors, H is men and D is women.
+p: Ich brauche Hilfe. / Können Sie mir helfen? / Kannst du mir helfen? = I need help. | In a real emergency, shout "Hilfe!". The number is 112.
+p: Ich habe Hunger. = I'm hungry. | Word for word: "I have hunger". Thirsty works the same way: "ich habe Durst".
+p: Ja, gerne. / Ja, bitte. / Gerne. / Ja, gern. = Yes, please. | "Danke" on its own usually means no thanks. If you want it, say "ja, gerne".
+p: Nein, danke. = No, thank you.
+p: Haben Sie offen? / Ist es offen? / Haben Sie geöffnet? = Are you open? | Nearly every shop is shut on Sundays. Buy your food on Saturday.
+p: Vielen Dank! / Danke schön! / Vielen Dank. = Thank you very much!
+p: Gern geschehen. / Bitte. / Bitte schön. / Kein Problem. = You're welcome. | "Bitte" is please, you're welcome, here you go and pardon. You can't overuse it.
+w sense: Hunger = hungry; Durst = thirsty; Angst = scared; recht = right; Glück = lucky
+w condition: müde = tired; satt = full; krank = sick; fertig = ready; allein = alone; nass = wet
+w must: Hilfe = help; Wasser = water; einen Arzt = a doctor; ein Ladekabel = a charger; eine Pause = a break; Schlaf = sleep; Geld = money
+w shop: eine Toilette = a toilet; einen Geldautomaten = a cash machine; eine Bäckerei = a bakery; einen Supermarkt = a supermarket; eine Apotheke = a chemist
+f: Ich habe {sense}. = I'm {sense}.
+f: Ich bin {condition}. = I'm {condition}.
+f: Ich brauche {must}. = I need {must}.
+f: Gibt es hier {shop}? / Gibt es hier in der Nähe {shop}? = Is there {shop} near here?
+h: Have or am | Hungry, thirsty and scared are things you have: "ich habe Hunger". Tired, sick and full are things you are: "ich bin müde". For hot and cold it's "mir ist kalt". Say "ich bin heiß" and people will laugh.
+h: Asking is a flip | "Es ist offen" is it's open, "ist es offen?" is is it open. Swap the first two and lift your voice.
+t: Miriam | On a hot morning in a small square in Munich | Sort out what you need and stay polite
+< Hallo! Suchst du etwas? = Hi! Are you looking for something?
+< Hallo! Alles in Ordnung? Brauchst du etwas? = Hi! Everything all right? Do you need something?
+? Say hello and ask where the toilet is
+> Hallo, wo ist die Toilette? / Wo ist die Toilette, bitte? / Gibt es hier eine Toilette? / Entschuldigung, gibt es hier {shop}? / Ich suche die Toilette
++ Gleich da, rechts. = Right there, on the right.
+< Heiß heute, oder? Hast du Durst? = Hot today, isn't it? Are you thirsty?
+? Say yes, or say how you feel
+> Ja, ich habe Durst / Ja, sehr / Ich habe {sense} / Ja, ein bisschen / Nein, alles gut, danke / Ich bin {condition}
++ Hier, ich habe Wasser. = Here, I've got water.
+< Die Bäckerei ist noch offen. Hast du Hunger? = The bakery's still open. Are you hungry?
+? Answer her
+> Ja, ich habe Hunger / Ja, großen Hunger / Nein, danke / Ja, ein bisschen / Nein, ich habe keinen Hunger / Ich habe Hunger
++ Die Brezeln sind richtig gut. = The pretzels are really good.
+< Brauchst du noch etwas? = Do you need anything else?
+? Say what you need, or say you're fine
+> Ich brauche {must} / Nein, das ist alles, danke / Nein, danke / Nein, vielen Dank / Gibt es hier {shop}? / Nein, alles gut
++ Alles klar. = All right.
+< Na dann, schönen Tag noch! = Well then, have a nice day!
+? Thank her properly
+> Vielen Dank, tschüss! / Vielen Dank! / Danke, gleichfalls / Danke, dir auch / Danke schön, tschüss / Gleichfalls
+m: Every time you're hungry, thirsty or tired today, say it out loud: "ich habe Hunger", "ich habe Durst", "ich bin müde".
+
+#4 Small talk | Say where you're from, how long you're staying and what you think of the place
 g: Where does Tom live? | Near the beach in Australia | In a big city in Austria | On an island
 d: Jonas: Woher kommst du? = Where are you from?
 d: Tom: Ich komme aus Australien. = I'm from Australia.
@@ -209,7 +264,59 @@ t: Jonas | On the beach on Rügen | Have a proper chat with a local
 + Ja, ich bin hier geboren. = Yes, I was born here.
 m: Tell the story of where you live in four sentences, out loud, as if a stranger asked.
 
-# Prices and paying | Ask what things cost, understand the answer and pay
+#22 Days and times | Say the day and the time, fix a booking and give your number
+g: When is the lesson? | Thursday at nine | Tuesday at ten | Saturday at midday
+d: Tom: Hallo Jonas! Ich möchte einen Surfkurs machen. = Hi Jonas! I'd like to do a surf lesson.
+d: Jonas: Cool! An welchem Tag? = Cool! On what day?
+d: Tom: Welcher Tag ist heute? = What day is it today?
+d: Jonas: Heute ist Dienstag. Hast du am Donnerstag Zeit? = Today's Tuesday. Do you have time on Thursday?
+d: Tom: Ja, Donnerstag ist perfekt. Um wie viel Uhr? = Yes, Thursday's perfect. What time?
+d: Jonas: Um neun. Der Kurs dauert zwei Stunden. = At nine. The lesson lasts two hours.
+d: Tom: Gut. Also am Donnerstag um neun. = Good. So, Thursday at nine.
+d: Jonas: Genau. Bis Donnerstag! = Exactly. See you Thursday!
+p: Wie spät ist es? / Wie viel Uhr ist es? = What time is it?
+p: Welcher Tag ist heute? / Was ist heute für ein Tag? = What day is it today?
+p: Um wie viel Uhr? / Wann genau? = What time? | What time something happens. "Wie spät ist es?" is the time right now.
+p: Wann ist das? / Wann ist es? = When is it?
+p: Morgen habe ich Zeit. / Ich habe morgen Zeit. = I'm free tomorrow. | "Heute" is today, "morgen" is tomorrow, "gestern" is yesterday. "Der Morgen" is the morning.
+p: Heute nicht. / Heute kann ich nicht. / Ich kann heute nicht. = Not today.
+p: Wie ist deine Nummer? / Wie ist Ihre Nummer? / Was ist deine Nummer? = What's your number?
+p: Bis morgen! = See you tomorrow! | "Bis" plus any day or time: "bis Donnerstag", "bis später", "bis gleich".
+w wday: am Montag = on Monday; am Dienstag = on Tuesday; am Mittwoch = on Wednesday; am Donnerstag = on Thursday; am Freitag = on Friday; am Samstag = on Saturday; am Sonntag = on Sunday
+w clock: ein Uhr = one o'clock; drei Uhr = three o'clock; halb fünf = half past four; sechs Uhr = six o'clock; Viertel nach sieben = quarter past seven; neun Uhr = nine o'clock; Mitternacht = midnight
+w digit: elf = eleven; dreizehn = thirteen; vierzehn = fourteen; sechzehn = sixteen; siebzehn = seventeen; vierzig = forty; sechzig = sixty
+f: Ich habe {wday} Zeit. / {wday} habe ich Zeit. = I'm free {wday}.
+f: Es ist {clock}. = It's {clock}.
+f: Hast du {wday} um {clock} Zeit? / Haben Sie {wday} um {clock} Zeit? = Are you free {wday} at {clock}?
+f: Ich wohne in Nummer {digit}. = I live at number {digit}.
+f: Der Kurs ist {wday} um {clock}. = The lesson is {wday} at {clock}.
+h: Having time | Germans don't say I'm free, they say I have time: "ich habe Zeit", "hast du Zeit?". No time is "ich habe keine Zeit".
+h: Monday or every Monday | "Am Montag" is this Monday. "Montags", with an s, is every Monday: "montags gehe ich laufen".
+t: Jonas | At his surf school on the beach on Rügen | Book your next lesson and leave your number
+< Moin! Willst du noch einen Kurs machen? = Hi! Do you want to do another lesson?
+? Say yes
+> Ja / Ja, gerne / Ja, klar / Ja, ich möchte noch einen Kurs machen / Na klar / Ja, bitte
++ Super! = Great!
+< An welchem Tag hast du Zeit? = What day are you free?
+< Welcher Tag passt dir? = What day suits you?
+? Give him a day
+> Ich habe {wday} Zeit / {wday} / {wday} passt mir / Morgen / Ich habe morgen Zeit / Geht es {wday}?
++ Das passt. = That works.
+< Und um wie viel Uhr? Vormittags oder nachmittags? = And what time? In the morning or the afternoon?
+? Tell him what time suits
+> Um {clock} / Vormittags / Nachmittags / {clock} / Vormittags um {clock} / Geht es um {clock}?
++ Perfekt, ich schreibe es auf. = Perfect, I'll write it down.
+< Wie ist deine Nummer? = What's your number?
+? Give the first few digits, or say you don't know it
+> Null vier / Null eins / Meine Nummer ist {*} / Das ist die {*} / Ich weiß es nicht / Null vier, eins zwei
++ Super, danke. = Great, thanks.
+< Sag mal, wie spät ist es? = Hey, what time is it?
+? Tell him the time
+> Es ist {clock} / {clock} / Ich weiß es nicht / Ich glaube, es ist {clock} / Keine Ahnung
++ Oh, ich bin zu spät! Bis dann! = Oh, I'm late! See you!
+m: Next time you check your phone, say the day and the time in German before you put it away.
+
+#5 Prices and paying | Ask what things cost, understand the answer and pay
 g: How does he pay? | In cash | By card | With a voucher
 d: Tom: Entschuldigung, was kostet diese Jacke? = Excuse me, how much is this jacket?
 d: Verkäufer: Fünfundvierzig Euro. = Forty-five euros.
@@ -256,7 +363,8 @@ t: Der Verkäufer | At a flea market in Berlin | Find out the price, react and p
 + Danke, schönen Tag noch! = Thanks, have a nice day!
 m: Read the next five prices you see out loud in German.
 
-# Finding your way | Ask where something is and follow the answer
+== Day to day
+#6 Finding your way | Ask where something is and follow the answer
 g: How far is the station? | Ten minutes on foot | An hour by bus | Right behind him
 d: Tom: Entschuldigung, wo ist der Bahnhof? = Excuse me, where's the station?
 d: Frau: Der ist nicht weit. Gehen Sie geradeaus. = It's not far. Go straight ahead.
@@ -302,8 +410,7 @@ t: Frau Schmidt | On a street corner in Hamburg | Find where you need to go and 
 > Vielen Dank, tschüss / Danke schön, auf Wiedersehen / Danke, schönen Tag noch / Vielen Dank
 m: On your next walk or drive, say each turn out loud: "links", "rechts", "geradeaus".
 
-== Living it
-# Getting there and checking in | Buy a ticket, check in and ask what's included
+#7 Getting there and checking in | Buy a ticket, check in and ask what's included
 g: What does Tom ask at the hotel? | When breakfast is | If he can bring a dog | Where the lift is
 d: Tom: Eine Fahrkarte nach München, bitte. = A ticket to Munich, please.
 d: Schalter: Einfach oder hin und zurück? = One way or return?
@@ -351,7 +458,7 @@ t: Rezeption | At the front desk of a small hotel in Munich | Check in and get w
 + Na dann, gute Nacht! = Well then, good night!
 m: Say the time out loud in German every time you check your phone today.
 
-# Dinner out | Get a table, order a meal, say what you don't eat and say it was good
+#8 Dinner out | Get a table, order a meal, say what you don't eat and say it was good
 g: What does Tom eat? | Cheesy noodles, because he doesn't eat meat | A schnitzel | Nothing, he's not hungry
 d: Kellner: Guten Abend. Haben Sie reserviert? = Good evening. Have you booked?
 d: Tom: Nein. Einen Tisch für zwei, bitte. = No. A table for two, please.
@@ -403,55 +510,59 @@ t: Der Kellner | In a restaurant in Cologne | Get a table, order and compliment 
 > Nein danke, die Rechnung, bitte / Die Rechnung, bitte / Ja, gern / Nein, danke / Ich möchte zahlen, bitte / Zahlen, bitte
 m: Tonight, name everything on your plate in German.
 
-# What you do and what you're into | Talk about your work, sport and time off
-g: What do they plan? | Playing football on Saturday | Going to a museum | Working together
-d: Miriam: Was machst du beruflich? = What do you do for work?
-d: Tom: Ich bin Elektriker. Und du? = I'm an electrician. And you?
-d: Miriam: Ich studiere Informatik. = I study computer science.
-d: Tom: Macht das Spaß? = Is it fun?
-d: Miriam: Meistens. Und was machst du in deiner Freizeit? = Mostly. And what do you do in your free time?
-d: Tom: Ich gehe gern laufen und spiele Fußball. = I like going running and I play football.
-d: Miriam: Echt? Wir spielen am Samstag. Kommst du mit? = Really? We're playing on Saturday. Coming along?
-d: Tom: Klar, gern! = Sure, I'd love to!
-p: Was machst du beruflich? / Was machen Sie beruflich? = What do you do for work?
-p: Ich arbeite in einem Büro. / Ich arbeite im Büro. = I work in an office.
-p: Was machst du in deiner Freizeit? = What do you do in your free time?
-p: Ich spiele gern Fußball. = I like playing football. | Verb plus "gern" is how you like doing things.
-p: Ich mache dreimal pro Woche Sport. / Ich mache dreimal die Woche Sport. = I do sport three times a week.
-p: Das macht Spaß. = It's fun. | "It makes fun."
-p: Ich auch. = Me too.
-p: Kommst du mit? = Are you coming along?
-w job: Student = a student; Elektriker = an electrician; Koch = a chef; Lehrer = a teacher; Krankenpfleger = a nurse; Ingenieur = an engineer; Mechaniker = a mechanic; Kellner = a waiter
-w hobby: koche = cook; lese = read; schwimme = swim; fotografiere = take photos; tanze = dance; surfe = surf; wandere = hike
-w often: jeden Tag = every day; zweimal pro Woche = twice a week; am Wochenende = on weekends; morgens = in the morning; ab und zu = now and then
-f: Ich bin {job}. = I'm {job}.
-f: Ich {hobby} gern. = I like to {hobby}.
-f: Ich {hobby} {often}. = I {hobby} {often}.
-f: Ich {hobby} nicht so gern. / Ich {hobby} nicht gern. = I don't really like to {hobby}.
-h: No a before a job | "Ich bin Koch", not "ich bin ein Koch". Women add -in: "Lehrerin", "Studentin".
-h: Verbs that split | "Mitkommen" is to come along. In a sentence the front piece jumps to the end: "Kommst du mit?", "Ich stehe um sechs auf". Wait for the last word, it often changes the meaning.
-t: Miriam | At a barbecue by the river in Munich | Swap jobs and hobbies and find something in common
-< Und was machst du beruflich? = And what do you do for work?
-? Tell her
-> Ich bin {job} / Ich arbeite im Büro / Ich arbeite {*} / Ich studiere {*} / Ich bin {*}
-+ Spannend! = Interesting!
-< Macht dir das Spaß? = Do you enjoy it?
-? Say yes or no
-> Ja, es macht Spaß / Ja, sehr / Meistens / Nicht so sehr / Nein, nicht wirklich / Ja, aber es ist viel Arbeit
-< Und was machst du in deiner Freizeit? = And what do you do in your free time?
-? Tell her something you're into
-> Ich {hobby} gern / Ich spiele gern Fußball / Ich mache Sport / Ich spiele {*} / Ich gehe {*} / Ich mag {*} / Ich mache {*}
-+ Ich auch! = Me too!
-< Wie oft? = How often?
-? Say how often
-> {often} / Dreimal pro Woche / Jeden Tag
-< Am Samstag gehen wir an den See. Kommst du mit? = We're going to the lake on Saturday. Coming along?
-? Say yes, or that you can't
-> Klar, gern! / Ja, gern / Leider kann ich nicht / Ja, wann? / Gern / Ich kann leider nicht / Klar, ich komme mit
-+ Super! = Great!
-m: Explain what you do and one thing you love to an imaginary German, in three sentences.
+#25 How people really talk | Catch the everyday words that textbooks leave out
+g: How is Tom feeling? | Wrecked | Angry | Bored
+d: Kofi: Na, alles klar? = Hey, all good?
+d: Tom: Geht so, ich bin total fertig. Und bei dir? = So-so, I'm completely wrecked. And you?
+d: Kofi: Muss ja. Grad voll viel Stress auf der Arbeit. = Can't complain. Just heaps of stress at work.
+d: Tom: Ach so, verstehe. Und wie war dein Wochenende? = Oh right, I get it. And how was your weekend?
+d: Kofi: Ich war auf 'nem Konzert. Mega! = I was at a gig. Awesome!
+d: Tom: Echt? Voll cool! = Really? So cool!
+d: Kofi: Ja, Mann. Sag mal, noch ein Bier? = Yeah, man. Hey, another beer?
+d: Tom: Na gut, eins geht noch. = All right, one more.
+p: Na, alles klar? / Alles klar? / Na? / Alles gut? = Hey, all good? | "Na?" on its own is a whole greeting. The right answer is "na?".
+p: Voll cool! / Mega! / Geil! = So cool! | "Geil" is everywhere among mates. It also means horny, so not with the boss.
+p: Echt? / Wirklich? / Im Ernst? = Really?
+p: Na gut. / Na gut, okay. = All right, then.
+p: Kein Problem. / Alles gut. / Kein Stress. / Macht nichts. = No worries.
+p: Mir egal. / Das ist mir egal. / Ist mir egal. = I don't mind.
+p: Keine Ahnung. / Keine Ahnung, ehrlich. = No idea.
+p: Ach so. / Ach so, verstehe. = Oh, I see. | The sound of a German getting it. Say it whenever something finally makes sense.
+w vibe: total fertig = completely wrecked; im Stress = stressed; gut drauf = in a good mood; pleite = broke; verkatert = hungover; unterwegs = on my way
+w how: die Arbeit = work; das Wochenende = the weekend; die Reise = the trip; der Film = the film; das Konzert = the gig
+w react: cool = cool; schade = a shame; lustig = funny; krass = crazy; eklig = gross; peinlich = embarrassing
+w lust: auf Pizza = pizza; auf ein Bier = a beer; auf Kino = the cinema; auf einen Kaffee = a coffee; auf Schwimmen = a swim
+f: Ich bin {vibe}. = I'm {vibe}.
+f: Wie war {how}? = How was {how}?
+f: Das ist ja {react}! / Das ist {react}! = That's {react}!
+f: Hast du Lust {lust}? = Do you feel like {lust}?
+h: The little words with no meaning | "Ja, doch, mal, halt" soften a sentence more than they mean anything. "Komm mal her" is friendlier than "komm her". "Ist halt so" is that's just how it is.
+h: Swallowed endings | "Ich habe" is "ich hab", "ist es" is "isses", "einen" is "'nen", "nicht" is often "nich". You don't need to say it that way. You just need to hear it.
+t: Kofi | On a terrace in Cologne with a couple of his mates | Keep up with how friends really talk
+< Na, alles klar? = Hey, all good?
+? Say hi and how you are
+> Na? / Ja, alles klar / Ich bin {vibe} / Alles gut, und bei dir? / Geht so / Ja, und bei dir? / Muss ja
++ Ach so, verstehe. = Oh, right, I get it.
+< Gestern habe ich einen berühmten Sänger getroffen. = Yesterday I met a famous singer.
+< Ich habe schon wieder mein Handy verloren. = I've lost my phone again.
+? React to that
+> Echt? / Das ist ja {react}! / Wirklich? / Im Ernst? / Krass! / Oh nein! / Das ist {react}!
++ Ja, ohne Witz! = Yeah, no joke!
+< Magst du das Lied hier? = Do you like this song?
+? Say what you think
+> Ja, voll / Ja, sehr / Ja, voll cool / Nicht so / Geht so / Ja, das ist gut / Keine Ahnung
++ Die Band ist von hier. = The band's from here.
+< Gehen wir in die Stadt oder bleiben wir hier? = Do we go into town or stay here?
+? Pick one, or say you don't mind
+> Mir egal / Wir bleiben hier / In die Stadt / Hier / Ist mir egal / Wir gehen in die Stadt / Bleiben wir hier
++ Okay, dann ist das klar. = OK, that's settled.
+< Komm, noch ein Bier? = Come on, another beer?
+? Say go on then, or get out of it
+> Na gut / Ja, klar / Na gut, eins geht noch / Ja, gerne / Nein, danke / Nein, ich bin {vibe} / Okay
++ So muss das sein! = That's how it should be!
+m: Next time something finally makes sense today, say "ach so".
 
-# Making plans | Invite someone, agree a time and place, and get out of it politely
+#10 Making plans | Invite someone, agree a time and place, and get out of it politely
 g: When will they meet? | Friday at nine | Friday at seven | Saturday morning
 d: Tom: Was machst du am Freitagabend? = What are you doing on Friday night?
 d: Lena: Nichts, wieso? = Nothing, why?
@@ -502,7 +613,58 @@ t: Lena | By text, then on the phone | Ask her to do something and lock in a tim
 > Ich mich auch / Bis Freitag / Bis morgen / Bis heute Abend / Bis nächste Woche / Bis dann / Tschüss, bis dann / Ich freue mich auch / Bis bald
 m: Say your plans for the weekend out loud in German, at least three of them.
 
-# Your weekend | Tell someone what you did
+#23 Your day | Say what you do from morning to night and ask about theirs
+g: What does Emre do before uni? | He goes running | He sleeps in | He walks the dog
+d: Tom: Wann stehst du auf? = When do you get up?
+d: Emre: Ich stehe um sechs auf, fast jeden Tag. = I get up at six, almost every day.
+d: Tom: Um sechs? Warum? = At six? Why?
+d: Emre: Weil ich vor der Uni laufen gehe. Und du? = Because I go running before uni. And you?
+d: Tom: Ich stehe um acht auf und frühstücke schnell. = I get up at eight and have a quick breakfast.
+d: Emre: Und was machst du nach der Arbeit? = And what do you do after work?
+d: Tom: Ich gehe ins Fitnessstudio und dann koche ich. = I go to the gym and then I cook.
+d: Emre: Ich liege um zehn schon im Bett. = I'm already in bed by ten.
+p: Wann stehst du auf? / Um wie viel Uhr stehst du auf? / Wann stehen Sie auf? = When do you get up?
+p: Ich stehe früh auf. = I get up early.
+p: Was machst du normalerweise? / Was machst du so? = What do you usually do?
+p: Ich frühstücke nie. = I never have breakfast.
+p: Noch nicht. = Not yet. | "Noch" is still, "schon" is already: "noch nicht", not yet, "schon fertig", already done.
+p: Ich habe schon gegessen. = I've already eaten.
+p: Ich gehe ins Bett. / Ich gehe schlafen. = I'm going to bed.
+p: Schlaf gut! / Gute Nacht! / Schlafen Sie gut! = Sleep well!
+w rout: aufstehen = get up; duschen = have a shower; frühstücken = have breakfast; zur Arbeit gehen = go to work; zu Mittag essen = have lunch; zu Abend essen = have dinner; ins Bett gehen = go to bed
+w hour: um sieben = at seven; um halb neun = at half past eight; um zwei = at two; um zehn = at ten; früh = early; spät = late
+w after: trainiere ich = I train; koche ich = I cook; gehe ich mit dem Hund raus = I walk the dog; ruhe ich mich aus = I rest; kaufe ich ein = I do the food shopping; rufe ich meine Eltern an = I call my parents
+w freq: immer = always; oft = often; manchmal = sometimes; selten = rarely; nie = never
+f: Ich muss {hour} {rout}. = I have to {rout} {hour}.
+f: Wann willst du {rout}? = When do you want to {rout}?
+f: Nach der Arbeit {after}. = After work {after}.
+f: Ich koche {freq}. = I {freq} cook.
+h: Getting up splits in two | "Aufstehen" is to get up. In a plain sentence the "auf" flies to the end: "ich stehe um sieben auf". After must, can or want it stays in one piece: "ich muss aufstehen".
+h: Start with something else | Put the time first and the verb still comes second, so "ich" hops behind it: "nach der Arbeit koche ich", "um zehn gehe ich ins Bett".
+t: Emre | Over breakfast in his share-house kitchen in Freiburg | Swap your daily routines
+< Guten Morgen! Hast du gut geschlafen? = Good morning! Did you sleep well?
+? Tell him how you slept
+> Ja, sehr gut / Ja, danke / Sehr gut, und du? / Nein, nicht so gut / Geht so / Ja, ich habe gut geschlafen
++ Gut! Es gibt Kaffee. = Good! There's coffee.
+< Wann stehst du normalerweise auf? = When do you usually get up?
+? Tell him
+> {hour} / Ich stehe {hour} auf / Normalerweise {hour} / Normalerweise stehe ich {hour} auf / Sehr spät / Sehr früh
++ So wie ich, ungefähr. = About the same as me.
+< Und was machst du nach der Arbeit? = And what do you do after work?
+? Say what you do
+> Nach der Arbeit {after} / Ich gehe ins Fitnessstudio / Manchmal {after} / Ich koche {freq} / Nichts Besonderes / Dann {after}
++ Schön. = Nice.
+< Wann isst man in Australien zu Abend? = When do people have dinner in Australia?
+? Tell him
+> {hour} / Man isst {hour} / Sehr früh / Um sechs / Ich esse {hour} / Um sieben ungefähr
++ Wie bei uns! = Same as here!
+< Ich gehe jetzt laufen. Kommst du mit? = I'm going for a run now. Are you coming?
+? Say yes, or say not today
+> Ja, gerne / Klar! / Ja, ich komme mit / Heute nicht, danke / Nein, ich bin müde / Okay, los geht's
++ Alles klar, bis gleich! = All right, see you in a bit!
+m: Tonight in bed, go through your whole day in German: "ich stehe auf, ich frühstücke, ich gehe zur Arbeit…".
+
+#11 Your weekend | Tell someone what you did
 g: How was his weekend? | Great, he went hiking | Terrible, it rained | He can't remember
 d: Jonas: Wie war dein Wochenende? = How was your weekend?
 d: Tom: Super! Am Samstag bin ich mit Freunden gewandert. = Great! On Saturday I went hiking with friends.
@@ -550,7 +712,7 @@ t: Jonas | Monday morning at the gym | Tell him about your weekend and ask about
 + Mein Handy ist in den See gefallen! = My phone fell in the lake!
 m: Before bed tonight, say five things you did today. Start each one with "ich habe" or "ich bin".
 
-# When things go wrong | Say you're sick, you've lost something or something's broken
+#12 When things go wrong | Say you're sick, you've lost something or something's broken
 g: What's happened? | His backpack was stolen on the train | He broke his leg | He's locked out
 d: Tom: Entschuldigung, ich brauche Hilfe. Mein Rucksack wurde gestohlen. = Excuse me, I need help. My backpack's been stolen.
 d: Polizistin: Wo ist das passiert? = Where did it happen?
@@ -598,8 +760,211 @@ t: Die Polizistin | At a police station in Berlin | Report what you lost and des
 + Heute ist Ihr Glückstag. = Today's your lucky day.
 m: Pat your pockets and name what's in them in German.
 
+#15 At the chemist | Say what hurts, how long it's been and understand what to take
+g: What does the chemist give Tom? | Cough syrup | Something for his knee | Nothing, he has to see a doctor
+d: Apothekerin: Guten Morgen. Was kann ich für Sie tun? = Good morning. What can I do for you?
+d: Tom: Mir geht es nicht gut. Ich habe Husten und Halsschmerzen. = I don't feel well. I have a cough and a sore throat.
+d: Apothekerin: Seit wann? = Since when?
+d: Tom: Seit gestern Abend. = Since last night.
+d: Apothekerin: Haben Sie auch Fieber? = Do you have a fever as well?
+d: Tom: Ich glaube nicht. Haben Sie etwas gegen den Husten? = I don't think so. Do you have something for the cough?
+d: Apothekerin: Nehmen Sie diesen Hustensaft, dreimal am Tag. = Take this cough syrup, three times a day.
+d: Tom: Danke. Schmeckt er gut? = Thanks. Does it taste good?
+d: Apothekerin: Nein, aber er hilft. Gute Besserung! = No, but it works. Get well soon!
+p: Mir geht es nicht gut. / Mir geht's nicht gut. / Ich fühle mich nicht gut. = I don't feel well.
+p: Haben Sie etwas gegen Husten? / Haben Sie was gegen Husten? = Do you have something for a cough? | In German you take things against a cough, not for it.
+p: Mein Knie tut weh. / Mir tut das Knie weh. = My knee hurts.
+p: Wie oft am Tag? / Wie oft pro Tag? = How many times a day?
+p: Brauche ich ein Rezept? / Brauche ich dafür ein Rezept? = Do I need a prescription? | "Rezept" is also a recipe.
+p: Ist es schlimm? / Ist das schlimm? = Is it serious?
+p: Rufen Sie einen Krankenwagen! / Ruf einen Krankenwagen! = Call an ambulance! | The number is 112, free from any phone.
+p: Gute Besserung! = Get well soon!
+w body: mein Knie = my knee; mein Rücken = my back; mein Fuß = my foot; meine Schulter = my shoulder; mein Arm = my arm; mein Bauch = my stomach; mein Kopf = my head; meine Hand = my hand; mein Bein = my leg
+w sick: Husten = a cough; Schnupfen = a runny nose; eine Erkältung = a cold; Sonnenbrand = sunburn; Durchfall = diarrhoea
+w since: seit gestern = since yesterday; seit heute Morgen = since this morning; seit zwei Tagen = for two days; seit einer Woche = for a week; seit Montag = since Monday
+w dose: einmal am Tag = once a day; dreimal am Tag = three times a day; vor dem Essen = before meals; nach dem Essen = after meals; vor dem Schlafen = before bed
+f: {body} tut weh. = {body} hurts.
+f: Ich habe {since} {sick}. / {since} habe ich {sick}. = I've had {sick} {since}.
+f: Haben Sie etwas gegen {sick}? / Haben Sie was gegen {sick}? = Do you have something for {sick}?
+f: {body} tut {since} weh. / {since} tut {body} weh. = {body} has been hurting {since}.
+f: Nehmen Sie das {dose}. = Take this {dose}.
+h: seit | For something still going on, German uses the present: "ich habe seit zwei Tagen Fieber". "Seit" does the work of both since and for.
+h: It hurts | Body part plus "tut weh": "mein Fuß tut weh". More than one: "meine Füße tun weh". Or put "Schmerzen" on the end of the part, like "Rückenschmerzen".
+t: Die Apothekerin | In a chemist's in the old town in Heidelberg | Explain what's wrong and get something for it
+< Guten Tag, wie kann ich Ihnen helfen? = Hello, how can I help you?
+< Guten Tag, was fehlt Ihnen denn? = Hello, what's the matter?
+? Say what hurts or what you have
+> Ich habe {sick} / {body} tut weh / Ich habe {pain} / Mir geht es nicht gut / Haben Sie etwas gegen {sick}? / Haben Sie etwas gegen {pain}?
++ Oje, das klingt nicht gut. = Oh dear, that doesn't sound good.
+< Seit wann haben Sie das? = How long have you had it?
+? Say how long
+> {since} / Seit gestern Abend / Ich habe das {since} / Das weiß ich nicht / Seit drei Tagen
+< Nehmen Sie andere Medikamente? = Are you taking any other medicine?
+? Answer
+> Nein, keine / Nein / Nein, ich nehme nichts / Ja, ich nehme Tabletten / Ja
++ Gut. Dann probieren Sie mal das hier. = Good. Then give this a try.
+< Haben Sie noch Fragen? = Do you have any more questions?
+? Ask how often to take it, or if it's serious
+> Wie oft am Tag? / Ist es schlimm? / Brauche ich ein Rezept? / Muss ich zum Arzt? / Wie oft muss ich das nehmen? / Nein, danke
++ Nehmen Sie das zweimal am Tag. Wenn es nicht besser wird, gehen Sie zum Arzt. = Take this twice a day. If it doesn't get better, go to the doctor.
+< Das macht neun Euro. Gute Besserung! = That's nine euros. Get well soon!
+? Pay or thank her, and say goodbye
+> Hier, bitte. Auf Wiedersehen / Mit Karte, bitte / Kann ich mit Karte zahlen? / Vielen Dank, auf Wiedersehen / Danke, tschüss
+m: After your next workout, say what's sore: "mein Rücken tut weh", "meine Beine tun weh".
+
 == Making friends
-# Family and mates | Describe the people in your life
+#9 What you do and what you're into | Talk about your work, sport and time off
+g: What do they plan? | Playing football on Saturday | Going to a museum | Working together
+d: Miriam: Was machst du beruflich? = What do you do for work?
+d: Tom: Ich bin Elektriker. Und du? = I'm an electrician. And you?
+d: Miriam: Ich studiere Informatik. = I study computer science.
+d: Tom: Macht das Spaß? = Is it fun?
+d: Miriam: Meistens. Und was machst du in deiner Freizeit? = Mostly. And what do you do in your free time?
+d: Tom: Ich gehe gern laufen und spiele Fußball. = I like going running and I play football.
+d: Miriam: Echt? Wir spielen am Samstag. Kommst du mit? = Really? We're playing on Saturday. Coming along?
+d: Tom: Klar, gern! = Sure, I'd love to!
+p: Was machst du beruflich? / Was machen Sie beruflich? = What do you do for work?
+p: Ich arbeite in einem Büro. / Ich arbeite im Büro. = I work in an office.
+p: Was machst du in deiner Freizeit? = What do you do in your free time?
+p: Ich spiele gern Fußball. = I like playing football. | Verb plus "gern" is how you like doing things.
+p: Ich mache dreimal pro Woche Sport. / Ich mache dreimal die Woche Sport. = I do sport three times a week.
+p: Das macht Spaß. = It's fun. | "It makes fun."
+p: Ich auch. = Me too.
+p: Kommst du mit? = Are you coming along?
+w job: Student = a student; Elektriker = an electrician; Koch = a chef; Lehrer = a teacher; Krankenpfleger = a nurse; Ingenieur = an engineer; Mechaniker = a mechanic; Kellner = a waiter
+w hobby: koche = cook; lese = read; schwimme = swim; fotografiere = take photos; tanze = dance; surfe = surf; wandere = hike
+w often: jeden Tag = every day; zweimal pro Woche = twice a week; am Wochenende = on weekends; morgens = in the morning; ab und zu = now and then
+f: Ich bin {job}. = I'm {job}.
+f: Ich {hobby} gern. = I like to {hobby}.
+f: Ich {hobby} {often}. = I {hobby} {often}.
+f: Ich {hobby} nicht so gern. / Ich {hobby} nicht gern. = I don't really like to {hobby}.
+h: No a before a job | "Ich bin Koch", not "ich bin ein Koch". Women add -in: "Lehrerin", "Studentin".
+h: Verbs that split | "Mitkommen" is to come along. In a sentence the front piece jumps to the end: "Kommst du mit?", "Ich stehe um sechs auf". Wait for the last word, it often changes the meaning.
+t: Miriam | At a barbecue by the river in Munich | Swap jobs and hobbies and find something in common
+< Und was machst du beruflich? = And what do you do for work?
+? Tell her
+> Ich bin {job} / Ich arbeite im Büro / Ich arbeite {*} / Ich studiere {*} / Ich bin {*}
++ Spannend! = Interesting!
+< Macht dir das Spaß? = Do you enjoy it?
+? Say yes or no
+> Ja, es macht Spaß / Ja, sehr / Meistens / Nicht so sehr / Nein, nicht wirklich / Ja, aber es ist viel Arbeit
+< Und was machst du in deiner Freizeit? = And what do you do in your free time?
+? Tell her something you're into
+> Ich {hobby} gern / Ich spiele gern Fußball / Ich mache Sport / Ich spiele {*} / Ich gehe {*} / Ich mag {*} / Ich mache {*}
++ Ich auch! = Me too!
+< Wie oft? = How often?
+? Say how often
+> {often} / Dreimal pro Woche / Jeden Tag
+< Am Samstag gehen wir an den See. Kommst du mit? = We're going to the lake on Saturday. Coming along?
+? Say yes, or that you can't
+> Klar, gern! / Ja, gern / Leider kann ich nicht / Ja, wann? / Gern / Ich kann leider nicht / Klar, ich komme mit
++ Super! = Great!
+m: Explain what you do and one thing you love to an imaginary German, in three sentences.
+
+#24 Dinner at a friend's | Turn up with something, offer to help and compliment the cook
+g: What did Tom bring? | A bottle of wine | A cake | Some flowers
+d: Lena: Hi! Komm rein, komm rein. Fühl dich wie zu Hause. = Hi! Come in, come in. Make yourself at home.
+d: Tom: Danke für die Einladung. Ich habe eine Flasche Wein mitgebracht. = Thanks for having me. I've brought a bottle of wine.
+d: Lena: Oh, das war doch nicht nötig! Danke! = Oh, you didn't have to! Thanks!
+d: Tom: Das riecht super. Kann ich dir helfen? = That smells great. Can I help you?
+d: Lena: Nein, setz dich. Das Essen ist gleich fertig. = No, sit down. Dinner's nearly ready.
+d: Tom: Das schmeckt richtig gut. Hast du das selbst gemacht? = This tastes really good. Did you make it yourself?
+d: Lena: Ja, das Rezept ist von meiner Oma. Willst du noch mehr? = Yes, it's my grandma's recipe. Do you want more?
+d: Tom: Ein bisschen, bitte. Prost! = A little, please. Cheers!
+p: Danke für die Einladung. / Danke für die Einladung! = Thanks for having me.
+p: Kann ich dir helfen? / Kann ich helfen? / Soll ich dir helfen? / Kann ich Ihnen helfen? = Can I help you?
+p: Das riecht super. / Das riecht gut. / Das riecht lecker. = That smells great.
+p: Das schmeckt richtig gut. / Das schmeckt sehr gut. / Sehr lecker! / Das ist lecker. = This tastes really good.
+p: Ein bisschen mehr, bitte. / Noch ein bisschen, bitte. = A bit more, please.
+p: Ich bin satt, danke. / Nein danke, ich bin satt. = I'm full, thanks.
+p: Prost! / Zum Wohl! = Cheers! | Look people in the eye when you clink, every single one. Before eating, it's "guten Appetit!".
+p: Ich muss los. / Ich muss jetzt los. / Ich muss gehen. = I have to go.
+w bring: eine Flasche Wein = a bottle of wine; einen Nachtisch = a dessert; Brot = some bread; Blumen = some flowers; Bier = some beer; Schokolade = some chocolate
+w table: das Salz = the salt; das Brot = the bread; das Wasser = the water; den Salat = the salad; einen Teller = a plate; ein Glas = a glass; eine Gabel = a fork; ein Messer = a knife
+w lend: helfen = help; den Tisch decken = set the table; abwaschen = do the dishes; hier sitzen = sit here; probieren = have a taste
+w offer: noch ein bisschen = a bit more; noch ein Glas = another glass; einen Kaffee = a coffee; noch mehr Brot = more bread; Nachtisch = dessert
+f: Ich habe {bring} mitgebracht. = I've brought {bring}.
+f: Kannst du mir {table} geben? / Kannst du mir bitte {table} geben? / Gibst du mir {table}? = Can you pass me {table}?
+f: Kann ich {lend}? = Can I {lend}?
+f: Willst du {offer}? / Möchtest du {offer}? = Do you want {offer}?
+h: On time means on time | If dinner is at seven, be there at seven. Five minutes late is fine, twenty needs a message. And shoes off at the door if everyone else's are.
+h: noch | One of the most useful words there is: "noch ein Bier", another beer, "noch mehr", even more, "noch nicht", not yet, "noch da", still there.
+t: Lena | In her flat in Berlin, with something good in the oven | Be the guest who gets invited back
+< Hi! Schön, dass du da bist! Komm rein. = Hi! Great that you're here! Come in.
+? Thank her for having you
+> Danke für die Einladung / Hallo, danke für die Einladung / Vielen Dank / Danke! / Hallo, das riecht super
++ Na klar! = Of course!
+< Und was ist das? = And what's that?
+? Say what you've brought
+> Ich habe {bring} mitgebracht / Das ist für dich / {bring} / Das ist {bring} / Für dich
++ Das war doch nicht nötig! Danke. = You didn't have to! Thanks.
+< Das Essen ist gleich fertig. = Dinner's nearly ready.
+? Offer to help
+> Kann ich dir helfen? / Kann ich helfen? / Kann ich {lend}? / Soll ich dir helfen? / Brauchst du Hilfe?
++ Nein, alles gut. Setz dich. = No, all good. Sit down.
+< Und, wie schmeckt es? = So, how does it taste?
+? Compliment the cook
+> Das schmeckt richtig gut / Sehr lecker / Sehr gut / Das schmeckt sehr gut / Das ist super lecker / Richtig gut
++ Danke! Das Rezept ist von meiner Oma. = Thanks! It's my grandma's recipe.
+< Möchtest du noch etwas? = Would you like some more?
+? Accept, or say you're full
+> Ja, gerne / Ja, bitte / Ein bisschen mehr, bitte / Ich bin satt, danke / Nein danke, ich bin satt / Noch ein bisschen, bitte / Nein, danke
++ Okay. Dann stoßen wir an! Prost! = OK. Then let's toast! Cheers!
+m: At your next meal, ask for one thing at the table in German: "kannst du mir das Salz geben?". Even if nobody understands.
+
+#26 Weather and a day out | Talk about the weather, pack for it and decide what to see
+g: Why does Tom need a jacket? | It's cold at the top | It's raining | It's night-time
+d: Nele: Guten Morgen! Guck mal, die Sonne scheint. = Good morning! Look, the sun's shining.
+d: Tom: Endlich! Gestern hat es den ganzen Tag geregnet. = Finally! It rained all day yesterday.
+d: Nele: Nimm deine Jacke mit. Oben ist es kalt. = Bring your jacket. It's cold at the top.
+d: Tom: Okay. Ist der See weit weg? = OK. Is the lake far away?
+d: Nele: Nein, eine Stunde zu Fuß. = No, an hour on foot.
+d: Tom: Was für eine Aussicht! Können wir kurz anhalten? = What a view! Can we stop for a moment?
+d: Nele: Klar. Von hier sieht man die ganze Stadt. = Sure. You can see the whole town from here.
+d: Tom: Das ist der schönste Ort in Deutschland. = This is the most beautiful place in Germany.
+p: Wie ist das Wetter? / Wie wird das Wetter? = What's the weather like?
+p: Mir ist kalt. = I'm cold. | "Es ist kalt" is the weather. "Mir ist kalt" is you.
+p: Es regnet. = It's raining.
+p: Ist es weit? / Ist das weit? = Is it far?
+p: Können wir kurz anhalten? / Können wir kurz Pause machen? = Can we stop for a moment?
+p: Was für eine Aussicht! / Was für ein Blick! = What a view!
+p: Kannst du ein Foto von mir machen? / Können Sie ein Foto von mir machen? / Kannst du ein Foto von uns machen? = Can you take a photo of me?
+p: Los geht's! / Gehen wir! = Let's go!
+w sky: ist es sonnig = it's sunny; ist es heiß = it's hot; ist es kalt = it's cold; ist es windig = it's windy; ist es bewölkt = it's cloudy; regnet es = it's raining
+w fore: regnen = rain; schneien = snow; sonnig sein = be sunny; kalt sein = be cold; schön sein = be nice
+w gear: die Sonnencreme = the sunscreen; das Wasser = the water; deine Jacke = your jacket; deine Mütze = your beanie; deine Wanderschuhe = your hiking boots; den Regenschirm = the umbrella
+w sight: den See = the lake; den Wasserfall = the waterfall; die Burg = the castle; den Wald = the forest; den Fluss = the river; die Berge = the mountains
+f: Heute {sky}. = Today {sky}.
+f: Morgen soll es {fore}. = It's meant to {fore} tomorrow.
+f: Vergiss {gear} nicht. = Don't forget {gear}.
+f: Wir können {sight} sehen. = We can see {sight}.
+f: Ich möchte {sight} sehen. = I'd like to see {sight}.
+h: The most | Add "-ste" to the describing word: "der schönste Ort", the most beautiful place, "der höchste Berg", the highest mountain. Best is "der beste", and "am besten" is best of all.
+h: Out and about | Going up is "nach oben", going down "nach unten", straight on "geradeaus". Going back is "zurück": "gehen wir zurück?".
+t: Nele | On a walking track in the Black Forest | Get ready, get going and enjoy the view
+< Was für ein Wetter heute, oder? = Some weather today, isn't it?
+? Say something about the weather
+> Ja, heute {sky} / Heute {sky} / Ja, super Wetter / Ja, es ist schön / Mir ist kalt / Ja, sehr schön / Es ist heiß
++ Ja, und morgen soll es regnen. = Yes, and it's meant to rain tomorrow.
+< Hast du alles? = Have you got everything?
+? Say what you've got, or that you're ready
+> Ja, los geht's / Ja, ich habe {gear} / Ich habe {gear} / Ja, alles / Nein, ich brauche {gear} / Ja, ich bin fertig
++ Sehr gut, dann los. = Great, off we go then.
+< Was willst du zuerst sehen? = What do you want to see first?
+? Pick something
+> {sight} / Ich möchte {sight} sehen / Ich will {sight} sehen / Wir können {sight} sehen / Mir egal
++ Gute Idee. Hier lang. = Good idea. This way.
+< Puh, ist das steil! Alles okay? = Phew, it's steep! Everything OK?
+? Say you're fine, or ask for a break
+> Ja, alles okay / Ja, alles gut / Können wir kurz anhalten? / Ich bin müde / Ja, und bei dir? / Ich habe Durst / Können wir kurz Pause machen?
++ Wir sind fast da. = We're nearly there.
+< Guck mal, von hier sieht man alles. = Look, you can see everything from here.
+? React, or ask for a photo
+> Was für eine Aussicht! / Wie schön! / Kannst du ein Foto von mir machen? / Wunderschön! / Das ist so schön / Wow, voll schön
++ Ja, das ist mein Lieblingsort. = Yes, it's my favourite place.
+m: Look out a window right now and say the weather in German, then what it's meant to do tomorrow.
+
+#13 Family and mates | Describe the people in your life
 g: What does Tom notice at the end? | Emre isn't very tidy | Emre can't cook | Emre looks like his sister
 d: Emre: Wer ist das auf dem Foto? = Who's that in the photo?
 d: Tom: Das ist meine Familie. Links ist mein Vater, rechts meine Mutter. = That's my family. On the left is my dad, on the right my mum.
@@ -617,7 +982,7 @@ p: Sie ist größer als ich. = She's taller than me.
 p: Er sieht aus wie du. / Er sieht dir ähnlich. = He looks like you.
 p: Sie fehlen mir. / Ich vermisse sie. = I miss them. | "They are missing to me."
 p: Wie alt bist du? / Wie alt sind Sie? = How old are you?
-w kin: mein Vater = my dad; meine Mutter = my mum; mein kleiner Bruder = my little brother; meine große Schwester = my big sister; mein Opa = my grandad; meine Cousine = my cousin; mein bester Freund = my best mate; meine Mitbewohnerin = my housemate
+w kin: mein Vater = my dad; meine Mutter = my mum; mein kleiner Bruder = my little brother; meine große Schwester = my big sister; mein Opa = my grandad; meine Cousine = my cousin; mein bester Freund = my best mate; meine Mitbewohnerin = my housemate; mein Sohn = my son; meine Tochter = my daughter; meine Freundin = my girlfriend
 w trait: lustig = funny; nett = nice; entspannt = easygoing; großzügig = generous; schlau = clever
 w flaw: stur = stubborn; laut = loud; schüchtern = shy; faul = lazy; chaotisch = messy
 w age: achtzehn = eighteen; einundzwanzig = twenty-one; fünfundzwanzig = twenty-five; dreißig = thirty; vierzig = forty
@@ -650,7 +1015,61 @@ t: Emre | In a messy share-house kitchen in Freiburg | Tell him about your peopl
 + Echt? Das sieht man dir nicht an! = Really? You don't look it!
 m: Open your camera roll and describe three people in German, one line each.
 
-# Buying clothes | Ask for your size, try something on and decide
+#18 A date | Say something nice, talk about what you want and ask to meet again
+g: What happens at the end? | They agree to meet again | They go for a bike ride | They have an argument
+d: Clara: Schön, dass du da bist! Gehen wir eine Runde um den See? = Good to see you! Shall we do a lap of the lake?
+d: Tom: Gern. Du siehst toll aus. = I'd love to. You look great.
+d: Clara: Danke, du auch. Und, gefällt dir Münster? = Thanks, you too. So, do you like Münster?
+d: Tom: Ja, aber ich habe Angst vor den Fahrrädern! = Yes, but I'm scared of the bikes!
+d: Clara: Zu Recht! Und was machst du gern? = You should be! And what do you like doing?
+d: Tom: Ich koche gern, aber nicht gut. = I like cooking, but I'm not good at it.
+d: Clara: Und ich lache gern. Das passt doch! = And I like laughing. That works, doesn't it!
+d: Tom: Es war sehr schön mit dir. Wollen wir uns wiedersehen? = I had a really nice time with you. Shall we see each other again?
+d: Clara: Ja, gern. Nächstes Mal kochst du! = Yes, I'd love to. Next time you're cooking!
+p: Du siehst toll aus. / Du siehst gut aus. / Du siehst super aus. = You look great.
+p: Erzähl mir von dir. / Erzähl mal von dir. / Erzähl mir was von dir. / Erzähl mir etwas von dir. = Tell me about yourself.
+p: Ich mag dich. = I like you. | Warm and safe. "Ich liebe dich" is I love you, so save that one.
+p: Möchtest du noch etwas trinken? / Möchtest du noch was trinken? / Willst du noch was trinken? / Willst du noch etwas trinken? = Would you like another drink?
+p: War nur ein Scherz! / Das war nur ein Scherz! / Nur Spaß! = Just joking!
+p: Es war sehr schön mit dir. / Es war schön mit dir. = I had a really nice time with you.
+p: Ich würde dich gern wiedersehen. / Ich möchte dich gern wiedersehen. / Ich möchte dich wiedersehen. = I'd like to see you again.
+p: Schreib mir, wenn du zu Hause bist. = Text me when you're home. | "Schreiben" is to write, and what people say for texting.
+w find: interessant = interesting; klug = smart; mutig = brave; sympathisch = lovely; echt lustig = really funny
+w seek: etwas Ernstes = something serious; nichts Bestimmtes = nothing in particular; neue Freunde = new friends; jemanden zum Lachen = someone to laugh with; jemanden zum Wandern = someone to go hiking with
+w dream: um die Welt reisen = travel the world; im Ausland leben = live overseas; einen Hund haben = have a dog; besser kochen lernen = learn to cook better; am Meer wohnen = live by the sea; eine Firma gründen = start a business
+w feel: nervös = nervous; müde = tired; hungrig = hungry; aufgeregt = excited
+f: Ich finde dich {find}. = I think you're {find}.
+f: Ich suche {seek}. = I'm looking for {seek}.
+f: Eines Tages möchte ich {dream}. / Ich möchte eines Tages {dream}. / Irgendwann möchte ich {dream}. = One day I'd like to {dream}.
+f: Würdest du gern {dream}? / Möchtest du gern {dream}? / Möchtest du {dream}? = Would you like to {dream}?
+f: Ich bin ein bisschen {feel}. / Ich bin etwas {feel}. = I'm a bit {feel}.
+h: ich würde gern | For things you'd like to do. The action goes last: "ich würde dich gern wiedersehen". For things you'd like to have, it's "ich hätte gern", the one you order with.
+h: dich or dir | "Dich" is the usual you: "ich mag dich, ich sehe dich". After "mit, von, bei, zu" it's always "dir": "mit dir, von dir". Same for "mich" and "mir".
+t: Clara | On a walk around the Aasee, the lake in Münster | Get to know her and see if she'd like to meet again
+< Hey! Tut mir leid, ich bin ein bisschen spät. = Hey! Sorry, I'm a bit late.
+? Tell her it's fine, and say something nice
+> Kein Problem, du siehst toll aus / Kein Problem / Nicht schlimm / Macht nichts / Du siehst toll aus / Schön, dass du da bist
++ Das ist lieb von dir! = That's sweet of you!
+< Also, erzähl mal ein bisschen von dir. = So, tell me a bit about yourself.
+? Tell her who you are
+> Ich bin {job} / Ich {hobby} gern / Ich komme aus Australien / Ich arbeite {*} / Ich mag {*} / Ich bin {*}
++ Interessant! = Interesting!
+< Und was suchst du im Moment? = And what are you looking for at the moment?
+? Be honest
+> Ich suche {seek} / {seek} / Das weiß ich noch nicht / Ich weiß es nicht
++ Ehrlich, das mag ich. = Honest, I like that.
+< Hast du einen großen Traum? = Do you have a big dream?
+? Tell her
+> Ich möchte {dream} / Eines Tages möchte ich {dream} / Ich würde gern {dream} / Ja, ich möchte {dream} / Ich möchte {*} / Ich würde gern {*}
++ Oh, das klingt schön. = Oh, that sounds lovely.
+< So, ich muss leider los. Es war schön mit dir. = Right, I have to go, unfortunately. I had a nice time with you.
+? Say you did too, and that you'd like to see her again
+> Ich würde dich gern wiedersehen / Es war sehr schön mit dir / Wollen wir uns wiedersehen? / Fand ich auch. Hast du {when} Zeit? / Ich möchte dich gern wiedersehen
++ Schreib mir! = Text me!
+m: Work out one good question that isn't about work, and say it in German until it sounds natural.
+
+== Holding your own
+#14 Buying clothes | Ask for your size, try something on and decide
 g: What's wrong with the first shirt? | It's too tight | It's too expensive | It's the wrong colour
 d: Verkäuferin: Hallo, kann ich Ihnen helfen? = Hello, can I help you?
 d: Tom: Ja, haben Sie dieses Hemd auch in Blau? = Yes, do you have this shirt in blue as well?
@@ -702,59 +1121,7 @@ t: Die Verkäuferin | In a clothes shop in Stuttgart | Find something that fits 
 + Alles klar. Schönen Tag noch! = All right. Have a nice day!
 m: Describe what you're wearing in German, with colours.
 
-# At the chemist | Say what hurts, how long it's been and understand what to take
-g: What does the chemist give Tom? | Cough syrup | Something for his knee | Nothing, he has to see a doctor
-d: Apothekerin: Guten Morgen. Was kann ich für Sie tun? = Good morning. What can I do for you?
-d: Tom: Mir geht es nicht gut. Ich habe Husten und Halsschmerzen. = I don't feel well. I have a cough and a sore throat.
-d: Apothekerin: Seit wann? = Since when?
-d: Tom: Seit gestern Abend. = Since last night.
-d: Apothekerin: Haben Sie auch Fieber? = Do you have a fever as well?
-d: Tom: Ich glaube nicht. Haben Sie etwas gegen den Husten? = I don't think so. Do you have something for the cough?
-d: Apothekerin: Nehmen Sie diesen Hustensaft, dreimal am Tag. = Take this cough syrup, three times a day.
-d: Tom: Danke. Schmeckt er gut? = Thanks. Does it taste good?
-d: Apothekerin: Nein, aber er hilft. Gute Besserung! = No, but it works. Get well soon!
-p: Mir geht es nicht gut. / Mir geht's nicht gut. / Ich fühle mich nicht gut. = I don't feel well.
-p: Haben Sie etwas gegen Husten? / Haben Sie was gegen Husten? = Do you have something for a cough? | In German you take things against a cough, not for it.
-p: Mein Knie tut weh. / Mir tut das Knie weh. = My knee hurts.
-p: Wie oft am Tag? / Wie oft pro Tag? = How many times a day?
-p: Brauche ich ein Rezept? / Brauche ich dafür ein Rezept? = Do I need a prescription? | "Rezept" is also a recipe.
-p: Ist es schlimm? / Ist das schlimm? = Is it serious?
-p: Rufen Sie einen Krankenwagen! / Ruf einen Krankenwagen! = Call an ambulance! | The number is 112, free from any phone.
-p: Gute Besserung! = Get well soon!
-w body: mein Knie = my knee; mein Rücken = my back; mein Fuß = my foot; meine Schulter = my shoulder; mein Arm = my arm; mein Bauch = my stomach
-w sick: Husten = a cough; Schnupfen = a runny nose; eine Erkältung = a cold; Sonnenbrand = sunburn; Durchfall = diarrhoea
-w since: seit gestern = since yesterday; seit heute Morgen = since this morning; seit zwei Tagen = for two days; seit einer Woche = for a week; seit Montag = since Monday
-w dose: einmal am Tag = once a day; dreimal am Tag = three times a day; vor dem Essen = before meals; nach dem Essen = after meals; vor dem Schlafen = before bed
-f: {body} tut weh. = {body} hurts.
-f: Ich habe {since} {sick}. / {since} habe ich {sick}. = I've had {sick} {since}.
-f: Haben Sie etwas gegen {sick}? / Haben Sie was gegen {sick}? = Do you have something for {sick}?
-f: {body} tut {since} weh. / {since} tut {body} weh. = {body} has been hurting {since}.
-f: Nehmen Sie das {dose}. = Take this {dose}.
-h: seit | For something still going on, German uses the present: "ich habe seit zwei Tagen Fieber". "Seit" does the work of both since and for.
-h: It hurts | Body part plus "tut weh": "mein Fuß tut weh". More than one: "meine Füße tun weh". Or put "Schmerzen" on the end of the part, like "Rückenschmerzen".
-t: Die Apothekerin | In a chemist's in the old town in Heidelberg | Explain what's wrong and get something for it
-< Guten Tag, wie kann ich Ihnen helfen? = Hello, how can I help you?
-< Guten Tag, was fehlt Ihnen denn? = Hello, what's the matter?
-? Say what hurts or what you have
-> Ich habe {sick} / {body} tut weh / Ich habe {pain} / Mir geht es nicht gut / Haben Sie etwas gegen {sick}? / Haben Sie etwas gegen {pain}?
-+ Oje, das klingt nicht gut. = Oh dear, that doesn't sound good.
-< Seit wann haben Sie das? = How long have you had it?
-? Say how long
-> {since} / Seit gestern Abend / Ich habe das {since} / Das weiß ich nicht / Seit drei Tagen
-< Nehmen Sie andere Medikamente? = Are you taking any other medicine?
-? Answer
-> Nein, keine / Nein / Nein, ich nehme nichts / Ja, ich nehme Tabletten / Ja
-+ Gut. Dann probieren Sie mal das hier. = Good. Then give this a try.
-< Haben Sie noch Fragen? = Do you have any more questions?
-? Ask how often to take it, or if it's serious
-> Wie oft am Tag? / Ist es schlimm? / Brauche ich ein Rezept? / Muss ich zum Arzt? / Wie oft muss ich das nehmen? / Nein, danke
-+ Nehmen Sie das zweimal am Tag. Wenn es nicht besser wird, gehen Sie zum Arzt. = Take this twice a day. If it doesn't get better, go to the doctor.
-< Das macht neun Euro. Gute Besserung! = That's nine euros. Get well soon!
-? Pay or thank her, and say goodbye
-> Hier, bitte. Auf Wiedersehen / Mit Karte, bitte / Kann ich mit Karte zahlen? / Vielen Dank, auf Wiedersehen / Danke, tschüss
-m: After your next workout, say what's sore: "mein Rücken tut weh", "meine Beine tun weh".
-
-# On the phone | Call to book, change a plan and leave a message
+#16 On the phone | Call to book, change a plan and leave a message
 g: Where will they sit? | Inside | Outside | They can't get a table
 d: Restaurant: Restaurant Seestern, guten Tag. = Restaurant Seestern, hello.
 d: Tom: Guten Tag, hier ist Tom Miller. Ich möchte einen Tisch reservieren. = Hello, this is Tom Miller. I'd like to book a table.
@@ -808,8 +1175,7 @@ t: Das Restaurant | On the phone to a noisy restaurant in Bremen | Book a table
 + Alles notiert. Auf Wiederhören! = Got it all. Goodbye!
 m: Spell your full name and your suburb in German, out loud, until it's smooth.
 
-== Holding your own
-# Telling a travel story | Say where you went, how you got there and what went wrong
+#17 Telling a travel story | Say where you went, how you got there and what went wrong
 g: What went wrong? | He got on the wrong train | He lost his passport | It rained all week
 d: Nele: Du warst in Prag? Wie war's? = You were in Prague? How was it?
 d: Tom: Wunderschön! Aber ich bin viel zu spät angekommen. = Beautiful! But I arrived much too late.
@@ -860,60 +1226,7 @@ t: Nele | On the slow train along the Rhine | Tell her about a trip you took
 + Vorsicht, ich komme wirklich! = Careful, I really will come!
 m: Tell the story of your best trip in five sentences: zuerst, dann, danach, zum Glück, am Ende.
 
-# A date | Say something nice, talk about what you want and ask to meet again
-g: What happens at the end? | They agree to meet again | They go for a bike ride | They have an argument
-d: Clara: Schön, dass du da bist! Gehen wir eine Runde um den See? = Good to see you! Shall we do a lap of the lake?
-d: Tom: Gern. Du siehst toll aus. = I'd love to. You look great.
-d: Clara: Danke, du auch. Und, gefällt dir Münster? = Thanks, you too. So, do you like Münster?
-d: Tom: Ja, aber ich habe Angst vor den Fahrrädern! = Yes, but I'm scared of the bikes!
-d: Clara: Zu Recht! Und was machst du gern? = You should be! And what do you like doing?
-d: Tom: Ich koche gern, aber nicht gut. = I like cooking, but I'm not good at it.
-d: Clara: Und ich lache gern. Das passt doch! = And I like laughing. That works, doesn't it!
-d: Tom: Es war sehr schön mit dir. Wollen wir uns wiedersehen? = I had a really nice time with you. Shall we see each other again?
-d: Clara: Ja, gern. Nächstes Mal kochst du! = Yes, I'd love to. Next time you're cooking!
-p: Du siehst toll aus. / Du siehst gut aus. / Du siehst super aus. = You look great.
-p: Erzähl mir von dir. / Erzähl mal von dir. / Erzähl mir was von dir. / Erzähl mir etwas von dir. = Tell me about yourself.
-p: Ich mag dich. = I like you. | Warm and safe. "Ich liebe dich" is I love you, so save that one.
-p: Möchtest du noch etwas trinken? / Möchtest du noch was trinken? / Willst du noch was trinken? / Willst du noch etwas trinken? = Would you like another drink?
-p: War nur ein Scherz! / Das war nur ein Scherz! / Nur Spaß! = Just joking!
-p: Es war sehr schön mit dir. / Es war schön mit dir. = I had a really nice time with you.
-p: Ich würde dich gern wiedersehen. / Ich möchte dich gern wiedersehen. / Ich möchte dich wiedersehen. = I'd like to see you again.
-p: Schreib mir, wenn du zu Hause bist. = Text me when you're home. | "Schreiben" is to write, and what people say for texting.
-w find: interessant = interesting; klug = smart; mutig = brave; sympathisch = lovely; echt lustig = really funny
-w seek: etwas Ernstes = something serious; nichts Bestimmtes = nothing in particular; neue Freunde = new friends; jemanden zum Lachen = someone to laugh with; jemanden zum Wandern = someone to go hiking with
-w dream: um die Welt reisen = travel the world; im Ausland leben = live overseas; einen Hund haben = have a dog; besser kochen lernen = learn to cook better; am Meer wohnen = live by the sea; eine Firma gründen = start a business
-w feel: nervös = nervous; müde = tired; hungrig = hungry; aufgeregt = excited
-f: Ich finde dich {find}. = I think you're {find}.
-f: Ich suche {seek}. = I'm looking for {seek}.
-f: Eines Tages möchte ich {dream}. / Ich möchte eines Tages {dream}. / Irgendwann möchte ich {dream}. = One day I'd like to {dream}.
-f: Würdest du gern {dream}? / Möchtest du gern {dream}? / Möchtest du {dream}? = Would you like to {dream}?
-f: Ich bin ein bisschen {feel}. / Ich bin etwas {feel}. = I'm a bit {feel}.
-h: ich würde gern | For things you'd like to do. The action goes last: "ich würde dich gern wiedersehen". For things you'd like to have, it's "ich hätte gern", the one you order with.
-h: dich or dir | "Dich" is the usual you: "ich mag dich, ich sehe dich". After "mit, von, bei, zu" it's always "dir": "mit dir, von dir". Same for "mich" and "mir".
-t: Clara | On a walk around the Aasee, the lake in Münster | Get to know her and see if she'd like to meet again
-< Hey! Tut mir leid, ich bin ein bisschen spät. = Hey! Sorry, I'm a bit late.
-? Tell her it's fine, and say something nice
-> Kein Problem, du siehst toll aus / Kein Problem / Nicht schlimm / Macht nichts / Du siehst toll aus / Schön, dass du da bist
-+ Das ist lieb von dir! = That's sweet of you!
-< Also, erzähl mal ein bisschen von dir. = So, tell me a bit about yourself.
-? Tell her who you are
-> Ich bin {job} / Ich {hobby} gern / Ich komme aus Australien / Ich arbeite {*} / Ich mag {*} / Ich bin {*}
-+ Interessant! = Interesting!
-< Und was suchst du im Moment? = And what are you looking for at the moment?
-? Be honest
-> Ich suche {seek} / {seek} / Das weiß ich noch nicht / Ich weiß es nicht
-+ Ehrlich, das mag ich. = Honest, I like that.
-< Hast du einen großen Traum? = Do you have a big dream?
-? Tell her
-> Ich möchte {dream} / Eines Tages möchte ich {dream} / Ich würde gern {dream} / Ja, ich möchte {dream} / Ich möchte {*} / Ich würde gern {*}
-+ Oh, das klingt schön. = Oh, that sounds lovely.
-< So, ich muss leider los. Es war schön mit dir. = Right, I have to go, unfortunately. I had a nice time with you.
-? Say you did too, and that you'd like to see her again
-> Ich würde dich gern wiedersehen / Es war sehr schön mit dir / Wollen wir uns wiedersehen? / Fand ich auch. Hast du {when} Zeit? / Ich möchte dich gern wiedersehen
-+ Schreib mir! = Text me!
-m: Work out one good question that isn't about work, and say it in German until it sounds natural.
-
-# What you think | Give an opinion, agree, disagree and say why
+#19 What you think | Give an opinion, agree, disagree and say why
 g: What are they disagreeing about? | Whether city or country life is better | What to plant in the garden | Who's doing the barbecue
 d: Uschi: Ich finde, auf dem Land lebt man besser. = I think life's better in the country.
 d: Tom: Das sehe ich anders. In der Stadt ist mehr los. = I see it differently. There's more going on in the city.
@@ -932,7 +1245,7 @@ p: Das ist mir egal. / Ist mir egal. / Mir egal. = I don't mind. | Said flatly i
 p: Meiner Meinung nach ist das eine gute Idee. = In my opinion, that's a good idea.
 p: Einerseits ja, andererseits nein. = On the one hand yes, on the other hand no. | The short version is "jein": ja and nein in one word.
 w topic: das Leben in der Stadt = city life; das Leben auf dem Land = country life; Homeoffice = working from home; Fernsehen = TV; deutsches Essen = German food; Fußball = football
-w view: wichtig = important; langweilig = boring; spannend = exciting; überbewertet = overrated; anstrengend = tiring
+w view: wichtig = important; langweilig = boring; spannend = exciting; überbewertet = overrated; anstrengend = tiring; einfach = easy; schwierig = difficult; gefährlich = dangerous
 w pro: es Spaß macht = it's fun; man mehr Zeit hat = you have more time; man Geld spart = you save money; es einfacher ist = it's simpler
 w con: es zu teuer ist = it's too expensive; es zu laut ist = it's too loud; es gefährlich ist = it's dangerous; man nie Zeit hat = you never have time
 f: Ich finde {topic} {view}. = I think {topic} is {view}.
@@ -962,7 +1275,7 @@ t: Uschi | In her allotment garden in Essen | Argue your side without falling ou
 + Warte, bis du meinen Kartoffelsalat probierst! = Wait till you try my potato salad!
 m: Pick a headline today and give your opinion on it in German, with one "weil".
 
-# What's next | Talk about plans, hopes and what you'd do if
+#20 What's next | Talk about plans, hopes and what you'd do if
 g: What's Tom's plan? | To save up and come back to live | To buy a boat | To study in Austria
 d: Lena: Und was machst du nach der Reise? = And what are you doing after the trip?
 d: Tom: Ich fliege nach Hause und spare Geld. = I'm flying home and saving money.

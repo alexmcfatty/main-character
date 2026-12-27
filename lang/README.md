@@ -13,7 +13,7 @@ Its own part of the app (`lang/index.html` → `lang.html` on the site), opened 
     s: sound title | how it works | example ; example      x: word / word  (a pair to tell apart)
     == Stage name
     # Title | what you can do afterwards
-    #27 Title | …   (a place with its own number. All or none. Progress is saved under the number, so places can be added or moved. Never change or reuse a number, and only add words and phrases to the end of a list. The pack is then `<code>2.json`; `packs/fr.json` stays for phones still on the older app)
+    #27 Title | …   (a place with its own number. All or none. Progress is saved under the number, so places can be added or moved. Never change or reuse a number, and only add words and phrases to the end of a list. The pack is then `<code>2.json`; the old `packs/<code>.json` stay for phones still on the older app)
     g: question about the dialogue | right | wrong | wrong
     d: Name: line = English
     p: phrase / other way to say it = English | note

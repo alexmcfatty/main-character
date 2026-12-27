@@ -20,9 +20,13 @@ x: glas / glass
 x: vila / villa
 x: ful / full
 s: The Swedish tune | Many two-part words go up twice, like two little hills. Copy the melody and you'll sound Swedish before you sound right. | flicka ; mamma ; kaffe ; trevligt
+s: Soft k and soft g | Before e, i, y, ä and ö, k is a soft "sh" and g is a "y". Before a, o, u and å they stay hard. | köpa ; kyrka ; göra ; gul
+x: köra / göra
+x: kaka / käka
+x: ko / kö
 
 == First contact
-# Meeting someone | Say hello, swap names and ask how someone is
+#1 Meeting someone | Say hello, swap names and ask how someone is
 g: What's going on? | Two people meet for the first time | Two people are late for a train | Someone is ordering coffee
 d: Elsa: Hej! Jag heter Elsa. Och du? = Hi! My name's Elsa. And you?
 d: Tom: Hej Elsa. Jag heter Tom. = Hi Elsa. My name's Tom.
@@ -68,7 +72,7 @@ t: Elsa | At a hostel kitchen in Stockholm | Get to know Elsa and find out how s
 > Vi ses! / Hej då! / Vi ses sen / Ha det bra!
 m: Introduce yourself out loud in the mirror, start to finish, without stopping.
 
-# Ordering a fika | Order coffee and something sweet, and pay
+#2 Ordering a fika | Order coffee and something sweet, and pay
 g: What does Tom order? | A coffee and a cinnamon bun | A beer and a burger | Just tea
 d: Barista: Hej! Vad får det lov att vara? = Hi! What would you like?
 d: Tom: Jag skulle vilja ha en kaffe, tack. = I'd like a coffee, please.
@@ -116,7 +120,7 @@ t: Baristan | At a café in Gothenburg | Order your fika, then pay
 + Tack så mycket! Ha en bra dag! = Thank you! Have a good day!
 m: Have a real fika this week: coffee, something sweet, no phone. Order it in Swedish in your head first.
 
-# When you don't understand | Slow someone down, ask what a word means and keep going in Swedish
+#3 When you don't understand | Slow someone down, ask what a word means and keep going in Swedish
 g: What does Tom ask for? | That she speaks more slowly | A bus ticket | The way home
 d: Dam: Ursäkta, vet du när affären stänger? = Excuse me, do you know when the shop closes?
 d: Tom: Förlåt, jag förstår inte. = Sorry, I don't understand.
@@ -162,7 +166,58 @@ t: Gunilla | At a bus stop in Uppsala | Keep the chat alive without switching to
 > Tack så mycket, hej då / Tack, ha det bra / Tack / Hej då / Tack, hej då
 m: Pick three things near you and ask out loud: "Hur säger man … på svenska?" Then look them up.
 
-# Small talk | Say where you're from, how long you're staying and what you think of the place
+#21 The basics | Ask for a toilet, say what you need and be polite about it
+g: What does Tom need first? | A toilet | A taxi | A doctor
+d: Tom: Hej, ursäkta. Finns det en toalett här? = Hi, excuse me. Is there a toilet here?
+d: Sara: Ja, på kaféet där borta, längst in till höger. = Yes, in the café over there, right at the back on the right.
+d: Tom: Tack. Är det öppet? = Thanks. Is it open?
+d: Sara: Ja, det är öppet hela dagen. = Yes, it's open all day.
+d: Tom: Vad bra. Jag är jättetörstig. = Great. I'm really thirsty.
+d: Sara: Här, jag har vatten. Behöver du något mer? = Here, I've got water. Do you need anything else?
+d: Tom: Nej, det är bra så. Tack så mycket! = No, that's all. Thank you very much!
+d: Sara: Varsågod. Ha en bra dag! = You're welcome. Have a good day!
+p: Var är toaletten? / Ursäkta, var är toaletten? / Var ligger toaletten? = Where's the toilet? | Friends just say "toan".
+p: Jag behöver hjälp. / Kan du hjälpa mig? = I need help. | In a real emergency, shout "Hjälp!". The number is 112.
+p: Jag är hungrig. = I'm hungry.
+p: Ja tack. / Ja, gärna. / Gärna. = Yes, please. | Swedish has no separate word for please. "Tack" does the job, in nearly every sentence.
+p: Nej tack. / Nej tack, det är bra. = No, thank you.
+p: Har ni öppet? / Är det öppet? = Are you open?
+p: Tack så mycket! / Tack så jättemycket! / Stort tack! = Thank you very much!
+p: Varsågod. / Ingen fara. / Det var så lite. = You're welcome. | "Varsågod" is also here you go, and help yourself.
+w sense: hungrig = hungry; törstig = thirsty; trött = tired; mätt = full; sjuk = sick; rädd = scared; redo = ready
+w must: hjälp = help; vatten = water; en läkare = a doctor; en laddare = a charger; sova = to sleep; en paus = a break; pengar = money
+w shop: en toalett = a toilet; en bankomat = a cash machine; ett bageri = a bakery; en mataffär = a supermarket; ett apotek = a chemist
+w state: öppet = open; stängt = closed; ledigt = free; upptaget = taken; gratis = free of charge
+f: Jag är {sense}. = I'm {sense}.
+f: Jag behöver {must}. = I need {must}.
+f: Finns det {shop} i närheten? / Finns det {shop} här i närheten? = Is there {shop} near here?
+f: Är det {state}? = Is it {state}?
+h: Hungry is easy | Unlike half of Europe, Swedes are hungry, the way you are: "jag är hungrig, jag är törstig". Hot and cold are different: "jag fryser" is I'm cold, "jag är varm" is I'm hot.
+h: Tack is everything | "Ja tack" is yes please, "nej tack" is no thanks, "en kaffe, tack" is a coffee, please. When in doubt, add "tack".
+t: Sara | On a warm morning in a small square in Stockholm | Sort out what you need and stay polite
+< Hej! Letar du efter något? = Hi! Are you looking for something?
+< Hej! Är allt okej? Behöver du något? = Hi! Is everything OK? Do you need something?
+? Say hello and ask where the toilet is
+> Hej, var är toaletten? / Var är toaletten? / Finns det en toalett här? / Ursäkta, finns det {shop} i närheten? / Jag letar efter toaletten
++ Precis där, till höger. = Right there, on the right.
+< Det är varmt, va? Är du törstig? = It's warm, isn't it? Are you thirsty?
+? Say yes, or say how you feel
+> Ja, jag är törstig / Ja, jättetörstig / Jag är {sense} / Ja, lite / Nej, det är bra, tack / Ja, väldigt
++ Här, jag har vatten. = Here, I've got water.
+< Bageriet har fortfarande öppet. Är du hungrig? = The bakery's still open. Are you hungry?
+? Answer her
+> Ja, jag är hungrig / Ja, jättehungrig / Nej tack / Ja, lite / Nej, jag är inte hungrig / Jag är hungrig
++ Bullarna är jättegoda. = The buns are delicious.
+< Behöver du något mer? = Do you need anything else?
+? Say what you need, or say you're fine
+> Jag behöver {must} / Nej, det är bra så / Nej tack / Nej, det är bra, tack / Finns det {shop} i närheten? / Nej, tack så mycket
++ Okej. = OK.
+< Men du, ha en bra dag! = Well, have a good day!
+? Thank her properly
+> Tack så mycket, hej då! / Tack så mycket! / Tack, detsamma / Tack, du med / Detsamma / Tack, hej då
+m: Every time you're hungry, thirsty or tired today, say it out loud: "jag är hungrig", "jag är törstig", "jag är trött".
+
+#4 Small talk | Say where you're from, how long you're staying and what you think of the place
 g: Where does Tom live? | By the sea in Australia | In the north of Sweden | In London
 d: Oskar: Var kommer du ifrån? = Where are you from?
 d: Tom: Jag kommer från Australien. = I'm from Australia.
@@ -210,7 +265,59 @@ t: Oskar | On a jetty by a lake | Have a proper chat with a local
 + Ja, jag har bott här hela livet. = Yes, I've lived here all my life.
 m: Tell the story of where you live in four sentences, out loud, as if a stranger asked.
 
-# Prices and paying | Ask what things cost, understand the answer and pay
+#22 Days and times | Say the day and the time, fix a booking and give your number
+g: When is the lesson? | Thursday at nine | Tuesday at ten | Saturday at midday
+d: Tom: Hej Oskar! Jag vill boka en lektion i kajak. = Hi Oskar! I want to book a kayak lesson.
+d: Oskar: Kul! Vilken dag? = Fun! What day?
+d: Tom: Vad är det för dag i dag? = What day is it today?
+d: Oskar: Det är tisdag. Är du ledig på torsdag? = It's Tuesday. Are you free on Thursday?
+d: Tom: Ja, torsdag är perfekt. Hur dags? = Yes, Thursday's perfect. What time?
+d: Oskar: Klockan nio. Det tar två timmar. = Nine o'clock. It takes two hours.
+d: Tom: Okej. Då säger vi torsdag klockan nio. = OK. Let's say Thursday at nine, then.
+d: Oskar: Precis. Vi ses på torsdag! = Exactly. See you Thursday!
+p: Vad är klockan? / Hur mycket är klockan? = What time is it?
+p: Vad är det för dag i dag? / Vilken dag är det? / Vilken dag är det i dag? = What day is it today?
+p: Hur dags? / Vilken tid? = What time? | What time something happens. "Vad är klockan?" is the time right now.
+p: När är det? = When is it?
+p: Jag är ledig i morgon. / I morgon är jag ledig. = I'm free tomorrow. | "I dag" is today, "i morgon" is tomorrow, "i går" is yesterday.
+p: Inte i dag. / Jag kan inte i dag. = Not today.
+p: Vad har du för nummer? / Vad är ditt nummer? / Vilket nummer har du? = What's your number?
+p: Vi ses i morgon! / Vi ses imorgon! = See you tomorrow! | "Vi ses" plus any day: "vi ses på torsdag". On its own it's just see you.
+w wday: på måndag = on Monday; på tisdag = on Tuesday; på onsdag = on Wednesday; på torsdag = on Thursday; på fredag = on Friday; på lördag = on Saturday; på söndag = on Sunday
+w clock: ett = one; tre = three; halv fem = half past four; sex = six; kvart över sju = quarter past seven; nio = nine; tolv = twelve
+w digit: elva = eleven; tretton = thirteen; fjorton = fourteen; sexton = sixteen; sjutton = seventeen; fyrtio = forty; sextio = sixty
+f: Jag är ledig {wday}. / {wday} är jag ledig. = I'm free {wday}.
+f: Klockan är {clock}. / Hon är {clock}. = It's {clock}.
+f: Är du ledig {wday} klockan {clock}? = Are you free {wday} at {clock}?
+f: Jag bor på nummer {digit}. = I live at number {digit}.
+f: Lektionen är {wday} klockan {clock}. = The lesson is {wday} at {clock}.
+h: The clock is the time | "Klockan är tre" is it's three. "Klockan tre" is at three. One tiny word is the whole difference.
+h: This Monday, last Monday | "På måndag" is this coming Monday. "I måndags" is last Monday. "På måndagar" is every Monday.
+t: Oskar | On a jetty by a lake, next to a rack of kayaks | Book your next lesson and leave your number
+< Tjena! Vill du ha en lektion till? = Hi! Do you want another lesson?
+? Say yes
+> Ja / Ja, gärna / Ja tack / Ja, det vill jag / Absolut / Ja, jag vill boka en lektion
++ Kul! = Great!
+< Vilken dag är du ledig? = What day are you free?
+< Vilken dag passar dig? = What day suits you?
+? Give him a day
+> Jag är ledig {wday} / {wday} / {wday} passar bra / I morgon / Jag är ledig i morgon / Går det {wday}?
++ Det går bra. = That works.
+< Och hur dags? På förmiddagen eller eftermiddagen? = And what time? In the morning or the afternoon?
+? Tell him what time suits
+> Klockan {clock} / På förmiddagen / På eftermiddagen / {clock} / Går det klockan {clock}? / På förmiddagen, klockan {clock}
++ Perfekt, jag skriver upp det. = Perfect, I'll write it down.
+< Vad har du för nummer? = What's your number?
+? Give the first few digits, or say you don't know it
+> Noll fyra / Noll sju / Mitt nummer är {*} / Det är {*} / Jag vet inte / Noll fyra, ett två
++ Toppen, tack. = Great, thanks.
+< Du, vad är klockan? = Hey, what time is it?
+? Tell him the time
+> Klockan är {clock} / {clock} / Jag vet inte / Jag tror att klockan är {clock} / Den är {clock}
++ Oj, jag är sen! Vi ses! = Oops, I'm late! See you!
+m: Next time you check your phone, say the day and the time in Swedish before you put it away.
+
+#5 Prices and paying | Ask what things cost, understand the answer and pay
 g: What does Tom buy? | A beanie | A jacket | A pair of boots
 d: Tom: Ursäkta, vad kostar den här jackan? = Excuse me, how much is this jacket?
 d: Expedit: Niohundra kronor. = Nine hundred kronor.
@@ -255,7 +362,8 @@ t: Expediten | In a second-hand shop in Malmö | Find out the price, react and p
 + Tack ska du ha, hej hej! = Thanks very much, bye!
 m: Read the next five prices you see out loud in Swedish.
 
-# Finding your way | Ask where something is and follow the answer
+== Day to day
+#6 Finding your way | Ask where something is and follow the answer
 g: What is Tom looking for? | The station | A lake | A pharmacy
 d: Tom: Ursäkta, var ligger stationen? = Excuse me, where's the station?
 d: Kvinna: Den ligger inte långt bort. Gå rakt fram. = It's not far away. Go straight ahead.
@@ -302,8 +410,7 @@ t: Lars | On a street corner in Stockholm | Find where you need to go and check 
 > Tack så mycket, hej då / Tack, detsamma / Tack för hjälpen / Tack så mycket
 m: On your next walk or drive, say each turn out loud: "till vänster", "till höger", "rakt fram".
 
-== Living it
-# Getting there and checking in | Buy a ticket, check in and ask what's included
+#7 Getting there and checking in | Buy a ticket, check in and ask what's included
 g: What does Tom ask at the hotel? | If breakfast is included | If he can pay later | If there's a sauna
 d: Tom: En biljett till Göteborg, tack. = A ticket to Gothenburg, please.
 d: Kassa: Enkel eller tur och retur? = One way or return?
@@ -351,7 +458,7 @@ t: Receptionisten | At the front desk of a small hotel in Gothenburg | Check in 
 + Trevlig resa! = Have a nice trip!
 m: Say the time out loud in Swedish every time you check your phone today.
 
-# Dinner out | Get a table, order a meal, say what you don't eat and say it was good
+#8 Dinner out | Get a table, order a meal, say what you don't eat and say it was good
 g: What does Tom order? | The salmon | The meatballs | Only a salad
 d: Servitris: Hej! Har ni bokat bord? = Hi! Have you booked a table?
 d: Tom: Nej. Ett bord för två, tack. = No. A table for two, please.
@@ -404,55 +511,59 @@ t: Servitrisen | In a restaurant in Malmö | Get a table, order and compliment t
 > Nej tack, kan jag få notan? / Nej tack, notan, tack / Ja tack / {snack}, tack / Kan jag få notan, tack? / Nej tack
 m: Tonight, name everything on your plate in Swedish, then say "tack för maten".
 
-# What you do and what you're into | Talk about your work, sport and time off
-g: What do they plan? | To go running on Saturday | To swim in winter | To watch hockey
-d: Sara: Vad jobbar du med? = What do you do for work?
-d: Tom: Jag är elektriker. Och du? = I'm an electrician. And you?
-d: Sara: Jag pluggar juridik. = I study law.
-d: Tom: Vad gör du på fritiden? = What do you do in your free time?
-d: Sara: Jag springer och åker skidor. = I run and ski.
-d: Tom: Jag gillar också att springa! = I like running too!
-d: Sara: Vi springer på lördag. Vill du hänga med? = We're running on Saturday. Want to come along?
-d: Tom: Ja, gärna! = Yes, I'd love to!
-p: Vad jobbar du med? / Vad jobbar du som? / Vad gör du till vardags? = What do you do for work?
-p: Jag jobbar på ett kontor. / Jag arbetar på ett kontor. = I work in an office.
-p: Vad gör du på fritiden? = What do you do in your free time?
-p: Jag gillar att springa. / Jag tycker om att springa. = I like running.
-p: Jag tränar tre gånger i veckan. = I train three times a week.
-p: Jag med. / Jag också. = Me too.
-p: Vill du hänga med? / Vill du följa med? = Want to come along?
-p: Gärna! / Ja, gärna! = I'd love to!
-w job: student = a student; elektriker = an electrician; kock = a chef; lärare = a teacher; sjuksköterska = a nurse; ingenjör = an engineer; mekaniker = a mechanic; snickare = a carpenter
-w hobby: springa = running; simma = swimming; laga mat = cooking; läsa = reading; fiska = fishing; träna = training; spela fotboll = playing football; åka skidor = skiing
-w often: varje dag = every day; två gånger i veckan = twice a week; på helgerna = on weekends; på morgnarna = in the mornings; på kvällarna = in the evenings
-f: Jag är {job}. = I'm {job}.
-f: Jag gillar att {hobby}. / Jag tycker om att {hobby}. = I like {hobby}.
-f: Jag gillar inte att {hobby}. / Jag tycker inte om att {hobby}. = I don't like {hobby}.
-f: Jag gillar att {hobby} {often}. / Jag tycker om att {hobby} {often}. = I like {hobby} {often}.
-h: No a before a job | "Jag är kock", not "jag är en kock". Same word for men and women.
-h: att plus a verb | "Att" is the to in to run: "jag gillar att springa". Drop it after want, can, must and will: "jag vill springa, jag kan simma".
-t: Sara | At a cabin party in the archipelago | Swap jobs and hobbies and find something in common
-< Vad jobbar du med? = What do you do for work?
-? Tell her
-> Jag är {job} / Jag jobbar på ett kontor / Jag jobbar {*} / Jag pluggar {*} / Jag är {*}
-+ Vad spännande! = How interesting!
-< Trivs du med det? = Do you enjoy it?
-? Say yes or no
-> Ja, jag gillar det / Ja, jag trivs / Ja, jättebra / Ja, det är kul / Nej, inte så mycket / Sådär / Ja, men det är mycket jobb
-< Vad gör du på fritiden? = What do you do in your free time?
-? Tell her something you're into
-> Jag gillar att {hobby} / Jag tränar / Jag spelar fotboll / Jag gillar att {*} / Jag spelar {*} / Jag springer
-+ Jag med! = Me too!
-< Hur ofta? = How often?
-? Say how often
-> {often} / Tre gånger i veckan / Varje dag
-< På lördag ska vi bada bastu. Vill du hänga med? = On Saturday we're having a sauna. Want to come along?
-? Say yes, or that you can't
-> Ja, gärna! / Gärna / Tyvärr, jag kan inte / Ja, vilken tid? / Absolut / Ja, det vill jag
-+ Härligt! = Lovely!
-m: Explain what you do and one thing you love to an imaginary Swede, in three sentences.
+#25 How people really talk | Catch the everyday words that textbooks leave out
+g: How is Tom feeling? | Wrecked | Angry | Bored
+d: Samir: Tjena! Läget? = Hey! How's it going?
+d: Tom: Jo, det är lugnt. Helt slut, bara. Själv? = Yeah, all good. Just wrecked. You?
+d: Samir: Fullt upp på jobbet, som vanligt. = Flat out at work, as usual.
+d: Tom: Jaha, okej. Hur var helgen, då? = Oh, right. So how was the weekend?
+d: Samir: Jag var på en konsert. Grymt bra! = I was at a gig. Awesome!
+d: Tom: Nämen, vad kul! = Oh wow, how fun!
+d: Samir: Ja, verkligen. Ska vi ta en öl till, eller? = Yeah, really. Shall we have another beer, or what?
+d: Tom: Ja, varför inte. = Yeah, why not.
+p: Läget? / Hur är läget? / Tjena, läget? = How's it going? | "Tjena" is hey. The easy answer is "det är lugnt", all good.
+p: Vad kul! / Vad roligt! / Grymt! = How fun!
+p: Är det sant? / Allvarligt? / Skojar du? = Seriously?
+p: Varför inte. / Ja, varför inte. = Why not.
+p: Det är lugnt. / Ingen fara. / Det är ingen fara. = No worries.
+p: Det spelar ingen roll. / Spelar ingen roll. = I don't mind.
+p: Ingen aning. / Jag har ingen aning. = No idea.
+p: Jaha, okej. / Jaha. = Oh, right. | In the north, yes can be just a sharp breath in. You haven't scared anyone. They agree with you.
+w vibe: helt slut = completely wrecked; stressad = stressed; på bra humör = in a good mood; pank = broke; bakis = hungover; på väg = on my way
+w how: jobbet = work; helgen = the weekend; resan = the trip; filmen = the film; konserten = the gig
+w react: kul = fun; synd = a shame; tråkigt = sad; konstigt = weird; äckligt = gross; skönt = nice
+w keen: på pizza = pizza; på en öl = a beer; på bio = the cinema; på en fika = a coffee and a cake; på att bada = a swim
+f: Jag är {vibe}. = I'm {vibe}.
+f: Hur var {how}? = How was {how}?
+f: Det var {react}. = That's {react}.
+f: Är du sugen {keen}? = Do you feel like {keen}?
+h: The little words | "Ju" means as you know, "väl" means I suppose, "då" at the end means then, and ", eller?" turns anything into a question: "ska vi gå, eller?".
+h: Written one way, said another | "Jag" is said "ja", "och" is "å", "det" is "de", "är" is "e", and "de" and "dem" are both "dom". So "jag och du" sounds like "ja å du".
+t: Samir | On a terrace in Örebro with a couple of his mates | Keep up with how friends really talk
+< Tjena! Läget? = Hey! How's it going?
+? Say hi and how you are
+> Tjena! / Det är lugnt / Jag är {vibe} / Bra, själv? / Det är bra, själv då? / Jo, det är lugnt / Helt okej
++ Jaha, okej. = Oh, right.
+< I går träffade jag en känd sångare. = Yesterday I met a famous singer.
+< Jag har tappat bort mobilen igen. = I've lost my phone again.
+? React to that
+> Är det sant? / Vad {react}! / Allvarligt? / Skojar du? / Nämen! / Oj! / Oj, vad {react}!
++ Ja, jag lovar! = Yes, I promise!
+< Gillar du den här låten? = Do you like this song?
+? Say what you think
+> Ja, jättebra / Ja, mycket / Ja, den är bra / Nej, inte så mycket / Sådär / Ja, det gör jag / Ingen aning
++ Bandet är härifrån. = The band's from here.
+< Ska vi gå in till stan eller stanna här? = Shall we go into town or stay here?
+? Pick one, or say you don't mind
+> Det spelar ingen roll / Vi stannar här / Vi går in till stan / Till stan / Här / Stanna här / Spelar ingen roll
++ Okej, då är det bestämt. = OK, that's settled then.
+< En öl till, eller? = Another beer, or what?
+? Say go on then, or get out of it
+> Ja, varför inte / Varför inte / Ja, gärna / Ja tack / Nej tack / Nej, jag är {vibe} / Okej
++ Så ska det låta! = That's what I like to hear!
+m: Next time someone tells you something today, answer "jaha, okej" under your breath.
 
-# Making plans | Invite someone, agree a time and place, and get out of it politely
+#10 Making plans | Invite someone, agree a time and place, and get out of it politely
 g: What are they doing? | Having a beer on Friday | Going to a museum | Moving house
 d: Tom: Vad gör du på fredag kväll? = What are you doing on Friday night?
 d: Elsa: Inget särskilt, hur så? = Nothing special, how come?
@@ -503,7 +614,59 @@ t: Elsa | By text, then on the phone | Ask her to do something and lock in a tim
 > Vi ses {when} / Vi ses / Ja, vi ses / Hej då, vi ses / Ses då
 m: Say your plans for the weekend out loud with "jag ska", at least three of them.
 
-# Your weekend | Tell someone what you did
+#23 Your day | Say what you do from morning to night and ask about theirs
+g: What does Amir do before uni? | He goes running | He sleeps in | He walks the dog
+d: Tom: När går du upp? = When do you get up?
+d: Amir: Jag går upp klockan sex, nästan varje dag. = I get up at six, almost every day.
+d: Tom: Klockan sex? Varför då? = At six? Why's that?
+d: Amir: För att jag springer före föreläsningen. Och du? = Because I run before the lecture. And you?
+d: Tom: Jag går upp klockan åtta och äter en snabb frukost. = I get up at eight and have a quick breakfast.
+d: Amir: Vad gör du efter jobbet, då? = So what do you do after work?
+d: Tom: Jag går till gymmet och sen lagar jag middag. = I go to the gym and then I make dinner.
+d: Amir: Jag ligger redan i sängen klockan tio. = I'm already in bed by ten.
+p: När går du upp? / Hur dags går du upp? = When do you get up?
+p: Jag går upp tidigt. = I get up early.
+p: Vad brukar du göra? = What do you usually do? | "Brukar" is usually, turned into a verb: "jag brukar springa", I usually run.
+p: Jag äter aldrig frukost. = I never have breakfast.
+p: Inte än. / Inte ännu. = Not yet.
+p: Jag har redan ätit. = I've already eaten.
+p: Jag går och lägger mig. / Jag ska gå och lägga mig. = I'm going to bed.
+p: Sov gott! / God natt! = Sleep well!
+w rout: går upp = get up; duschar = have a shower; äter frukost = have breakfast; går till jobbet = go to work; äter lunch = have lunch; äter middag = have dinner; lägger mig = go to bed
+w hour: klockan sju = at seven; halv nio = at half past eight; klockan två = at two; klockan tio = at ten; tidigt = early; sent = late
+w after: tränar jag = I train; lagar jag mat = I cook; går jag ut med hunden = I walk the dog; vilar jag en stund = I rest for a while; handlar jag = I do the food shopping; ringer jag mina föräldrar = I call my parents
+w habit: springa = run; laga mat = cook; träna = train; sova länge = sleep in; titta på en serie = watch a series
+f: Jag {rout} {hour}. = I {rout} {hour}.
+f: På måndagar {after}. = On Mondays {after}.
+f: Efter jobbet {after}. = After work {after}.
+f: Jag brukar {habit}. = I usually {habit}.
+f: Brukar du {habit}? = Do you usually {habit}?
+h: Start with something else | Put the time first and the verb still comes second, so "jag" hops behind it: "efter jobbet tränar jag", "klockan tio sover jag".
+h: Always, sometimes, never | "Alltid, ofta, ibland, sällan, aldrig." They sit right after the verb: "jag äter alltid frukost", "jag lagar aldrig mat".
+t: Amir | Over breakfast in a student kitchen in Lund | Swap your daily routines
+< God morgon! Har du sovit gott? = Good morning! Did you sleep well?
+? Tell him how you slept
+> Ja, jättegott / Ja, tack / Jättebra, och du? / Nej, inte så bra / Sådär / Ja, jag har sovit gott
++ Bra! Det finns kaffe. = Good! There's coffee.
+< När brukar du gå upp? = When do you usually get up?
+? Tell him
+> {hour} / Jag går upp {hour} / Jag brukar gå upp {hour} / Väldigt tidigt / Väldigt sent
++ Ungefär som jag, då. = About the same as me, then.
+< Och vad gör du efter jobbet? = And what do you do after work?
+? Say what you do
+> Efter jobbet {after} / Jag brukar {habit} / Ibland {after} / Jag går till gymmet / Inget särskilt / Då {after}
++ Vad skönt. = Sounds nice.
+< När äter man middag i Australien? = When do people have dinner in Australia?
+? Tell him
+> {hour} / Man äter {hour} / Väldigt tidigt / Klockan sex / Jag äter {hour} / Ungefär klockan sju
++ Precis som här! = Just like here!
+< Jag ska ut och springa. Vill du följa med? = I'm going for a run. Do you want to come?
+? Say yes, or say not today
+> Ja, gärna / Absolut! / Ja, jag följer med / Inte i dag, tack / Nej, jag är trött / Okej, nu kör vi
++ Okej, vi ses sen! = OK, see you later!
+m: Tonight in bed, go through your whole day in Swedish: "jag går upp, jag äter frukost, jag går till jobbet…".
+
+#11 Your weekend | Tell someone what you did
 g: How was his weekend? | Good, he went out to an island | Bad, he was sick | Boring, he studied
 d: Oskar: Hur var helgen? = How was the weekend?
 d: Tom: Jättebra! I lördags åkte jag ut till en ö. = Really good! On Saturday I went out to an island.
@@ -549,7 +712,7 @@ t: Oskar | Monday morning at the gym | Tell him about your weekend and ask about
 + Jag tappade mobilen i sjön! = I dropped my phone in the lake!
 m: Before bed tonight, say five things you did today in Swedish.
 
-# When things go wrong | Say you're sick, you've lost something or something's broken
+#12 When things go wrong | Say you're sick, you've lost something or something's broken
 g: What's happened? | His backpack was stolen | He fell off a bike | He missed the ferry
 d: Tom: Ursäkta, jag behöver hjälp. Någon har stulit min ryggsäck. = Excuse me, I need help. Someone's stolen my backpack.
 d: Polis: Var hände det? = Where did it happen?
@@ -568,7 +731,7 @@ p: Det fungerar inte. / Det funkar inte. / Den funkar inte. = It doesn't work.
 p: Notan stämmer inte. / Det är fel på notan. = The bill isn't right.
 p: Det gör inget. / Ingen fara. / Det är lugnt. = It doesn't matter.
 w lost: mitt pass = my passport; min plånbok = my wallet; min mobil = my phone; mina nycklar = my keys; min ryggsäck = my backpack; min väska = my bag; mitt kort = my card
-w body: huvudet = head; magen = stomach; ryggen = back; halsen = throat; knät = knee; foten = foot
+w body: huvudet = head; magen = stomach; ryggen = back; halsen = throat; knät = knee; foten = foot; armen = arm; benet = leg; handen = hand
 w where: på tåget = on the train; på bussen = on the bus; på stranden = at the beach; i en taxi = in a taxi; på gatan = in the street
 w broke: duschen = the shower; lampan = the lamp; nyckeln = the key; tv:n = the TV; hissen = the lift
 f: Jag har tappat bort {lost} {where}. / Jag har tappat {lost} {where}. / Jag har förlorat {lost} {where}. = I've lost {lost} {where}.
@@ -597,112 +760,7 @@ t: Polisen | At a police station in Stockholm | Report what you lost and describ
 + Det är din turdag i dag. = It's your lucky day.
 m: Pat your pockets and name what's in them in Swedish.
 
-== Making friends
-# Family and mates | Describe your family and friends and ask about theirs
-g: What's happening? | Tom is meeting Elsa's grandma | Tom is calling his mum | Elsa is moving house
-d: Elsa: Det här är min mormor, Birgit. = This is my grandma, Birgit.
-d: Tom: Hej Birgit! Kul att träffas. = Hi Birgit! Nice to meet you.
-d: Birgit: Välkommen! Har du syskon, Tom? = Welcome! Do you have brothers and sisters, Tom?
-d: Tom: Ja, en storebror och en lillasyster. = Yes, an older brother and a little sister.
-d: Birgit: Är ni lika varandra? = Are you alike?
-d: Tom: Nej, min bror är blyg, men min syster pratar hela tiden. = No, my brother is shy, but my sister talks all the time.
-d: Birgit: Precis som Elsa! = Just like Elsa!
-d: Elsa: Mormor, jag hör dig! = Grandma, I can hear you!
-p: Har du syskon? / Har du några syskon? = Do you have brothers and sisters?
-p: Jag har en bror och en syster. = I have a brother and a sister.
-p: Vi är tre syskon. = There are three of us kids. | You count yourself too, so this means you have two.
-p: Hon är äldre än jag. / Hon är äldre än mig. = She's older than me.
-p: Hur träffades ni? / Hur lärde ni känna varandra? = How did you two meet?
-p: Vi har känt varandra länge. = We've known each other for a long time.
-p: Vi står varandra nära. / Vi står väldigt nära varandra. = We're close.
-p: Jag saknar min familj. / Jag saknar familjen. = I miss my family.
-w kin: min mamma = my mum; min pappa = my dad; min mormor = my grandma; min bästa kompis = my best mate; min kusin = my cousin; min sambo = my partner
-w trait: rolig = funny; snäll = kind; blyg = shy; envis = stubborn; lugn = calm; smart = smart; lite galen = a bit crazy
-w sib: en storebror = an older brother; en lillasyster = a little sister; två bröder = two brothers; en tvillingsyster = a twin sister; inga syskon = no brothers or sisters
-w since: sen vi var små = since we were little; sen skoltiden = since our school days; i tio år = for ten years; sen i somras = since last summer
-f: {kin} är {trait}. = {kin} is {trait}.
-f: Jag har {sib}. = I have {sib}.
-f: Jag saknar {kin}. = I miss {kin}.
-f: Vi har känt varandra {since}. = We've known each other {since}.
-h: Whose mum? | Swedish tells you the side of the family. "Mormor" is mum's mum, "farmor" is dad's mum, "morfar" is mum's dad, "farfar" is dad's dad.
-h: One is snäll, two are snälla | Describing words take -a for more than one: "hon är snäll", "de är snälla". And "sambo" is a partner you live with but haven't married.
-t: Birgit | At her red cottage by a lake in Dalarna | Tell Elsa's grandma about your people
-< Välkommen! Sätt dig. Har du syskon? = Welcome! Sit down. Do you have brothers and sisters?
-? Tell her
-> Jag har {sib} / Ja, jag har en bror och en syster / Ja, en bror / Ja, en syster / Nej, jag har inga syskon / Vi är tre syskon / Nej
-+ Jag har sju! = I have seven!
-< Oj oj oj. Berätta om din familj. Hur är de? = Oh my. Tell me about your family. What are they like?
-? Describe one person
-> {kin} är {trait} / Min bror är {trait} / Min syster är {trait} / De är {*}
-+ Det låter som min familj! = That sounds like my family!
-< Och hur träffade du Elsa? = And how did you meet Elsa?
-? Say where, or how long you've known her
-> Vi träffades i Stockholm / Vi träffades på {*} / I Stockholm / På ett vandrarhem / Vi har känt varandra {since}
-< Saknar du familjen? = Do you miss your family?
-? Answer honestly
-> Ja, mycket / Ja, jag saknar {kin} / Ibland / Ja, jag saknar dem / Nej, inte så mycket / Ja, men jag gillar Sverige
-+ Du får låna oss så länge. = You can borrow us in the meantime.
-< Vem är roligast, du eller Elsa? = Who's funnier, you or Elsa?
-? Careful. Pick someone
-> Jag, såklart / Elsa / Elsa är roligast / Jag är roligast / Du är roligast / Jag
-+ Ha! Ta en bulle till. = Ha! Have another bun.
-m: Look at a photo of your family or mates and say one thing about each person in Swedish.
-
-# Buying clothes | Ask for your size, try something on and decide
-g: What does Tom need? | A warm jacket | Swimming gear | A suit for a wedding
-d: Maja: Hej! Säg till om du behöver hjälp. = Hi! Give me a shout if you need help.
-d: Tom: Ja, jag letar efter en varm jacka. = Yes, I'm looking for a warm jacket.
-d: Maja: Vilken storlek har du? = What size are you?
-d: Tom: Medium, tror jag. Kan jag prova den här? = Medium, I think. Can I try this one on?
-d: Maja: Absolut. Provrummet är där borta. = Of course. The fitting room is over there.
-d: Tom: Den är lite för stor. = It's a bit too big.
-d: Maja: Här är en mindre. Den sitter perfekt! = Here's a smaller one. It fits perfectly!
-d: Tom: Är den tillräckligt varm? = Is it warm enough?
-d: Maja: Ja, men köp vantar också. Det är minus tjugo ute! = Yes, but buy mittens too. It's minus twenty outside!
-p: Kan jag prova den här? / Får jag prova den här? / Kan jag få prova den här? = Can I try this on?
-p: Var är provrummet? / Var ligger provrummet? / Var finns provrummen? = Where's the fitting room?
-p: Jag har storlek medium. / Jag har medium. = I'm a size medium. | You "have" a size in Swedish.
-p: Den passar inte. / Den sitter inte bra. = It doesn't fit.
-p: Den är lite för stor. = It's a bit too big.
-p: Har ni den i blått? / Finns den i blått? = Do you have it in blue?
-p: Jag ska tänka på det. / Jag måste tänka på det. / Jag ska fundera på det. = I'll think about it.
-p: Kan jag byta den om den inte passar? = Can I exchange it if it doesn't fit?
-w wear: en jacka = a jacket; en tröja = a jumper; en skjorta = a shirt; en klänning = a dress; en mössa = a beanie; ett par skor = a pair of shoes; ett par byxor = a pair of trousers
-w colour: blått = blue; svart = black; grönt = green; vitt = white; rött = red; grått = grey
-w fit: för stor = too big; för liten = too small; för lång = too long; för kort = too short; lagom = just right; jättesnygg = really stylish
-f: Jag letar efter {wear}. = I'm looking for {wear}.
-f: Kan jag få prova {wear} i {colour}? / Kan jag prova {wear} i {colour}? / Får jag prova {wear} i {colour}? = Can I try on {wear} in {colour}?
-f: Har ni den i {colour}? / Finns den i {colour}? = Do you have it in {colour}?
-f: Den är {fit}. = It's {fit}.
-f: Tycker du att den är {fit}? / Tycker du den är {fit}? = Do you think it's {fit}?
-h: Colours match too | "En röd tröja, ett rött hus, röda skor." After "i" it's always the ett form: "har ni den i rött?".
-h: lagom | Not too much, not too little, just right. Coffee, volume, jackets, even the weather can be "lagom". It never changes form.
-t: Maja | In an outdoor shop in Kiruna | Get dressed for minus twenty
-< Hej! Säg till om du behöver hjälp. = Hi! Give me a shout if you need help.
-? Say what you're looking for
-> Jag letar efter {wear} / Hej, jag letar efter {wear} / Jag behöver {wear} / Kan jag få prova {wear}? / Jag letar efter {wear} i {colour}
-+ Då ska vi se. = Let's see, then.
-< Vilken storlek har du? = What size are you?
-? Tell her
-> Jag har storlek medium / Medium / Jag har medium / Small / Large / Jag har storlek {*} / Jag vet inte
-< Och vilken färg? = And what colour?
-? Pick one
-> {colour} / I {colour} / Gärna {colour} / Har ni den i {colour}? / Blå / Röd / Grön / Vit / Grå / Det spelar ingen roll
-+ Här! Prova den här. = Here! Try this one on.
-< Hur känns det? = How does it feel?
-? Say how it fits
-> Den är {fit} / {fit} / Den passar inte / Den sitter perfekt / Perfekt / Det känns bra / Har ni en större storlek?
-< Vad säger du? = What do you say?
-? Buy it, or buy some time
-> Jag tar den / Ja, jag tar den / Jag ska tänka på det / Vad kostar den? / Nej tack / Kan jag byta den om den inte passar?
-+ Inga problem. = No problem.
-< Har du vantar? Det är minus tjugo ute! = Do you have mittens? It's minus twenty outside!
-? Answer her
-> Ja, jag har vantar / Nej, jag behöver vantar / Nej, vad kostar de? / Ja / Nej / Nej, jag är från Australien
-+ Lycka till där ute! = Good luck out there!
-m: Tomorrow morning, name what you put on and its colour in Swedish as you get dressed.
-
-# At the chemist | Say what's wrong, how long it's been and understand what to take
+#15 At the chemist | Say what's wrong, how long it's been and understand what to take
 g: What's wrong with Tom? | A sore throat and a cough | A broken arm | Too much sun
 d: Farid: Hej! Vad kan jag hjälpa dig med? = Hi! What can I help you with?
 d: Tom: Jag har ont i halsen, och jag hostar. = I have a sore throat, and I'm coughing.
@@ -757,115 +815,209 @@ t: Farid | At a chemist inside the old town wall in Visby | Explain what's wrong
 > Tack för hjälpen / Tack så mycket, hej då / Tack, hej då / Tack / Okej, tack
 m: Point to your head, throat, back, stomach and foot and say each one hurts: "jag har ont i …".
 
-# On the phone | Call to book, deal with a bad line and change a time
-g: When is Tom going? | On Thursday | On Friday | Tonight
-d: Samir: Salong Samir, hej! = Samir's salon, hello!
-d: Tom: Hej, jag heter Tom. Jag ringer för att boka en tid. = Hi, my name's Tom. I'm calling to book an appointment.
-d: Samir: Visst. När passar det? = Sure. When suits you?
-d: Tom: På fredag, om det går. = On Friday, if possible.
-d: Samir: Då är det fullt. Kan du på torsdag? = It's full then. Can you do Thursday?
-d: Tom: Ja, det går bra. Vilken tid? = Yes, that's fine. What time?
-d: Samir: Klockan halv tre. = At half past two.
-d: Tom: Förlåt, du bryts. Halv tre? = Sorry, you're breaking up. Half past two?
-d: Samir: Ja, halv tre. Vi ses på torsdag! = Yes, half past two. See you on Thursday!
-p: Jag ringer för att boka en tid. / Jag skulle vilja boka en tid. = I'm calling to book an appointment. | "En tid" is a time slot: barber, doctor, dentist, anything.
-p: Kan jag få prata med Elsa? / Kan jag prata med Elsa? / Är Elsa där? = Can I speak to Elsa? | Swedes often answer the phone with just their name.
-p: Kan du ringa tillbaka? / Kan du ringa upp mig? / Kan du ringa mig sen? = Can you call me back?
-p: Jag hör dig dåligt. / Jag hör dig inte så bra. / Jag hör dig inte. = I can't hear you well.
-p: Du bryts. / Du försvinner. = You're breaking up.
-p: Ett ögonblick. / Vänta lite. / Ett ögonblick, tack. = One moment.
-p: Jag måste avboka min tid. / Jag behöver avboka min tid. = I have to cancel my appointment.
-p: Jag skickar ett sms. / Jag smsar dig. = I'll send you a text.
-w call: boka en tid = book an appointment; boka ett bord = book a table; avboka min tid = cancel my appointment; ändra min bokning = change my booking; fråga om priset = ask about the price; prata med chefen = speak to the boss
-w day: på måndag = on Monday; på tisdag = on Tuesday; på onsdag = on Wednesday; på torsdag = on Thursday; i eftermiddag = this afternoon; i övermorgon = the day after tomorrow
-w busy: i ett möte = in a meeting; på lunch = at lunch; på jobbet = at work; upptagen = busy; på väg hem = on the way home; sjuk i dag = sick today
-f: Jag ringer för att {call}. = I'm calling to {call}.
-f: Jag skulle vilja {call}. / Hej, jag skulle vilja {call}. = I'd like to {call}.
-f: Är du ledig {day}? = Are you free {day}?
-f: Jag kan inte {day}, men nästa vecka går bra. / Jag kan tyvärr inte {day}, men nästa vecka går bra. = I can't {day}, but next week is fine.
-f: Jag är {busy}. Kan jag ringa sen? / Jag är {busy}, kan jag ringa sen? = I'm {busy}. Can I call later?
-h: Why you're calling: för att | "För att" plus a basic verb is in order to: "jag ringer för att boka", "jag är här för att surfa".
-h: Three words for time | "Tid" is time or a slot: "vilken tid?". "Gång" is how many times: "tre gånger". "Timme" is an hour: "en timme".
-t: Samir | On the phone to a barber in Örebro | Book a haircut on a bad line
-< Salong Samir, hej! = Samir's salon, hello!
-? Say why you're calling
-> Hej, jag ringer för att boka en tid / Jag skulle vilja boka en tid / Jag ringer för att {call} / Jag skulle vilja {call} / Hej, jag skulle vilja klippa mig
-+ Visst, ett ögonblick. = Sure, one moment.
-< Så. När passar det? = Right. When suits you?
-? Give a day
-> {day} / {day}, om det går / Passar det {day}? / {when} / Har du en tid {day}?
-+ Då är det nästan fullt. = It's nearly full then.
-< Jag har en tid klockan halv tre. Går det bra? = I have a slot at half past two. Is that OK?
-? Take it, or ask for something later
-> Ja, det går bra / Det blir bra / Det passar bra / Halv tre, det går bra / Har du något senare? / Tyvärr, jag kan inte
-< Vad var namnet? = What was the name?
-? Give your name
-> Jag heter {*} / Mitt namn är {*} / Namnet är {*} / Det är {*}
-< Hallå? Är du kvar? = Hello? Are you still there?
-? The line's bad. Tell him
-> Ja, men jag hör dig dåligt / Jag hör dig dåligt / Du bryts / Ja, jag är kvar / Kan du säga det igen? / Kan du ringa tillbaka?
-+ Förlåt, jag står i källaren! = Sorry, I'm down in the basement!
-< Så, bättre nu? Då ses vi! = There, better now? See you then!
-? Finish the call
-> Ja, vi ses / Tack, vi ses / Tack så mycket, hej då / Ja, mycket bättre, vi ses / Hej då
-m: Say your phone number out loud in Swedish, one digit at a time, until it's smooth.
+== Making friends
+#9 What you do and what you're into | Talk about your work, sport and time off
+g: What do they plan? | To go running on Saturday | To swim in winter | To watch hockey
+d: Sara: Vad jobbar du med? = What do you do for work?
+d: Tom: Jag är elektriker. Och du? = I'm an electrician. And you?
+d: Sara: Jag pluggar juridik. = I study law.
+d: Tom: Vad gör du på fritiden? = What do you do in your free time?
+d: Sara: Jag springer och åker skidor. = I run and ski.
+d: Tom: Jag gillar också att springa! = I like running too!
+d: Sara: Vi springer på lördag. Vill du hänga med? = We're running on Saturday. Want to come along?
+d: Tom: Ja, gärna! = Yes, I'd love to!
+p: Vad jobbar du med? / Vad jobbar du som? / Vad gör du till vardags? = What do you do for work?
+p: Jag jobbar på ett kontor. / Jag arbetar på ett kontor. = I work in an office.
+p: Vad gör du på fritiden? = What do you do in your free time?
+p: Jag gillar att springa. / Jag tycker om att springa. = I like running.
+p: Jag tränar tre gånger i veckan. = I train three times a week.
+p: Jag med. / Jag också. = Me too.
+p: Vill du hänga med? / Vill du följa med? = Want to come along?
+p: Gärna! / Ja, gärna! = I'd love to!
+w job: student = a student; elektriker = an electrician; kock = a chef; lärare = a teacher; sjuksköterska = a nurse; ingenjör = an engineer; mekaniker = a mechanic; snickare = a carpenter
+w hobby: springa = running; simma = swimming; laga mat = cooking; läsa = reading; fiska = fishing; träna = training; spela fotboll = playing football; åka skidor = skiing
+w often: varje dag = every day; två gånger i veckan = twice a week; på helgerna = on weekends; på morgnarna = in the mornings; på kvällarna = in the evenings
+f: Jag är {job}. = I'm {job}.
+f: Jag gillar att {hobby}. / Jag tycker om att {hobby}. = I like {hobby}.
+f: Jag gillar inte att {hobby}. / Jag tycker inte om att {hobby}. = I don't like {hobby}.
+f: Jag gillar att {hobby} {often}. / Jag tycker om att {hobby} {often}. = I like {hobby} {often}.
+h: No a before a job | "Jag är kock", not "jag är en kock". Same word for men and women.
+h: att plus a verb | "Att" is the to in to run: "jag gillar att springa". Drop it after want, can, must and will: "jag vill springa, jag kan simma".
+t: Sara | At a cabin party in the archipelago | Swap jobs and hobbies and find something in common
+< Vad jobbar du med? = What do you do for work?
+? Tell her
+> Jag är {job} / Jag jobbar på ett kontor / Jag jobbar {*} / Jag pluggar {*} / Jag är {*}
++ Vad spännande! = How interesting!
+< Trivs du med det? = Do you enjoy it?
+? Say yes or no
+> Ja, jag gillar det / Ja, jag trivs / Ja, jättebra / Ja, det är kul / Nej, inte så mycket / Sådär / Ja, men det är mycket jobb
+< Vad gör du på fritiden? = What do you do in your free time?
+? Tell her something you're into
+> Jag gillar att {hobby} / Jag tränar / Jag spelar fotboll / Jag gillar att {*} / Jag spelar {*} / Jag springer
++ Jag med! = Me too!
+< Hur ofta? = How often?
+? Say how often
+> {often} / Tre gånger i veckan / Varje dag
+< På lördag ska vi bada bastu. Vill du hänga med? = On Saturday we're having a sauna. Want to come along?
+? Say yes, or that you can't
+> Ja, gärna! / Gärna / Tyvärr, jag kan inte / Ja, vilken tid? / Absolut / Ja, det vill jag
++ Härligt! = Lovely!
+m: Explain what you do and one thing you love to an imaginary Swede, in three sentences.
 
-== Holding your own
-# Telling a travel story | Say where you went, what went wrong and why it was worth it
-g: What happened to Tom's sandwich? | A reindeer ate it | He dropped it in a lake | He left it on the bus
-d: Lena: Hur var vandringen? = How was the hike?
-d: Tom: Helt galen! Först missade vi bussen. = Totally crazy! First we missed the bus.
-d: Lena: Oj då. Vad gjorde ni då? = Oh dear. What did you do then?
-d: Tom: Vi gick i stället, men sen började det snöa. = We walked instead, but then it started snowing.
-d: Lena: I september! Det är normalt här. = In September! That's normal here.
-d: Tom: Plötsligt stod det en ren på vägen. = Suddenly there was a reindeer on the road.
-d: Lena: Vad gjorde du? = What did you do?
-d: Tom: Jag sa hej. Den åt upp min smörgås! = I said hi. It ate my sandwich!
-d: Lena: Då är ni vänner nu. = Then you're friends now.
-p: Vi missade bussen. = We missed the bus.
-p: Först åkte vi till Kiruna. / Vi åkte först till Kiruna. = First we went to Kiruna.
-p: Sen började det regna. / Sedan började det regna. / Det började regna sen. = Then it started raining.
-p: Plötsligt såg vi en älg. / Vi såg plötsligt en älg. = Suddenly we saw a moose. | They're real, they're huge, and they do stand in the road.
-p: Till slut kom vi fram. / Vi kom fram till slut. = In the end we got there.
-p: Vad hände sen? / Vad hände sedan? = What happened next?
-p: Jag har aldrig skrattat så mycket. = I've never laughed so much.
-p: Det var det bästa jag har gjort. = It was the best thing I've ever done.
-w route: till fjällen = to the mountains; till Lappland = to Lapland; till Skåne = to Skåne; längs kusten = along the coast; över bron till Danmark = over the bridge to Denmark
-w oops: missade bussen = missed the bus; gick vilse = got lost; glömde tältet = forgot the tent; tappade kartan = lost the map; fick punktering = got a flat tyre
-w high: såg norrsken = saw the northern lights; träffade en ren = met a reindeer; sov i tält = slept in a tent; badade i en iskall sjö = swam in a freezing lake; åkte hundspann = went dog sledding
-w feel: helt magiskt = totally magical; otroligt kul = incredibly fun; lite läskigt = a bit scary; värt det = worth it; helt sjukt = totally insane
-f: Först åkte vi {route}. / Vi åkte först {route}. = First we went {route}.
-f: Vi {oops}, men det ordnade sig. / Vi {oops}, men det löste sig. = We {oops}, but it worked out.
-f: Vi {high} och det var {feel}. / Vi {high}, och det var {feel}. = We {high} and it was {feel}.
-f: Vi {oops} och sen började det regna. = We {oops} and then it started raining.
-h: Story words, then the verb | "Först, sen, plötsligt, till slut" go first and the verb jumps in right behind: "sen missade vi bussen", never "sen vi missade".
-h: sen or då | Both can be then. "Sen" is what came next: "sen åt vi". "Då" is at that moment or in that case: "vad gjorde du då?".
-t: Lena | At a mountain hut near Abisko | Tell the hut warden about the wildest day of your trip
-< Hej! Du ser trött ut. Vad har hänt? = Hi! You look tired. What's happened?
-? Say what went wrong
-> Vi {oops} / Jag {oops} / Vi {oops} och sen började det regna / Det började snöa / Det började {*}
-+ Oj då! Sätt dig vid elden. = Oh dear! Sit down by the fire.
-< Hur kom ni hit? = How did you get here?
-? Tell her how you travelled
-> Vi åkte tåg / Vi åkte buss / Med tåg / Med buss / Med bil / Vi gick / Vi åkte {*}
-+ Vilken resa! = What a trip!
-< Såg ni några djur? = Did you see any animals?
-? Say what you saw
-> Ja, vi såg en älg / Vi såg en ren / Ja, en ren / Plötsligt såg vi en älg / Ja, vi såg {*} / Nej, inga djur
-+ Det är renarna som bestämmer här uppe. = The reindeer are in charge up here.
-< Och vad var bäst på resan? = And what was the best part of the trip?
-? Tell her one good thing
-> Vi {high} / Jag {high} / Att vi {high} / När vi {high} / Allt
-< Åh! Hur var det? = Oh! What was it like?
-? Say how it felt
-> Det var {feel} / {feel} / Det var det bästa jag har gjort / Jag har aldrig skrattat så mycket / Det var {like}
-< Min tur. I våras träffade jag en björn. = My turn. Last spring I met a bear.
-? Find out what happened
-> Vad hände? / Vad hände sen? / Vad gjorde du? / Vad gjorde du då? / Oj, vad hände? / Berätta!
-+ Den tittade på mig och gick hem. Det gjorde jag också! = It looked at me and went home. So did I!
-m: Tell the story of your worst travel day out loud. Use "först", "sen", "plötsligt" and "till slut".
+#24 Dinner at a friend's | Turn up with something, offer to help and compliment the cook
+g: What did Tom bring? | A bottle of wine | A cake | Some flowers
+d: Elsa: Hej! Kom in, kom in. Känn dig som hemma. = Hi! Come in, come in. Make yourself at home.
+d: Tom: Tack för att jag fick komma. Jag har med mig en flaska vin. = Thanks for having me. I've brought a bottle of wine.
+d: Elsa: Åh, det hade du inte behövt! Tack! = Oh, you didn't have to! Thanks!
+d: Tom: Vad gott det luktar! Kan jag hjälpa till? = It smells so good! Can I help out?
+d: Elsa: Nej, sätt dig. Maten är snart klar. = No, sit down. The food's nearly ready.
+d: Tom: Det är jättegott. Har du gjort det själv? = It's delicious. Did you make it yourself?
+d: Elsa: Ja, det är mormors recept. Vill du ha mer? = Yes, it's my grandma's recipe. Do you want more?
+d: Tom: Lite till, tack. Skål! = A little more, thanks. Cheers!
+p: Tack för att jag fick komma. / Tack för inbjudan. / Tack för att jag får komma. = Thanks for having me.
+p: Kan jag hjälpa till? / Kan jag hjälpa dig? / Ska jag hjälpa till? = Can I help out?
+p: Vad gott det luktar! / Det luktar jättegott! = It smells so good!
+p: Det är jättegott. / Det smakar jättegott. / Vad gott! / Jättegott! = It's delicious.
+p: Lite till, tack. / Lite mer, tack. = A little more, thanks.
+p: Jag är mätt, tack. / Nej tack, jag är mätt. = I'm full, thanks.
+p: Skål! = Cheers! | Look at everyone, sip, then look at them again before you put the glass down.
+p: Tack för maten! = Thanks for dinner! | Say it when you leave the table, every time. Next time you meet, it's "tack för senast", thanks for last time.
+w bring: en flaska vin = a bottle of wine; en efterrätt = a dessert; bröd = some bread; blommor = some flowers; några öl = some beers; choklad = some chocolate
+w table: saltet = the salt; brödet = the bread; vattnet = the water; salladen = the salad; en tallrik = a plate; ett glas = a glass; en gaffel = a fork; en kniv = a knife
+w lend: hjälpa till = help out; duka = set the table; diska = do the dishes; sitta här = sit here; smaka = have a taste
+w offer: lite till = a bit more; ett glas till = another glass; en kopp kaffe = a cup of coffee; mer bröd = more bread; efterrätt = dessert
+f: Jag har med mig {bring}. = I've brought {bring}.
+f: Kan du skicka {table}? / Kan du skicka {table}, tack? = Can you pass me {table}?
+f: Kan jag {lend}? / Får jag {lend}? = Can I {lend}?
+f: Vill du ha {offer}? = Do you want {offer}?
+h: Shoes off | Everywhere, always. Look at the pile by the door and add yours. And if dinner's at six, turn up at six, not twenty past.
+h: god or gott | Food in general is "gott": "det är gott". A named thing matches its word: "soppan är god", "brödet är gott", "bullarna är goda".
+t: Elsa | In her flat in Stockholm, with something good in the oven | Be the guest who gets invited back
+< Hej! Vad roligt att du kom! Kom in. = Hi! So nice that you came! Come in.
+? Thank her for having you
+> Tack för att jag fick komma / Hej, tack för inbjudan / Tack så mycket / Tack! / Hej, vad gott det luktar!
++ Självklart! = Of course!
+< Och vad är det där? = And what's that?
+? Say what you've brought
+> Jag har med mig {bring} / Det är till dig / {bring} / Det är {bring} / Till dig
++ Det hade du inte behövt! Tack. = You didn't have to! Thanks.
+< Maten är snart klar. = The food's nearly ready.
+? Offer to help
+> Kan jag hjälpa till? / Kan jag hjälpa dig? / Kan jag {lend}? / Ska jag hjälpa till? / Behöver du hjälp?
++ Nej, det är lugnt. Sätt dig. = No, it's fine. Sit down.
+< Nå, hur smakar det? = So, how does it taste?
+? Compliment the cook
+> Det är jättegott / Jättegott / Det smakar jättegott / Vad gott! / Väldigt gott / Det är så gott
++ Tack! Det är mormors recept. = Thanks! It's my grandma's recipe.
+< Vill du ha lite till? = Do you want a bit more?
+? Accept, or say you're full
+> Ja tack / Ja, gärna / Lite till, tack / Jag är mätt, tack / Nej tack, jag är mätt / Lite mer, tack / Nej tack
++ Okej. Då skålar vi! Skål! = OK. Then let's toast! Cheers!
+m: At the end of your next meal, say "tack för maten" to whoever cooked. Even if it was you.
 
-# A date | Pay a kind compliment, be yourself and ask to meet again
+#26 Weather and a day out | Talk about the weather, pack for it and decide what to see
+g: Why does Tom need a jacket? | It's cold at the top | It's raining | It's night-time
+d: Linnea: God morgon! Kolla, solen skiner. = Good morning! Look, the sun's shining.
+d: Tom: Äntligen! I går regnade det hela dagen. = Finally! It rained all day yesterday.
+d: Linnea: Ta med dig jackan. Det är kallt på toppen. = Bring your jacket. It's cold at the top.
+d: Tom: Okej. Är det långt till sjön? = OK. Is it far to the lake?
+d: Linnea: Nej, en timme till fots. = No, an hour on foot.
+d: Tom: Vilken utsikt! Kan vi stanna en stund? = What a view! Can we stop for a while?
+d: Linnea: Visst. Härifrån ser man hela dalen. = Sure. You can see the whole valley from here.
+d: Tom: Det här är den finaste platsen i Sverige. = This is the most beautiful place in Sweden.
+p: Hur är vädret? / Hur blir vädret? / Vad är det för väder? = What's the weather like?
+p: Jag fryser. = I'm cold. | "Det är kallt" is the weather. "Jag fryser" is you.
+p: Det regnar. = It's raining.
+p: Är det långt? / Är det långt dit? = Is it far?
+p: Kan vi stanna en stund? / Kan vi ta en paus? = Can we stop for a while?
+p: Vilken utsikt! = What a view!
+p: Kan du ta en bild på mig? / Kan du ta ett foto på mig? / Kan du ta en bild på oss? = Can you take a photo of me?
+p: Nu kör vi! / Nu går vi! = Let's go!
+w sky: är det soligt = it's sunny; är det varmt = it's warm; är det kallt = it's cold; blåser det = it's windy; är det molnigt = it's cloudy; regnar det = it's raining; snöar det = it's snowing
+w fore: regna = rain; snöa = snow; bli soligt = be sunny; bli kallt = be cold; bli fint = be nice
+w gear: solkrämen = the sunscreen; vattnet = the water; jackan = your jacket; mössan = your beanie; kängorna = your boots; paraplyet = the umbrella
+w sight: sjön = the lake; vattenfallet = the waterfall; slottet = the castle; skogen = the forest; älven = the river; fjällen = the mountains
+f: I dag {sky}. = Today {sky}.
+f: Det ska {fore} i morgon. / I morgon ska det {fore}. = It's going to {fore} tomorrow.
+f: Glöm inte {gear}. = Don't forget {gear}.
+f: Vi kan gå och titta på {sight}. = We can go and see {sight}.
+f: Jag vill se {sight}. = I want to see {sight}.
+h: The most | Add "-aste" to the describing word: "den finaste platsen", the most beautiful place, "den kallaste dagen", the coldest day. The odd ones: "bäst" is best, "störst" is biggest, "sämst" is worst.
+h: Everyone's land | "Allemansrätten" lets you walk, swim and camp for a night or two nearly anywhere in nature. The deal: don't disturb, don't destroy. Keep well away from houses.
+t: Linnea | On a walking track in the High Coast | Get ready, get going and enjoy the view
+< Vilket väder i dag, va? = Some weather today, hey?
+? Say something about the weather
+> Ja, i dag {sky} / I dag {sky} / Ja, vilket fint väder / Ja, det är jättefint / Jag fryser / Ja, det är varmt / Det är kallt
++ Ja, och i morgon ska det regna. = Yes, and it's going to rain tomorrow.
+< Har du allt? = Have you got everything?
+? Say what you've got, or that you're ready
+> Ja, nu kör vi / Ja, jag har {gear} / Jag har {gear} / Ja, allt / Nej, jag behöver {gear} / Ja, jag är redo
++ Bra, då går vi. = Good, let's go then.
+< Vad vill du se först? = What do you want to see first?
+? Pick something
+> {sight} / Jag vill se {sight} / Vi kan gå och titta på {sight} / Kan vi titta på {sight}? / Det spelar ingen roll
++ Bra idé. Det är hitåt. = Good idea. It's this way.
+< Oj, vad brant det är! Går det bra? = Wow, it's steep! Are you OK?
+? Say you're fine, or ask for a break
+> Ja, det går bra / Kan vi stanna en stund? / Jag är trött / Ja, och du? / Jag är törstig / Kan vi ta en paus? / Det är lugnt
++ Vi är nästan framme. = We're nearly there.
+< Kolla, härifrån ser man allt. = Look, you can see everything from here.
+? React, or ask for a photo
+> Vilken utsikt! / Vad fint! / Kan du ta en bild på mig? / Så vackert! / Wow, vad fint! / Det är jättefint
++ Ja, det är min favoritplats. = Yes, it's my favourite place.
+m: Look out a window right now and say the weather in Swedish, then what it's going to do tomorrow.
+
+#13 Family and mates | Describe your family and friends and ask about theirs
+g: What's happening? | Tom is meeting Elsa's grandma | Tom is calling his mum | Elsa is moving house
+d: Elsa: Det här är min mormor, Birgit. = This is my grandma, Birgit.
+d: Tom: Hej Birgit! Kul att träffas. = Hi Birgit! Nice to meet you.
+d: Birgit: Välkommen! Har du syskon, Tom? = Welcome! Do you have brothers and sisters, Tom?
+d: Tom: Ja, en storebror och en lillasyster. = Yes, an older brother and a little sister.
+d: Birgit: Är ni lika varandra? = Are you alike?
+d: Tom: Nej, min bror är blyg, men min syster pratar hela tiden. = No, my brother is shy, but my sister talks all the time.
+d: Birgit: Precis som Elsa! = Just like Elsa!
+d: Elsa: Mormor, jag hör dig! = Grandma, I can hear you!
+p: Har du syskon? / Har du några syskon? = Do you have brothers and sisters?
+p: Jag har en bror och en syster. = I have a brother and a sister.
+p: Vi är tre syskon. = There are three of us kids. | You count yourself too, so this means you have two.
+p: Hon är äldre än jag. / Hon är äldre än mig. = She's older than me.
+p: Hur träffades ni? / Hur lärde ni känna varandra? = How did you two meet?
+p: Vi har känt varandra länge. = We've known each other for a long time.
+p: Vi står varandra nära. / Vi står väldigt nära varandra. = We're close.
+p: Jag saknar min familj. / Jag saknar familjen. = I miss my family.
+w kin: min mamma = my mum; min pappa = my dad; min mormor = my grandma; min bästa kompis = my best mate; min kusin = my cousin; min sambo = my partner; min son = my son; min dotter = my daughter; min flickvän = my girlfriend
+w trait: rolig = funny; snäll = kind; blyg = shy; envis = stubborn; lugn = calm; smart = smart; lite galen = a bit crazy
+w sib: en storebror = an older brother; en lillasyster = a little sister; två bröder = two brothers; en tvillingsyster = a twin sister; inga syskon = no brothers or sisters
+w since: sen vi var små = since we were little; sen skoltiden = since our school days; i tio år = for ten years; sen i somras = since last summer
+f: {kin} är {trait}. = {kin} is {trait}.
+f: Jag har {sib}. = I have {sib}.
+f: Jag saknar {kin}. = I miss {kin}.
+f: Vi har känt varandra {since}. = We've known each other {since}.
+h: Whose mum? | Swedish tells you the side of the family. "Mormor" is mum's mum, "farmor" is dad's mum, "morfar" is mum's dad, "farfar" is dad's dad.
+h: One is snäll, two are snälla | Describing words take -a for more than one: "hon är snäll", "de är snälla". And "sambo" is a partner you live with but haven't married.
+t: Birgit | At her red cottage by a lake in Dalarna | Tell Elsa's grandma about your people
+< Välkommen! Sätt dig. Har du syskon? = Welcome! Sit down. Do you have brothers and sisters?
+? Tell her
+> Jag har {sib} / Ja, jag har en bror och en syster / Ja, en bror / Ja, en syster / Nej, jag har inga syskon / Vi är tre syskon / Nej
++ Jag har sju! = I have seven!
+< Oj oj oj. Berätta om din familj. Hur är de? = Oh my. Tell me about your family. What are they like?
+? Describe one person
+> {kin} är {trait} / Min bror är {trait} / Min syster är {trait} / De är {*}
++ Det låter som min familj! = That sounds like my family!
+< Och hur träffade du Elsa? = And how did you meet Elsa?
+? Say where, or how long you've known her
+> Vi träffades i Stockholm / Vi träffades på {*} / I Stockholm / På ett vandrarhem / Vi har känt varandra {since}
+< Saknar du familjen? = Do you miss your family?
+? Answer honestly
+> Ja, mycket / Ja, jag saknar {kin} / Ibland / Ja, jag saknar dem / Nej, inte så mycket / Ja, men jag gillar Sverige
++ Du får låna oss så länge. = You can borrow us in the meantime.
+< Vem är roligast, du eller Elsa? = Who's funnier, you or Elsa?
+? Careful. Pick someone
+> Jag, såklart / Elsa / Elsa är roligast / Jag är roligast / Du är roligast / Jag
++ Ha! Ta en bulle till. = Ha! Have another bun.
+m: Look at a photo of your family or mates and say one thing about each person in Swedish.
+
+#18 A date | Pay a kind compliment, be yourself and ask to meet again
 g: What do they do? | Get a coffee and walk by the river | Go to a loud club | Cook dinner together
 d: Linnea: Hej! Förlåt att jag är sen. = Hi! Sorry I'm late.
 d: Tom: Ingen fara. Vad fin du är! = No worries. You look great!
@@ -921,7 +1073,169 @@ t: Linnea | On a walk by the river in Umeå | Relax, be yourself and be honest a
 + Tack för att du säger det. Skriv när du är hemma! = Thanks for saying that. Message me when you're home!
 m: Give someone a real compliment today. Then say it again in Swedish on your own.
 
-# What you think | Give an opinion, agree, disagree and say why
+== Holding your own
+#14 Buying clothes | Ask for your size, try something on and decide
+g: What does Tom need? | A warm jacket | Swimming gear | A suit for a wedding
+d: Maja: Hej! Säg till om du behöver hjälp. = Hi! Give me a shout if you need help.
+d: Tom: Ja, jag letar efter en varm jacka. = Yes, I'm looking for a warm jacket.
+d: Maja: Vilken storlek har du? = What size are you?
+d: Tom: Medium, tror jag. Kan jag prova den här? = Medium, I think. Can I try this one on?
+d: Maja: Absolut. Provrummet är där borta. = Of course. The fitting room is over there.
+d: Tom: Den är lite för stor. = It's a bit too big.
+d: Maja: Här är en mindre. Den sitter perfekt! = Here's a smaller one. It fits perfectly!
+d: Tom: Är den tillräckligt varm? = Is it warm enough?
+d: Maja: Ja, men köp vantar också. Det är minus tjugo ute! = Yes, but buy mittens too. It's minus twenty outside!
+p: Kan jag prova den här? / Får jag prova den här? / Kan jag få prova den här? = Can I try this on?
+p: Var är provrummet? / Var ligger provrummet? / Var finns provrummen? = Where's the fitting room?
+p: Jag har storlek medium. / Jag har medium. = I'm a size medium. | You "have" a size in Swedish.
+p: Den passar inte. / Den sitter inte bra. = It doesn't fit.
+p: Den är lite för stor. = It's a bit too big.
+p: Har ni den i blått? / Finns den i blått? = Do you have it in blue?
+p: Jag ska tänka på det. / Jag måste tänka på det. / Jag ska fundera på det. = I'll think about it.
+p: Kan jag byta den om den inte passar? = Can I exchange it if it doesn't fit?
+w wear: en jacka = a jacket; en tröja = a jumper; en skjorta = a shirt; en klänning = a dress; en mössa = a beanie; ett par skor = a pair of shoes; ett par byxor = a pair of trousers
+w colour: blått = blue; svart = black; grönt = green; vitt = white; rött = red; grått = grey
+w fit: för stor = too big; för liten = too small; för lång = too long; för kort = too short; lagom = just right; jättesnygg = really stylish
+f: Jag letar efter {wear}. = I'm looking for {wear}.
+f: Kan jag få prova {wear} i {colour}? / Kan jag prova {wear} i {colour}? / Får jag prova {wear} i {colour}? = Can I try on {wear} in {colour}?
+f: Har ni den i {colour}? / Finns den i {colour}? = Do you have it in {colour}?
+f: Den är {fit}. = It's {fit}.
+f: Tycker du att den är {fit}? / Tycker du den är {fit}? = Do you think it's {fit}?
+h: Colours match too | "En röd tröja, ett rött hus, röda skor." After "i" it's always the ett form: "har ni den i rött?".
+h: lagom | Not too much, not too little, just right. Coffee, volume, jackets, even the weather can be "lagom". It never changes form.
+t: Maja | In an outdoor shop in Kiruna | Get dressed for minus twenty
+< Hej! Säg till om du behöver hjälp. = Hi! Give me a shout if you need help.
+? Say what you're looking for
+> Jag letar efter {wear} / Hej, jag letar efter {wear} / Jag behöver {wear} / Kan jag få prova {wear}? / Jag letar efter {wear} i {colour}
++ Då ska vi se. = Let's see, then.
+< Vilken storlek har du? = What size are you?
+? Tell her
+> Jag har storlek medium / Medium / Jag har medium / Small / Large / Jag har storlek {*} / Jag vet inte
+< Och vilken färg? = And what colour?
+? Pick one
+> {colour} / I {colour} / Gärna {colour} / Har ni den i {colour}? / Blå / Röd / Grön / Vit / Grå / Det spelar ingen roll
++ Här! Prova den här. = Here! Try this one on.
+< Hur känns det? = How does it feel?
+? Say how it fits
+> Den är {fit} / {fit} / Den passar inte / Den sitter perfekt / Perfekt / Det känns bra / Har ni en större storlek?
+< Vad säger du? = What do you say?
+? Buy it, or buy some time
+> Jag tar den / Ja, jag tar den / Jag ska tänka på det / Vad kostar den? / Nej tack / Kan jag byta den om den inte passar?
++ Inga problem. = No problem.
+< Har du vantar? Det är minus tjugo ute! = Do you have mittens? It's minus twenty outside!
+? Answer her
+> Ja, jag har vantar / Nej, jag behöver vantar / Nej, vad kostar de? / Ja / Nej / Nej, jag är från Australien
++ Lycka till där ute! = Good luck out there!
+m: Tomorrow morning, name what you put on and its colour in Swedish as you get dressed.
+
+#16 On the phone | Call to book, deal with a bad line and change a time
+g: When is Tom going? | On Thursday | On Friday | Tonight
+d: Samir: Salong Samir, hej! = Samir's salon, hello!
+d: Tom: Hej, jag heter Tom. Jag ringer för att boka en tid. = Hi, my name's Tom. I'm calling to book an appointment.
+d: Samir: Visst. När passar det? = Sure. When suits you?
+d: Tom: På fredag, om det går. = On Friday, if possible.
+d: Samir: Då är det fullt. Kan du på torsdag? = It's full then. Can you do Thursday?
+d: Tom: Ja, det går bra. Vilken tid? = Yes, that's fine. What time?
+d: Samir: Klockan halv tre. = At half past two.
+d: Tom: Förlåt, du bryts. Halv tre? = Sorry, you're breaking up. Half past two?
+d: Samir: Ja, halv tre. Vi ses på torsdag! = Yes, half past two. See you on Thursday!
+p: Jag ringer för att boka en tid. / Jag skulle vilja boka en tid. = I'm calling to book an appointment. | "En tid" is a time slot: barber, doctor, dentist, anything.
+p: Kan jag få prata med Elsa? / Kan jag prata med Elsa? / Är Elsa där? = Can I speak to Elsa? | Swedes often answer the phone with just their name.
+p: Kan du ringa tillbaka? / Kan du ringa upp mig? / Kan du ringa mig sen? = Can you call me back?
+p: Jag hör dig dåligt. / Jag hör dig inte så bra. / Jag hör dig inte. = I can't hear you well.
+p: Du bryts. / Du försvinner. = You're breaking up.
+p: Ett ögonblick. / Vänta lite. / Ett ögonblick, tack. = One moment.
+p: Jag måste avboka min tid. / Jag behöver avboka min tid. = I have to cancel my appointment.
+p: Jag skickar ett sms. / Jag smsar dig. = I'll send you a text.
+w call: boka en tid = book an appointment; boka ett bord = book a table; avboka min tid = cancel my appointment; ändra min bokning = change my booking; fråga om priset = ask about the price; prata med chefen = speak to the boss
+w day: på måndag = on Monday; på tisdag = on Tuesday; på onsdag = on Wednesday; på torsdag = on Thursday; i eftermiddag = this afternoon; i övermorgon = the day after tomorrow
+w busy: i ett möte = in a meeting; på lunch = at lunch; på jobbet = at work; upptagen = busy; på väg hem = on the way home; sjuk i dag = sick today
+f: Jag ringer för att {call}. = I'm calling to {call}.
+f: Jag skulle vilja {call}. / Hej, jag skulle vilja {call}. = I'd like to {call}.
+f: Är du ledig {day}? = Are you free {day}?
+f: Jag kan inte {day}, men nästa vecka går bra. / Jag kan tyvärr inte {day}, men nästa vecka går bra. = I can't {day}, but next week is fine.
+f: Jag är {busy}. Kan jag ringa sen? / Jag är {busy}, kan jag ringa sen? = I'm {busy}. Can I call later?
+h: Why you're calling: för att | "För att" plus a basic verb is in order to: "jag ringer för att boka", "jag är här för att surfa".
+h: Three words for time | "Tid" is time or a slot: "vilken tid?". "Gång" is how many times: "tre gånger". "Timme" is an hour: "en timme".
+t: Samir | On the phone to a barber in Örebro | Book a haircut on a bad line
+< Salong Samir, hej! = Samir's salon, hello!
+? Say why you're calling
+> Hej, jag ringer för att boka en tid / Jag skulle vilja boka en tid / Jag ringer för att {call} / Jag skulle vilja {call} / Hej, jag skulle vilja klippa mig
++ Visst, ett ögonblick. = Sure, one moment.
+< Så. När passar det? = Right. When suits you?
+? Give a day
+> {day} / {day}, om det går / Passar det {day}? / {when} / Har du en tid {day}?
++ Då är det nästan fullt. = It's nearly full then.
+< Jag har en tid klockan halv tre. Går det bra? = I have a slot at half past two. Is that OK?
+? Take it, or ask for something later
+> Ja, det går bra / Det blir bra / Det passar bra / Halv tre, det går bra / Har du något senare? / Tyvärr, jag kan inte
+< Vad var namnet? = What was the name?
+? Give your name
+> Jag heter {*} / Mitt namn är {*} / Namnet är {*} / Det är {*}
+< Hallå? Är du kvar? = Hello? Are you still there?
+? The line's bad. Tell him
+> Ja, men jag hör dig dåligt / Jag hör dig dåligt / Du bryts / Ja, jag är kvar / Kan du säga det igen? / Kan du ringa tillbaka?
++ Förlåt, jag står i källaren! = Sorry, I'm down in the basement!
+< Så, bättre nu? Då ses vi! = There, better now? See you then!
+? Finish the call
+> Ja, vi ses / Tack, vi ses / Tack så mycket, hej då / Ja, mycket bättre, vi ses / Hej då
+m: Say your phone number out loud in Swedish, one digit at a time, until it's smooth.
+
+#17 Telling a travel story | Say where you went, what went wrong and why it was worth it
+g: What happened to Tom's sandwich? | A reindeer ate it | He dropped it in a lake | He left it on the bus
+d: Lena: Hur var vandringen? = How was the hike?
+d: Tom: Helt galen! Först missade vi bussen. = Totally crazy! First we missed the bus.
+d: Lena: Oj då. Vad gjorde ni då? = Oh dear. What did you do then?
+d: Tom: Vi gick i stället, men sen började det snöa. = We walked instead, but then it started snowing.
+d: Lena: I september! Det är normalt här. = In September! That's normal here.
+d: Tom: Plötsligt stod det en ren på vägen. = Suddenly there was a reindeer on the road.
+d: Lena: Vad gjorde du? = What did you do?
+d: Tom: Jag sa hej. Den åt upp min smörgås! = I said hi. It ate my sandwich!
+d: Lena: Då är ni vänner nu. = Then you're friends now.
+p: Vi missade bussen. = We missed the bus.
+p: Först åkte vi till Kiruna. / Vi åkte först till Kiruna. = First we went to Kiruna.
+p: Sen började det regna. / Sedan började det regna. / Det började regna sen. = Then it started raining.
+p: Plötsligt såg vi en älg. / Vi såg plötsligt en älg. = Suddenly we saw a moose. | They're real, they're huge, and they do stand in the road.
+p: Till slut kom vi fram. / Vi kom fram till slut. = In the end we got there.
+p: Vad hände sen? / Vad hände sedan? = What happened next?
+p: Jag har aldrig skrattat så mycket. = I've never laughed so much.
+p: Det var det bästa jag har gjort. = It was the best thing I've ever done.
+w route: till fjällen = to the mountains; till Lappland = to Lapland; till Skåne = to Skåne; längs kusten = along the coast; över bron till Danmark = over the bridge to Denmark
+w oops: missade bussen = missed the bus; gick vilse = got lost; glömde tältet = forgot the tent; tappade kartan = lost the map; fick punktering = got a flat tyre
+w high: såg norrsken = saw the northern lights; träffade en ren = met a reindeer; sov i tält = slept in a tent; badade i en iskall sjö = swam in a freezing lake; åkte hundspann = went dog sledding
+w feel: helt magiskt = totally magical; otroligt kul = incredibly fun; lite läskigt = a bit scary; värt det = worth it; helt sjukt = totally insane
+f: Först åkte vi {route}. / Vi åkte först {route}. = First we went {route}.
+f: Vi {oops}, men det ordnade sig. / Vi {oops}, men det löste sig. = We {oops}, but it worked out.
+f: Vi {high} och det var {feel}. / Vi {high}, och det var {feel}. = We {high} and it was {feel}.
+f: Vi {oops} och sen började det regna. = We {oops} and then it started raining.
+h: Story words, then the verb | "Först, sen, plötsligt, till slut" go first and the verb jumps in right behind: "sen missade vi bussen", never "sen vi missade".
+h: sen or då | Both can be then. "Sen" is what came next: "sen åt vi". "Då" is at that moment or in that case: "vad gjorde du då?".
+t: Lena | At a mountain hut near Abisko | Tell the hut warden about the wildest day of your trip
+< Hej! Du ser trött ut. Vad har hänt? = Hi! You look tired. What's happened?
+? Say what went wrong
+> Vi {oops} / Jag {oops} / Vi {oops} och sen började det regna / Det började snöa / Det började {*}
++ Oj då! Sätt dig vid elden. = Oh dear! Sit down by the fire.
+< Hur kom ni hit? = How did you get here?
+? Tell her how you travelled
+> Vi åkte tåg / Vi åkte buss / Med tåg / Med buss / Med bil / Vi gick / Vi åkte {*}
++ Vilken resa! = What a trip!
+< Såg ni några djur? = Did you see any animals?
+? Say what you saw
+> Ja, vi såg en älg / Vi såg en ren / Ja, en ren / Plötsligt såg vi en älg / Ja, vi såg {*} / Nej, inga djur
++ Det är renarna som bestämmer här uppe. = The reindeer are in charge up here.
+< Och vad var bäst på resan? = And what was the best part of the trip?
+? Tell her one good thing
+> Vi {high} / Jag {high} / Att vi {high} / När vi {high} / Allt
+< Åh! Hur var det? = Oh! What was it like?
+? Say how it felt
+> Det var {feel} / {feel} / Det var det bästa jag har gjort / Jag har aldrig skrattat så mycket / Det var {like}
+< Min tur. I våras träffade jag en björn. = My turn. Last spring I met a bear.
+? Find out what happened
+> Vad hände? / Vad hände sen? / Vad gjorde du? / Vad gjorde du då? / Oj, vad hände? / Berätta!
++ Den tittade på mig och gick hem. Det gjorde jag också! = It looked at me and went home. So did I!
+m: Tell the story of your worst travel day out loud. Use "först", "sen", "plötsligt" and "till slut".
+
+#19 What you think | Give an opinion, agree, disagree and say why
 g: What are they arguing about? | Banana on pizza | Who does the dishes | Which film to watch
 d: Amir: Vad tycker du om banan på pizza? = What do you think of banana on pizza?
 d: Tom: Ärligt talat tycker jag att det är fel. = Honestly, I think it's wrong.
@@ -976,7 +1290,7 @@ t: Amir | In a student kitchen in Lund | Say what you think and stay friends
 + Nu är vi vänner på riktigt. = Now we're real friends.
 m: Pick something you have a strong opinion on. Say what you think and give two reasons, out loud.
 
-# What's next | Talk about plans, hopes and what you'd do if you could
+#20 What's next | Talk about plans, hopes and what you'd do if you could
 g: What does Elsa offer Tom? | A place to stay | A job | A lift to the airport
 d: Elsa: Så, vad händer nu? = So, what happens now?
 d: Tom: Jag åker hem på måndag. Det känns konstigt. = I'm going home on Monday. It feels strange.

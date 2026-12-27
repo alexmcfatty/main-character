@@ -16,9 +16,14 @@ x: かこ / かっこ
 x: さか / サッカー
 s: The r | Between r, l and a soft d. Tap the roof of your mouth once, quickly. | ラーメン ; りんご ; さくら ; これ
 s: u and i that vanish | Between quiet consonants, and at the end of です and ます, the u nearly disappears: "dess", "mass". | です ; ます ; すき ; くつ
+s: ん is its own beat | It gets a full beat, and it bends to what comes next: m before p and b, ng before k and g. So こんばんは is five beats. | こんばんは ; さんぽ ; にほん ; でんわ
+x: かに / かんい
+x: さま / さんま
+x: こな / こんな
+x: たに / たんい
 
 == First contact
-# Meeting someone | Say hello, swap names and be polite about it
+#1 Meeting someone | Say hello, swap names and be polite about it
 g: What's going on? | Two people meet for the first time | Two people are ordering sushi | Someone is lost
 d: ゆき: はじめまして。ゆきです。 = Nice to meet you. I'm Yuki.
 d: Tom: はじめまして。トムです。 = Nice to meet you. I'm Tom.
@@ -64,7 +69,7 @@ t: ゆき | At a hostel in Kyoto | Get to know Yuki
 > じゃあ、また / またね / さようなら / また明日
 m: Say "hajimemashite, … desu, yoroshiku onegaishimasu" ten times with a small nod until it comes out in one go.
 
-# Ordering food and drink | Order by pointing or by name, and ask for the bill
+#2 Ordering food and drink | Order by pointing or by name, and ask for the bill
 g: What does Tom order? | Ramen and a beer | Sushi and tea | Just water
 d: 店員: いらっしゃいませ！何名様ですか？ = Welcome! How many people?
 d: Tom: 一人です。 = One.
@@ -116,7 +121,7 @@ t: 店員さん | At a ramen counter in Fukuoka | Order something to eat and dri
 > ごちそうさまでした / ありがとうございます / ごちそうさま
 m: Say "itadakimasu" before your next meal and "gochisousama deshita" after it.
 
-# When you don't understand | Slow someone down, ask what something is and keep going in Japanese
+#3 When you don't understand | Slow someone down, ask what something is and keep going in Japanese
 g: What does Tom need? | For him to say it again, slowly | A pen | His change
 d: 男の人: すみません、この電車は新宿に止まりますか？ = Excuse me, does this train stop at Shinjuku?
 d: Tom: すみません、わかりません。 = Sorry, I don't understand.
@@ -164,7 +169,58 @@ t: おばあさん | On a bench at a train station in Nara | Keep the chat alive
 + よかった。気をつけてね。 = Good. Take care.
 m: Point at three things at home and ask out loud "kore wa nan desu ka?" Then look them up.
 
-# Small talk | Say where you're from, how long you're staying and what you like
+#21 The basics | Find a toilet, say what you need and be polite about it
+g: What does Tom need first? | A toilet | A taxi | A doctor
+d: Tom: すみません。この近くにトイレはありますか？ = Excuse me. Is there a toilet near here?
+d: みほ: はい、あそこのコンビニにありますよ。 = Yes, there's one in that convenience store over there.
+d: Tom: 今、開いていますか？ = Is it open now?
+d: みほ: はい、二十四時間開いています。 = Yes, it's open twenty-four hours.
+d: Tom: よかった。喉が渇きました。 = Great. I'm thirsty.
+d: みほ: 自動販売機もありますよ。 = There's a vending machine too.
+d: Tom: ありがとうございます。助かりました。 = Thank you. You've been a big help.
+d: みほ: いいえ。気をつけて！ = Not at all. Take care!
+p: トイレはどこですか？ / すみません、トイレはどこですか？ / お手洗いはどこですか？ = Where's the toilet? | お手洗い (otearai) is the politer word. Convenience stores nearly always have a clean one.
+p: 助けてください。 / 手伝ってください。 / すみません、助けてください。 = Please help me.
+p: お腹がすきました。 / お腹がすいています。 = I'm hungry. | Word for word: my stomach has emptied. Friends say お腹すいた (onaka suita).
+p: 喉が渇きました。 / 喉が渇いています。 = I'm thirsty.
+p: はい、お願いします。 / お願いします。 = Yes, please.
+p: いいえ、大丈夫です。 / 大丈夫です。 / いいえ、結構です。 = No, thank you. | 大丈夫です (daijoubu desu), it's fine, is the soft no. Use it when a shop offers you a bag.
+p: 今、開いていますか？ / 開いていますか？ = Is it open now?
+p: どういたしまして。 / いいえ、いいえ。 = You're welcome. | Correct, but a bit stiff. Most people just wave a hand and say いえいえ (ieie).
+w sense: 暑い = hot; 寒い = cold; 眠い = sleepy; 怖い = scared; 忙しい = busy
+w must: 水 = water; 充電器 = a charger; 薬 = medicine; 時間 = time; 地図 = a map; 傘 = an umbrella
+w shop: トイレ = a toilet; コンビニ = a convenience store; 銀行 = a bank; スーパー = a supermarket; 薬局 = a chemist
+w done: お腹がすきました = I'm hungry; 喉が渇きました = I'm thirsty; 疲れました = I'm tired; お腹がいっぱいです = I'm full
+f: ちょっと{sense}です。 / 少し{sense}です。 = I'm a bit {sense}.
+f: {must}が必要です。 = I need {must}.
+f: 近くに{shop}はありますか？ / この近くに{shop}はありますか？ = Is there {shop} nearby?
+f: すみません、{done}。 = Sorry, {done}.
+h: Tired is something that happened | 疲れました (tsukaremashita), I got tired. お腹がすきました (onaka ga sukimashita), my stomach emptied. Where English says I am, Japanese often says it happened.
+h: Polite is the safe setting | Endings in です (desu) and ます (masu) work with everyone you'll meet: shops, strangers, your friend's mum. Learn those first. The short forms can wait.
+t: みほ | On a hot morning outside a station in Tokyo | Sort out what you need and stay polite
+< すみません、大丈夫ですか？ = Excuse me, are you all right?
+< こんにちは。何か探していますか？ = Hello. Are you looking for something?
+? Ask where the toilet is
+> トイレはどこですか？ / すみません、トイレはどこですか？ / 近くに{shop}はありますか？ / お手洗いはどこですか？ / トイレを探しています
++ あそこにありますよ。 = It's over there.
+< 今日は暑いですね。 = It's hot today, isn't it?
+? Agree, or say how you feel
+> そうですね / 暑いですね / はい、とても暑いです / {done} / ちょっと{sense}です / 喉が渇きました
++ 本当に暑いですね。 = It really is hot.
+< お茶、飲みますか？ = Would you like some tea?
+? Accept it or turn it down, politely
+> はい、お願いします / お願いします / ありがとうございます / いいえ、大丈夫です / 大丈夫です / はい、いただきます
++ はい、どうぞ。 = Here you go.
+< 他に何か必要ですか？ = Do you need anything else?
+? Say what you need, or say you're fine
+> {must}が必要です / いいえ、大丈夫です / 大丈夫です、ありがとうございます / 近くに{shop}はありますか？ / ありません
++ わかりました。 = Got it.
+< じゃあ、気をつけて！ = Well then, take care!
+? Thank her properly
+> ありがとうございました / ありがとうございます / どうもありがとうございます / 助かりました / はい、ありがとうございます / さようなら
+m: Every time you're hungry or thirsty today, say it out loud: お腹がすきました (onaka ga sukimashita), 喉が渇きました (nodo ga kawakimashita).
+
+#4 Small talk | Say where you're from, how long you're staying and what you like
 g: Where is Tom from? | Australia, near the sea | America | He lives in Tokyo
 d: けん: どこから来ましたか？ = Where did you come from?
 d: Tom: オーストラリアから来ました。 = I came from Australia.
@@ -215,7 +271,59 @@ t: けん | At an izakaya counter in Osaka | Have a proper chat with the guy nex
 > 乾杯！ / かんぱい！
 m: Say where you're from, where you live and what you like, out loud, as if a stranger asked.
 
-# Prices and shopping | Ask what things cost, understand the answer and pay
+#22 Days and times | Say the day and the time, fix a booking and give your number
+g: When is the lesson? | Thursday at nine | Tuesday at ten | Saturday at noon
+d: Tom: サーフィンのレッスンを予約したいです。 = I'd like to book a surfing lesson.
+d: けん: いいですね！何曜日がいいですか？ = Nice! What day is good?
+d: Tom: 今日は何曜日ですか？ = What day is it today?
+d: けん: 今日は火曜日です。木曜日はどうですか？ = Today's Tuesday. How about Thursday?
+d: Tom: 木曜日は大丈夫です。何時からですか？ = Thursday's fine. What time does it start?
+d: けん: 九時からです。二時間です。 = From nine. It's two hours.
+d: Tom: わかりました。木曜日の九時ですね。 = Got it. Thursday at nine, right?
+d: けん: はい。じゃあ、また木曜日に！ = Yes. See you Thursday, then!
+p: 今、何時ですか？ / 何時ですか？ = What time is it now?
+p: 今日は何曜日ですか？ = What day is it today?
+p: 何時からですか？ / 何時に始まりますか？ = What time does it start? | から (kara) is from, まで (made) is until: 九時から五時まで (kuji kara goji made), nine to five.
+p: いつですか？ = When is it?
+p: 明日は空いています。 / 明日はひまです。 / 明日、空いています。 = I'm free tomorrow. | 今日 (kyou) is today, 明日 (ashita) is tomorrow, 昨日 (kinou) is yesterday.
+p: 今日はちょっと… / 今日は無理です。 = Today's a bit difficult…
+p: 電話番号は何番ですか？ / 電話番号を教えてください。 = What's your phone number?
+p: また明日！ / じゃあ、また明日！ = See you tomorrow!
+w wday: 月曜日 = Monday; 火曜日 = Tuesday; 水曜日 = Wednesday; 木曜日 = Thursday; 金曜日 = Friday; 土曜日 = Saturday; 日曜日 = Sunday
+w clock: 一時 = one o'clock; 四時 = four o'clock; 五時半 = half past five; 六時 = six o'clock; 八時半 = half past eight; 十一時 = eleven o'clock
+w digit: 一 = one; 三 = three; 五 = five; 六 = six; 八 = eight; 十 = ten; 二十 = twenty
+f: 今日は{wday}です。 = Today is {wday}.
+f: 今、{clock}です。 / {clock}です。 = It's {clock} now.
+f: {wday}の{clock}は空いていますか？ = Are you free on {wday} at {clock}?
+f: レッスンは{wday}の{clock}からです。 = The lesson is on {wday} from {clock}.
+f: 部屋は{digit}番です。 = It's room number {digit}.
+h: The days are the sky | Moon, fire, water, wood, gold, earth, sun: 月火水木金土日. Learn the first beat of each, getsu, ka, sui, moku, kin, do, nichi, then add youbi.
+h: Read numbers one at a time | Phone numbers go digit by digit, with の (no) for the dash. Four is よん (yon), seven is なな (nana), zero is ゼロ (zero).
+t: けん | At his surf school on the beach in Chiba | Book your next lesson and leave your number
+< こんにちは！またレッスンですか？ = Hi! Another lesson?
+? Say yes
+> はい / はい、お願いします / はい、予約したいです / はい、もちろん / ええ、お願いします
++ いいですね！ = Great!
+< 何曜日がいいですか？ = What day is good?
+< いつがいいですか？ = When is good?
+? Give him a day
+> {wday}がいいです / {wday} / {wday}はどうですか？ / 明日 / 明日は空いています / {wday}でお願いします
++ 大丈夫ですよ。 = That's fine.
+< 何時がいいですか？ = What time is good?
+? Tell him what time suits
+> {clock}がいいです / {clock} / {clock}はどうですか？ / {clock}でお願いします / 朝がいいです / 午後がいいです
++ わかりました。 = Got it.
+< 電話番号を教えてください。 = Please tell me your phone number.
+? Give the first few digits, or say you don't know it
+> ゼロ四 / ゼロ九 / {*}です / わかりません / すみません、わかりません / ゼロ四、一二
++ ありがとうございます。 = Thank you.
+< あれ、今、何時ですか？ = Huh, what time is it now?
+? Tell him the time
+> {clock}です / {clock} / 今、{clock}です / わかりません / もう{clock}です
++ あ、もう行かないと！じゃあ、また！ = Oh, I have to go! See you!
+m: Next time you check your phone, say the day and the time in Japanese before you put it away.
+
+#5 Prices and shopping | Ask what things cost, understand the answer and pay
 g: How much is the T-shirt? | 3,000 yen | 300 yen | 10,000 yen
 d: Tom: すみません、これはいくらですか？ = Excuse me, how much is this?
 d: 店員: 三千円です。 = It's three thousand yen.
@@ -266,7 +374,8 @@ t: 店員さん | In a clothes shop in Harajuku | Find out the price, try someth
 + ありがとうございました！ = Thank you very much!
 m: Read the next five prices you see out loud in Japanese, as yen.
 
-# Finding your way | Ask where something is and follow the answer
+== Day to day
+#6 Finding your way | Ask where something is and follow the answer
 g: Where is the station? | Straight ahead, on the right | Behind the temple | Too far to walk
 d: Tom: すみません、駅はどこですか？ = Excuse me, where's the station?
 d: 女の人: まっすぐ行ってください。 = Please go straight.
@@ -313,8 +422,7 @@ t: おまわりさん | At a police box in Tokyo | Find where you need to go and
 > ありがとうございます / ありがとうございました / どうもありがとうございます
 m: On your next walk or drive, say each turn out loud: "migi", "hidari", "massugu".
 
-== Living it
-# Trains | Buy a ticket and get on the right train
+#7 Trains | Buy a ticket and get on the right train
 g: Which platform does Tom need? | Number three | Number one | The bus stop outside
 d: Tom: すみません、京都まで一枚お願いします。 = Excuse me, one ticket to Kyoto, please.
 d: 駅員: 片道ですか？ = One way?
@@ -360,7 +468,7 @@ t: 駅員さん | At the ticket counter in Osaka | Get a ticket and find your pl
 > ありがとうございます / いってきます / ありがとうございました
 m: Say the time in Japanese every time you check your phone today: number, then "ji".
 
-# Checking in | Check in, ask for what you need and say what's broken
+#8 Checking in | Check in, ask for what you need and say what's broken
 g: What's the problem? | The air con doesn't work | There's no bed | It's too noisy
 d: フロント: いらっしゃいませ。ご予約は？ = Welcome. Do you have a booking?
 d: Tom: はい、予約しました。ミラーです。 = Yes, I booked. I'm Miller.
@@ -408,56 +516,59 @@ t: フロント | At a small ryokan in Hakone | Check in and get your problem fi
 + かしこまりました。 = Certainly.
 m: Name five things in your room in Japanese. Look up the ones you don't know.
 
-# What you're into | Talk about your job, what you like and how often you do it
-g: What do they both like? | Surfing | Cooking | Karaoke
-d: みほ: お仕事は何ですか？ = What's your job?
-d: Tom: 電気工事士です。みほさんは？ = I'm an electrician. And you, Miho?
-d: みほ: 教師です。趣味は何ですか？ = I'm a teacher. What are your hobbies?
-d: Tom: サーフィンが好きです。毎週します。 = I like surfing. I do it every week.
-d: みほ: 私もサーフィンが好きです！ = I like surfing too!
-d: Tom: 本当ですか？一緒に行きましょう！ = Really? Let's go together!
-d: みほ: いいですね！ = Sounds good!
-p: お仕事は何ですか？ = What's your job? | If you teach, call yourself kyoushi. Sensei is what other people call you.
-p: 会社員です。 = I work for a company.
-p: 趣味は何ですか？ = What are your hobbies?
-p: サーフィンが好きです。 = I like surfing.
-p: 毎日走ります。 / 毎日、走ります。 = I run every day.
-p: 私もです。 / 私も。 / 僕もです。 = Me too. | mo means also. boku is a casual I that many young men use.
-p: 本当ですか？ / 本当？ = Really?
-p: あまり好きじゃないです。 / あまり好きではありません。 = I don't like it much.
-w job: 学生 = a student; 教師 = a teacher; 会社員 = an office worker; 料理人 = a chef; 看護師 = a nurse; エンジニア = an engineer
-w hobby: サーフィン = surfing; 音楽 = music; 料理 = cooking; サッカー = soccer; 映画 = movies; 旅行 = travelling; ゲーム = games; 筋トレ = weights; 日本の食べ物 = Japanese food
-w often: 毎日 = every day; 毎週 = every week; 週末に = on the weekend; 時々 = sometimes; 週に三回 = three times a week
-f: {job}です。 = I'm {job}.
-f: {hobby}が好きです。 = I like {hobby}.
-f: {hobby}が大好きです。 = I love {hobby}.
-f: {hobby}は好きですか？ = Do you like {hobby}?
-f: {often}運動します。 / {often}、運動します。 = I exercise {often}.
-h: 好き: to like | It isn't a verb, it's a describing word: サーフィンが好きです (saafin ga suki desu), surfing is likeable to me. The thing you like takes ga.
-h: します: to do | Put it after an activity and it's a verb: 料理します (ryouri shimasu) I cook, 勉強します (benkyou shimasu) I study.
-t: みほ | At a language exchange in Tokyo | Find out what you have in common
-< お仕事は何ですか？ = What's your job?
-? Tell her
-> {job}です / {*}です / 学生です
-+ そうですか。 = I see.
-< 趣味は何ですか？ = What are your hobbies?
-? Tell her something you're into
-> {hobby}が好きです / {hobby}が大好きです / {hobby}です / {*}が好きです
-+ 私もです！ = Me too!
-< よくしますか？ = Do you do it often?
-? Say how often
-> {often}します / はい、{often}します / {often} / 時々します / はい
-< カラオケは好きですか？ = Do you like karaoke?
-? Be honest
-> はい、好きです / 大好きです / あまり好きじゃないです / いいえ、あまり / はい、大好きです / わかりません
-+ ははは！ = Hahaha!
-< 今晩、みんなで行きます。一緒にどうですか？ = We're all going tonight. Want to join?
-? Say yes
-> はい、行きます / いいですね / はい、ぜひ / 行きましょう / ぜひ / 行きたいです
-+ じゃあ、七時に駅で！ = Then seven o'clock at the station!
-m: Tell the mirror three things you like and one you don't, in Japanese.
+#25 How people really talk | Follow the short, casual words friends use with each other
+g: How is Tom feeling? | Wrecked | Angry | Bored
+d: けん: お疲れ！元気？ = Hey! How are you?
+d: Tom: うん、元気。でも、めっちゃ眠い。 = Yeah, good. But I'm so sleepy.
+d: けん: マジで？どうしたの？ = Seriously? What happened?
+d: Tom: 昨日、カラオケに行った。 = I went to karaoke yesterday.
+d: けん: いいなあ！楽しかった？ = I'm jealous! Was it fun?
+d: Tom: うん、すごく楽しかった。 = Yeah, really fun.
+d: けん: 今度、一緒に行こうよ。 = Let's go together next time.
+d: Tom: うん、行こう！ = Yeah, let's go!
+p: 元気？ / 最近どう？ = How are you? | For mates only. With anyone older or new, keep the です (desu).
+p: マジで？ / 本当？ / マジ？ = Seriously? | 本当 (hontou) is safe with everyone. マジ (maji) is for friends.
+p: やばい！ = Wow! | Amazing, terrible, delicious, scary. The voice tells you which.
+p: なるほど。 / そうなんだ。 = I see. | Japanese listeners make a noise every few seconds: うん (un), へえ (hee), なるほど (naruhodo). It means I'm with you.
+p: 大丈夫、大丈夫。 / 気にしないで。 = No worries.
+p: どっちでもいいよ。 / 何でもいいよ。 = I don't mind.
+p: さあ… / わからない。 = No idea.
+p: いいよ！ / いいね！ = Sure!
+w vibe: 眠い = sleepy; 楽しい = fun; やばい = crazy; うまい = tasty; つらい = tough; 暑い = hot
+w plain: 行く = go; 食べる = eat; 飲む = drink; 帰る = go home; 見る = look; する = do it
+w casual: 仕事 = work; 学校 = school; 週末 = the weekend; 旅行 = the trip; テスト = the test
+w shall: 行こう = go; 食べよう = eat; 飲もう = drink; 帰ろう = go home; 遊ぼう = hang out
+f: めっちゃ{vibe}！ / すごく{vibe}！ / めっちゃ{vibe}。 = So {vibe}!
+f: 一緒に{plain}？ = Want to {plain} together?
+f: {casual}、どうだった？ / {casual}はどうだった？ = How was {casual}?
+f: じゃあ、{shall}！ = OK, let's {shall}!
+h: Drop the です | Among friends the polite ending falls off: 眠いです (nemui desu) is just 眠い (nemui), 行きますか (ikimasu ka) is just 行く (iku)? with your voice going up.
+h: Who says what | Use the short forms with people who use them with you. With shop staff, bosses and friends' parents, stay polite. Nobody minds a visitor being too polite.
+t: けん | On a rooftop in Osaka with a couple of his mates | Keep up with how friends really talk
+< お疲れ！元気？ = Hey! How are you?
+? Say hi and how you are
+> うん、元気 / 元気 / 元気だよ / めっちゃ{vibe} / うん、元気！けんは？ / まあまあ / お疲れ
++ そっか、そっか。 = I see, I see.
+< 昨日、有名な歌手に会ったよ。 = I met a famous singer yesterday.
+< また携帯をなくしちゃった。 = I've lost my phone again.
+? React to that
+> マジで？ / 本当？ / やばい！ / えー！ / すごい！ / へえ！ / マジ？
++ 本当だよ！ = It's true!
+< この曲、好き？ = Do you like this song?
+? Say what you think
+> うん、好き / 好き / うん、めっちゃ好き / あんまり / まあまあ / 大好き / うん、いいね
++ いいよね。 = It's good, isn't it?
+< 外に行く？ここにいる？ = Go out? Or stay here?
+? Pick one, or say you don't mind
+> どっちでもいいよ / ここにいる / ここがいい / 外に行く / 外に行こう / 何でもいいよ
++ オッケー。 = OK.
+< じゃあ、もう一杯飲む？ = So, another drink?
+? Say sure, or get out of it
+> いいよ！ / うん、飲む / 飲もう！ / いいね！ / ごめん、今日はちょっと / もう帰る / うん
++ よし、飲もう！ = Right, let's drink!
+m: Listen to someone talk for a minute today and nod along in Japanese: うん (un), へえ (hee), なるほど (naruhodo).
 
-# Making plans | Invite someone, agree a time and place, and get out of it politely
+#10 Making plans | Invite someone, agree a time and place, and get out of it politely
 g: What are they doing? | Eating together on Saturday | Studying tonight | Going to a wedding
 d: Tom: 土曜日、ひまですか？ = Are you free on Saturday?
 d: ゆき: はい、ひまです。 = Yes, I'm free.
@@ -505,7 +616,59 @@ t: ゆき | By message, then on the phone | Ask her to do something and lock in 
 > 私も楽しみです / 楽しみです / じゃあ、また / 僕も楽しみです / またね / じゃあ、{when}ね
 m: Say your plans for the weekend out loud in Japanese, at least two of them.
 
-# Your weekend | Tell someone what you did
+#23 Your day | Say what you do from morning to night and ask about theirs
+g: What does Riku do in the morning? | He goes running | He sleeps in | He walks the dog
+d: Tom: りくさんは何時に起きますか？ = What time do you get up, Riku?
+d: りく: 毎朝六時に起きます。 = I get up at six every morning.
+d: Tom: 六時ですか？早いですね！ = Six? That's early!
+d: りく: 仕事の前に走りますから。トムさんは？ = Because I run before work. And you, Tom?
+d: Tom: 八時に起きて、コーヒーを飲みます。 = I get up at eight and drink a coffee.
+d: りく: 仕事の後は、何をしますか？ = What do you do after work?
+d: Tom: ジムに行きます。それから、晩ご飯を作ります。 = I go to the gym. Then I make dinner.
+d: りく: いいですね。僕は十時に寝ます。 = Nice. I go to sleep at ten.
+p: 何時に起きますか？ / 毎日何時に起きますか？ = What time do you get up?
+p: 早く起きます。 / 朝早く起きます。 = I get up early.
+p: いつも何をしますか？ / 普段は何をしますか？ = What do you usually do?
+p: 朝ご飯は食べません。 / 朝ご飯を食べません。 = I don't eat breakfast.
+p: まだです。 = Not yet.
+p: もう食べました。 = I've already eaten.
+p: もう寝ます。 / そろそろ寝ます。 = I'm going to bed now.
+p: おやすみなさい。 / おやすみ。 = Good night.
+w rout: 起きます = get up; シャワーを浴びます = have a shower; 朝ご飯を食べます = have breakfast; 仕事に行きます = go to work; 昼ご飯を食べます = have lunch; 晩ご飯を食べます = have dinner; 寝ます = go to bed
+w after: ジムに行きます = go to the gym; 料理します = cook; 犬と散歩します = walk the dog; 休みます = rest; 買い物をします = do the shopping; 友達に電話します = call a friend
+w freq: いつも = always; よく = often; たまに = occasionally; 時々 = sometimes
+w meal: 朝ご飯 = breakfast; 昼ご飯 = lunch; 晩ご飯 = dinner; お弁当 = a packed lunch
+f: {clock}に{rout}。 = I {rout} at {clock}.
+f: 仕事の後、{after}。 / 仕事の後で、{after}。 = After work I {after}.
+f: {freq}{after}。 / {freq}、{after}。 = I {freq} {after}.
+f: 何時に{rout}か？ = What time do you {rout}?
+f: もう{meal}を食べましたか？ = Have you had {meal} yet?
+h: に pins down the time | 七時に起きます (shichiji ni okimasu), I get up at seven. Clock times and days take に (ni). 今日 (kyou), 明日 (ashita) and 毎日 (mainichi) don't.
+h: Before and after | 仕事の前に (shigoto no mae ni) is before work, 仕事の後で (shigoto no ato de) is after work. Swap in any noun: ご飯の前に (gohan no mae ni), before the meal.
+t: りく | Over breakfast in a share house kitchen in Nagoya | Swap your daily routines
+< おはようございます！よく寝ましたか？ = Good morning! Did you sleep well?
+? Tell him how you slept
+> はい、よく寝ました / はい / よく寝ました / いいえ、あまり / まあまあです / おはようございます。はい、よく寝ました
++ コーヒー、ありますよ。 = There's coffee.
+< トムさんは、いつも何時に起きますか？ = What time do you usually get up, Tom?
+? Tell him
+> {clock}に起きます / {clock}です / いつも{clock}に起きます / 早く起きます / {clock}ごろです
++ 僕と同じですね。 = Same as me.
+< 仕事の後は、何をしますか？ = What do you do after work?
+? Say what you do
+> {after} / 仕事の後、{after} / {freq}{after} / ジムに行きます / 何もしません / いつも{after}
++ へえ、いいですね。 = Oh, nice.
+< オーストラリアでは、何時に晩ご飯を食べますか？ = What time do people have dinner in Australia?
+? Tell him
+> {clock}に食べます / {clock}ごろです / {clock}です / 六時ごろです / 早いです / 七時に食べます
++ 日本と同じぐらいですね。 = About the same as Japan.
+< これから走りに行きます。一緒にどうですか？ = I'm going for a run now. Want to join?
+? Say yes, or say not today
+> はい、行きます / いいですね / 行きましょう / 今日はちょっと… / いいえ、疲れました / はい、行きましょう
++ じゃあ、また後で！ = See you later, then!
+m: Tonight in bed, go through your whole day in Japanese: 起きます (okimasu), 朝ご飯を食べます (asagohan o tabemasu)…
+
+#11 Your weekend | Tell someone what you did
 g: How was his weekend? | Fun, he went to the beach | Boring, he slept | Busy, he worked
 d: けん: 週末はどうでしたか？ = How was your weekend?
 d: Tom: 楽しかったです！土曜日に海に行きました。 = It was fun! On Saturday I went to the beach.
@@ -552,7 +715,7 @@ t: けん | Monday morning at the gym | Tell him about your weekend and ask abou
 + 携帯を海に落としました！ = I dropped my phone in the sea!
 m: Before bed tonight, say five things you did today in Japanese.
 
-# When things go wrong | Say you're sick, you've lost something or you need help
+#12 When things go wrong | Say you're sick, you've lost something or you need help
 g: What's happened? | He left his bag on the train | He missed his flight | He's sick
 d: Tom: すみません、助けてください。かばんをなくしました。 = Excuse me, please help me. I've lost my bag.
 d: 駅員: どこでなくしましたか？ = Where did you lose it?
@@ -571,7 +734,7 @@ p: 気分が悪いです。 = I feel sick.
 p: 大丈夫ですか？ = Are you all right?
 p: アレルギーがあります。 = I have an allergy.
 w lost: パスポート = my passport; 財布 = my wallet; 携帯 = my phone; かばん = my bag; 鍵 = my key; 切符 = my ticket
-w body: 頭 = head; お腹 = stomach; 背中 = back; 喉 = throat; 足 = leg; 歯 = tooth
+w body: 頭 = head; お腹 = stomach; 背中 = back; 喉 = throat; 足 = leg; 歯 = tooth; 手 = hand; 耳 = ear
 w where: 電車の中 = on the train; バスの中 = on the bus; 駅 = at the station; タクシーの中 = in a taxi; レストラン = at a restaurant
 w want: 病院に行き = go to a hospital; 休み = rest; 水を飲み = drink water; 寝 = sleep; 帰り = go home
 f: {lost}をなくしました。 = I've lost {lost}.
@@ -601,110 +764,7 @@ t: 駅員さん | At the lost property office in Shinjuku | Report what you lost
 + よかったですね！ = That's great!
 m: Pat your pockets and name what's in them in Japanese.
 
-== Making friends
-# Family and mates | Describe the people in your life
-g: What does Miho's sister have? | Five cats | Five kids | A café in Kobe
-d: みほ: この人、だれ？ = Who's this?
-d: Tom: 弟です。十九歳です。 = My younger brother. He's nineteen.
-d: みほ: トムさんに似てるね！仲はいいの？ = He looks like you! Do you get on well?
-d: Tom: はい、とても面白いです。みほさんは、兄弟がいますか？ = Yes, he's really funny. Do you have any brothers or sisters, Miho?
-d: みほ: 姉が一人いるよ。私よりまじめ。 = I have one older sister. She's more serious than me.
-d: Tom: お姉さんはどこに住んでいますか？ = Where does your sister live?
-d: みほ: 尾道。猫が五匹いるの！ = Onomichi. She has five cats!
-d: Tom: 五匹？猫に会いたいです！ = Five? I want to meet the cats!
-p: 兄弟がいますか？ / 兄弟はいますか？ / ご兄弟はいますか？ = Do you have any brothers or sisters? | kyoudai looks like "brothers", but it covers sisters too.
-p: 姉が一人います。 = I have one older sister.
-p: 弟は十九歳です。 = My younger brother is nineteen. | Number plus sai. Twenty is odd: hatachi.
-p: 弟はとても面白いです。 / 弟はすごく面白いです。 = My younger brother is really funny.
-p: とても仲がいいです。 / すごく仲がいいです。 = We get on really well.
-p: 弟は私より背が高いです。 = My younger brother is taller than me.
-p: 友達に会いたいです。 = I miss my friends. | Word for word "I want to see my friends". That's how you say you miss someone.
-p: 何歳ですか？ / おいくつですか？ = How old are you? | Fine between people your age. With anyone older, ask oikutsu desu ka, or don't ask.
-w kin: 父 = my dad; 母 = my mum; 姉 = my older sister; 妹 = my younger sister; 祖父 = my grandad; 祖母 = my grandma; 親友 = my best mate
-w trait: 優しい = kind; 面白い = funny; まじめ = serious; 明るい = cheerful; おとなしい = quiet; 頑固 = stubborn; 背が高い = tall
-w age: 十八歳 = eighteen; 二十歳 = twenty; 二十五歳 = twenty-five; 三十歳 = thirty; 四十二歳 = forty-two
-f: {kin}はとても{trait}です。 / {kin}はすごく{trait}です。 = {kin} is really {trait}.
-f: {kin}と仲がいいです。 / {kin}とは仲がいいです。 = I get on well with {kin}.
-f: {kin}は{live}に住んでいます。 = {kin} lives {live}.
-f: 兄は{age}です。 = My older brother is {age}.
-f: {kin}に会いたいです。 = I miss {kin}.
-h: Two words for family | 父 (chichi) is my dad, お父さん (otousan) is yours. Same with 母 (haha) and お母さん (okaasan), 姉 (ane) and お姉さん (oneesan). The plain word for your own, the polite one for everyone else's.
-h: より means than | 弟は私より背が高いです (otouto wa watashi yori se ga takai desu): my brother, than me, is tall. "Tall" doesn't change and there's no word for "more".
-t: みほ | In a café in Kobe, looking at photos on your phone | Tell her about your people
-< いい写真！この人、だれ？ = Great photo! Who's this?
-? Tell her who it is
-> {kin}です / {who}です / それは{kin}です / 私の{who}です
-+ へえ、いい笑顔！ = Oh, what a smile!
-< どんな人？ = What are they like?
-? Describe them
-> とても{trait}です / {trait}です / {kin}はとても{trait}です / すごく{trait}です / 私より{trait}です
-+ 会ってみたいな。 = I'd love to meet them.
-< 兄弟はいるの？ = Do you have any brothers or sisters?
-? Tell her
-> はい、弟がいます / 兄がいます / 姉が一人います / 妹がいます / いいえ、いません / 一人っ子です / はい、います
-+ そうなんだ。 = Oh, right.
-< 家族と仲いい？ = Do you get on with your family?
-? Say how it is
-> はい、とても仲がいいです / 仲がいいです / {kin}と仲がいいです / まあまあです / 時々けんかします / はい
-+ 家族は大事だよね。 = Family matters, doesn't it?
-< ところで、何歳なの？ = By the way, how old are you?
-? Tell her
-> {age}です / {age} / {*}歳です
-+ え、見えない！ = What? You don't look it!
-m: Open your camera roll and describe three people in Japanese, one line each.
-
-# Buying clothes | Find your size and colour, and decide
-g: What does Tom do with the jeans? | He buys them and wears them home | He leaves them, they're too tight | He swaps them for shoes
-d: 店員: いらっしゃいませ。ジーンズをお探しですか？ = Welcome. Are you looking for jeans?
-d: Tom: はい。でも、日本のサイズがわかりません。 = Yes, but I don't know Japanese sizes.
-d: 店員: こちらはいかがですか？ = How about these?
-d: Tom: 試着します。…うーん、ちょっときついです。 = I'll try them on. … Hmm, they're a bit tight.
-d: 店員: では、もう少し大きいサイズをどうぞ。 = Here's a slightly bigger size, then.
-d: Tom: あ、ぴったりです！黒もありますか？ = Oh, they fit perfectly! Do you have black too?
-d: 店員: はい、ございます。よくお似合いですよ。 = Yes, we do. They really suit you.
-d: Tom: じゃあ、これにします。履いて帰ってもいいですか？ = I'll take these, then. Can I wear them home?
-d: 店員: もちろんです！ = Of course!
-p: ちょっときついです。 / 少しきついです。 / きついです。 = It's a bit tight.
-p: もっと大きいサイズはありますか？ / もう少し大きいサイズはありますか？ / 大きいサイズはありますか？ = Do you have a bigger size? | Swap ookii for chiisai and you've asked for a smaller one.
-p: ぴったりです！ / ちょうどいいです！ = It fits perfectly!
-p: 他の色はありますか？ / 違う色はありますか？ / 別の色はありますか？ = Do you have other colours?
-p: 似合いますか？ / 似合っていますか？ = Does it suit me?
-p: とても似合っています。 / よく似合っています。 / すごく似合っています。 = It really suits you.
-p: 少し考えます。 / ちょっと考えます。 = I'll think about it. | The easy way out of a shop. Nobody will push you.
-p: 免税になりますか？ / 免税できますか？ = Can I get it tax free? | Have your passport on you when you ask.
-w wear: ジーンズ = jeans; セーター = a jumper; 上着 = a jacket; ズボン = pants; スニーカー = sneakers; 靴下 = socks; 着物 = a kimono
-w shade: 黒 = black; 白 = white; 青 = blue; 赤 = red; 緑 = green; グレー = grey
-w fit: きつい = tight; ゆるい = loose; 大きい = big; 小さい = small; 長い = long; 短い = short; 派手 = loud
-f: {wear}を探しています。 = I'm looking for {wear}.
-f: ちょっと{fit}です。 / 少し{fit}です。 = It's a bit {fit}.
-f: {shade}はありますか？ / {shade}もありますか？ = Do you have it in {shade}?
-f: {shade}にします。 / {shade}をください。 = I'll take the {shade} one.
-h: Bigger and a bit bigger | もっと大きい (motto ookii) is bigger, もう少し大きい (mou sukoshi ookii) is a bit bigger. The describing word itself stays the same.
-h: Three ways to wear | Tops: 着ます (kimasu). Anything you step into, like pants, socks and shoes: 履きます (hakimasu). Hats: かぶります (kaburimasu).
-t: 店員さん | In a denim shop in Kojima, Okayama | Find your size and your colour, then decide
-< いらっしゃいませ。何をお探しですか？ = Welcome. What are you looking for?
-? Tell them
-> {wear}を探しています / {wear}はありますか？ / {wear}です / {wear}
-+ こちらです。どうぞ、ご試着ください。 = Over here. Please, try some on.
-< サイズはいかがですか？ = How's the size?
-? Say how it fits
-> ちょっと{fit}です / 少し{fit}です / ぴったりです / ちょうどいいです / もっと大きいサイズはありますか？ / もっと小さいサイズはありますか？
-+ わかりました。 = OK.
-< 他の色もありますよ。 = It comes in other colours too.
-? Ask for a colour
-> {shade}はありますか？ / {shade}もありますか？ / {shade}がいいです / {shade}をお願いします / 何色がありますか？
-+ はい、ございます。どうぞ。 = Yes, we do. Here you go.
-< わあ、とてもお似合いですよ！ = Wow, it really suits you!
-? React
-> ありがとうございます / 本当ですか？ / 似合いますか？ / うれしいです / ちょっと派手です
-+ 本当に素敵ですよ。 = It looks great, honestly.
-< では、どうされますか？ = So, what would you like to do?
-? Decide
-> これにします / {shade}にします / 少し考えます / これをください / {shade}をください / ちょっと考えます
-+ かしこまりました。 = Certainly.
-m: When you get dressed tomorrow, say the colour of each thing as you put it on.
-
-# At the chemist | Say what's wrong, how long it's been and how to take the medicine
+#15 At the chemist | Say what's wrong, how long it's been and how to take the medicine
 g: What's wrong with Tom? | A sore throat and a bit of a fever | A sore knee | He can't sleep
 d: 薬剤師: どうされましたか？ = What's the matter?
 d: Tom: 昨日から喉が痛いです。 = I've had a sore throat since yesterday.
@@ -760,118 +820,215 @@ t: 薬剤師さん | At a late-night chemist in Sapporo, snow outside | Explain 
 > ありがとうございます / ありがとうございました / はい、ありがとうございます
 m: Next time something's sore after training, say it in Japanese: body part, "ga itai desu".
 
-# On the phone | Book a table, handle a bad line and leave your name
-g: What time is the table? | Eight, because seven is full | Seven, for two people | They have no tables
-d: お店: お電話ありがとうございます。お好み焼きのはなです。 = Thanks for calling. This is Hana Okonomiyaki.
-d: Tom: すみません、明日の夜、予約したいんですが… = Hello, I'd like to book for tomorrow night…
-d: お店: はい、何名様ですか？ = Yes, for how many?
-d: Tom: 四人です。七時は空いていますか？ = Four. Is seven free?
-d: お店: 申し訳ございません。七時はいっぱいです。八時はいかがですか？ = I'm so sorry, seven is full. How about eight?
-d: Tom: 八時で大丈夫です。 = Eight is fine.
-d: お店: お名前をお願いします。 = Your name, please.
-d: Tom: ミラーです。ミルクのミです。 = Miller. "Mi" as in milk.
-d: お店: ミラー様ですね。お待ちしております！ = Miller, got it. We look forward to seeing you!
-p: もしもし。 = Hello? | Only on the phone, never face to face.
-p: 予約したいんですが… / 予約したいんですけど… / 予約をしたいんですが… = I'd like to make a booking…
-p: 七時は空いていますか？ / 七時、空いていますか？ = Is seven free?
-p: 今、大丈夫ですか？ / 今、話せますか？ = Can you talk now? | A kind way to start any call: "is now OK?"
-p: よく聞こえません。 / すみません、よく聞こえません。 / 聞こえません。 = I can't hear you very well.
-p: 電波が悪いです。 / 電波が悪いみたいです。 = The reception is bad.
-p: 後でかけ直します。 / またかけ直します。 / 後で電話します。 = I'll call you back later.
-p: 失礼します。 = Goodbye. | How polite calls end. Friends just say "jaa ne".
-w call: 予約し = make a booking; 予約を変え = change my booking; キャンセルし = cancel; 店長と話し = speak to the manager; 質問をし = ask a question
-w people: 二人 = two people; 三人 = three people; 四人 = four people; 五人 = five people; 六人 = six people
-w slot: 明日の夜 = tomorrow night; 金曜日の夜 = Friday night; 土曜日の昼 = Saturday lunchtime; 日曜日の朝 = Sunday morning; 来週の月曜日 = next Monday
-w seat: 窓側の席 = a window table; 静かな席 = a quiet table; カウンター席 = a counter seat; 外の席 = an outside table; 個室 = a private room
-f: {call}たいんですが… / {call}たいんですけど… = I'd like to {call}…
-f: {people}で予約したいんですが… / {people}で予約したいんですけど… = I'd like to book for {people}…
-f: {slot}は空いていますか？ / {slot}、空いていますか？ = Is {slot} free?
-f: {seat}をお願いします。 / {seat}がいいです。 = I'd like {seat}, please.
-h: んですが…: the soft start | 予約したいんですが… (yoyaku shitain desu ga): I'd like to book, but… Stop right there. The gap invites them to help, and they will.
-h: Your name in beats | Japanese doesn't spell names, it says them in beats: Miller is mi-ra-a. Work out yours once and use it everywhere.
-t: お店の人 | On the phone to an okonomiyaki place in Hiroshima | Book a table
-< はい、お電話ありがとうございます。 = Hello, thanks for calling.
-? Say you'd like to book
-> 予約したいんですが… / {people}で予約したいんですが… / すみません、予約したいんですが… / 予約をお願いします
-+ はい、ありがとうございます。 = Yes, thank you.
-< いつがよろしいですか？ = When would you like to come?
-? Give a day, and a time if you can
-> {slot}です / {slot}をお願いします / {slot}、{time}です / {when}です / {slot}
-+ はい、空いています。 = Yes, we're free then.
-< 何名様ですか？ = For how many?
-? Say how many
-> {people}です / {people} / 一人です
-< お席のご希望はありますか？ = Any preference for where you sit?
-? Choose, or say anywhere is fine
-> {seat}をお願いします / {seat}がいいです / {seat}はありますか？ / どこでも大丈夫です / 特にありません
-+ かしこまりました。 = Certainly.
-< お名前をお願いします。 = Your name, please.
-? Give your name
-> {*}です / {*}と申します / 名前は{*}です
-< もしもし？もしもし？お名前が聞こえません！ = Hello? Hello? I can't hear your name!
-? Say it again, or blame the reception
-> {*}です / 電波が悪いです / もしもし、{*}です / 聞こえますか？ / すみません、電波が悪いです
-+ あ、聞こえました！お待ちしております。 = Ah, got it! See you then.
-m: Work out your name in Japanese beats and say it slowly three times, as if the line is bad.
+== Making friends
+#9 What you're into | Talk about your job, what you like and how often you do it
+g: What do they both like? | Surfing | Cooking | Karaoke
+d: みほ: お仕事は何ですか？ = What's your job?
+d: Tom: 電気工事士です。みほさんは？ = I'm an electrician. And you, Miho?
+d: みほ: 教師です。趣味は何ですか？ = I'm a teacher. What are your hobbies?
+d: Tom: サーフィンが好きです。毎週します。 = I like surfing. I do it every week.
+d: みほ: 私もサーフィンが好きです！ = I like surfing too!
+d: Tom: 本当ですか？一緒に行きましょう！ = Really? Let's go together!
+d: みほ: いいですね！ = Sounds good!
+p: お仕事は何ですか？ = What's your job? | If you teach, call yourself kyoushi. Sensei is what other people call you.
+p: 会社員です。 = I work for a company.
+p: 趣味は何ですか？ = What are your hobbies?
+p: サーフィンが好きです。 = I like surfing.
+p: 毎日走ります。 / 毎日、走ります。 = I run every day.
+p: 私もです。 / 私も。 / 僕もです。 = Me too. | mo means also. boku is a casual I that many young men use.
+p: 本当ですか？ / 本当？ = Really?
+p: あまり好きじゃないです。 / あまり好きではありません。 = I don't like it much.
+w job: 学生 = a student; 教師 = a teacher; 会社員 = an office worker; 料理人 = a chef; 看護師 = a nurse; エンジニア = an engineer
+w hobby: サーフィン = surfing; 音楽 = music; 料理 = cooking; サッカー = soccer; 映画 = movies; 旅行 = travelling; ゲーム = games; 筋トレ = weights; 日本の食べ物 = Japanese food
+w often: 毎日 = every day; 毎週 = every week; 週末に = on the weekend; 時々 = sometimes; 週に三回 = three times a week
+f: {job}です。 = I'm {job}.
+f: {hobby}が好きです。 = I like {hobby}.
+f: {hobby}が大好きです。 = I love {hobby}.
+f: {hobby}は好きですか？ = Do you like {hobby}?
+f: {often}運動します。 / {often}、運動します。 = I exercise {often}.
+h: 好き: to like | It isn't a verb, it's a describing word: サーフィンが好きです (saafin ga suki desu), surfing is likeable to me. The thing you like takes ga.
+h: します: to do | Put it after an activity and it's a verb: 料理します (ryouri shimasu) I cook, 勉強します (benkyou shimasu) I study.
+t: みほ | At a language exchange in Tokyo | Find out what you have in common
+< お仕事は何ですか？ = What's your job?
+? Tell her
+> {job}です / {*}です / 学生です
++ そうですか。 = I see.
+< 趣味は何ですか？ = What are your hobbies?
+? Tell her something you're into
+> {hobby}が好きです / {hobby}が大好きです / {hobby}です / {*}が好きです
++ 私もです！ = Me too!
+< よくしますか？ = Do you do it often?
+? Say how often
+> {often}します / はい、{often}します / {often} / 時々します / はい
+< カラオケは好きですか？ = Do you like karaoke?
+? Be honest
+> はい、好きです / 大好きです / あまり好きじゃないです / いいえ、あまり / はい、大好きです / わかりません
++ ははは！ = Hahaha!
+< 今晩、みんなで行きます。一緒にどうですか？ = We're all going tonight. Want to join?
+? Say yes
+> はい、行きます / いいですね / はい、ぜひ / 行きましょう / ぜひ / 行きたいです
++ じゃあ、七時に駅で！ = Then seven o'clock at the station!
+m: Tell the mirror three things you like and one you don't, in Japanese.
 
-== Holding your own
-# Telling a travel story | Say where you went, how you got there and what went wrong
-g: What went wrong? | He slept past his stop | He lost his ticket | It rained all day
-d: だいき: 日光に行ったの？どうだった？ = You went to Nikko? How was it?
-d: Tom: 楽しかったですが、大変でした。 = It was fun, but it was rough.
-d: だいき: え、なんで？ = What, why?
-d: Tom: 帰りの電車で寝てしまいました。 = I fell asleep on the train back.
-d: だいき: うそ！それで？ = No way! And then?
-d: Tom: 起きたら、終点でした。電車はもうありませんでした。 = When I woke up, it was the last stop. There were no more trains.
-d: だいき: やばい！どうしたの？ = Yikes! What did you do?
-d: Tom: 近くの温泉に泊まりました。最高でした！ = I stayed at a hot spring nearby. It was the best!
-d: だいき: なんだ、ラッキーじゃん！ = Oh, so you got lucky!
-p: 電車で寝てしまいました。 / 電車で寝ちゃいました。 = I fell asleep on the train.
-p: 道に迷ってしまいました。 / 道に迷っちゃいました。 / 道に迷いました。 = I got lost.
-p: でも、楽しかったです。 / でも楽しかったです。 = But it was fun.
-p: 京都に三日間いました。 / 三日間、京都にいました。 = I was in Kyoto for three days.
-p: 新幹線で行きました。 = I went by bullet train.
-p: それで、どうしましたか？ / それで、どうしたんですか？ = So what did you do? | sorede keeps any story going: "and so?"
-p: 京都に行ったことがあります。 = I've been to Kyoto.
-p: 最高でした！ = It was the best! | Friends say it without desu: saikou!
-w link: まず = first; それから = then; その後 = after that; 次の日 = the next day; 最後に = finally
-w oops: 電車で寝て = fell asleep on the train; 道に迷って = got lost; 電車を間違えて = got the wrong train; 財布を忘れて = forgot my wallet; バスに乗り遅れて = missed the bus; 食べすぎて = ate too much
-w trek: 沖縄 = Okinawa; 北海道 = Hokkaido; 奈良 = Nara; 韓国 = Korea; 台湾 = Taiwan; ベトナム = Vietnam
-w by: 新幹線で = by bullet train; 飛行機で = by plane; 車で = by car; 船で = by boat; 自転車で = by bike
-f: {oops}しまいました。 = I {oops}.
-f: {link}、{did}。 = {link}, I {did}.
-f: {trek}に行ったことがありますか？ = Have you ever been to {trek}?
-f: {trek}に{stay}いました。 / {stay}、{trek}にいました。 = I was in {trek} {stay}.
-f: {by}行きました。 = I went {by}.
-h: てしまいました: oops | 寝ました (nemashita) is I slept. 寝てしまいました (nete shimaimashita) is I slept and I wish I hadn't. Friends squash it to 寝ちゃった (nechatta).
-h: ことがあります: have you ever | 行ったことがあります (itta koto ga arimasu), I've been. Add ka to ask. It's about ever in your life, so don't put a date with it.
-t: だいき | At a hot spring footbath in Beppu | Tell him about a trip you took
-< 旅行、どこに行ったの？ = Where did you go on your trip?
-? Say where you went
-> {trek}に行きました / {*}に行きました / {trek}です / {trek}
-+ いいなあ！ = I'm so jealous!
-< どうやって行ったの？ = How did you get there?
+#24 Dinner with friends | Get a table, ask what's good, share the plates and say cheers
+g: What do they drink first? | Beer | Tea | Sake
+d: 店員: いらっしゃいませ！何名様ですか？ = Welcome! How many people?
+d: だいき: 二人です。 = Two.
+d: 店員: お飲み物は？ = Anything to drink?
+d: だいき: とりあえず、ビールを二つお願いします。 = Two beers to start, please.
+d: Tom: おすすめは何ですか？ = What do you recommend?
+d: 店員: 今日は刺身がおすすめです。 = Today the sashimi is good.
+d: Tom: じゃあ、それをお願いします。 = I'll have that, then.
+d: だいき: じゃあ、乾杯！ = Well then, cheers!
+p: 二人です。 = Two people. | They'll ask 何名様ですか (nanmeisama desu ka). Holding up two fingers works as well.
+p: おすすめは何ですか？ / おすすめはありますか？ = What do you recommend?
+p: とりあえず、ビールをお願いします。 / とりあえずビールで。 / とりあえず、ビールをください。 = A beer to start, please. | The most Japanese opening order there is: toriaezu biiru.
+p: 乾杯！ = Cheers! | Wait until everyone has a glass. Nobody drinks before the 乾杯 (kanpai).
+p: いただきます。 = Thanks for the food. (before eating) | Literally I humbly receive. Say it before the first bite, even alone.
+p: ごちそうさまでした。 = Thanks for the meal. (after eating) | Say it to the cook, or to the staff on your way out.
+p: これは食べられません。 / すみません、これは食べられません。 = I can't eat this.
+p: お腹がいっぱいです。 / もうお腹がいっぱいです。 = I'm full.
+w dish: 刺身 = sashimi; 唐揚げ = fried chicken; 枝豆 = edamame; 焼き魚 = grilled fish; 豆腐 = tofu; ご飯 = rice
+w avoid: 肉 = meat; 魚 = fish; 卵 = egg; 乳製品 = dairy; えび = prawns; ナッツ = nuts
+w table: お皿 = a plate; お箸 = chopsticks; お水 = some water; 塩 = salt; 醤油 = soy sauce; メニュー = the menu
+w taste: おいしい = delicious; 辛い = spicy; 甘い = sweet; 熱い = hot; しょっぱい = salty
+f: {dish}を一つお願いします。 / {dish}を一つください。 = One serve of {dish}, please.
+f: {avoid}は食べられません。 = I can't eat {avoid}.
+f: {table}をもらえますか？ / {table}をお願いします。 = Can I have {table}?
+f: これ、{taste}ですね！ = This is {taste}!
+h: Look after each other's glass | You don't pour your own drink. Fill theirs, and they'll fill yours. Want no more? Leave it full.
+h: もらえますか: could I have? | Softer than ください (kudasai): お水をもらえますか (omizu o moraemasu ka), could I have some water? Works for anything you can point at.
+t: だいき | In a noisy little izakaya in Beppu | Order, share and have a good night
+< ここ、いいお店でしょう？何を飲みますか？ = Nice place, isn't it? What'll you drink?
+? Order a drink
+> とりあえず、ビールをお願いします / ビールをお願いします / {drink}をお願いします / {drink}をください / {drink} / とりあえずビールで
++ すみません！ビール二つ！ = Excuse me! Two beers!
+< 食べられないものはありますか？ = Is there anything you can't eat?
 ? Tell him
-> {by}行きました / {by}
-< どうだった？ = How was it?
-? Say how it was
-> 最高でした / とても{was}です / {was}です / 楽しかったですが、大変でした / 楽しかったです
-+ へえ、いいね。 = Oh, nice.
-< 何か困ったことはあった？ = Did anything go wrong?
-? Tell him what went wrong
-> {oops}しまいました / はい、{oops}しまいました / 道に迷いました / 雨が降りました
-+ あるある！ = Been there!
-< それで、どうしたの？ = So what did you do?
-? Tell him what you did next
-> {link}、{did} / {did} / 駅員さんに聞きました / ホテルに帰りました / タクシーに乗りました / 歩きました / 次の電車に乗りました
-+ やるね！ = Nice one!
-< 俺、オーストラリアに行ったことないんだ。 = I've never been to Australia.
-? Tell him he should come
-> ぜひ来てください / 来てください / 一緒に行きましょう / とてもきれいですよ / 来年、来てください
-+ 行く行く！ = I'm in!
-m: Tell the story of your worst travel day out loud: mazu, sorekara, sono ato, saigo ni.
+> {avoid}は食べられません / 何でも食べます / ありません / 大丈夫です / いいえ、ありません / 何でも大丈夫です
++ わかりました。 = Got it.
+< 何を食べましょうか？ = What shall we eat?
+? Pick something, or ask what's good
+> {dish}を食べましょう / {dish}がいいです / おすすめは何ですか？ / {dish}はどうですか？ / {dish}
++ いいですね。ビールも来ましたよ。 = Good. Here come the beers too.
+< じゃあ、乾杯！ = Well then, cheers!
+? Say it back
+> 乾杯！ / かんぱい！
++ ああ、おいしい！ = Ah, that's good!
+< どうですか？おいしいですか？ = How is it? Is it good?
+? Say what you think
+> おいしいです / とてもおいしいです / これ、{taste}ですね / はい、おいしいです / すごくおいしいです / ちょっと{taste}です
++ よかった！ = Great!
+< もう一杯どうですか？ = How about another one?
+? Accept, or say you're done
+> はい、お願いします / お願いします / もうお腹がいっぱいです / お腹がいっぱいです / 大丈夫です / いいですね
++ また来ましょうね。 = Let's come again.
+m: Before your next meal, put your hands together and say いただきます (itadakimasu). After it, ごちそうさまでした (gochisousama deshita).
 
-# A date | Pay a compliment, find out what matters to them and ask to meet again
+#26 Weather and a day out | Talk about the weather, pack for it and enjoy the view
+g: Why does Tom need a jacket? | It's cold at the top | It's raining | It's night-time
+d: ゆき: おはようございます！今日はいい天気ですね。 = Good morning! It's lovely weather today, isn't it?
+d: Tom: よかった！昨日は一日中雨でした。 = Great! It rained all day yesterday.
+d: ゆき: 上着を持ってきてください。山の上は寒いですよ。 = Please bring your jacket. It's cold at the top of the mountain.
+d: Tom: わかりました。滝は遠いですか？ = OK. Is the waterfall far?
+d: ゆき: いいえ、歩いて一時間です。 = No, it's an hour's walk.
+d: Tom: わあ、きれいな景色！ちょっと休みましょうか？ = Wow, what a beautiful view! Shall we have a rest?
+d: ゆき: そうですね。ここから富士山が見えますよ。 = Good idea. You can see Mount Fuji from here.
+d: Tom: 日本で一番きれいな場所です。 = It's the most beautiful place in Japan.
+p: 天気はどうですか？ / 今日の天気はどうですか？ = What's the weather like?
+p: いい天気ですね。 / 今日はいい天気ですね。 = Lovely weather, isn't it? | The national icebreaker. The right answer is そうですね (sou desu ne).
+p: 雨が降っています。 = It's raining.
+p: 遠いですか？ / ここから遠いですか？ = Is it far?
+p: ちょっと休みましょうか？ / 少し休みましょうか？ / 休みましょう。 = Shall we have a rest?
+p: きれいな景色ですね！ / いい景色ですね！ = What a beautiful view!
+p: 写真を撮ってもらえますか？ / 写真を撮ってください。 / すみません、写真を撮ってもらえますか？ = Could you take a photo for me?
+p: さあ、行きましょう！ / 行きましょう！ = Right, let's go!
+w sky: 晴れ = sunny; 雨 = rainy; 曇り = cloudy; 雪 = snowy; いい天気 = nice
+w temp: 暑い = hot; 寒い = cold; 暖かい = warm; 涼しい = cool; 風が強い = windy
+w gear: 上着 = your jacket; 帽子 = your hat; 水 = the water; 傘 = the umbrella; タオル = a towel; 日焼け止め = the sunscreen
+w sight: 滝 = the waterfall; 湖 = the lake; お城 = the castle; 森 = the forest; 川 = the river; 富士山 = Mount Fuji
+f: 明日は{sky}です。 / 明日は{sky}でしょう。 = Tomorrow will be {sky}.
+f: 今日は{temp}ですね。 = It's {temp} today, isn't it?
+f: {gear}を持ってきてください。 / {gear}を持ってきて。 = Please bring {gear}.
+f: {sight}を見に行きましょう。 / {sight}を見に行きましょう！ = Let's go and see {sight}.
+f: ここから{sight}が見えます。 = You can see {sight} from here.
+h: 一番: the most | Number one, then the describing word: 一番きれい (ichiban kirei), the most beautiful, 一番高い (ichiban takai), the highest. Nothing else changes.
+h: Go to do | 見に行きます (mi ni ikimasu), go to see. 食べに行きます (tabe ni ikimasu), go to eat. Take ます (masu) off, add に行きます (ni ikimasu).
+t: ゆき | On the trail up Mount Takao, just outside Tokyo | Get ready, get going and enjoy the view
+< おはようございます！いい天気ですね。 = Good morning! Lovely weather, isn't it?
+? Agree, or say something about the weather
+> そうですね / いい天気ですね / はい、いい天気ですね / {temp}ですね / 今日は{temp}ですね / おはようございます。そうですね
++ 明日は雨ですよ。 = It's going to rain tomorrow.
+< 忘れ物はないですか？ = Have you got everything?
+? Say you're ready, or say what you've got
+> 大丈夫です / はい、大丈夫です / {gear}があります / はい、{gear}があります / あ、{gear}を忘れました / ないです
++ じゃあ、行きましょう。 = Let's go, then.
+< 何を見たいですか？ = What would you like to see?
+? Pick something
+> {sight}を見たいです / {sight}が見たいです / {sight}を見に行きましょう / {sight} / 何でもいいです
++ いいですね。こっちです。 = Good. It's this way.
+< ふう、大変ですね。大丈夫ですか？ = Phew, this is hard. Are you all right?
+? Say you're fine, or ask for a rest
+> はい、大丈夫です / 大丈夫です / ちょっと休みましょうか？ / 疲れました / 少し休みましょう / 喉が渇きました / ちょっと疲れました
++ もうすぐですよ。 = We're nearly there.
+< 見てください！全部見えますよ。 = Look! You can see everything.
+? React, or ask for a photo
+> きれいですね / きれいな景色ですね / すごい！ / 写真を撮ってもらえますか？ / わあ、きれい！ / いい景色ですね / すごいですね
++ 私の一番好きな場所です。 = It's my favourite place.
+m: Look out a window right now and say いい天気ですね (ii tenki desu ne), or the truth.
+
+#13 Family and mates | Describe the people in your life
+g: What does Miho's sister have? | Five cats | Five kids | A café in Kobe
+d: みほ: この人、だれ？ = Who's this?
+d: Tom: 弟です。十九歳です。 = My younger brother. He's nineteen.
+d: みほ: トムさんに似てるね！仲はいいの？ = He looks like you! Do you get on well?
+d: Tom: はい、とても面白いです。みほさんは、兄弟がいますか？ = Yes, he's really funny. Do you have any brothers or sisters, Miho?
+d: みほ: 姉が一人いるよ。私よりまじめ。 = I have one older sister. She's more serious than me.
+d: Tom: お姉さんはどこに住んでいますか？ = Where does your sister live?
+d: みほ: 尾道。猫が五匹いるの！ = Onomichi. She has five cats!
+d: Tom: 五匹？猫に会いたいです！ = Five? I want to meet the cats!
+p: 兄弟がいますか？ / 兄弟はいますか？ / ご兄弟はいますか？ = Do you have any brothers or sisters? | kyoudai looks like "brothers", but it covers sisters too.
+p: 姉が一人います。 = I have one older sister.
+p: 弟は十九歳です。 = My younger brother is nineteen. | Number plus sai. Twenty is odd: hatachi.
+p: 弟はとても面白いです。 / 弟はすごく面白いです。 = My younger brother is really funny.
+p: とても仲がいいです。 / すごく仲がいいです。 = We get on really well.
+p: 弟は私より背が高いです。 = My younger brother is taller than me.
+p: 友達に会いたいです。 = I miss my friends. | Word for word "I want to see my friends". That's how you say you miss someone.
+p: 何歳ですか？ / おいくつですか？ = How old are you? | Fine between people your age. With anyone older, ask oikutsu desu ka, or don't ask.
+w kin: 父 = my dad; 母 = my mum; 姉 = my older sister; 妹 = my younger sister; 祖父 = my grandad; 祖母 = my grandma; 親友 = my best mate; 息子 = my son; 娘 = my daughter
+w trait: 優しい = kind; 面白い = funny; まじめ = serious; 明るい = cheerful; おとなしい = quiet; 頑固 = stubborn; 背が高い = tall
+w age: 十八歳 = eighteen; 二十歳 = twenty; 二十五歳 = twenty-five; 三十歳 = thirty; 四十二歳 = forty-two
+f: {kin}はとても{trait}です。 / {kin}はすごく{trait}です。 = {kin} is really {trait}.
+f: {kin}と仲がいいです。 / {kin}とは仲がいいです。 = I get on well with {kin}.
+f: {kin}は{live}に住んでいます。 = {kin} lives {live}.
+f: 兄は{age}です。 = My older brother is {age}.
+f: {kin}に会いたいです。 = I miss {kin}.
+h: Two words for family | 父 (chichi) is my dad, お父さん (otousan) is yours. Same with 母 (haha) and お母さん (okaasan), 姉 (ane) and お姉さん (oneesan). The plain word for your own, the polite one for everyone else's.
+h: より means than | 弟は私より背が高いです (otouto wa watashi yori se ga takai desu): my brother, than me, is tall. "Tall" doesn't change and there's no word for "more".
+t: みほ | In a café in Kobe, looking at photos on your phone | Tell her about your people
+< いい写真！この人、だれ？ = Great photo! Who's this?
+? Tell her who it is
+> {kin}です / {who}です / それは{kin}です / 私の{who}です
++ へえ、いい笑顔！ = Oh, what a smile!
+< どんな人？ = What are they like?
+? Describe them
+> とても{trait}です / {trait}です / {kin}はとても{trait}です / すごく{trait}です / 私より{trait}です
++ 会ってみたいな。 = I'd love to meet them.
+< 兄弟はいるの？ = Do you have any brothers or sisters?
+? Tell her
+> はい、弟がいます / 兄がいます / 姉が一人います / 妹がいます / いいえ、いません / 一人っ子です / はい、います
++ そうなんだ。 = Oh, right.
+< 家族と仲いい？ = Do you get on with your family?
+? Say how it is
+> はい、とても仲がいいです / 仲がいいです / {kin}と仲がいいです / まあまあです / 時々けんかします / はい
++ 家族は大事だよね。 = Family matters, doesn't it?
+< ところで、何歳なの？ = By the way, how old are you?
+? Tell her
+> {age}です / {age} / {*}歳です
++ え、見えない！ = What? You don't look it!
+m: Open your camera roll and describe three people in Japanese, one line each.
+
+#18 A date | Pay a compliment, find out what matters to them and ask to meet again
 g: How's the date going? | Well, he'd like to see her again | Badly, he's an hour late | They can't find a café
 d: Tom: 待ちましたか？ = Have you been waiting long?
 d: まい: ううん、今来たところ。 = No, I just got here.
@@ -927,7 +1084,169 @@ t: まい | At a café near the Kamo River in Kyoto | Be kind, find out what you
 + うん、また会おうね！ = Yeah, let's meet again!
 m: Think of one good question that isn't about work, and say it in Japanese until it sounds easy.
 
-# What you think | Give an opinion, agree, disagree and say why
+== Holding your own
+#14 Buying clothes | Find your size and colour, and decide
+g: What does Tom do with the jeans? | He buys them and wears them home | He leaves them, they're too tight | He swaps them for shoes
+d: 店員: いらっしゃいませ。ジーンズをお探しですか？ = Welcome. Are you looking for jeans?
+d: Tom: はい。でも、日本のサイズがわかりません。 = Yes, but I don't know Japanese sizes.
+d: 店員: こちらはいかがですか？ = How about these?
+d: Tom: 試着します。…うーん、ちょっときついです。 = I'll try them on. … Hmm, they're a bit tight.
+d: 店員: では、もう少し大きいサイズをどうぞ。 = Here's a slightly bigger size, then.
+d: Tom: あ、ぴったりです！黒もありますか？ = Oh, they fit perfectly! Do you have black too?
+d: 店員: はい、ございます。よくお似合いですよ。 = Yes, we do. They really suit you.
+d: Tom: じゃあ、これにします。履いて帰ってもいいですか？ = I'll take these, then. Can I wear them home?
+d: 店員: もちろんです！ = Of course!
+p: ちょっときついです。 / 少しきついです。 / きついです。 = It's a bit tight.
+p: もっと大きいサイズはありますか？ / もう少し大きいサイズはありますか？ / 大きいサイズはありますか？ = Do you have a bigger size? | Swap ookii for chiisai and you've asked for a smaller one.
+p: ぴったりです！ / ちょうどいいです！ = It fits perfectly!
+p: 他の色はありますか？ / 違う色はありますか？ / 別の色はありますか？ = Do you have other colours?
+p: 似合いますか？ / 似合っていますか？ = Does it suit me?
+p: とても似合っています。 / よく似合っています。 / すごく似合っています。 = It really suits you.
+p: 少し考えます。 / ちょっと考えます。 = I'll think about it. | The easy way out of a shop. Nobody will push you.
+p: 免税になりますか？ / 免税できますか？ = Can I get it tax free? | Have your passport on you when you ask.
+w wear: ジーンズ = jeans; セーター = a jumper; 上着 = a jacket; ズボン = pants; スニーカー = sneakers; 靴下 = socks; 着物 = a kimono
+w shade: 黒 = black; 白 = white; 青 = blue; 赤 = red; 緑 = green; グレー = grey
+w fit: きつい = tight; ゆるい = loose; 大きい = big; 小さい = small; 長い = long; 短い = short; 派手 = loud
+f: {wear}を探しています。 = I'm looking for {wear}.
+f: ちょっと{fit}です。 / 少し{fit}です。 = It's a bit {fit}.
+f: {shade}はありますか？ / {shade}もありますか？ = Do you have it in {shade}?
+f: {shade}にします。 / {shade}をください。 = I'll take the {shade} one.
+h: Bigger and a bit bigger | もっと大きい (motto ookii) is bigger, もう少し大きい (mou sukoshi ookii) is a bit bigger. The describing word itself stays the same.
+h: Three ways to wear | Tops: 着ます (kimasu). Anything you step into, like pants, socks and shoes: 履きます (hakimasu). Hats: かぶります (kaburimasu).
+t: 店員さん | In a denim shop in Kojima, Okayama | Find your size and your colour, then decide
+< いらっしゃいませ。何をお探しですか？ = Welcome. What are you looking for?
+? Tell them
+> {wear}を探しています / {wear}はありますか？ / {wear}です / {wear}
++ こちらです。どうぞ、ご試着ください。 = Over here. Please, try some on.
+< サイズはいかがですか？ = How's the size?
+? Say how it fits
+> ちょっと{fit}です / 少し{fit}です / ぴったりです / ちょうどいいです / もっと大きいサイズはありますか？ / もっと小さいサイズはありますか？
++ わかりました。 = OK.
+< 他の色もありますよ。 = It comes in other colours too.
+? Ask for a colour
+> {shade}はありますか？ / {shade}もありますか？ / {shade}がいいです / {shade}をお願いします / 何色がありますか？
++ はい、ございます。どうぞ。 = Yes, we do. Here you go.
+< わあ、とてもお似合いですよ！ = Wow, it really suits you!
+? React
+> ありがとうございます / 本当ですか？ / 似合いますか？ / うれしいです / ちょっと派手です
++ 本当に素敵ですよ。 = It looks great, honestly.
+< では、どうされますか？ = So, what would you like to do?
+? Decide
+> これにします / {shade}にします / 少し考えます / これをください / {shade}をください / ちょっと考えます
++ かしこまりました。 = Certainly.
+m: When you get dressed tomorrow, say the colour of each thing as you put it on.
+
+#16 On the phone | Book a table, handle a bad line and leave your name
+g: What time is the table? | Eight, because seven is full | Seven, for two people | They have no tables
+d: お店: お電話ありがとうございます。お好み焼きのはなです。 = Thanks for calling. This is Hana Okonomiyaki.
+d: Tom: すみません、明日の夜、予約したいんですが… = Hello, I'd like to book for tomorrow night…
+d: お店: はい、何名様ですか？ = Yes, for how many?
+d: Tom: 四人です。七時は空いていますか？ = Four. Is seven free?
+d: お店: 申し訳ございません。七時はいっぱいです。八時はいかがですか？ = I'm so sorry, seven is full. How about eight?
+d: Tom: 八時で大丈夫です。 = Eight is fine.
+d: お店: お名前をお願いします。 = Your name, please.
+d: Tom: ミラーです。ミルクのミです。 = Miller. "Mi" as in milk.
+d: お店: ミラー様ですね。お待ちしております！ = Miller, got it. We look forward to seeing you!
+p: もしもし。 = Hello? | Only on the phone, never face to face.
+p: 予約したいんですが… / 予約したいんですけど… / 予約をしたいんですが… = I'd like to make a booking…
+p: 七時は空いていますか？ / 七時、空いていますか？ = Is seven free?
+p: 今、大丈夫ですか？ / 今、話せますか？ = Can you talk now? | A kind way to start any call: "is now OK?"
+p: よく聞こえません。 / すみません、よく聞こえません。 / 聞こえません。 = I can't hear you very well.
+p: 電波が悪いです。 / 電波が悪いみたいです。 = The reception is bad.
+p: 後でかけ直します。 / またかけ直します。 / 後で電話します。 = I'll call you back later.
+p: 失礼します。 = Goodbye. | How polite calls end. Friends just say "jaa ne".
+w call: 予約し = make a booking; 予約を変え = change my booking; キャンセルし = cancel; 店長と話し = speak to the manager; 質問をし = ask a question
+w people: 二人 = two people; 三人 = three people; 四人 = four people; 五人 = five people; 六人 = six people
+w slot: 明日の夜 = tomorrow night; 金曜日の夜 = Friday night; 土曜日の昼 = Saturday lunchtime; 日曜日の朝 = Sunday morning; 来週の月曜日 = next Monday
+w seat: 窓側の席 = a window table; 静かな席 = a quiet table; カウンター席 = a counter seat; 外の席 = an outside table; 個室 = a private room
+f: {call}たいんですが… / {call}たいんですけど… = I'd like to {call}…
+f: {people}で予約したいんですが… / {people}で予約したいんですけど… = I'd like to book for {people}…
+f: {slot}は空いていますか？ / {slot}、空いていますか？ = Is {slot} free?
+f: {seat}をお願いします。 / {seat}がいいです。 = I'd like {seat}, please.
+h: んですが…: the soft start | 予約したいんですが… (yoyaku shitain desu ga): I'd like to book, but… Stop right there. The gap invites them to help, and they will.
+h: Your name in beats | Japanese doesn't spell names, it says them in beats: Miller is mi-ra-a. Work out yours once and use it everywhere.
+t: お店の人 | On the phone to an okonomiyaki place in Hiroshima | Book a table
+< はい、お電話ありがとうございます。 = Hello, thanks for calling.
+? Say you'd like to book
+> 予約したいんですが… / {people}で予約したいんですが… / すみません、予約したいんですが… / 予約をお願いします
++ はい、ありがとうございます。 = Yes, thank you.
+< いつがよろしいですか？ = When would you like to come?
+? Give a day, and a time if you can
+> {slot}です / {slot}をお願いします / {slot}、{time}です / {when}です / {slot}
++ はい、空いています。 = Yes, we're free then.
+< 何名様ですか？ = For how many?
+? Say how many
+> {people}です / {people} / 一人です
+< お席のご希望はありますか？ = Any preference for where you sit?
+? Choose, or say anywhere is fine
+> {seat}をお願いします / {seat}がいいです / {seat}はありますか？ / どこでも大丈夫です / 特にありません
++ かしこまりました。 = Certainly.
+< お名前をお願いします。 = Your name, please.
+? Give your name
+> {*}です / {*}と申します / 名前は{*}です
+< もしもし？もしもし？お名前が聞こえません！ = Hello? Hello? I can't hear your name!
+? Say it again, or blame the reception
+> {*}です / 電波が悪いです / もしもし、{*}です / 聞こえますか？ / すみません、電波が悪いです
++ あ、聞こえました！お待ちしております。 = Ah, got it! See you then.
+m: Work out your name in Japanese beats and say it slowly three times, as if the line is bad.
+
+#17 Telling a travel story | Say where you went, how you got there and what went wrong
+g: What went wrong? | He slept past his stop | He lost his ticket | It rained all day
+d: だいき: 日光に行ったの？どうだった？ = You went to Nikko? How was it?
+d: Tom: 楽しかったですが、大変でした。 = It was fun, but it was rough.
+d: だいき: え、なんで？ = What, why?
+d: Tom: 帰りの電車で寝てしまいました。 = I fell asleep on the train back.
+d: だいき: うそ！それで？ = No way! And then?
+d: Tom: 起きたら、終点でした。電車はもうありませんでした。 = When I woke up, it was the last stop. There were no more trains.
+d: だいき: やばい！どうしたの？ = Yikes! What did you do?
+d: Tom: 近くの温泉に泊まりました。最高でした！ = I stayed at a hot spring nearby. It was the best!
+d: だいき: なんだ、ラッキーじゃん！ = Oh, so you got lucky!
+p: 電車で寝てしまいました。 / 電車で寝ちゃいました。 = I fell asleep on the train.
+p: 道に迷ってしまいました。 / 道に迷っちゃいました。 / 道に迷いました。 = I got lost.
+p: でも、楽しかったです。 / でも楽しかったです。 = But it was fun.
+p: 京都に三日間いました。 / 三日間、京都にいました。 = I was in Kyoto for three days.
+p: 新幹線で行きました。 = I went by bullet train.
+p: それで、どうしましたか？ / それで、どうしたんですか？ = So what did you do? | sorede keeps any story going: "and so?"
+p: 京都に行ったことがあります。 = I've been to Kyoto.
+p: 最高でした！ = It was the best! | Friends say it without desu: saikou!
+w link: まず = first; それから = then; その後 = after that; 次の日 = the next day; 最後に = finally
+w oops: 電車で寝て = fell asleep on the train; 道に迷って = got lost; 電車を間違えて = got the wrong train; 財布を忘れて = forgot my wallet; バスに乗り遅れて = missed the bus; 食べすぎて = ate too much
+w trek: 沖縄 = Okinawa; 北海道 = Hokkaido; 奈良 = Nara; 韓国 = Korea; 台湾 = Taiwan; ベトナム = Vietnam
+w by: 新幹線で = by bullet train; 飛行機で = by plane; 車で = by car; 船で = by boat; 自転車で = by bike
+f: {oops}しまいました。 = I {oops}.
+f: {link}、{did}。 = {link}, I {did}.
+f: {trek}に行ったことがありますか？ = Have you ever been to {trek}?
+f: {trek}に{stay}いました。 / {stay}、{trek}にいました。 = I was in {trek} {stay}.
+f: {by}行きました。 = I went {by}.
+h: てしまいました: oops | 寝ました (nemashita) is I slept. 寝てしまいました (nete shimaimashita) is I slept and I wish I hadn't. Friends squash it to 寝ちゃった (nechatta).
+h: ことがあります: have you ever | 行ったことがあります (itta koto ga arimasu), I've been. Add ka to ask. It's about ever in your life, so don't put a date with it.
+t: だいき | At a hot spring footbath in Beppu | Tell him about a trip you took
+< 旅行、どこに行ったの？ = Where did you go on your trip?
+? Say where you went
+> {trek}に行きました / {*}に行きました / {trek}です / {trek}
++ いいなあ！ = I'm so jealous!
+< どうやって行ったの？ = How did you get there?
+? Tell him
+> {by}行きました / {by}
+< どうだった？ = How was it?
+? Say how it was
+> 最高でした / とても{was}です / {was}です / 楽しかったですが、大変でした / 楽しかったです
++ へえ、いいね。 = Oh, nice.
+< 何か困ったことはあった？ = Did anything go wrong?
+? Tell him what went wrong
+> {oops}しまいました / はい、{oops}しまいました / 道に迷いました / 雨が降りました
++ あるある！ = Been there!
+< それで、どうしたの？ = So what did you do?
+? Tell him what you did next
+> {link}、{did} / {did} / 駅員さんに聞きました / ホテルに帰りました / タクシーに乗りました / 歩きました / 次の電車に乗りました
++ やるね！ = Nice one!
+< 俺、オーストラリアに行ったことないんだ。 = I've never been to Australia.
+? Tell him he should come
+> ぜひ来てください / 来てください / 一緒に行きましょう / とてもきれいですよ / 来年、来てください
++ 行く行く！ = I'm in!
+m: Tell the story of your worst travel day out loud: mazu, sorekara, sono ato, saigo ni.
+
+#19 What you think | Give an opinion, agree, disagree and say why
 g: What are they arguing about? | City life or country life | Which train to catch | Who cooks tonight
 d: りく: 東京のほうが楽しいと思うな。 = I reckon Tokyo's more fun.
 d: Tom: そうですか？私は田舎のほうがいいと思います。 = Really? I think the country's better.
@@ -977,7 +1296,7 @@ t: りく | Late, in a share house kitchen in Nagoya | Argue your side and stay 
 + ははは、正直だね！ = Haha, you're honest!
 m: Pick one thing you argue about with your mates and give your opinion in Japanese, with one "kara".
 
-# What's next | Talk about plans and what you'll do if, and say a proper goodbye
+#20 What's next | Talk about plans and what you'll do if, and say a proper goodbye
 g: What's Tom's plan? | To save up and come back next year | To open a ramen shop | To move to Kyoto tomorrow
 d: ゆき: 明日帰るんだね。これからどうするの？ = You're going home tomorrow. What's next for you?
 d: Tom: お金を貯めて、来年また来るつもりです。 = I'm planning to save up and come back next year.

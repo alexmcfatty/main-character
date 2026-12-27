@@ -20,9 +20,13 @@ x: 吃 / 七
 s: ü | Say "ee" with your lips pushed right out. It hides in yu, ju, qu and xu too. | 女 ; 去 ; 鱼 ; 绿
 x: 女 / 努
 x: 绿 / 路
+s: 不 and 一 change | 不 (bù) falls, but it rises before another falling tone: bú shì. 一 (yī) alone is flat. Before a falling tone it rises, before the others it falls. | 不是 ; 不好 ; 一个 ; 一天
+x: 不是 / 不时
+x: 一次 / 一起
+x: 不会 / 不回
 
 == First contact
-# Meeting someone | Say hello, swap names and ask where they're off to
+#1 Meeting someone | Say hello, swap names and ask where they're off to
 g: What's going on? | Two people meet for the first time | Two people are buying tickets | Someone is late for work
 d: 小雨: 你好！我叫小雨。你叫什么名字？ = Hi! My name's Xiaoyu. What's your name?
 d: Tom: 你好！我叫汤姆。 = Hi! My name's Tom.
@@ -68,7 +72,7 @@ t: 小雨 | At a hostel in Beijing | Get to know Xiaoyu
 > 再见！ / 拜拜！ / 明天见 / 再见，小雨
 m: Say "nǐ hǎo, wǒ jiào…, hěn gāoxìng rènshi nǐ" ten times, following the tune, until it comes out in one go.
 
-# Ordering food and drink | Order by pointing or by name, and ask for the bill
+#2 Ordering food and drink | Order by pointing or by name, and ask for the bill
 g: What does Tom order? | Dumplings and a beer | Noodles and tea | Only water
 d: 服务员: 你好！几位？ = Hi! How many people?
 d: Tom: 两位。有菜单吗？ = Two. Is there a menu?
@@ -119,7 +123,7 @@ t: 服务员 | In a dumpling place in Xi'an | Order something to eat and drink, 
 > 不要了，买单 / 买单，谢谢 / 买单 / 不要了，谢谢 / 结账 / 再来{drink}
 m: Next time you eat Chinese, order one thing in Chinese, or say "hěn hǎochī!" to the cook.
 
-# When you don't understand | Slow someone down, ask what something is and keep going in Chinese
+#3 When you don't understand | Slow someone down, ask what something is and keep going in Chinese
 g: What does Tom need? | For her to say it again, slowly | A phone charger | A taxi
 d: 阿姨: 小伙子，你知道地铁站在哪儿吗？ = Young man, do you know where the metro station is?
 d: Tom: 不好意思，我听不懂。 = Sorry, I don't understand.
@@ -168,7 +172,58 @@ t: 王阿姨 | On a park bench in Chengdu | Keep the chat alive without switchin
 + 哈哈，再吃一个！ = Haha, have another one!
 m: Point at three things at home and ask out loud "zhè shì shénme?" Then look them up.
 
-# Small talk | Say where you're from, how long you're staying and what you like
+#21 The basics | Find a toilet, say what you need and be polite about it
+g: What does Tom need first? | A toilet | A taxi | A doctor
+d: Tom: 你好，请问，附近有厕所吗？ = Hello, excuse me, is there a toilet nearby?
+d: 小丽: 有，在商场里，一楼。 = Yes, in the shopping centre, on the ground floor.
+d: Tom: 现在开门吗？ = Is it open now?
+d: 小丽: 开门，晚上十点关门。 = Yes, it closes at ten at night.
+d: Tom: 太好了。我很渴。 = Great. I'm thirsty.
+d: 小丽: 给你，我有水。你还需要什么？ = Here, I've got water. What else do you need?
+d: Tom: 不用了，谢谢你！ = I'm fine, thank you!
+d: 小丽: 不客气！慢走！ = You're welcome! Take care!
+p: 厕所在哪里？ / 厕所在哪儿？ / 请问，厕所在哪里？ / 洗手间在哪里？ / 请问，洗手间在哪儿？ = Where's the toilet? | 洗手间 (xǐshǒujiān) is the politer word. Carry tissues: there often aren't any.
+p: 请帮帮我。 / 请帮我一下。 / 你能帮我吗？ = Please help me. | In a real emergency, shout 救命 (jiùmìng)! Police is 110, an ambulance is 120.
+p: 我饿了。 / 我很饿。 = I'm hungry.
+p: 我渴了。 / 我很渴。 = I'm thirsty.
+p: 好的，谢谢。 / 好，谢谢。 = Yes, please.
+p: 不用了，谢谢。 / 不用，谢谢。 / 不要，谢谢。 = No, thank you. | 不用 (bú yòng), no need, is the kind way to turn something down. 不要 (bú yào), don't want, is for pushy sellers.
+p: 现在开门吗？ / 开门吗？ / 你们开门吗？ = Is it open now?
+p: 不客气。 / 没事。 / 不用谢。 = You're welcome.
+w sense: 饿 = hungry; 渴 = thirsty; 累 = tired; 热 = hot; 冷 = cold; 困 = sleepy; 忙 = busy
+w must: 水 = water; 帮助 = help; 充电器 = a charger; 药 = medicine; 时间 = time; 地图 = a map
+w shop: 厕所 = a toilet; 超市 = a supermarket; 银行 = a bank; 药店 = a chemist; 便利店 = a convenience store
+w free: 免费的 = free of charge; 新的 = new; 你的 = yours; 热的 = hot; 冰的 = ice cold
+f: 我很{sense}。 = I'm {sense}.
+f: 我需要{must}。 = I need {must}.
+f: 附近有{shop}吗？ / 这附近有{shop}吗？ = Is there {shop} nearby?
+f: 这是{free}吗？ = Is this {free}?
+h: No am with feelings | "I'm hungry" is 我很饿 (wǒ hěn è) or 我饿了 (wǒ è le). Never 我是饿. 是 (shì) only joins two things: 我是汤姆 (wǒ shì Tāngmǔ).
+h: 了 says things have changed | 我饿了 (wǒ è le): I wasn't hungry, now I am. 下雨了 (xià yǔ le), it's started raining. 走了 (zǒu le), I'm off.
+t: 小丽 | On a hot morning outside a shopping centre in Shanghai | Sort out what you need and stay polite
+< 你好！你在找什么？ = Hello! What are you looking for?
+< 你好！需要帮忙吗？ = Hello! Do you need a hand?
+? Ask where the toilet is
+> 厕所在哪里？ / 请问，厕所在哪儿？ / 附近有{shop}吗？ / 请问，附近有{shop}吗？ / 洗手间在哪里？ / 我在找厕所
++ 就在那儿。 = It's just there.
+< 今天很热，你渴吗？ = It's hot today. Are you thirsty?
+? Say yes, or say how you feel
+> 很渴 / 我很渴 / 我渴了 / 我很{sense} / 有一点儿 / 不渴，谢谢 / 对，很热
++ 给你水。 = Here's some water.
+< 你想吃包子吗？ = Do you want a steamed bun?
+? Accept it or turn it down, politely
+> 好的，谢谢 / 好，谢谢 / 不用了，谢谢 / 想，谢谢 / 我饿了 / 不用，谢谢
++ 别客气。 = Don't be shy.
+< 你还需要什么？ = What else do you need?
+? Say what you need, or say you're fine
+> 我需要{must} / 不用了，谢谢 / 没有了，谢谢 / 附近有{shop}吗？ / 没事，谢谢
++ 好的。 = OK.
+< 那你慢走！ = Take care, then!
+? Thank her properly
+> 谢谢你！ / 非常感谢 / 谢谢，再见 / 太谢谢你了 / 谢谢你，再见 / 谢谢，拜拜
+m: Every time you're hungry, thirsty or tired today, say it out loud: 我饿了 (wǒ è le), 我渴了 (wǒ kě le), 我累了 (wǒ lèi le).
+
+#4 Small talk | Say where you're from, how long you're staying and what you like
 g: Where is Tom from? | Australia, near the sea | America | He lives in Shanghai
 d: 大伟: 你是哪国人？ = What country are you from?
 d: Tom: 我是澳大利亚人。 = I'm Australian.
@@ -216,7 +271,60 @@ t: 大伟 | On a slow train to Guilin | Have a proper chat with the guy opposite
 + 欢迎你！ = Welcome!
 m: Say where you're from, where you live and what you like, out loud, as if a stranger asked.
 
-# Prices and haggling | Ask what things cost, bargain a little and pay
+#22 Days and times | Say the day and the time, fix a booking and give your number
+g: When is the lesson? | Thursday at nine | Tuesday at ten | Saturday at noon
+d: Tom: 阿杰，我想上冲浪课。 = Ajie, I'd like to take a surfing lesson.
+d: 阿杰: 好啊！星期几？ = Sure! What day?
+d: Tom: 今天星期几？ = What day is it today?
+d: 阿杰: 今天星期二。星期四你有时间吗？ = Today's Tuesday. Do you have time on Thursday?
+d: Tom: 有。几点开始？ = Yes. What time does it start?
+d: 阿杰: 早上九点。两个小时。 = Nine in the morning. Two hours.
+d: Tom: 好的。星期四早上九点。 = OK. Thursday, nine in the morning.
+d: 阿杰: 对！星期四见！ = Right! See you Thursday!
+p: 现在几点？ / 几点了？ / 现在几点了？ = What time is it?
+p: 今天星期几？ / 今天是星期几？ = What day is it today?
+p: 几点开始？ / 什么时候开始？ = What time does it start?
+p: 什么时候？ = When?
+p: 我明天有时间。 / 明天我有时间。 / 我明天有空。 = I'm free tomorrow. | 今天 (jīntiān) is today, 明天 (míngtiān) is tomorrow, 昨天 (zuótiān) is yesterday.
+p: 今天不行。 / 我今天不行。 = Not today.
+p: 你的电话号码是多少？ / 你的手机号是多少？ / 你的号码是多少？ = What's your phone number? | People will ask for your WeChat instead: 加个微信吧 (jiā ge Wēixìn ba).
+p: 明天见！ = See you tomorrow! | Any day or time plus 见 (jiàn): 星期四见 (xīngqīsì jiàn), 晚上见 (wǎnshang jiàn).
+w wday: 星期一 = Monday; 星期二 = Tuesday; 星期三 = Wednesday; 星期四 = Thursday; 星期五 = Friday; 星期六 = Saturday; 星期天 = Sunday
+w clock: 三点 = three o'clock; 两点 = two o'clock; 四点半 = half past four; 六点 = six o'clock; 八点半 = half past eight; 十一点 = eleven o'clock; 十二点 = twelve o'clock
+w partday: 早上 = in the morning; 中午 = at noon; 下午 = in the afternoon; 晚上 = in the evening
+w digit: 三 = three; 五 = five; 六 = six; 八 = eight; 九 = nine; 十二 = twelve; 二十 = twenty
+f: 今天是{wday}。 / 今天{wday}。 = Today is {wday}.
+f: 现在{clock}。 / 现在是{clock}。 = It's {clock} now.
+f: 你{wday}{partday}有时间吗？ / 你{wday}{partday}有空吗？ / {wday}{partday}你有时间吗？ = Are you free on {wday} {partday}?
+f: 我住{digit}号房间。 / 我住在{digit}号房间。 = I'm in room number {digit}.
+f: 我们{wday}{clock}见。 / {wday}{clock}见。 = See you on {wday} at {clock}.
+h: Days are just numbers | Week-one is Monday, week-two is Tuesday, up to week-six. Only Sunday is different: 星期天 (xīngqītiān). In a text you'll often see 周一 (zhōuyī), same thing.
+h: Big to small | Day, part of the day, hour: 星期四早上九点 (xīngqīsì zǎoshang jiǔ diǎn). And the time goes before the verb: 我明天走 (wǒ míngtiān zǒu), I leave tomorrow.
+t: 阿杰 | At a surf school on the beach in Hainan | Book your next lesson and leave your number
+< 嗨！还想上冲浪课吗？ = Hi! Do you want another surfing lesson?
+? Say yes
+> 想 / 想！ / 好啊 / 是的 / 当然 / 我想上课 / 对，我想上冲浪课
++ 太好了！ = Great!
+< 你星期几有时间？ = What day are you free?
+< 哪天方便？ = Which day suits you?
+? Give him a day
+> {wday} / {wday}可以 / 我{wday}有时间 / 明天 / 明天可以吗？ / {wday}怎么样？ / {wday}可以吗？
++ 可以。 = That works.
+< 几点？早上还是下午？ = What time? Morning or afternoon?
+? Tell him what time suits
+> {clock} / 早上{clock} / 下午{clock} / 早上 / 下午 / {clock}可以吗？ / {clock}怎么样？
++ 没问题。 = No problem.
+< 你的手机号是多少？ = What's your mobile number?
+? Give the first few digits, or say you don't know it
+> 零四 / 一三 / 我的号码是{*} / 是{*} / 我不知道 / 零四一二 / 一三八
++ 好的，谢谢。 = OK, thanks.
+< 对了，现在几点了？ = By the way, what time is it?
+? Tell him the time
+> {clock} / 现在{clock} / {clock}了 / 我不知道 / 不好意思，我不知道
++ 糟糕，我迟到了！回头见！ = Oh no, I'm late! See you!
+m: Next time you check your phone, say the day and the time in Mandarin before you put it away.
+
+#5 Prices and haggling | Ask what things cost, bargain a little and pay
 g: What does Tom pay in the end? | 60 yuan | 100 yuan | 80 yuan
 d: Tom: 这个多少钱？ = How much is this?
 d: 老板: 一百块。 = A hundred yuan.
@@ -263,7 +371,8 @@ t: 老板 | At a night market in Shanghai | Find out the price, haggle and pay
 > 可以用手机付吗？ / 手机 / 用手机 / 用现金 / 现金 / 扫码
 m: Read the next five prices you see out loud in Chinese.
 
-# Finding your way | Ask where something is and follow the answer
+== Day to day
+#6 Finding your way | Ask where something is and follow the answer
 g: Where is the metro station? | Straight ahead, then left | Behind the hotel | Two hours away
 d: Tom: 请问，地铁站在哪里？ = Excuse me, where's the metro station?
 d: 路人: 一直走，然后左转。 = Go straight, then turn left.
@@ -309,8 +418,7 @@ t: 路人 | On a street corner in Guangzhou | Find where you need to go and chec
 > 谢谢你，再见 / 太感谢了 / 太谢谢了 / 谢谢 / 谢谢你 / 非常感谢
 m: On your next walk or drive, say each turn out loud: "zuǒ zhuǎn", "yòu zhuǎn", "yìzhí zǒu".
 
-== Living it
-# Trains and taxis | Buy a ticket and tell a driver where to go
+#7 Trains and taxis | Buy a ticket and tell a driver where to go
 g: When does the train leave? | Nine in the morning | Three in the afternoon | Midnight
 d: Tom: 你好，我要买一张去上海的票。 = Hi, I want to buy a ticket to Shanghai.
 d: 售票员: 什么时候？ = When?
@@ -359,7 +467,7 @@ t: 售票员 | At the ticket window in Beijing | Get a ticket for the right time
 > 谢谢，再见 / 谢谢 / 谢谢您
 m: Say the time in Chinese every time you check your phone today: number, then "diǎn".
 
-# Checking in | Check in, ask for what you need and say what's broken
+#8 Checking in | Check in, ask for what you need and say what's broken
 g: What's the problem? | The air con is broken | The bed is too small | It's too noisy
 d: 前台: 您好！有预订吗？ = Hello! Do you have a booking?
 d: Tom: 有，我订了一个房间，住三个晚上。 = Yes, I booked a room for three nights.
@@ -407,55 +515,59 @@ t: 前台 | At a hotel front desk in Chengdu | Check in and get your problem fix
 + 没问题！ = No problem!
 m: Name five things in your room in Chinese. Look up the ones you don't know.
 
-# What you're into | Talk about your job, what you like and how often you do it
-g: What do they both like? | Playing basketball | Singing | Fishing
-d: 小丽: 你做什么工作？ = What do you do for work?
-d: Tom: 我是电工。你呢？ = I'm an electrician. And you?
-d: 小丽: 我是老师。你有什么爱好？ = I'm a teacher. What are your hobbies?
-d: Tom: 我喜欢打篮球。你喜欢运动吗？ = I like playing basketball. Do you like sport?
-d: 小丽: 我也喜欢打篮球！我每个星期都打。 = I like playing basketball too! I play every week.
-d: Tom: 真的吗？我们一起打吧！ = Really? Let's play together!
-d: 小丽: 好啊！ = Sure!
-p: 你做什么工作？ / 你是做什么工作的？ = What do you do for work?
-p: 我是老师。 / 我是个老师。 = I'm a teacher.
-p: 你有什么爱好？ / 你喜欢做什么？ = What are your hobbies?
-p: 我喜欢打篮球。 = I like playing basketball.
-p: 我也喜欢。 / 我也是。 = I like it too.
-p: 我不太喜欢。 = I don't really like it. | Softer than 不喜欢 (bù xǐhuan). Use it when someone's looking forward to your answer.
-p: 真的吗？ / 真的？ = Really?
-w job: 学生 = a student; 老师 = a teacher; 工程师 = an engineer; 厨师 = a chef; 护士 = a nurse; 电工 = an electrician; 司机 = a driver
-w hobby: 打篮球 = playing basketball; 踢足球 = playing soccer; 看电影 = watching films; 听音乐 = listening to music; 做饭 = cooking; 旅行 = travelling; 游泳 = swimming; 跑步 = running; 健身 = going to the gym
-w often: 每天 = every day; 每个星期 = every week; 周末 = at the weekend; 有时候 = sometimes; 早上 = in the morning
-f: 我是{job}。 / 我是个{job}。 = I'm {job}.
-f: 我喜欢{hobby}。 = I like {hobby}.
-f: 我不喜欢{hobby}。 = I don't like {hobby}.
-f: 你喜欢{hobby}吗？ = Do you like {hobby}?
-f: 我{often}{hobby}。 / {often}我{hobby}。 = I spend time {hobby} {often}.
-h: 也 is also, and it can't move | It always sits before the verb: 我也喜欢 (wǒ yě xǐhuan). Never at the end like English "too".
-h: Hit it, kick it | Sports use the action: 打 (dǎ), hit, for basketball and tennis; 踢 (tī), kick, for soccer.
-t: 小丽 | At a language exchange in Shanghai | Find out what you have in common
-< 你做什么工作？ = What do you do for work?
-? Tell her
-> 我是{job} / {job} / 我是个{job} / 我是{*} / 我做{*}
-+ 很有意思！ = Very interesting!
-< 你有什么爱好？ = What are your hobbies?
-? Tell her something you're into
-> 我喜欢{hobby} / {hobby} / 我喜欢{*}
-+ 我也喜欢！ = I like it too!
-< 经常吗？ = Often?
-? Say how often
-> {often} / 是的，{often} / 有时候 / 是的 / 不经常 / 经常 / 不常
-< 你喜欢唱歌吗？ = Do you like singing?
-? Be honest
-> 喜欢 / 我很喜欢 / 我不太喜欢 / 不喜欢 / 不太喜欢 / 喜欢，你呢？
-+ 哈哈！ = Haha!
-< 我们今天晚上去唱歌，你来吗？ = We're going singing tonight, are you coming?
-? Say yes, or make an excuse
-> 好啊！ / 来 / 我来 / 好的，几点？ / 不好意思，今天晚上我没空 / 我没空 / 好，一起去吧
-+ 那八点见！ = See you at eight, then!
-m: Tell the mirror three things you like and one you don't, in Chinese.
+#25 How people really talk | Catch the short, casual words friends use with each other
+g: How is Tom feeling? | Wrecked | Angry | Bored
+d: 大伟: 哎，最近怎么样？ = Hey, how have you been?
+d: Tom: 还行吧，就是累死了。 = All right, just dead tired.
+d: 大伟: 怎么了？ = What's wrong?
+d: Tom: 昨天跟朋友去唱歌了。 = I went to karaoke with friends yesterday.
+d: 大伟: 真的吗？好玩儿吗？ = Really? Was it fun?
+d: Tom: 特别好玩儿！ = So much fun!
+d: 大伟: 牛！下次叫我啊。 = Awesome! Call me next time.
+d: Tom: 没问题！ = No problem!
+p: 最近怎么样？ / 最近好吗？ = How have you been?
+p: 真的吗？ / 真的假的？ / 是吗？ = Really? | 真的假的 (zhēn de jiǎ de)? Word for word: real or fake?
+p: 太牛了！ / 牛！ / 真牛！ = Awesome! | 牛 (niú) is a cow. It's also the best thing a mate can call you.
+p: 还行吧。 / 还行。 / 还可以。 = Not bad.
+p: 没事儿。 / 没事。 / 没关系。 = No worries.
+p: 都可以。 / 随便。 / 都行。 = I don't mind. | 随便 (suíbiàn) can sound like whatever. 都可以 (dōu kěyǐ) is friendlier.
+p: 不知道啊。 / 我不知道。 / 不知道。 = No idea.
+p: 加油！ = You can do it! | Literally add oil. For exams, races, bad days and football teams.
+w vibe: 累 = tired; 饿 = hungry; 热 = hot; 困 = sleepy; 冷 = cold; 高兴 = happy
+w react: 牛 = awesome; 搞笑 = funny; 可惜 = disappointing; 奇怪 = weird; 恶心 = gross; 酷 = cool
+w recent: 工作 = work; 学习 = study; 身体 = your health; 家里 = everyone at home; 生意 = business
+w lets: 吃饭 = eat; 喝酒 = have a drink; 唱歌 = do karaoke; 打球 = play ball; 逛街 = go shopping
+f: 我{vibe}死了！ / {vibe}死了！ / 我{vibe}死了。 = I'm so {vibe}!
+f: 太{react}了！ / 太{react}了吧！ = That's so {react}!
+f: 最近{recent}怎么样？ / {recent}怎么样？ = How's {recent} lately?
+f: 走，去{lets}！ / 走，我们去{lets}！ = Come on, let's go and {lets}!
+h: To death | Stick 死了 (sǐ le), dead, on the end and you've made it huge: 累死了 (lèi sǐ le), dead tired, 热死了 (rè sǐ le), boiling. Everyone says it, about everything.
+h: The little sounds at the end | 啊 (a) warms it up, 吧 (ba) makes it a suggestion, 呢 (ne) bounces it back, 嘛 (ma) says isn't it obvious. Copy them and you'll sound like a person, not a phrasebook.
+t: 大伟 | On a rooftop in Shanghai with a couple of his mates | Keep up with how friends really talk
+< 哎，最近怎么样？ = Hey, how have you been?
+? Say hi and how you are
+> 还行 / 还行吧 / 很好，你呢？ / 我{vibe}死了 / 挺好的 / 还可以，你呢？ / 不错，你呢？
++ 我也是。 = Same here.
+< 昨天我看见一个明星！ = I saw a celebrity yesterday!
+< 我的手机又丢了。 = I've lost my phone again.
+? React to that
+> 真的吗？ / 真的假的？ / 太{react}了！ / 是吗？ / 不会吧！ / 天啊！ / 太牛了！
++ 真的！不骗你！ = Really! I'm not kidding!
+< 你喜欢这首歌吗？ = Do you like this song?
+? Say what you think
+> 喜欢 / 很喜欢 / 还行 / 不太喜欢 / 挺好听的 / 特别喜欢 / 很好听
++ 我也觉得。 = I think so too.
+< 我们出去还是在这儿？ = Shall we go out or stay here?
+? Pick one, or say you don't mind
+> 都可以 / 都行 / 在这儿 / 出去吧 / 随便 / 在这儿吧 / 我们出去吧
++ 行，听你的。 = OK, up to you.
+< 走，再喝一杯？ = Come on, another drink?
+? Say sure, or get out of it
+> 好啊 / 走！ / 没问题 / 不了，我{vibe}死了 / 行 / 今天不行 / 走，去喝酒！
++ 够朋友！ = That's a real mate!
+m: Next time you're hot, tired or hungry today, make it dramatic: 热死了 (rè sǐ le), 累死了 (lèi sǐ le), 饿死了 (è sǐ le).
 
-# Making plans | Invite someone, agree a time and place, and get out of it politely
+#10 Making plans | Invite someone, agree a time and place, and get out of it politely
 g: What are they doing? | Eating hotpot on Saturday | Studying on Sunday | Going to the airport
 d: Tom: 你星期六有空吗？ = Are you free on Saturday?
 d: 小雨: 有空，怎么了？ = Yes, what's up?
@@ -504,7 +616,58 @@ t: 小雨 | By message, then on the phone | Ask her to do something and lock in 
 > {when}见！ / 好，再见 / 再见 / 不见不散！ / 好的，{when}见 / 到时候见
 m: Say your plans for the weekend out loud in Chinese, at least two of them.
 
-# Your weekend | Tell someone what you did
+#23 Your day | Say what you do from morning to night and ask about theirs
+g: What does Dawei do before work? | He goes running | He sleeps in | He walks the dog
+d: Tom: 你每天几点起床？ = What time do you get up every day?
+d: 大伟: 我每天六点起床。 = I get up at six every day.
+d: Tom: 六点？为什么这么早？ = Six? Why so early?
+d: 大伟: 因为我上班以前去跑步。你呢？ = Because I go running before work. And you?
+d: Tom: 我八点起床，然后喝咖啡。 = I get up at eight, then have a coffee.
+d: 大伟: 你下班以后做什么？ = What do you do after work?
+d: Tom: 我先去健身，然后做晚饭。 = First I go to the gym, then I make dinner.
+d: 大伟: 我十点就睡觉了。 = I'm asleep by ten.
+p: 你几点起床？ / 你每天几点起床？ = What time do you get up?
+p: 我起得很早。 / 我很早起床。 = I get up early.
+p: 你平时做什么？ / 你平时干什么？ = What do you usually do?
+p: 我不吃早饭。 / 我从来不吃早饭。 = I don't eat breakfast.
+p: 还没有。 / 还没。 = Not yet.
+p: 我吃过了。 / 我已经吃了。 / 我已经吃过了。 = I've already eaten. | 吃了吗 (chī le ma), have you eaten?, is an old-school hello. This is the answer.
+p: 我去睡觉了。 / 我要睡觉了。 = I'm going to bed.
+p: 晚安！ = Good night!
+w rout: 起床 = get up; 洗澡 = have a shower; 吃早饭 = have breakfast; 上班 = start work; 吃午饭 = have lunch; 吃晚饭 = have dinner; 睡觉 = go to bed
+w after: 去健身 = go to the gym; 做饭 = cook; 遛狗 = walk the dog; 休息一下 = have a rest; 去买菜 = go food shopping; 给家人打电话 = call my family
+w freq: 每天 = every day; 常常 = often; 有时候 = sometimes; 很少 = rarely
+w habit: 喝茶 = drink tea; 跑步 = go running; 看书 = read; 做饭 = cook; 喝酒 = drink alcohol
+f: 我{clock}{rout}。 = I {rout} at {clock}.
+f: 我下班以后{after}。 / 下班以后我{after}。 / 下班以后，我{after}。 = After work I {after}.
+f: 我{freq}{habit}。 = I {habit} {freq}.
+f: 你几点{rout}？ = What time do you {rout}?
+h: First this, then that | 先 (xiān) is first, 然后 (ránhòu) is then: 我先洗澡，然后吃早饭 (wǒ xiān xǐzǎo, ránhòu chī zǎofàn). Two words and you can tell your whole day.
+h: Before and after go behind | 上班以前 (shàngbān yǐqián), before work. 下班以后 (xiàbān yǐhòu), after work. English puts them in front, Chinese puts them after.
+t: 大伟 | Over breakfast in his kitchen in Guilin | Swap your daily routines
+< 早！你睡得好吗？ = Morning! Did you sleep well?
+? Tell him how you slept
+> 很好 / 我睡得很好 / 很好，谢谢。你呢？ / 不太好 / 还可以 / 早！很好 / 睡得很好
++ 有咖啡，你喝吗？ = There's coffee, want some?
+< 你平时几点起床？ = What time do you usually get up?
+? Tell him
+> {clock} / 我{clock}起床 / 我每天{clock}起床 / 我起得很早 / 很早 / 很晚
++ 跟我差不多。 = About the same as me.
+< 那你下班以后做什么？ = And what do you do after work?
+? Say what you do
+> 我{after} / {after} / 下班以后我{after} / 我{freq}{habit} / 没什么 / 我有时候{after} / 我先{after}
++ 不错啊。 = Not bad.
+< 澳大利亚人几点吃晚饭？ = What time do Australians have dinner?
+? Tell him
+> {clock} / {clock}吃晚饭 / 晚上{clock} / 很早 / 六点左右 / 我{clock}吃晚饭
++ 跟我们一样！ = Same as us!
+< 我现在去跑步，你来吗？ = I'm off for a run now. Coming?
+? Say yes, or say not today
+> 好，走吧 / 好啊 / 我来 / 今天不行 / 不了，我很累 / 走吧 / 今天不去了
++ 那一会儿见！ = See you in a bit, then!
+m: Tonight in bed, go through your whole day in Mandarin: 我起床 (wǒ qǐchuáng), 吃早饭 (chī zǎofàn), 上班 (shàngbān)…
+
+#11 Your weekend | Tell someone what you did
 g: How was his weekend? | Great, he went hiking | Boring, he slept | Bad, he was sick
 d: 大伟: 周末过得怎么样？ = How was your weekend?
 d: Tom: 很好！星期六我和朋友去爬山了。 = Great! On Saturday I went hiking with a friend.
@@ -552,7 +715,7 @@ t: 大伟 | Monday morning at the gym | Tell him about your weekend and ask abou
 + 我的手机掉进海里了！ = My phone fell in the sea!
 m: Before bed tonight, say five things you did today in Chinese.
 
-# When things go wrong | Say you're sick, you've lost something or you need help
+#12 When things go wrong | Say you're sick, you've lost something or you need help
 g: What's happened? | He's lost his phone | He's missed his train | He's sick
 d: Tom: 不好意思，请帮帮我。我的手机丢了。 = Excuse me, please help me. I've lost my phone.
 d: 警察: 在哪儿丢的？ = Where did you lose it?
@@ -571,7 +734,7 @@ p: 请叫救护车！ / 叫救护车！ / 帮我叫救护车！ = Call an ambula
 p: 我对花生过敏。 = I'm allergic to peanuts.
 p: 没关系。 / 没事。 = It's OK.
 w lost: 手机 = phone; 护照 = passport; 钱包 = wallet; 包 = bag; 钥匙 = key; 票 = ticket
-w body: 头 = head; 肚子 = stomach; 背 = back; 嗓子 = throat; 脚 = foot; 牙 = tooth
+w body: 头 = head; 肚子 = stomach; 背 = back; 嗓子 = throat; 脚 = foot; 牙 = tooth; 手 = hand; 腿 = leg; 眼睛 = eye
 w where: 出租车上 = in a taxi; 地铁上 = on the metro; 餐厅 = at a restaurant; 火车站 = at the train station; 酒店 = at the hotel
 f: 我的{lost}丢了。 = I've lost my {lost}.
 f: 我的{lost}在{where}丢了。 = I lost my {lost} {where}.
@@ -600,112 +763,7 @@ t: 警察 | At a police station in Guangzhou | Report what you lost and describe
 + 不客气！ = You're welcome!
 m: Pat your pockets and name what's in them in Chinese.
 
-== Making friends
-# Family and mates | Describe the people in your life
-g: Who is in the photo? | Tom's family | Tom's workmates | Xiaomei's neighbours
-d: 小美: 照片上的人是谁？ = Who's that in the photo?
-d: Tom: 这是我爸爸妈妈，这是我妹妹。 = That's my mum and dad, and that's my little sister.
-d: 小美: 你妹妹多大了？ = How old is your sister?
-d: Tom: 十九岁。她比我高！ = Nineteen. She's taller than me!
-d: 小美: 哈哈，真的！ = Haha, so she is!
-d: Tom: 你呢？你有兄弟姐妹吗？ = And you? Do you have brothers and sisters?
-d: 小美: 没有，我是独生女。 = No, I'm an only child.
-d: Tom: 那这只猫呢？ = And what about this cat?
-d: 小美: 它是我们家的老大！ = That's the boss of our house!
-p: 你有兄弟姐妹吗？ / 你有没有兄弟姐妹？ = Do you have brothers and sisters?
-p: 我有一个妹妹。 / 我有个妹妹。 = I have a younger sister.
-p: 我是独生子。 / 我是独生女。 / 我没有兄弟姐妹。 = I'm an only child. | 独生子 (dúshēngzǐ) for a man, 独生女 (dúshēngnǚ) for a woman. Very common here.
-p: 你多大了？ / 你多大？ / 你今年多大？ = How old are you? | Fine between people your age. It isn't a rude question here.
-p: 我今年二十五岁。 / 我二十五岁。 / 我二十五。 = I'm twenty-five. | No 是 (shì) needed. Just I, twenty-five, years.
-p: 她比我高。 = She's taller than me.
-p: 我们关系很好。 / 我们的关系很好。 = We get on really well.
-p: 我很想他们。 / 我想他们。 = I miss them a lot. | 想 (xiǎng) plus a verb is would like. 想 plus a person is miss.
-w kin: 我爸爸 = my dad; 我妈妈 = my mum; 我爷爷 = my grandad; 我奶奶 = my grandma
-w mate: 我姐姐 = my older sister; 我妹妹 = my younger sister; 我室友 = my housemate; 我最好的朋友 = my best mate
-w trait: 幽默 = funny; 聪明 = clever; 热情 = friendly; 害羞 = shy; 可爱 = cute; 高 = tall
-w age: 十九岁 = nineteen; 二十二岁 = twenty-two; 二十五岁 = twenty-five; 三十岁 = thirty
-f: {kin}很{trait}。 = {kin} is really {trait}.
-f: {mate}没有我{trait}。 = {mate} isn't as {trait} as me.
-f: {mate}今年{age}。 / {mate}{age}。 = {mate} is {age}.
-f: 我和{mate}关系很好。 / 我跟{mate}关系很好。 = I get on really well with {mate}.
-f: 我很想{kin}。 / 我想{kin}。 = I really miss {kin}.
-h: 比 compares | A 比 B, then the word: 她比我高 (tā bǐ wǒ gāo), she's taller than me. No 很 in there. For not as tall, use 没有: 她没有我高 (tā méi yǒu wǒ gāo).
-h: Older or younger? | There's no plain word for brother. 哥哥 (gēge) is older, 弟弟 (dìdi) younger. 姐姐 (jiějie) is an older sister, 妹妹 (mèimei) a younger one.
-h: Family drops the 的 | For people close to you, say 我妈妈 (wǒ māma), not 我的妈妈.
-t: 小美 | Making dumplings at her family's flat in Harbin | Tell her about your people
-< 照片上的人是谁？ = Who's that in the photo?
-? Tell her who it is
-> 这是{kin} / 这是{mate} / 是{kin} / 是{mate} / {kin} / {mate} / 这是我的家人 / 这是我{*}
-+ 看起来很开心！ = Looks happy!
-< 你有兄弟姐妹吗？ = Do you have brothers and sisters?
-? Tell her
-> 有，我有一个妹妹 / 我有一个哥哥 / 我有一个姐姐 / 我有两个弟弟 / 没有 / 我是独生子 / 我是独生女 / 没有，我是独生子 / 我有{*}
-< 你最好的朋友是什么样的人？ = What's your best mate like?
-? Describe them
-> 他很{trait} / 她很{trait} / 很{trait} / 他比我{trait} / 他没有我{trait}
-+ 哈哈，我想认识他！ = Haha, I'd like to meet them!
-< 你今年多大？ = How old are you?
-? Tell her
-> 我今年{age} / 我{age} / {age} / 我{*}岁 / 我二十五
-+ 我们差不多大！ = We're about the same age!
-< 你想家吗？ = Do you miss home?
-? Be honest
-> 想 / 很想 / 有点想 / 我很想{kin} / 我很想他们 / 有时候想 / 不想，我很喜欢这里 / 不想
-+ 那就多吃几个饺子！ = Then have a few more dumplings!
-m: Open your camera roll and describe three people in Chinese, one line each.
-
-# Buying clothes | Ask for your size, try something on and decide
-g: What size does Tom end up with? | Extra large | Medium | Small
-d: 店员: 你好，想买什么？ = Hi, what are you after?
-d: Tom: 我想买一件外套。 = I want to buy a jacket.
-d: 店员: 你穿多大号？ = What size are you?
-d: Tom: 在澳大利亚，我穿中号。 = In Australia, I'm a medium.
-d: 店员: 那试试大号吧。 = Try a large, then.
-d: Tom: 有点紧。有没有大一点的？ = It's a bit tight. Do you have a bigger one?
-d: 店员: 有，特大号。很适合你！ = Yes, extra large. It really suits you!
-d: Tom: 好吧，我买了。 = All right, I'll take it.
-p: 可以试试吗？ / 我可以试试吗？ / 可以试穿吗？ / 能试一下吗？ = Can I try it on?
-p: 试衣间在哪儿？ / 试衣间在哪里？ = Where's the changing room?
-p: 我穿中号。 / 我穿M号。 = I'm a medium. | Chinese sizes often run small. Try one up.
-p: 有点小。 / 有点儿小。 = It's a bit small.
-p: 有别的颜色吗？ / 有没有别的颜色？ / 还有别的颜色吗？ = Do you have another colour?
-p: 很适合你！ = It really suits you!
-p: 打折吗？ / 有折扣吗？ = Is there a discount? | 打八折 (dǎ bā zhé) means you pay 80 per cent, so it's 20 off, not 80.
-p: 我再想想。 / 我再考虑一下。 = I'll think about it. | The easy way out of any shop.
-w wear: 一件外套 = a jacket; 一件衬衫 = a shirt; 一件毛衣 = a jumper; 一条裤子 = a pair of pants; 一条裙子 = a skirt; 一双运动鞋 = a pair of runners; 一双袜子 = a pair of socks
-w size: 小号 = a small; 中号 = a medium; 大号 = a large; 特大号 = an extra large
-w colour: 黑色 = black; 白色 = white; 红色 = red; 蓝色 = blue; 绿色 = green; 灰色 = grey
-w fit: 大 = big; 小 = small; 长 = long; 短 = short; 紧 = tight
-f: 我想买{wear}。 / 我要买{wear}。 = I want to buy {wear}.
-f: 有{size}吗？ / 有没有{size}？ / 有{size}的吗？ = Do you have {size}?
-f: 有{colour}的吗？ / 有没有{colour}的？ = Do you have it in {colour}?
-f: 有点{fit}。 / 有点儿{fit}。 = It's a bit {fit}.
-f: 太{fit}了。 = It's too {fit}.
-h: 有点 before, 一点 after | 有点大 (yǒudiǎn dà), it's a bit big, is a small complaint. 大一点 (dà yìdiǎn), a bit bigger, asks for a change.
-h: Two words for wear | 穿 (chuān) is for clothes and shoes. 戴 (dài) is for things you put on top: hats, glasses, a watch.
-t: 店员 | In a little clothes shop in Changsha | Find something that fits and decide
-< 你好，想买什么？ = Hi, what are you after?
-? Tell them, or say you're just looking
-> 我想买{wear} / {wear} / 我想看看{wear} / 我只是看看 / 我随便看看 / 我想买{*}
-+ 好的，这边请。 = Sure, this way.
-< 你喜欢什么颜色？ = What colour do you like?
-? Choose a colour
-> {colour} / {colour}的 / 我喜欢{colour} / 有{colour}的吗？
-< 你穿多大号？ = What size are you?
-? Say your size, or say you're not sure
-> 我穿{size} / {size} / 有{size}吗？ / 我不知道 / 可以试试吗？
-+ 试衣间在那边。 = The changing room's over there.
-< 大小怎么样？ = How's the size?
-? Tell them how it fits
-> 有点{fit} / 太{fit}了 / 很好 / 正好 / 很合适 / 有没有大一点的？ / 有没有小一点的？
-+ 我看看。 = Let me see.
-< 今天打八折，要吗？ = It's 20 per cent off today. Do you want it?
-? Buy it, or get away politely
-> 好的，我买了 / 要，我买了 / 我要了 / 我再想想 / 不要了，谢谢 / 还是太贵了 / 要
-+ 好的，欢迎再来！ = OK, come again!
-m: Get dressed tomorrow and name every piece and its colour in Chinese.
-
-# At the chemist | Say what's wrong, how long it's been and how to take the medicine
+#15 At the chemist | Say what's wrong, how long it's been and how to take the medicine
 g: Why does Tom feel sick? | He ate very spicy hotpot | He has a cold | He drank too much coffee
 d: 药师: 你好，哪里不舒服？ = Hi, what's wrong?
 d: Tom: 我肚子疼。 = My stomach hurts.
@@ -757,7 +815,319 @@ t: 药师 | At a chemist in Chongqing | Get the right medicine and learn how to 
 + 热水最好！ = Hot water's the best!
 m: Open your bathroom cupboard and name what's in there in Chinese. Look up three you don't know.
 
-# On the phone | Book a table, give your name and cope with a bad line
+== Making friends
+#9 What you're into | Talk about your job, what you like and how often you do it
+g: What do they both like? | Playing basketball | Singing | Fishing
+d: 小丽: 你做什么工作？ = What do you do for work?
+d: Tom: 我是电工。你呢？ = I'm an electrician. And you?
+d: 小丽: 我是老师。你有什么爱好？ = I'm a teacher. What are your hobbies?
+d: Tom: 我喜欢打篮球。你喜欢运动吗？ = I like playing basketball. Do you like sport?
+d: 小丽: 我也喜欢打篮球！我每个星期都打。 = I like playing basketball too! I play every week.
+d: Tom: 真的吗？我们一起打吧！ = Really? Let's play together!
+d: 小丽: 好啊！ = Sure!
+p: 你做什么工作？ / 你是做什么工作的？ = What do you do for work?
+p: 我是老师。 / 我是个老师。 = I'm a teacher.
+p: 你有什么爱好？ / 你喜欢做什么？ = What are your hobbies?
+p: 我喜欢打篮球。 = I like playing basketball.
+p: 我也喜欢。 / 我也是。 = I like it too.
+p: 我不太喜欢。 = I don't really like it. | Softer than 不喜欢 (bù xǐhuan). Use it when someone's looking forward to your answer.
+p: 真的吗？ / 真的？ = Really?
+w job: 学生 = a student; 老师 = a teacher; 工程师 = an engineer; 厨师 = a chef; 护士 = a nurse; 电工 = an electrician; 司机 = a driver
+w hobby: 打篮球 = playing basketball; 踢足球 = playing soccer; 看电影 = watching films; 听音乐 = listening to music; 做饭 = cooking; 旅行 = travelling; 游泳 = swimming; 跑步 = running; 健身 = going to the gym
+w often: 每天 = every day; 每个星期 = every week; 周末 = at the weekend; 有时候 = sometimes; 早上 = in the morning
+f: 我是{job}。 / 我是个{job}。 = I'm {job}.
+f: 我喜欢{hobby}。 = I like {hobby}.
+f: 我不喜欢{hobby}。 = I don't like {hobby}.
+f: 你喜欢{hobby}吗？ = Do you like {hobby}?
+f: 我{often}{hobby}。 / {often}我{hobby}。 = I spend time {hobby} {often}.
+h: 也 is also, and it can't move | It always sits before the verb: 我也喜欢 (wǒ yě xǐhuan). Never at the end like English "too".
+h: Hit it, kick it | Sports use the action: 打 (dǎ), hit, for basketball and tennis; 踢 (tī), kick, for soccer.
+t: 小丽 | At a language exchange in Shanghai | Find out what you have in common
+< 你做什么工作？ = What do you do for work?
+? Tell her
+> 我是{job} / {job} / 我是个{job} / 我是{*} / 我做{*}
++ 很有意思！ = Very interesting!
+< 你有什么爱好？ = What are your hobbies?
+? Tell her something you're into
+> 我喜欢{hobby} / {hobby} / 我喜欢{*}
++ 我也喜欢！ = I like it too!
+< 经常吗？ = Often?
+? Say how often
+> {often} / 是的，{often} / 有时候 / 是的 / 不经常 / 经常 / 不常
+< 你喜欢唱歌吗？ = Do you like singing?
+? Be honest
+> 喜欢 / 我很喜欢 / 我不太喜欢 / 不喜欢 / 不太喜欢 / 喜欢，你呢？
++ 哈哈！ = Haha!
+< 我们今天晚上去唱歌，你来吗？ = We're going singing tonight, are you coming?
+? Say yes, or make an excuse
+> 好啊！ / 来 / 我来 / 好的，几点？ / 不好意思，今天晚上我没空 / 我没空 / 好，一起去吧
++ 那八点见！ = See you at eight, then!
+m: Tell the mirror three things you like and one you don't, in Chinese.
+
+#24 Dinner with friends | Get a table, ask what's good, share the plates and say cheers
+g: What can't Tom eat? | Very spicy food | Beef | Noodles
+d: 服务员: 你好！几位？ = Hello! How many people?
+d: 小林: 两位。 = Two.
+d: 小林: 你能吃辣吗？ = Can you eat spicy food?
+d: Tom: 能吃一点儿，不要太辣。 = A little, not too spicy.
+d: 小林: 那我们点微辣的。你喜欢吃牛肉吗？ = Let's order mild, then. Do you like beef?
+d: Tom: 喜欢！这里什么好吃？ = I do! What's good here?
+d: 小林: 都好吃！来，多吃点儿！ = It's all good! Come on, eat up!
+d: Tom: 太好吃了！干杯！ = It's delicious! Cheers!
+p: 两位。 / 我们两个人。 / 两个人。 = Two people. | They'll ask 几位 (jǐ wèi)? 位 (wèi) is the polite counter for guests.
+p: 这里什么好吃？ / 什么好吃？ / 你推荐什么？ = What's good here?
+p: 不要太辣。 / 别太辣。 = Not too spicy. | 微辣 (wēi là) is mild, 中辣 (zhōng là) is medium. In Sichuan, mild is a joke at your expense.
+p: 太好吃了！ / 很好吃！ / 真好吃！ = It's delicious!
+p: 我吃饱了。 / 我饱了。 = I'm full. | Clean your plate and it'll be filled again. Leave a little if you're done.
+p: 干杯！ = Cheers! | Literally dry the glass. If you'd rather sip, say 随意 (suíyì), as you like.
+p: 我不能吃这个。 / 这个我不能吃。 = I can't eat this.
+p: 我请客！ / 这次我请！ / 我来买单！ = It's on me! | Everyone fights over the bill. Reach for it at least once, even if you lose.
+w dish: 牛肉 = beef; 羊肉 = lamb; 豆腐 = tofu; 青菜 = greens; 面条 = noodles; 虾 = prawns; 火锅 = hotpot
+w avoid: 猪肉 = pork; 海鲜 = seafood; 花生 = peanuts; 鸡蛋 = eggs; 奶制品 = dairy; 辣的 = spicy food
+w table: 一双筷子 = a pair of chopsticks; 一个碗 = a bowl; 一个杯子 = a glass; 一把勺子 = a spoon; 菜单 = the menu; 餐巾纸 = some napkins
+w taste: 好吃 = delicious; 辣 = spicy; 甜 = sweet; 咸 = salty; 烫 = hot; 酸 = sour
+f: 我们点{dish}吧。 / 点{dish}吧。 = Let's order {dish}.
+f: 我不能吃{avoid}。 / 我不吃{avoid}。 = I can't eat {avoid}.
+f: 请给我{table}。 / 给我{table}，谢谢。 = Please give me {table}.
+f: 这个太{taste}了！ / 太{taste}了！ = This is so {taste}!
+h: Can, three ways | 能 (néng) is able to: 我不能吃辣 (wǒ bù néng chī là). 会 (huì) is learned how to. 可以 (kěyǐ) is allowed to. Mix them up and people will still get you.
+h: 点 is order, and more | 点菜 (diǎn cài) is to order food. 一点儿 (yìdiǎnr) is a little, and 三点 (sān diǎn) is three o'clock. Same character, and the words around it tell you which.
+t: 小林 | Around a bubbling hotpot in Hangzhou | Order, share and have a good night
+< 你能吃辣吗？ = Can you eat spicy food?
+? Tell her
+> 能 / 能吃一点儿 / 不能 / 我不能吃辣 / 不要太辣 / 可以 / 一点儿
++ 好，我知道了。 = OK, got it.
+< 你有什么不能吃的吗？ = Is there anything you can't eat?
+? Tell her
+> 我不能吃{avoid} / 没有 / 我什么都吃 / 我不吃{avoid} / 都可以 / 没有，都可以
++ 没问题。 = No problem.
+< 那我们点什么？ = So what shall we order?
+? Pick something, or ask what's good
+> 点{dish}吧 / {dish} / 我们点{dish}吧 / 这里什么好吃？ / 我想吃{dish} / {dish}怎么样？
++ 好主意！ = Good idea!
+< 来，干杯！ = Here, cheers!
+? Say it back
+> 干杯！ / 干杯
++ 哈哈，再来一杯！ = Haha, another one!
+< 怎么样？好吃吗？ = How is it? Good?
+? Say what you think
+> 很好吃 / 太好吃了 / 真好吃 / 好吃 / 太{taste}了 / 有点儿{taste} / 非常好吃
++ 那就多吃点儿！ = Eat more, then!
+< 再吃一点儿吧？ = Have a bit more?
+? Accept, or say you're full
+> 我吃饱了 / 好的，谢谢 / 不用了，谢谢 / 我饱了，谢谢 / 好，再来一点儿 / 吃饱了，谢谢
++ 今天我请客！ = Tonight's on me!
+m: At your next meal, say one honest thing about it in Mandarin: 太好吃了 (tài hǎochī le), or 有点儿咸 (yǒudiǎnr xián).
+
+#26 Weather and a day out | Talk about the weather, pack for it and enjoy the view
+g: Why does Tom need a jacket? | It's windy at the top | It's raining | It's night-time
+d: 大伟: 早！今天天气真好。 = Morning! The weather's really good today.
+d: Tom: 太好了！昨天下了一天雨。 = Great! It rained all day yesterday.
+d: 大伟: 带上外套，上面风很大。 = Bring a jacket. It's very windy up there.
+d: Tom: 好的。长城离这儿远吗？ = OK. Is the Great Wall far from here?
+d: 大伟: 不远，坐车一个小时。 = Not far, an hour by car.
+d: Tom: 哇，太美了！我们休息一下吧。 = Wow, it's beautiful! Let's have a rest.
+d: 大伟: 好。你看，那边是北京。 = OK. Look, that's Beijing over there.
+d: Tom: 这是中国最漂亮的地方！ = This is the most beautiful place in China!
+p: 今天天气怎么样？ / 天气怎么样？ = What's the weather like today?
+p: 今天天气真好！ / 天气真好！ / 今天天气很好！ = The weather's great today!
+p: 下雨了。 / 在下雨。 = It's raining.
+p: 离这儿远吗？ / 远吗？ / 离这里远吗？ = Is it far from here?
+p: 休息一下吧。 / 我们休息一下吧。 = Let's have a rest.
+p: 太美了！ / 真美！ / 太漂亮了！ = It's beautiful!
+p: 可以帮我拍张照吗？ / 你能帮我拍张照吗？ / 能帮我拍张照吗？ = Could you take a photo for me?
+p: 我们走吧！ / 走吧！ = Let's go!
+w sky: 晴天 = sunny; 阴天 = cloudy; 下雨 = rainy; 下雪 = snowy
+w temp: 很热 = hot; 很冷 = cold; 很暖和 = warm; 很凉快 = cool; 风很大 = windy
+w gear: 外套 = your jacket; 帽子 = your hat; 水 = the water; 雨伞 = the umbrella; 防晒霜 = the sunscreen; 手机 = your phone
+w sight: 长城 = the Great Wall; 山 = the mountains; 湖 = the lake; 瀑布 = the waterfall; 河 = the river; 大熊猫 = the pandas
+f: 今天{temp}。 = It's {temp} today.
+f: 明天会{sky}吗？ / 明天{sky}吗？ = Will it be {sky} tomorrow?
+f: 别忘了带{gear}。 / 别忘了{gear}。 = Don't forget {gear}.
+f: 我们去看{sight}吧。 / 去看{sight}吧。 = Let's go and see {sight}.
+f: 我想去看{sight}。 / 我想看{sight}。 = I want to go and see {sight}.
+h: 最: the most | One word in front does it: 最漂亮 (zuì piàoliang), the most beautiful, 最高 (zuì gāo), the highest, 最好 (zuì hǎo), the best.
+h: 会: it will | You met 会 (huì) as know how to. It's also will probably: 明天会下雨 (míngtiān huì xià yǔ), it'll rain tomorrow. Say no with 不会 (bú huì).
+t: 大伟 | On a quiet stretch of the Great Wall near Beijing | Get ready, get going and enjoy the view
+< 早！今天天气怎么样？ = Morning! What's the weather like today?
+? Say something about the weather
+> 很好 / 天气真好 / 今天{temp} / {temp} / 今天天气很好 / 下雨了 / 天气很好
++ 明天会下雨。 = It'll rain tomorrow.
+< 东西都带了吗？ = Have you brought everything?
+? Say you're ready, or say what you've got
+> 都带了 / 带了 / 我带了{gear} / 我有{gear} / 没有，我忘了{gear} / 走吧 / 带了，走吧
++ 好，出发！ = Good, off we go!
+< 你想先看什么？ = What do you want to see first?
+? Pick something
+> {sight} / 我想看{sight} / 我们去看{sight}吧 / 我想去看{sight} / 都可以 / 先看{sight}
++ 好，往这边走。 = OK, this way.
+< 哎呀，好累！你没事吧？ = Whew, I'm tired! Are you all right?
+? Say you're fine, or ask for a rest
+> 没事 / 我没事 / 休息一下吧 / 我很累 / 我们休息一下吧 / 我也很累 / 我渴了 / 还行
++ 快到了，加油！ = Nearly there, you can do it!
+< 你看！漂亮吗？ = Look! Beautiful, isn't it?
+? React, or ask for a photo
+> 太美了 / 真漂亮 / 很漂亮 / 可以帮我拍张照吗？ / 太漂亮了 / 哇，太美了 / 漂亮
++ 这是我最喜欢的地方。 = This is my favourite place.
+m: Look out a window right now and say today's weather in Mandarin, then guess tomorrow's with 会 (huì).
+
+#13 Family and mates | Describe the people in your life
+g: Who is in the photo? | Tom's family | Tom's workmates | Xiaomei's neighbours
+d: 小美: 照片上的人是谁？ = Who's that in the photo?
+d: Tom: 这是我爸爸妈妈，这是我妹妹。 = That's my mum and dad, and that's my little sister.
+d: 小美: 你妹妹多大了？ = How old is your sister?
+d: Tom: 十九岁。她比我高！ = Nineteen. She's taller than me!
+d: 小美: 哈哈，真的！ = Haha, so she is!
+d: Tom: 你呢？你有兄弟姐妹吗？ = And you? Do you have brothers and sisters?
+d: 小美: 没有，我是独生女。 = No, I'm an only child.
+d: Tom: 那这只猫呢？ = And what about this cat?
+d: 小美: 它是我们家的老大！ = That's the boss of our house!
+p: 你有兄弟姐妹吗？ / 你有没有兄弟姐妹？ = Do you have brothers and sisters?
+p: 我有一个妹妹。 / 我有个妹妹。 = I have a younger sister.
+p: 我是独生子。 / 我是独生女。 / 我没有兄弟姐妹。 = I'm an only child. | 独生子 (dúshēngzǐ) for a man, 独生女 (dúshēngnǚ) for a woman. Very common here.
+p: 你多大了？ / 你多大？ / 你今年多大？ = How old are you? | Fine between people your age. It isn't a rude question here.
+p: 我今年二十五岁。 / 我二十五岁。 / 我二十五。 = I'm twenty-five. | No 是 (shì) needed. Just I, twenty-five, years.
+p: 她比我高。 = She's taller than me.
+p: 我们关系很好。 / 我们的关系很好。 = We get on really well.
+p: 我很想他们。 / 我想他们。 = I miss them a lot. | 想 (xiǎng) plus a verb is would like. 想 plus a person is miss.
+w kin: 我爸爸 = my dad; 我妈妈 = my mum; 我爷爷 = my grandad; 我奶奶 = my grandma; 我哥哥 = my older brother; 我妹妹 = my younger sister; 我女朋友 = my girlfriend
+w mate: 我姐姐 = my older sister; 我妹妹 = my younger sister; 我室友 = my housemate; 我最好的朋友 = my best mate
+w trait: 幽默 = funny; 聪明 = clever; 热情 = friendly; 害羞 = shy; 可爱 = cute; 高 = tall
+w age: 十九岁 = nineteen; 二十二岁 = twenty-two; 二十五岁 = twenty-five; 三十岁 = thirty
+f: {kin}很{trait}。 = {kin} is really {trait}.
+f: {mate}没有我{trait}。 = {mate} isn't as {trait} as me.
+f: {mate}今年{age}。 / {mate}{age}。 = {mate} is {age}.
+f: 我和{mate}关系很好。 / 我跟{mate}关系很好。 = I get on really well with {mate}.
+f: 我很想{kin}。 / 我想{kin}。 = I really miss {kin}.
+h: 比 compares | A 比 B, then the word: 她比我高 (tā bǐ wǒ gāo), she's taller than me. No 很 in there. For not as tall, use 没有: 她没有我高 (tā méi yǒu wǒ gāo).
+h: Older or younger? | There's no plain word for brother. 哥哥 (gēge) is older, 弟弟 (dìdi) younger. 姐姐 (jiějie) is an older sister, 妹妹 (mèimei) a younger one.
+h: Family drops the 的 | For people close to you, say 我妈妈 (wǒ māma), not 我的妈妈.
+t: 小美 | Making dumplings at her family's flat in Harbin | Tell her about your people
+< 照片上的人是谁？ = Who's that in the photo?
+? Tell her who it is
+> 这是{kin} / 这是{mate} / 是{kin} / 是{mate} / {kin} / {mate} / 这是我的家人 / 这是我{*}
++ 看起来很开心！ = Looks happy!
+< 你有兄弟姐妹吗？ = Do you have brothers and sisters?
+? Tell her
+> 有，我有一个妹妹 / 我有一个哥哥 / 我有一个姐姐 / 我有两个弟弟 / 没有 / 我是独生子 / 我是独生女 / 没有，我是独生子 / 我有{*}
+< 你最好的朋友是什么样的人？ = What's your best mate like?
+? Describe them
+> 他很{trait} / 她很{trait} / 很{trait} / 他比我{trait} / 他没有我{trait}
++ 哈哈，我想认识他！ = Haha, I'd like to meet them!
+< 你今年多大？ = How old are you?
+? Tell her
+> 我今年{age} / 我{age} / {age} / 我{*}岁 / 我二十五
++ 我们差不多大！ = We're about the same age!
+< 你想家吗？ = Do you miss home?
+? Be honest
+> 想 / 很想 / 有点想 / 我很想{kin} / 我很想他们 / 有时候想 / 不想，我很喜欢这里 / 不想
++ 那就多吃几个饺子！ = Then have a few more dumplings!
+m: Open your camera roll and describe three people in Chinese, one line each.
+
+#18 A date | Pay a compliment, choose what to do and set up the next one
+g: What do they decide to do? | Walk by the lake | Watch a film | Go to karaoke
+d: 小林: 不好意思，我来晚了！ = Sorry I'm late!
+d: Tom: 没事，我也刚到。 = No worries, I just got here too.
+d: 小林: 想喝咖啡，还是去湖边走走？ = Do you feel like coffee, or a walk by the lake?
+d: Tom: 去湖边走走吧。你今天真好看。 = Let's walk by the lake. You look great today.
+d: 小林: 谢谢！其实我有点紧张。 = Thanks! I'm actually a bit nervous.
+d: Tom: 我也是。我的衣服穿反了！ = Me too. My top's on back to front!
+d: 小林: 哈哈，我刚才就看到了。 = Haha, I'd already noticed.
+p: 你今天真好看。 / 你今天很好看。 = You look great today. | 好看 (hǎokàn), good to look at, works for anyone.
+p: 我也刚到。 = I just got here too.
+p: 跟你聊天很开心。 / 和你聊天很开心。 = I really like talking with you.
+p: 你喜欢什么样的人？ = What kind of person do you like?
+p: 我有点紧张。 / 我有点儿紧张。 = I'm a bit nervous.
+p: 可以加个好友吗？ / 可以加你好友吗？ / 我们加个好友吧。 = Can we add each other? | Nobody writes down a number. You scan each other's code in a chat app.
+p: 下次我请你。 / 下次我请客。 / 下次我请。 = Next time it's my shout. | Friends often take turns paying, so this also says there'll be a next time.
+p: 到家告诉我。 / 到家了告诉我。 / 到家跟我说一声。 = Let me know when you get home.
+w walk: 去湖边走走 = go for a walk by the lake; 喝杯咖啡 = get a coffee; 吃冰淇淋 = get an ice cream; 看日落 = watch the sunset; 逛夜市 = wander around a night market
+w nice: 你的笑容 = your smile; 你的眼睛 = your eyes; 你的声音 = your voice; 你的发型 = your haircut; 你的衣服 = your outfit
+w person: 温柔 = gentle; 善良 = kind; 有趣 = fun; 真诚 = genuine; 自信 = confident
+w mood: 紧张 = nervous; 害羞 = shy; 激动 = excited; 饿 = hungry
+f: 我们{walk}吧。 / 我们一起{walk}吧。 = Let's {walk}.
+f: 你{when}想{walk}吗？ / {when}你想{walk}吗？ = Do you want to {walk} {when}?
+f: 我很喜欢{nice}。 / 我喜欢{nice}。 = I really like {nice}.
+f: 我喜欢{person}的人。 = I like {person} people.
+f: 我有点{mood}。 / 我有点儿{mood}。 = I'm a bit {mood}.
+h: 还是 asks which one | Coffee or tea? 咖啡还是茶 (kāfēi háishi chá)? Only in questions. In a statement, or is 或者 (huòzhě).
+h: Hear a soft no | 下次吧 (xià cì ba) with no day attached usually means no thanks. Smile and leave it. To say it kindly yourself: 我们做朋友吧 (wǒmen zuò péngyou ba), let's be friends.
+t: 小林 | By West Lake in Hangzhou | Have a good time and see if there's a next time
+< 对不起，我来晚了！你等了很久吗？ = Sorry I'm late! Have you been waiting long?
+? Put them at ease
+> 没事，我也刚到 / 没有，我刚到 / 没关系 / 没事 / 没有 / 我也刚到
++ 那就好！ = Oh good!
+< 我们做什么呢？ = What shall we do?
+? Suggest something
+> 我们{walk}吧 / {walk}吧 / {walk} / 你想{walk}吗？ / 我们一起{walk}吧 / 我想{walk}
++ 好主意！ = Good idea!
+< 你喜欢什么样的人？ = What kind of person do you like?
+? Tell them
+> 我喜欢{person}的人 / {person}的人 / {person}的 / {person} / 我喜欢{*}的人
++ 哦？跟我一样吗？ = Oh? Like me?
+< 你紧张吗？ = Are you nervous?
+? Be honest
+> 有点紧张 / 我有点{mood} / 有点{mood} / 很紧张 / 不紧张 / 不紧张，跟你聊天很开心
++ 我也是！ = Me too!
+< 太晚了，我得回家了。 = It's late, I have to go home.
+? Say something kind, and ask to see them again if you like
+> 到家告诉我 / 下次我请你 / 可以加个好友吗？ / 你{when}想{walk}吗？ / 今天很开心 / 好的，到家告诉我 / 跟你聊天很开心
++ 好！今天真的很开心。 = OK! I had a really good time today.
+m: Give someone a real compliment today, then say it again in Chinese to yourself.
+
+== Holding your own
+#14 Buying clothes | Ask for your size, try something on and decide
+g: What size does Tom end up with? | Extra large | Medium | Small
+d: 店员: 你好，想买什么？ = Hi, what are you after?
+d: Tom: 我想买一件外套。 = I want to buy a jacket.
+d: 店员: 你穿多大号？ = What size are you?
+d: Tom: 在澳大利亚，我穿中号。 = In Australia, I'm a medium.
+d: 店员: 那试试大号吧。 = Try a large, then.
+d: Tom: 有点紧。有没有大一点的？ = It's a bit tight. Do you have a bigger one?
+d: 店员: 有，特大号。很适合你！ = Yes, extra large. It really suits you!
+d: Tom: 好吧，我买了。 = All right, I'll take it.
+p: 可以试试吗？ / 我可以试试吗？ / 可以试穿吗？ / 能试一下吗？ = Can I try it on?
+p: 试衣间在哪儿？ / 试衣间在哪里？ = Where's the changing room?
+p: 我穿中号。 / 我穿M号。 = I'm a medium. | Chinese sizes often run small. Try one up.
+p: 有点小。 / 有点儿小。 = It's a bit small.
+p: 有别的颜色吗？ / 有没有别的颜色？ / 还有别的颜色吗？ = Do you have another colour?
+p: 很适合你！ = It really suits you!
+p: 打折吗？ / 有折扣吗？ = Is there a discount? | 打八折 (dǎ bā zhé) means you pay 80 per cent, so it's 20 off, not 80.
+p: 我再想想。 / 我再考虑一下。 = I'll think about it. | The easy way out of any shop.
+w wear: 一件外套 = a jacket; 一件衬衫 = a shirt; 一件毛衣 = a jumper; 一条裤子 = a pair of pants; 一条裙子 = a skirt; 一双运动鞋 = a pair of runners; 一双袜子 = a pair of socks
+w size: 小号 = a small; 中号 = a medium; 大号 = a large; 特大号 = an extra large
+w colour: 黑色 = black; 白色 = white; 红色 = red; 蓝色 = blue; 绿色 = green; 灰色 = grey
+w fit: 大 = big; 小 = small; 长 = long; 短 = short; 紧 = tight
+f: 我想买{wear}。 / 我要买{wear}。 = I want to buy {wear}.
+f: 有{size}吗？ / 有没有{size}？ / 有{size}的吗？ = Do you have {size}?
+f: 有{colour}的吗？ / 有没有{colour}的？ = Do you have it in {colour}?
+f: 有点{fit}。 / 有点儿{fit}。 = It's a bit {fit}.
+f: 太{fit}了。 = It's too {fit}.
+h: 有点 before, 一点 after | 有点大 (yǒudiǎn dà), it's a bit big, is a small complaint. 大一点 (dà yìdiǎn), a bit bigger, asks for a change.
+h: Two words for wear | 穿 (chuān) is for clothes and shoes. 戴 (dài) is for things you put on top: hats, glasses, a watch.
+t: 店员 | In a little clothes shop in Changsha | Find something that fits and decide
+< 你好，想买什么？ = Hi, what are you after?
+? Tell them, or say you're just looking
+> 我想买{wear} / {wear} / 我想看看{wear} / 我只是看看 / 我随便看看 / 我想买{*}
++ 好的，这边请。 = Sure, this way.
+< 你喜欢什么颜色？ = What colour do you like?
+? Choose a colour
+> {colour} / {colour}的 / 我喜欢{colour} / 有{colour}的吗？
+< 你穿多大号？ = What size are you?
+? Say your size, or say you're not sure
+> 我穿{size} / {size} / 有{size}吗？ / 我不知道 / 可以试试吗？
++ 试衣间在那边。 = The changing room's over there.
+< 大小怎么样？ = How's the size?
+? Tell them how it fits
+> 有点{fit} / 太{fit}了 / 很好 / 正好 / 很合适 / 有没有大一点的？ / 有没有小一点的？
++ 我看看。 = Let me see.
+< 今天打八折，要吗？ = It's 20 per cent off today. Do you want it?
+? Buy it, or get away politely
+> 好的，我买了 / 要，我买了 / 我要了 / 我再想想 / 不要了，谢谢 / 还是太贵了 / 要
++ 好的，欢迎再来！ = OK, come again!
+m: Get dressed tomorrow and name every piece and its colour in Chinese.
+
+#16 On the phone | Book a table, give your name and cope with a bad line
 g: What time is the table? | Eight | Seven | Six
 d: 服务员: 喂，您好，小河餐厅。 = Hello, Little River Restaurant.
 d: Tom: 你好，我想订位子，星期六晚上七点。 = Hi, I'd like to book a table, Saturday at seven in the evening.
@@ -808,8 +1178,7 @@ t: 服务员 | On the phone to a restaurant in Nanjing | Book a table over a ter
 + 好的，到时候见！ = Great, see you then!
 m: Ring a mate, start with "wéi?" and book an imaginary table for four, all in Chinese.
 
-== Holding your own
-# Telling a travel story | Say where you went, how you got there and what went wrong
+#17 Telling a travel story | Say where you went, how you got there and what went wrong
 g: What went wrong on Tom's trip? | A monkey took his lunch | He missed his flight | He lost his passport
 d: 阿杰: 你上个月去哪儿了？ = Where did you go last month?
 d: Tom: 我去了峨眉山。 = I went to Mount Emei.
@@ -861,58 +1230,7 @@ t: 阿杰 | On a hostel rooftop in Dali | Tell him about a trip that went wrong
 + 我就在北京玩了三天！ = So I just had three days of fun in Beijing!
 m: Tell the story of your worst trip in four sentences: where, how, what went wrong, and 没办法 (méi bànfǎ).
 
-# A date | Pay a compliment, choose what to do and set up the next one
-g: What do they decide to do? | Walk by the lake | Watch a film | Go to karaoke
-d: 小林: 不好意思，我来晚了！ = Sorry I'm late!
-d: Tom: 没事，我也刚到。 = No worries, I just got here too.
-d: 小林: 想喝咖啡，还是去湖边走走？ = Do you feel like coffee, or a walk by the lake?
-d: Tom: 去湖边走走吧。你今天真好看。 = Let's walk by the lake. You look great today.
-d: 小林: 谢谢！其实我有点紧张。 = Thanks! I'm actually a bit nervous.
-d: Tom: 我也是。我的衣服穿反了！ = Me too. My top's on back to front!
-d: 小林: 哈哈，我刚才就看到了。 = Haha, I'd already noticed.
-p: 你今天真好看。 / 你今天很好看。 = You look great today. | 好看 (hǎokàn), good to look at, works for anyone.
-p: 我也刚到。 = I just got here too.
-p: 跟你聊天很开心。 / 和你聊天很开心。 = I really like talking with you.
-p: 你喜欢什么样的人？ = What kind of person do you like?
-p: 我有点紧张。 / 我有点儿紧张。 = I'm a bit nervous.
-p: 可以加个好友吗？ / 可以加你好友吗？ / 我们加个好友吧。 = Can we add each other? | Nobody writes down a number. You scan each other's code in a chat app.
-p: 下次我请你。 / 下次我请客。 / 下次我请。 = Next time it's my shout. | Friends often take turns paying, so this also says there'll be a next time.
-p: 到家告诉我。 / 到家了告诉我。 / 到家跟我说一声。 = Let me know when you get home.
-w walk: 去湖边走走 = go for a walk by the lake; 喝杯咖啡 = get a coffee; 吃冰淇淋 = get an ice cream; 看日落 = watch the sunset; 逛夜市 = wander around a night market
-w nice: 你的笑容 = your smile; 你的眼睛 = your eyes; 你的声音 = your voice; 你的发型 = your haircut; 你的衣服 = your outfit
-w person: 温柔 = gentle; 善良 = kind; 有趣 = fun; 真诚 = genuine; 自信 = confident
-w mood: 紧张 = nervous; 害羞 = shy; 激动 = excited; 饿 = hungry
-f: 我们{walk}吧。 / 我们一起{walk}吧。 = Let's {walk}.
-f: 你{when}想{walk}吗？ / {when}你想{walk}吗？ = Do you want to {walk} {when}?
-f: 我很喜欢{nice}。 / 我喜欢{nice}。 = I really like {nice}.
-f: 我喜欢{person}的人。 = I like {person} people.
-f: 我有点{mood}。 / 我有点儿{mood}。 = I'm a bit {mood}.
-h: 还是 asks which one | Coffee or tea? 咖啡还是茶 (kāfēi háishi chá)? Only in questions. In a statement, or is 或者 (huòzhě).
-h: Hear a soft no | 下次吧 (xià cì ba) with no day attached usually means no thanks. Smile and leave it. To say it kindly yourself: 我们做朋友吧 (wǒmen zuò péngyou ba), let's be friends.
-t: 小林 | By West Lake in Hangzhou | Have a good time and see if there's a next time
-< 对不起，我来晚了！你等了很久吗？ = Sorry I'm late! Have you been waiting long?
-? Put them at ease
-> 没事，我也刚到 / 没有，我刚到 / 没关系 / 没事 / 没有 / 我也刚到
-+ 那就好！ = Oh good!
-< 我们做什么呢？ = What shall we do?
-? Suggest something
-> 我们{walk}吧 / {walk}吧 / {walk} / 你想{walk}吗？ / 我们一起{walk}吧 / 我想{walk}
-+ 好主意！ = Good idea!
-< 你喜欢什么样的人？ = What kind of person do you like?
-? Tell them
-> 我喜欢{person}的人 / {person}的人 / {person}的 / {person} / 我喜欢{*}的人
-+ 哦？跟我一样吗？ = Oh? Like me?
-< 你紧张吗？ = Are you nervous?
-? Be honest
-> 有点紧张 / 我有点{mood} / 有点{mood} / 很紧张 / 不紧张 / 不紧张，跟你聊天很开心
-+ 我也是！ = Me too!
-< 太晚了，我得回家了。 = It's late, I have to go home.
-? Say something kind, and ask to see them again if you like
-> 到家告诉我 / 下次我请你 / 可以加个好友吗？ / 你{when}想{walk}吗？ / 今天很开心 / 好的，到家告诉我 / 跟你聊天很开心
-+ 好！今天真的很开心。 = OK! I had a really good time today.
-m: Give someone a real compliment today, then say it again in Chinese to yourself.
-
-# What you think | Give an opinion, agree, disagree and say why
+#19 What you think | Give an opinion, agree, disagree and say why
 g: Which does Tom prefer? | Small cities | Big cities | The countryside
 d: 老张: 你更喜欢大城市还是小城市？ = Do you prefer big cities or small cities?
 d: Tom: 我更喜欢小城市。 = I prefer small cities.
@@ -962,7 +1280,7 @@ t: 老张 | At a barbecue stall in Qingdao | Hold your own in a friendly argumen
 + 说得好！干杯！ = Well said! Cheers!
 m: Pick something you argue about with mates. Say what you think in Chinese, with one 因为 (yīnwèi).
 
-# What's next | Talk about plans, hopes and what you'd do if
+#20 What's next | Talk about plans, hopes and what you'd do if
 g: What does Tom plan to do? | Keep learning Chinese | Move to Japan | Open a restaurant
 d: 小雨: 你什么时候回国？ = When are you going home?
 d: Tom: 下个星期。时间过得真快！ = Next week. Time flies!

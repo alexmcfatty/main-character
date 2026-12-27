@@ -15,6 +15,7 @@ const LV={fr:['Touriste','Débutant','Explorateur','Habitué','Voisin','Pote','C
 const LV10={fr:'Almost French',es:'Almost Spanish',it:'Almost Italian',de:'Almost German',sv:'Almost Swedish',ja:'It just flows',zh:'The China expert'};
 const LVAT=[0,1.5,5,10,17,26,37,50,64,79,94];
 const LMN={fr:'the Eiffel Tower',ja:'the pagoda',zh:'the Temple of Heaven',sv:'Stockholm City Hall',es:'the Sagrada Família',de:'the castle',it:'the Leaning Tower'};
+const LMW={fr:['tower',200,26],ja:['pagoda',230,24],zh:['temple',290,10],sv:['city hall',290,10],es:['basilica',240,20],de:['castle',310,0],it:['tower',230,30]}; // what people call it, and for the full background: how wide to frame it, and how far right it sits, clear of the text
 const BUILD=(()=>{const R=(x,y,w,h)=>`M${x},${y}h${w}v${h}h${-w}Z`,P=a=>'M'+a.map(p=>p.join()).join('L')+'Z',M=a=>P(a)+P(a.map(([x,y])=>[390-x,y])),A=(x,y,w,h)=>`M${x},${y+h}v${-(h-w/2)}a${w/2},${w/2} 0 0 1 ${w},0v${h-w/2}Z`,O=(x,y,r)=>`M${x-r},${y}a${r},${r} 0 1 0 ${2*r},0a${r},${r} 0 1 0 ${-2*r},0Z`,N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),
  rf=(c,b,a,t,h)=>`M${c-a},${b}Q${c-a+(a-t)*.55},${b-h*.25} ${c-t},${b-h}H${c+t}Q${c+a-(a-t)*.55},${b-h*.25} ${c+a},${b}Z`,cone=(c,b,w,h)=>P([[c-w/2,b],[c,b-h],[c+w/2,b]]);
  const ty=(c,b,top,w)=>`M${c-w/2},${b}C${c-w/2},${top+50} ${c-w*.22},${top+16} ${c},${top}C${c+w*.22},${top+16} ${c+w/2},${top+50} ${c+w/2},${b}Z`,sl=(c,b,top,w)=>N(5,i=>{const y=top+34+i*(b-top-46)/5,k=Math.min(1,.42+i*.16);return[-.5,0,.5].map(z=>R(c+z*w*.55*k-1,y,2,8)).join('')});
@@ -88,12 +89,13 @@ const LMC={ // stone, shade, trim, windows, roof, accent: night then day
  it:[['#cdbfa6','#968a76','#ece0c4','#ffcf86','#4c6040','#c4553a'],['#f1e7d2','#d0c3a8','#ddceab','#e9b765','#5f7a4a','#c04f34']]};
 // the landmark: pieces built so far, the next one part way up, the rest as a faint plan
 function landmark(l,built,part,light,o={}){const p=new Pen(),B=BUILD[l],c=LMC[l][light?1:0],Q=pal(l,light?'day':'dusk',light),full=built>=10,gh=light?'#2b2a26':'#ffffff';
- if(!o.bare){p.r(0,-60,390,330,p.lin(0,0,0,240,[0,Q.a],[.62,Q.b],[1,Q.c]));p.glow(195,226,full?250:190,Q.key,full?.85:.42);p.p(HILL[l].replace(/^/,''),mix(Q.h,Q.b,.45),'transform="translate(0 238)"')}
- p.r(0,236,390,60,light?mix(Q.h,'#8d7a5c',.3):mix(Q.k,Q.h,.24));p.r(0,236,390,2,light?mix(Q.h,'#8d7a5c',.45):mix(Q.key,Q.k,.62));
+ if(o.tall)p.r(-900,-1500,2190,1900,Q.a);if(!o.bare){p.r(o.tall?-900:0,-60,o.tall?2190:390,330,p.lin(0,0,0,240,[0,Q.a],[.62,Q.b],[1,Q.c]));p.glow(195,226,full?250:190,Q.key,full?.85:.42);p.p(HILL[l].replace(/^/,''),mix(Q.h,Q.b,.45),'transform="translate(0 238)"')}
+ if(o.tall)p.r(-900,238,2190,600,light?mix(Q.h,'#8d7a5c',.3):mix(Q.k,Q.h,.24));p.r(0,236,390,60,light?mix(Q.h,'#8d7a5c',.3):mix(Q.k,Q.h,.24));p.r(0,236,390,2,light?mix(Q.h,'#8d7a5c',.45):mix(Q.key,Q.k,.62));
  const one=(b,i,mode)=>{const t=b.t?'transform="rotate(4.2 195 228)"':'';let s=`<g ${t}>`;for(const[k,d]of b.d){if(mode==='gh'){if(k!=='l'&&k!==3)s+=`<path d="${d}" fill="${gh}" fill-opacity=".035" stroke="${gh}" stroke-opacity="${light?.3:.26}" stroke-width=".8" stroke-dasharray="3 3"/>`}else if(k==='l')s+=`<path d="${d}" fill="none" stroke="${mix(c[1],'#000000',.3)}" stroke-opacity=".55" stroke-width="1"/>`;else s+=`<path d="${d}" fill="${k===3&&!light&&!full?mix(c[3],c[1],.3):c[k]||k}"/>`}return s+'</g>'};
  const L=B.map((b,i)=>({b,i,z:b.z||0})).sort((a,b)=>a.z-b.z||a.i-b.i);L.forEach(({b,i})=>{if(i>built||i===built&&!(part>0))p.add(one(b,i,'gh'))});
  L.forEach(({b,i})=>{if(i<built)return p.add(o.pop===i?`<g class="lmp">${one(b,i)}</g>`:one(b,i));if(i===built&&part>0){const h=b.y[1]-b.y[0]+4,y=b.y[1]+2-h*Math.max(.06,part),id=p.id+'c';p.add(one(b,i,'gh')+`<clipPath id="${id}"><rect x="-20" y="${y.toFixed(1)}" width="430" height="${(h+6).toFixed(1)}"/></clipPath><g clip-path="url(#${id})">${one(b,i)}</g>`)}});
  if(full&&!light)[[46,58],[92,28],[128,64],[306,40],[338,84],[356,30],[66,104],[320,118]].forEach(([x,y],i)=>{p.glow(x,y,9,Q.key,.8);p.c(x,y,i%3?1.1:1.7,'#fff3d8')});
+ if(o.tall){const w=LMW[l][1],b=236+w*.2;return`<svg viewBox="${195-w*.5-LMW[l][2]} 8 ${w} ${b-8}" preserveAspectRatio="xMidYMax meet">${p.o}</svg>`}
  return`<svg viewBox="0 ${o.top==null?0:o.top} 390 ${o.top==null?252:252-o.top}" role="img" aria-label="${LMN[l][0].toUpperCase()+LMN[l].slice(1)}, ${built} of 10 pieces built" preserveAspectRatio="xMidYMax slice">${p.o}</svg>`}
 // ---------- how far along: places walked plus words that stick. It only ever goes up ----------
 const SKN=[['s','Speaking'],['l','Listening'],['r','Reading'],['w','Writing']],SKAT=n=>8*Math.pow(n,1.6),skLv=n=>{let k=0;while(k<10&&n>=SKAT(k+1))k++;return[k,k>9?1:(n-SKAT(k))/(SKAT(k+1)-SKAT(k))]};

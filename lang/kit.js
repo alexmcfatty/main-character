@@ -473,121 +473,157 @@ hugo terrace dusk crowd:lea+mehdi s:51`,
 ja:`yuki room dusk lm:pagoda
 sato counter night back:noren lamps:60-74,330-74
 hana park dawn bench s:12 lm:pagoda blossom
+miho street dawn s:21 awn:0
 ken counter night back:bottles lamps:90-90,300-90 t:0
+ken water dawn s:4
 aoi counter dawn back:rail t:4
 mori street night s:14 awn:0
 rin platform dusk
 emi desk dusk lm:fuji
-miho room dawn plain s:33 t:2
+ken terrace night s:33 crowd:mai+riku
 yuki room night phone plain s:7 rain
+riku kitchen dawn s:12 L:-1
 ken gym dawn s:3
 goro office night lost s:9
-miho counter dawn s:21 machine:0 t:3 sea
-jun counter dusk back:stacks t:1
 tomo counter night back:cross lamps:0 snow
+miho room dawn plain s:33 t:2
+daiki counter night back:noren s:9 t:3 lamps:60-74,330-74
+yuki hills dawn s:5 lm:fuji
+miho counter dawn s:21 machine:0 t:3 sea
+mai park dusk river blossom lm:pagoda sx:300
+jun counter dusk back:stacks t:1
 haru counter night phone back:board t:0
 daiki hills dusk steam
-mai park dusk river blossom lm:pagoda sx:300
 riku kitchen night s:5 fridge
 yuki room night s:61 lm:pagoda party`,
 zh:`xiaoyu room night party s:44 low
 chen counter dawn back:board t:0
 wang park dawn bench s:12 tree:round
+xiaoli street dawn s:21 lm:towers
 dawei carriage dawn karst
+ajie water dawn s:4 palm
 bo market night s:17 lm:towers
 zhao street dusk s:9
 lin platform dawn s:6
 ting desk night t:2
-xiaoli room dusk s:33 lm:towers t:1
+dawei terrace night s:33 lm:towers crowd:xiaoli+hao
 xiaoyu room night phone s:7 rain t:5
+dawei kitchen dawn s:12 L:-1
 dawei gym dawn s:3 lm:towers
 gang office dusk s:4
-mei kitchen dusk s:7 snow
-hao counter dusk back:rail t:4
 liu counter night back:cross lamps:0
+xiaoli room dusk s:33 lm:towers t:1
+xiaolin counter night back:board s:9 t:3
+dawei hills dawn s:5
+mei kitchen dusk s:7 snow
+xiaolin park dusk lake sx:300 s:8 low
+hao counter dusk back:rail t:4
 yan counter night phone back:bottles t:0
 ajie hills dusk roof low
-xiaolin park dusk lake sx:300 s:8 low
 laozhang market night s:29 t:2
 xiaoyu water dusk s:4`,
 sv:`elsa kitchen night s:6
 yonas counter dawn s:14 sea
 gunilla street dawn stop awn:0 snow
+sara street dawn s:21 lm:spire
 oskar water dawn jetty
+oskar water dawn s:4 jetty
 signe counter dusk back:rail t:3
 lars street dusk s:9 lm:spire
 fatima desk night
 liv counter night back:board t:1
-sara terrace dusk bare s:7
+samir terrace night s:33 crowd:sara+oskar
 elsa room night phone s:5 snow
+amir kitchen dawn s:12 L:-1
 oskar gym dawn s:3
 axel office dusk s:4
-birgit park dusk cottage sx:90
-maja counter dawn back:stacks snow t:4
 farid counter dusk back:cross lamps:0
+sara terrace dusk bare s:7
+elsa kitchen night s:9 fridge
+linnea hills dawn s:5
+birgit park dusk cottage sx:90
+linnea park dawn river sx:300 tree:round s:9
+maja counter dawn back:stacks snow t:4
 samir counter night phone back:bottles s:7 t:4
 lena_s hills night uvalley hut snow stars
-linnea park dawn river sx:300 tree:round s:9
 amir kitchen dusk s:11 fridge L:-1
 elsa water dusk rocks`,
 es:`lucia room night party s:44
 paco counter dusk back:bottles t:0 lm:giralda
 manuel street dawn stop awn:0 s:5
+marta street dawn s:21
 diego water dusk palm
+diego water dawn s:4 palm
 ana market dawn s:21
 carmen street dusk s:9 lm:dome
 irene desk night t:3
 rosa counter dawn back:board t:2
-marta terrace dusk s:23 lm:dome
+ruben terrace night s:33 crowd:diego+nuria
 lucia room dusk phone s:7 t:5
+diego kitchen dawn s:12 L:-1
 diego gym dawn s:3
 rafa office night s:4
-pilar kitchen dawn s:5
-iker counter dusk back:rail rain t:1
 farmaes counter dawn back:cross lamps:0
+marta terrace dusk s:23 lm:dome
+lucia kitchen night s:9 fridge
+nuria hills dawn s:5
+pilar kitchen dawn s:5
+clara counter dawn s:31 lm:dome t:3
+iker counter dusk back:rail rain t:1
 olga counter dusk phone s:12 sea machine:0 t:1
 nuria water dusk ferry
-clara counter dawn s:31 lm:dome t:3
 ruben counter night back:oven t:0
 lucia terrace night s:51 palm`,
 de:`lena counter night back:bottles s:5 lm:tv t:4
 weber counter dawn back:bread t:3
 krause street dusk stop awn:0 rain lm:dome
+miriam street dawn s:21 lm:church
 jonas water dawn s:3
+jonas water dawn s:4 jetty
 uwe market dusk s:9 lm:tv
 schmidt street dawn s:14 lm:church
 petra desk dusk t:2
 kofi counter night back:board lm:koln t:0
-miriam park dusk river sx:300 s:8
+kofi terrace night s:33 lm:koln crowd:nele+jonas
 lena room night phone s:7 rain
+emre kitchen dawn s:12 L:-1
 jonas gym dawn s:3
 sabine office dusk s:4 t:1
-emre kitchen night s:4 fridge
-ayse counter dawn back:rail t:4
 apothe counter dusk back:cross lamps:0
+miriam park dusk river sx:300 s:8
+lena kitchen night s:9 fridge
+nele hills dawn s:5
+emre kitchen night s:4 fridge
+clara_d park dusk lake s:12 lm:church
+ayse counter dawn back:rail t:4
 lukas counter night phone back:bottles s:14 t:0
 nele carriage dawn castle
-clara_d park dusk lake s:12 lm:church
 uschi park dawn garden sx:90
 lena water dusk s:7 jetty`,
 it:`giulia room night party s:44
 marco counter dawn lm:dome s:9
 rossi street dusk stop awn:0 lm:volcano lx:352
+chiara street dawn s:21 lm:duomo
 luca water dusk
+luca water dawn s:4
 amina market dawn lm:duomo
 bianchi street dawn s:9 rain
 teresa desk dusk t:3
 dario counter night back:board t:2
-chiara terrace dusk s:23
+davide terrace night s:33 crowd:chiara+luca
 giulia room dusk phone s:7 t:5
+giulia kitchen dawn s:12 L:-1
 luca gym dawn s:3
 sergio office night s:4
-salvo kitchen dusk s:5
-paolo counter dawn back:stacks t:3
 ferri counter dusk back:cross lamps:0
+chiara terrace dusk s:23
+salvo kitchen night s:9 fridge
+elena hills dawn s:5
+salvo kitchen dusk s:5
+elena park dusk wall sx:300 lm:church tree:round
+paolo counter dawn back:stacks t:3
 pina kitchen dawn phone s:8 L:-1 lm:cypress
 marta_i carriage dusk
-elena park dusk wall sx:300 lm:church tree:round
 ciro counter night back:oven t:0
 davide water night harbour s:8`},out={};
  for(const l in src)out[l]=src[l].split('\n').map(r=>{const[who,set,...x]=r.split(' '),o={who,set,l,tod:'dusk'};x.forEach(t=>{const[a,b]=t.split(':');if(/^(night|dusk|dawn)$/.test(a))o.tod=a;else if(a==='rain'||a==='snow'){o.wx=a;if(a==='snow')o.snow=1}else if(a==='lamps')o.lamps=b==='0'?[]:b.split(',').map(q=>q.split('-').map(Number));else o[a]=b===undefined?1:isNaN(b)?b:+b});if(o.s)o.seed=o.s;return o});return out})();
