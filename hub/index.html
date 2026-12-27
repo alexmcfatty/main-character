@@ -596,6 +596,9 @@ input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--brass)}
 /* ---- Social: feed ---- */
 .fhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .comp{background:var(--card);border:1px solid var(--line2);border-radius:var(--r3);box-shadow:var(--e2);padding:16px;margin:0 0 8px}
+.comp{padding:0 16px}.comp.op{padding-bottom:16px}
+.cfold{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0;background:none;border:0;color:var(--ink);text-align:left}
+.cfold b{flex:1;font:600 var(--fs-m,16px)/1.2 "Archivo",sans-serif}.cfold svg{flex:none;width:22px;height:22px;color:var(--brass)}.cfold .cv{width:20px;height:20px;color:var(--soft);transition:transform .2s}.cfold[aria-expanded=true] .cv{transform:rotate(180deg)}
 .comp .ch{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .comp .ch b{font:600 var(--fs-l)/1.2 "Archivo",sans-serif}
 .comp .lbl{font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
@@ -1294,7 +1297,7 @@ const TOURS={
  sanctum:[['#pg-games .hero','Train your mind','Three short games, new every day. Finish any one and your Mind challenge ticks itself.']],
  engine:[['.engt','Two things a day','Get last night\'s sleep in, then get your steps or a walk done. Seven hours or more earns extra.'],
   ['#gmcard .wgc, #wgcard','Goals that track themselves','Pick a target once. Your watch, Strava and what you log do the ticking.']],
- wire:[['#wire .comp','Post your proof','A photo of the work earns XP. Choose Public or Only me before you post.'],
+ wire:[['#wire .comp','Post your proof','Tap to open it. A photo of the work earns XP. Choose Public or Only me before you post.'],
   ['[data-soc="people"]','Find your mates','Search their callsign and follow them. You\'ll see suggestions here too.'],
   ['[data-soc="rivals"]','See who\'s ahead','Check the leaderboard and see how your XP stacks up.']],
  me:[['#youtabs','Everything you\'ve done','Your level, body, wins and calendar, all in one place.'],
@@ -1571,7 +1574,7 @@ function render(silent){
  else if(!nx&&Q.some(q=>q.floor))na=`<div class="next" style="--c:var(--brass)"><div><b>Floor held. Streak alive.</b><span class="small">Rough days happen. You still showed up. Full list tomorrow.</span></div></div>`;
  else if(!nx)na=`<div class="next" style="--c:var(--brass)"><div><b>${hy('All done for today.','Clean sweep. Day won.')}</b><span class="small">Come back tomorrow to keep the ${S.streak}-day streak alive.</span></div></div>`;
  if(nx&&Q.length)na=Q.some(q=>q.floor)?`<div class="next" style="--c:var(--brass);margin-bottom:8px"><div><b>Floor day</b><span class="small">2-minute versions. Do all of them and the streak survives.</span></div><button class="btn g s" data-floor="off">Full list</button></div>`:'';
- const ds0=labOn('drop')&&!DEMO&&ageD()>=6?dropState():null;if(ds0&&ds0.open&&!myProofs().some(p=>p.drop&&p.d===today()))na=`<div class="next" style="--c:var(--forge);margin-bottom:8px"><div><span class="small">Proof Drop is live · ${ds0.left} min left</span><b>Snap what you're doing for double XP</b></div><button class="btn" data-go="wire">Post proof</button></div>`+na;
+ const ds0=labOn('drop')&&!DEMO&&ageD()>=6?dropState():null;if(ds0&&ds0.open&&!myProofs().some(p=>p.drop&&p.d===today()))na=`<div class="next" style="--c:var(--forge);margin-bottom:8px"><div><span class="small">Proof Drop is live · ${ds0.left} min left</span><b>Snap what you're doing for double XP</b></div><button class="btn" data-go="wire" data-post="1">Post proof</button></div>`+na;
  const yst=S.dayState[addD(today(),-1)],tg0=S.dayState[today()]==='t'||!S.dayState[today()];
  if(!DEMO&&tg0&&n<needN&&yst==='cr')na=`<div class="next" style="--c:var(--brass);margin-bottom:8px">${head('',44)}<div><span class="small">Never miss twice</span><b>Yesterday cracked your ${S.streak}-day streak</b><span class="small">Make today count and it's repaired, plus +25 Comeback XP. Miss again and it resets.${floorOK().ok?' Rough day? Take a floor day below.':''}</span></div></div>`+na;
  else if(!DEMO&&tg0&&n<needN&&yst==='m'&&S.streak===0&&S.daysDone>0)na=`<div class="next" style="--c:var(--brass);margin-bottom:8px">${head('',44)}<div><span class="small">Back in</span><b>${S.daysDone} day${S.daysDone===1?'':'s'} done, and ${S.daysDone===1?'it stays':'they stay'} done</b><span class="small">One thing starts a new streak. Pick the easiest.</span></div></div>`+na;
@@ -1735,7 +1738,7 @@ const dropAt=d=>{const m=9*60+seed('drop'+d)%(12*60),t=pd(d);t.setMinutes(m);ret
 const dropState=()=>{const t=dropAt(today()),n=Date.now();return{t,open:n>=t&&n<t+36e5,before:n<t,left:Math.max(0,Math.round((t+36e5-n)/6e4))}};
 LABS.push({k:'drop',n:'Proof Drop',from:'BeReal',d:'One surprise hour a day, the same for everyone. Post proof inside it for double photo XP and an On time badge.',
  html(){const st=dropState(),tm=new Date(st.t).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}),done=myProofs().some(p=>p.drop&&p.d===today());
-  if(st.open)return `<div class="small" style="color:var(--forge)">Proof Drop is live</div><div class="hud" style="font-size:28px">${st.left} minutes left</div><p style="margin:6px 0 10px">${done?'You posted on time. Respect.':'Post a photo of what you\'re doing right now for double photo XP.'}</p>${done?'':'<button class="btn s" data-go="wire">Post proof now</button>'}`;
+  if(st.open)return `<div class="small" style="color:var(--forge)">Proof Drop is live</div><div class="hud" style="font-size:28px">${st.left} minutes left</div><p style="margin:6px 0 10px">${done?'You posted on time. Respect.':'Post a photo of what you\'re doing right now for double photo XP.'}</p>${done?'':'<button class="btn s" data-go="wire" data-post="1">Post proof now</button>'}`;
   return `<div class="small muted">Proof Drop</div><div class="hud" style="font-size:25px">${st.before?'Coming today':'Done for today'}</div><p class="small muted" style="margin:6px 0 0">${st.before?'At a random time between 9am and 9pm. Open the app then and you get an hour to post.':done?'You made it on time today.':'Today\'s drop was at '+tm+'. Tomorrow\'s is a surprise.'}</p>`}});
 // Monthly challenges (after Strava): three a month, a permanent badge and +200 XP each.
 const MCH=[['days','12 active days','Days that count for your streak',S0=>S0.monthGood,12],['sleep','20 good nights','Nights of 7 hours or more',S0=>S0.monthSleep,20],['proof','8 proof posts','Posts with a photo',S0=>S0.monthProof,8]];
@@ -1899,7 +1902,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(b.dataset.deb){const v=($('debin').value||'').trim();if(!v){toast('<b>One line</b>what will you change?','hq');return}G.deb={...G.deb,[b.dataset.deb]:{r:v.slice(0,240),at:today()}};const rp=weekReport(b.dataset.deb);G.ci={w:b.dataset.deb,hit:`${rp.days} of 7 days counted, ${rp.won?'weekly target hit':'weekly target missed'}${rp.best?', best at '+Z[rp.best].a.toLowerCase():''}`,next:v.slice(0,140),at:Date.now()};saveG();render();if(DB&&ME&&mutuals().length){putMsgs();toast(`<b>Check-in shared</b>with ${mutuals().length} ${FON()?'friend':'connection'}${mutuals().length>1?'s':''}`,'hq')}}
 });
 // ---------- the feed: proof posts, vouches and caps ----------
-let WIREPEND=0,AS=null,FEED={},FEEDOK=0,REACTS={},MYR={},MYC={},OPENC=new Set(),SNAP=null,SNAPQ=[],PREVOK=null,myrDirty=0,WF='foryou',QUIETOPEN=0,PWHAT='',PIMG=null,PTH=null,PVIS=null,lastFeed='';
+let WIREPEND=0,AS=null,FEED={},FEEDOK=0,REACTS={},MYR={},MYC={},OPENC=new Set(),SNAP=null,SNAPQ=[],PREVOK=null,myrDirty=0,WF='foryou',QUIETOPEN=0,PWHAT='',COMPO=0,PIMG=null,PTH=null,PVIS=null,lastFeed='';
 const PK='hub.proof.v1';
 const myProofs=()=>{const a=get(PK);return Array.isArray(a)?a:[]};
 const saveProofs=a=>{try{localStorage.setItem(PK,JSON.stringify(a.slice(-60)))}catch(e){toast('<b>Storage full</b>delete some private posts','hq')}};
@@ -2113,7 +2116,7 @@ function postOpts(){const quick=(have)=>{const mk=mealKey(),Q=S?quests(S.R,today
  if(out.length<5)ev.filter(e=>e.date<d&&e.date>=addD(d,-3)&&!/^Set up/.test(e.label)).sort((a,b)=>b.date.localeCompare(a.date)||b.xp-a.xp).forEach(e=>{const k='e:'+e.date+':'+e.label.slice(0,40);if(!done.has(k))push({k,z:ZK.includes(e.z)?e.z:'hq',label:e.label,xp:Math.round(e.xp),ago:e.date})});
  if(!out.length){const su=ev.find(e=>e.date===d&&/^Set up/.test(e.label))||(S.ev||[]).find(e=>e.date===d&&/^Set up/.test(e.label||''));if(su)push({k:'e:'+d+':'+su.label.slice(0,40),z:ZK.includes(su.z)?su.z:'hq',label:su.label,xp:Math.round(su.xp)})}
  const top=out.slice(0,5);top.forEach(o=>{if(o.ago)o.chip=o.label+(o.ago===addD(d,-1)?' · yesterday':'')});
- return[...top,...quick(new Set(top.map(o=>o.k)))]}
+ const hv=new Set(top.map(o=>o.k));return[...top,...quick(hv).filter(o=>!hv.has(o.k))]}
 function quietHTML(q){if(!q.length)return '';
  return `<div class="card" style="margin-top:16px"><button class="linkb" data-quiet="1" style="font-size:14px;color:var(--ink)">${QUIETOPEN?'Hide':'Show'} ${q.length} quieter post${q.length>1?'s':''}</button><span class="small muted"> · no photo or reactions yet</span>
  ${QUIETOPEN?q.map(x=>`<div class="al" style="--c:var(--${ZK.includes(x.p.z)?x.p.z:'hq'})"><span><b>${esc(x.tag)}</b> <span style="color:var(--c)">✓</span> ${esc(x.p.label)}${x.p.cap?` <span class="muted">· ${esc(x.p.cap)}</span>`:''} <span class="small muted">${ago2(+x.p.at||Date.now())}</span></span>${x.me||x.uid==='me'||(x.p.vis==='private'&&!FOK())?'':`<button class="btn g s" data-rx="v" data-u="${esc(x.uid)}" data-p="${esc(x.p.id)}" aria-pressed="${x.st.mine==='v'}">Like</button>`}</div>`).join(''):''}</div>`}
@@ -2140,9 +2143,13 @@ function renderWire(){
   if(FON()){const wk=Date.now()-7*864e5,a=items.filter(x=>x.me||(fFol(x.uid)&&(+x.p.at||0)>wk)),b=items.filter(x=>!a.includes(x));fcut=a.some(x=>!x.me)&&b.length?Math.min(a.length,24):0;items=fcut?[...a.slice(0,24),...b]:items}items=items.slice(0,30)}else items.sort((a,b)=>(+b.p.at||0)-(+a.p.at||0));
  items=items.slice(0,40);
  if(!opts.some(o=>o.k===PWHAT))PWHAT=(opts.find(o=>o.real)||opts.find(o=>o.k==='other')||opts[0]).k;const pw=opts.find(o=>o.k===PWHAT)||opts[0];
+ // the feed comes first: posting stays folded away until you tap it, and what you'd typed survives a redraw
+ const capWas=($('pc-cap')||{}).value||'',copen=!!(COMPO||PIMG);
  el.innerHTML=`<div class="fhd"><div class="seg" role="group" aria-label="Show">${[['foryou','For you'],...(FON()?[['following','Following']]:[]),['latest','Latest'],['mine','Mine']].map(([k,n])=>`<button data-wf="${k}" aria-pressed="${WF===k}">${n}</button>`).join('')}</div><span class="fhr">${ib('feedinfo','How the feed works')}${actBtn()}</span></div>
  ${ibp('feedinfo',(FON()?'<p>For you puts people you follow first, then posts from everyone else. Following is just the people you follow, newest first.</p>':'')+'<p>Share what you did. '+(FON()?'People':'Friends')+' like it, comment, or call bullshit for a laugh. Two or more likes makes a post Verified.</p>')}
- ${DEMO?'<div class="demo" style="margin-top:12px"><span class="small">Preview feed with sample posts.</span><button class="btn g s" id="demooff2">Back to my save</button></div>':`<section class="comp" aria-label="Post proof">
+ ${DEMO?'<div class="demo" style="margin-top:12px"><span class="small">Preview feed with sample posts.</span><button class="btn g s" id="demooff2">Back to my save</button></div>':`<section class="comp${copen?' op':''}" aria-label="Post proof">
+  <button type="button" class="cfold" id="pc-open" aria-expanded="${copen}" aria-controls="pc-body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.500 6h1.8l1.4-2h6.6l1.4 2h1.8A2.500 2.500 0 0 1 21 8.500v9a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 3 17.500z"/><circle cx="12" cy="12.500" r="3.800"/></svg><b>Post to the feed</b><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div id="pc-body"${copen?'':' hidden'}>
   <div class="ch"><b>What did you finish?</b>${ib('postinfo','About posting')}</div>
   ${ibp('postinfo',`<p>${FON()&&G.tag?(vis!=='public'?'Friends: only people who follow you and you follow back can see it.':fPriv(ME)?'Followers: your account is private, so only followers you\'ve accepted can see it.':'Public: everyone on Stay Delusional can see it and like, comment or call bullshit.'):vis==='public'?(live&&G.tag?'Public: everyone on the rivals board sees it and can like, comment or call bullshit.':live?'Pick a callsign on Today first so friends know it\'s you.':'Public posts go live once you\'re online. Until then they stay on this phone.'):'Private: only you see it. It still counts as proof for you, but nobody can like or comment on it.'}${!AS&&live&&vis==='public'?' Photo uploads need permission to contribute; ask the owner.':''}</p>`)}
   <input type="hidden" id="pc-what" value="${esc(pw.k)}">
@@ -2150,8 +2157,9 @@ function renderWire(){
   <button type="button" class="ptile${PIMG?' has':''}" id="pc-cam" aria-label="${PIMG?'Retake photo':'Take a photo'}">${PIMG?`<img src="${PIMG}" alt="Your photo">`:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.8"/></svg><b>Take a photo</b><span>Gym, plate, page, screen</span>'}</button>
   ${PIMG?'<div class="pacts"><button class="btn g s" id="pc-cam2">Retake</button><button class="btn g s" id="pc-save">Save</button><button class="btn g s" id="pc-noimg">Remove</button></div>':''}
   <input id="pc-cap" class="cap" maxlength="140" placeholder="Add a caption" aria-label="Caption">
-  <div class="cfoot"><div class="seg" role="group" aria-label="Who sees it"><button data-pv="public" aria-pressed="${vis==='public'}">${pubN()}</button><button data-pv="private" aria-pressed="${vis==='private'}">${VL()}</button></div><button class="btn" id="pc-post">Post</button></div></section>`}
+  <div class="cfoot"><div class="seg" role="group" aria-label="Who sees it"><button data-pv="public" aria-pressed="${vis==='public'}">${pubN()}</button><button data-pv="private" aria-pressed="${vis==='private'}">${VL()}</button></div><button class="btn" id="pc-post">Post</button></div></div></section>`}
  ${FON()&&!DEMO&&WF==='foryou'&&!fIds('out').length?`<div class="card finv"><b>Follow a few people</b><p class="small muted">Their posts show up first here.</p><button type="button" class="btn s" data-fgo="">Find people</button></div>`:''}${items.length?items.map((x,i)=>(fcut&&i===fcut?'<h3 class="sech2 fdiv">More from everyone</h3>':'')+postHTML(x)).join(''):WF==='following'?`<div class="fempty"><b>${fIds('out').length?'No posts from people you follow yet':'You\'re not following anyone yet'}</b><p class="small muted">Follow a few people and their posts land here.</p><button type="button" class="btn s" data-fgo="">Find people</button></div>`:`<p class="muted" style="margin-top:18px">${live?'No posts yet. Finish something today and post the proof.':'Your posts will show here. Friends\' posts appear once you\'re back online.'}</p>`}${quietHTML(quiet)}`;
+ if(capWas&&$('pc-cap'))$('pc-cap').value=capWas;
  if(WF==='foryou')markSeen(items);
 }
 document.addEventListener('change',async e=>{const t=e.target;
@@ -2171,6 +2179,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(b.dataset.wf){WF=b.dataset.wf;renderWire();return}
  if(b.id==='demooff2'){DEMO=null;CHAT='';render(true);renderWire();return}
  if(b.dataset.pv){PVIS=b.dataset.pv;renderWire();return}
+ if(b.id==='pc-open'){const o=$('pc-body').hidden;COMPO=o?1:0;$('pc-body').hidden=!o;b.setAttribute('aria-expanded',o);b.closest('.comp').classList.toggle('op',o);return}
  if(b.id==='pc-noimg'){PIMG=PTH=null;renderWire();return}
  if(b.dataset.pw){PWHAT=b.dataset.pw;$('pc-what').value=PWHAT;b.parentElement.querySelectorAll('[data-pw]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
  if(b.id==='pc-cam'||b.id==='pc-cam2'){const keep=[($('pc-what')||{}).value,($('pc-cap')||{}).value];const r=await takePhoto();if(!r)return;PIMG=r.img;PTH=r.th;renderWire();if($('pc-what'))$('pc-what').value=keep[0]||$('pc-what').value;if($('pc-cap'))$('pc-cap').value=keep[1]||'';return}
@@ -2181,7 +2190,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(b.id==='pc-post'){const k=$('pc-what').value,o=postOpts().find(x=>x.k===k)||{z:'hq',label:'Proof',xp:0};let z=o.z,label=o.label,xp=o.xp;
   const cap=($('pc-cap').value||'').trim().slice(0,140);if(!PIMG&&!cap){toast('<b>Add something</b>a photo or a caption','hq');return}
   if(gKey(k)&&!PIMG&&gateOn(G,today())){toast('<b>Photo needed</b>food and training count with a photo','hq');return}
-  const vis=PVIS||G.vis;b.disabled=true;b.textContent='Posting…';b.classList.add('busy');const img=PIMG,th=PTH;PIMG=PTH=null;PVIS=null;
+  const vis=PVIS||G.vis;b.disabled=true;b.textContent='Posting…';b.classList.add('busy');const img=PIMG,th=PTH;PIMG=PTH=null;PVIS=null;COMPO=0;$('pc-cap').value='';
   await makePost({k,z,label,xp,cap,vis,img,th})}
 });
 let DB=null,ME=null,PLAYERS={},LBK='wk',RSTATE='wait',lastPush='',pushT=null;
@@ -3508,6 +3517,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.tick){if(!DEMO)tickSub(b.dataset.tick);return}
  if(b.dataset.retry){READY[b.dataset.retry]=null;mount(b.dataset.retry,$('v-'+b.dataset.retry));return}
  if(b.dataset.people){CHAT=b.dataset.gopen||'';WF=b.dataset.gopen!=null?'groups':'people'}
+ if(b.dataset.post){COMPO=1;WF='foryou'}
  if(b.dataset.go){show(b.dataset.go);return}
  if(b.dataset.zon){const z=b.dataset.zon;G.zones=zoneFlip(G.zones,z,true);recordZones();saveG();toast(`<b>${esc(Z[z].n)}</b>is on`,z);show(z);return}
  if(b.dataset.imp){openImport(b.dataset.imp);return}

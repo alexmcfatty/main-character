@@ -1,0 +1,45 @@
+s: un or una? | Every Italian noun is masculine or feminine. The last letter does most of the work.
+b: un, uno | il | un uno il lo del dello al allo nel sul dal questo mio tuo suo
+1: un caffè = coffee; un cornetto = croissant; un tavolo = table; un bicchiere = glass; un succo = juice; uno spritz = spritz; un panino = sandwich; un gelato = ice cream; un museo = museum; un autobus = bus; un bagno = bathroom; un giorno = day; un panificio = bakery; un medico = doctor; un supermercato = supermarket; un mese = month; un numero = number; un libro = book; un cappello = hat; uno scontrino = receipt; un albergo = hotel; un ospedale = hospital; un biglietto = ticket; un treno = train; un asciugamano = towel; un cuscino = pillow; un pesce = fish; un concerto = gig; un viaggio = trip; un cane = dog; un film = film; un passaporto = passport; un errore = mistake; uno zaino = backpack; un piatto = plate; un coltello = knife; un ombrello = umbrella; un castello = castle; un problema = problem; un ponte = bridge
+b: una, un' | la | una un la della alla nella sulla dalla questa mia tua sua
+2: una birra = beer; una settimana = week; una farmacia = chemist; una spiaggia = beach; una borsa = bag; una maglietta = T-shirt; una cartolina = postcard; una stazione = station; una fermata = stop; una banca = bank; una strada = road; una prenotazione = booking; una chiave = key; una camera = hotel room; una notte = night; una colazione = breakfast; una pizza = pizza; un'insalata = salad; una bistecca = steak; una canzone = song; una partita = match; un'idea = idea; un'ora = hour; una cena = dinner; una doccia = shower; una valigia = suitcase; una mano = hand; una luce = light; una foto = photo; una ricetta = prescription; una bottiglia = bottle; una forchetta = fork; una giacca = jacket; una montagna = mountain; una città = city; una camicia = shirt; una felpa = hoodie; una cravatta = tie; una passeggiata = walk; una casa = house
++1: amico fratello cappuccino conto banco prosciutto tramezzino caricatore minuto bancomat mare sacchetto semaforo hotel tram centro parco binario wifi ragù pomodoro dolce pollo risotto sacco weekend cantante telefono lavoro cinema bar portafoglio modulo dottore momento ginocchio piede braccio raffreddore antidolorifico sciroppo spray elettricista tempo ufficio calcio commesso cuoco ingegnere meccanico muratore cameriere invito pane sale sole lago posto bosco fiume padre nonno figlio zio coinquilino capo ritardo giro tramonto sorriso accento stile matrimonio camerino maglione costume messaggio proprietario paesino passaggio formaggio anno melone campionato divano gatto sogno abbraccio corso mondo estero amici soldi pasti piatti camerini scarponi cioccolato contrario lupo attimo pastore crimine social pezzo italiano infermiere
++2: ragazza sorella famiglia crema acqua italia costa estate lezione sciarpa carta password carne pasta frutta figata squadra spesa fine patente testa pancia schiena gola gamba aria febbre tosse nausea diarrea vita mattina sera nonna tavola cascata madre cugina moglie mostra risata energia taglia cintura visita degustazione margherita cosa perdita lingua tagliatelle lasagne montagne zanzare occhiata arancia
+e: zione,sione | 2 | Words ending in -zione are always una.
+e: tà | 2 | Words ending in -tà are always una, and they never change for more than one.
+e: ma | 1 | Un problema ends in -a but it's un. Words in -ema came from Greek and stayed that way.
+e: mano,foto | 2 | Mano and foto are the famous odd ones. They end in -o but they're una.
+e: ore | 1 | Words ending in -ore are un.
+e: o | 1 | Ends in -o, so un. Before z, or s plus another consonant, it's uno.
+e: a | 2 | Ends in -a, so una. Before a vowel it shrinks to un'.
+o: Ho plus the past word | Ho, hai, ha, abbiamo, then -are turns to -ato, -ere to -uto and -ire to -ito.
+v: Mangio una pizza. = I eat a pizza. > Ho mangiato una pizza. = I ate a pizza.
+v: Lavoro da casa. = I work from home. > Ho lavorato da casa. = I worked from home.
+v: Dormo bene. = I sleep well. > Ho dormito bene. = I slept well.
+v: Parli italiano? = Do you speak Italian? > Hai parlato italiano? = Did you speak Italian?
+v: Compro il pane. = I buy the bread. > Ho comprato il pane. = I bought the bread.
+v: Giochiamo a calcio. = We play football. > Abbiamo giocato a calcio. = We played football.
+o: The odd ones | A few verbs you use all day have their own past word: fatto, visto, preso, bevuto, letto, detto.
+v: Faccio la spesa. = I do the food shopping. > Ho fatto la spesa. = I did the food shopping.
+v: Vedo un film. = I watch a film. > Ho visto un film. = I watched a film.
+v: Prendo il treno. = I take the train. > Ho preso il treno. = I took the train.
+v: Bevo un caffè. = I drink a coffee. > Ho bevuto un caffè. = I drank a coffee.
+v: Leggo un libro. = I read a book. > Ho letto un libro. = I read a book yesterday.
+v: Che cosa fai? = What are you doing? > Che cosa hai fatto? / Cosa hai fatto? / Che hai fatto? = What did you do?
+o: Coming and going | Going, leaving, staying and coming use sono, not ho. The ending matches the person: andato, andata.
+v: Vado al mare. = I go to the beach. > Sono andato al mare. / Sono andata al mare. = I went to the beach.
+v: Esco con gli amici. = I go out with friends. > Sono uscito con gli amici. / Sono uscita con gli amici. = I went out with friends.
+v: Resto a casa. = I stay home. > Sono rimasto a casa. / Sono rimasta a casa. / Sono restato a casa. / Sono restata a casa. = I stayed home.
+v: Parto alle otto. = I leave at eight. > Sono partito alle otto. / Sono partita alle otto. = I left at eight.
+v: Lui arriva tardi. = He arrives late. > Lui è arrivato tardi. = He arrived late.
+o: Saying you didn't | Just put non in front.
+v: Non mangio carne. = I don't eat meat. > Non ho mangiato carne. = I didn't eat meat.
+v: Non capisco. = I don't understand. > Non ho capito. = I didn't understand.
+v: Non faccio niente. = I'm doing nothing. > Non ho fatto niente. = I did nothing.
+v: Non esco. = I'm not going out. > Non sono uscito. / Non sono uscita. = I didn't go out.
+o: Setting the scene | How things were takes a softer past: era, avevo, faceva, c'era.
+v: Fa caldo. = It's hot. > Faceva caldo. = It was hot.
+v: Ho fame. = I'm hungry. > Avevo fame. = I was hungry.
+v: C'è il sole. = It's sunny. > C'era il sole. = It was sunny.
+v: È bellissimo. = It's beautiful. > Era bellissimo. = It was beautiful.
+v: Sono stanco. = I'm tired. > Ero stanco. / Ero stanca. = I was tired.

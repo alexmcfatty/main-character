@@ -1,0 +1,46 @@
+s: un or une? | Every French noun is one or the other. The ending often gives it away.
+b: un | le | un le du au ce cet mon ton son quel
+1: un croissant = croissant; un café = coffee; un thé = tea; un jus = juice; un verre = glass; un sandwich = sandwich; un pain = loaf of bread; un musée = museum; un bus = bus; un jour = day; un mois = month; un billet = ticket; un train = train; un hôtel = hotel; un lit = bed; un oreiller = pillow; un dessert = dessert; un poisson = fish; un fromage = cheese; un film = film; un message = message; un livre = book; un sac = bag; un restaurant = restaurant; un problème = problem; un téléphone = phone; un vélo = bike; un chien = dog; un pantalon = pair of trousers; un appartement = flat; un couteau = knife; un passeport = passport; un voyage = trip; un bateau = boat; un magasin = shop; un bureau = office; un marathon = marathon; un balcon = balcony; un supermarché = supermarket; un médecin = doctor
+b: une | la | une la cette ma ta sa quelle
+2: une bière = beer; une crêpe = crêpe; une boulangerie = bakery; une pharmacie = chemist; une minute = minute; une semaine = week; une carte = card; une bouteille = bottle; une gare = train station; une banque = bank; une rue = street; une réservation = booking; une chambre = bedroom; une serviette = towel; une douche = shower; une clé = key; une table = table; une salade = salad; une soupe = soup; une nuit = night; une question = question; une idée = idea; une plage = beach; une fête = party; une maison = house; une chemise = shirt; une valise = suitcase; une fourchette = fork; une photo = photo; une guitare = guitar; une fenêtre = window; une montagne = mountain; une erreur = mistake; une école = school; une ville = city; une veste = jacket; une invitation = invitation; une balade = walk; une relation = relationship; une heure = hour
++1: ami copain frère père travail lait jambon chocolat accent été cours matin soir numéro euro reçu ticket hôpital arrêt cinéma quai quart nom code wifi mot plat poulet steak riz moment truc temps mec pote boulot resto kilo sachet morceau miel comprimé repas ventre dos genou pied bras rhume sport surf foot yoga match bar restaurant ménage dîner âge cousin coloc voisin patron vin monde sel poivre compte chantier commerce pull lac japon portugal rêve tour maillot port métro portefeuille formulaire remboursement stylo taxi loyer chauffage ascenseur studio salon avis télétravail argent courage apéro distributeur chargeur croissants fruits légumes œufs jours problèmes bagages parents amis potes frères contraire français après-midi aller-retour air colocs week-end week-ends permis appart immeubles bord espace réseaux anglais coup grand-père skate dessins cheveux étés gens creux t-shirt bout jeu jeux étranger calme fond
++2: copine sœur famille addition part eau côte campagne france place station lumière télé clim carafe cuisson bagnole huile tête fièvre douleur toux gorge épaule jambe main grippe allergie planche natation boxe course musique cuisine lecture nature vaisselle mère cousine fille vie mine médecine informatique histoire vue mer taille date machine baignoire colocation pêche époque santé peine année honte toilettes pâtes frites questions vagues chaussures clés courses cabines études vacances erreurs informations aide allergies pêches ambulance muscu habitude vache fondue pizza olive flemme bourre charges voie climatisation cartes australie espèces
+e: tion,sion | 2 | Words ending in -tion are always une.
+e: ette | 2 | Words ending in -ette are une.
+e: erie | 2 | Shops ending in -erie are une.
+e: ade | 2 | Words ending in -ade are une.
+e: age | 1 | Words ending in -age are un. La plage is the odd one out.
+e: eau | 1 | Words ending in -eau are un. L'eau is the odd one out.
+e: ain,in,on | 1 | Words ending in a nasal sound like -ain or -on are mostly un.
+e: ment | 1 | Words ending in -ment are un.
+o: The -er verbs | "J'ai, tu as, on a" plus the verb ending in é. Most verbs work this way.
+v: Je mange une pizza. = I eat a pizza. > J'ai mangé une pizza. = I ate a pizza.
+v: Je regarde un film. = I watch a film. > J'ai regardé un film. = I watched a film.
+v: Tu travailles ? = Are you working? > Tu as travaillé ? / T'as travaillé ? = Did you work?
+v: On parle français. = We speak French. > On a parlé français. = We spoke French.
+v: J'achète du pain. = I buy some bread. > J'ai acheté du pain. = I bought some bread.
+v: On joue au foot. = We play football. > On a joué au foot. = We played football.
+o: The odd ones | A few verbs you use all day have their own past word: fait, vu, pris, bu, dit, eu.
+v: Je fais du sport. = I do sport. > J'ai fait du sport. = I did sport.
+v: Je prends le train. = I take the train. > J'ai pris le train. = I took the train.
+v: On boit un verre. = We have a drink. > On a bu un verre. = We had a drink.
+v: Je vois un ami. = I see a friend. > J'ai vu un ami. = I saw a friend.
+v: Qu'est-ce que tu fais ? = What are you doing? > Qu'est-ce que tu as fait ? / Qu'est-ce que t'as fait ? = What did you do?
+v: Je dis oui. = I say yes. > J'ai dit oui. = I said yes.
+o: Coming and going | Going, coming, leaving and staying use je suis, not j'ai.
+v: Je vais à la plage. = I go to the beach. > Je suis allé à la plage. / Je suis allée à la plage. = I went to the beach.
+v: Je reste à la maison. = I stay home. > Je suis resté à la maison. / Je suis restée à la maison. = I stayed home.
+v: On sort ce soir. = We're going out tonight. > On est sortis hier soir. / On est sorti hier soir. / On est sorties hier soir. = We went out last night.
+v: Je pars à huit heures. = I leave at eight. > Je suis parti à huit heures. / Je suis partie à huit heures. = I left at eight.
+v: Il arrive en retard. = He arrives late. > Il est arrivé en retard. = He arrived late.
+o: Saying you didn't | Wrap ne and pas around the first piece, then the past word. People often drop the ne.
+v: Je ne mange pas. = I don't eat. > Je n'ai pas mangé. / J'ai pas mangé. = I didn't eat.
+v: Je ne comprends pas. = I don't understand. > Je n'ai pas compris. / J'ai pas compris. = I didn't understand.
+v: Je ne sors pas. = I'm not going out. > Je ne suis pas sorti. / Je ne suis pas sortie. / Je suis pas sorti. / Je suis pas sortie. = I didn't go out.
+v: Je ne fais rien. = I'm doing nothing. > Je n'ai rien fait. / J'ai rien fait. = I did nothing.
+o: Setting the scene | How things were, not what happened, takes a softer past: c'était, j'avais, il faisait.
+v: C'est super. = It's great. > C'était super. = It was great.
+v: J'ai faim. = I'm hungry. > J'avais faim. = I was hungry.
+v: Il fait froid. = It's cold. > Il faisait froid. = It was cold.
+v: Il y a du monde. = It's crowded. > Il y avait du monde. / Y avait du monde. = It was crowded.
+v: Je suis fatigué. = I'm tired. > J'étais fatigué. / J'étais fatiguée. = I was tired.

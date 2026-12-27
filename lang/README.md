@@ -26,4 +26,19 @@ Its own part of the app (`lang/index.html` → `lang.html` on the site), opened 
     > good answer / another          ({group} = any word from it, {*} = anything)
     + their reaction = English
     m: something to do for real
+
+## Grammar practice
+`src/gram/<code>.txt`, added to the same pack as `gram` (older copies of the app ignore it). The packer stops if a word is in two groups.
+
+    s: set name | explanation | {w}が{c}   (last part only for counting words: how the word and counter sit together)
+    b: un | le | un le du au …            a male/female group: label, "the", little words that show it (these get coloured)
+    c: 本=hon | long things                a counter: reading, what it is for
+    1: un café = coffee; …                 words to sort into group 1 (2:, 3:, 4: for the others)
+    +1: ami frère …                        more words in that group, only used for colouring
+    e: tion,sion | 2 | tip                 word endings that give the group away
+    o: past group | how it works
+    v: now = English > past / other right answer = English
+
+Colouring, sorting and the past tense drill are at the end of `write.js`. Memory is kept in `lg.<code>` under `h`, as `G<set>:<word>` and `V<group>:<number>`.
+
 Saved on the phone and synced as `lg.v1` (settings) and `lg.<code>` (progress).

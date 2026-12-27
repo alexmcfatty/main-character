@@ -1,0 +1,47 @@
+s: un or una? | Every Spanish noun is one or the other. The last letter nearly always tells you.
+b: un | el | un el del al este ese otro
+1: un café = coffee; un vino = wine; un zumo = juice; un bocadillo = baguette sandwich; un baño = toilet; un bar = bar; un supermercado = supermarket; un cajero = cash machine; un cargador = charger; un minuto = minute; un mes = month; un libro = book; un museo = museum; un hotel = hotel; un hospital = hospital; un parque = park; un billete = ticket; un tren = train; un autobús = bus; un taxi = taxi; un postre = dessert; un plato = plate; un vaso = glass; un tenedor = fork; un cuchillo = knife; un concierto = gig; un viaje = trip; un partido = match; un perro = dog; un pasaporte = passport; un error = mistake; un problema = problem; un mensaje = message; un castillo = castle; un río = river; un bosque = forest; un abrigo = coat; un barco = boat; un día = day; un paraguas = umbrella
+b: una | la | una la esta esa otra
+2: una cerveza = beer; una caña = small beer; una cuenta = bill; una semana = week; una hora = hour; una panadería = bakery; una farmacia = chemist; una playa = beach; una ciudad = city; una bolsa = bag; una camiseta = T-shirt; una botella = bottle; una estación = station; una parada = bus stop; una calle = street; una llave = key; una reserva = booking; una habitación = hotel room; una noche = night; una toalla = towel; una almohada = pillow; una mesa = table; una ensalada = salad; una sopa = soup; una canción = song; una plaza = square; una casa = house; una cama = bed; una película = film; una mochila = backpack; una maleta = suitcase; una tarjeta = card; una ducha = shower; una luz = light; una pastilla = tablet; una chaqueta = jacket; una foto = photo; una mano = hand; una camisa = shirt; una montaña = mountain
++1: amigo hermano pincho día médico campo verano número lunes martes miércoles jueves viernes sábado domingo sombrero recibo tique ticket centro lado banco andén wifi desayuno menú pescado pollo filete arroz curro finde montón cantante móvil sitio cine trabajo gimnasio rato fin fútbol metro papel momento estómago pie brazo aire resfriado dolor tiempo surf pan lago mar colegio nieto padre compañero hijo desastre mono tipo humor mundo helado paseo color jersey invierno piso anuncio avión vuelo jabalí pueblo teletrabajo deporte dinero año amigos frutos vaqueros zapatos pies hoteles probadores servicios súper español fondo acento días fines domingos final padres platos
++2: novia hermana familia ración costa clase mañana tarde postal izquierda derecha clave contraseña copa plancha paella vez moto pena risa suerte vuelta cena compra cartera cabeza espalda rodilla garganta pierna tos penicilina ampolla picadura oficina abuela invitación sal vista crema gorra cascada madre prima hija persona talla boda entrevista fiesta pregunta señora sidra verdad vida comida siesta gente lotería maratón agua tapas aceitunas croquetas patatas botas montañas zapatillas llaves vistas cervezas pasada
+e: ción,sión | 2 | Words ending in -ción are always una.
+e: dad,tad | 2 | Words ending in -dad are always una.
+e: ma | 1 | Un problema ends in -a but it's un. Words in -ema came from Greek and stayed that way.
+e: día | 1 | El día is an odd one. It ends in -a but it's un.
+e: foto,mano | 2 | Foto and mano are the famous odd ones. They end in -o but they're una.
+e: aje | 1 | Words ending in -aje are un.
+e: or | 1 | Words ending in -or are nearly always un.
+e: o | 1 | Ends in -o, so un.
+e: a | 2 | Ends in -a, so una.
+o: The -ar verbs | Drop the -ar. I is é, you is aste, he or she is ó, we is amos. Lean on the end.
+v: Trabajo en casa. = I work from home. > Trabajé en casa. = I worked from home.
+v: Hablo con mi hermano. = I talk to my brother. > Hablé con mi hermano. = I talked to my brother.
+v: Ceno a las nueve. = I have dinner at nine. > Cené a las nueve. = I had dinner at nine.
+v: ¿Compras pan? = Do you buy bread? > ¿Compraste pan? = Did you buy bread?
+v: Ella llama a su madre. = She calls her mum. > Ella llamó a su madre. = She called her mum.
+o: The -er and -ir verbs | I is í, you is iste, he or she is ió. The same for both kinds.
+v: Como una paella. = I eat a paella. > Comí una paella. = I ate a paella.
+v: Bebo agua. = I drink water. > Bebí agua. = I drank water.
+v: Salgo con amigos. = I go out with friends. > Salí con amigos. = I went out with friends.
+v: ¿Comes fuera? = Do you eat out? > ¿Comiste fuera? = Did you eat out?
+v: Él vive en Madrid. = He lives in Madrid. > Él vivió en Madrid. = He lived in Madrid.
+o: The odd ones | Fui, hice, tuve, estuve and vi don't follow the rule, and they're in every story.
+v: Voy a la playa. = I go to the beach. > Fui a la playa. = I went to the beach.
+v: Hago la compra. = I do the shopping. > Hice la compra. = I did the shopping.
+v: Tengo un problema. = I have a problem. > Tuve un problema. = I had a problem.
+v: Estoy en casa. = I'm at home. > Estuve en casa. = I was at home.
+v: Veo una película. = I watch a film. > Vi una película. = I watched a film.
+v: ¿Qué haces? = What are you doing? > ¿Qué hiciste? = What did you do?
+v: ¿Adónde vas? = Where are you going? > ¿Adónde fuiste? = Where did you go?
+o: Saying you didn't | Just put no in front, same as now.
+v: No trabajo. = I don't work. > No trabajé. = I didn't work.
+v: No hago nada. = I'm doing nothing. > No hice nada. = I did nothing.
+v: No voy a clase. = I don't go to class. > No fui a clase. = I didn't go to class.
+v: No como carne. = I don't eat meat. > No comí carne. = I didn't eat meat.
+o: Setting the scene | How things were takes a softer past: era, estaba, tenía, hacía, había.
+v: Hace frío. = It's cold. > Hacía frío. = It was cold.
+v: Tengo hambre. = I'm hungry. > Tenía hambre. = I was hungry.
+v: Es de noche. = It's night. > Era de noche. = It was night.
+v: Hay mucha gente. = There are lots of people. > Había mucha gente. = There were lots of people.
+v: Estoy cansado. = I'm tired. > Estaba cansado. / Estaba cansada. = I was tired.

@@ -1,0 +1,42 @@
+s: Which counter? | Japanese has no male or female words. It counts things by their shape instead. | {w}一{c}
+c: 本=hon | long things
+1: ビール = beer (a bottle); 傘 = umbrella; ペン = pen; ワイン = wine (a bottle); 木 = tree; バナナ = banana; 箸 = chopstick; 花 = flower; 映画 = film; 電車 = train
+c: 枚=mai | flat things
+2: 切符 = ticket; 写真 = photo; シャツ = shirt; お皿 = plate; タオル = towel; ピザ = pizza; 地図 = map; 紙 = paper; カード = card; チケット = ticket (event)
+c: 杯=hai | cups and bowls
+3: コーヒー = coffee; お茶 = tea; ラーメン = ramen; 味噌汁 = miso soup; 水 = water (a glass); ご飯 = rice (a bowl); ジュース = juice (a glass); 牛乳 = milk (a glass)
+c: 人=nin | people
+4: 友達 = friend; 学生 = student; 子供 = child; 先生 = teacher; お客さん = customer; 兄弟 = sibling; 男の人 = man; 女の人 = woman
+s: います or あります? | Both mean "there is". います is for people and animals. あります is for everything else. | {w}が{c}
+c: います | people, animals
+1: 犬 = dog; 猫 = cat; 友達 = friend; 先生 = teacher; 子供 = child; 魚 = fish (swimming); 鳥 = bird; 兄 = older brother; 妹 = younger sister; 店員 = shop assistant
+c: あります | everything else
+2: トイレ = toilet; 駅 = station; 切符 = ticket; 時間 = time; コンビニ = convenience store; 部屋 = room; 傘 = umbrella; 予約 = booking; 薬 = medicine; 公園 = park
+o: ます to ました | Swap ます (masu) for ました (mashita). It never changes for who did it.
+v: ラーメンを食べます。 = I eat ramen. > ラーメンを食べました。 = I ate ramen.
+v: 海に行きます。 = I go to the sea. > 海に行きました。 = I went to the sea.
+v: 映画を見ます。 = I watch a film. > 映画を見ました。 = I watched a film.
+v: コーヒーを飲みます。 = I drink coffee. > コーヒーを飲みました。 = I drank coffee.
+v: 何をしますか？ = What will you do? > 何をしましたか？ = What did you do?
+v: 友達に会います。 = I meet a friend. > 友達に会いました。 = I met a friend.
+o: Saying you didn't | ません (masen) turns into ませんでした (masen deshita).
+v: 肉を食べません。 = I don't eat meat. > 肉を食べませんでした。 = I didn't eat meat.
+v: 仕事に行きません。 = I don't go to work. > 仕事に行きませんでした。 = I didn't go to work.
+v: 何もしません。 = I do nothing. > 何もしませんでした。 = I did nothing.
+v: わかりません。 = I don't understand. > わかりませんでした。 = I didn't understand.
+o: Describing words | The い (i) at the end turns into かった (katta). いい (ii), good, turns into よかった (yokatta).
+v: おいしいです。 = It's delicious. > おいしかったです。 = It was delicious.
+v: 楽しいです。 = It's fun. > 楽しかったです。 = It was fun.
+v: 寒いです。 = It's cold. > 寒かったです。 = It was cold.
+v: 高いです。 = It's expensive. > 高かったです。 = It was expensive.
+v: いいです。 = It's good. > よかったです。 = It was good.
+o: です to でした | For things, and describing words without that い, です (desu) turns into でした (deshita).
+v: 雨です。 = It's raining. > 雨でした。 = It was raining.
+v: 休みです。 = It's my day off. > 休みでした。 = It was my day off.
+v: 元気です。 = I'm well. > 元気でした。 = I was well.
+v: きれいです。 = It's beautiful. > きれいでした。 = It was beautiful.
+o: With mates | Relaxed talk has its own past: 食べる (taberu) turns into 食べた (tabeta), 行く (iku) into 行った (itta).
+v: ピザを食べる。 = I eat pizza. > ピザを食べた。 = I ate pizza.
+v: 海に行く。 = I go to the sea. > 海に行った。 = I went to the sea.
+v: 映画を見る。 = I watch a film. > 映画を見た。 = I watched a film.
+v: 何をする？ = What will you do? > 何をした？ = What did you do?

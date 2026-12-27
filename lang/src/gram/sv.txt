@@ -1,0 +1,44 @@
+s: en or ett? | About three in four Swedish nouns take en. Learn the ett words and you know the rest.
+b: en | bullen | en min din den
+1: en kanelbulle = cinnamon bun; en öl = beer; en läsk = soft drink; en smörgås = sandwich; en kaka = biscuit; en räkmacka = prawn sandwich; en nota = bill; en vecka = week; en månad = month; en dag = day; en natt = night; en laddare = charger; en bankomat = cash machine; en mataffär = supermarket; en strand = beach; en påse = bag; en jacka = jacket; en mössa = beanie; en tröja = jumper; en bok = book; en väska = handbag; en buss = bus; en station = station; en gata = street; en biljett = ticket; en nyckel = key; en bokning = booking; en handduk = towel; en kudde = pillow; en film = film; en konsert = gig; en promenad = walk; en säng = bed; en hund = dog; en plånbok = wallet; en flaska = bottle; en tallrik = plate; en gaffel = fork; en kniv = knife; en skog = forest; en älv = river; en skjorta = shirt; en fråga = question
+b: ett | glaset | ett mitt ditt det
+2: ett glas = glass; ett bageri = bakery; ett apotek = chemist; ett café = café; ett kvitto = receipt; ett vykort = postcard; ett hotell = hotel; ett museum = museum; ett sjukhus = hospital; ett rum = room; ett bord = table; ett tåg = train; ett gym = gym; ett pass = passport; ett kort = card; ett problem = problem; ett recept = prescription; ett kontor = office; ett bröd = loaf of bread; ett foto = photo; ett paraply = umbrella; ett slott = castle; ett vattenfall = waterfall; ett berg = mountain; ett år = year; ett hus = house; ett barn = child; ett jobb = job; ett land = country; ett äpple = apple; ett ägg = egg; ett namn = name; ett meddelande = message; ett möte = meeting; ett tält = tent; ett ben = leg; ett huvud = head; ett öga = eye
++1: notan affären bussen dagen toaletten månaden gången stranden klockan förmiddagen eftermiddagen jackan mössan tröjan boken väskan stationen gatan busshållplatsen mataffären närheten banken parken frukosten laxen maten kycklingen salladen soppan helgen mobilen låten resan filmen konserten matchen baren föreläsningen sängen hunden blanketten magen ryggen halsen foten armen handen duschen lampan hissen fritiden veckan inbjudan solen dalen platsen solkrämen skogen älven familjen solnedgången chefen vandringen vägen kusten kartan kontakten vinden jorden möjligheten hösten kompis gång toalett lektion timme ö helg ryggsäck mobil läkare tablett stund paus bild mormor storebror lillasyster bror syster familj vän sväng tid älg tur björn mamma flickvän kopp serie taxi efterrätt pappa kusin sambo son dotter tvillingsyster humor stil klänning
++2: läget jobbet vattnet havet landet kaféet museet sjukhuset apoteket slutet lösenordet tåget huvudet benet saltet brödet vädret paraplyet vattenfallet slottet provrummet namnet priset tältet livet modet bageriet nummer ögonblick sms leende skratt par
+e: eri | 2 | Words ending in -eri are ett.
+e: ande,ende | 2 | Things ending in -ande or -ende are ett.
+e: um | 2 | Words ending in -um are ett.
+e: hus | 2 | Hus is ett, so every kind of hus is too: ett sjukhus.
+e: a | 1 | Words ending in -a are nearly always en. Ett öga is an odd one: eyes and ears are ett.
+e: ning,ing | 1 | Words ending in -ning are always en.
+e: ion | 1 | Words ending in -ion are nearly always en.
+e: are | 1 | Words ending in -are are en.
+o: The -ade verbs | Most verbs just add -ade. It's the same for everyone: jag, du, vi.
+v: Jag jobbar hemma. = I work from home. > Jag jobbade hemma. = I worked from home.
+v: Vi spelar fotboll. = We play football. > Vi spelade fotboll. = We played football.
+v: Jag tittar på en film. = I watch a film. > Jag tittade på en film. = I watched a film.
+v: Lagar du mat? = Are you cooking? > Lagade du mat? = Did you cook?
+v: Jag tränar på morgonen. = I train in the morning. > Jag tränade på morgonen. = I trained in the morning.
+o: The -te and -de verbs | Shorter verbs add -te or -de instead: köpte, läste, ringde, åkte.
+v: Jag köper bröd. = I buy bread. > Jag köpte bröd. = I bought bread.
+v: Jag läser en bok. = I read a book. > Jag läste en bok. = I read a book yesterday.
+v: Jag ringer min mamma. = I call my mum. > Jag ringde min mamma. = I called my mum.
+v: Vi åker till stranden. = We go to the beach. > Vi åkte till stranden. = We went to the beach.
+v: Jag träffar en vän. = I meet a friend. > Jag träffade en vän. = I met a friend.
+o: The odd ones | The verbs you use most change in the middle: gick, åt, drack, såg, sov, kom.
+v: Jag går på bio. = I go to the cinema. > Jag gick på bio. = I went to the cinema.
+v: Jag äter pizza. = I eat pizza. > Jag åt pizza. = I ate pizza.
+v: Vi dricker kaffe. = We drink coffee. > Vi drack kaffe. = We drank coffee.
+v: Jag ser en älg. = I see a moose. > Jag såg en älg. = I saw a moose.
+v: Jag sover länge. = I sleep in. > Jag sov länge. = I slept in.
+v: Vad gör du? = What are you doing? > Vad gjorde du? = What did you do?
+o: Was and had | Är turns to var and har turns to hade.
+v: Jag är trött. = I'm tired. > Jag var trött. = I was tired.
+v: Det är kallt. = It's cold. > Det var kallt. = It was cold.
+v: Vi har kul. = We're having fun. > Vi hade kul. = We had fun.
+v: Var är du? = Where are you? > Var var du? = Where were you?
+o: Saying you didn't | Inte stays right after the verb, same as now.
+v: Jag sover inte. = I'm not sleeping. > Jag sov inte. = I didn't sleep.
+v: Jag jobbar inte. = I'm not working. > Jag jobbade inte. = I didn't work.
+v: Jag förstår inte. = I don't understand. > Jag förstod inte. = I didn't understand.
+v: Jag gör ingenting. = I'm doing nothing. > Jag gjorde ingenting. = I did nothing.

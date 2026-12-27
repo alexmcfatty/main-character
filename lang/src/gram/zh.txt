@@ -1,0 +1,42 @@
+s: Which counter? | Chinese has no male or female words. Instead, every thing has its own counting word. | 一{c}{w}
+c: 杯=bēi | cups and glasses
+1: 咖啡 = coffee; 茶 = tea; 水 = water; 啤酒 = beer; 果汁 = juice; 牛奶 = milk; 奶茶 = milk tea; 酒 = alcohol
+c: 张=zhāng | flat things
+2: 票 = ticket; 照片 = photo; 地图 = map; 桌子 = table; 床 = bed; 纸 = paper; 卡 = card; 名片 = business card
+c: 条=tiáo | long, bendy things
+3: 裤子 = trousers; 裙子 = skirt; 路 = road; 河 = river; 鱼 = fish; 毛巾 = towel; 街 = street; 毯子 = blanket
+c: 件=jiàn | tops and matters
+4: 衣服 = piece of clothing; 衬衫 = shirt; 外套 = jacket; 毛衣 = jumper; 事 = matter; 大衣 = coat; T恤 = T-shirt; 行李 = piece of luggage
+s: People, animals or books? | Three more counting words you'll hear every day. When you're stuck, 个 (gè) is always understood. | 一{c}{w}
+c: 个=gè | people, most things
+1: 人 = person; 朋友 = friend; 问题 = question; 苹果 = apple; 包子 = steamed bun; 房间 = room; 孩子 = child; 杯子 = cup; 手机 = phone
+c: 只=zhī | animals
+2: 猫 = cat; 狗 = dog; 鸟 = bird; 熊猫 = panda; 猴子 = monkey; 鸡 = chicken; 老虎 = tiger; 羊 = sheep
+c: 本=běn | books
+3: 书 = book; 词典 = dictionary; 杂志 = magazine; 小说 = novel; 护照 = passport; 菜单 = menu; 日记 = diary; 漫画 = comic
+o: 了 makes it done | Put 了 (le) at the end and it has happened. The verb itself never changes.
+v: 我去爬山。 = I go hiking. > 我去爬山了。 = I went hiking.
+v: 我吃饭。 = I eat. > 我吃饭了。 / 我吃了饭。 = I ate.
+v: 他去上班。 = He goes to work. > 他去上班了。 = He went to work.
+v: 你去哪儿？ = Where are you going? > 你去哪儿了？ = Where did you go?
+v: 我们去唱歌。 = We go singing. > 我们去唱歌了。 = We went singing.
+o: With a number | When you say how much or how many, 了 (le) moves up to sit right after the verb.
+v: 我买两张票。 = I buy two tickets. > 我买了两张票。 = I bought two tickets.
+v: 我喝一杯咖啡。 = I drink a coffee. > 我喝了一杯咖啡。 = I drank a coffee.
+v: 我看一本书。 = I read a book. > 我看了一本书。 = I read a book yesterday.
+v: 我们点三个菜。 = We order three dishes. > 我们点了三个菜。 = We ordered three dishes.
+o: 没 for didn't | Swap 不 (bù) for 没 (méi), and leave 了 (le) out.
+v: 我不去。 = I'm not going. > 我没去。 / 我没有去。 = I didn't go.
+v: 我不吃早饭。 = I don't eat breakfast. > 我没吃早饭。 / 我没有吃早饭。 = I didn't eat breakfast.
+v: 他不来。 = He isn't coming. > 他没来。 / 他没有来。 = He didn't come.
+v: 我不买东西。 = I'm not buying anything. > 我没买东西。 / 我没有买东西。 = I didn't buy anything.
+o: 过 is ever done it | Put 过 (guo) after the verb for something you've done at some point in your life.
+v: 我去北京。 = I go to Beijing. > 我去过北京。 = I've been to Beijing.
+v: 你吃火锅吗？ = Do you eat hotpot? > 你吃过火锅吗？ = Have you ever eaten hotpot?
+v: 我没去长城。 = I didn't go to the Great Wall. > 我没去过长城。 / 我没有去过长城。 = I've never been to the Great Wall.
+v: 我看这个电影。 = I watch this film. > 我看过这个电影。 = I've seen this film.
+o: Feelings and weather | Describing words don't change at all. The day tells you when it was.
+v: 今天很冷。 = It's cold today. > 昨天很冷。 = It was cold yesterday.
+v: 今天我很累。 = I'm tired today. > 昨天我很累。 = I was tired yesterday.
+v: 今天天气很好。 = The weather's good today. > 昨天天气很好。 = The weather was good yesterday.
+v: 今天很忙。 = Today's busy. > 昨天很忙。 = Yesterday was busy.

@@ -59,6 +59,39 @@ def parse(f):
             for a in sum(q.get('a', []), []):
                 for g in re.findall(r'\{(\w+)\}', a): g in groups or bad.append(f'{w}: talk uses unknown {{{g}}}')
     return P
+def gram(f, P):
+    """src/gram/<code>.txt: words to sort, endings that give it away, and now > yesterday sentences"""
+    G = {'s': [], 'v': [], 'x': [], 'e': []}
+    for n, l in enumerate(f.read_text().split('\n'), 1):
+        l = l.strip(); w = f'gram/{f.name}:{n}'
+        if not l: continue
+        k, _, v = l.partition(':'); v = v.strip(); a = [x.strip() for x in v.split('|')]
+        if k == 's': G['s'].append({'n': a[0], 't': a[1], 'b': [], **({'w': a[2]} if len(a) > 2 else {})})
+        elif k == 'b': G['s'][-1]['b'].append([a[0], a[1], []]); G.setdefault('d', []).append(a[2].split())   # a gendered pair: label, "the" form, the little words that show it
+        elif k == 'c': c, _, r = a[0].partition('='); G['s'][-1]['b'].append([c, a[1], [], r])                            # a counter: label, what it's for
+        elif k.isdigit(): G['s'][-1]['b'][int(k) - 1][2].extend(pair(x, w) for x in v.split(';') if x.strip())
+        elif k[0] == '+': i = int(k[1:]) - 1; G['x'].extend([''] * (i + 1 - len(G['x']))); G['x'][i] = v
+        elif k == 'e': G['e'].append([a[0].split(','), int(a[1]) - 1, a[2]])
+        elif k == 'o': G['v'].append({'n': a[0], 't': a[1], 'q': []})
+        elif k == 'v':
+            m = v.split(' > '); len(m) == 2 or bad.append(f'{w}: needs one >')
+            x, y = pair(m[0], w), pair(m[1], w); G['v'][-1]['q'].append([x[0], x[1], [z.strip() for z in y[0].split(' / ')], y[1]])
+        else: bad.append(f'{w}: what is this? {l[:50]}')
+    # a word can only sit in one bucket, and a tip has to be true of the words we show
+    for s in G['s']:
+        seen = {}
+        for i, b in enumerate(s['b']):
+            for t, e in b[2]:
+                c = re.sub(r"^(\w+ |un')", '', t) if 'd' in G else t
+                if c in seen: bad.append(f'gram {f.stem}: {c} is in twice')
+                seen[c] = i
+                if 'd' in G and t.split(' ')[0].split("'")[0] not in re.split(r'\W+', b[0] + ' ' + b[1]): bad.append(f'gram {f.stem}: {t} is under {b[0]}')
+    if 'd' in G:
+        side = {}
+        for i, b in enumerate(G['s'][0]['b']):
+            for w_ in [re.sub(r"^(\w+ |un')", '', t) for t, _ in b[2]] + G['x'][i].split():
+                if side.setdefault(w_, i) != i: bad.append(f'gram {f.stem}: {w_} is on both sides')
+    return G
 ids_ = lambda P: 'id' in P['units'][0]
 def segs(P):
     """every bit of target text that can appear on its own, for readings"""
@@ -73,12 +106,17 @@ def segs(P):
         for q in u['t']['q']:
             [cut(b[0]) for b in q['b']]; [cut(a) for a in sum(q.get('a', []), [])]
             if 'r' in q: cut(q['r'][0])
+    for x in P.get('gram', {}).get('s', []): [cut(w[0]) for b in x['b'] for w in b[2]]; [cut(x['w'].replace('{w}', w[0]).replace('{c}', b[0])) for b in x['b'] for w in b[2] if 'w' in x]
+    for x in P.get('gram', {}).get('v', []): [cut(t) for q in x['q'] for t in [q[0]] + q[2]]
     return sorted(o)
 only = sys.argv[1:]
 RD = L / 'src' / 'readings.json'
 for f in sorted((L / 'src').glob('??.txt')):
     if only and f.stem not in only: continue
     P = parse(f)
+    if bad: continue
+    g = f.parent / 'gram' / f.name
+    if g.exists(): P['gram'] = gram(g, P)
     if bad: continue
     if P['code'] in ('ja', 'zh'):
         have = json.loads(RD.read_text()) if RD.exists() else {}; S = segs(P); need = [s for s in S if s not in have.get(P['code'], {})]

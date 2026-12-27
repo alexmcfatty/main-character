@@ -68,9 +68,55 @@ function writing(i,o={}){const p=shuf(C.ids(i).p),w=shuf(C.ids(i).w),find=(L,f)=
  return[wg('gap'),find(p,id=>asGap({card:C.card(id)},i,'gap')),traceOf(i),D[0]&&{...D[0],k:'dict'},wg('gapw'),traceOf(i),wg('gapw'),D[1]&&{...D[1],k:'dict'},o.note===0?null:noteOf(i)].filter(Boolean).map(x=>({...x,at:i}))}
 function matching(i){const w=shuf(C.ids(i).w.map(C.card).map(c=>c.w));return[pairsOf(w),boxesOf(i),orderOf(i)].filter(Boolean).map(x=>({...x,at:i}))}
 // the Write step of a place
-function sWrite(i){const m=matching(i),w=writing(i),q=[m[0],...w.slice(0,2),m[1],...w.slice(2,-1),m[2],w[w.length-1]].filter(Boolean);run(q,{t:unit(i).n,u:i,seg:3,done(){setBit(i,32)}})}
+function sWrite(i){const m=matching(i),w=writing(i),q=[m[0],...w.slice(0,2),m[1],...w.slice(2,-1),m[2],...sortsIn(i).map(x=>({...x,at:i})),w[w.length-1]].filter(Boolean);run(q,{t:unit(i).n,u:i,seg:3,done(){setBit(i,32)}})}
 const learnt=()=>{const L=P.units.map((_,j)=>j+1).filter(i=>bits(i)&4);return L.length?L:null};
 OPEN.write=()=>{const L=learnt();if(!L)return;const a=shuf(L).slice(0,3),q=a.flatMap((i,j)=>shuf(writing(i,{note:0})).slice(0,j?3:4)).slice(0,9);q.push({...noteOf(a[0])});run(q,{t:'Writing'})};
 OPEN.match=()=>{const L=learnt();if(!L)return;const a=shuf([...L,...L,...L]).slice(0,3),q=a.flatMap(i=>[...matching(i),...writing(i,{note:0}).filter(x=>x.k==='gap').slice(0,1)]).slice(0,10);run(q,{t:'Match and choose'})};
 OPEN.levels=()=>levels();
 OPEN.notes=()=>{const L=Object.entries(ST.nt).filter(([i,n])=>unit(i)&&n&&n.t).sort((a,b)=>b[1].d-a[1].d);page(`<h1>What you've written</h1>${L.map(([i,n])=>`<div class="slip"><p class="soft sm">${esc(unit(i).n)}, to ${esc(WHO(i))}</p><p class="mine" lang="${P.locale}">${esc(n.t)}</p></div>`).join('')||'<p class="soft">Your messages show up here.</p>'}`,null,{t:'',back:'practise'})};
+
+// ---------- grammar: colour, sorting and yesterday ----------
+// which side each noun is on. A noun only counts with its little word in front, so a verb that looks the same stays plain
+const LESS={fr:"l' d' les des mes tes ses ces nos vos notre votre leur",es:'mi tu su mis tus sus los las unos unas',it:"l' i gli le un' quest' quell' all' dell' nell'",sv:'',de:''};let LEX=null;
+function lex(){if(LEX&&LEX.P===P)return LEX;const g=P.gram,m=new Map(),free=new Set(),k=P.code==='de'?x=>x:x=>x.toLowerCase();g.s[0].b.forEach((b,i)=>{b[2].forEach(([t])=>m.set(k(bareN(t)),i));(g.x[i]||'').split(' ').filter(Boolean).forEach(w=>{m.set(k(w),i);if(P.code==='sv')free.add(w)})});
+ return LEX={P,m,k,free,d:g.d.map(x=>new Set(x)),any:new Set([...g.d.flat(),...LESS[P.code].split(' ')])}}
+const bareN=t=>t.replace(/^(\p{L}+ |un')/u,'');
+const SX=i=>P.gram.s[0].b.length>2?'mfn'[i]:'mf'[i];
+function sexes(W){if(!P.gram||!P.gram.d||G.set.gen===0)return[];const L=lex(),o=[],B=W.map(w=>w.replace(/’/g,"'").replace(/^[^\p{L}]+|[^\p{L}']+$/gu,''));
+ B.forEach((w,i)=>{const m=/^(\p{L}+')(.+)$/u.exec(w),n=L.k(m?m[2]:w),s=L.m.get(n);if(s==null)return;if(P.code==='de'){/* the first word always has a capital, so it might not be a noun */if(!/^\p{Lu}/u.test(w)||!i||/[.,!?:;…]$/.test(W[i-1]))return;const p=(B[i-1]||'').toLowerCase();if(L.d[s].has(p)&&!/[.,!?:;]$/.test(W[i-1]))o[i-1]=SX(s);o[i]=SX(s);return}
+  if(L.free.has(n)){o[i]=SX(s);return}if(m&&L.any.has(m[1].toLowerCase())){o[i]=SX(s);return}
+  for(let j=i-1;j>=Math.max(0,i-2);j--){if(/[.,!?:;]$/.test(W[j]))return;const p=B[j].toLowerCase();if(L.any.has(p)){if((P.code==='sv'||j<i-1)&&!L.d[s].has(p)&&L.d.some(z=>z.has(p)))return;o[i]=SX(s);if(L.d[s].has(p))o[j]=SX(s);return}}});return o}
+// what the colours mean, the first few times they turn up
+function sexKey(t){if(!P.gram||!P.gram.d||!sexes(t.split(' ')).some(Boolean)||(G.gk||0)>3)return'';G.gk=(G.gk||0)+1;saveG();return keyHTML()}
+const keyHTML=()=>`<p class="gkey" lang="${P.locale}">${P.gram.s[0].b.map((b,i)=>`<span class="g${SX(i)}">${esc(b[0])}</span>`).join('')}</p>`;
+// which ones to ask: anything due, then new ones a few at a time, then the rest
+const picks=(L,n)=>{const T_=day(),h=x=>ST.h[x.id],du=shuf(L.filter(x=>h(x)&&h(x)[2]<=T_)),nw=shuf(L.filter(x=>!h(x)).slice(0,n+4)),ol=shuf(L.filter(x=>h(x)&&h(x)[2]>T_));return[...du,...nw,...ol].slice(0,n)};
+const keepG=(id,g)=>{ST.h[id]=grade(ST.h[id],g,day())};
+const sortAll=s=>{const S=P.gram.s[s],n=Math.max(...S.b.map(b=>b[2].length)),o=[];for(let k=0;k<n;k++)S.b.forEach((b,i)=>b[2][k]&&o.push({k:'sort',s,b:i,t:b[2][k][0],e:b[2][k][1],id:`G${s}:${b[2][k][0]}`}));return o};
+const pastU=()=>P.units.findIndex(u=>u.n==='Your weekend')+1;
+const turnAll=g=>{const V=P.gram.v[g];return V.q.map((q,j)=>({k:'throw',now:q[0],nowE:q[1],alts:q[2],e:q[3],g,id:`V${g}:${j}`}))};
+const turnsOf=(gs,n)=>P.gram?picks(gs.flatMap(g=>P.gram.v[g]?turnAll(g):[]),n).map((x,i)=>({...x,k:i%2&&ST.h[x.id]?'turnw':'throw'})):[];
+// a few in the daily review once they've been taught
+const topUp=()=>P.gram?[...(bits(2)&4?picks(sortAll(0),4):[]),...(bits(pastU())&4?turnsOf(P.gram.v.map((_,i)=>i),2):[])]:[];
+// this place's own words, sorted, in its Write step
+function sortsIn(i){if(!P.gram||i<2)return[];const u=unit(i),t=' '+[...u.p.flatMap(p=>p[0]),...Object.values(u.w).flat().map(w=>w[0])].join(' ').toLowerCase()+' ',L=sortAll(0).filter(x=>{const w=(P.gram.d?bareN(x.t):x.t).toLowerCase();return C.cjk?w.length>1&&t.includes(w):new RegExp(`[^\\p{L}]${w}[^\\p{L}]`,'u').test(t)});return picks(L,3)}
+const leftover=(x,T0)=>{const c=z=>clean(z.t),have=new Set(T0.map(c)),o=[...C.tiles(x.now),...shuf(P.gram.v[x.g].q.filter(q=>q[0]!==x.now)).flatMap(q=>C.tiles(q[2][0]))].filter(z=>!have.has(c(z))&&have.add(c(z)));return o.slice(0,2)};
+const nowHTML=x=>`${tag(x,'Turn it into the past')}<div class="now"><small>Now</small>${T(x.now)}<small>${esc(x.nowE)}</small></div><h1 class="cue">${esc(x.e)}</h1>`;
+const tipFor=x=>{if(!P.gram.d)return'';const w=bareN(x.t).split(' ').pop();const e=P.gram.e.find(e=>e[0].some(z=>w.toLowerCase().endsWith(z)));return e&&e[1]===x.b?e[2]:''};
+Object.assign(EX,{
+ // one word, which side is it on?
+ sort(x,next){const S_=P.gram.s[x.s],gd=!!P.gram.d,full=S_.w?S_.w.replace('{w}',x.t).replace('{c}',S_.b[x.b][0]):x.t;let dn=0;NOW.ok=x.b;
+  les(`${tag(x,esc(S_.n))}<div class="srt"><p class="fr xl" id="f">${gd?`<span lang="${P.locale}">${esc(bareN(x.t))}</span>`:T(x.t)}</p><p class="en">${esc(x.e)}</p></div><div class="ol sb n${S_.b.length}">${S_.b.map((b,i)=>`<button type="button" class="op c ${gd?'g'+SX(i):''}" data-k="o:${i}"><b lang="${P.locale}">${b[3]&&lat()?`<ruby>${esc(b[0])}<rt>${esc(b[3])}</rt></ruby>`:esc(b[0])}</b><small${gd?` lang="${P.locale}"`:''}>${esc(b[1])}</small></button>`).join('')}</div><div id="res" aria-live="polite"></div>`,(k,b)=>{if(k==='n')return next(dn);if(dn||!k.startsWith('o:'))return;const ok=+k.slice(2)===x.b,tip=tipFor(x);dn=ok?3:1;keepG(x.id,x.again?2:dn);
+   $$('.op').forEach((z,i)=>{z.disabled=true;z.classList.add(i===x.b?'ok':'no')});vib(ok?12:NO);mood(ok?'pleased':'puzzled');$('f').innerHTML=T(full);speak(full,{sex:SC.sex});
+   if(!ok){ST.e.mix=(ST.e.mix||0)+(gd?1:0);if(!x.again)SS.q.splice(Math.min(SS.q.length,SS.i+4),0,{...x,again:1})}
+   $('res').innerHTML=(tip?`<p class="note">${esc(tip)}</p>`:ok?'':`<p class="note">${gd?`It's ${esc(x.t)}. Learn it as one piece.`:`${esc(S_.b[x.b][0])} is for ${esc(S_.b[x.b][1])}.`}</p>`)+nextB();
+   if(ok&&!TEST){const id=RUN,at=SS.i;setTimeout(()=>{if(id===RUN&&SS&&SS.i===at)next(dn)},tip?2300:1150)}})},
+ // the idea behind a group, with two to look at
+ gcard(x,next){const V=P.gram.v[x.g];les(`<p class="soft sm">How it works</p><h2 class="rl2">${esc(V.n)}</h2><p class="en l">${esc(V.t)}</p><div class="exs">${V.q.slice(0,2).map(q=>`<div>${hearB(q[2][0])}<span><small>${T(q[0])}</small>${T(q[2][0])}<small>${esc(q[3])}</small></span></div>`).join('')}</div>${btn('n','Try it '+ic('go'))}`,k=>k==='n'&&next(0),'in')},
+ // the same thing, written
+ turnw(x,next){const A=x.alts;let dn=0,tries=0;const end=(g,j,t,h)=>{dn=g;keepG(x.id,g);marked(x,g,j,t,h,A)};les(`${nowHTML(x)}<div id="res" aria-live="polite"></div>${wbox(EASY())}${lnk('dk','Show me','c')}`,k=>{if(k==='n')return next(dn);if(k.startsWith('ax:'))return putc(k.slice(3));if(dn)return;if(k==='dk')return end(1,null,A[0],'The answer');if(k==='c')check($('in').value)});
+  const check=v=>{if(dn)return;if(!clean(v)){$('in').focus();return}const j=C.judge(v,A),still=clean(v)===clean(x.now);tries++;if(!still&&(j.v==='perfect'||j.v==='ok'))return end(tries>1?2:3,j,j.best||A[0],tries>1?'Fixed it':'That\'s it');if(tries<2){vib(NO);mood('puzzled');$('res').innerHTML=`<p class="vd mid">${still?'That\'s still now. Move it into the past.':j.v==='close'?offN(j):'Not quite. Have another go.'}</p>${!still&&j.v==='close'?offHTML(j):''}`;return}end(j.v==='close'&&!still?2:1,j,j.best||A[0],j.v==='close'&&!still?'Close':'Here it is')};wire(check)}});
+const stuck=L=>L.filter(x=>ST.h[x.id]&&ST.h[x.id][2]>day()).length;
+OPEN.gram=()=>{const g=P.gram,W=pastU(),st=L=>{const n=stuck(L);return n?`<em>${n} of ${L.length}</em>`:''};page(`<h1>Grammar</h1><p class="soft">Two minutes at a time. What you miss comes back in your daily review.</p>${g.d?`<h2>Male and female</h2>${G.set.gen===0?'':keyHTML()}`:'<h2>Counting things</h2>'}${g.s.map((s,i)=>row('sort:'+i,esc(s.n),esc(s.t),st(sortAll(i)))).join('')}<h2>Yesterday</h2>${bits(W)&4?'':`<p class="soft sm">${esc(unit(W).n)} teaches this from scratch. Have a go early if you like.</p>`}${row('past:','Mix them all','Ten sentences, now into the past')}${g.v.map((v,i)=>row('past:'+i,esc(v.n),'',st(turnAll(i)))).join('')}${row('hows','Everything else','Every pattern so far, in plain words')}`,null,{t:'',back:'practise'})};
+OPEN.sort=i=>run(picks(sortAll(+i),12),{t:P.gram.s[+i].n});
+OPEN.past=i=>{if(i==='')return run(turnsOf(P.gram.v.map((_,j)=>j),10),{t:'Yesterday'});const g=+i;run([{k:'gcard',g},...turnsOf([g],6)],{t:P.gram.v[g].n})};

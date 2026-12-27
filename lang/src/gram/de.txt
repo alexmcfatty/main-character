@@ -1,0 +1,49 @@
+s: der, die or das? | Every German noun has one of three. Learn it stuck to the word. Some endings give it away.
+b: der | ein | der den einen ein diesen dieser
+1: der Kaffee = coffee; der Kuchen = cake; der Tee = tea; der Wein = wine; der Tag = day; der Laden = shop; der Arzt = doctor; der Supermarkt = supermarket; der Strand = beach; der Monat = month; der Sommer = summer; der Kurs = course; der Bahnhof = train station; der Bus = bus; der Zug = train; der Park = park; der Schlüssel = key; der Tisch = table; der Fisch = fish; der Salat = salad; der Nachtisch = dessert; der Film = film; der Hund = dog; der Rucksack = backpack; der Pass = passport; der Koffer = suitcase; der Teller = plate; der Regenschirm = umbrella; der Wald = forest; der Fluss = river; der Berg = mountain; der Pullover = jumper; der Mantel = coat; der Garten = garden; der Abend = evening
+b: die | eine | die eine diese meine deine
+2: die Woche = week; die Rechnung = bill; die Suppe = soup; die Toilette = toilet; die Bäckerei = bakery; die Apotheke = chemist; die Pause = break; die Stadt = city; die Karte = card; die Tüte = bag; die Tasche = handbag; die Straße = street; die Bushaltestelle = bus stop; die Bank = bank; die Nacht = night; die Reservierung = booking; die Frage = question; die Arbeit = work; die Reise = trip; die Idee = idea; die Stunde = hour; die Bar = bar; die Dusche = shower; die Heizung = heating; die Einladung = invitation; die Flasche = bottle; die Gabel = fork; die Aussicht = view; die Sonne = sun; die Burg = castle; die Küche = kitchen; die Hose = pair of trousers; die Jacke = jacket; die Nachricht = message; die Größe = size
+b: das | ein | das ein dieses
+3: das Bier = beer; das Wasser = water; das Glas = glass; das Brötchen = bread roll; das Ladekabel = charger; das Buch = book; das Hotel = hotel; das Museum = museum; das Krankenhaus = hospital; das Frühstück = breakfast; das Ticket = ticket; das Zimmer = room; das Handtuch = towel; das Kissen = pillow; das Wochenende = weekend; das Schnitzel = schnitzel; das Hähnchen = chicken; das Konzert = gig; das Handy = phone; das Lied = song; das Spiel = game; das Bett = bed; das Wetter = weather; das Geld = money; das Formular = form; das Taxi = taxi; das Licht = light; das Knie = knee; das Rezept = prescription; das Büro = office; das Brot = bread; das Messer = knife; das Foto = photo; das Hemd = shirt; das Auto = car; das Fahrrad = bike; das Boot = boat; das Jahr = year
++1: Freund Bruder Name Orangensaft Käsekuchen Apfelkuchen Durst Hunger Akzent Surfkurs Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag Kassenbon Fuß Spaß Geldautomat Stress Sänger Husten Hustensaft Rücken Arm Bauch Kopf Krankenwagen Sport See Ort Blick Wasserfall Vater Opa Sohn Scherz Traum Termin Chef Weg Job Marathon Moment Urlaub Morgen Mittag Nachmittag Vormittag Erfolg Dank Fußball Mitbewohner Namen Rentner Elektriker Geldautomaten Appetit Ernst Fall Bodensee Herr Mann Surflehrer Australier Freitagabend Samstagnachmittag November
++2: Freundin Schwester Familie Cola Brezel Bratwurst Bahn Hilfe Ordnung Nähe Küste Zeit Uhr Nummer Mütze Quittung Qualität Postkarte Innenstadt Fahrkarte Ahnung Pizza Lust Uni Schulter Hand Erkältung Informatik Freizeit Oma Sonnencreme Mutter Cousine Mitbewohnerin Tochter Runde Angst Welt Firma Umkleide Badehose Frau Ecke Ruhe Meinung Entschuldigung Besserung Australierin U-Bahn Schweiz Türkei
++3: Stück Käsebrot Gegenteil Café Deutschland Land Shirt Bargeld Passwort WLAN Fleisch Steak Kino Fitnessstudio Meer Portemonnaie Fieber Bein Essen Salz Kleid Restaurant Fenster Glück Homeoffice Leben Problem WLAN-Passwort Mitnehmen Mal T-Shirt Ende Viertel Ausland
+e: ung | 2 | Words ending in -ung are always die.
+e: tion,ität,heit,keit | 2 | Words ending in -tion, -ität, -heit or -keit are always die.
+e: ei | 2 | Words ending in -ei are die.
+e: chen,lein | 3 | Words ending in -chen are always das.
+e: um | 3 | Words ending in -um are das.
+e: aus,uch | 3 | Haus and Buch are das, and longer words take the gender of their last part: das Krankenhaus.
+e: e | 2 | Most words ending in -e are die.
+e: er | 1 | Many words ending in -er are der. Das Wasser, das Wetter, das Zimmer and das Messer are odd ones.
+o: The sandwich | Ich habe goes up front, the past word goes at the very end, and the rest sits in between.
+v: Ich spiele Fußball. = I play football. > Ich habe Fußball gespielt. = I played football.
+v: Ich arbeite viel. = I work a lot. > Ich habe viel gearbeitet. = I worked a lot.
+v: Ich koche Suppe. = I cook soup. > Ich habe Suppe gekocht. = I cooked soup.
+v: Lernst du Deutsch? = Are you learning German? > Hast du Deutsch gelernt? = Did you learn German?
+v: Wir machen eine Pause. = We take a break. > Wir haben eine Pause gemacht. = We took a break.
+v: Ich kaufe Brot. = I buy bread. > Ich habe Brot gekauft. = I bought bread.
+o: The odd ones | Some past words end in -en and change in the middle: gegessen, getrunken, gesehen, geschlafen.
+v: Ich esse eine Pizza. = I eat a pizza. > Ich habe eine Pizza gegessen. = I ate a pizza.
+v: Ich trinke ein Bier. = I drink a beer. > Ich habe ein Bier getrunken. = I drank a beer.
+v: Wir sehen einen Film. = We watch a film. > Wir haben einen Film gesehen. = We watched a film.
+v: Ich schlafe gut. = I sleep well. > Ich habe gut geschlafen. = I slept well.
+v: Ich treffe Freunde. = I meet friends. > Ich habe Freunde getroffen. = I met friends.
+v: Liest du das Buch? = Are you reading the book? > Hast du das Buch gelesen? = Did you read the book?
+o: Coming and going | If you got from one place to another, or stayed put, it's ich bin, not ich habe.
+v: Ich gehe ins Kino. = I go to the cinema. > Ich bin ins Kino gegangen. = I went to the cinema.
+v: Ich fahre nach Berlin. = I go to Berlin. > Ich bin nach Berlin gefahren. = I went to Berlin.
+v: Ich bleibe zu Hause. = I stay home. > Ich bin zu Hause geblieben. = I stayed home.
+v: Wir fliegen nach Wien. = We fly to Vienna. > Wir sind nach Wien geflogen. = We flew to Vienna.
+v: Ich stehe früh auf. = I get up early. > Ich bin früh aufgestanden. = I got up early.
+o: Was and had | For these two, skip the sandwich. It's just war and hatte.
+v: Ich bin müde. = I'm tired. > Ich war müde. = I was tired.
+v: Ich habe Hunger. = I'm hungry. > Ich hatte Hunger. = I was hungry.
+v: Es ist kalt. = It's cold. > Es war kalt. = It was cold.
+v: Wir haben Spaß. = We're having fun. > Wir hatten Spaß. = We had fun.
+v: Das Wetter ist super. = The weather is great. > Das Wetter war super. = The weather was great.
+o: Saying you didn't | Nicht or nichts goes just before the past word.
+v: Ich schlafe nicht. = I'm not sleeping. > Ich habe nicht geschlafen. = I didn't sleep.
+v: Ich mache nichts. = I'm doing nothing. > Ich habe nichts gemacht. = I did nothing.
+v: Ich verstehe das nicht. = I don't understand that. > Ich habe das nicht verstanden. = I didn't understand that.
+v: Ich gehe nicht raus. = I'm not going out. > Ich bin nicht rausgegangen. = I didn't go out.
