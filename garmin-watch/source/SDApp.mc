@@ -9,7 +9,9 @@ import Toybox.Time;
 import Toybox.Timer;
 import Toybox.WatchUi;
 
-// Stay Delusional on the wrist: shows the next week's planned runs and hands the chosen one to the watch's own Run activity.
+// Stay Delusional on the wrist: shows the next week's planned sessions and hands the chosen one to the watch's own activity
+// (Run, Bike, Bike Indoor, Pool Swim, Strength). Everything it says about a session comes from the server, so new kinds of
+// session don't need a new version of this app.
 // First open: the watch asks the server for a secret and a short code. Typing the code into the app links the two.
 // Server: supabase/functions/watch
 const API = "https://dfqnzshyxxysrmofgsfq.supabase.co/functions/v1/watch";
@@ -23,13 +25,15 @@ class SDApp extends Application.AppBase {
 }
 
 class SDView extends WatchUi.View {
-    private var _runs as Array = [];      // [{"i" id, "w" when, "h" headline, "n" name}]
+    private var _runs as Array = [];      // [{"i" id, "w" when, "h" headline, "n" name, "p" what START does, "b" where to look if it can't be opened, "c" choices}]
     private var _at as Number = 0;        // the run on screen
     private var _code as String or Null = null;
     private var _msg as String = "Loading...";
     private var _busy as Boolean = false;
     private var _timer as Timer.Timer or Null = null;
     private var _polls as Number = 0;
+    private var _had as Array = [];       // workouts on the watch before a download
+    private var _want as Number or Null = null;
     private var _failed as Boolean = false;  // the last run didn't load
 
     function initialize() {
@@ -38,7 +42,13 @@ class SDView extends WatchUi.View {
         if (l instanceof Array) { _runs = l; _msg = ""; }
     }
 
-    function onShow() as Void { refresh(); }
+    function onShow() as Void {
+        var w = _want;
+        if (w != null) { _want = null; load(w); return; }
+        refresh();
+    }
+    // picked from the menu: load it once this screen is back
+    function choose(choice as Number) as Void { _want = choice; }
     function onHide() as Void { stopPolling(); }
 
     // ---------- drawing ----------
@@ -78,13 +88,14 @@ class SDView extends WatchUi.View {
         line(dc, 20, small, r["w"] as String, Y);
         line(dc, 42, big, r["h"] as String, W);
         line(dc, 60, mid, r["n"] as String, G);
-        line(dc, 80, small, _msg.length() > 0 ? _msg : "START to run it", _msg.length() > 0 ? W : Y);
+        line(dc, 80, small, _msg.length() > 0 ? _msg : (r["p"] instanceof String ? r["p"] as String : "START to begin"), _msg.length() > 0 ? W : Y);
         // which run of the week this is, down the left edge
         if (_runs.size() > 1) {
-            var h = dc.getHeight();
-            for (var i = 0; i < _runs.size(); i++) {
+            var h = dc.getHeight(), n = _runs.size(), gap = h / 20.0;
+            if (gap * n > h * 0.42) { gap = h * 0.42 / n; }
+            for (var i = 0; i < n; i++) {
                 dc.setColor(i == _at ? Y : Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-                dc.fillCircle(12, h / 2 + (2 * i - _runs.size() + 1) * h / 40, i == _at ? 4 : 3);
+                dc.fillCircle(12, h / 2 + (i - (n - 1) / 2.0) * gap, i == _at ? 4 : (n > 9 ? 2 : 3));
             }
         }
     }
@@ -113,7 +124,7 @@ class SDView extends WatchUi.View {
             return;
         }
         var d = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT);
-        get({ "a" => "list", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
+        get({ "a" => "list", "r" => "0.3.0", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
             Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON, method(:onList));
     }
 
@@ -176,7 +187,7 @@ class SDView extends WatchUi.View {
         Application.Storage.setValue("runs", _runs as Array<Application.PropertyValueType>);
         if (_failed && _runs.size() > 0) { _failed = false; WatchUi.requestUpdate(); return; }
         _failed = false;
-        say(_runs.size() > 0 ? "" : "No runs planned\nthis week");
+        say(_runs.size() > 0 ? "" : "Nothing planned\nthis week");
     }
 
     // ---------- buttons ----------
@@ -190,16 +201,35 @@ class SDView extends WatchUi.View {
         if (_busy) { return; }
         if (_runs.size() == 0) { if (_code == null) { say("Loading..."); } refresh(); return; }
         if (!System.getDeviceSettings().phoneConnected) { openSaved("Connect your phone"); return; }
+        // outside or indoors? 25 m or 50 m pool? Ask before loading
+        var r = _runs[_at] as Dictionary, c = r["c"];
+        if (c instanceof Array && c.size() > 1) {
+            var m = new WatchUi.Menu2({ :title => r["n"] as String });
+            for (var i = 0; i < c.size(); i++) { m.addItem(new WatchUi.MenuItem(c[i] as String, null, i, null)); }
+            WatchUi.pushView(m, new SDChoice(self), WatchUi.SLIDE_LEFT);
+            return;
+        }
+        load(0);
+    }
+
+    function load(choice as Number) as Void {
+        if (_busy || _runs.size() == 0) { return; }
         _busy = true;
+        _had = ids();
         say("Loading...");
-        get({ "a" => "fit", "i" => (_runs[_at] as Dictionary)["i"] }, Communications.HTTP_RESPONSE_CONTENT_TYPE_FIT, method(:onRun));
+        get({ "a" => "fit", "i" => (_runs[_at] as Dictionary)["i"], "v" => choice }, Communications.HTTP_RESPONSE_CONTENT_TYPE_FIT, method(:onRun));
     }
 
     function onRun(code as Number, data as Dictionary or String or PersistedContent.Iterator or Null) as Void {
         _busy = false;
-        if (code == 200 && data instanceof PersistedContent.Iterator) {
-            var run = data.next() as PersistedContent.Workout or Null;
-            if (run != null) { tidy(run); open(run); return; }
+        if (code == 200) {
+            var run = data instanceof PersistedContent.Iterator ? data.next() as PersistedContent.Workout or Null : null;
+            if (run == null) { run = added(); }
+            if (run != null) { keep(run); open(run); return; }
+            // saved, but this watch won't let an app open that kind of session: say where it is
+            var b = (_runs[_at] as Dictionary)["b"];
+            say(b instanceof String ? b : "Look in Workouts");
+            return;
         }
         if (openSaved(code == 404 ? "Plan changed" : "Didn't load (" + code + ")")) { return; }
         // the plan may have moved, or the watch may have been unlinked: check, but leave the message up
@@ -207,11 +237,41 @@ class SDView extends WatchUi.View {
         refresh();
     }
 
-    // only the newest run stays on the watch, so old ones don't fill the workout list
-    private function tidy(keep as PersistedContent.Workout) as Void {
+    private function ids() as Array {
+        var it = PersistedContent.getAppWorkouts(), a = [], w = it.next() as PersistedContent.Workout or Null;
+        while (w != null) { a.add(w.getId()); w = it.next() as PersistedContent.Workout or Null; }
+        return a;
+    }
+    // some watches save a workout without handing it back: it's the one that wasn't there before
+    private function added() as PersistedContent.Workout or Null {
+        var it = PersistedContent.getAppWorkouts(), w = it.next() as PersistedContent.Workout or Null;
+        while (w != null) {
+            if (_had.indexOf(w.getId()) < 0) { return w; }
+            w = it.next() as PersistedContent.Workout or Null;
+        }
+        return null;
+    }
+
+    // Which workout on the watch is which session: {session id => [workout id, headline]}. Watches cut long names short, so names can't be trusted.
+    private function kept() as Dictionary {
+        var k = Application.Storage.getValue("kept");
+        return k instanceof Dictionary ? k as Dictionary : {};
+    }
+
+    // Sessions still in the plan stay on the watch, for when the phone isn't there. Old ones go, so they don't fill the workout list
+    private function keep(run as PersistedContent.Workout) as Void {
+        var was = kept(), now = {}, r = _runs[_at] as Dictionary;
+        for (var i = 0; i < _runs.size(); i++) {
+            var x = _runs[i] as Dictionary, k = was[x["i"]];
+            if (k != null && k[1].equals(x["h"])) { now[x["i"]] = k; }
+        }
+        now[r["i"]] = [run.getId(), r["h"]];
+        Application.Storage.setValue("kept", now as Dictionary<Application.PropertyKeyType, Application.PropertyValueType>);
+        var ids = now.values(), stay = [] as Array;
+        for (var i = 0; i < ids.size(); i++) { stay.add((ids[i] as Array)[0]); }
         var it = PersistedContent.getAppWorkouts(), old = [], w = it.next() as PersistedContent.Workout or Null;
         while (w != null) {
-            if (w.getId() != keep.getId()) { old.add(w); }
+            if (stay.indexOf(w.getId()) < 0) { old.add(w); }
             w = it.next() as PersistedContent.Workout or Null;
         }
         for (var i = 0; i < old.size(); i++) {
@@ -219,13 +279,15 @@ class SDView extends WatchUi.View {
         }
     }
 
-    // no signal: use the copy already on the watch, but only if it's the run on screen
+    // no signal: use the copy already on the watch, but only if it's the session on screen
     private function openSaved(otherwise as String) as Boolean {
-        var r = _runs[_at] as Dictionary, name = (r["n"] as String) + " " + (r["h"] as String);
-        var it = PersistedContent.getAppWorkouts(), w = it.next() as PersistedContent.Workout or Null;
-        while (w != null) {
-            if (name.equals(w.getName())) { open(w); return true; }
-            w = it.next() as PersistedContent.Workout or Null;
+        var r = _runs[_at] as Dictionary, k = kept()[r["i"]];
+        if (k != null && k[1].equals(r["h"])) {
+            var it = PersistedContent.getAppWorkouts(), w = it.next() as PersistedContent.Workout or Null;
+            while (w != null) {
+                if (w.getId() == k[0]) { open(w); return true; }
+                w = it.next() as PersistedContent.Workout or Null;
+            }
         }
         say(otherwise);
         return false;
@@ -235,6 +297,15 @@ class SDView extends WatchUi.View {
         say("");
         try { System.exitTo(run.toIntent()); }
         catch (e) { say("Find it in Workouts"); }
+    }
+}
+
+class SDChoice extends WatchUi.Menu2InputDelegate {
+    private var _view as SDView;
+    function initialize(v as SDView) { Menu2InputDelegate.initialize(); _view = v; }
+    function onSelect(item as WatchUi.MenuItem) as Void {
+        _view.choose(item.getId() as Number);
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }
 }
 
