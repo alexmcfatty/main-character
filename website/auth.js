@@ -3,6 +3,7 @@
 (function () {
   const C = window.MC_CONFIG, $ = id => document.getElementById(id);
   if (!window.supabase || !window.connectMainCharacter) {   // the sign-in library didn't load (offline or blocked)
+    if (!document.documentElement.classList.contains('mc-gate')) return;   // already signed in on this phone: carry on offline, it syncs next time
     const g = document.createElement('div'); g.id = 'mcgate';
     g.style.cssText = 'position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#060607;color:#f5f2eb;text-align:center';
     g.innerHTML = '<p>Can\'t reach the server right now.<br>Check your connection, then <a href="" style="color:#d6b56d">try again</a>.</p>';
@@ -127,7 +128,7 @@
     started = true;
     gate(false);
     loaded();
-    try { await connectMainCharacter(sb); }
+    try { await connectMainCharacter(sb, user); }
     catch (e) { console.error('Stay Delusional: could not connect', e); }
     addAccountRow(user);
   }
@@ -159,6 +160,13 @@
   sb.auth.onAuthStateChange((ev, session) => {
     if (ev === 'PASSWORD_RECOVERY') { mode = 'newpw'; started = false; gate(true); return; }
     if (session && session.user && mode !== 'newpw' && (ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION')) setTimeout(() => start(session.user), 0);
-    if (ev === 'INITIAL_SESSION' && !session) gate(true);
+    // back online after opening without internet: connect now
+    if (session && session.user && ev === 'TOKEN_REFRESHED' && !started && mode !== 'newpw') setTimeout(() => start(session.user), 0);
+    if (ev === 'INITIAL_SESSION' && !session) {
+      // no internet also ends up here. The sign-in is still saved on this phone (a real sign-out removes it), so keep the app open
+      const ref = (C.SUPABASE_URL.match(/\/\/([^.]+)\./) || [])[1];
+      if (!document.documentElement.classList.contains('mc-gate') && localStorage.getItem('sb-' + ref + '-auth-token')) return;
+      gate(true);
+    }
   });
 })();

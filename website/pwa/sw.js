@@ -1,19 +1,47 @@
-// Stay Delusional service worker: the app opens offline with what it last loaded.
-// Pages and scripts: network first, cached copy if offline. Supabase calls are never cached.
-const CACHE = 'mc-v5';
-// Relative to wherever the site is served (GitHub Pages puts it under /main-character/).
-const CORE = ['./', 'index.html', 'train.html', 'fuel.html', 'dojo.html', 'vault.html', 'sanctum.html', 'siege.html',
-  'config.js', 'auth-early.js', 'auth.js', 'supabase-adapter.js', 'manifest.webmanifest', 'icon-192.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {})); self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n))))); self.clients.claim(); });
+// Stay Delusional service worker: the app opens from the phone's own copy, online or off.
+// website/build.py fills in the file lists. Each file is kept under its fingerprint, so an update downloads only what changed,
+// is checked against the fingerprint, and takes over as one complete set. Supabase calls are never cached.
+const CORE = __CORE__;            // downloaded ahead of time
+const LAZY = __LAZY__;            // kept after first use
+const LIB = __LIB__;
+const FILES = 'sd-files', LIBS = 'sd-libs';
+const HASH = { ...CORE, ...LAZY };
+const base = new URL('./', self.location).href;
+const keyOf = n => base + n + '?h=' + HASH[n];
+async function download(n) {
+  const res = await fetch(keyOf(n), { cache: 'no-store' });
+  if (!res.ok) throw new Error(n + ' ' + res.status);
+  const buf = await res.arrayBuffer(), h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+  const out = () => new Response(buf.slice(0), { headers: { 'Content-Type': res.headers.get('Content-Type') || 'application/octet-stream' } });
+  if (h !== HASH[n]) throw Object.assign(new Error(n + ' is not the version expected'), { res: out() });   // the site is mid-update: try again later
+  await (await caches.open(FILES)).put(keyOf(n), out());
+  return out();
+}
+self.addEventListener('install', e => e.waitUntil((async () => {
+  const c = await caches.open(FILES);
+  await Promise.all(Object.keys(CORE).map(async n => { if (!(await c.match(keyOf(n)))) await download(n); }));
+  try { const l = await caches.open(LIBS); if (!(await l.match(LIB))) await l.put(LIB, await fetch(LIB, { mode: 'cors' })); } catch (x) {}
+})()));
+self.addEventListener('message', e => { if (e.data && e.data.mc === 'take') self.skipWaiting(); });
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  for (const n of await caches.keys()) if (n !== FILES && n !== LIBS) await caches.delete(n);
+  const c = await caches.open(FILES), keep = new Set(Object.keys(HASH).map(keyOf));
+  for (const r of await c.keys()) if (!keep.has(r.url)) await c.delete(r);
+  await self.clients.claim();
+})()));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.hostname.endsWith('supabase.co')) return;            // data and sign-in always go to the server
   const lib = u.hostname === 'cdn.jsdelivr.net' || u.hostname.endsWith('gstatic.com') || u.hostname.endsWith('googleapis.com');
-  if (u.origin !== location.origin && !lib) return;
-  if (lib) { e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); return res; }))); return; }
-  e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); } return res; })
-    .catch(() => caches.match(r).then(m => m || caches.match('index.html'))));
+  if (lib) { e.respondWith(caches.match(r.url, { ignoreVary: true }).then(m => m || fetch(r).then(res => { if (res.ok || res.type === 'opaque') { const c = res.clone(); caches.open(LIBS).then(x => x.put(r.url, c)); } return res; }))); return; }
+  if (!u.href.startsWith(base)) return;
+  const n = u.pathname.slice(new URL(base).pathname.length) || 'index.html';
+  if (!Object.prototype.hasOwnProperty.call(HASH, n)) return;                                         // anything else goes straight to the site
+  e.respondWith((async () => {
+    const m = await (await caches.open(FILES)).match(keyOf(n));
+    if (m) return m;
+    try { return await download(n); } catch (x) { return x.res || fetch(r); }
+  })());
 });
 
 // Push notifications (sent by the "strava-hook" Edge Function when a new Strava activity lands).

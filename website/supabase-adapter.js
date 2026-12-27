@@ -11,8 +11,9 @@
 //   * XP, level, streak and weekly XP: the phone only says "I did X" via claim(); the server scores it
 //   * one group per zone, 20 people per group
 
-async function connectMainCharacter(sb) {
-  const { data: { user } } = await sb.auth.getUser();
+async function connectMainCharacter(sb, known) {
+  // auth.js already knows who's signed in, so there's no need to ask again (the database checks every request anyway)
+  const user = known || (await sb.auth.getUser()).data.user;
   if (!user) throw new Error('Sign in first');
   const uid = user.id;
   const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -40,9 +41,16 @@ async function connectMainCharacter(sb) {
   // 1. Saves: every tool's data, key by key, newest wins
   window.MainCharacterSync.connect({
     async pull() {
-      const { data, error } = await sb.from('saves').select('key,value,at').eq('user_id', uid);
+      // first just the list of what's there, then only the saves that differ from this phone's copy
+      const { data: list, error } = await sb.from('saves').select('key,at').eq('user_id', uid);
       if (error) throw error;
-      return data;
+      const meta = window.MainCharacterSync.meta || {};
+      const need = list.filter(r => { const m = meta[r.key]; return !m || m.dirty || Number(m.at) !== Number(r.at); }).map(r => r.key);
+      if (!need.length) return [];
+      const got = await Promise.all(Array.from({ length: Math.ceil(need.length / 40) }, (_, i) =>
+        sb.from('saves').select('key,value,at').eq('user_id', uid).in('key', need.slice(i * 40, i * 40 + 40))));
+      const bad = got.find(x => x.error); if (bad) throw bad.error;
+      return got.flatMap(x => x.data);
     },
     async push(rows) {
       const { error } = await sb.from('saves').upsert(
@@ -127,14 +135,15 @@ async function connectMainCharacter(sb) {
 
   // 2a. Photos. Public posts: public bucket. Friends posts ('private' in the hub): private bucket, signed links.
   //     Image ids stay one safe segment: "<uid>_<file>" or "f_<uid>_<file>".
-  const signed = {};                                  // id -> signed link, refreshed on every feed load
+  const signed = {}, signedAt = {};                   // id -> signed link (good for an hour) and when it was made
   const pathOf = id => id.startsWith('f_') ? id.slice(2).replace('_', '/') : id.replace('_', '/');
   const bucketOf = id => id.startsWith('f_') ? 'proof-friends' : 'proof';
   async function signAll(ids) {
-    const need = ids.filter(id => id && id.startsWith('f_'));
+    // a new link means downloading the photo again, so keep each one until it's nearly run out
+    const need = [...new Set(ids)].filter(id => id && id.startsWith('f_') && !(signed[id] && Date.now() - signedAt[id] < 45 * 60000));
     if (!need.length) return;
     const { data } = await sb.storage.from('proof-friends').createSignedUrls(need.map(pathOf), 3600);
-    (data || []).forEach((x, i) => { if (x && x.signedUrl) signed[need[i]] = x.signedUrl; });
+    (data || []).forEach((x, i) => { if (x && x.signedUrl) { signed[need[i]] = x.signedUrl; signedAt[need[i]] = Date.now(); } });
   }
 
   // 2b. Posts: the hub sends one document {tag, lv, posts:[...]}; here each post is its own row,
