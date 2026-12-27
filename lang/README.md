@@ -1,5 +1,5 @@
 # Languages
-Its own part of the app (`lang/index.html` → `lang.html` on the site), opened from Mind. It loads only when opened, and each language (`packs/*.json`) downloads only when picked.
+Its own part of the app (`lang/index.html` → `lang.html` on the site), opened from the Languages tab in the Dojo. It loads only when opened, and each language (`packs/*.json`) downloads only when picked.
 
 - `engine.js` rules and memory, `kit.js` places and people (all drawn in code), `grow.js` levels, skills and the landmark that gets built, `write.js` the writing, box and matching exercises, `app.js` screens. `website/build.py` joins them.
 - `src/<code>.txt`: the courses, written by hand in the small format below.
@@ -13,6 +13,7 @@ Its own part of the app (`lang/index.html` → `lang.html` on the site), opened 
     s: sound title | how it works | example ; example      x: word / word  (a pair to tell apart)
     == Stage name
     # Title | what you can do afterwards
+    #27 Title | …   (a place with its own number. All or none. Progress is saved under the number, so places can be added or moved. Never change or reuse a number, and only add words and phrases to the end of a list. The pack is then `<code>2.json`; `packs/fr.json` stays for phones still on the older app)
     g: question about the dialogue | right | wrong | wrong
     d: Name: line = English
     p: phrase / other way to say it = English | note

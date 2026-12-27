@@ -17,8 +17,9 @@ def parse(f):
             k, v = l[2:].split(':', 1); k = k.strip()
             P[k] = [x.split() for x in v.split(';')] if k == 'mix' else v.split() if k == 'stop' else [x.strip() for x in v.split(';')]; continue
         if l.startswith('== '): P['stages'].append([l[3:].strip(), len(P['units'])]); continue
-        if l.startswith('# '):
-            t = [x.strip() for x in l[2:].split('|')]; u = {'n': t[0], 'can': t[1], 'd': [], 'p': [], 'w': {}, 'f': [], 'h': []}; P['units'].append(u); turn = None; continue
+        m = re.match(r'#(\d*) ', l)
+        if m:
+            t = [x.strip() for x in l[m.end():].split('|')]; u = {**({'id': int(m[1])} if m[1] else {}), 'n': t[0], 'can': t[1], 'd': [], 'p': [], 'w': {}, 'f': [], 'h': []}; P['units'].append(u); turn = None; continue
         k, _, v = l.partition(' ') if l[0] in '<?>+' else l.partition(':'); v = v.strip()
         if k == 's': a = [x.strip() for x in v.split('|')]; P['sounds'].append({'n': a[0], 't': a[1], 'e': [x.strip() for x in a[2].split(';')], 'x': []})
         elif k == 'x': P['sounds'][-1]['x'].append([x.strip() for x in v.split(' / ')])
@@ -37,6 +38,8 @@ def parse(f):
         elif k == '+': turn['r'] = pair(v, w)
         elif k == 'm': u['m'] = v
         else: bad.append(f'{w}: what is this? {l[:60]}')
+    ids = [u['id'] for u in P['units'] if 'id' in u]
+    if ids and (len(ids) != len(P['units']) or len(set(ids)) != len(ids)): bad.append(f'{f.name}: every place needs its own number, or none do')
     groups = {}
     for i, u in enumerate(P['units'], 1):
         w = f"{f.stem} {i} {u['n']}"
@@ -56,6 +59,7 @@ def parse(f):
             for a in sum(q.get('a', []), []):
                 for g in re.findall(r'\{(\w+)\}', a): g in groups or bad.append(f'{w}: talk uses unknown {{{g}}}')
     return P
+ids_ = lambda P: 'id' in P['units'][0]
 def segs(P):
     """every bit of target text that can appear on its own, for readings"""
     o = set(); cut = lambda t: [o.add(x.strip()) for x in re.split(r'\{[^}]*\}', t) if x.strip()]
@@ -90,6 +94,6 @@ for f in sorted((L / 'src').glob('??.txt')):
             for w, r in readfix.C1.items(): P['rd'].setdefault(w, [[w, r]])
         if readfix.MISS: print('  characters with no reading:', ' '.join(sorted(readfix.MISS)))
     if P['code'] == 'fr': P = json.loads(re.sub(r' ([?!:»])', '\u00a0\\1', json.dumps(P, ensure_ascii=False)).replace('« ', '«\u00a0'))
-    out = json.dumps(P, ensure_ascii=False, separators=(',', ':')); (L / 'packs' / f'{f.stem}.json').write_text(out)
+    out = json.dumps(P, ensure_ascii=False, separators=(',', ':')); (L / 'packs' / f"{f.stem}{'2' if ids_(P) else ''}.json").write_text(out)   # numbered places: a new file name, so an older app on a phone never reads it
     U = P['units']; print(f"{P['name']}: {len(U)} situations, {sum(len(u['p']) for u in U)} phrases, {sum(len(i) for u in U for i in u['w'].values())} words, {sum(len(u['t']['q']) for u in U)} conversation turns, {len(out.encode())//1024} KB")
 if bad: print('\n'.join(bad[:60])); sys.exit(1)

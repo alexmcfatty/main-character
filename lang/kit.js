@@ -441,24 +441,30 @@ const PLACES=(()=>{const src={
 fr:`lea room night party s:44
 karim counter dawn sea lm:basilica
 roux street dusk rain stop awn:0 lx:352
+ines street dawn s:21
 hugo water dusk
+hugo water dawn s:4
 odile counter dusk back:rail lm:eiffel t:3
 petit street dawn s:9
 bastien platform dawn
 camille desk night
 maud counter night back:board t:0
+mehdi terrace night s:33 crowd:hugo+manon
 gilles market dawn
-mehdi counter dusk back:stacks t:1 lamps:195-90
 yves counter dawn back:cross lamps:0
-ines room night party s:51 L:1 t:3
 hugo park dawn sx:300 bare tree:round lake
 lea room dusk phone s:5 t:5
+karim kitchen dawn s:12 L:-1
 lea kitchen dawn s:4 L:-1
+ines kitchen night s:9 fridge
 karim gym dawn wear:tee/navy
+ines room night party s:51 L:1 t:3
+manon hills dawn s:5
 ines terrace dusk
+manon counter night back:bottles s:9 t:5 px:180
+mehdi counter dusk back:stacks t:1 lamps:195-90
 solene counter night phone back:bottles t:0
 thierry office dusk lost
-manon counter night back:bottles s:9 t:5 px:180
 leroy room dawn s:71 t:2 wx0:44
 manon carriage dusk
 karim kitchen night rain s:8 fridge
