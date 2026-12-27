@@ -927,7 +927,7 @@ function weekView(days){
   o.runs+=r;o.lifts+=l});
  o.km=Math.round(o.km*10)/10;return o;
 }
-return {itemView:itemView,sessionView:sessionView,weekView:weekView};
+return {itemView:itemView,sessionView:sessionView,weekView:weekView,kindOf:kindOf};
 })();
 var itemView=FMT.itemView,sessionView=FMT.sessionView,weekView=FMT.weekView;
 let PV=null,FPW=null;
@@ -1593,7 +1593,101 @@ function publishWeek(){try{const p=prog();if(!p||!S.active)return;let cur=null;t
 // today's own sessions and which are still to do, worked out on a copy so nothing moves: a two-session day is only done when both are
 function todayLeft(){const keep=S;try{QUIET=true;S=JSON.parse(JSON.stringify(S));delete S.active.go;const t=todayPlan(),a=S.active,p=prog(),sk=a.sk&&a.sk.d===t.T?a.sk.l:[],L=t.list.filter(i=>!sk.includes(i));
   return{n:L.length+S.logs.filter(l=>l.date===t.T&&l.replaced).length,left:L.filter(i=>!doneIn(p,a.week,i)).map(i=>sName(t.ds[i][0]))}}catch(e){return{n:0,left:[]}}finally{S=keep;QUIET=false}}
-function publishToday(){if(QUIET||!S||!S.active)return;publishWeek();const p=prog();if(!p)return;const a=S.active,T=logDay(),any=S.logs.some(l=>!l.sample&&l.date===T&&!l.xt),tl=a.complete?{n:0,left:[]}:todayLeft(),more=any&&tl.n>1?tl.left:[];
+// ---------- Garmin watch: turn planned runs into workouts the watch can run itself (garmin-watch/, supabase/functions/watch) ----------
+// A step is {n:name, t:'time'|'dist'|'open', v:seconds|metres, k:'warm'|'easy'|'work'|'rec'|'cool', p:[fast,slow] seconds per km, o:note}; a repeat is {x:times, s:[steps]}.
+const WK=(()=>{
+ const NUM='(\\d+(?:\\.\\d+)?)',UN='(km|min|mins|minutes|sec|s|m|h)(?![A-Za-z])';
+ const len=(v,u)=>u==='km'?{t:'dist',v:v*1000}:u==='m'?{t:'dist',v:+v}:{t:'time',v:Math.round(v*(u==='h'?3600:/^min/.test(u)?60:1))};
+ const mid=(a,b)=>b?(+a+ +b)/2:+a;
+ const open={t:'open',v:0};
+ // GPS can't measure a 20 m sprint: the runner ends those with the LAP button
+ const S=(n,l,k,x)=>l.t==='dist'&&l.v<100?{n:n+' '+Math.round(l.v)+' m',...open,m:l.v,k,...(x||{}),o:'Press LAP at the end'}:{n,...l,k,...(x||{})};
+ const paceOf=s=>{const m=String(s).match(/(\d{1,2}):(\d\d)(?:\s*(?:-|–|to)\s*(\d{1,2}):(\d\d))?\s*(?:min)?\s*(?:\/|per )\s*km/);if(!m)return null;const a=+m[1]*60+ +m[2],b=m[3]?+m[3]*60+ +m[4]:0;return b?[Math.min(a,b),Math.max(a,b)]:[a-5,a+5]};
+ // "2 min jog", "jog 90 s", "60 s rest", "400 m jog", "1 km float", "jog down", "walk back"
+ const recOf=s=>{let m;const W='(?:very )?(?:easy |slow |light )?(jog|walk|rest|float|easy|recovery)';
+  if((m=s.match(new RegExp(NUM+'(?:-'+NUM+')?\\s*'+UN+'\\s+'+W,'i'))))return S(/walk|rest/i.test(m[4])?m[4]:m[4].toLowerCase()==='easy'?'Easy':m[4],len(mid(m[1],m[2]),m[3]),'rec');
+  if((m=s.match(new RegExp('\\b(jog|walk|rest)\\s+'+NUM+'(?:-'+NUM+')?\\s*'+UN,'i'))))return S(m[1],len(mid(m[2],m[3]),m[4]),'rec');
+  if((m=s.match(/\b(jog|walk) (down|back)\b/i)))return S(m[1]+' '+m[2],open,'rec',{o:'Press LAP at the start'});return null};
+ const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+ const effN={T:'Threshold',M:'Marathon pace',I:'Interval pace',E:'Easy',R:'Fast'};
+ const split=s=>{const o=[];let d=0,c='';for(const ch of s){if(ch==='(')d++;if(ch===')')d--;if(ch===','&&d<1){o.push(c.trim());c=''}else c+=ch}o.push(c.trim());return o.filter(Boolean)};
+ // a session written as a sentence: "Drills 5 min, 2 km easy, 4 x 8 min T, 90 s jog, easy to finish". null unless every part is understood
+ function sentence(txt,total){
+  const out=[];let m,started=0,work=0;const P=split(txt);
+  for(let i=0;i<P.length;i++){const s=P[i].replace(/[.;]\s*$/,'');
+   if((m=s.match(new RegExp('^drills '+NUM+' ?min$','i')))){out.push(S('Drills',len(m[1],'min'),'warm'));continue}
+   if(/^easy to finish$/i.test(s)){out.push(S('Easy to finish',open,'cool',{o:total?'Until '+total+' in total':'Stop when you like'}));continue}
+   if((m=s.match(new RegExp('^'+NUM+' ?'+UN+' easy$','i')))){const last=i===P.length-1&&work;out.push(S(last?'Easy cool down':work?'Easy':'Easy warm up',len(m[1],m[2]),last?'cool':work?'easy':'warm'));started=1;continue}
+   if((m=s.match(new RegExp('^(\\d+) x '+NUM+' ?'+UN+' hard \\/ '+NUM+' ?'+UN+' easy$','i')))){out.push({x:+m[1],s:[S('Hard',len(m[2],m[3]),'work'),S('Easy',len(m[4],m[5]),'rec')]});work=1;continue}
+   if((m=s.match(new RegExp('^(\\d+) x '+NUM+' ?'+UN+' (T|M|I|R|uphill)$')))){const r=P[i+1]?recOf(P[i+1]+' '):null;if(r)i++;out.push({x:+m[1],s:[S(m[4]==='uphill'?'Uphill':effN[m[4]],len(m[2],m[3]),'work'),...(r?[{...r,n:cap(r.n)}]:[])]});work=1;continue}
+   if((m=s.match(new RegExp('^'+NUM+' ?'+UN+' (T|M|I)(?: on rolling ground)?$')))){out.push(S(effN[m[3]],len(m[1],m[2]),'work'));work=1;continue}
+   if((m=s.match(new RegExp('^'+NUM+' ?km time trial\\b[\\w ]*$','i')))){out.push(S('Time trial',len(m[1],'km'),'work'));work=1;continue}
+   if((m=s.match(new RegExp('^half time trial \\('+NUM+' km\\b[^)]*\\)$','i')))){out.push(S('Half time trial',len(m[1],'km'),'work'));work=1;continue}
+   return null}
+  return out.length>1&&work?out:null}
+ const sum=(L,t)=>L.reduce((a,x)=>a+(x.x?x.x*sum(x.s,t):x.t===t?x.v:0),0);
+ const NAME=n=>cap(String(n||'Run').replace(/\s*\(.*\)$/,''));
+ // one planned exercise {n,sets,reps,rest,note} -> steps, or null when it can't be read safely
+ function steps(e){
+  const note=String(e.note||'').replace(/–/g,'-').replace(/×/g,'x'),reps=String(e.reps||'').trim().replace(/–/g,'-').replace(/×/g,'x'),n=Math.max(1,parseInt(e.sets)||1),name=NAME(e.n);let m;
+  const body=note.split(' · ').pop(),p=paceOf(note),X=p?{p}:{},easy=/^(easy|long|recovery|warm|cool|medium)/i.test(name)||/\bzone [12]\b|\bE pace\b|\beasy\b/i.test(note)&&!/tempo|interval|threshold|hill|fartlek|strides|sprint|fast|trial|race/i.test(name);
+  if(n===1){for(const s of body.split(/\.\s+|:\s+/)){const q=sentence(s,reps);if(q)return q}}
+  const K=easy?'easy':'work',hint=body.length<=60?body:'';
+  // "4 x 400 m" or "8 x 1 min" written in the target itself
+  if((m=reps.match(new RegExp('^(\\d+) ?x ?'+NUM+'(?:-'+NUM+')? ?'+UN+'$','i')))){const r=recOf(note+' ');return[{x:n*+m[1],s:[S(name,len(mid(m[2],m[3]),m[4]),K,X),r?{...r,n:cap(r.n)}:e.rest>0?S('Rest',len(e.rest,'s'),'rec'):S('Recover',open,'rec',{o:'Press LAP to go again'})]}]}
+  // "3 min / 2 min": run, then walk
+  if((m=reps.match(new RegExp('^'+NUM+' ?'+UN+' ?\\/ ?'+NUM+' ?'+UN+'$','i'))))return[{x:n,s:[S('Run',len(m[1],m[2]),'work'),S('Walk',len(m[3],m[4]),'rec')]}];
+  let L=null;
+  if((m=reps.match(new RegExp('^'+NUM+'(?:-'+NUM+')? ?'+UN+'$','i'))))L=len(mid(m[1],m[2]),m[3]);
+  else if((m=reps.match(new RegExp('^'+NUM+' ?h ?'+NUM+' ?min$','i'))))L={t:'time',v:m[1]*3600+m[2]*60};
+  if(!L||!(L.v>0))return null;
+  if(n>1){const r=/^run ?[-\/] ?walk$/i.test(name)&&e.rest>0?S('Walk',len(e.rest,'s'),'rec'):recOf(note+' ');return[{x:n,s:[S(name.replace(/^run ?[-\/] ?walk$/i,'Run'),L,K,X),r?{...r,n:cap(r.n)}:e.rest>0?S('Rest',len(e.rest,'s'),'rec'):S('Recover',open,'rec',{o:'Press LAP to go again'})]}]}
+  // one long piece, with something in it: marathon-pace blocks, a steady finish, strides
+  const same=u=>(u==='km')===(L.t==='dist');
+  if((m=note.match(new RegExp('\\b(\\d+) x '+NUM+' km at M pace, '+NUM+' km easy between','i')))&&L.t==='dist'){const k=+m[1],w=m[2]*1000,r=m[3]*1000,left=L.v-k*w-(k-1)*r;if(left>0)return[S('Easy',{t:'dist',v:left},'easy'),...(k>1?[{x:k-1,s:[S('Marathon pace',{t:'dist',v:w},'work'),S('Easy',{t:'dist',v:r},'rec')]}]:[]),S('Marathon pace',{t:'dist',v:w},'work')]}
+  const cond=/\bif\b|odd weeks|even weeks|optional/i.test(note);
+  if(!cond&&(m=note.match(new RegExp('\\b(last|middle) '+NUM+' ?(km|min) (?:at )?(M pace|marathon pace|race pace|steady|threshold|tempo)','i')))&&same(m[3])){const w=len(m[2],m[3]).v,q=/^m|race/i.test(m[4])?'Marathon pace':cap(m[4].toLowerCase());
+   if(w<L.v){const e1=v=>S('Easy',{...L,v},'easy'),wk=S(/race/i.test(m[4])?'Race pace':q,{...L,v:w},'work');return /last/i.test(m[1])?[e1(L.v-w),wk]:[e1((L.v-w)/2),wk,e1((L.v-w)/2)]}}
+  if((m=note.match(/(\d+) x (\d+) ?s(?:ec)?\b[^,;.]*\bstrides/i))){const c=+m[1],w=+m[2],cut=L.t==='dist'?c*250:c*(w+60),left=L.v-cut;if(left>=L.v/2)return[S(name,{...L,v:left},'easy',X),{x:c,s:[S('Stride',len(w,'s'),'work',{o:'Fast but relaxed'}),S('Easy',len(60,'s'),'rec')]}]}
+  const k=/warm-?up/i.test(name+' '+note)?'warm':/cool-?down/i.test(name+' '+note)?'cool':K;
+  return[S(name,L,k,{...X,...(hint?{o:hint}:{})})]}
+ // a whole session: its runs in order. A warm-up or cool-down walk comes too. Anything else between two runs becomes one open step, ended with the LAP button
+ function session(E){const out=[];let gap=[],runs=0;for(const e of E){const run=FMT.kindOf([e.n,e.sets,e.reps,e.rest,e.note])==='run',walk=!run&&/\b(walk|jog)\b/i.test(e.n)&&/warm-?up|cool-?down/i.test(e.note);if(run||walk){const s=steps(e);if(!s)return null;if(runs&&gap.length)out.push(S(gap.length===1?NAME(gap[0]):gap.length+' exercises',open,'rec',{o:'Press LAP when done'}));gap=[];s.forEach(x=>x.x===1?out.push(...x.s):out.push(x));if(run)runs++}else gap.push(e.n)}
+  const cnt=out.reduce((a,x)=>a+(x.x?x.s.length+1:1),0);return runs&&cnt<=50?out:null}
+ const f1=v=>String(Math.round(v*10)/10),tm=s=>s<90&&s%60?s+' s':s<60?s+' s':s%60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s/60+' min';
+ const L1=s=>s.t==='dist'?s.v<1000?Math.round(s.v)+' m':f1(s.v/1000)+' km':s.t==='time'?tm(s.v):s.m?Math.round(s.m)+' m':'';
+ // the big line on the watch: the main set, or the whole distance
+ const head=L=>{const r=L.filter(x=>x.x).sort((a,b)=>b.x*b.s[0].v-a.x*a.s[0].v)[0],ws=L.filter(x=>!x.x&&x.k==='work'&&x.n!=='Run').sort((a,b)=>b.v-a.v),w=ws[0];if(r&&!/^Stride/.test(r.s[0].n)&&!(w&&w.t==='dist'&&r.s[0].t!=='dist'&&w.v>5000))return r.x+' x '+L1(r.s[0]);if(w)return L1(w)+(/^[A-Z]/.test(w.n)&&L.length>1?' '+w.n.toLowerCase():'');const d=sum(L,'dist'),t=sum(L,'time');return d>0?f1((d+(r?r.x*250:0))/1000)+' km':Math.max(1,Math.round(t/60))+' min'};
+ // ---- the FIT file ----
+ const CT=[0x0000,0xCC01,0xD801,0x1400,0xF001,0x3C00,0x2800,0xE401,0xA001,0x6C00,0x7800,0xB401,0x5000,0x9C01,0x8801,0x4400];
+ const crc=b=>{let c=0;for(const x of b)for(const n of [x&15,x>>4]){const t=CT[c&15];c=(c>>4)&0xFFF;c^=t^CT[n]}return c};
+ const u8=v=>[v&255],u16=v=>[v&255,v>>8&255],u32=v=>{v=v>>>0;return[v&255,v>>>8&255,v>>>16&255,v>>>24&255]};
+ const txt=(s,n)=>{const a=[...String(s||'').normalize('NFKD').replace(/[^\x20-\x7e]/g,'')].slice(0,n-1).map(c=>c.charCodeAt(0));while(a.length<n)a.push(0);return a};
+ const def=(l,g,F)=>[0x40|l,0,0,...u16(g),F.length,...F.flat()];
+ const INT={warm:2,easy:0,work:5,rec:4,cool:3};
+ function fit(name,L,date){
+  const rows=[];const one=s=>rows.push({n:s.n,dt:s.t==='time'?0:s.t==='dist'?1:5,dv:s.t==='time'?Math.round(s.v*1000):s.t==='dist'?Math.round(s.v*100):0xFFFFFFFF,tt:s.p?0:2,tv:0,lo:s.p?Math.round(1e6/s.p[1]):0xFFFFFFFF,hi:s.p?Math.round(1e6/s.p[0]):0xFFFFFFFF,i:INT[s.k],o:s.o});
+  L.forEach(x=>{if(!x.x)return one(x);const at=rows.length;x.s.forEach(one);if(x.x>1)rows.push({n:'',dt:6,dv:at,tt:0xFF,tv:x.x,lo:0xFFFFFFFF,hi:0xFFFFFFFF,i:0xFF,o:''})});
+  const recs=[...def(1,26,[[8,40,7],[5,4,0x8C],[6,2,0x84],[4,1,0]]),1,...txt(name,40),...u32(32),...u16(rows.length),1,
+   ...def(2,27,[[254,2,0x84],[0,32,7],[2,4,0x86],[4,4,0x86],[5,4,0x86],[6,4,0x86],[1,1,0],[3,1,0],[7,1,0],[8,64,7]])];
+  rows.forEach((r,i)=>recs.push(2,...u16(i),...txt(r.n,32),...u32(r.dv),...u32(r.tv),...u32(r.lo),...u32(r.hi),r.dt,r.tt,r.i,...txt(r.o,64)));
+  // same workout, same file: the id comes from what's in it, so nothing changes on the watch until the plan does
+  let h=2166136261;for(const b of recs){h^=b;h=Math.imul(h,16777619)}const at=Math.floor(Date.parse(date+'T00:00:00Z')/1000)-631065600;
+  const d=[...def(0,0,[[0,1,0],[1,2,0x84],[2,2,0x84],[3,4,0x8C],[4,4,0x86]]),0,5,...u16(255),...u16(1),...u32((h>>>0)||1),...u32(at),...recs];
+  const H=[14,0x10,...u16(2195),...u32(d.length),0x2E,0x46,0x49,0x54],o=[...H,...u16(crc(H)),...d];return Uint8Array.from([...o,...u16(crc(o))])}
+ const b64=u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
+ return{steps,session,head,fit,b64,L1}})();
+// the next week's runs for the watch, in mc.watch.v1 (this phone only; the hub sends it). Worked out on a copy, so nothing in the Forge moves
+function publishWatch(){let on=0;try{on=localStorage.getItem('mc.watch.on')==='1'}catch(e){}if(!on)return;const keep=S,q=QUIET,list=[];
+ try{QUIET=true;S=JSON.parse(JSON.stringify(S));const p=prog();if(p&&!S.active.complete){const t=todayPlan(),a=S.active,sk=a.sk&&a.sk.d===t.T?a.sk.l:[],end=addDay(t.T,7),mon=addDay(t.T,-t.wd);
+  const add=(d,w,i)=>{if(list.length>=7||d>end)return;const day=daysFor(p,w)[i],L=day&&WK.session(exsFor(p,w,i));if(!L)return;const n=sName(day[0]).slice(0,28),h=WK.head(L);
+   list.push({id:(d||'next')+'-'+w+'-'+i,d,n,h,f:WK.b64(WK.fit(n+' '+h,L,d||t.T))})};
+  const todo=t.list.filter(i=>!sk.includes(i)&&!doneIn(p,a.week,i));if(t.mode!=='done'||byDay(p)(a.week))todo.forEach(i=>add(t.T,a.week,i));
+  if(byDay(p)(a.week)){const wk=(w,from,after)=>daysFor(p,w).map((x,i)=>[WDI(x[0]),i]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).forEach(([k,i])=>{if(k>after&&!todo.includes(i)&&!doneIn(p,w,i))add(addDay(from,k),w,i)});
+   if(t.early)wk(a.week,addDay(mon,7),-1);else{wk(a.week,mon,t.wd);if(a.week<p.weeks){todo.length=0;wk(a.week+1,addDay(mon,7),-1)}}}
+  else if(!todo.length)add('',a.week,a.day)}}catch(e){}finally{S=keep;QUIET=q}
+ try{const j=JSON.stringify(list);if(localStorage.getItem('mc.watch.v1')!==j)localStorage.setItem('mc.watch.v1',j)}catch(e){}}
+function publishToday(){if(QUIET||!S||!S.active)return;publishWeek();publishWatch();const p=prog();if(!p)return;const a=S.active,T=logDay(),any=S.logs.some(l=>!l.sample&&l.date===T&&!l.xt),tl=a.complete?{n:0,left:[]}:todayLeft(),more=any&&tl.n>1?tl.left:[];
  const base={v:1,updated:Date.now(),date:T,pid:p.id,program:p.name,week:a.week,weeks:p.weeks,day:a.day,doneToday:any&&!more.length,two:tl.n>1?tl:null,catchUp:catchUp(),backdate:{yesterday:addDay(T,-1),creditLeft:Math.max(0,BACKCAP-S.logs.filter(l=>!l.sample&&l.back&&!l.late&&l.at&&logDay(Date.parse(l.at))>=addDay(T,-6)).length)},raceDate:a.raceDate||''};
  if(a.complete){const nx=nextOf(p);try{localStorage.setItem('tb.today',JSON.stringify({...base,state:'block-complete',next:nx?{id:nx.id,name:nx.name,block:nx.block}:null}))}catch(e){}return}
  const E=exsNow();let dry=null;const keep=S,keepOpen=OPEN;

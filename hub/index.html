@@ -3694,20 +3694,47 @@ function rmPlan(){
  let tz='Australia/Sydney';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}
  return{tz,prefs:rmPrefs(),days,food:{[t]:m},lab:on('lab',t),t:{d:t,q,streak:S.streak||0,left:Q.filter(x=>!x.extra&&!x.setup&&!x.ok).length,ph:photoDue(t).length,z,ck:(q=>q?{k:q.k,n:STK[q.k].n,m:q.m}:null)(stDue())}}}
 let RMT=0,RMLAST='',RMOPEN=0;
-function rmQueue(now){clearTimeout(RMT);RMT=setTimeout(rmPub,now?300:4000)}
+function rmQueue(now){wtQueue();clearTimeout(RMT);RMT=setTimeout(rmPub,now?300:4000)}
 async function rmPub(){try{if(!PUSHON||!window.MC_SB||DEMO)return;const p=rmPlan();if(!p)return;const j=JSON.stringify(p),vis=document.visibilityState==='visible',stale=vis&&Date.now()-RMOPEN>10*60000;
  if(j===RMLAST&&!stale)return;const row={...p,updated_at:new Date().toISOString()};if(vis){row.opened_at=row.updated_at;RMOPEN=Date.now()}
  const{error}=await window.MC_SB.from('push_plan').upsert(row,{onConflict:'user_id'});if(!error)RMLAST=j}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')rmPub();else rmQueue(1)});
 setInterval(()=>{if(document.visibilityState==='visible')rmQueue()},5*60000);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-push]');if(!b)return;if(b.dataset.push==='on')pushOn();else if(b.dataset.push==='test')pushTest();else pushOff()});
-function stSetHTML(){if(!SCFG())return '';return `<h3>Connections</h3><p class="small muted">Link your training apps so sessions log themselves.</p><div id="stset">${stravaOn()?stPanelHTML():'<div class="tg"><div><b style="color:var(--ink)">Strava</b><span>Coming soon. Garmin and most watches will connect through it.</span></div></div>'}</div><div id="gmset">${gmPanelHTML()}</div><div id="pushset">${pushHTML()}</div>`}
+function stSetHTML(){if(!SCFG())return '';return `<h3>Connections</h3><p class="small muted">Link your training apps so sessions log themselves.</p><div id="stset">${stravaOn()?stPanelHTML():'<div class="tg"><div><b style="color:var(--ink)">Strava</b><span>Coming soon. Garmin and most watches will connect through it.</span></div></div>'}</div><div id="gmset">${gmPanelHTML()}</div><div id="wtset">${wtPanelHTML()}</div><div id="pushset">${pushHTML()}</div>`}
 function renderStrava(){try{const on=stravaOn()&&!DEMO,c=$('stravacard');if(c){c.hidden=!on;if(on)c.innerHTML=stCardHTML()}const p=$('stset');if(p&&stravaOn())p.innerHTML=stPanelHTML()}catch(e){}}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-strava]');if(!b||DEMO)return;const k=b.dataset.strava;
  if(k==='connect'){if(STBUSY){e.preventDefault();return}try{const st=new URL(b.href).searchParams.get('state');sessionStorage.setItem(ST_STATE,st);localStorage.setItem(ST_STATE,JSON.stringify({st,at:Date.now()}))}catch(x){}return}
  if(k==='sync')stSync(true);
  if(k==='off'){if(!confirm('Disconnect Strava? New sessions stop syncing. Ones already synced stay in your history.'))return;STBUSY=1;renderStrava();
   try{await stCall('disconnect');const cur=getSt();cur.athlete=null;put(SK,cur);SYNC.scan();STERR='';toast('<b>Strava disconnected</b>','forge')}catch(x){STERR=x.message}STBUSY=0;renderStrava()}});
+// ---------- Garmin watch app: sends the next week's runs to the watch (garmin-watch/, supabase/functions/watch) ----------
+// Only the app's owner sees this until the watch app is in Garmin's store: nobody else has it to link. The Forge writes the
+// runs to mc.watch.v1 on this phone once mc.watch.on is '1'; wtPub sends them when they change.
+let WTBUSY=0,WTERR='',WTT=0,WTCHK=0;
+const wtGet=k=>{try{return localStorage.getItem('mc.watch.'+k)||''}catch(e){return ''}},wtPut=(k,v)=>{try{v?localStorage.setItem('mc.watch.'+k,v):localStorage.removeItem('mc.watch.'+k)}catch(e){}};
+const wtOn=()=>wtGet('on')==='1'&&!DEMO&&wtGet('u')===(GMUID||wtGet('u'));
+async function wtCall(action,extra){const c=SCFG(),se=await gmSession();if(!se)throw new Error('Sign in first');
+ let r;try{r=await fetch(c.SUPABASE_URL+'/functions/v1/watch',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+se.access_token,apikey:c.SUPABASE_KEY},body:JSON.stringify({action,...(extra||{})})})}catch(e){throw new Error("Can't reach the server. Check your connection.")}
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||(r.status===404?'The watch server isn\'t set up yet':'Server error'));return{...j,u:se.user.id}}
+function wtLinked(u){wtPut('on','1');wtPut('u',u);wtPut('sent','');const go=()=>{try{FR.forge.contentWindow.forgeToday()}catch(e){}wtPub()};if(FR.forge)go();else mount('forge',$('v-forge')).then(()=>setTimeout(go,300)).catch(()=>{})}
+const wtClear=()=>['on','u','sent','at','v1'].forEach(k=>wtPut(k,''));
+function wtQueue(){if(!wtOn())return;clearTimeout(WTT);WTT=setTimeout(wtPub,1500)}
+async function wtPub(){try{if(!wtOn()||!window.MC_SB)return;const v=wtGet('v1');if(!v||v===wtGet('sent'))return;const se=await gmSession();if(!se||se.user.id!==wtGet('u'))return;
+ const{error}=await window.MC_SB.from('watch_plan').upsert({user_id:se.user.id,runs:JSON.parse(v),updated_at:new Date().toISOString()},{onConflict:'user_id'});WTERR=error?'Couldn\'t send your runs. Trying again next time you open the app':'';if(!error){wtPut('sent',v);wtPut('at',String(Date.now()))}renderWatch()}catch(e){}}
+// a new phone doesn't know yet whether a watch is linked: ask once each time the app opens
+async function wtCheck(){if(WTCHK||DEMO||!gmIsOwner()||wtOn())return;WTCHK=1;try{const j=await wtCall('status');if(j.linked){wtLinked(j.u);renderWatch()}}catch(e){}}
+function wtPanelHTML(){if(!gmIsOwner()&&!wtOn())return '';const err=WTERR?`<p class="small err" style="margin:8px 0 0">${esc(WTERR)}</p>`:'';
+ if(wtOn()){let L=[];try{L=JSON.parse(wtGet('v1')||'[]')}catch(e){}const x=L[0],ok=wtGet('v1')&&wtGet('v1')===wtGet('sent');
+  return `<div class="tg"><div><b style="color:var(--ink)">Garmin watch app${gmPill('Linked','var(--lab)')}</b><span>${x?`Next on your watch: ${esc(x.n)}, ${esc(x.h)}${L.length>1?` · ${L.length} runs ready`:''}`:'No runs planned in the next week'}${ok?` · sent ${esc(stAgo(+wtGet('at')))}`:''}</span></div><button class="btn g s" data-watch="off"${WTBUSY?' disabled':''}>Unlink</button></div>${err}`}
+ return `<div class="tg"><div><b style="color:var(--ink)">Garmin watch app</b><span>Your planned runs on your wrist. Open Stay Delusional on your watch and type its code here.</span></div></div>
+ <form id="wtform" style="display:flex;gap:8px;margin:10px 0 0"><input id="wtcode" maxlength="7" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code" aria-label="Code on your watch" style="flex:1;min-width:0;max-width:170px;font-size:16px;letter-spacing:.14em;text-transform:uppercase"><button class="btn s"${WTBUSY?' disabled':''}>${WTBUSY?'Linking…':'Link watch'}</button></form>${err}`}
+function renderWatch(){const p=$('wtset');if(!p)return;const i=$('wtcode'),v=i&&i.value,f=i&&document.activeElement===i;p.innerHTML=wtPanelHTML();const n=$('wtcode');if(n&&v)n.value=v;if(n&&f)n.focus()}
+document.addEventListener('submit',async e=>{if(!e.target||e.target.id!=='wtform')return;e.preventDefault();if(WTBUSY||DEMO)return;const code=$('wtcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(code.length!==6){WTERR='The code is 6 letters and numbers';renderWatch();return}
+ WTBUSY=1;WTERR='';renderWatch();try{const j=await wtCall('link',{code});wtLinked(j.u);toast('<b>Watch linked</b>your runs are on their way','forge')}catch(x){WTERR=x.message}WTBUSY=0;renderWatch()});
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-watch]');if(!b||DEMO||WTBUSY)return;if(!confirm('Unlink your watch? It stops getting your runs until you link it again.'))return;
+ WTBUSY=1;WTERR='';renderWatch();try{await wtCall('unlink');wtClear();toast('<b>Watch unlinked</b>','forge')}catch(x){WTERR=x.message}WTBUSY=0;renderWatch()});
 // ---------- Garmin: the owner's personal Garmin Connect, through the "garmin" Edge Function ----------
 // Garmin's Personal API key is for one person's own data, so only the app's owner is live. The key never reaches the
 // browser (it's a Supabase secret), and the owner's id isn't in any public file: the function answers 403 not_owner to
@@ -3795,7 +3822,7 @@ function gmCardHTML(){const g=getGm(),D=g.days,days=[...Array(7)].map((_,i)=>add
  ${tile('Steps',stp?(+stp.v).toLocaleString():'–',A('steps'),'steps')}</div>`:`<p class="small muted">No wellness data yet. Tap Sync now in Settings → Connections.</p>`}
  ${offer?`<div class="tg"><div><b style="color:var(--ink)">Garmin weigh-in: ${esc(offer.kg)} kg</b><span>${pd(offer.d).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})} · add it to your weight log?</span></div><button class="btn g s" data-garmin="kg" data-d="${esc(offer.d)}">Log it</button></div>`:''}
  <p class="small muted" style="margin:8px 0 0">Last synced ${esc(stAgo(g.last))}${g.acts.length?' · Garmin workouts count as training, with your watch data as the proof':''}</p>`}
-function renderGarmin(){try{const own=gmIsOwner(),c=$('gmcard');if(c){c.hidden=!own;if(own)c.innerHTML=gmCardHTML()}const p=$('gmset');if(p)p.innerHTML=gmPanelHTML()}catch(e){}}
+function renderGarmin(){try{const own=gmIsOwner(),c=$('gmcard');if(c){c.hidden=!own;if(own)c.innerHTML=gmCardHTML()}const p=$('gmset');if(p)p.innerHTML=gmPanelHTML();renderWatch();wtCheck()}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-garmin]');if(!b||DEMO)return;const k=b.dataset.garmin;
  if(k==='sync')gmSync(true);
  if(k==='strava'){const s=$('stset');if(s){s.scrollIntoView({behavior:'smooth',block:'center'});const a=s.querySelector('[data-strava="connect"]');if(a)setTimeout(()=>{try{a.focus()}catch(x){}},400)}}

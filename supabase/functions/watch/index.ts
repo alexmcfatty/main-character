@@ -1,0 +1,121 @@
+// Stay Delusional: Garmin watch app (Supabase Edge Function "watch").
+// Paste this whole file into Supabase → Edge Functions → new function "watch", turn "Verify JWT" OFF, then Deploy.
+// Needs supabase/watch.sql first. No secrets to add. Guide: docs/watch-setup.md
+//
+// The watch calls it with GET. It has no sign-in, so it holds its own secret and sends it as the x-watch-token header:
+//   ?a=pair              a new watch: {s:'pair', t:<secret>, c:<code>}. The code lasts 10 minutes
+//   ?a=list&d=YYYY-MM-DD {s:'wait'} until the code is typed into the app, then {s:'ok', l:[{i,w:'TODAY',h:'5 km',n:'Easy run'}]};
+//                        {s:'new'} when the watch isn't known any more and should ask for a new code
+//   ?a=fit&i=<id>        that run as a workout file
+// The app calls it with POST and the signed-in person's Supabase token:
+//   {action:'link', code} | {action:'status'} | {action:'unlink'}
+
+import { createClient } from 'npm:@supabase/supabase-js@2';
+
+const admin = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '', { auth: { persistSession: false, autoRefreshToken: false } });
+
+const CODE_MIN = 10, MAX_WAITING = 200, MAX_WATCHES = 5;
+const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O, 1/I/L
+const ORIGINS = ['https://staydelusional.app', 'https://www.staydelusional.app', 'https://alexmcfatty.github.io'];
+const LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
+const cors = (req) => {
+  const o = req.headers.get('Origin') ?? '';
+  return {
+    'Access-Control-Allow-Origin': ORIGINS.includes(o) || LOCAL.test(o) ? o : ORIGINS[0],
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-watch-token',
+    'Vary': 'Origin',
+  };
+};
+const json = (req, body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors(req), 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+const must = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
+
+const hash = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+// even odds for every character: bytes past the last whole multiple of the alphabet are thrown away
+function pick(n) {
+  let s = '';
+  while (s.length < n) for (const b of crypto.getRandomValues(new Uint8Array(n * 2))) if (b < 256 - 256 % ABC.length && s.length < n) s += ABC[b % ABC.length];
+  return s;
+}
+const iso = (ms) => new Date(ms).toISOString();
+
+const isDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s ?? '') && !isNaN(Date.parse(s + 'T00:00:00Z'));
+const WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], MO = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+function when(d, today) {
+  if (!d) return 'NEXT RUN';
+  const n = Math.round((Date.parse(d) - Date.parse(today)) / 864e5), x = new Date(d + 'T00:00:00Z');
+  return n === 0 ? 'TODAY' : n === 1 ? 'TOMORROW' : `${WD[x.getUTCDay()]} ${x.getUTCDate()} ${MO[x.getUTCMonth()]}`;
+}
+
+async function pair(req) {
+  const now = Date.now();
+  must(await admin.from('watch_links').delete().is('user_id', null).lt('code_until', iso(now)));
+  const { count, error } = await admin.from('watch_links').select('token_hash', { count: 'exact', head: true }).is('user_id', null);
+  if (error) throw new Error(error.message);
+  if ((count ?? 0) >= MAX_WAITING) return json(req, { s: 'busy' });
+  const t = pick(40), c = pick(6);
+  must(await admin.from('watch_links').insert({ token_hash: await hash(t), code: c, code_until: iso(now + CODE_MIN * 6e4) }));
+  return json(req, { s: 'pair', t, c });
+}
+
+async function watch(req, url) {
+  const a = url.searchParams.get('a');
+  if (a === 'pair') return pair(req);
+  const t = req.headers.get('x-watch-token') ?? '';
+  const row = /^[A-Z0-9]{40}$/.test(t) ? must(await admin.from('watch_links').select('token_hash,user_id,code_until').eq('token_hash', await hash(t)).maybeSingle()) : null;
+  if (!row || (!row.user_id && Date.parse(row.code_until) < Date.now())) return json(req, { s: 'new' });
+  if (!row.user_id) return json(req, { s: 'wait' });
+  const plan = must(await admin.from('watch_plan').select('runs').eq('user_id', row.user_id).maybeSingle());
+  const runs = Array.isArray(plan?.runs) ? plan.runs : [];
+  if (a === 'list') {
+    must(await admin.from('watch_links').update({ seen_at: iso(Date.now()) }).eq('token_hash', row.token_hash));
+    const d = url.searchParams.get('d'), today = isDay(d) ? d : iso(Date.now()).slice(0, 10);
+    return json(req, { s: 'ok', l: runs.filter((r) => r && (!r.d || r.d >= today)).slice(0, 7).map((r) => ({ i: String(r.id), w: when(r.d, today), h: String(r.h), n: String(r.n) })) });
+  }
+  if (a === 'fit') {
+    const r = runs.find((x) => x && String(x.id) === url.searchParams.get('i'));
+    if (!r) return json(req, { error: 'That run has moved' }, 404);
+    return new Response(Uint8Array.from(atob(r.f), (c) => c.charCodeAt(0)), { headers: { ...cors(req), 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store' } });
+  }
+  return json(req, { error: 'Unknown request' }, 400);
+}
+
+async function app(req) {
+  const jwt = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
+  const { data, error } = jwt ? await admin.auth.getUser(jwt) : { data: null, error: true };
+  const uid = !error && data?.user?.id;
+  if (!uid) return json(req, { error: 'Sign in first' }, 401);
+  const b = await req.json().catch(() => ({}));
+  const mine = async () => must(await admin.from('watch_links').select('token_hash,seen_at').eq('user_id', uid));
+  if (b.action === 'status') {
+    const L = await mine();
+    return json(req, { linked: L.length > 0, seen: L.map((x) => x.seen_at).filter(Boolean).sort().pop() ?? null });
+  }
+  if (b.action === 'unlink') {
+    must(await admin.from('watch_links').delete().eq('user_id', uid));
+    must(await admin.from('watch_plan').delete().eq('user_id', uid));
+    return json(req, { linked: false });
+  }
+  if (b.action === 'link') {
+    const code = String(b.code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (code.length !== 6) return json(req, { error: 'The code is 6 letters and numbers' }, 400);
+    if ((await mine()).length >= MAX_WATCHES) return json(req, { error: 'Too many watches linked. Unlink first' }, 400);
+    const got = must(await admin.from('watch_links').update({ user_id: uid, code: null, code_until: null }).eq('code', code).is('user_id', null).gt('code_until', iso(Date.now())).select('token_hash'));
+    if (!got.length) return json(req, { error: 'That code is wrong or has expired. Check your watch for the current one' }, 404);
+    return json(req, { linked: true });
+  }
+  return json(req, { error: 'Unknown action' }, 400);
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
+  try {
+    if (req.method === 'GET') return await watch(req, new URL(req.url));
+    if (req.method === 'POST') return await app(req);
+    return json(req, { error: 'Not allowed' }, 405);
+  } catch (e) {
+    console.error('watch:', e instanceof Error ? e.message : e); // the details stay in the log
+    return json(req, { error: 'Something went wrong. Try again shortly' }, 500);
+  }
+});
