@@ -10,7 +10,7 @@ const btn=(k,t,c='')=>`<button class="btn ${c}" type="button" data-k="${k}">${t}
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}try{parent.SDN&&parent.SDN.haptic&&parent.SDN.haptic(Array.isArray(p)?'warning':'light')}catch(e){}},NO=[15,40,15];
 const top_=window.parent!==window;
 // ---------- small real sounds, made on the spot, only after a touch ----------
-let AC;const snd=k=>{try{if(TEST||!navigator.userActivation||!navigator.userActivation.hasBeenActive)return;AC=AC||new(window.AudioContext||webkitAudioContext)();const t=AC.currentTime,n=(f,d,v,ty='sine',at=0)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+at+d);o.connect(g).connect(AC.destination);o.start(t+at);o.stop(t+at+d)};
+let AC;const snd=k=>{try{if(TEST||!navigator.userActivation||!navigator.userActivation.hasBeenActive)return;AC=AC||new(window.AudioContext||webkitAudioContext)();if(AC.state!=='running')AC.resume();const t=AC.currentTime,n=(f,d,v,ty='sine',at=0)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+at+d);o.connect(g).connect(AC.destination);o.start(t+at);o.stop(t+at+d)};
  if(k==='tick')n(1900,.025,.02,'square');if(k==='tile')n(620,.07,.05,'triangle');if(k==='clink'){n(2350,.5,.05);n(3710,.35,.03);n(5200,.2,.015)}if(k==='light'){n(392,.9,.05);n(587,1.1,.04,'sine',.09);n(784,1.4,.035,'sine',.18)}}catch(e){}};
 // ---------- saves ----------
 let G=get('lg.v1',null)||{v:1,cur:'',set:{}},ST=null,C=null,P=null,VIEW='path',PICK=0,OPENS=null,RUN=0,KEYFN=null,SS=null,NOW=null,JUST=0;if(!G.set)G.set={};
@@ -60,10 +60,17 @@ function pulse(n){const l=$('lit');if(l)l.style.opacity=n?Math.min(1,.4+n*.08):0
 // ---------- listening to them speak ----------
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;let REC=null;
 const canHear=()=>!!SRC&&!G.set.nosr&&!(window.SDN||top_&&(()=>{try{return parent.SDN}catch(e){return 0}})());
-function listen(onText,onEnd){try{REC&&REC.abort()}catch(e){}hush();const r=REC=new SRC();let got='',ended=0;r.lang=P.locale;r.interimResults=true;r.maxAlternatives=1;r.continuous=false;
- const fin=(err)=>{if(ended)return;ended=1;clearTimeout(tm);REC=null;try{r.abort()}catch(e){}onEnd(got,err)};let tm=setTimeout(()=>fin('quiet'),9000);
- r.onresult=e=>{got=[...e.results].map(x=>x[0].transcript).join(' ');onText(got);clearTimeout(tm);tm=setTimeout(()=>fin(),e.results[e.results.length-1].isFinal?250:2200)};
- r.onerror=e=>fin(e.error||'error');r.onend=()=>fin(got?'':'quiet');try{r.start()}catch(e){fin('error')}return()=>fin()}
+// Phones differ: the mic can take a moment, never open, or hand the words over late. Every way it can go ends in onEnd, once.
+// Calling what this returns means "I've finished talking": the words still on their way are waited for, not thrown out.
+function listen(onText,onEnd,onOpen){try{REC&&REC.abort()}catch(e){}hush();try{AC&&AC.state==='running'&&AC.suspend()}catch(e){}const r=REC=new SRC();let got='',ended=0,open=0,shut=0,tm=0;r.lang=P.locale;r.interimResults=true;r.maxAlternatives=1;r.continuous=false;
+ const fin=err=>{if(ended)return;ended=1;clearTimeout(tm);if(REC===r)REC=null;try{r.abort()}catch(e){}onEnd(got,err)},arm=(ms,err)=>{clearTimeout(tm);tm=setTimeout(()=>fin(err),ms)};
+ // the very first time, the phone is asking permission, so give that longer
+ arm(G.heard?5000:25000,'nostart');
+ const opened=()=>{if(open||ended)return;open=1;if(!shut){arm(8000,'quiet');onOpen&&onOpen()}};r.onstart=r.onaudiostart=r.onspeechstart=opened;
+ r.onresult=e=>{if(ended)return;opened();got=[...e.results].map(x=>x[0].transcript).join(' ');if(got&&!G.heard){G.heard=1;saveG()}onText(got);arm(e.results[e.results.length-1].isFinal?250:shut?1200:2200)};
+ r.onerror=e=>fin(got?'':e.error||'error');r.onend=()=>fin(got?'':'quiet');try{r.start()}catch(e){fin('error')}
+ return()=>{if(ended||shut)return;if(!open)return fin('stopped');shut=1;arm(got?1200:2500,got?'':'quiet');try{r.stop()}catch(e){fin()}}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)try{REC&&REC.abort()}catch(e){}});
 let MR=null;async function record(){const s=await navigator.mediaDevices.getUserMedia({audio:true}),ch=[],m=MR=new MediaRecorder(s);return new Promise((res,rej)=>{m.ondataavailable=e=>ch.push(e.data);m.onerror=rej;m.onstop=()=>{s.getTracks().forEach(t=>t.stop());MR=null;res(URL.createObjectURL(new Blob(ch,{type:m.mimeType})))};m.start();setTimeout(()=>m.state==='recording'&&m.stop(),12000)})}
 // ---------- text on screen: every word its own piece, so it can light up ----------
 const lat=()=>C.cjk&&G.set.lat!==0,real=a=>/[^\s.,!?。、！？…]/.test(a);
@@ -216,14 +223,19 @@ const tag=(x,t)=>`<p class="soft sm">${x.again?'Once more':t}</p>`;
 const nextB=(t='Next')=>btn('n',t+' '+ic('go'));
 const inP=()=>`Say it in ${esc(P.name)}`;
 // how to answer: speak if this phone can check it, type if not. The same controls for a phrase and for a conversation
-let TYPE=0;
+let TYPE=0,DEAF=0;
 function dock(o){const el=$('dock'),h=()=>canHear()&&!TYPE;let stop=null,busy=0;const say=t=>{const s=$('say');if(s){s.hidden=!t;s.innerHTML=t||''}};
  const draw=(v='')=>{el.innerHTML=h()?`<div class="dock"><button class="sd" type="button" data-k="type">${ic('key')}Type</button><button class="mic" type="button" data-k="mic" aria-label="Speak">${ic('mic')}</button><button class="sd" type="button" data-k="${o.hk||'h'}">${ic('help')}<span id="ht">${o.help}</span></button></div>`:
   `<div class="typ"><textarea id="in" rows="1" lang="${P.locale}" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Type it in ${esc(P.name)}" aria-label="Your answer in ${esc(P.name)}"></textarea><button class="btn" type="button" data-k="c" aria-label="Check">${ic('go')}</button></div><div class="tw"><button class="lnk" type="button" data-k="${canHear()?'spk':'mic'}" id="mk">${ic('mic')}<span>${canHear()?'Speak instead':'Hear yourself'}</span></button><button class="lnk" type="button" data-k="${o.hk||'h'}"><span id="ht">${o.help}</span></button></div>`;
   const t=$('in');if(!t)return;t.value=v;let comp=0;const fit=()=>{t.style.height='auto';t.style.height=Math.min(140,t.scrollHeight+3)+'px'};if(v)fit();t.addEventListener('input',()=>{o.start&&o.start();fit()});t.addEventListener('compositionstart',()=>comp=1);t.addEventListener('compositionend',()=>setTimeout(()=>comp=0,30));t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!comp&&!e.isComposing){e.preventDefault();o.submit(t.value)}});if(matchMedia('(pointer:fine)').matches||o.typed)t.focus({preventScroll:true})};
- const key=(k,b)=>{if(k==='type'){TYPE=1;o.typed=1;draw();return 1}if(k==='spk'){TYPE=0;draw();return 1}if(k==='c'){o.submit($('in').value);return 1}if(k==='mic'){mic(b);return 1}return 0};
+ const key=(k,b)=>{if(k==='type'){TYPE=1;o.typed=1;draw();return 1}if(k==='spk'){TYPE=0;DEAF=0;draw();return 1}if(k==='c'){o.submit($('in').value);return 1}if(k==='mic'){mic(b);return 1}return 0};
  const mic=async b=>{if(stop){stop();return}
-  if(canHear()){o.start&&o.start();b.classList.add('on');say('Listening');mood('listen');stop=listen(x=>{say(esc(x));pulse(3+x.length%6)},(got,err)=>{stop=null;pulse(0);if(!b.isConnected)return;b.classList.remove('on');if(got)return o.submit(got,1);if(/not-allowed|service|audio-capture|language|error/.test(err||'')){G.set.nosr=1;saveG();draw();say('This phone won\'t let the app listen, so type it. The microphone on your keyboard works too.')}else say('Didn\'t catch that. Tap and try again, a bit louder.')});return}
+  if(canHear()){o.start&&o.start();b.classList.add('on');say('One sec…');mood('listen');stop=listen(x=>{say(esc(x));pulse(3+x.length%6)},(got,err)=>{stop=null;pulse(0);if(!b.isConnected)return;b.classList.remove('on');if(got){DEAF=0;return o.submit(got,1)}
+    if(/not-allowed|service|audio-capture|language|error/.test(err||'')){G.set.nosr=1;saveG();draw();return say('This phone won\'t let the app listen, so type it. The microphone on your keyboard works too.')}
+    if(err==='stopped'||err==='aborted')return say('Stopped. Tap the mic when you\'re ready.');
+    // twice in a row is the phone, not them: never leave them stuck on it
+    if(++DEAF>1){TYPE=1;draw();return say('Your phone isn\'t passing the words on, so type this one. The microphone on your keyboard works too.')}
+    say(err==='nostart'?'The mic didn\'t start. Tap it to try again, or type it.':err==='network'?'Your phone needs internet to check speech. Try again, or type it.':'I didn\'t get any words. Wait for "Go ahead", then say it.')},()=>say('Go ahead. Tap when you\'re done.'));return}
   if(MR){MR.stop();return}if(busy)return;busy=1;
   try{const p=record();b.classList.add('on');say('Recording. Tap again to stop.');const url=await p;b.classList.remove('on');say(`<button type="button" class="pill" id="pbk">${ic('play')}Play yours</button>`);const a=new Audio(url);$('pbk')&&$('pbk').addEventListener('click',()=>{hush();a.currentTime=0;a.play()});a.play().catch(()=>{})}catch(e){b.classList.remove('on');say('No microphone here. Say it out loud anyway, then type it.')}busy=0};
  draw();return{key,say,redraw:draw}}
