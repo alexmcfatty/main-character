@@ -9,15 +9,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#060607;--s1:#0e0f11;--s2:#16181b;--s3:#22252a;--line:#272a2f;--ink:#f5f2eb;--soft:#9b9fa7;--dim:#676c75;--brass:#d6b56d;--blood:#b23a3f;
---hq:#d6b56d;--forge:#e0565b;--lab:#3fb584;--dojo:#6f96ee;--vault:#d9b661;--sanctum:#b184dc;--wire:#f5f2eb;
+--hq:#d6b56d;--forge:#e0565b;--lab:#3fb584;--dojo:#6f96ee;--vault:#d9b661;--sanctum:#b184dc;--engine:#45c1cf;--wire:#f5f2eb;
 --jf:#8f1f2a;--jl:#0f6648;--jd:#2546a3;--jv:#7c5c17;--js:#5f3494;--metal:linear-gradient(180deg,#f6e7bd,#dcbf7c 38%,#b48d45 78%,#cfae69);--z:var(--hq);
 --top:#09090a;--risk:#e6a49c;--hpbg:#241416;--panel:#0d0e10;--toast:#131518;--track:#20242b;--lock:#3a3f48;--veil:rgba(6,7,8,.94);--sp-run:#c9434a;--sp-ride:#3fb584;--sp-swim:#4f86f0;--sp-gym:#d98324;--sp-other:#7b808a;--slp1:#3a62c9;--slp2:#6f96ee;--slp3:#b8578f;--slp4:#676c75}
 /* light mode: warm paper, ink-dark text, deeper zone colours so they still read on white */
 :root[data-theme=light]{color-scheme:light;--bg:#f3f1ec;--s1:#faf9f6;--s2:#fff;--s3:#e6e2da;--line:#d8d3c9;--ink:#16171a;--soft:#5a5e66;--dim:#878b93;--brass:#9c7726;--blood:#a3423a;
---jf:#a32a35;--jl:#187a58;--jd:#3157bd;--jv:#8a6719;--js:#7443ad;--metal:linear-gradient(180deg,#c79f4e,#9c7726 60%,#80601c);--hq:#9c7726;--forge:#b4472f;--lab:#3f7f57;--dojo:#4c5cab;--vault:#9a7419;--sanctum:#8c4f7c;--wire:#16171a;
+--jf:#a32a35;--jl:#187a58;--jd:#3157bd;--jv:#8a6719;--js:#7443ad;--metal:linear-gradient(180deg,#c79f4e,#9c7726 60%,#80601c);--hq:#9c7726;--forge:#b4472f;--lab:#3f7f57;--dojo:#4c5cab;--vault:#9a7419;--sanctum:#8c4f7c;--engine:#1b7482;--wire:#16171a;
 --top:#fbfaf7;--risk:#a3423a;--hpbg:#f1dcd8;--panel:#faf9f6;--toast:#fff;--track:#e3dfd7;--lock:#c4bfb5;--veil:rgba(243,241,236,.96);--sp-run:#a8283a;--sp-ride:#46ad7e;--sp-swim:#2f62c9;--sp-gym:#cc7414;--sp-other:#878b93;--slp1:#2f52b5;--slp2:#7a9ae6;--slp3:#8c4f9c;--slp4:#a7a9ae}
 :root[data-theme=light] .btn:not(.g),:root[data-theme=light] .dot{color:#fff}
-[data-zone=forge]{--z:var(--forge)}[data-zone=lab]{--z:var(--lab)}[data-zone=dojo]{--z:var(--dojo)}[data-zone=vault]{--z:var(--vault)}[data-zone=sanctum]{--z:var(--sanctum)}
+[data-zone=forge]{--z:var(--forge)}[data-zone=lab]{--z:var(--lab)}[data-zone=dojo]{--z:var(--dojo)}[data-zone=vault]{--z:var(--vault)}[data-zone=sanctum]{--z:var(--sanctum)}[data-zone=engine]{--z:var(--engine)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
@@ -55,6 +55,8 @@ textarea{min-height:110px;resize:vertical;font-size:14px;line-height:1.45}
 .arcwk{display:flex;gap:3px;margin-top:6px}.arcwk i{flex:1;height:8px;border-radius:2px;background:var(--s3)}.arcwk i.h{background:var(--brass)}.arcwk i.m{background:var(--s3);outline:1px dashed var(--soft);outline-offset:-1px}.arcwk i.n{outline:1px solid var(--ink);outline-offset:1px}
 #sharep img.story{display:block;width:min(100%,300px);margin:12px auto;border-radius:10px;border:1px solid var(--line)}
 /* body and health dashboard */
+.hxln .zl{display:flex;justify-content:space-between;gap:10px;font:600 13px "Archivo",sans-serif;color:var(--engine)}.hxln .zl span:last-child{color:var(--soft);font-weight:500;text-align:right}
+.engt{display:flex;flex-direction:column;gap:8px}#engt,#engsl{margin:0 0 14px}.engt .xt{width:100%;text-align:left}.engt div.xt{cursor:default}.engt .xt.kd span{color:var(--soft)}.engt .xt.kd i{background:var(--c);border-color:var(--c);color:#0b0c0f}
 .hxln{display:flex;flex-direction:column;gap:12px;width:100%;min-height:44px;margin:0 0 12px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--s1);text-align:left;font-size:14px}.hxln .hd{display:flex;align-items:center;gap:10px}.hxln .hd i{flex:none;width:11px;height:11px;border-radius:50%}.hxln .hd b{flex:none;font:600 17px/1.2 "Archivo",sans-serif}.hxln .hd span{flex:1;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hxln .hd svg{flex:none;color:var(--soft)}
 .hxln .nm{display:flex;justify-content:space-between;gap:10px}.hxln .nm>span{display:flex;flex-direction:column;gap:3px}.hxln .nm b{font:600 19px/1 "Archivo",sans-serif}.hxln .nm small{font-size:12px;color:var(--soft)}
 .hxln .gl{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px}.hxln .pp{display:flex;gap:4px;flex:none}.hxln .pp i{width:14px;height:5px;border-radius:3px;background:var(--track)}.hxln .pp i.ok{background:var(--lab)}
@@ -76,7 +78,7 @@ textarea{min-height:110px;resize:vertical;font-size:14px;line-height:1.45}
 .hxf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 22px}
 .hxf>div{padding:11px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px}.hxf b{font-weight:600}.hxf .s{grid-column:1/-1;font-size:13px;color:var(--soft)}
 .hxd summary::-webkit-details-marker{display:none}.hxd summary::after{content:"Show";margin-left:auto;color:var(--brass);font-size:14px}.hxd[open] summary::after{content:"Hide"}.hxd summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.hxd table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.hxd td,.hxd th{padding:8px 10px 8px 0;text-align:right;border-top:1px solid var(--line);white-space:nowrap}.hxd td:first-child,.hxd th:first-child{text-align:left}.hxd th{color:var(--soft);font-weight:500}
-#v-me>.wrap{padding:14px max(14px,3vw) 40px}.streakrow:first-of-type{margin-top:0}
+#v-engine>.wrap,#v-me>.wrap{padding:14px max(14px,3vw) 40px}.streakrow:first-of-type{margin-top:0}
 .day{max-width:760px;padding:14px max(14px,3vw) 40px}
 .day .next{padding:10px 12px;border-radius:12px;flex-wrap:nowrap;margin:0 0 8px!important}.day .next b{font-size:15px;font-weight:600;font-family:Inter,sans-serif;line-height:1.3}.day .next .small{font-size:12.5px}.day .next .btn{min-height:40px;padding:8px 12px;font-size:13px}
 .dayhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.dayhd h2{font-size:clamp(21px,6.6vw,25px);white-space:nowrap}.dayhd #qcount{flex:none;white-space:nowrap}
@@ -936,7 +938,7 @@ footer{line-height:1.55}
 <div class="g2"><div class="card"><div class="sh"><h2>This week against last</h2><span class="small muted" id="wkcmp"></span></div><div class="week" id="week"></div></div><div class="card" id="acct"></div></div>
 <div class="g2"><div class="card" id="arccard"></div><div class="card" id="recapcard"></div></div>
 <div id="labs" class="g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"></div></div>
-<div data-yp="body" hidden><div class="card" id="stravacard" hidden></div><div id="gmcard" hidden></div><div class="card wgc" id="wgcard" hidden></div><div class="g2"><div class="card" id="logcard"></div><div class="card" id="body"></div></div></div>
+<div data-yp="body" hidden><div class="card" id="stravacard" hidden></div><div id="engout"><div id="engbox"><div class="card engt" id="engt" hidden></div><div id="gmcard" hidden></div><div class="card wgc" id="wgcard" hidden></div><div class="card" id="engsl" hidden></div></div></div><div id="englink"></div><div id="hxbody"></div><div class="g2"><div class="card" id="logcard"></div><div class="card" id="body"></div></div></div>
 <div data-yp="cal" hidden><div class="card" id="hcal"></div></div>
 <div data-yp="start" hidden><div class="card" id="startv"></div></div>
 <div data-yp="wins" hidden><div class="g2"><div class="card"><div class="sh"><h2>Commendations</h2><span class="small muted" id="achn"></span></div><div id="monthbox"></div><div class="ach" id="ach"></div></div><div class="card"><div class="sh"><h2>Attributes</h2><span class="small muted">Each zone builds its own</span></div><div class="attrs" id="attrs"></div></div></div><div class="g2"><div class="card"><div class="sh"><h2>Recent XP</h2></div><div class="feed" id="feed"></div></div></div>
@@ -948,6 +950,7 @@ footer{line-height:1.55}
 <section class="view" id="v-dojo" hidden></section>
 <section class="view" id="v-vault" hidden></section>
 <section class="view" id="v-sanctum" hidden></section>
+<section class="view" id="v-engine" hidden><div class="wrap"><div class="sh" style="margin-bottom:12px"><h2 style="font-size:28px">Engine Room</h2></div><div id="engin"></div></div></section>
 </main>
 <nav id="tabs" aria-label="Main"></nav>
 <div id="qs" hidden><div class="qsb" data-qx="1"></div><div class="qsp" id="qsp" role="dialog" aria-modal="true" aria-label="Log something" tabindex="-1"></div></div>
@@ -978,7 +981,8 @@ const Z={
  lab:{n:'The Lab',a:'Fuel',src:'fuel.html',d:'Calorie and protein targets, meal plans built around training.',imp:'Your own targets, meal plan or foods.'},
  dojo:{n:'The Dojo',a:'Discipline',src:'dojo.html',d:'Set your standards, see each one\'s streak and record. Tick them on Today.',imp:'Your own standards and routines.'},
  vault:{n:'The Vault',a:'Wealth',src:'vault.html',d:'Spending, weekly money goals and net worth.'},
- sanctum:{n:'The Sanctum',a:'Mind',src:'sanctum.html',d:'The mind, and faith if it\'s yours: stillness, reading, gratitude and journal. Tick practices on Today.',imp:'Your own practices, in your own words and faith if you have one.'}};
+ sanctum:{n:'The Sanctum',a:'Mind',src:'sanctum.html',d:'The mind, and faith if it\'s yours: stillness, reading, gratitude and journal. Tick practices on Today.',imp:'Your own practices, in your own words and faith if you have one.'},
+ engine:{n:'The Engine Room',s:'Engine',a:'Recovery',src:'',d:'Sleep, heart, energy and steps, plus goals that track themselves. Best with a Garmin, works without one.'}};
 const ZK=Object.keys(Z);
 const cum=L=>75*L*(L-1);
 const lvOf=x=>{let L=1;while(cum(L+1)<=x)L++;return L};
@@ -1017,7 +1021,7 @@ const modeAt=d=>(d?zonesAt(d)._mode:DEMO?'steady':G.mode)||'steady';
 const recordZones=()=>{G.zh=G.zh.filter(e=>e.d!==today());G.zh.push({d:today(),z:{...G.zones,_mode:G.mode,_prio:{...G.prio}}});G.zh.sort((a,b)=>a.d.localeCompare(b.d))};
 if(G.zones.sanctum===undefined){G.zones={...G.zones,sanctum:true};recordZones();saveG()} // new zone: on from today for existing players
 const on=(z,d)=>z==='hq'||!!(d?zonesAt(d):DEMO?DEMO.zones:G.zones)[z];
-const ZON=()=>ZK.filter(z=>on(z));
+const ZON=()=>ZK.filter(z=>on(z)),GZ=()=>ZON().filter(z=>z!=='engine'); // GZ: zones that have groups
 // ---------- sync layer ----------
 // Every tool saves to localStorage under these prefixes. The hub keeps a manifest of each key's hash and
 // change time (hub.sync.v1), so a remote store can sync key by key, newest wins. On claude.ai there is no
@@ -1154,9 +1158,10 @@ const FOCUS={forge:['Add 10 minutes of mobility after training','Pick one lift o
  lab:['Drink 2 litres of water','Two serves of veg with every main meal','No takeaway today','Prep tomorrow\'s lunch tonight'],
  dojo:['Do the hardest task before 11am','No socials for the first hour','Make your bed and clear your desk','Plan tomorrow before bed'],
  vault:['One hour on a side hustle','Cancel or review one subscription','Move A$20 into savings','Learn one money skill'],
- sanctum:['Ten minutes of silence','Read one chapter of scripture or wisdom','Call someone and ask how they really are']};
+ sanctum:['Ten minutes of silence','Read one chapter of scripture or wisdom','Call someone and ask how they really are'],
+ engine:['No screens for the last 30 minutes before bed','No caffeine after 2pm','Ten minutes of slow stretching before bed','Ten minutes of morning sun before your phone']};
 // Floor Day: on a rough day, 2-minute versions keep the streak alive for 25 XP each. 4 a month, never 2 in a row.
-const FLOOR={forge:'Two minutes: 20 squats, or a walk round the block',lab:'Eat one proper meal with protein in it',dojo:'Keep your one most important standard',vault:"Spend nothing you don't need",sanctum:'One minute of silence, or one gratitude'};
+const FLOOR={forge:'Two minutes: 20 squats, or a walk round the block',lab:'Eat one proper meal with protein in it',dojo:'Keep your one most important standard',vault:"Spend nothing you don't need",sanctum:'One minute of silence, or one gratitude',engine:'Lights out 30 minutes earlier tonight'};
 const FLOORMAX=4,FLOORXP=25;
 const floorsIn=m=>Object.keys(G.floor||{}).filter(d=>d.startsWith(m)&&G.floor[d]).length;
 function floorOK(){const d=today();if((G.floor||{})[d])return{ok:false,on:true};if((G.floor||{})[addD(d,-1)])return{ok:false,why:'Never two in a row. Yesterday was a floor day.'};const n=floorsIn(d.slice(0,7));if(n>=FLOORMAX)return{ok:false,why:'All 4 floor days used this month.'};return{ok:true,left:FLOORMAX-n}}
@@ -1183,7 +1188,7 @@ function bonusFor(d,used){const pool=freshOnes(BONUS.filter(b=>on(b[1],d)&&b[2]<
 // The breadth rate means running more zones still pays a little more:
 //   1 zone 80% · 2 zones 88% · 3 zones 94% · 4 zones 100%.
 // Attributes use the raw, unscaled zone points.
-const BREADTH=[0,.78,.85,.91,.96,1];
+const BREADTH=[0,.78,.85,.91,.96,1,1];
 const SCALE=n=>n?5/n*BREADTH[n]:0;
 const XPR={core:100,exc:50,extra:25,extraCap:100,sweep:100,streakStep:10,streakCap:100,target:2000,targetWin:300,debrief:50,sleep:25,proof:15};
 // Commitment levels: how much a day asks of you. Scoring per action is identical; Light simply asks for less.
@@ -1208,21 +1213,23 @@ const gKey=k=>k==='q:train'||k==='q:train2'||(k==='q:recover'||k==='x:meal')&&to
 const gateOn=(cfg,d)=>!!(cfg&&cfg.gateFrom&&d>=cfg.gateFrom);
 const hasPic=(cfg,d,id)=>{const L=(cfg.pl||{})[d]||{};return id==='train'||id==='recover'?Object.keys(L).some(k=>k==='q:train'||k==='q:recover'||k.startsWith('a:')):!!(L['q:protein']||L['q:fuel']||d>=RESTGATE&&Object.keys((cfg.mp||{})[d]||{}).length)};
 // First goal for each zone that's on but not set up yet. Pays once when it's fully set up: more for your focus zones.
-const SUN={forge:['Set up the Forge: pick your program','A program or race plan for your goal'],lab:['Set up the Lab: your targets','Calories and protein for your goal'],dojo:['Set up the Dojo: 3 daily standards','The things you do every day, no matter what'],vault:['Set up the Vault: your budget','Pay, bills and what you want to save'],sanctum:['Set up the Sanctum: 3 practices','Mind only, or faith and mind']};
+const SUN={forge:['Set up the Forge: pick your program','A program or race plan for your goal'],lab:['Set up the Lab: your targets','Calories and protein for your goal'],dojo:['Set up the Dojo: 3 daily standards','The things you do every day, no matter what'],vault:['Set up the Vault: your budget','Pay, bills and what you want to save'],sanctum:['Set up the Sanctum: 3 practices','Mind only, or faith and mind'],engine:['Set up the Engine Room: one goal, one night of sleep','Pick a goal and get last night\'s sleep in']};
 const SUXP=(z,d)=>pr(z,d)==='focus'?200:120;
 function isSetUp(z){try{
  if(z==='forge'){const t=get('tb.v2');return !!(t&&t.active&&t.active.pid&&!t.pick)}
  if(z==='lab'){const p=get('hub.profile.v1')||{};return !!(p.kg>30&&p.cm>100&&p.age>12&&p.sex&&p.activity&&p.goal&&(get('hub.food.v1')||get('wfplan.v1')))}
  if(z==='dojo'){const o=get('ds.v1');return !!(o&&!o.sample&&(o.h||[]).filter(h=>h&&h.n).length>=3)}
  if(z==='vault'){const l=get('ml.lvl'),c=get('ml.cat');return !!(l&&+l.pay>0&&Array.isArray(c)&&c.length)}
- if(z==='sanctum'){const o=get('sn.v1');return !!(o&&!o.sample&&(o.p||[]).filter(x=>x&&x.n).length>=3)}}catch(e){}return false}
+ if(z==='sanctum'){const o=get('sn.v1');return !!(o&&!o.sample&&(o.p||[]).filter(x=>x&&x.n).length>=3)}
+ if(z==='engine')return wgList().length>0&&getV().s.some(x=>+x.h>0)}catch(e){}return false}
 // a short summary of each zone's setup, shown before the person confirms it
 function suSummary(z){const L=[];try{
  if(z==='forge'){const T=get('tb.today')||{},t=get('tb.v2')||{};L.push(['Program',T.program||'Chosen']);if(T.weeks)L.push(['Length',T.weeks+' weeks']);if(t.active&&t.active.raceDate)L.push(['Race day',pd(t.active.raceDate).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})])}
  if(z==='lab'){const p=get('hub.profile.v1')||{},g={lose:'Lose fat',gain:'Build muscle',maintain:'Maintain'};L.push(['Body',`${p.kg} kg · ${p.cm} cm · ${p.age}`]);L.push(['Goal',g[p.goal]||p.goal]);L.push(['Activity',{'1.2':'Mostly sitting','1.375':'Light','1.55':'Moderate','1.725':'Very active','1.9':'Athlete'}[p.activity]||p.activity]);const w=get('hub.week.v1');if(w&&w.days)L.push(['Training days',w.days.filter(d=>d.type&&d.type!=='rest').length+' a week'])}
  if(z==='dojo')(get('ds.v1').h||[]).slice(0,6).forEach((h,i)=>L.push([i?'':'Standards',h.n]));
  if(z==='vault'){const l=get('ml.lvl')||{},pay=get('ml.pay')||{};L.push(['Take-home',money(+l.pay||0)+' '+({w:'a week','2w':'a fortnight',m:'a month'}[pay.f]||'each payday')]);L.push(['Savings',money(+l.sav||0)]);if(+l.debt)L.push(['Debt',money(+l.debt)]);L.push(['Budget',(get('ml.cat')||[]).length+' categories'])}
- if(z==='sanctum')(get('sn.v1').p||[]).slice(0,6).forEach((x,i)=>L.push([i?'':'Practices',x.n]))}catch(e){}return L}
+ if(z==='sanctum')(get('sn.v1').p||[]).slice(0,6).forEach((x,i)=>L.push([i?'':'Practices',x.n]));
+ if(z==='engine'){wgList().slice(0,6).forEach((g,i)=>L.push([i?'':'Goals',WG[g.k].tx(+g.t)]));const n=getV().s.filter(x=>+x.h>0).pop();if(n)L.push(['Last night in',(+n.h).toFixed(1)+' h'])}}catch(e){}return L}
 // records the day each zone was first fully set up. Zones already set up when this shipped are marked 'pre' (no bonus).
 // ---------- first-time walkthrough: runs once after setup, 6 short steps, skippable ----------
 const TUT=[
@@ -1251,6 +1258,8 @@ const TOURS={
  sanctum:[['#list','Your daily practices','Tick one when it\'s done. Add a line about it to earn the XP.'],
   ['#mc','Train your mind','Three short games, new every day.'],
   ['.refl','Reflect','Write three things you\'re grateful for. The journal is there if you want it, and only you can read it.']],
+ engine:[['.engt','Two things a day','Get last night\'s sleep in, then get your steps or a walk done. Seven hours or more earns extra.'],
+  ['#gmcard .wgc, #wgcard','Goals that track themselves','Pick a target once. Your watch, Strava and what you log do the ticking.']],
  wire:[['#wire .comp','Post your proof','A photo of the work earns XP. Choose Public or Only me before you post.'],
   ['[data-soc="people"]','Find your mates','Search their callsign and follow them. You\'ll see suggestions here too.'],
   ['[data-soc="rivals"]','See who\'s ahead','Check the leaderboard and see how your XP stacks up.']],
@@ -1275,8 +1284,8 @@ let TOURT=0;
 function tourMaybe(k,n=0){clearTimeout(TOURT);if(TI>=0&&TK&&TK!==k){TI=-1;TK='';const el=$('tut');if(el)el.remove()}
  if(DEMO||!G.onb||!TOURS[k]||(G.tr&&G.tr[k])||n>40)return;
  TOURT=setTimeout(()=>{if(document.documentElement.dataset.zone!==k||TI>=0||(G.tr&&G.tr[k]))return;
-  const z=ZK.includes(k);let busy=modalUp()||document.hidden||(z&&!FR[k])||!!focusedInput();
-  if(!busy&&z)try{const d=FR[k].contentDocument;busy=!!d.querySelector('dialog[open],#sheet:not([hidden]),#logger:not([hidden]),#imp:not([hidden])')||!TOURS[k][0][0].split(', ').some(q=>[...d.querySelectorAll(q)].some(e=>e.offsetWidth))}catch(e){busy=true}
+  const z=ZK.includes(k);let busy=modalUp()||document.hidden||(z&&k!=='engine'&&!FR[k])||!!focusedInput();
+  if(!busy&&z)try{const d=k==='engine'?$('v-engine'):FR[k].contentDocument;busy=!!d.querySelector('dialog[open],#sheet:not([hidden]),#logger:not([hidden]),#imp:not([hidden])')||!TOURS[k][0][0].split(', ').some(q=>[...d.querySelectorAll(q)].some(e=>e.offsetWidth))}catch(e){busy=true}
   if(busy){tourMaybe(k,n+1);return}TK=k;tutShow(0)},n?700:600)}
 function tutMaybe(){if(DEMO||G.tut||!G.onb||TI>=0)return;if(document.documentElement.dataset.zone!=='hq'||!$('onb').hidden)return;setTimeout(()=>{if(G.tut||TI>=0||!$('onb').hidden||document.documentElement.dataset.zone!=='hq')return;if(modalUp()){setTimeout(tutMaybe,1500);return}tutShow(0)},900)}
 // the walkthrough waits while a sheet or panel is open: it sits on top of everything and would swallow every tap on the sheet underneath
@@ -1314,6 +1323,8 @@ function quests(R,d,Gq,cfg){
   const pShort=(()=>{if(d!==today())return false;try{const p=sumP(d);return p>0&&p<pTgt()}catch(e){return false}})();
   Q.push({id:'protein',z:'lab',t:'Hit your protein target',xp:50,ok:done.has('protein')&&pic('protein')&&!pShort,gate:gt,sub:gt?'Tap to snap your food':''});if(gt&&mealOn(d)){const c=mealsN(cfg,d);if(!lite('lab'))Q.push({id:'fuel',z:'lab',t:'Log your meals, with a photo of each',xp:MEALXP,ok:c>0,gate:gt,sub:`${c} of 4 meals · +${MEALXP} XP each`})}else if(!lite('lab'))Q.push({id:'fuel',z:'lab',t:'Eat to plan',xp:50,ok:done.has('fuel')&&pic('fuel'),gate:gt,sub:gt?'Tap to snap your meal':''})}
  if(on('vault',d)){Q.push({id:'spend',z:'vault',t:'Zero impulse spending',xp:50,ok:done.has('spend')});if(!lite('vault'))Q.push({id:'track',z:'vault',t:"Log today's spending",xp:50,ok:done.has('track')})}
+ if(on('engine',d)){const sl=R.slp.some(x=>x.date===d&&+x.h>0);Q.push({id:'esl',z:'engine',t:"Get last night's sleep in",xp:50,auto:1,ok:sl,sub:hxOn()?'Comes in when your watch syncs':'Type the hours you slept',go:'engine'});
+  if(!lite('engine')){const st=d===today()&&engSteps(),v=st?(getGm().days[d]||{}).steps||0:0;Q.push({id:'walk',z:'engine',t:st?'Hit '+engStepT().toLocaleString()+' steps':'Walk for 20 minutes',xp:50,...(st?{auto:1,go:'engine'}:{}),ok:done.has('walk'),frac:st?Math.min(.95,v/engStepT()):0,sub:st?v.toLocaleString()+' so far':'Any walk counts, and so does your rest day one'})}}
  const used=myThemes(d);ZK.forEach(z=>{if(on(z,d)&&pr(z,d)==='focus'){const P=freshOnes(FOCUS[z].filter(t=>tone()>1||!EDGY.has(t)),used,t=>t),f=P[seed('f'+z+d)%P.length];if(d===today()&&themeOf(f)>=0)used.add(themeOf(f));Q.push({id:'f:'+z,z,t:f,xp:XPR.extra,ok:done.has('f:'+z),extra:1,focus:1})}});
  (cfg.custom||[]).forEach(c=>{if(c.t&&on(c.z,d))Q.push({id:'c:'+c.id,z:c.z,t:c.t,xp:XPR.extra,ok:done.has('c:'+c.id),extra:1,custom:1})});
  if(cfg.bonus){const b=bonusFor(d,used);if(b)Q.push({id:'bonus',z:b[1],t:b[0],xp:XPR.extra,ok:done.has('bonus'),extra:1,bonus:1})}
@@ -1337,7 +1348,8 @@ function compute(){
  const best={},sess={},prDay={};let prs=0;
  [...R.logs].sort((a,b)=>a.date.localeCompare(b.date)).forEach(L=>{(sess[L.date]=sess[L.date]||[]).push(L);if(L.planned)return; // one-tap 'Done as planned' logs never make personal bests
   (L.ex||[]).forEach(e=>(e.sets||[]).forEach(s=>{if(s&&s[2]){const w=parseFloat(s[0]),r=parseInt(s[1]);if(w>0&&r>0&&r<=12){const v=w*(1+r/30);if(best[e.n]&&v>best[e.n]*1.001){prs++;(prDay[L.date]=prDay[L.date]||[]).push(e.n)}if(!best[e.n]||v>best[e.n])best[e.n]=v}}}))});
- let ticks=0,perfStd=0,snPerfect=0,goodSleep=0;const actDay={};R.act.forEach(a=>(actDay[a.date]=actDay[a.date]||[]).push(a));
+ let ticks=0,perfStd=0,snPerfect=0,goodSleep=0;const slPaid=new Set(); // nights the Engine Room already paid for
+ const actDay={};R.act.forEach(a=>(actDay[a.date]=actDay[a.date]||[]).push(a));
  const first=[...Object.keys(Gq),...(!DEMO&&G.su?Object.values(G.su).filter(v=>v&&v!=='pre'):[]),...R.logs.map(l=>l.date),...Object.keys(R.ds&&R.ds.done||{}),...Object.keys(R.sn&&R.sn.done||{}),...R.act.map(a=>a.date)].filter(d=>d&&d<=today()).sort()[0];
  let perfect=0,streak=0,bestStreak=0,shields=0,wkGood=0,daysDone=0,comebacks=0,lastCrack='';const dayState={};
  const gOut={},gIn={};if(!DEMO){(G.giftLog||[]).forEach(g=>gOut[g.d]=(gOut[g.d]||0)+1);(G.giftsIn||[]).forEach(g=>gIn[g.d]=(gIn[g.d]||0)+1)}
@@ -1354,6 +1366,7 @@ function compute(){
   if(zs.includes('forge')&&!(Q.find(q=>q.id==='train'||q.id==='recover')||{}).logged){const s=(sess[d]||[]).filter(L=>!L.xt);if(s.length){z1('forge',XPR.core,'Session: '+(s[0].name||'workout'));const all=s.every(L=>!L.planned&&(L.ex||[]).every(e=>(e.sets||[]).every(x=>x&&x[2]))),ot=s.some(L=>!L.back),fr=s.every(L=>L.pid==='other'),fm=s.reduce((t,L)=>t+(+L.dur||0),0);if(prDay[d])z1('forge',XPR.exc,'Personal best: '+prDay[d][0]);else if(fr){if(fm>=30&&ot)z1('forge',XPR.exc,fm+' minutes moving')}else if(all&&ot&&!(Q.find(q=>q.id==='train')||{}).part)z1('forge',XPR.exc,'Full session, nothing skipped');if(s.length>1&&((cfg.pl||{})[d]||{})['q:train2'])z1('forge',DBLXP,'Second session: '+stName(s[s.length-1].name))}else if(actDay[d]){const A=actDay[d],m=A.reduce((t,a)=>t+(+a.min||0),0),a0=A.find(devSrc)||A[0];z1('forge',XPR.core,'Activity: '+(devSrc(a0)&&a0.lbl?a0.lbl+' · via '+SRCN[a0.src]:actLabel(a0)));if(m>=30&&A.some(a=>!a.back))z1('forge',XPR.exc,m+' minutes moving')}else if(Q.find(q=>q.id==='recover'&&q.ok)){z1('forge',XPR.core,'Recovery done');z1('forge',XPR.exc,'Rest day done right')}}
   if(zs.includes('dojo')){const q=Q.find(q=>q.id==='std');if(q&&q.frac>0){z1('dojo',XPR.core*q.frac,'Standards kept: '+Math.round(q.frac*100)+'%');const dn=(R.ds.done[d]||[]).length;ticks+=dn;if(q.frac>=1){perfStd++;z1('dojo',XPR.exc,'Every standard kept')}}}
   if(zs.includes('sanctum')){const q=Q.find(q=>q.id==='sn');if(q&&q.frac>0){z1('sanctum',XPR.core*q.frac,'Practices kept: '+Math.round(q.frac*100)+'%');if(q.frac>=1){snPerfect++;z1('sanctum',XPR.exc,'Every practice kept')}}}
+  if(zs.includes('engine')){Q.filter(q=>q.z==='engine'&&!q.extra&&!q.setup&&q.ok).forEach(q=>z1('engine',q.xp,q.id==='esl'?'Sleep tracked':'Steps or a walk done'));const n=R.slp.find(x=>x.date===d&&+x.h>=7);if(n){z1('engine',XPR.exc,'Slept '+(+n.h).toFixed(1)+' h');slPaid.add(d)}}
   ['lab','vault'].forEach(z=>{if(!zs.includes(z))return;const qs=Q.filter(q=>q.z===z&&!q.extra);if(z==='lab'&&gateOn(cfg,d)&&mealOn(d)){const c=mealsN(cfg,d);if(c)z1('lab',c*MEALXP,c+' meal'+(c>1?'s':'')+' logged with a photo');if((qs.find(q=>q.id==='protein')||{}).ok)z1('lab',50,'Protein target hit');return}qs.forEach(q=>{if(q.ok)z1(z,q.xp,q.t)});if(qs.length&&qs.every(q=>q.ok))z1(z,XPR.exc,z==='lab'?'Fuel on point':'Money on point')});
   }
   const ph=(cfg.ph||{})[d];if(ph)Object.keys(ph).forEach(z=>{if(zd[z])add(d,z,zd[z]*PLANB,'Plan fired: '+Z[z].n)});
@@ -1381,7 +1394,7 @@ function compute(){
   if(R.mlv!=null&&(DEMO||(G.su&&G.su.vault))){const b0=DEMO?0:G.su.vault==='pre'?0:(G.mlvBase!=null?G.mlvBase:R.mlv);for(let i=b0+1;i<=R.mlv;i++){const key='mlv'+i;if(!seen[key])seen[key]=today();ms(seen[key],'vault',300,'Money level '+(i+1)+' reached')}}}
  if(on('lab')&&R.prof&&(DEMO||(G.su&&G.su.lab))){if(!seen.prof)seen.prof=today();ms(seen.prof,'lab',100,'Profile set up in the Lab')}
  if(!DEMO)Object.entries(G.wx||{}).forEach(([k,xp])=>{const[d,w]=k.split('|');if(WG[w]&&d<=today()){const e=WG[w].p==='w'?addD(d,6):d;add(e>today()?today():e,'hq',Math.min(100,+xp||0),'Goal hit: '+WG[w].n.toLowerCase())}});
- R.slp.forEach(x=>{if(x.date<=today()&&+x.h>=7){goodSleep++;add(x.date,'hq',XPR.sleep,'Slept '+(+x.h).toFixed(1)+' h')}});
+ R.slp.forEach(x=>{if(x.date<=today()&&+x.h>=7){goodSleep++;if(!slPaid.has(x.date))add(x.date,'hq',XPR.sleep,'Slept '+(+x.h).toFixed(1)+' h')}});
  if(!DEMO)Object.entries(G.deb||{}).forEach(([w,x])=>{if(x&&x.at)add(x.at,'hq',XPR.debrief,'Weekly debrief done')});
  // proof: posting earns a little, friends' vouches earn a little more, a cap you can't answer costs the XP back
  if(!DEMO){const P=myProofs(),perDay={};P.forEach(p=>{if(!p.d||p.d>today())return;const st=proofState(ME,p);
@@ -1490,7 +1503,7 @@ function render(silent){
  if(!DEMO){G.tot=S.tot;G.lv=L;saveG();PREV=new Set(S.ev.map(e=>e.date+e.label+e.xp))}
  if(!DEMO){const t=today(),sq=quests(S.R,t,G.q,G),zx={};ZK.forEach(z=>zx[z]=Math.round((S.zr&&S.zr[z])||0));const dz={};S.ev.filter(e=>e.date===t).forEach(e=>{if(e.z)dz[e.z]=(dz[e.z]||0)+e.xp});const nq=sq.find(q=>!q.ok&&!q.setup&&!q.extra)||sq.find(q=>!q.ok&&!q.setup),zd={};sq.forEach(q=>{if(q.ok&&!q.extra&&!q.setup)zd[q.z]=1});const yday=addD(t,-1),yq=quests(S.R,yday,G.q,G),sn={date:t,done:sq.filter(q=>q.ok).length,total:sq.length,cd:sq.filter(q=>q.ok&&!q.extra&&!q.setup).length,ct:sq.filter(q=>!q.extra&&!q.setup).length,zd,yd:{date:yday,cd:yq.filter(q=>q.ok&&!q.extra&&!q.setup).length,ct:yq.filter(q=>!q.extra&&!q.setup).length},mode:modeAt(t),next:nq?String(nq.t).replace(/\. .*$/,'').slice(0,40):'',tot:S.tot,streak:S.streak,lv:L,zx,dz,dayXP:S.dayXP[t]||0};if(JSON.stringify(sn)!==JSON.stringify(get('hub.today.v1')))put('hub.today.v1',sn)}
  checkSnaps();
- if(ZK.includes(document.documentElement.dataset.zone)){pushMe();return}
+ {const cz=document.documentElement.dataset.zone;if(cz==='engine')renderGarmin();if(ZK.includes(cz)){pushMe();return}}
  same($('siegecta'),DEMO?'':siegeBtn());renderPushCta();renderStartCta();
  $('biglv').textContent=L;$('rank').textContent=rankOf(L);$('ringarc').setAttribute('stroke-dashoffset',358.1*(1-pct));
  const nr=nextRank(L);$('nextlv').textContent=`${(need-into).toLocaleString()} XP to level ${L+1}`+(nr?` · ${nr[1]} at level ${nr[0]}`:'');
@@ -1559,7 +1572,7 @@ function renderBody(){
  const wk=v.a.filter(a=>a.date>=days[0]);const km=wk.reduce((t,a)=>t+(+a.km||0),0),mins=wk.reduce((t,a)=>t+(+a.min||0),0);
  $('body').innerHTML=`<div class="sh"><h2>Body data</h2><span class="small muted">From your watch, a file, or by hand</span></div>${(()=>{const rh=!hxOn()&&labOn('ready')?inl('ready'):'';return rh?`<div style="border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px">${rh}</div>`:''})()}
  <div style="display:flex;gap:24px;flex-wrap:wrap"><div><b class="hud" style="font-size:25px">${km.toFixed(1)}</b> <span class="muted small">km in 7 days</span></div><div><b class="hud" style="font-size:25px">${Math.round(mins)}</b> <span class="muted small">active minutes</span></div></div>
- ${hxOn()?'':`<div class="small muted" style="margin-top:10px">Sleep, last 7 nights (7 h or more earns XP)</div>
+ ${hxOn()||on('engine')?'':`<div class="small muted" style="margin-top:10px">Sleep, last 7 nights (7 h or more earns XP)</div>
  <div class="mini">${days.map(d=>{const h=+sl(d)||0;return `<div><i class="${h>=7?'ok':''}" style="height:${Math.min(1,h/mx)*100}%" title="${h?h+' h':'not logged'}"></i>${h?h.toFixed(1):'·'}</div>`}).join('')}</div>`}
  ${[...v.a].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(a=>`<div class="al"><span>${esc(devSrc(a)&&a.lbl||actLabel(a))} <span class="small muted">${pd(a.date).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}${a.min?' · '+esc(a.min)+' min':''}${a.hr?' · '+esc(a.hr)+' bpm':''}${devSrc(a)?' · '+SRCN[a.src]:''}</span></span>${DEMO||devSrc(a)?'':`<button class="x" style="width:36px;height:36px" data-vdel="${esc(a.id)}" aria-label="Remove">×</button>`}</div>`).join('')}
  ${DEMO?'':`<div class="row" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">${SAMPLE?'<label class="btn s" style="display:inline-flex;align-items:center;cursor:pointer">Add from watch screenshots<input type="file" id="vshots" accept="image/*" multiple hidden></label>':''}<button class="btn ${SAMPLE?'g ':''}s" data-bf="act">Add a workout</button><button class="btn g s" data-bf="sleep">Add sleep</button><label class="btn g s" style="display:inline-flex;align-items:center;cursor:pointer">Upload GPX or TCX<input type="file" id="vfile" accept=".gpx,.tcx,application/gpx+xml" multiple hidden></label>${SAMPLE?'':'<button class="btn g s" data-bf="claude">From any watch, via Claude</button>'}</div>`}
@@ -2157,7 +2170,7 @@ const EVRX={hyrox:/hyrox/i,marathon:/(?<!half[ -])marathon/i,half:/half[ -]?mara
 const myEvent=()=>{if(DEMO)return{ev:'hyrox',rd:addD(today(),70)};const a=(get('tb.v2')||{}).active||{};return a.event&&EVENTS[a.event]?{ev:a.event,br:a.bracket||'',rd:a.raceDate||''}:null};
 const evOfGroup=m=>m.ev&&EVENTS[m.ev]?m.ev:Object.keys(EVRX).find(k=>EVRX[k].test((m.n||'')+' '+(m.f||'')))||'';
 const gslug=x=>String(x).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30);
-if(G.crew&&!G.grps){const z=ZON().find(z=>pr(z)==='focus')||ZON()[0]||'forge';G.grps={[z]:{k:z+'~legacy~'+gslug(G.crew),n:G.crewN||G.crew,f:G.crewF||'',g:G.crewG||'',o:''}};G.crew='';saveG()}
+if(G.crew&&!G.grps){const z=GZ().find(z=>pr(z)==='focus')||GZ()[0]||'forge';G.grps={[z]:{k:z+'~legacy~'+gslug(G.crew),n:G.crewN||G.crew,f:G.crewF||'',g:G.crewG||'',o:''}};G.crew='';saveG()}
 const myGroups=()=>Object.entries(G.grps||{}).filter(([z,g])=>g&&g.k&&on(z)).map(([z,g])=>({z,...g}));
 function allGroups(){const A={},P={...PEEPS()},bl=new Set(G.blocked||[]);if(!DEMO&&ME&&G.tag&&S)P[ME]=meCard();
  if(DEMO)P.me={uid:'me',tag:'You',grps:G.grps,la:today(),tgt:2000,nz:5,wk:wkStart(today()),wz:{}};
@@ -2190,7 +2203,7 @@ function crewIn(){const body=$('crewbody');if(!body)return;$('crewsub').textCont
  if(RSTATE==='wait')return;
  if(RSTATE==='off'){body.innerHTML=`<p class="small muted">Groups work when the hub is opened on claude.ai and shared with others: up to 20 people training for the same thing in each zone, a shared weekly target and a group chat.</p>`;return}
  if(!G.tag){body.innerHTML='<p class="small muted">Pick a callsign on the rivals board first.</p>';return}
- crewSync();const A=allGroups(),M=myGroups(),open=ZON().filter(z=>!(G.grps||{})[z]).sort((a,b)=>(pr(b)==='focus')-(pr(a)==='focus'));
+ crewSync();const A=allGroups(),M=myGroups(),open=GZ().filter(z=>!(G.grps||{})[z]).sort((a,b)=>(pr(b)==='focus')-(pr(a)==='focus'));
  const inc=DEMO?[]:(G.nodsIn||[]).filter(x=>x.d>=addD(today(),-1)),quiet=crewMates().filter(p=>quietDays(p)>=2&&quietDays(p)<=14);
  if(M.length)$('crewsub').textContent=`${M.length} group${M.length>1?'s':''}`;
  body.innerHTML=`${inc.map(x=>`<div class="nodin"><b>${esc(x.tag||'A mate')}</b> sent you a nod. Get one thing done today and you both get +10 XP.</div>`).join('')}
@@ -2267,7 +2280,7 @@ function matchOf(p){const a=G.pf||{},b=p.pf;if(!b)return null;const sg=(a.g||[])
  if(Object.values(p.grps||{}).some(g=>g&&myGroups().some(m=>m.k===g.k)))s+=1;
  const me=myEvent();if(me&&p.ev&&p.ev===me.ev){s+=3;const close=me.rd&&p.rd&&Math.abs(pd(p.rd)-pd(me.rd))<=21*864e5;if(close)s+=1;why.unshift(`Both training for ${EVENTS[me.ev]}${close?', racing around the same time':''}`)}return{s,why,sg}}
 // group discovery: for each zone you run without a group (focus zones first), the best groups by goal match and activity
-function groupsFor(){const A=allGroups(),mine=(G.pf||{}).g||[],zs=ZON().filter(z=>!(G.grps||{})[z]).sort((a,b)=>(pr(b)==='focus')-(pr(a)==='focus')),out=[];
+function groupsFor(){const A=allGroups(),mine=(G.pf||{}).g||[],zs=GZ().filter(z=>!(G.grps||{})[z]).sort((a,b)=>(pr(b)==='focus')-(pr(a)==='focus')),out=[];
  zs.forEach(z=>{Object.values(A).filter(a=>a.z===z&&a.m.length<GMAX&&a.m.some(p=>!isMe(p)&&quietDays(p)<=7)).map(a=>{const ms=a.m.filter(p=>!isMe(p)).map(p=>matchOf(p)).filter(Boolean),sc=ms.length?ms.reduce((t,x)=>t+x.s,0)/ms.length:0,gg=a.meta.g||'',act=a.m.filter(p=>quietDays(p)<=7).length;
   const me=myEvent(),gev=evOfGroup(a.meta),same=a.z==='forge'&&me&&gev===me.ev,near=same&&me.rd?a.m.filter(p=>p.rd&&Math.abs(pd(p.rd)-pd(me.rd))<=21*864e5).length:0;
   return{...a,act,s:sc+(same?8:0)+(near?2:0)+(gg&&mine.includes(gg)?4:0)+Math.min(3,act/3),why:same?`Training for ${EVENTS[gev]} like you${near?` · ${near} racing within 3 weeks of you`:''}`:gg&&mine.includes(gg)?'Matches your goal: '+gg.toLowerCase():''}}).sort((a,b)=>b.s-a.s).slice(0,2).forEach(x=>out.push(x))});return out}
@@ -2287,7 +2300,7 @@ function peopleHTML(live,mode){mode=mode||'people';
  if(!live&&!DEMO)return `<p class="muted" style="margin-top:14px">People works when the hub is opened on claude.ai and shared with others. You'll get suggestions for people working on the same things as you, and you can message them.</p>`;
  if(!G.tag&&!DEMO)return `<p class="muted" style="margin-top:14px">Pick a callsign on the Rivals tab first, so people know who you are.</p>`;
  const pf=G.pf||{g:[],st:'',ag:'',bio:'',open:false};
- if(CHAT==='#new'&&!DEMO){const free=ZON().filter(z=>!(G.grps||{})[z]),taken=ZON().filter(z=>(G.grps||{})[z]),myB=myBands();
+ if(CHAT==='#new'&&!DEMO){const free=GZ().filter(z=>!(G.grps||{})[z]),taken=GZ().filter(z=>(G.grps||{})[z]),myB=myBands();
   return `<div class="card" style="margin-top:14px"><button class="linkb back" data-chat="">‹ Back</button><h3 style="font-size:20px;margin-top:6px">Start a group</h3>
   ${free.length?`<label class="small muted" for="ng-z" style="display:block;margin-top:8px">Zone</label><select id="ng-z">${free.map(z=>`<option value="${z}" ${z===NGZ?'selected':''}>${esc(Z[z].n)}</option>`).join('')}</select>${taken.length?`<p class="small muted" style="margin:6px 0 0">One group per zone. You're already in ${taken.map(z=>`${esc(G.grps[z].n)} (${esc(Z[z].n.replace('The ',''))})`).join(', ')}: leave ${taken.length>1?'one':'it'} first to start another there.</p>`:''}
   <input id="ng-n" maxlength="24" placeholder="Group name, e.g. Hyrox Sydney 2027" aria-label="Group name" style="margin-top:8px"><input id="ng-f" maxlength="40" placeholder="Training for, e.g. Hyrox in March" aria-label="Training for" style="margin-top:8px">
@@ -2299,7 +2312,7 @@ function peopleHTML(live,mode){mode=mode||'people';
   const U={};gs.forEach(a=>a.m.forEach(p=>U[p.uid||'me']=1));const xp=gs.reduce((t,a)=>t+gStats(a).got,0),bn=gs[0].meta.bn;
   return `<div class="card" style="margin-top:14px"><button class="linkb back" data-chat="">‹ Back</button><div class="small muted" style="margin-top:6px">Band</div><h3 style="font-size:23px">${esc(bn)}</h3><p class="small muted" style="margin:2px 0 0">${gs.length} group${gs.length>1?'s':''} across ${new Set(gs.map(a=>a.z)).size} zone${gs.length>1?'s':''} · ${Object.keys(U).length} people · ${xp.toLocaleString()} XP this week together</p>
   ${gs.map(a=>{const mine=(G.grps||{})[a.z],inIt=mine&&mine.k===a.k;return gRow({...a,why:''},{},DEMO?'':inIt?`<button class="btn g s" data-chat="#g:${esc(a.k)}">Open</button>`:mine?'<span class="small muted">You have a group here</span>':on(a.z)?`<button class="btn s" data-gjoin="${esc(a.k)}">Join</button>`:'<span class="small muted">Zone off</span>')}).join('')}
-  ${(()=>{if(DEMO||!ME||b.split('~')[0]!==ME)return '';const miss=ZON().filter(z=>!gs.some(a=>a.z===z));if(!miss.length)return '';return `<div class="badd"><div class="small muted">You founded ${esc(bn)}. Add a group for each zone you run:</div>${miss.map(z=>{const mine=(G.grps||{})[z],zn=esc(Z[z].n.replace('The ',''));return mine?`<div class="baddx" style="--c:var(--${z})"><span><b>+ ${zn}</b><span class="small muted">You're in ${esc(mine.n)} here. One group per zone: leave it first, then add a ${zn} group to ${esc(bn)}.</span></span><button class="btn g s" data-chat="#g:${esc(mine.k)}">Open</button></div>`:`<button type="button" class="baddb" data-gadd="${z}" data-gb="${esc(b)}" style="--c:var(--${z})"><i aria-hidden="true">+</i><span>Add a group in ${zn}</span></button>`}).join('')}</div>`})()}</div>`}
+  ${(()=>{if(DEMO||!ME||b.split('~')[0]!==ME)return '';const miss=GZ().filter(z=>!gs.some(a=>a.z===z));if(!miss.length)return '';return `<div class="badd"><div class="small muted">You founded ${esc(bn)}. Add a group for each zone you run:</div>${miss.map(z=>{const mine=(G.grps||{})[z],zn=esc(Z[z].n.replace('The ',''));return mine?`<div class="baddx" style="--c:var(--${z})"><span><b>+ ${zn}</b><span class="small muted">You're in ${esc(mine.n)} here. One group per zone: leave it first, then add a ${zn} group to ${esc(bn)}.</span></span><button class="btn g s" data-chat="#g:${esc(mine.k)}">Open</button></div>`:`<button type="button" class="baddb" data-gadd="${z}" data-gb="${esc(b)}" style="--c:var(--${z})"><i aria-hidden="true">+</i><span>Add a group in ${zn}</span></button>`}).join('')}</div>`})()}</div>`}
  if(CHAT&&CHAT.startsWith('#g:')){const k=CHAT.slice(3),A=allGroups(),a=A[k];if(!a)return `<div class="card" style="margin-top:14px"><button class="linkb back" data-chat="">‹ Back</button><p class="muted">This group has no members any more.</p></div>`;
   const z=a.z,m=a.meta,inIt=((G.grps||{})[z]||{}).k===k,st=gStats(a),L=gWall(k);if(inIt&&!DEMO&&!document.hidden){const nw=L.reduce((a,x)=>Math.max(a,+x.at||0),0);if(nw>gRead(k)){G.gwRead={...(typeof G.gwRead==='object'&&G.gwRead||{}),[k]:nw};saveG()}}
   const w=wkStart(today()),nodsWk=(G.nodLog||[]).filter(x=>wkStart(x.d)===w).length,gaveWk=(G.giftLog||[]).some(x=>wkStart(x.d)===w),myNod=u=>(G.nodsOut||{})[u];
@@ -2736,7 +2749,7 @@ const same=(el,h)=>{if(el._h===h)return false;el._h=h;el.innerHTML=h;return true
 // how far each zone is today, 0 to 1
 function zoneDay(z,Q){const qs=Q.filter(q=>q.z===z&&!q.extra);if(!qs.length)return null;const f=q=>q.ok?1:q.logged?.7:q.part?(q.part.n-q.part.left.length)/q.part.n:q.setup?0:q.id==='protein'?Math.min(.95,sumP(today())/pTgt()):q.frac||0;return{qs,f:qs.reduce((t,q)=>t+f(q),0)/qs.length,ok:qs.every(q=>q.ok),setup:qs.some(q=>q.setup),floor:qs.some(q=>q.floor)}}
 const TF={},CL={};
-const JW={forge:'#ff7d7f',lab:'#5fe0aa',dojo:'#8db0ff',vault:'#ffdb85',sanctum:'#d0a6ff'};
+const JW={forge:'#ff7d7f',lab:'#5fe0aa',dojo:'#8db0ff',vault:'#ffdb85',sanctum:'#d0a6ff',engine:'#7fe3ee'};
 function skyline(zs,done){const W=360,H=222,gy=204,full=zs.length&&done===zs.length;let o='';
  for(let i=0,x=-6;x<W;i++){const w=15+seed('b'+i)%19,h=34+seed('h'+i*7)%58;o+=`<rect x="${x}" y="${gy-h}" width="${w}" height="${h}" fill="${i%2?'#151926':'#111522'}"/>`;for(let k=0;k<3;k++)if(seed('w'+i+k)%3===0)o+=`<rect x="${x+3+seed('q'+i+k)%Math.max(1,w-7)}" y="${gy-h+6+seed('y'+i+k)%Math.max(1,h-12)}" width="1.6" height="2.2" fill="#8d7a52" opacity=".6"/>`;x+=w+1}
  const n=zs.length,step=W/n,tw=Math.min(46,step-18),R=[11,8,12,10,10];
@@ -2745,7 +2758,7 @@ function skyline(zs,done){const W=360,H=222,gy=204,full=zs.length&&done===zs.len
   o+=`<g fill="#191d29" stroke="${z.ok?c:'#2b3040'}" stroke-width=".7"><rect x="${x}" y="${y}" width="${tw}" height="${h}"/>${top}</g>`;
   const ord=[...Array(N).keys()].map(k=>(k*37+i*13+5)%N),gx=(tw-10)/cols;
   ord.forEach((k,r)=>{const on=r<lit;o+=`<rect x="${(x+5+(k%cols)*gx+.9).toFixed(1)}" y="${y+7+Math.floor(k/cols)*9}" width="${(gx-1.8).toFixed(1)}" height="5" rx=".6" fill="${on?c:'#262b39'}"${on&&r>=was?` class="nw" style="animation-delay:${(r-was)*28}ms"`:''}/>`});
-  o+=`<text x="${cx}" y="217" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.500" fill="${z.ok?c:'#bdb8ac'}">${Z[z.z].n.replace('The ','')}</text>`});
+  o+=`<text x="${cx}" y="217" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.500" fill="${z.ok?c:'#bdb8ac'}">${Z[z.z].s||Z[z.z].n.replace('The ','')}</text>`});
  return `<svg viewBox="0 -34 ${W} ${H+34}" role="img" aria-label="Your city today: ${done} of ${n} towers fully lit"><defs><linearGradient id="bm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f3dfa9" stop-opacity=".34"/><stop offset="1" stop-color="#f3dfa9" stop-opacity="0"/></linearGradient><radialGradient id="hz" cx=".5" cy="1" r=".75" gradientTransform="matrix(1 0 0 .6 0 .4)"><stop offset="0" stop-color="#d9a45a" stop-opacity="${(.2+.3*(n?done/n:0)).toFixed(2)}"/><stop offset="1" stop-color="#d9a45a" stop-opacity="0"/></radialGradient></defs><rect y="20" width="${W}" height="${gy-20}" fill="url(#hz)"/>${full?'<path d="M120 204L46 -34H100ZM240 204L262 -34H316Z" fill="url(#bm)"/>':''}${o}<rect y="${gy}" width="${W}" height="${H-gy}" fill="#08080a"/><rect y="${gy}" width="${W}" height=".8" fill="#d6b56d" opacity=".55"/></svg>`}
 // the membership card: its metal is your rank
 const METAL=[['Steel','linear-gradient(135deg,#565b63,#8f959e 45%,#4a4f57)','#f4f5f7'],['Gunmetal','linear-gradient(135deg,#23272e,#4d545f 48%,#1c1f25)','#e8ebf0'],['Bronze','linear-gradient(135deg,#5d3a20,#b07a4a 48%,#4f2f19)','#fff1e2'],['Titanium','linear-gradient(135deg,#6d6a66,#b9b4ac 47%,#5a5753)','#16150f'],['Silver','linear-gradient(135deg,#8f979f,#eef1f4 46%,#868e96)','#15181c'],['Gold','linear-gradient(135deg,#9b7428,#f6e2a6 46%,#8f6a22)','#221803'],['Rose gold','linear-gradient(135deg,#9a5a4c,#f2c4b2 46%,#8b4f42)','#2a110b'],['Platinum','linear-gradient(135deg,#a9b3bd,#fbfdff 44%,#c3ccd6 70%,#98a3ae)','#101418'],['Obsidian','linear-gradient(135deg,#020203,#24252b 46%,#050506)','#ecd08c']];
@@ -2790,8 +2803,8 @@ function renderDay(Q,n,needN){
  const T=S.tgtHP,x=S.wkXP[w]||0,left=needN-n-Q.filter(q=>q.part).length;
  const line=n>=Q.length&&Q.length?'The whole city is lit. Day won.':left<=0?'Today counts. Anything more is a bonus.':S.streak>0?`${left} more to keep it alive`:`${left} more and today counts`;
  same($('dring'),`<div class="city">${skyline(zs,done)}<div class="ov"><div><div class="sk"><b>${S.streak}</b><span>day streak${S.shields?' <span class="shield">'+shieldSvg.repeat(S.shields)+'</span>':''}</span></div><div class="ln">${line}</div></div><button class="rk" data-go="me">${rankOf(S.lv)}<small>Level ${S.lv}</small></button></div>${$('boss').hidden?'':`<div class="wk"><div class="wt"><span>This week</span><span>${x.toLocaleString()} of ${T.toLocaleString()} XP</span></div><div class="wb"><i style="width:${Math.min(100,x/T*100)}%"></i></div></div>`}</div>`);
- const nextZ=(zs.find(q=>!q.ok&&!q.setup)||zs.find(q=>!q.ok)||{}).z;
- const L=dayL(t),tl=zs.map(q=>{const Zn=Z[q.z].n.replace('The ','');let b='',sub='',at=`data-tile="${q.z}"`;const q0=q.qs[0];
+ const zt=zs.filter(x=>x.z!=='engine'),nextZ=(zt.find(q=>!q.ok&&!q.setup)||zt.find(q=>!q.ok)||{}).z;
+ const L=dayL(t),tl=zt.map(q=>{const Zn=Z[q.z].n.replace('The ','');let b='',sub='',at=`data-tile="${q.z}"`;const q0=q.qs[0];
   if(q.floor){b=q0.ok?'Done':'2 minutes';sub=esc(q0.t);at=`data-q="${esc(q0.id)}"`}
   else if(q.setup){const su=q.qs.find(x=>String(x.id).startsWith('su:'));b=su?(su.ready?'Confirm · +':'Set it up · +')+su.xp:'Set it up';sub=su?(su.ready?'Check your setup and bank the XP':esc(SUN[q.z][1])):q.z==='dojo'?'Pick your daily standards':'Pick your daily practices';at=su&&su.ready?`data-qs="suconf:${q.z}"`:`data-go="${q.z}"`}
   else if(q.z==='forge'){const xl=S.R.logs.some(l=>l.date===t&&l.xt),last=S.R.logs.filter(l=>l.date===t&&!l.xt).pop(),ac=S.R.act.filter(a=>a.date===t).pop();b=q.ok?(last?esc(stName(last.name||'Trained')):ac?esc(devSrc(ac)&&ac.lbl||actLabel(ac)):q0.id==='recover'?'Recovered':'Trained'):q0.logged?'Snap it':q0.part?`${q0.part.n-q0.part.left.length} of ${q0.part.n} done`:q0.id==='recover'?'Rest day':'Train';sub=q0.part?'Still to go: '+esc(q0.part.left.join(', '))+' · +'+DBLXP+' XP':q.ok?(q0.via?'Banked via '+(SRCN[q0.via]||'Strava'):'Banked for today'):q0.logged?(q0.via?'Synced from '+(SRCN[q0.via]||'Strava')+'. One photo banks it':'Logged. Tap to take the photo'):q0.id==='recover'?(q0.gate?'Recover, then show it with a photo':'Walk or stretch for 20 minutes'):xl?'Extra logged. Still to go: '+esc(S.R.logs.filter(l=>l.date===t&&l.xt).pop().xt):myEvent()&&myEvent().rd&&!DEMO?`${EVENTS[myEvent().ev]} in ${Math.max(0,Math.round((pd(myEvent().rd)-pd(t))/864e5))} days`:(x=>x&&x.pick)(get('tb.v2'))?'Pick your race and date':(T=>T&&T.state==='planned'&&T.date<=t&&T.name?esc(String(T.name).replace(/^\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*(am|pm)?\s*-\s*/i,'').slice(0,40))+(T.items&&T.items.length===1&&T.items[0].reps?' · '+esc(String(T.items[0].reps).slice(0,20)):''):"Start today's session")(get('tb.today'))}
@@ -2799,7 +2812,7 @@ function renderDay(Q,n,needN){
   else if(q.z==='vault'){const m=sumS(t);b=money(m);sub=q.ok?'Tracked, no impulse buys':(L.sp||[]).length?'Any impulse buys?':'Tap to add a spend'}
   else{const src=q.z==='dojo'?S.R.ds:S.R.sn,due=src?dueOn(src,t):[],dn=due.filter(h=>((src.done||{})[t]||[]).includes(h.id)),nxh=due.find(h=>!dn.includes(h));b=`${dn.length}<small> of ${due.length}</small>`;sub=q.ok?(dn.length<due.length?'Enough for today':'All kept'):nxh&&nxh.n?'Next: '+esc(nxh.n):'Tap to tick'}
   const ph=!DEMO&&(q.z==='forge'&&q0.logged||q.z==='lab'&&!q.ok&&photoDue(t).some(x=>x.z==='lab'));return{...q,h:`<button class="tile${ph?' pho':''}${q.z==='forge'?' w':''}${q.ok?' ok':''}${q.z===nextZ?' nx':''}" ${at} data-z="${q.z}" style="--c:var(--${q.z});--f:${TF[q.z]||0}"><span class="tz"><span>${Zn}</span><span>${q.ok?'✓':ph?CAMI:q.z===nextZ?'Next':''}</span></span><span><span class="tb">${b}</span><span class="ts" style="display:block">${sub}</span></span></button>`}});
- const addT=!DEMO&&G.st&&zs.length<3?`<button class="tile add${zs.some(x=>x.z==='forge')===(zs.length%2===0)?'':' w'}" data-go="zones"><span class="tb">+ Add a zone</span><span class="ts">When you're ready for more</span></button>`:'';
+ const addT=!DEMO&&G.st&&zs.length<3?`<button class="tile add${zt.some(x=>x.z==='forge')===(zt.length%2===0)?'':' w'}" data-go="zones"><span class="tb">+ Add a zone</span><span class="ts">When you're ready for more</span></button>`:'';
  if(same($('tiles'),tl.map(x=>x.h).join('')+addT))requestAnimationFrame(()=>requestAnimationFrame(()=>{tl.forEach(x=>{const e=$('tiles').querySelector(`[data-z="${x.z}"]`);if(e)e.style.setProperty('--f',x.f);TF[x.z]=x.f})}));
  const E=Q.filter(q=>q.extra);same($('extras'),E.map(q=>`<button class="xt" data-q="${esc(q.id)}" aria-pressed="${!!q.ok}" style="--c:var(--${q.z})"><i>${q.ok?'✓':''}</i><span>${esc(q.t)}</span><em>+${q.xp}</em></button>`).join(''))}
 // ---------- Your day: today's sessions, meals, habits and money in order, fitted around wake, bed and work ----------
@@ -2830,6 +2843,7 @@ function dayPlan(){const P=G.dp;if(DEMO||!P||!S||!S.R)return null;const t=today(
   let br=A?A.e+15:up+45;if(wf!=null&&br>wf-10&&up<wf)br=Math.max(up+15,A?A.e+5:wf-20);let lu=R15(Math.max(up+(bed-up)*.39,br+150));const nn=tr.find(x=>x.s<lu+30&&x.e>lu-30&&x.s>=up+180);if(nn)lu=R5(nn.e+10);const di=Math.min(R15(Math.max(bed-180,B?B.e+30:0)),bed-45);let sn=B&&B.s-75>lu+60?B.s-75:R15((lu+di)/2);
   const M=[[0,R5(br),A?'Refuel after training':''],[1,lu,nn?'Refuel after training':B&&B.s-lu<150&&B.s>lu?'Carbs for the session coming up':''],[2,R5(sn),B&&sn<B.s?'Fuel before training':''],[3,di,B&&di>=B.e&&di-B.e<180?'Refuel after training':'']],known=!!(G.ptgt||+((get('hub.profile.v1')||{}).kg)>30),left=Math.max(0,pTgt()-sumP(t)),open=M.filter(m=>!had.has(m[0])&&m[1]>now-60),W=m=>m[0]===2?.6:1,tw=open.reduce((a,m)=>a+W(m),0)||1;
   M.forEach(m=>{const h=had.has(m[0]),o=open.includes(m),g=Math.min(60,R5(left*W(m)/tw));add(m[1],'lab',MEALN[m[0]],h?'Logged':o?[known&&g>=5?`About ${g} g protein`:known?'Protein target hit':'Get some protein in',m[2]].filter(Boolean).join(' · '):'Not logged',h,'data-qlab="log"')})}
+ {const q=Q.find(x=>x.id==='walk');if(q&&(q.auto||!(f&&f.id==='recover')))add(null,'engine',q.t,q.sub,q.ok,q.auto?'data-qgo="engine"':'data-dpx="walk"')}
  // habits, split by when they make sense. "Any time" ones sit in one row at the bottom
  [['dojo','ds','standards'],['sanctum','sn','practices']].forEach(([z,k,w])=>{const src=S.R[k];if(!on(z,t)||!src)return;const dn=new Set((src.done||{})[t]||[]),G3={am:[],pm:[],any:[]},fx=pa(z);dueOn(src,t).forEach(h=>G3[DPSLOT(h.n||'')].push(h));
   const at={am:up+(z==='dojo'?0:15),pm:bed-(z==='dojo'?45:30),any:null},lb={am:'Morning ',pm:'Evening ',any:'All-day '};
@@ -2990,7 +3004,7 @@ function drawQ(){const t=today(),L=dayL(t),p=$('qsp'),z=(QI[QK]||[])[1]||'hq';p.
  if(QK==='weight'){const P=get('hub.profile.v1')||{},H=Object.entries(getL().d).filter(([,x])=>x.kg).sort((a,b)=>a[0].localeCompare(b[0])),last=H.length?H[H.length-1][1].kg:+P.kg||80;
   const K=H.slice(-14).map(x=>x[1].kg),lo=Math.min(...K),hi=Math.max(...K);
   h=qH('Weight','forge')+`<div class="qst"><button data-qn="-0.1" aria-label="Less">−</button><input id="qv" inputmode="decimal" value="${last}" aria-label="Weight in kilograms"><button data-qn="0.1" aria-label="More">+</button></div><p class="small muted" style="text-align:center;margin:2px 0 0">kg</p>${K.length>1?`<svg viewBox="0 0 300 60" style="width:100%;margin-top:10px" role="img" aria-label="Last ${K.length} weigh-ins"><polyline fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round" points="${K.map((k,i)=>(6+i*288/(K.length-1)).toFixed(1)+','+(52-(k-lo)/((hi-lo)||1)*44).toFixed(1)).join(' ')}"/></svg><p class="small muted" style="margin:0">${(K[K.length-1]-K[0]>0?'+':'')+(K[K.length-1]-K[0]).toFixed(1)} kg over ${K.length} weigh-ins</p>`:''}<button class="btn wide" data-qsave="kg">Save</button>`}
- if(QK==='sleep'){const x=getV().s.find(a=>a.date===t);h=qH('Sleep','sanctum')+`<div class="qst"><button data-qn="-0.5" aria-label="Less">−</button><input id="qv" inputmode="decimal" value="${x&&x.h||7.5}" aria-label="Hours slept last night"><button data-qn="0.5" aria-label="More">+</button></div><p class="small muted" style="text-align:center;margin:2px 0 0">hours last night${x&&x.src==='claude'?' · from your watch':''}</p><button class="btn wide" data-qsave="sleep">Save</button>`}
+ if(QK==='sleep'){const x=getV().s.find(a=>a.date===t);h=qH('Sleep',on('engine')?'engine':'sanctum')+`<div class="qst"><button data-qn="-0.5" aria-label="Less">−</button><input id="qv" inputmode="decimal" value="${x&&x.h||7.5}" aria-label="Hours slept last night"><button data-qn="0.5" aria-label="More">+</button></div><p class="small muted" style="text-align:center;margin:2px 0 0">hours last night${x&&x.src==='claude'?' · from your watch':''}</p><button class="btn wide" data-qsave="sleep">Save</button>`}
  if(QK==='work')h=workSheet(t);
  if(String(QK).startsWith('suconf:')){const z=QK.slice(7),L=suSummary(z),xp=SUXP(z,t);h=qH('Confirm your setup',z)+`<p class="small muted" style="margin:0 0 10px">${esc(Z[z].n)}: make sure this is right before you bank it.</p><div class="wcard" style="--forge:var(--${z})">${L.map(([k,v])=>`<div class="ql" style="min-height:38px"><span class="muted">${esc(k)}</span><span style="margin-left:auto;text-align:right">${esc(v)}</span></div>`).join('')}</div><button class="btn wide" data-suok="${z}">Looks right · bank +${xp} XP</button><button class="btn g wide" data-qgo="${z}">Change something</button>`}
  if(QK==='dojo'||QK==='sanctum'){const src=QK==='dojo'?S.R.ds:S.R.sn,due=src?dueOn(src,t):[],dn=new Set(src&&(src.done||{})[t]||[]);h=qH(QK==='dojo'?'Standards':'Practices',QK)+due.map(x=>`<button class="xt" data-qtick="${QK==='dojo'?'ds':'sn'}:${esc(x.id)}" aria-pressed="${dn.has(x.id)}" style="--c:var(--${QK});min-height:54px;font-size:17px"><i style="width:28px;height:28px">${dn.has(x.id)?'✓':''}</i><span>${esc(x.n||'Untitled')}${QK==='sanctum'&&x.id===snReflectId({p:src.h})&&!dn.has(x.id)?'<small style="display:block;font-size:13px;color:var(--soft)">Ticks itself when you write in the Sanctum</small>':QK==='sanctum'&&x.id===snMindId({p:src.h})&&!dn.has(x.id)?'<small style="display:block;font-size:13px;color:var(--soft)">Tap to play today\'s challenge · ticks itself when you finish</small>':''}</span></button>${QK==='dojo'&&isSupp(x.n)&&!((src.px||{})[t]||[]).includes(x.id)?`<button class="xt" data-supp="${esc(x.id)}" style="min-height:46px;padding-left:42px;font-size:15px;font-weight:600;color:var(--dojo)">Add a photo</button>`:''}`).join('')+open(QK,QK==='dojo'?'Edit my standards':'Journal and gratitude')}
@@ -3048,7 +3062,8 @@ function renderZones(){const t=today(),w=wkStart(t),Q=quests(S.R,t,S.Gq,S.cfg),d
   lab(){return `${sumP(t)} of ${pTgt()} g protein today<br><span class="muted">Meal plans, targets and shopping list</span>`},
   dojo(){const d=S.R.ds?dueOn(S.R.ds,t):[],n=d.filter(h=>(S.R.ds.done[t]||[]).includes(h.id)).length;return d.length?`${n} of ${d.length} kept today<br><span class="muted">Your standards and their streaks</span>`:'Set your daily standards'},
   vault(){const m=ds.filter(d=>d>=w).reduce((a,d)=>a+sumS(d),0);return `${money(Math.round(m*100)/100)} spent this week<br><span class="muted">${S.mlv?'Money level '+(S.mlv+1):'Spending, weekly goals and net worth'}</span>`},
-  sanctum(){const d=S.R.sn?dueOn(S.R.sn,t):[],n=d.filter(h=>(S.R.sn.done[t]||[]).includes(h.id)).length;const mt=mindToday();return d.length?`${n} of ${d.length} done today${mt?' · Mind challenge '+esc(mt.score):''}<br><span class="muted">Practices, gratitude and journal</span>`:'Choose your practices'}};
+  sanctum(){const d=S.R.sn?dueOn(S.R.sn,t):[],n=d.filter(h=>(S.R.sn.done[t]||[]).includes(h.id)).length;const mt=mindToday();return d.length?`${n} of ${d.length} done today${mt?' · Mind challenge '+esc(mt.score):''}<br><span class="muted">Practices, gratitude and journal</span>`:'Choose your practices'},
+  engine(){const n=S.R.slp.find(x=>x.date===t),L=wgList(),X=L.length?wgData():null;return `${n&&+n.h?hxHM(+n.h*60)+' slept last night':'Last night isn\'t in yet'}<br><span class="muted">${L.length?L.filter(g=>wgState(g,X).ok).length+' of '+L.length+' goals hit':'Sleep, heart, energy and goals'}</span>`}};
  same($('zones'),ZON().map(z=>{const v=ds.map(d=>S.ev.reduce((a,e)=>a+(e.z===z&&e.date===d?e.xp:0),0)),m=Math.max(1,...v);return `<a class="zc2" href="#${z}" style="--c:var(--${z})"><div class="zr"><div><h3>${Z[z].n}</h3><p>${ln[z]()}</p></div><div class="zb" role="img" aria-label="XP over the last 7 days">${v.map(x=>`<i class="${x?'':'z'}" style="height:${Math.round(x/m*100)}%"></i>`).join('')}</div></div></a>`}).join('')+(DEMO?'':`<div style="margin-top:12px">${siegeBtn()}</div>`)+(DEMO?'':ZK.filter(z=>!on(z)).map(z=>`<div class="zoff" style="--c:var(--${z})"><div><b>${Z[z].n}</b><span>${Z[z].d}</span></div><button class="btn g s" data-zon="${z}" aria-label="Turn on ${Z[z].n}">Turn on</button></div>`).join(''))+`<p class="small muted" style="margin:14px 2px 0">Turn zones on or off, or bring your own plan from Claude, in <button class="linkb" data-open="settings">Settings</button>.</p>`)}
 function renderLogCard(){const t=today(),ds=[...Array(7)].map((_,i)=>addD(t,i-6)),H=Object.entries(DEMO?{}:getL().d).filter(([,x])=>x.kg).sort((a,b)=>a[0].localeCompare(b[0])),T=pTgt(),bar=(f,g,c)=>`<div class="mini">${ds.map(d=>{const v=f(d);return `<div><i class="${v>=g?'ok':''}" style="height:${Math.min(1,v/g)*100}%;${v>=g?'background:var(--'+c+')':''}"></i>${'SMTWTFS'[pd(d).getDay()]}</div>`}).join('')}</div>`;
  $('logcard').innerHTML=`<div class="sh"><h2>Daily numbers</h2><button class="btn g s" data-qs="menu">Log</button></div><div class="small muted">Protein, last 7 days (target ${T} g)</div>${bar(sumP,T,'lab')}<div class="small muted" style="margin-top:14px">Water, last 7 days (2 L line)</div>${bar(d=>dayL(d).w||0,2000,'dojo')}<p style="margin:14px 0 0">${H.length?`<b class="hud" style="font-size:23px">${H[H.length-1][1].kg} kg</b> <span class="small muted">last weighed ${pd(H[H.length-1][0]).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}${H.length>1?`, ${(H[H.length-1][1].kg-H[0][1].kg>0?'+':'')+(H[H.length-1][1].kg-H[0][1].kg).toFixed(1)} kg since ${pd(H[0][0]).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}`:''}</span>`:'<span class="muted small">No weigh-ins yet.</span>'}</p>`}
@@ -3147,7 +3162,7 @@ addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc
 var LABBACK=0;addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc!=='labtoast')return;if(Date.now()-LABBACK<1500)toast('<b>Food logged</b>'+esc(String(e.data.text||'').replace(/^Logged /,'')),'lab')});
 // + → Log food / Build a meal: straight into the Lab's logger, then back to where you were once it closes
 async function openLab(build){if(DEMO){toast('<b>Preview</b>go back to your save to log','hq');return}if(!on('lab')){toast('<b>The Lab is off</b>switch it on in settings','hq');return}const from=document.documentElement.dataset.zone;QRET=from&&from!=='lab'?from:'';show('lab');const f=await mount('lab',$('v-lab'));if(!f){QRET='';return}setTimeout(()=>{try{f.contentWindow.postMessage({mc:'openlog',tab:'search',build:!!build},location.origin)}catch(e){}},60)}
-function mount(z,el){
+function mount(z,el){if(z==='engine')return Promise.resolve(null); // part of this page, not a frame
  return READY[z]=READY[z]||(async()=>{
   el.innerHTML='<div class="ld"><i></i>Loading '+Z[z].n+'…</div>';
   try{
@@ -3164,8 +3179,8 @@ function show(v){
  if(v==='forge'&&document.documentElement.dataset.zone!=='forge'&&FR.forge)try{FR.forge.contentWindow.forgeHome()}catch(e){}
  if(ZK.includes(v)&&G.lastZone!==v){G.lastZone=v;saveG()}
  document.documentElement.dataset.zone=v;if(SHEETZ!==v&&TABH.has('sheet')){SHEETZ='';tabsHide('sheet',false)}if(TABH.has('kb')&&!focusedInput())tabsHide('kb',false);
- $('hq').hidden=v!=='hq';$('v-wire').hidden=v!=='wire';$('v-me').hidden=v!=='me';$('v-zones').hidden=v!=='zones';const wasSiege=!$('v-siege').hidden;$('v-siege').hidden=v!=='siege';if(v==='siege')mountSiege();else if(wasSiege)uprightCheck(true);ZK.forEach(z=>{const el=$('v-'+z);el.hidden=z!==v;if(z===v&&!FR[z])mount(z,el)});
- nav();if(v==='hq'||v==='me'||v==='zones')render(true);if(v==='wire'){render(true);renderWire()}
+ $('hq').hidden=v!=='hq';$('v-wire').hidden=v!=='wire';$('v-me').hidden=v!=='me';$('v-zones').hidden=v!=='zones';const wasSiege=!$('v-siege').hidden;$('v-siege').hidden=v!=='siege';if(v==='siege')mountSiege();else if(wasSiege)uprightCheck(true);ZK.forEach(z=>{const el=$('v-'+z);el.hidden=z!==v;if(z===v&&!FR[z]&&z!=='engine')mount(z,el)});
+ nav();if(v==='hq'||v==='me'||v==='zones'||v==='engine')render(true);if(v==='wire'){render(true);renderWire()}
  if(!IOSAPP)try{history.replaceState(null,'','#'+v)}catch(x){} // iPhones drop camera permission when a Home Screen app's address changes
  vpSoon(30);tourMaybe(v)
 }
@@ -3238,7 +3253,7 @@ function settingsHTML(){
 function pointsHTML(){const n=ZON().length;return `<div class="small muted" style="margin-top:8px">
  <p><b style="color:var(--ink)">Every zone is worth the same:</b> up to 100 points a day for the core action, plus 50 for doing it properly.</p>
  <p>The Forge: a logged session, or recovery on a rest day (100). Every set done, a personal best, or a proper rest day (+50). Two sessions planned: the second adds +50 with its own photo. Rest days need a photo of how you recovered.<br>The Dojo: points for each standard kept that day (up to 100). All of them (+50).<br>The Lab: hit protein (50), and 25 for every meal you log with a photo, up to 4 a day.<br>The Vault: no impulse spending (50), log your spending (50). Both (+50). From 28 December, +50 for each weekly money goal you hit.<br>The Sanctum: points for each practice kept that day (up to 100). All of them (+50).</p>
- <p><b style="color:var(--ink)">Balanced for fewer zones.</b> Zone points are multiplied so a smaller setup can keep up: 5 ÷ the zones in play, times a breadth rate. Running all five earns the top rate. One zone earns 78% of it, two 85%, three 91%, four 96%. So someone who goes all in on one zone finishes a little behind someone who goes all in on five, never miles behind.</p>
+ <p><b style="color:var(--ink)">Balanced for fewer zones.</b> Zone points are multiplied so a smaller setup can keep up: 5 ÷ the zones in play, times a breadth rate. Running five or more earns the top rate. One zone earns 78% of it, two 85%, three 91%, four 96%. So someone who goes all in on one zone finishes a little behind someone who goes all in on five, never miles behind.</p>
  <p>You run ${n} zone${n>1?'s':''}, so your zone points count ×${SCALE(n).toFixed(2)}. A Dojo day with no standards due sits out, and the others count for more that day. Switching zones changes things from today on; past days keep the zones you ran then.</p>
  <p><b style="color:var(--ink)">Never miss twice.</b> One missed day cracks your streak instead of ending it. Make the next day count and it's repaired, with +25 Comeback XP. Two misses in a row reset it (a shield saves one). Days done is a lifetime count and never resets.</p><p><b style="color:var(--ink)">Floor days.</b> On a rough day, swap in 2-minute versions that keep the streak alive for 25 XP each. Four a month, never two in a row, no sweep or streak bonus.</p><p><b style="color:var(--ink)">Your priorities.</b> Each zone's points are weighted Focus ×1.6, Core ×1, Light ×0.6, then rebalanced so your daily total stays the same. Ranking a zone higher makes more of your points depend on it.</p>
  <p><b style="color:var(--ink)">The same for everyone:</b> your own and bonus directives (25 each, up to 100 a day), a clean sweep (+100), your streak (+10 a day, up to 100), and the weekly target (2,000 XP, +300).</p>
@@ -3304,7 +3319,7 @@ const obCity=zs=>{const keep={};ZK.forEach(z=>{keep[z]=CL[z]});const h=skyline(z
 function onb(step){
  const g=OGOAL[OB.g],bar=i=>`<div class="obt">${i?`<button class="obk" data-ob="${i-1}" aria-label="Back">‹</button>`:'<span class="obl">Stay Delusional</span>'}<div class="steps">${[0,1,2].map(k=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div></div>`;
  let h='';
- if(step===0)h=bar(0)+obCity(ZK)+`<h2>What are you fixing first?</h2><p class="muted">Pick one. Add the rest whenever you like.</p>
+ if(step===0)h=bar(0)+obCity(ZK.filter(z=>z!=='engine'))+`<h2>What are you fixing first?</h2><p class="muted">Pick one. Add the rest whenever you like.</p>
   <div class="obo">${Object.entries(OGOAL).map(([k,x])=>`<button data-obg="${k}" style="--c:var(--${x.c})"><b>${x.n}</b><span>${x.d}</span></button>`).join('')}</div>
   <p class="obf"><button class="linkb" data-ob="z">I want all of it</button><button class="linkb" data-ob="preview">Show me what it looks like later</button></p>`;
  if(step===1)h=bar(1)+`<h2>${g.q}</h2><p class="muted">${g.p?"You'll only get programs you can actually do.":g.ev?'Next you pick the exact race and date. The plan counts back from race day.':'This sets your first daily action.'}</p>
@@ -3854,12 +3869,13 @@ function hxReady(D,TR){const t=today(),d=D[t]&&(D[t].sleepMin||D[t].hrv)?t:addD(
  if(us>=30){const q=wk/us,p=q>1.5&&wk>150?1:0;add('Training, last 7 days',hxHM(wk),q>1.15?`${Math.round((q-1)*100)}% more than your usual week`:q<.85?`${Math.round((1-q)*100)}% less than your usual week`:'About your usual week',p)}
  const body=F.filter(f=>!/^Training/.test(f.name)).length;return{F,d,lv:body<2?-1:pts>=3||F.some(f=>f.p===2)&&pts>=2?2:pts>=1?1:0,nights:H.length}}
 // Today: last night's call, the numbers that matter, and how the goals are going. One tap opens the dashboard.
-function hxLine(){const b=$('hxline');if(!b)return;let h='';if(!DEMO){const own=hxOn(),t=today(),L=wgList(),X=L.length?wgData():null,ST=L.map(g=>({g,s:wgState(g,X)})),n=ST.filter(x=>x.s.ok).length,nx=ST.find(x=>!x.s.ok&&x.s.v!=null&&x.g.k!=='sleep'&&!wgLess(x.g)&&WG[x.g.k].p!=='l');
- const gl=L.length?`<span class="gl"><span class="pp" aria-hidden="true">${ST.map(x=>`<i${x.s.ok?' class="ok"':''}></i>`).join('')}</span><span>${n} of ${L.length} goal${L.length===1?'':'s'}${nx?` · ${esc(WG[nx.g.k].f(nx.g.t-nx.s.v))}${{steps:' steps',days:nx.g.t-nx.s.v===1?' session':' sessions',hrs:' training',run:' running',ride:' riding',swim:' swimming',im:' intensity'}[nx.g.k]||''} to go`:n===L.length?' done':''}</span></span>`:own?'<span class="gl"><span style="color:var(--brass);font-weight:600">Set goals your watch tracks</span></span>':'';
+function hxLine(){const b=$('hxline');if(!b)return;let h='';if(!DEMO){const own=hxOn(),en=on('engine'),EQ=en?engQ():[],eg=EQ.find(q=>!q.ok&&!q.setup),su=EQ.find(q=>q.setup),zl=en?`<span class="zl"><span>Engine Room</span><span>${!eg&&EQ.length&&!su?'✓ Done':su?(su.ready?'Confirm your setup':'Pick a goal to set it up')+' · +'+su.xp+' XP':'Next: '+esc(eg?eg.t.charAt(0).toLowerCase()+eg.t.slice(1):'')}</span></span>`:'',t=today(),L=wgList(),X=L.length?wgData():null,ST=L.map(g=>({g,s:wgState(g,X)})),n=ST.filter(x=>x.s.ok).length,nx=ST.find(x=>!x.s.ok&&x.s.v!=null&&x.g.k!=='sleep'&&!wgLess(x.g)&&WG[x.g.k].p!=='l');
+ const gl=L.length?`<span class="gl"><span class="pp" aria-hidden="true">${ST.map(x=>`<i${x.s.ok?' class="ok"':''}></i>`).join('')}</span><span>${n} of ${L.length} goal${L.length===1?'':'s'}${nx&&!(en&&nx.g.k==='steps')?` · ${esc(WG[nx.g.k].f(nx.g.t-nx.s.v))}${{steps:' steps',days:nx.g.t-nx.s.v===1?' session':' sessions',hrs:' training',run:' running',ride:' riding',swim:' swimming',im:' intensity'}[nx.g.k]||''} to go`:n===L.length?' done':''}</span></span>`:own?'<span class="gl"><span style="color:var(--brass);font-weight:600">Set goals your watch tracks</span></span>':'';
  if(own){const D=getGm().days,x=D[t]||{},r=hxReady(D,hxTrain()),nw=r.d===t,p=r.F.filter(f=>f.p).map(f=>f.name==='HRV'?'low HRV':f.name==='Sleep'?'short sleep':f.name==='Resting heart rate'?'heart rate up':'big training week');
   const hd=!nw?['var(--lock)','Last night isn\'t in yet','sync your watch']:r.lv<0?['var(--lock)','Learning your normal','needs about 7 nights']:[['var(--lab)','var(--vault)','var(--forge)'][r.lv],['Good to go','Stay in control today','Take it easy today'][r.lv],p.join(', ')];
   const N=[['Sleep',x.sleepMin&&hxHM(x.sleepMin)],['HRV',x.hrv],['Battery',x.bb||x.bbh],['Steps',x.steps!=null&&x.steps.toLocaleString()]].filter(q=>q[1]);
-  h=`<button class="hxln" data-hxgo="1" aria-label="Open body and health"><span class="hd"><i style="background:${hd[0]}"></i><b>${hd[1]}</b><span>${hd[2]}</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>${N.length?`<span class="nm">${N.map(q=>`<span><b>${q[1]}</b><small>${q[0]}</small></span>`).join('')}</span>`:''}${gl}</button>`}
+  h=`<button class="hxln" data-hxgo="1" aria-label="Open ${en?'the Engine Room':'body and health'}">${zl}<span class="hd"><i style="background:${hd[0]}"></i><b>${hd[1]}</b><span>${hd[2]}</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>${N.length?`<span class="nm">${N.map(q=>`<span><b>${q[1]}</b><small>${q[0]}</small></span>`).join('')}</span>`:''}${gl}</button>`}
+ else if(en){const n1=S.R.slp.find(x=>x.date===t&&+x.h>0);h=`<button class="hxln" data-hxgo="1" aria-label="Open the Engine Room">${zl}<span class="nm" style="justify-content:flex-start;gap:28px"><span><b>${n1?hxHM(+n1.h*60):'Not in yet'}</b><small>Sleep</small></span></span>${gl}</button>`}
  else if(L.length)h=`<button class="hxln" data-hxgo="1" aria-label="Open your goals">${gl}</button>`}if(b.innerHTML!==h)b.innerHTML=h}
 function hxTodayHTML(D,TR){const r=hxReady(D,TR),T=get('tb.today'),t=today(),done=T&&T.date===t&&T.doneToday,ses=T&&T.date===t&&T.state==='planned'&&!done?String(T.name||'').replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\s*(?:PM|AM)?\s*[-–·:]\s*/i,''):'';
  const low=r.F.filter(f=>f.p).map(f=>f.name==='HRV'?'HRV is below your normal':f.name==='Sleep'?'you were short on sleep':f.name==='Resting heart rate'?'your resting heart rate is up':'you\'ve trained a lot more than usual this week'),why=low.length?low.length>1?low.slice(0,-1).join(', ')+' and '+low[low.length-1]:low[0]:'',W=why?why.charAt(0).toUpperCase()+why.slice(1):'';
@@ -3891,16 +3907,17 @@ function hxTrainHTML(TR,D,days){const k=HXR===14?4:HXR===30?6:13,W=hxWeeks(TR,k)
  let g=`<line x1="0" x2="${w-R}" y1="${Y(tick)}" y2="${Y(tick)}" stroke="var(--line)"/><text x="${w-R+6}" y="${Y(tick)+4}">${tick/60} h</text><line x1="0" x2="${w-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>`;
  W.forEach((x,i)=>{let y=0;const cx=st*(i+.5);used.forEach(s=>{if(!x[s])return;const a=Y(y+x[s]),b=Y(y)-(y?2:0);g+=`<rect x="${cx-bw/2}" width="${bw}" y="${a}" height="${Math.max(1,b-a)}" rx="2" fill="var(${HXSP[s][1]})"/>`;y+=x[s]});if(i===k-1||k<8||i===0)g+=`<text x="${cx}" y="${h-3}" text-anchor="middle">${i===k-1?'This wk':hxDay(x.w,{day:'numeric',month:k<8?'short':'numeric'})}</text>`});
  HXC.tr={days:W.map(x=>x.w),say:W.map(x=>x.sum?used.filter(s=>x[s]).map(s=>HXSP[s][0]+' '+hxHM(x[s])).join(', '):'Nothing logged'),L:0,st,n:k,wk:1};
- const now=W[k-1],V=days.map(d=>(D[d]||{}).vo2??null),vo=V.filter(x=>x!=null),im=[...Array(7)].reduce((t,_,i)=>t+(+(D[addD(wkStart(today()),i)]||{}).im||0),0);
+ const now=W[k-1];
  return `<div class="card"><div class="hxh"><h2>Training</h2><span class="small muted">Watch and Strava</span></div><div class="hxv">${hxHM(now.sum)}<small>this week</small></div>
  <div class="hxc" data-hx="tr"><div class="hxr"><span>Time per week</span><span class="rd"></span></div><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Training time per week by sport">${g}<line class="x" y1="${T}" y2="${T+ph}" stroke="var(--ink)" opacity="0"/></svg></div>
  <div class="hxl">${used.map(s=>`<span><i style="background:var(${HXSP[s][1]})"></i>${HXSP[s][0]}</span>`).join('')}</div>
- ${vo.length?`<p class="hxs">VO2 max <b>${vo[vo.length-1]}</b>${vo.length>1&&Math.abs(vo[vo.length-1]-vo[0])>=.3?`, ${vo[vo.length-1]>vo[0]?'up':'down'} ${Math.abs(vo[vo.length-1]-vo[0]).toFixed(1)} over this time`:', steady'}. It moves slowly: judge it over months.</p>`:''}
- ${im?`<p class="hxs">Intensity minutes this week: <b>${im}</b>. The health target is 150.</p>`:''}</div>`}
+ ${on('engine')?'':hxFit(D,days)}</div>`}
+function hxFit(D,days){const V=days.map(d=>(D[d]||{}).vo2??null),vo=V.filter(x=>x!=null),im=[...Array(7)].reduce((t,_,i)=>t+(+(D[addD(wkStart(today()),i)]||{}).im||0),0);return `${vo.length?`<p class="hxs">VO2 max <b>${vo[vo.length-1]}</b>${vo.length>1&&Math.abs(vo[vo.length-1]-vo[0])>=.3?`, ${vo[vo.length-1]>vo[0]?'up':'down'} ${Math.abs(vo[vo.length-1]-vo[0]).toFixed(1)} over this time`:', steady'}. It moves slowly: judge it over months.</p>`:''}
+ ${im?`<p class="hxs">Intensity minutes this week: <b>${im}</b>. The health target is 150.</p>`:''}`}
 function hxRender(c){try{const G0=getGm(),D=G0.days,TR=hxTrain(),n=HXR,days=[...Array(n)].map((_,i)=>addD(today(),i-n+1)),S=k=>days.map(d=>D[d]&&D[d][k]!=null?D[d][k]:null),any=k=>S(k).some(x=>x!=null),last=k=>{for(let i=n-1;i>=0;i--){const x=D[days[i]];if(x&&x[k]!=null)return{v:x[k],d:days[i],x}}return null};
  const when=d=>d===today()?'last night':'night to '+hxDay(d,{weekday:'short',day:'numeric'});
  if(!Object.keys(D).length){c.innerHTML=`<div class="card" style="margin-bottom:14px"><h2>Body and health</h2><p class="hxs" style="margin-top:8px">${GMBUSY?'Getting your numbers from Garmin…':'Nothing from Garmin yet. Sync your watch, then tap Sync now.'}</p><p style="margin:12px 0 0"><button class="btn s" data-garmin="sync"${GMBUSY?' disabled':''}>Sync now</button></p></div>`;return}
- const K=[];
+ const K=[],E=on('engine'),B=E?[]:K; // with the Engine Room on, training and weight stay in You, Body
  const sl=last('sleepMin');if(sl){const x=sl.x,P=[['Deep','deep','--slp1'],['Light','light','--slp2'],['REM','rem','--slp3'],['Awake','awake','--slp4']].filter(p=>x[p[1]]),bs=S('bs').filter(v=>v!=null).map(v=>(v+720)%1440),be=S('be').filter(v=>v!=null);
   const ns=S('sleepMin').filter(v=>v!=null),good=ns.filter(v=>v>=420).length;
   K.push(`<div class="card"><div class="hxh"><h2>Sleep</h2><span class="small muted">${when(sl.d)}</span></div><div class="hxv">${hxHM(sl.v)}${x.sleepScore?`<small>score ${x.sleepScore}</small>`:''}</div>
@@ -3911,8 +3928,8 @@ function hxRender(c){try{const G0=getGm(),D=G0.days,TR=hxTrain(),n=HXR,days=[...
   K.push(`<div class="card"><div class="hxh"><h2>Heart and recovery</h2><span class="small muted">${when((hv||rh).d)}</span></div><div style="display:flex;gap:28px;flex-wrap:wrap">${hv?`<div class="hxv">${hv.v}<small>ms HRV</small></div>`:''}${rh?`<div class="hxv">${rh.v}<small>bpm resting</small></div>`:''}</div>
   ${hv?hxChart('hv',days,{v:S('hrv'),c:'var(--sanctum)',t:band?'HRV, shaded is your normal':'HRV',u:' ms',band}):''}
   ${rh?hxChart('rh',days,{v:S('rhr'),c:'var(--forge)',t:'Resting heart rate',u:' bpm',pad:2}):''}
-  <p class="hxs">Higher HRV and a lower resting heart rate usually mean you've recovered. Go by the trend, not one night.</p></div>`)}
- const tr=hxTrainHTML(TR,D,days);if(tr)K.push(tr);
+  <p class="hxs">Higher HRV and a lower resting heart rate usually mean you've recovered. Go by the trend, not one night.</p>${E?hxFit(D,days):''}</div>`)}
+ const tr=hxTrainHTML(TR,D,days);if(tr)B.push(tr);
  const bh=last('bbh'),ss=last('stress');if(bh&&any('bbl')||ss){const b7=hxAvg(S('bbh').slice(-7)),a=hxAvg(S('stress'));
   K.push(`<div class="card"><div class="hxh"><h2>Energy and stress</h2><span class="small muted">${hxDay((bh||ss).d,{weekday:'short',day:'numeric'})}</span></div><div style="display:flex;gap:28px;flex-wrap:wrap">${bh?`<div class="hxv">${bh.v}<small>top battery</small></div>`:''}${ss?`<div class="hxv">${ss.v}<small>stress</small></div>`:''}</div>
   ${bh&&any('bbl')?hxChart('bb',days,{kind:'span',v:S('bbh'),lo:S('bbl'),c:'var(--lab)',t:'Body battery, low to high'}):''}
@@ -3921,14 +3938,16 @@ function hxRender(c){try{const G0=getGm(),D=G0.days,TR=hxTrain(),n=HXR,days=[...
  // weight: the app's own weigh-ins and Garmin's together
  const LG=getL().d,kgv=days.map(d=>LG[d]&&+LG[d].kg?+LG[d].kg:(D[d]||{}).kg??null),kl=kgv.map((v,i)=>[v,days[i]]).filter(p=>p[0]!=null),wk=Object.keys(D).filter(d=>D[d].kg&&d>=addD(today(),-14)).sort().pop(),offer=wk&&!(LG[wk]&&LG[wk].kg)?{d:wk,kg:D[wk].kg}:null,sp=any('steps'),kc=hxAvg(S('kcal').slice(0,-1));
  if(kl.length||sp){const a=kl[0],z=kl[kl.length-1],df=kl.length>1?z[0]-a[0]:0,sd=hxAvg(S('steps').slice(0,-1)),lp=last('steps');
-  K.push(`<div class="card"><div class="hxh"><h2>Weight and moving</h2></div><div style="display:flex;gap:28px;flex-wrap:wrap">${z?`<div class="hxv">${z[0].toFixed(1)}<small>kg</small></div>`:''}${lp?`<div class="hxv">${lp.v.toLocaleString()}<small>steps ${lp.d===today()?'today':hxDay(lp.d,{weekday:'short'})}</small></div>`:''}</div>
-  ${kl.length>1?hxChart('kg',days,{v:kgv,c:'var(--brass)',t:'Weight',u:' kg',f:y=>y.toFixed(1),pad:.5,gap:21}):''}
-  ${sp?hxChart('st',days,{kind:'bar',v:S('steps'),c:'var(--dojo)',t:'Steps',f:y=>Math.round(y).toLocaleString(),ft:y=>y/1000+'k',ticks:[5000,10000].filter(y=>y<=Math.max(...S('steps').map(v=>v||0)))}):''}
-  <p class="hxs">${kl.length>1?`Weight ${Math.abs(df)<.3?'steady':(df>0?'up ':'down ')+'<b>'+Math.abs(df).toFixed(1)+' kg</b>'} since ${hxDay(a[1],{day:'numeric',month:'short'})}. `:''}${kc?`Garmin estimates you burn about <b>${(Math.round(kc/50)*50).toLocaleString()} calories</b> a day.`:''}</p>
-  ${offer?`<div class="tg"><div><b style="color:var(--ink)">Garmin weigh-in: ${esc(offer.kg)} kg</b><span>${hxDay(offer.d)} · add it to your weight log?</span></div><button class="btn g s" data-garmin="kg" data-d="${esc(offer.d)}">Log it</button></div>`:''}</div>`)}
- const cols=[['Sleep','sleepMin',hxHM],['HRV','hrv'],['Resting','rhr'],['Stress','stress'],['Battery','bbh'],['Steps','steps',v=>v.toLocaleString()],['kg','kg',v=>v.toFixed(1)]].filter(q=>any(q[1])),miss=[['sleep','sleepMin'],['sleep stages','deep'],['HRV','hrv'],['resting heart rate','rhr'],['stress','stress'],['body battery','bbh'],['VO2 max','vo2'],['steps','steps']].filter(q=>!Object.values(D).some(x=>x[q[1]]!=null)).map(q=>q[0]);
+  const kgV=z?`<div class="hxv">${z[0].toFixed(1)}<small>kg</small></div>`:'',stV=lp?`<div class="hxv">${lp.v.toLocaleString()}<small>steps ${lp.d===today()?'today':hxDay(lp.d,{weekday:'short'})}</small></div>`:'',
+   kgC=kl.length>1?hxChart('kg',days,{v:kgv,c:'var(--brass)',t:'Weight',u:' kg',f:y=>y.toFixed(1),pad:.5,gap:21}):'',stC=sp?hxChart('st',days,{kind:'bar',v:S('steps'),c:'var(--dojo)',t:'Steps',f:y=>Math.round(y).toLocaleString(),ft:y=>y/1000+'k',ticks:[5000,10000].filter(y=>y<=Math.max(...S('steps').map(v=>v||0)))}):'',
+   kgT=kl.length>1?`Weight ${Math.abs(df)<.3?'steady':(df>0?'up ':'down ')+'<b>'+Math.abs(df).toFixed(1)+' kg</b>'} since ${hxDay(a[1],{day:'numeric',month:'short'})}. `:'',kcT=kc?`Garmin estimates you burn about <b>${(Math.round(kc/50)*50).toLocaleString()} calories</b> a day.`:'',
+   ofT=offer?`<div class="tg"><div><b style="color:var(--ink)">Garmin weigh-in: ${esc(offer.kg)} kg</b><span>${hxDay(offer.d)} · add it to your weight log?</span></div><button class="btn g s" data-garmin="kg" data-d="${esc(offer.d)}">Log it</button></div>`:'',
+   card=(h,v,c,t,o)=>`<div class="card"><div class="hxh"><h2>${h}</h2></div><div style="display:flex;gap:28px;flex-wrap:wrap">${v}</div>${c}${t?`<p class="hxs">${t}</p>`:''}${o||''}</div>`;
+  if(E){if(sp)K.push(card('Moving',stV,stC,kcT));if(kl.length)B.push(card('Weight',kgV,kgC,kgT,ofT))}else K.push(card('Weight and moving',kgV+stV,kgC+stC,kgT+kcT,ofT))}
+ const cols=[['Sleep','sleepMin',hxHM],['HRV','hrv'],['Resting','rhr'],['Stress','stress'],['Battery','bbh'],['Steps','steps',v=>v.toLocaleString()],...(E?[]:[['kg','kg',v=>v.toFixed(1)]])].filter(q=>any(q[1])),miss=[['sleep','sleepMin'],['sleep stages','deep'],['HRV','hrv'],['resting heart rate','rhr'],['stress','stress'],['body battery','bbh'],['VO2 max','vo2'],['steps','steps']].filter(q=>!Object.values(D).some(x=>x[q[1]]!=null)).map(q=>q[0]);
  const op=c.querySelector('.hxd');const isOp=op&&op.open;
- c.innerHTML=`<div class="hxg">${hxTodayHTML(D,TR)}<div class="card hxw wgc"></div><div class="hxw" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="tabs" role="group" aria-label="How far back">${[[14,'2 weeks'],[30,'30 days'],[90,'90 days']].map(([v,l])=>`<button data-hxr="${v}" aria-pressed="${v===n}">${l}</button>`).join('')}</div><span class="small muted">Garmin, ${esc(stAgo(G0.last))} <button class="linkb" data-garmin="sync"${GMBUSY?' disabled':''}>${GMBUSY?'Syncing…':'Sync now'}</button></span></div>
+ {const hb=$('hxbody');if(hb)hb.innerHTML=E&&B.length?`<div class="hxg">${B.join('')}</div>`:''}
+ c.innerHTML=`<div class="hxg">${hxTodayHTML(D,TR)}${E?'<div class="card hxw engt"></div>':''}<div class="card hxw wgc"></div><div class="hxw" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="tabs" role="group" aria-label="How far back">${[[14,'2 weeks'],[30,'30 days'],[90,'90 days']].map(([v,l])=>`<button data-hxr="${v}" aria-pressed="${v===n}">${l}</button>`).join('')}</div><span class="small muted">Garmin, ${esc(stAgo(G0.last))} <button class="linkb" data-garmin="sync"${GMBUSY?' disabled':''}>${GMBUSY?'Syncing…':'Sync now'}</button></span></div>
  ${K.join('')}<details class="card hxw hxd"${isOp?' open':''}><summary>Every day, in numbers</summary><div style="overflow-x:auto"><table><thead><tr><th>Day</th>${cols.map(q=>`<th>${q[0]}</th>`).join('')}</tr></thead><tbody>${[...days].reverse().filter(d=>D[d]).map(d=>`<tr><td>${hxDay(d)}</td>${cols.map(q=>`<td>${D[d][q[1]]==null?'–':(q[2]||(v=>v))(D[d][q[1]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>
  <p class="hxs hxw" style="font-size:13px">${miss.length?`Not coming through from Garmin yet: ${miss.join(', ')}. `:''}Only you see this.${GMERR?` <span class="err">${esc(GMERR)}</span>`:''}</p></div>`}catch(e){console.error('health',e)}}
 // touch or hover a chart to read a day; let go and it goes back to the average
@@ -3937,7 +3956,7 @@ const mv=e=>{const v=e.target.closest&&e.target.closest('.hxc svg');if(!v){rest(
  const q=v.getBoundingClientRect(),x=(e.clientX-q.left)/q.width*340;let i=Math.max(0,Math.min(C.n-1,Math.floor((x-C.L)/C.st)));if(!C.say[i])for(let k=1;k<C.n;k++){if(C.say[i-k]){i-=k;break}if(C.say[i+k]){i+=k;break}}
  r.innerHTML=(C.wk?'From '+hxDay(C.days[i],{day:'numeric',month:'short'}):hxDay(C.days[i]))+' <b>'+C.say[i]+'</b>';const l=b.querySelector('.x'),cx=C.L+C.st*(i+.5);l.setAttribute('x1',cx);l.setAttribute('x2',cx);l.setAttribute('opacity','.35')};
 document.addEventListener('pointermove',mv,{passive:true});document.addEventListener('pointerdown',mv,{passive:true});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hxr]');if(b){HXR=+b.dataset.hxr;renderGarmin()}if(e.target.closest&&e.target.closest('[data-hxgo]')){show('me');const y=document.querySelector('#youtabs [data-yt="body"]');if(y)y.click();scrollTo(0,0)}})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hxr]');if(b){HXR=+b.dataset.hxr;renderGarmin()}if(e.target.closest&&e.target.closest('[data-hxgo]')){if(ZON().includes('engine')){show('engine');$('v-engine').scrollTop=0;return}show('me');const y=document.querySelector('#youtabs [data-yt="body"]');if(y)y.click();scrollTo(0,0)}})}
 // ---------- Goals that track themselves: set a target once, the watch (and anything you log) does the ticking ----------
 // G.wg: [{k,t,at,s0,sk,done}] one per kind. G.wx: {'2026-12-27|steps':10} what each win paid, kept so old days never change.
 // G.wk: {'2026-12-27|ds:id':1} ticks the watch has made, so a tick you take off yourself stays off.
@@ -3959,7 +3978,7 @@ const WG={
 let WGE=null; // the goal being set: {k,t}, or {list:1} for the picker
 const wgList=()=>(Array.isArray(G.wg)?G.wg:[]).filter(g=>g&&WG[g.k]&&isFinite(+g.t));
 // everything the goals read, gathered once per use
-function wgData(){const D=gmIsOwner()?getGm().days:{},SL={},KG={},A={};getV().s.forEach(x=>{if(+x.h>0)SL[x.date]=+x.h});Object.entries(D).forEach(([d,x])=>{if(x.sleepMin&&!SL[d])SL[d]=x.sleepMin/60;if(x.kg)KG[d]=x.kg});
+function wgData(){const D=gmIsOwner()?getGm().days:{},SL={},KG={},A={};getV().s.forEach(x=>{if(+x.h>0&&!(x.src==='garmin'&&(D[x.date]||{}).sleepMin))SL[x.date]=+x.h});Object.entries(D).forEach(([d,x])=>{if(x.sleepMin&&!SL[d])SL[d]=x.sleepMin/60;if(x.kg)KG[d]=x.kg});
  Object.entries(getL().d).forEach(([d,x])=>{if(x&&+x.kg)KG[d]=+x.kg});
  const day=d=>A[d]=A[d]||{n:0,min:0,run:0,ride:0,swim:0,walk:0,by:[]};
  vActs().forEach(a=>{const o=day(a.date);if(a.type!=='walk')o.n++;o.min+=+a.min||0;if(o[a.type]!=null)o[a.type]+=+a.km||0;o.by.push(a)});
@@ -3994,7 +4013,28 @@ function wgProves(text,d,X){const s=String(text||'').toLowerCase().replace(/(\d)
  if(m=s.match(/(\d+(?:\.\d+)?)\s*(?:min|minutes?)\b/))return L.reduce((t,a)=>t+(+a.min||0),0)>=+m[1];
  if(m=s.match(/(\d+(?:\.\d+)?)\s*(?:km|k|kms|kilomet\w*)\b/))return L.reduce((t,a)=>t+(+a.km||0),0)>=+m[1]-.05;
  return false}
-function wgRun(){if(DEMO||!S)return;try{const t=today(),X=wgData(),J=JSON.stringify(G);G.wx=G.wx||{};G.wk=G.wk||{};const won=[];
+// ---------- the Engine Room: a zone of its own for sleep, heart, energy, steps and the goals above ----------
+// It's part of this page, not a frame. #engbox (tasks, dashboard, goals) sits in the zone when it's on and in You, Body when it's off, so nothing shows twice.
+const engSteps=()=>{if(!hxOn())return false;const D=getGm().days,t=today();for(let i=0;i<14;i++)if((D[addD(t,-i)]||{}).steps!=null)return true;return false};
+const engStepT=()=>{const g=wgList().find(x=>x.k==='steps');return g?+g.t:8000};
+const engQ=()=>quests(S.R,today(),G.q,G).filter(q=>q.z==='engine'&&!q.extra);
+// the steps, walk or rest-day task: written to the day once it's proven, so it stays when Garmin's own history rolls off
+function engTick(t,X){const st=engSteps(),T=engStepT();for(let i=0;i<7;i++){const d=addD(t,-i),key=d+'|q:walk';if(!on('engine',d)||G.wk[key]||(G.q[d]||[]).includes('walk'))continue;
+ const wk=((X.A[d]||{}).by||[]).filter(a=>a.type==='walk').reduce((n,a)=>n+(+a.min||0),0)>=20,rc=quests(S.R,d,G.q,G).some(q=>q.id==='recover'&&(q.ok||q.logged));
+ if(st&&((X.D[d]||{}).steps||0)>=T||wk||!st&&rc){(G.q[d]=G.q[d]||[]).push('walk');G.wk[key]=1}}}
+// a connected Garmin turns the zone on once; anyone else turns it on themselves
+function engAuto(){if(G.zones.engine!==undefined||!G.onb||!S||!hxOn())return;G.zones={...G.zones,engine:true};recordZones();saveG();nav();setTimeout(()=>render(true),0)}
+function engPlace(){const box=$('engbox'),en=on('engine')&&!DEMO,to=$(en?'engin':'engout');if(box&&box.parentElement!==to)to.appendChild(box);
+ const l=$('englink');if(l){const h=DEMO?'':en?'<div class="tg" style="margin:0 0 14px;--c:var(--engine)"><div><b>Sleep, heart, energy and goals</b><span>They live in the Engine Room now.</span></div><button class="btn g s" data-go="engine">Open</button></div>':'<div class="tg" style="margin:0 0 14px;--c:var(--engine)"><div><b>The Engine Room</b><span>Give sleep, steps and these goals their own zone. It adds two easy daily tasks.</span></div><button class="btn g s" data-zon="engine">Turn on</button></div>';if(l.innerHTML!==h)l.innerHTML=h}
+ if(!en||!hxOn()){const hb=$('hxbody');if(hb)hb.innerHTML=''}}
+function engDraw(){const en=on('engine')&&!DEMO&&S,own=hxOn(),Q=en?engQ():[],su=Q.find(q=>q.setup),D=Q.filter(q=>!q.setup&&!q.id.startsWith('su:'));
+ const row=q=>{const at=q.id==='esl'?(own?q.ok?'':'data-garmin="sync"':'data-qs="sleep"'):q.auto?'':q.floor?`data-dpx="${esc(q.id)}"`:'data-dpx="walk"',tag=at?'button':'div';return `<${tag} class="xt${q.ok?' kd':''}" ${at}${at?` aria-pressed="${!!q.ok}"`:''} style="--c:var(--engine)"><i>${q.ok?'✓':''}</i><span>${esc(q.id==='esl'&&q.ok?'Last night\'s sleep is in':q.t)}${q.id==='walk'&&q.auto?` <small class="muted">${esc(q.sub)}</small>`:q.id==='esl'&&!q.ok&&own?' <small class="muted">tap to sync</small>':''}</span><em>+${q.xp}</em></${tag}>`};
+ const h=!en?'':`<div class="hxh"><h2>Today</h2><span class="small muted">${D.filter(q=>q.ok).length} of ${D.length} done</span></div>${D.map(row).join('')}${su?su.ready?`<button class="btn wide" data-qs="suconf:engine">Confirm your setup · +${su.xp} XP</button>`:`<p class="hxs">Pick one goal below and get a night of sleep in to finish setting up. +${su.xp} XP once.</p>`:'<p class="hxs">A night of 7 hours or more earns extra.</p>'}`;
+ const e=$('engt');if(e){e.hidden=!en||own;e.innerHTML=own?'':h}const c=document.querySelector('#gmcard .engt');if(c)c.innerHTML=h;
+ const sl=$('engsl');if(sl){sl.hidden=!en||own;if(en&&!own){const days=[...Array(14)].map((_,i)=>addD(today(),i-13)),N={};S.R.slp.forEach(x=>{if(+x.h>0)N[x.date]=+x.h*60});const v=days.map(d=>N[d]??null),ns=v.filter(x=>x!=null);
+  sl.innerHTML=`<div class="hxh"><h2>Sleep</h2><button class="linkb" data-qs="sleep">Log last night</button></div>${ns.length>1?hxChart('esl',days,{kind:'bar',v,c:'var(--slp2)',t:'Hours each night',f:hxHM,ticks:[],ref:[420,'7 h']})+`<p class="hxs"><b>${ns.filter(x=>x>=420).length} of ${ns.length}</b> nights were 7 hours or more.</p>`:'<p class="hxs">Log a couple of nights and your sleep chart starts here.</p>'}`}}}
+function wgRun(){if(DEMO||!S)return;try{if(hxOn())gmNights(getGm()); // nights already here count straight away, not only after the next sync
+ const t=today(),X=wgData(),J=JSON.stringify(G);G.wx=G.wx||{};G.wk=G.wk||{};const won=[];
  wgList().forEach(g=>{const w=WG[g.k],pay=k=>{const key=k+'|'+g.k;if(!G.wx[key]){G.wx[key]=WGXP[w.p];won.push(g)}};
   if(w.p==='d')for(let i=0;i<7;i++){const d=addD(t,-i);if(d<g.at||d===g.sk||(g.k!=='steps'&&d===g.at))continue;if(wgHit(g,wgVal(g.k,d,X)))pay(d)}
   else if(w.p==='w')[0,1].forEach(i=>{const d=addD(wkStart(t),-7*i);if(d<wkStart(g.at)||d===g.sk)return;if(wgHit(g,wgVal(g.k,d,X)))pay(d)});
@@ -4004,6 +4044,7 @@ function wgRun(){if(DEMO||!S)return;try{const t=today(),X=wgData(),J=JSON.string
  [addD(t,-1),t].forEach(d=>{if(from&&d<addD(from,-1))return;
   if(on('dojo',d)){const o=ds||get('ds.v1');if(o&&!o.sample&&Array.isArray(o.h))dueOn(o,d).forEach(h=>{const key=d+'|ds:'+h.id;if(!h||G.wk[key]||h.at&&h.at>d)return;const a=(o.done||{})[d]||[];if(a.includes(h.id)||!wgProves(h.n,d,X))return;o.done=o.done||{};(o.done[d]=o.done[d]||[]).push(h.id);G.wk[key]=1;ds=o;hits.push(h.n)})}
   quests(S.R,d,G.q,G).forEach(q=>{if(q.ok||!(q.custom||q.bonus||q.focus))return;const key=d+'|q:'+q.id;if(G.wk[key]||!wgProves(q.t,d,X))return;(G.q[d]=G.q[d]||[]).push(q.id);G.wk[key]=1;hits.push(q.t)})});
+ engTick(t,X);
  if(ds){put('ds.v1',ds);if(FR.dojo&&document.documentElement.dataset.zone!=='dojo'){FR.dojo=null;READY.dojo=null;const el=$('v-dojo');if(el)el.innerHTML=''}}
  const cut=addD(t,-14);Object.keys(G.wk).forEach(k=>{if(k.slice(0,10)<cut)delete G.wk[k]});
  if(JSON.stringify(G)!==J)saveG();
@@ -4041,7 +4082,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    if(w.p!=='l'&&wgHit(g,wgVal(kk,wgNow(g),X)))g.sk=wgNow(g); // already there when you set it: it starts paying from the next day or week
    G.wg=[...wgList().filter(x=>x.k!==kk),g].sort((p,q)=>Object.keys(WG).indexOf(p.k)-Object.keys(WG).indexOf(q.k));saveG();SYNC.scan();toast(`<b>Goal set</b>${esc(w.tx(g.t))}`,'hq')}WGE=null;render(true);return}
  wgDraw()});
-function renderGarmin(){try{const own=gmIsOwner(),c=$('gmcard');if(c){c.hidden=!own;if(own)hxRender(c)}hxLine();wgDraw();const p=$('gmset');if(p)p.innerHTML=gmPanelHTML();renderWatch();wtCheck()}catch(e){}}
+function renderGarmin(){try{engAuto();engPlace();const own=gmIsOwner(),c=$('gmcard');if(c){c.hidden=!own;if(own)hxRender(c)}hxLine();wgDraw();if(S)engDraw();const p=$('gmset');if(p)p.innerHTML=gmPanelHTML();renderWatch();wtCheck()}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-garmin]');if(!b||DEMO)return;const k=b.dataset.garmin;
  if(k==='sync')gmSync(true);
  if(k==='strava'){const s=$('stset');if(s){s.scrollIntoView({behavior:'smooth',block:'center'});const a=s.querySelector('[data-strava="connect"]');if(a)setTimeout(()=>{try{a.focus()}catch(x){}},400)}}

@@ -49,7 +49,9 @@ This uses Garmin's **Personal API**: a key you make for your own Garmin data. Ga
 
 ## First-time check (with Claude)
 
-**Goals that track themselves** (You → Body): sleep, bedtime, steps, weekly sessions, hours and km, intensity minutes, resting heart rate, VO2 max and weight. Daily wins pay 10 XP, weekly 30, longer ones 100. Everyone gets the ones Strava and their own logs can fill; the rest need Garmin. The watch also ticks Dojo standards and your own directives when their name states something it can prove, such as "In bed by 11pm" or "10,000 steps". It never unticks anything, and a tick you take off stays off. Training still needs its photo.
+**The Engine Room** is the zone for all of this: today's call, sleep, heart, energy, steps and goals. It switches itself on once Garmin data arrives; everyone else can turn it on in Zones, type in their sleep and tick a walk. Two daily tasks pay 50 XP each (sleep in, steps or a walk), plus 50 for a night of 7 hours or more. Training and weight charts stay in You → Body. It has no groups, because the database only allows the first five zones.
+
+**Goals that track themselves** (in the Engine Room, or You → Body when it's off): sleep, bedtime, steps, weekly sessions, hours and km, intensity minutes, resting heart rate, VO2 max and weight. Daily wins pay 10 XP, weekly 30, longer ones 100. Everyone gets the ones Strava and their own logs can fill; the rest need Garmin. The watch also ticks Dojo standards and your own directives when their name states something it can prove, such as "In bed by 11pm" or "10,000 steps". It never unticks anything, and a tick you take off stays off. Training still needs its photo.
 
 The dashboard lists anything that isn't coming through, and the function's log in Supabase then names the fields Garmin sent that it didn't recognise (names only, never your numbers).
 
