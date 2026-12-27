@@ -38,7 +38,8 @@ function mergeL(a,b){/* two copies of one language's progress: keep the best of 
  Object.entries(nw.u||{}).forEach(([k,x])=>{const y=o.u[k];o.u[k]=y?{...y,...x,s:y.s|x.s,...(y.t||x.t?{t:Math.max(y.t||0,x.t||0),b:Math.max(y.b||0,x.b||0)}:{}),...(y.d||x.d?{d:Math.min(y.d||1e9,x.d||1e9)}:{}),...(y.v||x.v?{v:Math.max(y.v||0,x.v||0)}:{}),...(y.ms||x.ms?{ms:Math.min(y.ms||1e9,x.ms||1e9)}:{}),...(y.nx||x.nx?{nx:(x.v||0)>=(y.v||0)?x.nx||0:y.nx||0}:{})}:x});
  /* slips: the newest thirty, counting ones both copies already share once */if(a.sl||b.sl){const A=od.sl||[],B=nw.sl||[],k=x=>x.id+'|'+x.s,ct={};A.forEach(x=>ct[k(x)]=(ct[k(x)]||0)+1);B.forEach(x=>{if(ct[k(x)])ct[k(x)]--});const left={...ct};o.sl=[...A.filter(x=>left[k(x)]>0&&left[k(x)]--),...B].slice(-30)}
  Object.entries(nw.d||{}).forEach(([k,x])=>{const y=o.d[k];o.d[k]=y?x.map((v,i)=>Math.max(v,y[i]||0)):x});Object.entries(nw.s||{}).forEach(([k,x])=>{o.s[k]=Math.max(x,o.s[k]||0)});
- ['rv','qc'].forEach(k=>{const v=[a[k],b[k]].filter(Boolean).sort().pop();if(v)o[k]=v});if(a.on||b.on)o.on=a.on||b.on;return o}
+ ['rv','qc'].forEach(k=>{const v=[a[k],b[k]].filter(Boolean).sort().pop();if(v)o[k]=v});if(a.on||b.on)o.on=a.on||b.on;
+ /* levels only go up; notes keep the newer copy of each */['lv','pt'].forEach(k=>{if(a[k]!=null||b[k]!=null)o[k]=Math.max(+a[k]||0,+b[k]||0)});if(a.k||b.k){o.k={};['s','l','r','w'].forEach(z=>o.k[z]=Math.max(+(a.k||{})[z]||0,+(b.k||{})[z]||0))}if(a.nt||b.nt){o.nt={...(od.nt||{})};Object.entries(nw.nt||{}).forEach(([z,x])=>{if(!o.nt[z]||x.d>=o.nt[z].d)o.nt[z]=x})}return o}
 
 // ---------- one language's course ----------
 function Course(P){
