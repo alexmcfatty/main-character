@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>The Sanctum</title>
+<title>Mind</title>
 <meta name="claude:search" content="A daily practice tracker for faith and the mind: prayer, scripture or wisdom reading, stillness, gratitude, journaling and learning. Tick practices, write a journal line and three gratitudes, see streaks and a four-week grid, and import your own practices from Claude. Calm, premium design in dark or light with a muted mauve accent and gold actions, like a candlelit notebook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -294,7 +294,7 @@ html.mgon,html.mgon body{overflow:hidden}
 </head>
 <body>
 <div class="wrap">
-<h1>The Sanctum</h1>
+<h1>Mind</h1>
 <p class="muted" id="intro">The mind, and faith if it's yours. Small daily practices that keep you grounded: stillness, reading, gratitude, reflection, learning, and prayer if you pray.</p>
 <div id="samp"></div>
 <div class="top">
@@ -313,7 +313,7 @@ html.mgon,html.mgon body{overflow:hidden}
 </div>
 <div class="card" id="mc">
 <div class="ch" style="align-items:center"><h2>Mind challenge</h2><button class="ib" type="button" id="mchow" aria-label="About the Mind challenge" aria-controls="mchelp" aria-expanded="false">i</button></div>
-<div class="help" id="mchelp" hidden style="margin-top:10px">Three short daily games. The <b>brain game</b> works your working memory, attention and quick thinking: five types rotate day to day (digit span, a maths sprint, colour clash, number patterns and word recall), getting harder as you improve. <b>Gambit</b> is a chess puzzle: find the forced mate, mate in 1 early in the week up to mate in 3 on weekends. <b>Cipher</b> is the daily five-letter word, the same for everyone.<br><br>You will get better at these games. Research is mixed on how far brain training carries over into everyday life, so treat it as a daily rep for focus, not a cure-all.<br><br><b>Rewards:</b> one scored go a day at each. Finishing any one ticks your Mind challenge practice, which counts toward your Sanctum XP (once a day, however many you play). All three in a day, a brain game personal best (at most one a week) or every 7-day brain game streak each unlock a small Intel bonus for Siege. Practise as much as you like, including full games against the chess bot: practice is never scored.</div>
+<div class="help" id="mchelp" hidden style="margin-top:10px">Three short daily games. The <b>brain game</b> works your working memory, attention and quick thinking: five types rotate day to day (digit span, a maths sprint, colour clash, number patterns and word recall), getting harder as you improve. <b>Gambit</b> is a chess puzzle: find the forced mate, mate in 1 early in the week up to mate in 3 on weekends. <b>Cipher</b> is the daily five-letter word, the same for everyone.<br><br>You will get better at these games. Research is mixed on how far brain training carries over into everyday life, so treat it as a daily rep for focus, not a cure-all.<br><br><b>Rewards:</b> one scored go a day at each. Finishing any one ticks your Mind challenge practice, which counts toward your Dojo XP (once a day, however many you play). All three in a day, a brain game personal best (at most one a week) or every 7-day brain game streak each unlock a small Intel bonus for Siege. Practise as much as you like, including full games against the chess bot: practice is never scored.</div>
 <div id="mcbody"></div>
 </div>
 <div class="card refl">
@@ -383,7 +383,7 @@ function reflectState(d){const g=(S.g[d]||[]).map(gNorm),y=new Set(((S.g||{})[da
  const dup=filled.length!==new Set(filled).size,rep=filled.filter(x=>y.has(x)),jw=String(S.j[d]||'').trim().split(/\s+/).filter(w=>/[a-z0-9]/i.test(w)).length;
  return {filled:filled.length,dup,rep,jw,g:filled.length===3&&!dup&&!rep.length,j:jw>=20,ok:filled.length===3&&!dup&&!rep.length&&jw>=20}}
 const rOK=(p,st)=>{const k=rKind(p);return k==='g'?st.g:k==='j'?st.j:st.ok};
-function syncReflect(d=td()){const st=reflectState(d),a=S.done[d]=S.done[d]||[];S.p.filter(p=>rKind(p)).forEach(p=>{const ok=rOK(p,st),i=a.indexOf(p.id);if(ok&&i<0)a.push(p.id);if(!ok&&i>-1)a.splice(i,1)})}
+function syncReflect(d=td()){const st=reflectState(d),a=S.done[d]=S.done[d]||[];S.p.filter(p=>rKind(p)).forEach(p=>{const ok=p.fw===d||rOK(p,st),i=a.indexOf(p.id);if(ok&&i<0)a.push(p.id);if(!ok&&i>-1)a.splice(i,1)})}
 // journaling is recommended once, never forced: hidden after Add or No thanks, and while the person has no practices yet
 function jrecShow(){const el=$('jrec');if(!el)return;const has=(S.p||[]).some(p=>/reflect|journal/i.test(p.n||''));el.hidden=!!(S.sample||!(S.p||[]).length||has||S.noJ)}
 // burnout guard: early on, nudge people with a long list to lock in a few first. Advice only, never blocks adding.
@@ -396,7 +396,7 @@ document.addEventListener('click',e=>{if(e.target&&e.target.id==='ssmok'){fresh(
 const words=t=>String(t||'').trim().split(/\s+/).filter(w=>/[a-z0-9]/i.test(w)).length;
 const isReadP=p=>!!p&&!rKind(p)&&/read|scripture|bible|wisdom|devotion/i.test(p.n);
 const readId=()=>(S.p.find(isReadP)||{}).id;
-function proven(id,d){const p=S.p.find(x=>x.id===id);if(!p)return false;if(id===mindId())return isOn(id,d);if(rKind(p))return isOn(id,d);
+function proven(id,d){const p=S.p.find(x=>x.id===id);if(!p)return false;if(p.fw===d||id===mindId())return isOn(id,d);if(rKind(p))return isOn(id,d);
  if(isReadP(p))return !!(S.rd&&S.rd.log&&S.rd.log[d]&&S.rd.log[d].ok);return isOn(id,d)&&words(((S.nt||{})[d]||{})[id])>=3}
 function syncPV(){if(!S||!Array.isArray(S.p))return;const d=td();S.pv=S.pv||{};
  const rid=readId();if(rid&&proven(rid,d)){const a=S.done[d]=S.done[d]||[];if(!a.includes(rid))a.push(rid)}
@@ -536,7 +536,7 @@ const dayRoll=back=>{if(document.hidden){if(wT)writeSave();return}if(WDAY===td()
 document.addEventListener('visibilitychange',()=>dayRoll(1));setInterval(dayRoll,30000);
 addEventListener('pagehide',()=>{if(wT)writeSave()});
 // ---------- import from Claude ----------
-const PROMPT=`I use a free daily practice tracker called The Sanctum, for faith and the mind. It holds a short list of practices I tick off each day: things like prayer, scripture or other reading, stillness, gratitude, journaling and learning.
+const PROMPT=`I use a free daily practice tracker called Mind, for faith and the mind. It holds a short list of practices I tick off each day: things like prayer, scripture or other reading, stillness, gratitude, journaling and learning.
 
 Turn what I tell you below into a list of practices. Rules:
 - 3 to 8 practices. Each one is a clear action I can tick as done today, e.g. "Read one psalm", not "Grow spiritually".
@@ -754,7 +754,7 @@ const cxStreak=(k,ok)=>{const o=M()[k];let n=0,i=o[td()]?0:1;while(n<400&&o[td(i
 const cStreak=()=>cxStreak('c',x=>x[1]<3),wStreak=()=>cxStreak('w',x=>x[0]>0);
 const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const triRow=fresh3=>{const n=nDone();return n>=3?`<div class="gold"><i>◆</i><span><b>All three done today.</b> ${fresh3?'A +1 Intel bonus is unlocked for Siege.':'Your +1 Intel bonus for Siege is in.'}</span></div>`:`<div><i>${n}/3</i><span>Brain game, Gambit and Cipher. Finish all three today for a small Intel bonus in Siege.</span></div>`};
-const tickRow=first=>mindId()?`<div><i>✓</i><span><b>Mind challenge ${first?'ticked':'already ticked'}.</b> ${first?'It counts toward your Sanctum XP today.':'One tick a day, however many of the three you play.'}</span></div>`:'<div><i>+</i><span>Add Mind challenge to your practices and any of the three daily games ticks it. <button class="lnk" type="button" data-mr="add">Add it and tick today</button></span></div>';
+const tickRow=first=>mindId()?`<div><i>✓</i><span><b>Mind challenge ${first?'ticked':'already ticked'}.</b> ${first?'It counts toward your Dojo XP today.':'One tick a day, however many of the three you play.'}</span></div>`:'<div><i>+</i><span>Add Mind challenge to your practices and any of the three daily games ticks it. <button class="lnk" type="button" data-mr="add">Add it and tick today</button></span></div>';
 // save a scored result for chess or word; returns {first, trio}
 function recX(k,val,fn){fresh();const m=M(),d=td();if(m[k][d])return{dup:1};const first=nDone()===0;m[k][d]=val;if(fn)fn(m);const tr=trio();syncMind();save();try{const t=cwGet();delete t[k];localStorage.setItem('mind.cw.v1',JSON.stringify(t))}catch(e){}render();return{first,trio:tr}}
 const cwGet=()=>{try{const t=JSON.parse(localStorage.getItem('mind.cw.v1'));return t&&t.d===td()?t:{d:td()}}catch(e){return{d:td()}}};

@@ -64,7 +64,7 @@ function nudges(r: Row, d: string, dow: string): Nudge[] {
   if (on('vault') && z('vault') && today && q.track === 0)
     L.push({ k: 'vault', from: 20 * 60 + 30, to: QUIET_FROM, ok: true, title: 'Log today\'s spending', body: 'Thirty seconds in the Vault. Know where it went.', url: './#vault' });
   if (on('sanctum') && z('sanctum') && today && q.sn === 0)
-    L.push({ k: 'sanctum', from: 21 * 60, to: QUIET_FROM, ok: true, title: 'Before bed', body: 'Three gratitudes and a few lines in the Sanctum.', url: './#sanctum' });
+    L.push({ k: 'sanctum', from: 21 * 60, to: QUIET_FROM, ok: true, title: 'Before bed', body: 'Three gratitudes and a few lines in the Dojo.', url: './#sanctum' });
   if (on('streak') && streak >= 2 && left > 0)
     L.push({ k: 'streak', from: 21 * 60 + 15, to: QUIET_FROM, ok: true, title: `${streak}-day streak on the line`, body: `${left} thing${left > 1 ? 's' : ''} left today. Don't hand it back.`, url: './#hq' });
   const ck = today && T.ck && typeof T.ck === 'object' ? T.ck as { n?: string; m?: number } : null;
