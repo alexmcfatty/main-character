@@ -1,0 +1,1033 @@
+@ it | Italian | Italiano | it-IT | Ciao
+~ stop: io tu lei lui noi il lo la l' i gli le un un' uno una di del della dei d' a al alla e o che in è sono sei mi ti si ci mio mia tuo tua con per molto allora
+~ free: per favore; per piacere; grazie mille; grazie; ciao; buongiorno; buonasera; salve; scusa; scusi; mi scusi; va bene; signore; signora; allora; beh; certo; ok
+~ mix: un uno una un'; il lo la l'; i gli le; è e; sono sei; mio mia; tuo tua; al allo alla; del dello della; questo questa questi queste; buono buona
+~ help: Come?; Come, scusi?; Può ripetere?; Puoi ripetere?; Può ripetere, per favore?; Più piano, per favore; Non capisco; Non ho capito; Scusi, non ho capito
+~ huh: Come?; Come, scusa?; Scusa, non ho capito.
+s: Double letters | Hold a double consonant for a beat longer. It changes the word. | nonno ; pizza ; anno ; notte
+x: nono / nonno
+x: pala / palla
+x: casa / cassa
+x: note / notte
+x: sete / sette
+s: c and g | Before e or i, c is "ch" and g is "j". Add an h and they go hard again: che is "keh". | ciao ; che ; gelato ; spaghetti
+x: ci / chi
+x: ce / che
+x: giro / ghiro
+s: gli and gn | gn is the ny in "canyon". gli is like the lli in "million", tongue flat. | gnocchi ; bagno ; figlio ; famiglia
+x: sono / sogno
+x: fili / figli
+s: The tapped r | A quick tap of the tongue. Double rr is a proper roll. | Roma ; birra ; carne ; arrivederci
+x: caro / carro
+x: sera / serra
+s: Where the weight goes | Usually the second-last part. An accent on the last letter means hit the end. | città ; perché ; però ; caffè
+x: pero / però
+x: papa / papà
+
+== First contact
+# Meeting someone | Say hello, swap names and ask how someone is
+g: What's going on? | Two people meet for the first time | Two people are saying goodbye | Someone is ordering food
+d: Giulia: Ciao! Sono Giulia. E tu? = Hi! I'm Giulia. And you?
+d: Tom: Ciao Giulia. Mi chiamo Tom. = Hi Giulia. My name's Tom.
+d: Giulia: Piacere! Come va? = Nice to meet you! How's it going?
+d: Tom: Bene, grazie. E tu? = Good, thanks. And you?
+d: Giulia: Tutto bene. Sei qui in vacanza? = All good. Are you here on holiday?
+d: Tom: Sì, sono in vacanza con un amico. = Yes, I'm on holiday with a mate.
+d: Giulia: Che bello! Ci vediamo. = How nice! See you around.
+p: Mi chiamo Alex. / Sono Alex. = My name's Alex. | Word for word: "I call myself". Say ch as a hard k.
+p: Piacere. / Piacere di conoscerti. = Nice to meet you. | Just "pleasure". One word does it.
+p: Come ti chiami? / Come si chiama? = What's your name? | ti for friends and people your age. "Come si chiama?" for older strangers.
+p: Come va? / Come stai? / Come sta? = How's it going?
+p: Bene, grazie. E tu? / Tutto bene, grazie. E tu? / Bene, grazie. E lei? = Good, thanks. And you?
+p: Sono in vacanza. = I'm on holiday.
+p: Ci vediamo. = See you around. | "We see each other." Friendly and easy.
+w who: un amico = a mate; la mia ragazza = my girlfriend; mio fratello = my brother; mia sorella = my sister; degli amici = some friends; la mia famiglia = my family
+w trip: in vacanza = on holiday; in viaggio = travelling; qui per lavoro = here for work; qui per una settimana = here for a week
+f: Sono {trip}. = I'm {trip}.
+f: Sono qui con {who}. = I'm here with {who}.
+f: Sei {trip}? / È {trip}? = Are you {trip}?
+h: sono, sei, è | "Sono" is I am, "sei" is you are for a friend, "è" is he or she is, and also the polite you. The I and the you usually get dropped, because the ending says it.
+h: stare for how you are | "Come stai?" and "sto bene" use a different verb from "sono". You are Tom with "sono", you are well with "sto".
+t: Giulia | At a hostel bar in Bologna | Get to know Giulia and find out how she's going
+< Ciao! Sono Giulia. Come ti chiami? = Hi! I'm Giulia. What's your name?
+< Ciao! Io sono Giulia. E tu, come ti chiami? = Hi! I'm Giulia. And you, what's your name?
+? Say hi and tell her your name
+> Mi chiamo {*} / Ciao, sono {*} / Sono {*}
++ Piacere! = Nice to meet you!
+< Allora, come va? = So, how's it going?
+? Say you're good and ask her back
+> Bene, grazie. E tu? / Tutto bene, e tu? / Bene / Molto bene, grazie / Sto bene
++ Bene, grazie. = Good, thanks.
+< Sei qui in vacanza? = Are you here on holiday?
+< Che cosa fai qui? Sei in vacanza? = What are you doing here? Are you on holiday?
+? Tell her why you're here
+> Sì, sono in vacanza / Sono {trip} / No, sono qui per lavoro
++ Che bello! = How nice!
+< E con chi sei? = And who are you with?
+? Say who you're with
+> Sono con {who} / Con {who} / Sono qui con {who} / Da solo / Da sola / Sono da solo / Sono da sola
+< Va bene, devo andare. Ciao! = All right, I have to go. Bye!
+? Say goodbye
+> Ciao, ci vediamo! / Ciao! / Ci vediamo / A presto / Arrivederci
+m: Introduce yourself out loud in the mirror, start to finish, without stopping.
+
+# Ordering at a bar | Order a coffee and something to eat, and pay
+g: What does Tom have? | A cappuccino and a croissant | A beer and crisps | Just a water
+d: Barista: Buongiorno! Dimmi. = Good morning! What can I get you?
+d: Tom: Buongiorno. Un cappuccino, per favore. = Good morning. A cappuccino, please.
+d: Barista: Qualcosa da mangiare? = Something to eat?
+d: Tom: Sì, un cornetto. = Yes, a croissant.
+d: Barista: Alla crema o al cioccolato? = Custard or chocolate?
+d: Tom: Al cioccolato, grazie. Quant'è? = Chocolate, thanks. How much is it?
+d: Barista: Due euro e ottanta. = Two euros eighty.
+d: Tom: Ecco. Buona giornata! = Here you go. Have a good day!
+p: Vorrei un caffè, per favore. / Un caffè, per favore. / Prendo un caffè, per favore. = I'd like a coffee, please. | "Un caffè" is an espresso. Drink it standing at the bar and it's usually cheaper.
+p: Che cosa avete da mangiare? / Cosa avete da mangiare? = What do you have to eat?
+p: Basta così, grazie. / È tutto, grazie. = That's all, thanks. | "Basta" means enough.
+p: Il conto, per favore. = The bill, please.
+p: Un altro, per favore. / Un'altra, per favore. / Ancora uno, per favore. / Ancora una, per favore. = Another one, please.
+p: Da portare via, per favore. / Da asporto, per favore. = To take away, please.
+p: Anche per me. / Lo stesso per me. = The same for me.
+w drink: un caffè = a coffee; un cappuccino = a cappuccino; una birra = a beer; un bicchiere di vino rosso = a glass of red wine; un'acqua frizzante = a sparkling water; un succo d'arancia = an orange juice; uno spritz = a spritz
+w snack: un cornetto = a croissant; un panino al prosciutto = a ham roll; un pezzo di pizza = a slice of pizza; un tramezzino = a sandwich; un gelato = an ice cream; delle olive = some olives
+f: Vorrei {drink}, per favore. / {drink}, per favore. / Prendo {drink}, per favore. = I'd like {drink}, please.
+f: Per me {snack}. = For me, {snack}.
+f: {drink} e {snack}, per favore. / Vorrei {drink} e {snack}, per favore. = {drink} and {snack}, please.
+h: un, una, uno, un' | "Un" for masculine, "una" for feminine. "Uno" before words like "spritz" or "zaino" that start with s plus a consonant, or z. "Un'" before a feminine vowel: "un'acqua".
+h: vorrei | "Vorrei" is I'd like, and it works for things and actions: "vorrei un caffè", "vorrei pagare". "Voglio" sounds like a kid demanding ice cream.
+t: Marco | At the bar in a Roman café | Order a drink and something to eat, then pay
+< Buongiorno! Cosa prendi? = Good morning! What are you having?
+< Ciao! Dimmi tutto. = Hi! What can I get you?
+? Order a drink
+> Vorrei {drink}, per favore / {drink}, per favore / Prendo {drink} / Buongiorno, {drink}
++ Subito. = Right away.
+< Qualcosa da mangiare? = Something to eat?
+? Order something, or ask what there is
+> Per me {snack} / {snack}, per favore / Sì, {snack} / Vorrei {snack} / Cosa avete da mangiare? / No, basta così, grazie
++ Ottimo. = Great.
+< Al banco o al tavolo? = At the bar or at a table?
+? Choose
+> Al banco / Al tavolo, per favore / Al banco, grazie / Al tavolo
+< Ecco. Tutto a posto? = Here you go. Everything OK?
+? Tell him it's great
+> Sì, grazie / Tutto a posto / Buonissimo / È molto buono / Sì, tutto bene
+< Altro? = Anything else?
+? Ask to pay
+> Il conto, per favore / No, basta così. Quant'è? / Quant'è? / Vorrei pagare / No, il conto, per favore
++ Sono quattro euro. Buona giornata! = That's four euros. Have a good day!
+m: Next time you order a coffee, say the whole order in Italian in your head first.
+
+# When you don't understand | Slow someone down, ask what a word means and keep going in Italian
+g: What does Tom ask for? | That she speaks more slowly | Directions to a hotel | A discount
+d: Signora: Scusi, sa a che ora chiude il museo? = Excuse me, do you know what time the museum closes?
+d: Tom: Mi scusi, non ho capito. = Sorry, I didn't understand.
+d: Signora: Non parla italiano? = You don't speak Italian?
+d: Tom: Un po'. Può parlare più piano? = A bit. Can you speak more slowly?
+d: Signora: Certo. A che ora chiude il museo? = Of course. What time does the museum close?
+d: Tom: Che cosa vuol dire «chiude»? = What does "chiude" mean?
+d: Signora: Chiudere è il contrario di aprire. = Closing is the opposite of opening.
+d: Tom: Ah, ho capito. Non lo so, mi dispiace. = Oh, I get it. I don't know, sorry.
+p: Non ho capito. / Non capisco. = I didn't understand.
+p: Può ripetere, per favore? / Puoi ripetere, per favore? / Può ripetere? = Can you repeat that, please?
+p: Più piano, per favore. / Può parlare più piano, per favore? / Più lentamente, per favore. = More slowly, please. | "Piano" means slowly, and also quietly.
+p: Che cosa vuol dire? / Cosa vuol dire? / Cosa significa? / Che cosa significa? = What does that mean?
+p: Come si dice «beach» in italiano? = How do you say "beach" in Italian?
+p: Parlo un po' di italiano. / Parlo un po' d'italiano. / Parlo un po' italiano. = I speak a little Italian.
+p: Sto imparando l'italiano. / Imparo l'italiano. = I'm learning Italian.
+p: Non lo so. / Non so. = I don't know.
+w lang: italiano = Italian; inglese = English; francese = French; spagnolo = Spanish; tedesco = German
+w verb: parlare = speak; ripetere = repeat that; scriverlo = write it down; aspettare = wait; aiutarmi = help me
+f: Parlo {lang}. = I speak {lang}.
+f: Non parlo {lang}. = I don't speak {lang}.
+f: Può {verb}, per favore? / Puoi {verb}, per favore? = Can you {verb}, please?
+h: Saying no | Put "non" before the verb and you're done: "non capisco", "non parlo", "non lo so".
+h: Can you…? | "Può…?" to a stranger, "puoi…?" to a friend, then the basic verb: "può ripetere?".
+t: Signora Rossi | At a bus stop in Naples | Keep the chat alive without switching to English
+< Giovanotto, sa se è già passato l'autobus? = Young man, do you know if the bus has already gone past?
+? Too fast. Say you didn't understand, or ask her to repeat
+> Mi scusi, non ho capito / Può ripetere, per favore? / Più piano, per favore / Non capisco / Non lo so, mi dispiace
++ Ah, scusi! L'autobus. È passato? = Oh, sorry! The bus. Has it gone past?
+< Lei non è di qui, vero? Parla italiano? = You're not from here, right? Do you speak Italian?
+? Say you speak a little
+> Parlo un po' di italiano / Un po' / Sì, un po' / Sto imparando l'italiano / Solo un po'
++ Ma parla benissimo! = But you speak really well!
+< E quali lingue parla? = And which languages do you speak?
+? Tell her
+> Parlo {lang} / Parlo inglese e un po' di italiano / Solo inglese / Parlo inglese e {*}
+< Io sono in pensione. = I'm retired.
+? Ask what that word means
+> Che cosa vuol dire? / Cosa vuol dire, in pensione? / Cosa significa? / Non ho capito
++ Vuol dire che non lavoro più! = It means I don't work any more!
+< Ecco l'autobus! In bocca al lupo per l'italiano. = Here's the bus! Good luck with your Italian.
+? Thank her and say goodbye
+> Grazie mille, arrivederci / Grazie, buona giornata / Grazie, signora / Crepi! / Viva il lupo! / Grazie, arrivederci
+m: Pick three things near you and ask out loud: "Come si dice … in italiano?" Then look them up.
+
+# Small talk | Say where you're from, how long you're staying and what you think of the place
+g: Where does Tom live? | By the sea in Australia | In the mountains in Italy | In the centre of Rome
+d: Luca: Di dove sei? = Where are you from?
+d: Tom: Sono australiano. = I'm Australian.
+d: Luca: Davvero? Abiti a Sydney? = Really? Do you live in Sydney?
+d: Tom: No, abito vicino al mare, vicino a Brisbane. = No, I live near the sea, near Brisbane.
+d: Luca: E quanto tempo resti? = And how long are you staying?
+d: Tom: Due settimane. L'Italia mi piace molto. = Two weeks. I really like Italy.
+d: Luca: È la prima volta? = Is it the first time?
+d: Tom: Sì, la prima. È bellissima. = Yes, the first. It's beautiful.
+p: Di dove sei? / Di dov'è? / Da dove vieni? = Where are you from?
+p: Sono australiano. / Sono australiana. / Vengo dall'Australia. = I'm Australian.
+p: Abito vicino al mare. / Vivo vicino al mare. = I live near the sea.
+p: Resto due settimane. / Rimango due settimane. = I'm staying two weeks.
+p: Mi piace molto. = I like it a lot. | "It pleases me a lot."
+p: È la prima volta. = It's the first time.
+p: Sei di qui? / E tu, sei di qui? = Are you from here?
+w live: a Sydney = in Sydney; in città = in the city; in campagna = in the country; vicino al mare = near the sea; sulla costa = on the coast; lontano da qui = far from here
+w stay: tre giorni = three days; una settimana = a week; due settimane = two weeks; un mese = a month; tutta l'estate = all summer
+w like: molto bello = really beautiful; molto caro = really expensive; incredibile = amazing; diverso = different; tranquillo = quiet; fantastico = fantastic
+f: Abito {live}. / Vivo {live}. = I live {live}.
+f: Resto {stay}. / Rimango {stay}. = I'm staying {stay}.
+f: Qui è {like}. / È {like} qui. = It's {like} here.
+f: Abiti {live}? / Vivi {live}? / Abita {live}? = Do you live {live}?
+h: Verb endings | In the present, I ends in -o: "parlo, prendo, dormo". You, for a friend, ends in -i: "parli, prendi, dormi". Two sounds cover most of a conversation.
+h: mi piace | One thing: "mi piace il mare". More than one: "mi piacciono le spiagge". The thing does the pleasing.
+t: Luca | On the beach in Sardinia | Have a proper chat with a local
+< Ciao! Che bell'accento. Di dove sei? = Hi! Nice accent. Where are you from?
+? Tell him where you're from
+> Sono australiano / Sono australiana / Vengo dall'Australia / Dall'Australia / Sono di {*} / Vengo da {*}
++ Dall'Australia? Che lontano! = From Australia? So far!
+< E dove abiti lì? = And where do you live there?
+? Say where you live
+> Abito {live} / Abito a {*} / {live} / Abito vicino a {*} / Vivo {live}
++ Che bello. = How nice.
+< Quanto tempo resti in Italia? = How long are you staying in Italy?
+? Say how long
+> Resto {stay} / {stay} / Rimango {stay}
+< E ti piace qui? = And do you like it here?
+? Say what you think
+> Sì, mi piace molto / Sì, è {like} / È {like} / Molto / Sì, tantissimo
++ Mi fa piacere! = I'm glad!
+< È la prima volta che vieni? = Is it your first time here?
+? Answer, and ask if he's from here
+> Sì, è la prima volta. E tu, sei di qui? / Sì, è la prima volta / No, è la seconda volta / Sì, e tu? Sei di qui?
++ Sì, sono nato qui. = Yes, I was born here.
+m: Tell the story of where you live in four sentences, out loud, as if a stranger asked.
+
+# Prices and paying | Ask what things cost, understand the answer and pay
+g: What does Tom buy? | The cheaper scarf | A pair of shoes | Nothing
+d: Tom: Scusi, quanto costa questa sciarpa? = Excuse me, how much is this scarf?
+d: Commessa: Quaranta euro. = Forty euros.
+d: Tom: È un po' cara. E questa? = It's a bit expensive. And this one?
+d: Commessa: Quella costa venti euro. = That one costs twenty euros.
+d: Tom: Va bene, la prendo. Posso pagare con la carta? = OK, I'll take it. Can I pay by card?
+d: Commessa: Certo. Vuole un sacchetto? = Of course. Do you want a bag?
+d: Tom: No, grazie. = No, thanks.
+p: Quanto costa? / Quant'è? / Quanto viene? = How much is it?
+p: Posso pagare con la carta? / Posso pagare con carta? / Si può pagare con la carta? = Can I pay by card?
+p: Lo prendo. / La prendo. = I'll take it. | "Lo" for a masculine thing, "la" for a feminine one.
+p: È troppo caro. / È un po' caro. / È molto caro. = It's too expensive.
+p: Non ho contanti. = I don't have cash.
+p: Sto solo guardando, grazie. / Do solo un'occhiata, grazie. = I'm just looking, thanks.
+p: Posso avere lo scontrino? = Can I have the receipt? | Shops have to give you one, so take it.
+w num: due euro = two euros; cinque euro = five euros; dieci euro = ten euros; quindici euro = fifteen euros; venti euro = twenty euros; trenta euro = thirty euros; cinquanta euro = fifty euros; settanta euro = seventy euros; cento euro = a hundred euros
+w thing: questa sciarpa = this scarf; questa maglietta = this T-shirt; questo libro = this book; questa borsa = this bag; questa cartolina = this postcard; questo cappello = this hat
+f: Costa {num}. / Sono {num}. = It costs {num}.
+f: Quanto costa {thing}? / Quanto viene {thing}? = How much is {thing}?
+f: Ho solo {num}. = I only have {num}.
+f: Prendo {thing}. = I'll take {thing}.
+h: The changes with the word | "Il libro, la borsa." Before a vowel, "l'amico". A masculine word starting with z, or s plus a consonant, takes "lo": "lo zaino". Plurals are "i", "gli" and "le". Learn it stuck to the noun.
+h: Plurals change the last letter | -o goes to -i, -a goes to -e, and -e goes to -i: "un libro, due libri", "una pizza, due pizze", "una notte, due notti". Words with an accent don't move: "due caffè".
+t: La commessa | At a market stall in Florence | Find out the price, react and pay
+< Buongiorno, posso aiutarla? = Good morning, can I help you?
+? Ask how much something is
+> Quanto costa {thing}? / Buongiorno, quanto costa {thing}? / Quant'è? / Quanto costa? / Sto solo guardando, grazie
++ Costa trentacinque euro. = It's thirty-five euros.
+< È fatto a mano. Le piace? = It's handmade. Do you like it?
+? React: yes, or it's too expensive
+> È troppo caro / È un po' caro / Sì, mi piace / Sì, ma è caro / Sì, lo prendo
++ Per lei, venticinque. = For you, twenty-five.
+< Allora, lo prende? = So, will you take it?
+? Decide
+> Sì, lo prendo / No, grazie / Va bene, lo prendo / Prendo {thing} / La prendo
+< Come vuole pagare? = How would you like to pay?
+? Tell her
+> Con la carta / Posso pagare con la carta? / In contanti / Con la carta, per favore
+< Vuole un sacchetto? = Do you want a bag?
+? Answer politely
+> No, grazie / Sì, per favore / Sì, grazie
++ Grazie a lei, arrivederci! = Thank you, goodbye!
+m: Read the next five prices you see out loud in Italian.
+
+# Finding your way | Ask where something is and follow the answer
+g: How will Tom get there? | On foot | By taxi | By boat
+d: Tom: Scusi, dov'è la stazione? = Excuse me, where's the station?
+d: Signore: È vicina. Vada sempre dritto. = It's close. Keep going straight.
+d: Tom: Sempre dritto, e poi? = Straight ahead, and then?
+d: Signore: Poi giri a destra al semaforo. = Then turn right at the lights.
+d: Tom: Posso andarci a piedi? = Can I walk there?
+d: Signore: Sì, sono dieci minuti a piedi. = Yes, it's ten minutes on foot.
+d: Tom: Grazie mille! = Thanks a lot!
+d: Signore: Prego. Buona giornata! = You're welcome. Have a good day!
+p: Scusi, dov'è la stazione? / Dov'è la stazione? = Excuse me, where's the station?
+p: Cerco il mio albergo. / Sto cercando il mio albergo. / Cerco il mio hotel. = I'm looking for my hotel.
+p: È lontano? / È lontano da qui? = Is it far?
+p: Sempre dritto. / Vada sempre dritto. = Straight ahead.
+p: La seconda strada a destra. / La seconda a destra. = The second street on the right. | "Destra" is right, "sinistra" is left.
+p: Posso andarci a piedi? / Ci posso andare a piedi? / Posso andare a piedi? / Ci si può andare a piedi? / Si può andare a piedi? = Can I walk there?
+p: Mi sono perso. / Mi sono persa. = I'm lost.
+w place: la stazione = the station; la spiaggia = the beach; il museo = the museum; l'ospedale = the hospital; la fermata dell'autobus = the bus stop; il supermercato = the supermarket; la farmacia = the chemist; il centro = the centre
+w pos: a sinistra = on the left; a destra = on the right; qui vicino = near here; lontano da qui = far from here; accanto alla banca = next to the bank; in fondo alla strada = at the end of the street; di fronte al parco = opposite the park
+f: Scusi, dov'è {place}? / Dov'è {place}? = Excuse me, where is {place}?
+f: Cerco {place}. / Sto cercando {place}. = I'm looking for {place}.
+f: È {pos}. = It's {pos}.
+f: {place} è {pos}. = {place} is {pos}.
+h: a plus the | Little words melt into "the": "a + il" is "al", "a + la" is "alla", "di + il" is "del", "in + il" is "nel". So "vicino al mare", "accanto alla banca".
+h: Check by repeating | Say back what you heard with your voice going up: "a destra?". They'll confirm or fix it, and you've bought yourself time.
+t: Signor Bianchi | On a street corner in Turin | Find where you need to go and check you've got it
+< Buongiorno, si è perso? = Good morning, are you lost?
+< Cerca qualcosa? = Are you looking for something?
+? Say what you're looking for
+> Cerco {place} / Sì, dov'è {place}? / Sì, mi sono perso / Sì, mi sono persa / Sto cercando {place}
++ Ah, certo. Sempre dritto, poi a sinistra. = Oh, sure. Straight ahead, then left.
+< Ha capito? = Did you get it?
+? Say it back to check
+> Sempre dritto, poi a sinistra / Sempre dritto e a sinistra? / Sì, sempre dritto / Sì, grazie / Sì, ho capito
++ Esatto. = Exactly.
+< Altre domande? = Any other questions?
+? Ask if it's far
+> È lontano? / È lontano da qui? / Posso andarci a piedi? / Posso andare a piedi? / Si può andare a piedi?
++ No, cinque minuti a piedi. = No, five minutes on foot.
+< C'è anche il tram. Preferisce camminare o prendere il tram? = There's a tram too. Would you rather walk or take the tram?
+? Choose
+> Preferisco camminare / Vado a piedi / A piedi / Prendo il tram / Il tram / Preferisco prendere il tram
+< Allora buona passeggiata! = Have a good walk, then!
+? Thank him properly
+> Grazie mille, arrivederci / Grazie, buona giornata / Grazie, signore / Grazie mille
+m: On your next walk or drive, say each turn out loud: "a sinistra", "a destra", "sempre dritto".
+
+== Living it
+# Getting there and checking in | Buy a ticket, check in and ask what's included
+g: What does Tom ask at the hotel? | If breakfast is included | If there's a pool | Where to park
+d: Tom: Un biglietto per Napoli, per favore. = A ticket to Naples, please.
+d: Bigliettaio: Solo andata o andata e ritorno? = One way or return?
+d: Tom: Solo andata. A che ora parte il prossimo treno? = One way. What time does the next train leave?
+d: Bigliettaio: Alle dieci, dal binario quattro. = At ten, from platform four.
+d: Reception: Buonasera, ha una prenotazione? = Good evening, do you have a booking?
+d: Tom: Sì, a nome Miller, per tre notti. = Yes, under Miller, for three nights.
+d: Reception: Perfetto. Ecco la chiave. = Perfect. Here's the key.
+d: Tom: Grazie. La colazione è inclusa? = Thanks. Is breakfast included?
+p: Un biglietto per Napoli, per favore. / Vorrei un biglietto per Napoli, per favore. = A ticket to Naples, please.
+p: Andata e ritorno, per favore. = A return, please. | One way is "solo andata". Stamp a paper ticket for a regional train in the machine before you board.
+p: A che ora parte il prossimo treno? = What time does the next train leave?
+p: Ho una prenotazione. = I have a booking.
+p: La colazione è inclusa? / La colazione è compresa? / È inclusa la colazione? = Is breakfast included?
+p: Qual è la password del wifi? = What's the wifi password?
+p: Avete una camera per stanotte? / Avete una camera per questa notte? / Ha una camera per stanotte? = Do you have a room for tonight?
+w town: Napoli = Naples; Roma = Rome; Firenze = Florence; Venezia = Venice; Milano = Milan
+w leave: alle otto = at eight; alle dieci e mezza = at half past ten; a mezzogiorno = at midday; domani mattina = tomorrow morning; stasera = tonight; tra dieci minuti = in ten minutes
+w room: un asciugamano = a towel; un'altra chiave = another key; un cuscino = a pillow; una camera più tranquilla = a quieter room
+w night: una notte = one night; due notti = two nights; tre notti = three nights; una settimana = a week
+f: Un biglietto per {town}, per favore. / Vorrei un biglietto per {town}, per favore. = A ticket to {town}, please.
+f: Il treno per {town} parte {leave}. = The train to {town} leaves {leave}.
+f: Posso avere {room}, per favore? / Vorrei {room}, per favore. = Can I have {room}, please?
+f: Vorrei una camera per {night}. = I'd like a room for {night}.
+h: avere: to have | "Ho, hai, ha." The h is silent. Italian has things English is: "ho fame" is I'm hungry, "ho freddo" is I'm cold, "ho vent'anni" is I'm twenty.
+h: There is | "C'è" is there is and "ci sono" is there are: "c'è un treno", "ci sono due treni". Voice up at the end and it's a question.
+t: Receptionist | At the front desk of a small hotel in Lecce | Check in and get what you need
+< Buonasera, benvenuto. Come posso aiutarla? = Good evening, welcome. How can I help you?
+? Say you have a booking, or ask for a room
+> Ho una prenotazione / Buonasera, ho una prenotazione a nome {*} / Vorrei una camera per {night} / Avete una camera per stanotte?
++ Benissimo. = Great.
+< Per quante notti? = For how many nights?
+? Tell him
+> Per {night} / {night} / Due notti / Resto {stay}
+< Ecco la chiave. Ha delle domande? = Here's the key. Do you have any questions?
+? Ask about breakfast or the wifi
+> La colazione è inclusa? / Qual è la password del wifi? / A che ora è la colazione? / C'è il wifi?
++ È tutto scritto qui. = It's all written here.
+< Ha bisogno di altro? = Do you need anything else?
+? Ask for something for the room, or say no
+> Posso avere {room}, per favore? / Sì, {room}, per favore / No, grazie, basta così / No, grazie / Vorrei {room}
+< E domani riparte? = And are you off again tomorrow?
+? Tell him where to, or that you're staying
+> Sì, vado a {town} / Sì, a {town} / Il mio treno parte alle otto / No, resto qui / No, resto {stay}
++ Perfetto, buona serata! = Perfect, have a good evening!
+m: Say the time out loud in Italian every time you check your phone today.
+
+# Dinner out | Get a table, order a meal, say what you don't eat and say it was good
+g: Why does Tom ask about the sauce? | He doesn't eat meat | He's allergic to tomato | It's too spicy
+d: Cameriere: Buonasera. Avete prenotato? = Good evening. Have you booked?
+d: Tom: No. Un tavolo per due, per favore. = No. A table for two, please.
+d: Cameriere: Prego. Cosa vi porto da bere? = This way. What can I bring you to drink?
+d: Tom: Mezzo litro di vino della casa. Che cosa ci consiglia? = Half a litre of house wine. What do you recommend?
+d: Cameriere: Le tagliatelle al ragù. = The tagliatelle with ragù.
+d: Tom: C'è la carne? Non mangio carne. = Is there meat in it? I don't eat meat.
+d: Cameriere: Allora le consiglio la pasta al pomodoro. = Then I recommend the tomato pasta.
+d: Tom: Perfetto, prendo quella. = Perfect, I'll have that.
+d: Cameriere: Tutto bene? = Is everything good?
+d: Tom: Sì, era buonissimo! = Yes, it was delicious!
+p: Un tavolo per due, per favore. = A table for two, please.
+p: Che cosa ci consiglia? / Cosa ci consiglia? / Cosa mi consiglia? / Che cosa mi consiglia? = What do you recommend?
+p: Per me la pasta al pomodoro. / Prendo la pasta al pomodoro. / Vorrei la pasta al pomodoro. = I'll have the tomato pasta. | First courses are pasta or rice, seconds are meat or fish. You don't have to order both.
+p: Sono allergico alla frutta secca. / Sono allergica alla frutta secca. / Sono allergico alla frutta a guscio. / Sono allergica alla frutta a guscio. = I'm allergic to nuts. | "Noci" are only walnuts. On labels it's "frutta a guscio". Peanuts are separate: "arachidi".
+p: Non mangio carne. = I don't eat meat.
+p: Era buonissimo. / Era molto buono. = It was delicious.
+p: Buon appetito! = Enjoy your meal!
+w meal: il pesce = the fish; il pollo = the chicken; la pizza margherita = the margherita pizza; l'insalata = the salad; la bistecca = the steak; le lasagne = the lasagne; il risotto = the risotto
+w avoid: carne = meat; pesce = fish; maiale = pork; formaggio = cheese; glutine = gluten; aglio = garlic
+w taste: buonissimo = delicious; un po' freddo = a bit cold; molto piccante = really spicy; troppo salato = too salty; perfetto = perfect
+f: Per me {meal}, per favore. / Prendo {meal}, per favore. / Vorrei {meal}, per favore. = {meal} for me, please.
+f: Non mangio {avoid}. = I don't eat {avoid}.
+f: Era tutto {taste}. / Tutto era {taste}. = Everything was {taste}.
+f: C'è {avoid} nel risotto? = Is there {avoid} in the risotto?
+h: -issimo | Swap the last letter for "-issimo" and it means extremely: "buono, buonissimo", "caro, carissimo". Italians use it all day.
+h: Describing words match | "Il vino è buono, la pizza è buona, gli gnocchi sono buoni, le olive sono buone." Same vowel as the noun, most of the time.
+t: Il cameriere | In a trattoria in Bologna | Get a table, order and compliment the food
+< Buonasera! Quanti siete? = Good evening! How many of you are there?
+? Ask for a table
+> Un tavolo per due, per favore / Siamo in due / Due / Buonasera, un tavolo per uno / Sono da solo / Sono da sola
++ Prego, da questa parte. = Please, this way.
+< Da bere? = To drink?
+? Order a drink
+> Un bicchiere di vino rosso, per favore / Un'acqua frizzante, per favore / Vino della casa, per favore / Una birra, per favore / Acqua, per favore / Vorrei {drink} / Per me {drink}
+< Avete deciso? = Have you decided?
+< E da mangiare? = And to eat?
+? Order, or ask what he recommends
+> Per me {meal} / Vorrei {meal} / Prendo {meal} / Che cosa mi consiglia? / Cosa ci consiglia? / {meal}, per favore
++ Ottima scelta. = Great choice.
+< Ha allergie? = Do you have allergies?
+? Tell him what you don't eat
+> Non mangio {avoid} / Sì, sono allergico alla frutta secca / Sì, sono allergica alla frutta secca / Sono allergico a {*} / No, nessuna / No / No, mangio tutto
+< Allora, com'era? = So, how was it?
+? Compliment the food
+> Era buonissimo / Buonissimo, grazie / Era tutto {taste} / Molto buono / Tutto buono, grazie
++ Lo dico alla cuoca, è mia madre! = I'll tell the cook, she's my mum!
+< Un dolce, un caffè? = A dessert, a coffee?
+? Say yes to one, or ask for the bill
+> Sì, un caffè / Un caffè, per favore / Un gelato, per favore / Un tiramisù, per favore / No, grazie, il conto, per favore / Il conto, per favore / No, grazie
+m: Tonight, name everything on your plate in Italian.
+
+# What you do and what you're into | Talk about your work, sport and time off
+g: What do they plan? | To go to the mountains on Sunday | To cook together | To watch the match
+d: Chiara: Che lavoro fai? = What do you do for work?
+d: Tom: Faccio l'elettricista. E tu? = I'm an electrician. And you?
+d: Chiara: Studio medicina. È dura, ma mi piace. = I study medicine. It's hard, but I like it.
+d: Tom: E cosa fai nel tempo libero? = And what do you do in your free time?
+d: Chiara: Mi piace arrampicare. E tu? = I like climbing. And you?
+d: Tom: Io corro e vado in palestra. = I run and I go to the gym.
+d: Chiara: Domenica andiamo in montagna. Vieni con noi? = We're going to the mountains on Sunday. Coming with us?
+d: Tom: Volentieri! = I'd love to!
+p: Che lavoro fai? / Che lavoro fa? / Cosa fai nella vita? = What do you do for work?
+p: Faccio l'elettricista. / Sono elettricista. / Sono un elettricista. = I'm an electrician. | "I do the electrician." It's the normal way to say your job. If you study, say "sono uno studente" or "sono una studentessa".
+p: Lavoro in un ufficio. / Lavoro in ufficio. = I work in an office.
+p: Cosa fai nel tempo libero? / Che cosa fai nel tempo libero? = What do you do in your free time?
+p: Mi piace correre. = I like running.
+p: Vado in palestra tre volte alla settimana. / Vado in palestra tre volte a settimana. = I go to the gym three times a week.
+p: Anche a me. = Me too. | It answers "mi piace". To "I am" or "I do", say "anch'io".
+p: Non mi piace molto il calcio. / Il calcio non mi piace molto. = I don't like football much.
+w job: il commesso = a shop assistant; il cuoco = a chef; l'insegnante = a teacher; l'infermiere = a nurse; l'ingegnere = an engineer; il meccanico = a mechanic; il muratore = a builder; il cameriere = a waiter
+w hobby: correre = running; nuotare = swimming; cucinare = cooking; leggere = reading; viaggiare = travelling; andare in palestra = going to the gym; giocare a calcio = playing football; ascoltare musica = listening to music
+w often: ogni giorno = every day; due volte a settimana = twice a week; nel fine settimana = at the weekend; la mattina = in the morning; la sera = in the evening
+f: Faccio {job}. = I'm {job}.
+f: Mi piace {hobby}. = I like {hobby}.
+f: Non mi piace {hobby}. = I don't like {hobby}.
+f: Vado in palestra {often}. = I go to the gym {often}.
+f: Mio fratello fa {job}. = My brother is {job}.
+h: fare | "Faccio, fai, fa": to do and to make. Jobs, sport, weather, photos, breakfast: "faccio colazione", "fa caldo", "faccio una foto".
+h: andare | "Vado, vai, va." The odd one worth knowing by heart: "vado in palestra", "vado al mare", "vado a casa".
+t: Chiara | At a rooftop aperitivo in Milan | Swap jobs and hobbies and find something in common
+< Che lavoro fai? = What do you do for work?
+? Tell her
+> Faccio {job} / Lavoro in un ufficio / Lavoro in {*} / Studio {*} / Sono {*} / Faccio {*}
++ Interessante! = Interesting!
+< Ti piace? = Do you like it?
+? Say yes or no
+> Sì, mi piace molto / Sì, molto / Non molto / No, non mi piace / Sì, ma è dura
+< E cosa fai nel tempo libero? = And what do you do in your free time?
+? Tell her something you're into
+> Mi piace {hobby} / Mi piace {hobby} e {*} / Vado in palestra / Gioco a {*} / Mi piace {*} / Corro
++ Dai, che bello! = Oh, nice!
+< Quante volte a settimana? = How many times a week?
+? Say how often
+> {often} / Tre volte / Tre volte a settimana / Tutti i giorni
+< Domenica andiamo al mare. Vieni con noi? = We're going to the beach on Sunday. Coming with us?
+? Say yes, or that you can't
+> Volentieri! / Sì, volentieri / Mi dispiace, non posso / Sì, a che ora? / Certo / Sì, certo
++ Perfetto! = Perfect!
+m: Explain what you do and one thing you love to an imaginary Italian, in three sentences.
+
+# Making plans | Invite someone, agree a time and place, and get out of it politely
+g: Where will they meet? | In front of the cinema | At her house | At the station
+d: Tom: Cosa fai venerdì sera? = What are you doing Friday night?
+d: Giulia: Niente, perché? = Nothing, why?
+d: Tom: Ti va di andare al cinema? = Do you feel like going to the cinema?
+d: Giulia: Sì, volentieri! Dove ci vediamo? = Yes, I'd love to! Where shall we meet?
+d: Tom: Davanti al cinema, alle otto? = In front of the cinema, at eight?
+d: Giulia: Meglio alle nove, finisco tardi. = Better at nine, I finish late.
+d: Tom: Va bene. A venerdì! = OK. See you Friday!
+p: Cosa fai stasera? / Che fai stasera? / Che cosa fai stasera? = What are you doing tonight?
+p: Ti va di bere qualcosa? / Ti va di prendere qualcosa da bere? / Andiamo a bere qualcosa? = Do you feel like a drink? | "Ti va di" plus a basic verb is the easy, no-pressure invite.
+p: Dove ci vediamo? / Dove ci troviamo? = Where shall we meet?
+p: Ci vediamo alle otto. = See you at eight.
+p: Mi dispiace, non posso. = Sorry, I can't.
+p: Magari un'altra volta. / Un'altra volta, magari. = Maybe another time.
+p: Sono in ritardo. = I'm running late.
+p: A domani! = See you tomorrow!
+w when: stasera = tonight; domani = tomorrow; venerdì = on Friday; sabato pomeriggio = on Saturday afternoon; domenica = on Sunday; la settimana prossima = next week
+w do: andare al cinema = go to the cinema; bere qualcosa = have a drink; andare al mare = go to the beach; mangiare fuori = eat out; fare una passeggiata = go for a walk; guardare la partita = watch the match; uscire = go out
+w spot: in piazza = in the square; a casa mia = at my place; al bar = at the bar; alla stazione = at the station; davanti al cinema = in front of the cinema
+w time: alle otto = at eight; alle nove e mezza = at half past nine; all'una = at one; alle sei e un quarto = at quarter past six; alle sette meno un quarto = at quarter to seven
+f: Ti va di {do} {when}? / Vuoi {do} {when}? = Do you want to {do} {when}?
+f: {when} voglio {do}. / Voglio {do} {when}. = {when} I want to {do}.
+f: Ci vediamo {spot} {time}. / Ci vediamo {time} {spot}. = Let's meet {spot} {time}.
+f: Mi dispiace, {when} non posso. / Mi dispiace, non posso {when}. = Sorry, I can't {when}.
+h: Want, can, must | "Voglio, posso, devo" plus a basic verb: "voglio uscire", "non posso venire", "devo lavorare". Three verbs that run your social life.
+h: The present does the future | For plans, just use the present with a time: "domani vado al mare", "stasera mangio fuori". No new tense needed.
+t: Giulia | By text, then on the phone | Ask her to do something and lock in a time and place
+< Ehi! Che si dice? = Hey! What's up?
+? Ask what she's doing some time this week
+> Cosa fai {when}? / Ciao, cosa fai {when}? / Sei libera {when}? / Niente di che, cosa fai {when}?
++ Niente di speciale, perché? = Nothing special, why?
+< Hai un'idea? = Do you have an idea?
+? Invite her to do something
+> Ti va di {do}? / Vuoi {do}? / Sì, ti va di {do}? / Andiamo {*}
++ Volentieri! = I'd love to!
+< Dove ci vediamo? = Where shall we meet?
+? Suggest a place
+> {spot} / Ci vediamo {spot} / {spot}, va bene? / In {*}
+< A che ora? = What time?
+? Suggest a time
+> {time} / Ci vediamo {time} / {time}, va bene? / Alle dieci
++ Uffa, finisco tardi. = Ugh, I finish late.
+< Possiamo fare un'ora dopo? = Can we make it an hour later?
+? Agree
+> Va bene / Sì, certo / Certo, nessun problema / Perfetto / Sì, va bene
+< Benissimo! Non vedo l'ora. = Great! I can't wait.
+? Say goodbye until then
+> A domani! / A stasera! / Anch'io, ciao / Ci vediamo {when} / Ciao, a presto / Anch'io
+m: Say your plans for the weekend out loud in Italian, at least three of them.
+
+# Your weekend | Tell someone what you did
+g: How was his weekend? | Good, he went to a concert | Bad, he lost his phone | Boring, he stayed home
+d: Luca: Com'è andato il fine settimana? = How was the weekend?
+d: Tom: Benissimo. Sabato sono andato a un concerto. = Great. On Saturday I went to a concert.
+d: Luca: Bello! Con chi? = Nice! Who with?
+d: Tom: Con degli amici. Abbiamo ballato tutta la notte. = With some friends. We danced all night.
+d: Luca: E domenica? = And Sunday?
+d: Tom: Ho dormito fino a mezzogiorno. E tu, cosa hai fatto? = I slept till midday. And you, what did you do?
+d: Luca: Ho lavorato. = I worked.
+d: Tom: Che peccato! = What a shame!
+p: Com'è andato il fine settimana? / Com'è andato il weekend? = How was the weekend?
+p: Cosa hai fatto? / Che cosa hai fatto? / Che hai fatto? = What did you do?
+p: Sono andato a un concerto. / Sono andata a un concerto. = I went to a concert.
+p: Ho lavorato tutto il giorno. = I worked all day.
+p: Mi sono divertito. / Mi sono divertita. = I had fun.
+p: È stato bellissimo. / È stato fantastico. = It was great.
+p: Non ho fatto niente. / Non ho fatto nulla. = I didn't do anything. | "I didn't do nothing" is correct in Italian.
+p: Sei mai stato in Australia? / Sei mai stata in Australia? / È mai stato in Australia? / È mai stata in Australia? = Have you ever been to Australia?
+w did: mangiato fuori = ate out; guardato un film = watched a film; lavorato = worked; giocato a calcio = played football; dormito molto = slept a lot; letto un libro = read a book; cucinato a casa = cooked at home; visto degli amici = saw some friends
+w went: andato al mare = went to the beach; uscito con amici = went out with friends; rimasto a casa = stayed home; tornato tardi = got home late; andato in palestra = went to the gym
+w past: ieri = yesterday; ieri sera = last night; sabato = on Saturday; lo scorso weekend = last weekend; stamattina = this morning
+f: {past} ho {did}. / Ho {did} {past}. = {past} I {did}.
+f: {past} sono {went}. / Sono {went} {past}. = {past} I {went}.
+f: Prima ho {did}, poi sono {went}. = First I {did}, then I {went}.
+f: Hai {did}? / Ha {did}? = You {did}?
+h: The past in two pieces | "Ho" plus the past form: "ho mangiato, hai dormito". -are goes to -ato, -ere to -uto, -ire to -ito. The odd ones: "fatto, visto, letto, preso, detto".
+h: Going verbs take sono | Coming, going and staying use "sono": "sono andato, sono uscito, sono rimasto". A woman says "sono andata".
+t: Luca | Monday morning at the gym | Tell him about your weekend and ask about his
+< Ciao! Com'è andato il weekend? = Hi! How was the weekend?
+? Say how it was
+> Benissimo, grazie / Bene, e tu? / È stato {like} / È stato bellissimo / Mi sono divertito / Mi sono divertita / Bene, grazie
+< Cosa hai fatto? = What did you do?
+? Tell him one thing you did
+> Ho {did} / Sono {went} / {past} ho {did} / {past} sono {went} / Non ho fatto niente / Ho {*} / Sono andato {*}
++ Che bello! = Nice!
+< Con chi? = Who with?
+? Say who with
+> Con {who} / Da solo / Da sola / Con i miei amici / Con {*}
+< E domenica? = And Sunday?
+? Tell him about Sunday
+> Domenica ho {did} / Ho {did} / Sono {went} / Niente / Non ho fatto niente / Ho {*}
++ Hai fatto bene! = Good on you!
+< Io ho avuto un weekend terribile. = I had a terrible weekend.
+? Ask him what happened
+> Cosa è successo? / Perché? / Che cosa hai fatto? / Cosa hai fatto? / Che peccato! Perché?
++ Ho perso le chiavi in mare! = I lost my keys in the sea!
+m: Before bed tonight, say five things you did today. Start each one with "ho" or "sono".
+
+# When things go wrong | Say you're sick, you've lost something or something's broken
+g: What's happened? | His wallet was stolen on the bus | He missed his train | His room is flooded
+d: Tom: Scusi, ho bisogno di aiuto. Mi hanno rubato il portafoglio. = Excuse me, I need help. My wallet's been stolen.
+d: Carabiniere: Dove è successo? = Where did it happen?
+d: Tom: Sull'autobus, un'ora fa. = On the bus, an hour ago.
+d: Carabiniere: Cosa c'era dentro? = What was in it?
+d: Tom: I soldi, la carta e la patente. = Money, my card and my licence.
+d: Carabiniere: Lei sta bene? = Are you all right?
+d: Tom: Mi fa male la testa, ma sto bene. = I have a headache, but I'm fine.
+d: Carabiniere: Compili questo modulo, per favore. = Fill in this form, please.
+p: Ho bisogno di aiuto. / Ho bisogno d'aiuto. = I need help.
+p: Ho perso il passaporto. = I've lost my passport.
+p: Mi hanno rubato il telefono. = My phone's been stolen. | Word for word: "they stole the phone from me".
+p: Mi fa male la testa. / Ho mal di testa. = I have a headache.
+p: Ho bisogno di un medico. / Ho bisogno di un dottore. = I need a doctor.
+p: Non funziona. = It doesn't work.
+p: C'è un errore nel conto. = There's a mistake in the bill.
+p: Non fa niente. / Non importa. = It doesn't matter.
+w lost: il passaporto = my passport; il portafoglio = my wallet; il telefono = my phone; lo zaino = my backpack; la valigia = my suitcase; la carta = my card
+w body: la testa = head; la pancia = stomach; la schiena = back; il ginocchio = knee; la gola = throat; il piede = foot
+w where: sull'autobus = on the bus; in treno = on the train; in spiaggia = at the beach; in taxi = in a taxi; per strada = in the street
+w broke: la doccia = the shower; la luce = the light; il wifi = the wifi; l'aria condizionata = the air con; la chiave = the key
+f: Ho perso {lost} {where}. = I lost {lost} {where}.
+f: Mi hanno rubato {lost} {where}. = Someone stole {lost} {where}.
+f: Mi fa male {body}. = My {body} hurts.
+f: {broke} non funziona. = {broke} doesn't work.
+h: avere bisogno di | "Ho bisogno di" is I need, for things and actions: "ho bisogno di aiuto", "ho bisogno di dormire".
+h: ago is fa | Put "fa" after the time: "un'ora fa", "due giorni fa", "un anno fa".
+t: Il carabiniere | At a police station in Rome | Report what you lost and describe it
+< Buongiorno. Che cosa è successo? = Good morning. What's happened?
+? Say what you lost or had stolen
+> Ho perso {lost} / Mi hanno rubato {lost} / Ho perso {lost} {where} / Ho bisogno di aiuto, ho perso {lost}
++ Mi dispiace. = I'm sorry.
+< Dove è successo? = Where did it happen?
+? Say where
+> {where} / Credo {where} / Non lo so / È successo {where}
+< E quando? = And when?
+? Say when
+> {past} / Un'ora fa / Due ore fa / Oggi / Due giorni fa
+< Lei sta bene? Le fa male qualcosa? = Are you all right? Does anything hurt?
+? Tell him
+> Sto bene / Sì, sto bene / Mi fa male {body} / No, sto bene / Sì, mi fa male {body}
+< Un momento… È questo? = One moment… Is it this one?
+? You can't believe it. React
+> Sì! Grazie mille! / Sì, è mio / Sì, è quello! / Che fortuna! / Sì, grazie
++ È il suo giorno fortunato. = It's your lucky day.
+m: Pat your pockets and name what's in them in Italian.
+
+== Making friends
+# Family and mates | Describe your family and friends, and ask about theirs
+g: Who's in the photo? | Tom's family | Tom's football team | Salvo's cousins
+d: Salvo: Chi sono, nella foto? = Who are they, in the photo?
+d: Tom: È la mia famiglia. Questa è mia madre. = It's my family. This is my mum.
+d: Salvo: E lui? È tuo fratello? = And him? Is he your brother?
+d: Tom: Sì, è mio fratello minore. Ha diciannove anni. = Yes, he's my younger brother. He's nineteen.
+d: Salvo: Ti assomiglia! Andate d'accordo? = He looks like you! Do you get on?
+d: Tom: Sì, ma è più testardo di me. E tu, hai fratelli? = Yes, but he's more stubborn than me. And you, any brothers or sisters?
+d: Salvo: Tre sorelle. A casa non parlo mai! = Three sisters. At home I never get a word in!
+d: Tom: Poverino! = Poor thing!
+p: Hai fratelli o sorelle? / Hai fratelli? / Hai dei fratelli? / Ha fratelli o sorelle? = Do you have any brothers or sisters? | "Fratelli" on its own can mean brothers and sisters.
+p: Ho un fratello e una sorella. = I have a brother and a sister.
+p: Ha vent'anni. = He's twenty. | In Italian you have your age. The same line works for "she's twenty".
+p: Andiamo d'accordo. / Andiamo molto d'accordo. = We get on well.
+p: È il mio migliore amico. / È il mio miglior amico. = He's my best mate.
+p: È più alta di me. = She's taller than me. | "Più … di" is more … than. "Meno … di" is less … than.
+p: Mi mancano. = I miss them. | It's backwards: "they are missing to me". For one person, "mi manca".
+p: Quanti anni hai? / Quanti anni ha? = How old are you?
+w kin: mio padre = my dad; mia madre = my mum; mio nonno = my grandad; mia nonna = my grandma; mia cugina = my cousin
+w boy: mio fratello = my brother; il mio migliore amico = my best mate; il mio coinquilino = my housemate; mio zio = my uncle; il mio capo = my boss
+w trait: simpatico = nice; divertente = funny; timido = shy; testardo = stubborn; gentile = kind; generoso = generous; pigro = lazy
+w age: diciotto anni = eighteen; venticinque anni = twenty-five; trent'anni = thirty; quarant'anni = forty
+f: {boy} è molto {trait}. = {boy} is really {trait}.
+f: {boy} è meno {trait} di me. = {boy} is less {trait} than me.
+f: Vado d'accordo con {kin}. / Vado molto d'accordo con {kin}. = I get on well with {kin}.
+f: Mi manca {kin}. = I miss {kin}.
+f: Mio cugino ha {age}. = My cousin is {age}.
+h: My, with and without the | Most things need the: "il mio zaino, la mia borsa". One close relative drops it: "mio padre, mia sorella". More than one takes it back: "i miei fratelli". So does "la mia famiglia".
+h: Describing people | Words in -o go to -a for a woman: "lui è timido, lei è timida". Words in -e stay put: "gentile", "divertente".
+t: Salvo | At his grandmother's table in Palermo | Tell him about your people
+< Allora, hai fratelli o sorelle? = So, do you have any brothers or sisters?
+? Tell him
+> Sì, ho un fratello / Sì, ho una sorella / Ho un fratello e una sorella / Sì, ho due fratelli / No, sono figlio unico / No, sono figlia unica / Ho {*} / No
++ Io ho tre sorelle. Aiuto! = I have three sisters. Help!
+< E il tuo migliore amico, com'è? = And your best mate, what's he like?
+? Describe him
+> È {trait} / È molto {trait} / È {trait} e {*} / È più {trait} di me
++ Mi piace già! = I like him already!
+< Vai d'accordo con la tua famiglia? = Do you get on with your family?
+? Say how it is
+> Sì, andiamo d'accordo / Sì, molto / Vado d'accordo con {kin} / Dipende / Non sempre / Sì, ma mi mancano
++ La famiglia è la famiglia. = Family is family.
+< E quanti anni hai? = And how old are you?
+? Tell him
+> Ho {age} / {age} / Ho ventidue anni / Ho {*} anni
++ Allora devi mangiare di più! = Then you need to eat more!
+< Ti presento mia nonna. Ha novant'anni! = Meet my nonna. She's ninety!
+? Say something nice to her
+> Piacere, signora / Piacere di conoscerla / Molto piacere / Buonasera, signora / Piacere! Era tutto buonissimo
++ Nonna dice: ancora un po' di pasta? = Nonna says: a bit more pasta?
+m: Open your camera roll and describe three people in Italian, one line each.
+
+# Buying clothes | Ask to try something on, say how it fits and decide
+g: What's wrong with the first jacket? | It's too tight | It's too expensive | It's the wrong colour
+d: Paolo: Buongiorno! Cerca qualcosa in particolare? = Good morning! Are you after anything in particular?
+d: Tom: Sì, una giacca per un matrimonio. = Yes, a jacket for a wedding.
+d: Paolo: Che taglia porta? = What size are you?
+d: Tom: Non lo so. In Australia porto la M. = I don't know. In Australia I'm a medium.
+d: Paolo: Provi questa. Il camerino è in fondo. = Try this one. The fitting room's at the back.
+d: Tom: È troppo stretta. Ne avete una più grande? = It's too tight. Do you have a bigger one?
+d: Paolo: Ecco. Questa le sta benissimo! = Here you go. This one looks great on you!
+d: Tom: Grazie, la prendo. E adesso mi serve una cravatta! = Thanks, I'll take it. And now I need a tie!
+p: Posso provarlo? / Posso provarla? / Lo posso provare? / La posso provare? = Can I try it on?
+p: Dov'è il camerino? / Dove sono i camerini? = Where's the fitting room?
+p: Porto la M. / Porto una M. / Porto una media. = I'm a medium. | Say it "emme". Number sizes aren't the same as ours, so try things on.
+p: Avete una taglia più grande? / Ha una taglia più grande? / C'è una taglia più grande? = Do you have a bigger size? | A smaller one is "più piccola".
+p: Come mi sta? / Mi sta bene? = How does it look on me?
+p: Non mi sta bene. = It doesn't look right on me.
+p: È in saldo? / È scontato? / È in sconto? = Is it on sale? | "In vendita" only means you can buy it.
+p: Ci penso un attimo. / Ci penso. / Ci devo pensare. / Devo pensarci. = I'll think about it.
+w wear: questa giacca = this jacket; questa camicia = this shirt; questo maglione = this jumper; questa felpa = this hoodie; questo costume = this swimsuit; questa cintura = this belt
+w color: nero = black; bianco = white; blu = blue; rosso = red; grigio = grey; marrone = brown
+w size: una taglia più grande = a bigger size; una taglia più piccola = a smaller size; una media = a medium; un altro colore = another colour
+w fit: stretto = tight; largo = loose; lungo = long; corto = short
+f: Posso provare {wear}? = Can I try on {wear}?
+f: Avete {wear} in {color}? / Ha {wear} in {color}? = Do you have {wear} in {color}?
+f: Avete {size}? / Ha {size}? = Do you have {size}?
+f: Questo maglione è troppo {fit}. = This jumper is too {fit}.
+h: It and them | The little word matches the thing and goes before the verb: "il maglione, lo prendo", "la giacca, la prendo", "i guanti, li prendo", "le scarpe, le prendo".
+h: Colours | They come after the thing, and most of them match it: "una giacca nera, un maglione nero". "Blu" and "rosa" never change. After "in", use the plain form: "in nero".
+t: Paolo | In a small clothes shop in Verona | Find something that fits and decide
+< Buongiorno, la posso aiutare? = Good morning, can I help you?
+? Ask to try something on, or say what you're after
+> Posso provare {wear}? / Vorrei provare {wear} / Cerco una giacca / Cerco {*} / Sto solo guardando, grazie
++ Certo, faccia pure. = Of course, go ahead.
+< Che taglia porta? = What size are you?
+? Tell him
+> Porto la M / La M, credo / Una media / Non lo so / Porto la {*}
++ Vediamo un po'. = Let's have a look.
+< Allora, come le sta? = So, how does it fit?
+? Say how it fits
+> È troppo {fit} / È un po' {fit} / Mi sta bene / È perfetto / Avete {size}? / Non mi sta bene
++ Capisco. = I see.
+< C'è anche in verde. Le piace? = It comes in green too. Do you like it?
+? Say what you think, or ask for another colour
+> Sì, mi piace / È bello / No, preferisco il blu / Avete {wear} in {color}? / C'è in {color}? / Non mi piace il verde
++ Lei ha buon gusto! = You have good taste!
+< Allora, che facciamo? = So, what are we doing?
+? Decide
+> Lo prendo / La prendo / Sì, lo prendo / Ci penso un attimo / È in saldo? / No, grazie
++ Per lei, dieci per cento di sconto. = For you, ten per cent off.
+m: Say what you're wearing today, piece by piece, with the colours.
+
+# At the chemist | Say what's wrong, how long it's been and understand what to take
+g: What's wrong with Tom? | He's sunburnt | He has a cold | He's hurt his foot
+d: Dottoressa Ferri: Buongiorno, mi dica. = Good morning, how can I help?
+d: Tom: Buongiorno. Ieri ho preso troppo sole. = Morning. I got too much sun yesterday.
+d: Dottoressa Ferri: Sì, lo vedo! Ha anche la febbre? = Yes, I can see that! Do you have a fever too?
+d: Tom: No, ma mi brucia la schiena. = No, but my back's burning.
+d: Dottoressa Ferri: Metta questa crema tre volte al giorno. = Put this cream on three times a day.
+d: Tom: Per quanti giorni? = For how many days?
+d: Dottoressa Ferri: Quattro giorni. E niente sole! = Four days. And no sun!
+d: Tom: Sono australiano, dovrei saperlo. = I'm Australian, I should know that.
+p: Ha qualcosa per il mal di gola? / Avete qualcosa per il mal di gola? = Do you have something for a sore throat? | Look for the green cross. Chemists here give good advice for small problems.
+p: Non mi sento bene. / Non sto bene. = I don't feel well.
+p: Ho la febbre. / Ho la febbre alta. = I have a fever.
+p: Da due giorni. = For two days. | "Da" is for something that's still going on.
+p: Quante volte al giorno? = How many times a day?
+p: Prima o dopo i pasti? = Before or after meals?
+p: Ci vuole la ricetta? / Serve la ricetta? / Ho bisogno della ricetta? = Do I need a prescription? | "Ricetta" is also a recipe.
+p: Ho preso troppo sole. = I got too much sun.
+w ill: il raffreddore = a cold; la tosse = a cough; la febbre = a fever; la nausea = nausea; la diarrea = diarrhoea
+w ache: mal di testa = a headache; mal di gola = a sore throat; mal di pancia = a stomach ache; mal di denti = toothache; mal di schiena = back pain
+w since: da ieri = since yesterday; da stamattina = since this morning; da due giorni = for two days; da una settimana = for a week
+w cure: un antidolorifico = a painkiller; dei cerotti = some plasters; uno sciroppo per la tosse = a cough syrup; della crema solare = some sunscreen; uno spray per le zanzare = a mosquito spray
+f: Ho {ill} {since}. = I've had {ill} {since}.
+f: Ho {ache} {since}. = I've had {ache} {since}.
+f: Avete qualcosa per {ill}? / Ha qualcosa per {ill}? = Do you have something for {ill}?
+f: Avete qualcosa per il {ache}? / Ha qualcosa per il {ache}? = Do you have something for {ache}?
+f: Vorrei {cure}, per favore. = I'd like {cure}, please.
+h: da: since and for | If it's still going on, use the present plus "da": "ho la febbre da ieri", "sono in Italia da una settimana".
+h: Polite instructions | To a stranger: "prenda, metta, scusi, mi dica". To a friend: "prendi, metti, scusa, dimmi". You'll hear the first set at the chemist.
+t: Dottoressa Ferri | In a chemist near the beach in Rimini | Get something that helps and know how to take it
+< Buongiorno, mi dica. = Good morning, how can I help?
+? Say what's wrong
+> Ho {ill} / Ho {ache} / Non mi sento bene / Ho preso troppo sole / Mi fa male {body} / Avete qualcosa per {ill}?
++ Oh, mi dispiace. = Oh, I'm sorry to hear that.
+< Da quanto tempo? = How long for?
+? Tell her
+> {since} / Da tre giorni / Da ieri sera / Da {*}
+< È allergico a qualcosa? = Are you allergic to anything?
+? Tell her
+> No / No, a niente / Sì, alla frutta secca / Sono allergico a {*} / Sono allergica a {*} / Non credo
++ Va bene, grazie. = OK, thanks.
+< Allora prenda queste compresse. = Then take these tablets.
+? Ask how to take them
+> Quante volte al giorno? / Quante al giorno? / Prima o dopo i pasti? / Per quanti giorni? / Quando le prendo?
++ Una la mattina e una la sera dopo i pasti, per tre giorni. = One in the morning and one in the evening after meals, for three days.
+< Le serve altro? = Do you need anything else?
+? Ask for one more thing, or say that's all
+> Vorrei {cure} / Sì, {cure}, per favore / No, grazie, basta così / No, grazie. Quant'è?
+< Beva molta acqua e si riposi, eh? = Drink plenty of water and get some rest, OK?
+? Say you will, and thank her
+> Va bene, grazie / Certo, grazie mille / Grazie mille, arrivederci / Grazie, dottoressa / Va bene, buona giornata
++ Buona guarigione! = Get well soon!
+m: Open your bathroom cabinet and say in Italian what three things in it are for.
+
+# On the phone | Call to book, spell your name and cope when you can't hear
+g: Why is Tom calling? | To book a table | To order a pizza | To cancel a booking
+d: Pina: Pronto, trattoria da Pina! = Hello, Pina's trattoria!
+d: Tom: Buonasera, vorrei prenotare un tavolo per domani sera. = Good evening, I'd like to book a table for tomorrow night.
+d: Pina: Come? Non la sento, qui c'è confusione! = What? I can't hear you, it's noisy here!
+d: Tom: Un tavolo per domani! Siamo in quattro. = A table for tomorrow! There are four of us.
+d: Pina: Ah, certo. A che ora? = Oh, sure. What time?
+d: Tom: Alle otto e mezza. Possiamo mangiare fuori? = At half past eight. Can we eat outside?
+d: Pina: Se non piove, sì. A che nome? = If it doesn't rain, yes. What name?
+d: Tom: Miller. M, I, due L, E, R. = Miller. M, I, double L, E, R.
+d: Pina: Perfetto, signor Milla. A domani! = Perfect, Mr Milla. See you tomorrow!
+p: Pronto? = Hello? | Only on the phone. It means "ready".
+p: Vorrei prenotare un tavolo. / Chiamo per prenotare un tavolo. = I'd like to book a table.
+p: A nome Miller. / È a nome Miller. = It's under Miller.
+p: Non la sento bene. / Non ti sento bene. / La sento male. / Ti sento male. = I can't hear you very well.
+p: Mi può richiamare? / Può richiamarmi? / Mi puoi richiamare? / Puoi richiamarmi? = Can you call me back?
+p: Posso lasciare un messaggio? = Can I leave a message?
+p: Un attimo, per favore. / Un momento, per favore. = One moment, please.
+p: Ho sbagliato numero. / Scusi, ho sbagliato numero. = I've got the wrong number.
+w book: un tavolo = a table; una camera = a room; una visita guidata = a guided tour; una lezione di cucina = a cooking class; una degustazione = a tasting
+w forday: per stasera = for tonight; per domani = for tomorrow; per venerdì sera = for Friday night; per sabato = for Saturday; per il fine settimana = for the weekend
+w call: spostare la prenotazione = change the booking; annullare la prenotazione = cancel the booking; confermare la prenotazione = confirm the booking; lasciare un messaggio = leave a message; parlare con il proprietario = speak to the owner
+w count: due = two; tre = three; quattro = four; cinque = five; otto = eight
+f: Vorrei prenotare {book} {forday}. = I'd like to book {book} {forday}.
+f: Chiamo per {call}. = I'm calling to {call}.
+f: Posso {call}? = Can I {call}?
+f: Siamo in {count}. = There are {count} of us.
+h: Spelling your name | Vowels sound like Italian vowels: a, e, i, o, u. Five letters have odd names: J is "i lunga", K is "cappa", W is "doppia vu", X is "ics" and Y is "ipsilon". People often use cities: "B come Bologna".
+h: Polite you as "la" | When you is on the receiving end, it's "la" to a stranger and "ti" to a friend: "non la sento, la richiamo", "non ti sento, ti richiamo".
+t: Pina | On the phone to a farm stay near Perugia | Make a booking on a very bad line
+< Pronto, chi parla? = Hello, who's speaking?
+? Say hello and what you'd like to book
+> Buonasera, vorrei prenotare {book} / Vorrei prenotare {book} {forday} / Sono {*}, vorrei prenotare {book} / Chiamo per prenotare {book} / Buongiorno, mi chiamo {*}
++ Con piacere! = With pleasure!
+< Mi dica, per quando? = Tell me, for when?
+? Say when
+> {forday} / {forday}, per favore / Per domani sera / Per {*}
+< E in quanti siete? = And how many of you are there?
+? Tell her
+> Siamo in {count} / {count} / In {count} / Sono da solo / Sono da sola / Siamo {count}
++ Benissimo. = Great.
+< A che nome? = What name is it under?
+? Give your name
+> A nome {*} / Mi chiamo {*} / Il nome è {*} / Sono {*}
++ Accidenti, la linea è terribile. = Goodness, the line is terrible.
+< Non la sento! Come si scrive? = I can't hear you! How do you spell it?
+? Spell it, or ask her to call you back
+> Si scrive {*} / Miller. M, I, due L, E, R / Mi può richiamare? / Può richiamarmi? / Neanch'io la sento bene
++ Ecco, adesso la sento! = There, now I can hear you!
+< In giardino c'è un cane molto grande. Va bene? = There's a very big dog in the garden. Is that OK?
+? Tell her how you feel about it
+> Nessun problema / Certo, mi piacciono i cani / Va bene / Sì, va bene / Ho paura dei cani!
++ Si chiama Pulce. È buonissimo! = His name's Flea. He's as good as gold!
+m: Spell your full name out loud in Italian, then say your phone number one digit at a time.
+
+== Holding your own
+# Telling a travel story | Say where you went, what went wrong and how it ended
+g: What went wrong? | He got on the wrong bus | He lost his passport | It rained all week
+d: Marta: Com'è andato il viaggio? = How was the trip?
+d: Tom: È una lunga storia. Prima ho perso il treno. = It's a long story. First I missed the train.
+d: Marta: No! E poi? = No! And then?
+d: Tom: Poi ho preso l'autobus sbagliato. = Then I took the wrong bus.
+d: Marta: Ma dai! E dove sei finito? = No way! And where did you end up?
+d: Tom: In un paesino in montagna. Non c'era nessuno. = In a tiny village in the mountains. There was nobody there.
+d: Marta: E cosa hai fatto? = And what did you do?
+d: Tom: Ho incontrato un pastore. Mi ha dato un passaggio e del formaggio! = I met a shepherd. He gave me a lift, and some cheese!
+d: Marta: Allora è andata benissimo! = Then it went really well!
+p: È una lunga storia. = It's a long story.
+p: Ho perso il treno. = I missed the train. | "Perdere" is to lose and to miss.
+p: Sono arrivato in ritardo. / Sono arrivata in ritardo. / Sono arrivato tardi. / Sono arrivata tardi. = I arrived late.
+p: Com'era? / Com'è stato? / Com'è andata? = How was it?
+p: Faceva molto caldo. / Faceva caldissimo. = It was really hot. | Weather uses "fare": "fa caldo" now, "faceva caldo" back then.
+p: Alla fine è andato tutto bene. / Alla fine è andata bene. = In the end it all went well.
+p: Ci sono stato l'anno scorso. / Ci sono stata l'anno scorso. / Ci sono andato l'anno scorso. / Ci sono andata l'anno scorso. = I went there last year.
+p: Non ci sono mai stato. / Non ci sono mai stata. = I've never been there.
+w link: prima = first; poi = then; dopo = after that; alla fine = in the end; per fortuna = luckily
+w slip: perso il treno = missed the train; preso l'autobus sbagliato = took the wrong bus; sbagliato strada = went the wrong way; dimenticato lo zaino = forgot my backpack; dormito in stazione = slept at the station
+w land: in Sicilia = to Sicily; in Francia = to France; in Spagna = to Spain; in Grecia = to Greece; in Giappone = to Japan; in Nuova Zelanda = to New Zealand
+w weather: caldo = hot; freddo = cold; bel tempo = nice out; brutto tempo = horrible out
+f: Sono andato {land}. / Sono andata {land}. = I went {land}.
+f: Sei mai stato {land}? / Sei mai stata {land}? / È mai stato {land}? / È mai stata {land}? = Have you ever been {land}?
+f: Purtroppo ho {slip}. = Unfortunately I {slip}.
+f: {link} ho {did}. = {link} I {did}.
+f: A Trieste faceva {weather}. = In Trieste it was {weather}.
+h: Two pasts | "Ho perso, sono andato" say what happened. "Era, c'era, faceva" set the scene. Together they make a story: "faceva caldo, c'era il sole e ho perso il treno".
+h: To a country, to a city | Most countries and regions take "in": "in Francia, in Sicilia". Cities take "a": "a Trieste, a Roma".
+t: Marta | On a slow train to Trieste | Tell her about a trip, good bits and bad bits
+< Il viaggio è lungo, raccontami qualcosa! Dov'è stata la tua ultima vacanza? = It's a long ride, tell me something! Where was your last holiday?
+? Say where you went
+> Sono andato {land} / Sono andata {land} / {land} / Sono andato a {*} / Sono andata a {*}
++ Che invidia! = I'm so jealous!
+< E che tempo faceva? = And what was the weather like?
+? Tell her
+> Faceva {weather} / Faceva molto caldo / C'era il sole / Pioveva sempre / Molto caldo
+< Cosa hai fatto di bello? = What fun things did you do?
+? Tell her one or two things
+> Ho {did} / Prima ho {did}, poi sono {went} / Sono {went} / Ho visto {*} / Ho {*} / Sono andato {*}
++ Che meraviglia! = How wonderful!
+< Ed è andato tutto bene? = And did it all go well?
+? Tell her something went wrong, or that it was fine
+> No, ho {slip} / Purtroppo ho {slip} / Sì, è andato tutto bene / Sì, nessun problema / Sì, tutto bene
++ Io una volta ho dormito in stazione! = I once slept at the station!
+< Sai, non sono mai stata in Australia. = You know, I've never been to Australia.
+? Tell her to come, or say what it's like
+> Devi venire! / È bellissima / È lontana, ma è bellissima / Vuoi venire? / Perché no?
++ Va bene, compro il biglietto! = OK, I'm buying the ticket!
+m: Tell the story of a trip that went wrong in five sentences: prima, poi, dopo, per fortuna, alla fine.
+
+# A date | Give a kind compliment, get to know someone and ask to meet again
+g: What do they decide? | To meet again on Saturday | To go to the cinema | To have dinner with her nonna
+d: Elena: Eccoti! Scusa il ritardo. = There you are! Sorry I'm late.
+d: Tom: Tranquilla, sono appena arrivato. Stai benissimo. = No worries, I just got here. You look great.
+d: Elena: Grazie, anche tu! Camminiamo un po' sulle mura? = Thanks, you too! Shall we walk on the walls for a bit?
+d: Tom: Volentieri. Vieni spesso qui? = I'd love to. Do you come here often?
+d: Elena: Sì, con mia nonna. Lei è più veloce di me! = Yes, with my nonna. She's faster than me!
+d: Tom: Mi fai ridere. Mi piace parlare con te. = You make me laugh. I like talking to you.
+d: Elena: Anche a me. Ci rivediamo? = Me too. Shall we see each other again?
+d: Tom: Sì! Sabato, stesso posto? = Yes! Saturday, same place?
+d: Elena: Perfetto. Il gelato lo offro io. = Perfect. The gelato's on me.
+p: Stai benissimo. / Stai molto bene. = You look great.
+p: Mi piace parlare con te. = I like talking to you.
+p: Mi fai ridere. = You make me laugh.
+p: Stai con qualcuno? / Ti vedi con qualcuno? / Esci con qualcuno? = Are you seeing anyone?
+p: Offro io. / Pago io. = It's on me.
+p: Sono stato benissimo. / Sono stata benissimo. / Sono stato molto bene. / Sono stata molto bene. = I had a great time.
+p: Ti va di rivederci? / Ci rivediamo? / Ti va se ci rivediamo? = Do you want to meet up again?
+p: Preferisco restare amici. / Preferirei restare amici. = I'd rather stay friends. | Clear and kind. If you hear it, smile and say "va bene".
+w outing: prendere un gelato = get a gelato; fare un giro in bici = go for a bike ride; andare a ballare = go dancing; vedere una mostra = see an exhibition; guardare il tramonto = watch the sunset
+w smile: il tuo sorriso = your smile; la tua risata = your laugh; il tuo accento = your accent; il tuo stile = your style; la tua energia = your energy
+w topic: di te = yourself; della tua famiglia = your family; del tuo lavoro = your job; dei tuoi viaggi = your travels; della tua città = your city
+w feel: contento = happy; emozionato = excited; agitato = nervous; stanco = tired; curioso = curious
+f: Mi piacerebbe {outing} con te. / Vorrei {outing} con te. = I'd like to {outing} with you.
+f: Ti va di {outing} {when}? / Vuoi {outing} {when}? = Do you want to {outing} {when}?
+f: Mi piace {smile}. = I like {smile}.
+f: Parlami {topic}. = Tell me about {topic}.
+f: Stasera sono {feel}. = Tonight I'm {feel}.
+h: ci means each other | "Ci vediamo" is we'll see each other, "ci rivediamo" is again, "ci sentiamo" is we'll talk. Add a question mark in your voice and it's an invitation.
+h: Reading the answer | "Volentieri!" is a real yes. "Magari un'altra volta" is usually a polite no. Say "nessun problema" and leave it there.
+t: Elena | Walking on the old city walls in Lucca | Get to know her, be yourself and ask to meet again
+< Ciao! Che bella serata, eh? = Hi! What a lovely evening, hey?
+? Say hi and give her a kind compliment
+> Ciao! Stai benissimo / Stai benissimo / Sì, e stai benissimo / Sì, bellissima. Mi piace {smile} / Mi piace {smile}
++ Grazie, che gentile! = Thanks, that's kind!
+< Allora, parlami un po' di te. = So, tell me a bit about yourself.
+? Say what you do or what you like
+> Faccio {job} e mi piace {hobby} / Mi piace {hobby} / Vengo dall'Australia e {*} / Sono australiano e mi piace {hobby} / Studio {*} / Mi piace {*}
++ Interessante! = Interesting!
+< E di me, cosa vuoi sapere? = And what do you want to know about me?
+? Ask her something
+> Parlami {topic} / Che lavoro fai? / Cosa fai nel tempo libero? / Che musica ti piace? / Hai fratelli o sorelle? / Ti piace {hobby}?
++ Ti dico solo una cosa: canto in un coro, malissimo! = I'll tell you just one thing: I sing in a choir, terribly!
+< Prendiamo un gelato? = Shall we get a gelato?
+? Say yes, and offer to pay
+> Volentieri, offro io / Sì, offro io / Certo, pago io / Sì, volentieri / Buona idea
++ Per me pistacchio, grazie! = Pistachio for me, thanks!
+< È già tardi, devo andare. = It's late already, I have to go.
+? Say you had a great time, or ask to meet again
+> Sono stato benissimo. Ci rivediamo? / Sono stata benissimo. Ci rivediamo? / Ti va di rivederci? / Ti va di {outing} {when}? / Mi piacerebbe {outing} con te
++ Sì, mi farebbe piacere. = Yes, I'd like that.
+< Ti lascio il mio numero? = Shall I give you my number?
+? Say yes and that you'll text her
+> Sì, ti scrivo domani / Certo, ti scrivo / Volentieri, ti scrivo / Sì, grazie / Sì, certo
++ Allora buonanotte, a presto! = Good night then, see you soon!
+m: Think of someone you like, as a friend or more. Say two kind things about them out loud in Italian.
+
+# What you think | Give an opinion, agree, disagree and say why
+g: What are they arguing about? | Pineapple on pizza | Football | The bill
+d: Ciro: Secondo te, qual è la pizza migliore? = What's the best pizza, do you reckon?
+d: Tom: Secondo me, la margherita. È semplice. = I reckon the margherita. It's simple.
+d: Ciro: Bravo! E l'ananas sulla pizza? = Good answer! And pineapple on pizza?
+d: Tom: Dipende. In Australia piace a molti. = It depends. In Australia a lot of people like it.
+d: Ciro: Non sono d'accordo! La pizza è una cosa seria. = I don't agree! Pizza is serious business.
+d: Tom: Hai ragione. Però voi mangiate il melone con il prosciutto! = You're right. But you lot eat melon with ham!
+d: Ciro: Quello è diverso, perché è buonissimo. = That's different, because it's delicious.
+d: Tom: Ma è la stessa cosa! = But it's the same thing!
+d: Ciro: Va bene, hai vinto tu. Ma non dirlo a nessuno. = OK, you win. But don't tell anyone.
+p: Secondo me è una buona idea. / Per me è una buona idea. = I reckon it's a good idea. | "According to me." Say it first and you've got an opinion.
+p: Sono d'accordo. / Sono d'accordo con te. = I agree.
+p: Non sono d'accordo. / Non sono d'accordo con te. = I don't agree.
+p: Hai ragione. / Ha ragione. = You're right. | "You have reason." To be wrong is "avere torto".
+p: Cosa ne pensi? / Che ne pensi? / Che cosa ne pensi? / Tu che ne pensi? / Tu cosa ne pensi? = What do you think?
+p: Dipende. = It depends.
+p: Non sono sicuro. / Non sono sicura. / Non ne sono sicuro. / Non ne sono sicura. = I'm not sure.
+p: Capisco cosa vuoi dire. / Capisco che cosa vuoi dire. / Capisco quello che vuoi dire. = I see what you mean.
+w issue: vivere in città = living in the city; lavorare da casa = working from home; imparare una lingua = learning a language; fare sport = playing sport; viaggiare in treno = travelling by train; stare sui social = being on social media
+w view: importante = important; difficile = hard; facile = easy; utile = useful; noioso = boring; stressante = stressful; una buona idea = a good idea; una perdita di tempo = a waste of time
+w reason: è divertente = it's fun; mi rilassa = it relaxes me; imparo molto = I learn a lot; conosco gente nuova = I meet new people; non mi annoio mai = I never get bored
+f: Secondo me {issue} è {view}. / Per me {issue} è {view}. = I reckon {issue} is {view}.
+f: Secondo te {issue} è {view}? / Per te {issue} è {view}? = Do you think {issue} is {view}?
+f: Mi piace {issue} perché {reason}. = I like {issue} because {reason}.
+f: Secondo me non è {view}. / Per me non è {view}. = I don't think it's {view}.
+h: Skip the hard grammar | After "penso che" Italian wants a special verb form: "penso che sia utile". Say "secondo me è utile" and you never need it.
+h: perché | It asks and it answers: "Perché?" is why, "perché mi piace" is because I like it. Other handy joiners: "ma" and "però" for but, "quindi" for so.
+h: Quick reactions | "Esatto!" is exactly. "Ma dai!" is no way, or come on. "Boh" is a shrug: I've got no idea. Use "boh" with mates only.
+t: Ciro | At a pizzeria counter in Naples | Hold your own in a friendly argument
+< Secondo te, qual è la pizza migliore? = What's the best pizza, do you reckon?
+? Give your opinion
+> Secondo me, la margherita / La margherita / Per me, la margherita / Secondo me {*} / Non sono sicuro / Dipende
++ Mmm, ci devo pensare. = Mm, I'll have to think about that.
+< L'ananas sulla pizza è un crimine. Sei d'accordo? = Pineapple on pizza is a crime. Do you agree?
+? Agree, disagree or sit on the fence
+> Sì, sono d'accordo / No, non sono d'accordo / Dipende / Hai ragione / Secondo me è buono / No, mi piace
++ Lo sapevo! = I knew it!
+< E secondo te è meglio vivere in città o al mare? = And do you think it's better to live in the city or by the sea?
+? Pick one and say why
+> Al mare, perché {reason} / In città, perché {reason} / Secondo me al mare / Secondo me in città / Al mare, perché {*} / In città, perché {*}
++ Ha senso. = That makes sense.
+< Io dico che i social sono una perdita di tempo. = I say social media is a waste of time.
+? Say what you think
+> Sì, hai ragione / Sono d'accordo / Non sono d'accordo / Dipende / Secondo me sono utili / Capisco cosa vuoi dire, ma sono utili
++ Vabbè, io la foto della pizza la metto lo stesso. = Oh well, I'm still posting the photo of the pizza.
+< E chi vince il campionato? Il Napoli, vero? = And who's going to win the league? Napoli, right?
+? Answer carefully
+> Certo, il Napoli! / Sì, il Napoli / Non lo so / Non sono sicuro / Boh, dipende / Secondo me {*}
++ Va bene, oggi offro io! = All right, today it's on me!
+m: Pick something people argue about at your place. Give your opinion in Italian, with one "perché" and one "però".
+
+# What's next | Talk about plans and hopes, and say a proper goodbye
+g: What does Tom want to do? | Come back next year | Stay one more week | Buy a flat in Genoa
+d: Davide: Allora, parti domani? = So, you're leaving tomorrow?
+d: Tom: Sì, purtroppo. Ma tornerò l'anno prossimo. = Yes, unfortunately. But I'll come back next year.
+d: Davide: Davvero? E adesso cosa farai? = Really? And what will you do now?
+d: Tom: Lavorerò e risparmierò un po'. = I'll work and save a bit.
+d: Davide: E l'italiano? = And your Italian?
+d: Tom: Continuerò a studiare. Un giorno vorrei vivere qui. = I'll keep studying. One day I'd like to live here.
+d: Davide: Se torni, il mio divano è tuo. = If you come back, my couch is yours.
+d: Tom: Grazie di tutto. Mi mancherai! = Thanks for everything. I'll miss you!
+d: Davide: Anche tu. Ma sul divano dorme il gatto, ti avverto! = I'll miss you too. But the cat sleeps on the couch, I'm warning you!
+p: Tornerò l'anno prossimo. / Torno l'anno prossimo. = I'll come back next year.
+p: Che progetti hai? / Che programmi hai? / Quali sono i tuoi progetti? = What are your plans?
+p: Un giorno vorrei vivere qui. / Vorrei vivere qui, un giorno. / Un giorno mi piacerebbe vivere qui. = One day I'd like to live here.
+p: Spero di sì. / Lo spero. = I hope so. | "I hope not" is "spero di no".
+p: Se posso, vengo. / Se posso, verrò. / Vengo, se posso. = If I can, I'll come.
+p: Mi mancherai. = I'll miss you.
+p: Restiamo in contatto. / Teniamoci in contatto. / Rimaniamo in contatto. = Let's keep in touch.
+p: Grazie di tutto. / Grazie per tutto. = Thanks for everything.
+w will: tornerò in Italia = come back to Italy; cercherò un lavoro = look for a job; cambierò casa = move house; farò un corso d'italiano = do an Italian course; imparerò a cucinare = learn to cook; viaggerò di più = travel more
+w later: l'anno prossimo = next year; quest'estate = this summer; a gennaio = in January; tra un mese = in a month; presto = soon; un giorno = one day
+w dream: vivere al mare = live by the sea; aprire un bar = open a café; comprare una casa = buy a house; girare il mondo = travel the world; lavorare all'estero = work overseas
+w cond: ho tempo = I have time; posso = I can; trovo un lavoro = I find a job; tutto va bene = all goes well; ho abbastanza soldi = I have enough money
+f: {later} {will}. / {will} {later}. = {later} I'll {will}.
+f: Vorrei {dream}. / Mi piacerebbe {dream}. = I'd like to {dream}.
+f: Spero di {dream} {later}. = I hope to {dream} {later}.
+f: Se {cond}, torno in Italia. / Se {cond}, tornerò in Italia. = If {cond}, I'll come back to Italy.
+h: The future | I will ends in -rò, you will in -rai, he or she will in -rà: "tornerò, tornerai, tornerà". Some shrink or change: "sarò, avrò, farò, andrò, verrò".
+h: se | For something that could really happen, use the present after "se": "se ho tempo, vengo". The second half can be present or future.
+t: Davide | At the old harbour in Genoa, on your last evening | Share your plans and say a proper goodbye
+< Ultima sera a Genova! Come ti senti? = Last night in Genoa! How are you feeling?
+? Tell him
+> Sono {feel} / Un po' triste / Sono un po' triste / Bene, ma un po' triste / Sono {feel}, ma anche un po' triste
++ Ti capisco. = I get it.
+< E adesso, che progetti hai? = And now, what are your plans?
+? Tell him one plan
+> {later} {will} / {will} / Vorrei {dream} / Non lo so ancora / Cercherò {*}
++ Mi sembra giusto. = Fair enough.
+< E qual è il tuo sogno? = And what's your dream?
+? Tell him something you'd love to do
+> Vorrei {dream} / Un giorno vorrei {dream} / Il mio sogno è {dream} / {dream} / Mi piacerebbe {dream} / Vorrei {*}
++ Ce la farai! = You'll do it!
+< Ma torni a trovarci? = But will you come back and see us?
+? Say you will, or that you hope so
+> Sì, certo / Tornerò {later} / Spero di sì / Se {cond}, torno / Sì, torno {later} / Se {cond}, tornerò
++ Ti aspettiamo! = We'll be waiting for you!
+< Cosa ti mancherà dell'Italia? = What will you miss about Italy?
+? Tell him what, or who
+> Mi mancherà il mare / Mi mancherà tutto / Mi mancherai tu / Mi mancherà {*} / Mi mancheranno {*} / Il mare / Tutto
++ Anche tu ci mancherai. = We'll miss you too.
+< Dai, vieni qui, un abbraccio! = Come here, give me a hug!
+? Say a proper goodbye
+> Grazie di tutto / Grazie di tutto, restiamo in contatto / Restiamo in contatto / Mi mancherai / A presto! / Ciao, ci vediamo l'anno prossimo
++ Buon viaggio! E scrivici! = Safe travels! And write to us!
+m: Record a one-minute voice note in Italian: what you've done, what you'll do next and what you'd love to do one day.

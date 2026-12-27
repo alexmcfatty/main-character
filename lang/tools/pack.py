@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Checks lang/src/*.txt and writes lang/packs/*.json.  python3 lang/tools/pack.py [codes]"""
+import json, pathlib, re, subprocess, sys
+import readfix   # corrections to the Mac's Japanese and Chinese readings
+L = pathlib.Path(__file__).resolve().parent.parent
+bad = []
+def pair(s, where):
+    if s.count(' = ') != 1: bad.append(f'{where}: needs one " = ": {s[:80]}'); return [s, '']
+    a, b = s.split(' = '); return [a.strip(), b.strip()]
+def parse(f):
+    P = {'sounds': [], 'stages': [], 'units': []}; u = None; turn = None
+    for n, l in enumerate(f.read_text().split('\n'), 1):
+        l = l.strip(); w = f'{f.name}:{n}'
+        if not l or l.startswith('//'): continue
+        if l[0] == '@': P.update(zip(('code', 'name', 'native', 'locale', 'hello'), [x.strip() for x in l[1:].split('|')])); continue
+        if l.startswith('~ '):
+            k, v = l[2:].split(':', 1); k = k.strip()
+            P[k] = [x.split() for x in v.split(';')] if k == 'mix' else v.split() if k == 'stop' else [x.strip() for x in v.split(';')]; continue
+        if l.startswith('== '): P['stages'].append([l[3:].strip(), len(P['units'])]); continue
+        if l.startswith('# '):
+            t = [x.strip() for x in l[2:].split('|')]; u = {'n': t[0], 'can': t[1], 'd': [], 'p': [], 'w': {}, 'f': [], 'h': []}; P['units'].append(u); turn = None; continue
+        k, _, v = l.partition(' ') if l[0] in '<?>+' else l.partition(':'); v = v.strip()
+        if k == 's': a = [x.strip() for x in v.split('|')]; P['sounds'].append({'n': a[0], 't': a[1], 'e': [x.strip() for x in a[2].split(';')], 'x': []})
+        elif k == 'x': P['sounds'][-1]['x'].append([x.strip() for x in v.split(' / ')])
+        elif k == 'g': u['g'] = [x.strip() for x in v.split('|')]; len(u['g']) == 4 or bad.append(f'{w}: gist needs 4 parts')
+        elif k == 'd': who, _, r = v.partition(': '); u['d'].append([who, *pair(r, w)])
+        elif k == 'p': a, _, note = v.partition(' | '); t, e = pair(a, w); u['p'].append([[x.strip() for x in t.split(' / ')], e, note.strip()])
+        elif k.startswith('w '): g = k[2:].strip(); u['w'].setdefault(g, []).extend(pair(x, w) for x in v.split(';') if x.strip())
+        elif k == 'f': u['f'].append(pair(v, w))
+        elif k == 'h': u['h'].append([x.strip() for x in v.split('|', 1)])
+        elif k == 't': a = [x.strip() for x in v.split('|')]; u['t'] = {'who': a[0], 'at': a[1], 'goal': a[2], 'q': []}; turn = None
+        elif k == '<':
+            if turn is None or 'a' in turn: turn = {'b': []}; u['t']['q'].append(turn)
+            turn['b'].append(pair(v, w))
+        elif k == '?': turn['ask'] = v
+        elif k == '>': turn['a'] = turn.get('a', []) + [[x.strip() for x in v.split(' / ')]]
+        elif k == '+': turn['r'] = pair(v, w)
+        elif k == 'm': u['m'] = v
+        else: bad.append(f'{w}: what is this? {l[:60]}')
+    groups = {}
+    for i, u in enumerate(P['units'], 1):
+        w = f"{f.stem} {i} {u['n']}"
+        for g, it in u['w'].items(): groups.setdefault(g, []).extend(it)
+        for k, least in (('d', 5), ('p', 5), ('f', 1), ('h', 1)): len(u[k]) >= least or bad.append(f'{w}: too few "{k}"')
+        for k in ('g', 't', 'm'): k in u or bad.append(f'{w}: no "{k}"')
+        for t, e in u['f']:
+            b = re.findall(r'\{(\w+)\}', e); a = b
+            for alt in t.split(' / '):
+                a = re.findall(r'\{(\w+)\}', alt)
+                if not a or sorted(a) != sorted(b): bad.append(f'{w}: slots differ: {alt}')
+            for g in a: g in groups or bad.append(f'{w}: no words yet for {{{g}}}')
+        for g in u['w']:
+            any('{' + g + '}' in t for x in P['units'][:i] for t, _ in x['f']) or any('{' + g + '}' in t for x in P['units'][i:] for t, _ in x['f']) or bad.append(f'{w}: words "{g}" are never used in a sentence')
+        for q in u.get('t', {}).get('q', []):
+            if 'a' in q and 'ask' not in q: bad.append(f'{w}: answer without a prompt')
+            for a in sum(q.get('a', []), []):
+                for g in re.findall(r'\{(\w+)\}', a): g in groups or bad.append(f'{w}: talk uses unknown {{{g}}}')
+    return P
+def segs(P):
+    """every bit of target text that can appear on its own, for readings"""
+    o = set(); cut = lambda t: [o.add(x.strip()) for x in re.split(r'\{[^}]*\}', t) if x.strip()]
+    for s in P['sounds']: [cut(x) for x in s['e']]; [cut(x) for p in s['x'] for x in p]
+    [cut(x) for x in P.get('help', []) + [P['hello']]]
+    for u in P['units']:
+        for d in u['d']: cut(d[1])
+        for p in u['p']: [cut(x) for x in p[0]]
+        for it in u['w'].values(): [cut(x[0]) for x in it]
+        for t, _ in u['f']: [cut(x) for x in t.split(' / ')]
+        for q in u['t']['q']:
+            [cut(b[0]) for b in q['b']]; [cut(a) for a in sum(q.get('a', []), [])]
+            if 'r' in q: cut(q['r'][0])
+    return sorted(o)
+only = sys.argv[1:]
+RD = L / 'src' / 'readings.json'
+for f in sorted((L / 'src').glob('??.txt')):
+    if only and f.stem not in only: continue
+    P = parse(f)
+    if bad: continue
+    if P['code'] in ('ja', 'zh'):
+        have = json.loads(RD.read_text()) if RD.exists() else {}; S = segs(P); need = [s for s in S if s not in have.get(P['code'], {})]
+        if need:
+            r = subprocess.run(['swift', str(L / 'tools' / 'readings.swift'), P['code']], input='\n'.join(need), capture_output=True, text=True)
+            if r.returncode: sys.exit(r.stderr)
+            have.setdefault(P['code'], {}).update(json.loads(r.stdout)); RD.write_text(json.dumps(have, ensure_ascii=False, indent=0, sort_keys=True))
+        P['rd'] = {x: getattr(readfix, P['code'])(have[P['code']][x]) for x in S}
+        for v in list(P['rd'].values()):
+            for w, r in v:
+                if len(w) > 1 and r: P['rd'].setdefault(w, [[w, r]])
+        if P['code'] == 'zh':   # single characters too, so a sentence built in the app never has a gap
+            for w, r in readfix.C1.items(): P['rd'].setdefault(w, [[w, r]])
+        if readfix.MISS: print('  characters with no reading:', ' '.join(sorted(readfix.MISS)))
+    if P['code'] == 'fr': P = json.loads(re.sub(r' ([?!:»])', '\u00a0\\1', json.dumps(P, ensure_ascii=False)).replace('« ', '«\u00a0'))
+    out = json.dumps(P, ensure_ascii=False, separators=(',', ':')); (L / 'packs' / f'{f.stem}.json').write_text(out)
+    U = P['units']; print(f"{P['name']}: {len(U)} situations, {sum(len(u['p']) for u in U)} phrases, {sum(len(i) for u in U for i in u['w'].values())} words, {sum(len(u['t']['q']) for u in U)} conversation turns, {len(out.encode())//1024} KB")
+if bad: print('\n'.join(bad[:60])); sys.exit(1)

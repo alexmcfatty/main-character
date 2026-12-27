@@ -1,0 +1,1365 @@
+@ fr | French | Français | fr-FR | Bonjour
+~ stop: je j' tu vous nous il elle on ils elles le la l' les un une des du de d' à au aux et est c' ce ça que qu' qui en y ne n' me m' te t' se s' mon ma mes votre vos ton ta tes suis es êtes a ai as très bien alors
+~ free: s'il vous plaît; s'il te plaît; merci beaucoup; merci; bonjour; bonsoir; salut; excusez-moi; d'accord; monsieur; madame; euh; alors; bon; ben; ouais
+~ mix: un une des; le la les l'; du de des d'; au à aux; mon ma mes; ton ta tes; son sa ses; ce cet cette ces; notre nos; votre vos; quel quelle quels quelles
+~ help: Pardon ?; Comment ?; Vous pouvez répéter ?; Tu peux répéter ?; Vous pouvez répéter, s'il vous plaît ?; Plus lentement, s'il vous plaît; Je ne comprends pas; Je n'ai pas compris; Désolé, je n'ai pas compris
+~ huh: Pardon ?; Comment ?; Désolé, je n'ai pas compris.
+s: u and ou | For ou, make a deep "oo" with tight, round lips, further back than an Aussie "food". For u, hold your lips in that same tight circle and say "ee". | tu ; tout ; la rue ; la roue
+x: tu / tout
+x: vu / vous
+x: rue / roue
+x: pull / poule
+x: su / sous
+s: The nose sounds | Air goes through your nose and the n is never said. on: lips round. an: jaw open. in: a wide smile. | bon ; blanc ; vin ; un bon vin blanc
+x: bon / banc
+x: vin / vent
+x: long / lent
+x: pain / pont
+x: cinq / cent
+s: Letters you don't say | Most final consonants are silent. If a word ends in e, the consonant before it comes back. | petit ; petite ; grand ; grande ; beaucoup
+x: petit / petite
+x: grand / grande
+x: vert / verte
+x: français / française
+s: The French r | It's made at the back of the throat, like a very light gargle. Your tongue tip stays down behind your bottom teeth. | merci ; Paris ; la rue ; trois ; au revoir
+s: e, é and è | Plain e is a lazy "uh". é is tight and smiling. è is open, like "bed". One sound turns one thing into many. | le ; les ; père ; café
+x: le / les
+x: ce / ces
+x: de / des
+x: je / j'ai
+s: Words that join up | A silent final letter often wakes up before a vowel and joins the next word. s and x sound like z. | les amis ; vous avez ; un petit hôtel ; ils ont
+x: ils ont / ils sont
+x: deux heures / deux sœurs
+x: vous avez / vous savez
+s: eu | Say é, keep your tongue there and round your lips as if to whistle. It's in deux, peu and bleu. | deux ; bleu ; un peu ; je veux
+x: deux / doux
+x: peu / pou
+x: jeu / joue
+
+== First contact
+# Meeting someone | Say hello, swap names and ask how someone is
+g: What's going on? | Two people meet for the first time | Two old friends say goodbye | Someone is ordering a drink
+d: Léa: Salut ! Moi, c'est Léa. Et toi ? = Hi! I'm Léa. And you?
+d: Tom: Salut, Léa. Je m'appelle Tom. = Hi Léa. My name's Tom.
+d: Léa: Enchantée. Ça va ? = Nice to meet you. How's it going?
+d: Tom: Oui, ça va bien, merci. Et toi ? = Yeah, good thanks. And you?
+d: Léa: Ça va. Tu es ici en vacances ? = Good. Are you here on holiday?
+d: Tom: Oui, je suis en vacances avec un ami. = Yes, I'm on holiday with a mate.
+d: Léa: Super ! À bientôt, alors. = Great! See you soon, then.
+d: Tom: À bientôt ! = See you soon!
+p: Je m'appelle Alex. / Moi, c'est Alex. / Je suis Alex. = My name's Alex. | Word for word: "I call myself". "Moi, c'est…" is what people really say at a party.
+p: Enchanté. / Enchantée. = Nice to meet you. | Short for "I'm delighted". A woman writes "enchantée", same sound. You can say just this and shake hands.
+p: Comment tu t'appelles ? / Tu t'appelles comment ? / Comment vous appelez-vous ? = What's your name? | tu is for one person your age or a friend. With anyone else, vous is safe.
+p: Ça va ? / Comment ça va ? = How's it going? | It means "it goes?". The same two words are also the answer.
+p: Ça va bien, merci. Et toi ? / Ça va bien, merci. Et vous ? / Oui, ça va bien, merci. Et toi ? = I'm good, thanks. And you? | Always throw it back with "et toi ?" or "et vous ?".
+p: Je suis en vacances. = I'm on holiday. | Always plural in French: "en vacances".
+p: À bientôt ! = See you soon! | "Au revoir" is goodbye. "À bientôt" says you'd like to see them again.
+w who: un ami = a mate; ma copine = my girlfriend; mon frère = my brother; ma sœur = my sister; des amis = some friends; ma famille = my family
+w trip: en vacances = on holiday; en voyage = travelling; ici pour le travail = here for work; ici pour une semaine = here for a week
+f: Je suis {trip}. = I'm {trip}.
+f: Je suis ici avec {who}. = I'm here with {who}.
+f: Je suis en vacances avec {who}. = I'm on holiday with {who}.
+f: Tu es {trip} ? / Vous êtes {trip} ? = Are you {trip}?
+h: Being: suis, es, êtes | "Je suis" is I am, "tu es" is you are for a friend, and "vous êtes" is you are for a stranger or a group. To ask a question, say the same sentence and let your voice go up at the end.
+h: un or une | Every noun is masculine or feminine: "un ami", "une amie". My changes too: "mon frère", "ma sœur". Learn the little word stuck to the noun and it stops being a rule.
+t: Léa | At a hostel bar in Lyon | Get to know Léa and find out how she's going
+< Salut ! Moi, c'est Léa. Et toi, tu t'appelles comment ? = Hi! I'm Léa. What's your name?
+< Salut ! Je suis Léa. Comment tu t'appelles ? = Hi! I'm Léa. What's your name?
+? Say hi and tell her your name
+> Je m'appelle {*} / Moi, c'est {*} / Salut, je suis {*}
++ Enchantée ! = Nice to meet you!
+< Alors, ça va ? = So, how's it going?
+? Say you're good and ask her back
+> Ça va bien, merci. Et toi ? / Oui, ça va, et toi ? / Ça va / Très bien, merci, et toi ?
++ Ça va, merci. = I'm good, thanks.
+< Tu es ici en vacances ? = Are you here on holiday?
+< Qu'est-ce que tu fais ici ? Tu es en vacances ? = What are you doing here? Are you on holiday?
+? Tell her why you're here
+> Oui, je suis en vacances / Je suis {trip} / Non, je suis ici pour le travail / Oui, en vacances / Oui, et toi ? / Non, je travaille ici / Non, j'habite ici / Oui
++ Ah, cool ! = Oh, cool!
+< Tu es ici avec des amis ? = Are you here with friends?
+? Say who you're with
+> Je suis ici avec {who} / Oui, avec {who} / Avec {who} / Non, je suis seul / Je suis seul / Non, je voyage seul / Oui, avec des amis / Non, tout seul / Avec {*}
++ Super. = Great.
+< Bon, je dois y aller. À bientôt ! = Right, I have to go. See you soon!
+? Say goodbye
+> À bientôt ! / Au revoir ! / Salut ! / À plus !
+m: Introduce yourself out loud in the mirror, start to finish, without stopping. Then message one person "Salut, ça va ?"
+
+# Ordering at a café | Order a drink and something to eat, and ask for the bill
+g: What does Tom order? | A coffee and a croissant | A beer and a sandwich | Two teas
+d: Serveur: Bonjour ! Vous désirez ? = Hello! What would you like?
+d: Tom: Bonjour. Je voudrais un café, s'il vous plaît. = Hello. I'd like a coffee, please.
+d: Serveur: Très bien. Et avec ça ? = Sure. Anything with that?
+d: Tom: Vous avez des croissants ? = Do you have croissants?
+d: Serveur: Oui, bien sûr. = Yes, of course.
+d: Tom: Alors un croissant aussi, s'il vous plaît. = Then a croissant too, please.
+d: Serveur: C'est tout ? = Is that all?
+d: Tom: Oui, c'est tout. Merci. = Yes, that's all. Thanks.
+p: Je voudrais un café, s'il vous plaît. / Un café, s'il vous plaît. / Je vais prendre un café, s'il vous plaît. = I'd like a coffee, please. | "Je voudrais" is the polite way to want anything. "Un café" gets you an espresso.
+p: Vous avez des croissants ? / Est-ce que vous avez des croissants ? / Avez-vous des croissants ? = Do you have croissants? | Voice up at the end makes it a question.
+p: C'est tout, merci. / Oui, c'est tout, merci. = That's all, thanks. | You'll hear "C'est tout ?" every time you buy something.
+p: L'addition, s'il vous plaît. = The bill, please. | They won't bring it until you ask. Leaving you alone is good manners.
+p: C'est pour moi. = It's on me. | What you say when you grab the bill.
+p: À emporter, s'il vous plaît. / C'est à emporter. = To take away, please. | The other choice is "sur place", to have here.
+p: La même chose, s'il vous plaît. / La même chose pour moi, s'il vous plaît. = The same for me, please. | A lifesaver when a friend orders first.
+w drink: un café = a coffee; un café au lait = a white coffee; un thé = a tea; une bière = a beer; un verre d'eau = a glass of water; un jus d'orange = an orange juice; un verre de vin rouge = a glass of red wine
+w snack: un croissant = a croissant; un sandwich au jambon = a ham sandwich; une crêpe = a crêpe; une part de gâteau = a slice of cake; un pain au chocolat = a chocolate pastry
+f: Je voudrais {drink}, s'il vous plaît. / Je vais prendre {drink}, s'il vous plaît. = I'd like {drink}, please.
+f: {drink} et {snack}, s'il vous plaît. / Je voudrais {drink} et {snack}, s'il vous plaît. = {drink} and {snack}, please.
+f: Je peux avoir {snack} ? / Est-ce que je peux avoir {snack} ? = Can I have {snack}?
+f: Pour moi, {drink}. = For me, {drink}.
+h: Bonjour comes first | Walk in, look at them and say "Bonjour" before anything else. Skipping it is the one thing that makes French people think you're rude.
+h: Asking politely | "Je voudrais" is I would like and "je peux avoir" is can I have. Put the name of a thing after either one and you can order anything in the country.
+t: Karim | At a café counter in Marseille | Order a drink and something to eat, then get the bill
+< Bonjour ! Vous désirez ? = Hello! What would you like?
+< Bonjour ! Qu'est-ce que je vous sers ? = Hello! What can I get you?
+? Say hello and order a drink
+> Bonjour, je voudrais {drink}, s'il vous plaît / Je vais prendre {drink} / {drink}, s'il vous plaît / Je peux avoir {drink} ?
++ Très bien. = Sure.
+< Et avec ça ? Quelque chose à manger ? = And with that? Something to eat?
+? Order something to eat
+> Je voudrais {snack} / {snack}, s'il vous plaît / Oui, {snack} / Vous avez des croissants ? / Non, c'est tout, merci / Non merci / Je peux avoir {snack} ? / Je vais prendre {snack}
++ Parfait. = Perfect.
+< C'est sur place ou à emporter ? = Is that to have here or take away?
+? Choose
+> Sur place, s'il vous plaît / À emporter, s'il vous plaît / Ici, s'il vous plaît
++ D'accord. = OK.
+< Voilà. Ce sera tout ? = Here you go. Will that be all?
+< Voilà pour vous. C'est tout ? = There you are. Is that all?
+? Say that's all, and thank him
+> Oui, c'est tout, merci / Oui, merci / C'est tout / Non, {drink} aussi, s'il vous plaît
+< Vous avez terminé ? = Have you finished?
+? Ask for the bill
+> L'addition, s'il vous plaît / Oui, l'addition, s'il vous plaît / Je voudrais l'addition / Je peux avoir l'addition ? / Je voudrais payer / Je peux payer ?
++ Tout de suite. = Right away.
+< Merci, bonne journée ! = Thanks, have a good day!
+? Say it back
+> Merci, bonne journée ! / Merci, vous aussi / Au revoir / Bonne journée, au revoir / Merci, à vous aussi
+m: Next time you order a coffee, say the whole order in French in your head before you say it in English.
+
+# When you don't understand | Slow someone down, ask what a word means and keep going in French
+g: What does Tom need? | For her to slow down | A map of the city | Someone who speaks German
+d: Dame: Pardon, vous savez à quelle heure ferme le musée ? = Excuse me, do you know what time the museum closes?
+d: Tom: Désolé, je n'ai pas compris. = Sorry, I didn't understand.
+d: Dame: Vous ne parlez pas français ? = You don't speak French?
+d: Tom: Si, un peu. Vous pouvez parler plus lentement ? = I do, a little. Can you speak more slowly?
+d: Dame: Bien sûr. À quelle heure ferme le musée ? = Of course. What time does the museum close?
+d: Tom: Qu'est-ce que ça veut dire, « ferme » ? = What does "ferme" mean?
+d: Dame: Fermer, c'est le contraire d'ouvrir. = To close, it's the opposite of to open.
+d: Tom: Ah, d'accord. Je ne sais pas, désolé. = Oh, right. I don't know, sorry.
+p: Je n'ai pas compris. / Je ne comprends pas. / Désolé, je n'ai pas compris. = I didn't understand. | Say it early. People slow down and it keeps you in French.
+p: Vous pouvez répéter ? / Vous pouvez répéter, s'il vous plaît ? / Tu peux répéter ? / Pouvez-vous répéter ? = Can you repeat that? | The most useful sentence in this course.
+p: Plus lentement, s'il vous plaît. / Moins vite, s'il vous plaît. / Vous pouvez parler plus lentement ? / Vous pouvez parler plus lentement, s'il vous plaît ? = More slowly, please.
+p: Qu'est-ce que ça veut dire ? / Ça veut dire quoi ? = What does that mean? | Word for word: "what is it that that wants to say".
+p: Comment on dit « beach » en français ? / Comment dit-on « beach » en français ? = How do you say "beach" in French? | With this, every French person is your teacher.
+p: Je parle un peu français. / Je parle un peu le français. = I speak a little French.
+p: J'apprends le français. = I'm learning French. | Say this and people stop switching to English.
+p: Je ne sais pas. / Je sais pas. = I don't know. | When people speak fast, the "ne" vanishes: "je sais pas", or even "chais pas".
+w lang: français = French; anglais = English; espagnol = Spanish; allemand = German; italien = Italian
+w verb: parler plus fort = speak up; répéter = repeat that; l'écrire = write it down; attendre = wait; m'aider = help me
+f: Je parle {lang}. = I speak {lang}.
+f: Je ne parle pas {lang}. / Je parle pas {lang}. = I don't speak {lang}.
+f: Vous pouvez {verb}, s'il vous plaît ? / Pouvez-vous {verb}, s'il vous plaît ? / Tu peux {verb}, s'il te plaît ? = Can you {verb}, please?
+f: Vous parlez {lang} ? / Tu parles {lang} ? / Est-ce que vous parlez {lang} ? = Do you speak {lang}?
+h: Saying no: ne … pas | Wrap the verb: "je parle" becomes "je ne parle pas". In speech most people drop the "ne" and keep the "pas". You'll hear "je sais pas" all day.
+h: Can you…? | "Vous pouvez" plus a verb asks anyone to do anything. With a friend it's "tu peux". The second verb stays in its basic form: "vous pouvez répéter".
+t: Madame Roux | At a bus stop in Nantes | Keep the chat alive without switching to English
+< Bonjour, excusez-moi, vous savez si le bus passe bientôt ? = Hello, excuse me, do you know if the bus is coming soon?
+? She was too fast. Say you didn't understand, or ask her to repeat
+> Désolé, je n'ai pas compris / Vous pouvez répéter, s'il vous plaît ? / Plus lentement, s'il vous plaît / Je ne comprends pas / Je ne sais pas, désolé
++ Ah, pardon ! Le bus. Il arrive bientôt ? = Oh, sorry! The bus. Is it coming soon?
+< Vous n'êtes pas d'ici ? Vous parlez français ? = You're not from here? Do you speak French?
+? Say you speak a little
+> Je parle un peu français / Oui, un peu / Un peu / J'apprends le français / Oui, je parle un peu
++ Mais vous parlez très bien ! = But you speak very well!
+< Vous parlez quelles langues ? = Which languages do you speak?
+< Et vous parlez anglais aussi ? = And you speak English too?
+? Tell her what you speak
+> Je parle {lang} / Oui, je parle {lang} / Je parle anglais et un peu français / Oui, bien sûr
++ C'est bien, ça. = That's good.
+< Moi, je suis retraitée. = I'm retired.
+? Ask what that word means
+> Qu'est-ce que ça veut dire ? / Qu'est-ce que ça veut dire, retraitée ? / Ça veut dire quoi ? / Je ne comprends pas
++ Ça veut dire que je ne travaille plus ! = It means I don't work any more!
+< Voilà le bus ! Bon courage pour le français ! = Here's the bus! Good luck with your French!
+? Thank her and say goodbye
+> Merci, au revoir ! / Merci beaucoup, bonne journée / Merci madame / Merci, vous aussi
+m: Pick three things near you right now and ask out loud: "Comment on dit … en français ?" Then look them up.
+
+# Small talk | Say where you're from, how long you're staying and what you think of the place
+g: Where does Tom live? | On the coast in Australia | In the centre of London | In a village in France
+d: Hugo: Tu viens d'où ? = Where are you from?
+d: Tom: Je viens d'Australie. = I'm from Australia.
+d: Hugo: Ah, génial ! Tu habites à Sydney ? = Oh, awesome! Do you live in Sydney?
+d: Tom: Non, j'habite sur la côte, près de Brisbane. = No, I live on the coast, near Brisbane.
+d: Hugo: Et tu restes combien de temps ? = And how long are you staying?
+d: Tom: Deux semaines. J'aime beaucoup la France. = Two weeks. I really like France.
+d: Hugo: C'est ta première fois ici ? = Is it your first time here?
+d: Tom: Oui, c'est la première fois. C'est magnifique. = Yes, it's the first time. It's beautiful.
+p: Tu viens d'où ? / Vous venez d'où ? / D'où tu viens ? / D'où venez-vous ? = Where are you from?
+p: Je viens d'Australie. / Je suis australien. / Je suis australienne. = I'm from Australia. | "de" loses its e before a vowel: d'Australie.
+p: J'habite près de la plage. = I live near the beach. | "Je" loses its e as well, because the h is silent.
+p: Je reste deux semaines. / Je reste ici deux semaines. = I'm staying two weeks. | No word for "for" needed.
+p: C'est la première fois. / C'est ma première fois. = It's the first time.
+p: C'est magnifique. = It's beautiful. | "C'est" plus a describing word is your opinion, done.
+p: Et toi, tu es d'ici ? / Et vous, vous êtes d'ici ? / Tu es d'ici ? = And you, are you from here? | Keeps them talking while you think.
+w live: à Sydney = in Sydney; en ville = in the city; à la campagne = in the country; près de la plage = near the beach; sur la côte = on the coast; loin d'ici = far from here
+w stay: trois jours = three days; une semaine = a week; deux semaines = two weeks; un mois = a month; tout l'été = all summer
+w like: très beau = really beautiful; très cher = really expensive; sympa = nice; différent = different; tranquille = quiet; génial = awesome
+f: J'habite {live}. = I live {live}.
+f: Je reste {stay}. = I'm staying {stay}.
+f: C'est {like} ici. / Ici, c'est {like}. = It's {like} here.
+f: Tu habites {live} ? / Vous habitez {live} ? = Do you live {live}?
+h: Most verbs work the same | Take -er off and add the ending: "j'habite, tu habites, vous habitez". The first two sound identical, so there's only one new sound to learn.
+h: Small words shrink | "Je", "de", "le" and "ne" drop their e before a vowel or a silent h: "j'habite", "d'Australie", "l'hôtel".
+t: Hugo | On the beach in Biarritz | Have a proper chat with a local surfer
+< Salut ! T'as un accent. Tu viens d'où ? = Hi! You've got an accent. Where are you from?
+< Tu n'es pas d'ici, toi ? Tu viens d'où ? = You're not from here, are you? Where are you from?
+? Tell him where you're from
+> Je viens d'Australie / Je suis australien / D'Australie / Je viens de {*} / Je viens d'Australie, et toi ?
++ L'Australie, le rêve ! = Australia, the dream!
+< Et là-bas, tu habites où ? = And where do you live over there?
+? Say where you live
+> J'habite {live} / J'habite à {*} / {live} / J'habite près de {*} / À {*} / Près de {*}
++ Ça doit être sympa. = That must be nice.
+< Tu restes combien de temps à Biarritz ? = How long are you staying in Biarritz?
+? Say how long
+> Je reste {stay} / {stay} / Je suis ici pour {stay}
++ Cool, tu as le temps de surfer. = Cool, you've got time to surf.
+< Alors, ça te plaît, la France ? = So, do you like France?
+? Say what you think
+> Oui, c'est {like} / C'est {like} / J'aime beaucoup / Oui, j'adore / Oui, beaucoup / Oui, ça me plaît / J'adore la France / C'est magnifique
++ Ça fait plaisir ! = Glad to hear it!
+< C'est la première fois que tu viens ? = Is it your first time here?
+? Answer, and ask if he's from here
+> Oui, c'est la première fois. Et toi, tu es d'ici ? / Oui, c'est la première fois / Non, c'est la deuxième fois / Oui, et toi, tu es d'ici ? / Oui, première fois / Non, je suis déjà venu
++ Moi, je suis né ici ! = I was born here!
+m: Tell the story of where you live in four sentences, out loud, as if a stranger asked.
+
+# Prices and paying | Ask what things cost, understand the answer and pay
+g: How does he pay? | By card | In cash | He doesn't, it's free
+d: Tom: Bonjour, c'est combien, la carte postale ? = Hello, how much is the postcard?
+d: Vendeuse: Un euro cinquante. = One euro fifty.
+d: Tom: Et ce livre ? = And this book?
+d: Vendeuse: Celui-là, il est à douze euros. = That one's twelve euros.
+d: Tom: D'accord, je prends les deux. = OK, I'll take both.
+d: Vendeuse: Treize euros cinquante, s'il vous plaît. = Thirteen euros fifty, please.
+d: Tom: Je peux payer par carte ? = Can I pay by card?
+d: Vendeuse: Bien sûr. Vous voulez un sac ? = Of course. Do you want a bag?
+d: Tom: Non merci, ça va. = No thanks, I'm fine.
+p: C'est combien ? / Ça coûte combien ? / Combien ça coûte ? / Ça fait combien ? / C'est combien, s'il vous plaît ? = How much is it?
+p: Je peux payer par carte ? / Est-ce que je peux payer par carte ? / On peut payer par carte ? = Can I pay by card?
+p: Je n'ai pas de liquide. / J'ai pas de liquide. / Je n'ai pas d'espèces. = I don't have any cash. | "De la monnaie" is change, the coins. After "pas", un, une and des all turn into plain "de".
+p: Je prends celui-là. / Je vais prendre celui-là. / Je prends celle-là. = I'll take that one. | Point while you say it. "Celle-là" if the thing is feminine.
+p: C'est trop cher. / C'est un peu cher. = It's too expensive.
+p: Vous acceptez les cartes ? / Vous prenez la carte ? / Vous prenez les cartes ? = Do you take cards?
+p: Je peux avoir un reçu ? / Je peux avoir un ticket ? / Je peux avoir le ticket ? = Can I have a receipt?
+w num: deux euros = two euros; cinq euros = five euros; dix euros = ten euros; douze euros = twelve euros; quinze euros = fifteen euros; vingt euros = twenty euros; trente euros = thirty euros; cinquante euros = fifty euros; soixante-dix euros = seventy euros; quatre-vingts euros = eighty euros; quatre-vingt-dix euros = ninety euros; cent euros = a hundred euros
+w thing: le livre = the book; la carte postale = the postcard; le sac = the bag; le billet = the ticket; la bouteille = the bottle
+f: Ça coûte {num}. / C'est {num}. = It costs {num}.
+f: C'est combien, {thing} ? / Combien coûte {thing} ? / {thing}, c'est combien ? = How much is {thing}?
+f: Je n'ai que {num}. / J'ai seulement {num}. = I only have {num}.
+f: Je prends {thing}. / Je vais prendre {thing}. = I'll take {thing}.
+h: Numbers from 70 are sums | 70 is sixty-ten, 80 is four twenties, and 90 is four-twenty-ten. So 75 is "soixante-quinze" and 95 is "quatre-vingt-quinze". It's odd for a day, then it's just a sound.
+h: le and la | "Un" and "une" mean a. "Le" and "la" mean the. Before a vowel both become "l'": "l'eau". For more than one it's always "les".
+t: Vendeuse | At a small shop near the Seine | Find out the price, react and pay
+< Bonjour, je peux vous aider ? = Hello, can I help you?
+? Ask how much something is
+> Bonjour, c'est combien, {thing} ? / C'est combien ? / Combien coûte {thing} ? / Ça coûte combien ?
++ Alors, ça fait vingt-cinq euros. = So, that's twenty-five euros.
+< Ça vous va ? = Is that all right for you?
+? React: it's fine, or it's too expensive
+> C'est trop cher / C'est un peu cher / Oui, ça va / D'accord, je prends {thing} / Oui, je le prends / Oui, c'est bon / Oui, ça me va / D'accord
++ Pour vous, vingt euros. = For you, twenty euros.
+< Vous voulez autre chose ? = Would you like anything else?
+? Say no, that's all, or add something
+> Non merci, c'est tout / Non, c'est tout / Je voudrais aussi {thing} / Oui, {thing}, s'il vous plaît / Non merci
+< Vous payez comment ? Par carte ou en espèces ? = How are you paying? By card or cash?
+? Tell her
+> Par carte, s'il vous plaît / Je peux payer par carte ? / En espèces / En liquide / Je paie par carte
++ Très bien. = Very good.
+< Vous voulez un sac ? = Do you want a bag?
+? Answer politely
+> Non merci, ça va / Oui, s'il vous plaît / Non, merci / Oui, merci
++ Merci, au revoir ! = Thank you, goodbye!
+m: Read the next five prices you see out loud in French.
+
+# Finding your way | Ask where something is and follow the answer
+g: What is Tom looking for? | The station | A bank | His hotel
+d: Tom: Excusez-moi, je cherche la gare. = Excuse me, I'm looking for the station.
+d: Passant: La gare ? C'est tout droit. = The station? It's straight ahead.
+d: Tom: C'est loin ? = Is it far?
+d: Passant: Non, c'est à dix minutes à pied. = No, it's ten minutes on foot.
+d: Tom: D'accord. Tout droit, et après ? = OK. Straight ahead, and then?
+d: Passant: Après, vous prenez la deuxième rue à gauche. = Then you take the second street on the left.
+d: Tom: La deuxième à gauche. Merci beaucoup ! = The second on the left. Thanks a lot!
+d: Passant: Je vous en prie. Bonne journée ! = You're welcome. Have a good day!
+p: Excusez-moi, où est la gare ? / Où est la gare ? / La gare, c'est où ? = Excuse me, where's the station?
+p: Je cherche mon hôtel. = I'm looking for my hotel. | "Chercher" already has the "for" built in.
+p: C'est loin d'ici ? / C'est loin ? = Is it far from here?
+p: C'est tout droit. = It's straight ahead. | Careful: "tout droit" is straight, "à droite" is right. Listen for the t at the end of droite.
+p: Prenez la première rue à gauche. / Vous prenez la première rue à gauche. / Tu prends la première rue à gauche. = Take the first street on the left.
+p: On peut y aller à pied ? / Je peux y aller à pied ? = Can you walk there? | "On" means people in general, and in speech it means we.
+p: Je suis perdu. / Je suis perdue. = I'm lost.
+w place: la gare = the station; la plage = the beach; le musée = the museum; l'hôpital = the hospital; la station de métro = the metro station; le supermarché = the supermarket; la pharmacie = the chemist; l'arrêt de bus = the bus stop
+w pos: à gauche = on the left; à droite = on the right; tout droit = straight ahead; en face du cinéma = opposite the cinema; à côté de la banque = next to the bank; au bout de la rue = at the end of the street; juste là = just there
+f: Où est {place}, s'il vous plaît ? / {place}, c'est où, s'il vous plaît ? = Where is {place}, please?
+f: Je cherche {place}. = I'm looking for {place}.
+f: C'est {pos}. = It's {pos}.
+f: {place} est {pos}. = {place} is {pos}.
+h: à plus le makes au | "À" and "le" squash into "au", and "de" and "le" into "du": "au musée", "à côté du musée". With "la" nothing changes: "à la gare".
+h: Check by repeating | Say back what you heard with your voice going up: "à gauche ?". They'll confirm or fix it, and you've bought yourself time.
+t: Monsieur Petit | On a street corner in Bordeaux | Find where you need to go and check you've got it
+< Bonjour, vous êtes perdu ? = Hello, are you lost?
+< Vous cherchez quelque chose ? = Are you looking for something?
+? Say what you're looking for
+> Je cherche {place} / Oui, je cherche {place} / Où est {place}, s'il vous plaît ? / Oui, je suis perdu
++ Ah, d'accord. Allez tout droit, puis à gauche. = Ah, right. Go straight ahead, then left.
+< C'est assez simple. Vous avez compris ? = It's fairly simple. Did you understand?
+? Say it back to check
+> Tout droit, puis à gauche ? / Tout droit et à gauche / Oui, tout droit et après à gauche / Oui, merci / Oui, j'ai compris
++ Voilà, exactement. = That's it, exactly.
+< Vous avez d'autres questions ? = Do you have any other questions?
+? Ask if it's far
+> C'est loin ? / C'est loin d'ici ? / On peut y aller à pied ? / Je peux y aller à pied ?
++ Non, c'est à cinq minutes à pied. = No, it's five minutes on foot.
+< Il y a aussi un bus. Vous préférez marcher ou prendre le bus ? = There's a bus as well. Would you rather walk or take the bus?
+? Choose
+> Je préfère marcher / Je vais marcher / À pied / Je préfère prendre le bus / Le bus, s'il vous plaît / Marcher / Je vais prendre le bus
++ Bonne idée. = Good idea.
+< Bonne journée, alors ! = Have a good day, then!
+? Thank him properly
+> Merci beaucoup, bonne journée ! / Merci, au revoir / Merci, monsieur / Merci, vous aussi
+m: On your next walk or drive, say each turn out loud: "à gauche", "à droite", "tout droit".
+
+== Getting around
+# At the station | Buy the right ticket and get on the right train
+g: When does the train leave? | At quarter past ten | At two o'clock | Tomorrow morning
+d: Tom: Bonjour, un billet pour Lyon, s'il vous plaît. = Hello, a ticket to Lyon, please.
+d: Agent: Aller simple ou aller-retour ? = One way or return?
+d: Tom: Aller simple. Le prochain train part à quelle heure ? = One way. What time does the next train leave?
+d: Agent: À dix heures et quart. = At quarter past ten.
+d: Tom: Il est direct ? = Is it direct?
+d: Agent: Non, il faut changer à Dijon. = No, you have to change at Dijon.
+d: Tom: Et c'est quel quai ? = And which platform is it?
+d: Agent: Voie quatre. Dépêchez-vous ! = Platform four. Hurry!
+p: Un billet pour Lyon, s'il vous plaît. / Je voudrais un billet pour Lyon, s'il vous plaît. = A ticket to Lyon, please.
+p: Un aller-retour, s'il vous plaît. = A return, please. | Word for word: "a go-come back". One way is "un aller simple".
+p: Le prochain train part à quelle heure ? / À quelle heure part le prochain train ? = What time does the next train leave?
+p: C'est quel quai ? / Quel quai ? / C'est sur quel quai ? / C'est quelle voie ? = Which platform is it? | Signs and staff say "voie", the track: "voie quatre" is platform four.
+p: Ce train va à Paris ? / Est-ce que ce train va à Paris ? / Ce train va bien à Paris ? = Does this train go to Paris? | Ask this on the platform, every time.
+p: Il faut changer ? / Est-ce qu'il faut changer ? / Je dois changer ? = Do I have to change? | "Il faut" means it's necessary. It works for me, you or anyone.
+p: J'ai raté mon train. / J'ai raté le train. = I missed my train.
+p: Cette place est libre ? / Est-ce que cette place est libre ? / La place est libre ? / C'est libre ? = Is this seat free?
+w town: Lyon = Lyon; Paris = Paris; Marseille = Marseille; Nice = Nice; Bordeaux = Bordeaux
+w time: à huit heures = at eight o'clock; à neuf heures et demie = at half past nine; à midi = at midday; à deux heures et quart = at quarter past two; à six heures moins le quart = at quarter to six; demain matin = tomorrow morning; ce soir = tonight; dans dix minutes = in ten minutes
+f: Un billet pour {town}, s'il vous plaît. / Je voudrais un billet pour {town}, s'il vous plaît. = A ticket to {town}, please.
+f: Le train part {time}. = The train leaves {time}.
+f: Le train pour {town} part {time} ? / Est-ce que le train pour {town} part {time} ? = Does the train to {town} leave {time}?
+f: J'arrive à {town} {time}. / J'arrive {time} à {town}. = I arrive in {town} {time}.
+h: Telling the time | Always say "heures": "huit heures" is eight o'clock. Add "et quart", "et demie" or "moins le quart". Stations use the 24-hour clock, so 14 h 15 is "quatorze heures quinze".
+h: il faut | "Il faut" plus a basic verb covers must, need to and have to, for everyone: "il faut changer", "il faut partir". One phrase, no endings.
+t: L'agent | At the ticket window, Dijon station | Get a ticket and find your platform
+< Bonjour, je vous écoute. = Hello, how can I help?
+< Bonjour, vous allez où ? = Hello, where are you going?
+? Ask for a ticket to a city
+> Un billet pour {town}, s'il vous plaît / Je voudrais un billet pour {town} / Je vais à {town} / Je voudrais aller à {town} / À {town}, s'il vous plaît
++ D'accord. = OK.
+< Aller simple ou aller-retour ? = One way or return?
+? Choose
+> Un aller simple, s'il vous plaît / Un aller-retour, s'il vous plaît / Aller simple / Aller-retour
+< Vous voulez partir quand ? = When do you want to leave?
+? Say when
+> Je voudrais partir {time} / {time}, s'il vous plaît / Maintenant / Je veux partir {time} / Aujourd'hui / Demain
++ Il y a un train à onze heures. Quarante-cinq euros. = There's a train at eleven. Forty-five euros.
+< Ça vous convient ? = Does that suit you?
+? Say yes, or ask if you have to change
+> Oui, c'est parfait / Oui, ça va / Il faut changer ? / Oui, très bien / C'est direct ? / D'accord, je prends ce train
++ C'est un train direct. = It's a direct train.
+< Voilà votre billet. Autre chose ? = Here's your ticket. Anything else?
+? Ask which platform
+> C'est quel quai ? / Quel quai, s'il vous plaît ? / Le train part de quel quai ? / Où est le quai ? / C'est quelle voie ?
++ Voie sept. Bon voyage ! = Platform seven. Have a good trip!
+m: Say the time out loud in French every time you check your phone today.
+
+# Checking in | Check in, ask what's included and sort out a problem with the room
+g: What's the problem? | There's no hot water | The room is too small | He lost his key
+d: Tom: Bonsoir, j'ai une réservation au nom de Miller. = Good evening, I have a booking under Miller.
+d: Réception: Bonsoir. Pour trois nuits, c'est ça ? = Good evening. For three nights, is that right?
+d: Tom: Oui. Le petit déjeuner est compris ? = Yes. Is breakfast included?
+d: Réception: Oui, il est servi de sept heures à dix heures. = Yes, it's served from seven to ten.
+d: Tom: Parfait. Et le code du wifi ? = Perfect. And the wifi password?
+d: Réception: Il est écrit sur cette carte. = It's written on this card.
+d: Tom: Excusez-moi, il n'y a pas d'eau chaude dans ma chambre. = Excuse me, there's no hot water in my room.
+d: Réception: Oh, désolée. J'envoie quelqu'un tout de suite. = Oh, sorry. I'll send someone right away.
+p: J'ai une réservation. / J'ai réservé. = I have a booking.
+p: Le petit déjeuner est compris ? / Est-ce que le petit déjeuner est compris ? / Le petit déjeuner est inclus ? = Is breakfast included? | You'll see p'tit déj written everywhere.
+p: Quel est le code du wifi ? / C'est quoi, le code du wifi ? / Vous avez le code du wifi ? / Quel est le mot de passe du wifi ? = What's the wifi password? | Say it "wee-fee".
+p: Il n'y a pas d'eau chaude. / Il y a pas d'eau chaude. = There's no hot water.
+p: La clim ne marche pas. / La climatisation ne marche pas. = The air con doesn't work. | "Marcher" means to walk, and also to work, for things.
+p: Je peux laisser mes bagages ici ? / Est-ce que je peux laisser mes bagages ici ? = Can I leave my bags here?
+p: Vous avez une chambre pour ce soir ? / Est-ce que vous avez une chambre pour ce soir ? / Avez-vous une chambre pour ce soir ? = Do you have a room for tonight?
+w room: une serviette = a towel; une autre clé = another key; un oreiller = a pillow; une chambre plus calme = a quieter room; un lit double = a double bed
+w broke: la douche = the shower; la lumière = the light; la clim = the air con; la télé = the TV; le wifi = the wifi; la clé = the key
+w night: une nuit = one night; trois nuits = three nights; deux personnes = two people; ce soir = tonight
+f: Je peux avoir {room} ? / Est-ce que je peux avoir {room} ? / Vous avez {room} ? = Can I have {room}?
+f: {broke} ne marche pas. / {broke} marche pas. = {broke} doesn't work.
+f: Je voudrais une chambre pour {night}. = I'd like a room for {night}.
+f: Il y a un problème avec {broke}. = There's a problem with {broke}.
+h: There is and there isn't | "Il y a" means there is and there are. For the opposite, say "il n'y a pas de". In speech it shrinks to "y a" and "y a pas".
+h: Having: ai, as, avez | "J'ai", "tu as", "vous avez". French has things English is: "j'ai faim" is I'm hungry, "j'ai froid" is I'm cold.
+t: Camille | At the front desk of a small hotel | Check in and get your problem fixed
+< Bonsoir, bienvenue ! Je peux vous aider ? = Good evening, welcome! Can I help you?
+? Say you have a booking
+> Bonsoir, j'ai une réservation / J'ai une réservation au nom de {*} / J'ai réservé une chambre / Je voudrais une chambre pour {night}
++ Très bien, je regarde. = OK, let me check.
+< C'est pour combien de nuits ? = How many nights is it for?
+? Tell her
+> Pour trois nuits / Trois nuits / Une nuit / Pour une nuit / C'est pour deux nuits / {*} nuits / Pour {*} nuits / Je reste {stay}
++ Parfait. Voilà votre clé, chambre douze. = Perfect. Here's your key, room twelve.
+< Vous avez des questions ? = Do you have any questions?
+? Ask about breakfast or the wifi
+> Le petit déjeuner est compris ? / Quel est le code du wifi ? / Oui, le petit déjeuner est à quelle heure ? / Vous avez le code du wifi ? / C'est quoi, le code du wifi ?
++ Tout est écrit sur cette carte. = It's all written on this card.
+< Rebonsoir ! Tout va bien dans la chambre ? = Hello again! Is everything all right in the room?
+? Tell her something isn't working
+> Non, {broke} ne marche pas / {broke} ne marche pas / Il n'y a pas d'eau chaude / Non, il n'y a pas d'eau chaude / Il y a un problème avec {broke}
++ Je suis vraiment désolée. On va arranger ça. = I'm really sorry. We'll fix that.
+< Vous avez besoin d'autre chose ? = Do you need anything else?
+? Ask for something, or say no thanks
+> Je peux avoir {room} ? / Oui, je voudrais {room} / Non merci, c'est tout / Non, ça va, merci
++ Bien sûr. Bonne soirée ! = Of course. Have a good evening!
+m: Point at five things in your home and say what works: "la lumière marche", "la douche marche".
+
+# Dinner out | Get a table, order a meal, say what you don't eat and say it was good
+g: What does Tom ask the waiter? | What the dish of the day is | If there's a kids' menu | Where the toilets are
+d: Serveuse: Bonsoir. Vous avez réservé ? = Good evening. Have you booked?
+d: Tom: Non. Une table pour deux, s'il vous plaît. = No. A table for two, please.
+d: Serveuse: Suivez-moi. Voilà la carte. = Follow me. Here's the menu.
+d: Tom: Quel est le plat du jour ? = What's the dish of the day?
+d: Serveuse: C'est du poulet avec des légumes. = It's chicken with vegetables.
+d: Tom: Je vais prendre ça, et un steak pour mon ami. = I'll have that, and a steak for my mate.
+d: Serveuse: Quelle cuisson, pour le steak ? = How would he like his steak?
+d: Tom: À point. Et une carafe d'eau, s'il vous plaît. = Medium. And a jug of water, please.
+d: Serveuse: Ça vous a plu ? = Did you enjoy it?
+d: Tom: Oui, c'était délicieux. = Yes, it was delicious.
+p: Une table pour deux, s'il vous plaît. / Je voudrais une table pour deux, s'il vous plaît. = A table for two, please.
+p: Qu'est-ce que vous me conseillez ? / Qu'est-ce que vous conseillez ? / Vous me conseillez quoi ? / Qu'est-ce que vous me recommandez ? = What do you recommend?
+p: Je vais prendre le plat du jour. / Je prends le plat du jour. / Je voudrais le plat du jour. = I'll have the dish of the day. | "Je vais prendre" is the most natural way to order.
+p: Je suis allergique aux fruits à coque. / Je suis allergique aux noix. = I'm allergic to nuts. | "Fruits à coque" is the term on menus and labels. "Noix" can mean just walnuts, and peanuts are "cacahuètes".
+p: Je ne mange pas de porc. / Je mange pas de porc. = I don't eat pork.
+p: Une carafe d'eau, s'il vous plaît. = A jug of water, please. | Tap water is free. Ask for "de l'eau" and you may get a paid bottle.
+p: C'était délicieux. / C'était très bon. = It was delicious. | "C'était" is "c'est" in the past. You'll use it every day.
+p: Bon appétit ! = Enjoy your meal!
+w meal: du poulet = chicken; du poisson = fish; un steak = a steak; une salade = a salad; des frites = chips; du fromage = cheese; du riz = rice; de la soupe = soup; des légumes = vegetables; des pâtes = pasta
+w cook: saignant = rare; à point = medium; bien cuit = well done
+w avoid: porc = pork; viande = meat; poisson = fish; gluten = gluten; fromage = cheese; soja = soy
+f: Je vais prendre {meal}, s'il vous plaît. / Je voudrais {meal}, s'il vous plaît. / Je prends {meal}, s'il vous plaît. = I'll have {meal}, please.
+f: Je ne mange pas de {avoid}. / Je mange pas de {avoid}. = I don't eat {avoid}.
+f: Mon steak {cook}, s'il vous plaît. = My steak {cook}, please.
+f: Je vais prendre {meal} avec {drink}. / Je voudrais {meal} avec {drink}. = I'll have {meal} with {drink}.
+h: Some: du, de la, des | French always says "some": "je mange du poulet", never just "je mange poulet". "Du" for masculine, "de la" for feminine, "de l'" before a vowel, "des" for more than one.
+h: After pas, it's just de | "Je mange du porc" becomes "je ne mange pas de porc". Whatever the word was, it shrinks to "de".
+t: Serveuse | In a small restaurant in Toulouse | Get a table, order the way you like it and compliment the food
+< Bonsoir ! Vous êtes combien ? = Good evening! How many are you?
+? Ask for a table
+> Une table pour deux, s'il vous plaît / Nous sommes deux / Deux personnes / On est deux / Une table pour {*} / On est {*} / Je suis seul / Bonsoir, une table pour une personne
++ Par ici, je vous en prie. = This way, please.
+< Vous voulez boire quelque chose ? = Would you like something to drink?
+? Order a drink
+> Je voudrais {drink} / Je vais prendre {drink} / Une carafe d'eau, s'il vous plaît / {drink}, s'il vous plaît
++ C'est noté. = Got it.
+< Vous avez choisi ? = Have you decided?
+< Et pour manger ? = And to eat?
+? Order your meal, or ask what she recommends
+> Je vais prendre {meal} / Je voudrais {meal} / Je prends {meal} / Qu'est-ce que vous me conseillez ? / Je vais prendre le plat du jour / Quel est le plat du jour ?
++ Très bien. Ici, tout est fait maison. = Very good. Everything's homemade here.
+< Vous avez des allergies ? = Do you have any allergies?
+? Tell her what you don't eat
+> Je ne mange pas de {avoid} / Oui, je suis allergique aux fruits à coque / Oui, je suis allergique aux noix / Je suis allergique {*} / Non, merci / Non, pas d'allergies / Non, je mange de tout / Non
++ D'accord, pas de problème. = OK, no problem.
+< Alors, ça vous a plu ? = So, did you enjoy it?
+? Compliment the food
+> Oui, c'était délicieux / C'était très bon / Oui, merci, c'était excellent / Très bon, merci
++ Merci, je le dirai au chef ! = Thank you, I'll tell the chef!
+< Un dessert, un café ? = A dessert, a coffee?
+? Order one, or ask for the bill
+> Oui, {drink}, s'il vous plaît / Non merci, l'addition, s'il vous plaît / L'addition, s'il vous plaît / Je voudrais {snack} / Oui, un café / Non merci
++ Très bien, j'arrive. = Very good, I'll be right with you.
+m: Tonight, name everything on your plate: "du poulet, du riz, des légumes".
+
+# At the market | Buy food by weight, ask what's good and ask for a bit more or less
+g: What is Tom buying? | Fruit and cheese | Flowers | Bread and fish
+d: Marchand: Bonjour jeune homme ! Qu'est-ce qu'il vous faut ? = Hello young man! What do you need?
+d: Tom: Bonjour. Un kilo de tomates, s'il vous plaît. = Hello. A kilo of tomatoes, please.
+d: Marchand: Voilà. Et avec ceci ? = There you go. Anything else?
+d: Tom: Les pêches sont mûres ? = Are the peaches ripe?
+d: Marchand: Goûtez ! Elles viennent d'ici. = Taste! They're from around here.
+d: Tom: Mmm, elles sont très bonnes. J'en prends quatre. = Mmm, they're really good. I'll take four of them.
+d: Marchand: Un peu de fromage ? = A bit of cheese?
+d: Tom: Oui, un petit morceau. C'est assez, merci. = Yes, a small piece. That's enough, thanks.
+p: Un kilo de tomates, s'il vous plaît. / Je voudrais un kilo de tomates, s'il vous plaît. = A kilo of tomatoes, please. | After any amount it's plain "de": un kilo de, un peu de, beaucoup de. "Une livre" is half a kilo.
+p: Je peux goûter ? / Est-ce que je peux goûter ? = Can I taste?
+p: J'en prends deux. / Je vais en prendre deux. / J'en voudrais deux. = I'll take two of them. | "En" means of it or of them. It goes before the verb.
+p: Un peu plus, s'il vous plaît. = A bit more, please. | Here you do say the s in "plus".
+p: C'est assez, merci. / Ça suffit, merci. / C'est bon, merci. = That's enough, thanks.
+p: C'est frais ? / Est-ce que c'est frais ? = Is it fresh?
+p: Ce sera tout. / C'est tout. / Ça sera tout. = That'll be all.
+w fresh: tomates = tomatoes; pommes = apples; pêches = peaches; fraises = strawberries; pommes de terre = potatoes; carottes = carrots; olives = olives
+w amount: un kilo = a kilo; une livre = half a kilo; deux kilos = two kilos; un sachet = a small bag; beaucoup = a lot
+w bit: un peu = a bit; un morceau = a piece; un petit morceau = a small piece
+w block: fromage = cheese; beurre = butter; pain = bread; jambon = ham
+w buy: du pain = bread; du lait = milk; des œufs = eggs; du miel = honey; de l'eau = water; de l'huile d'olive = olive oil
+f: Je voudrais {amount} de {fresh}. = I'd like {amount} of {fresh}.
+f: Je voudrais {bit} de {block}. / {bit} de {block}, s'il vous plaît. = I'd like {bit} of {block}.
+f: Vous avez {buy} ? / Est-ce que vous avez {buy} ? / Avez-vous {buy} ? = Do you have {buy}?
+f: Il me faut {buy}. / J'ai besoin d'acheter {buy}. = I need {buy}.
+f: {amount} de {fresh} et {buy}, s'il vous plaît. / Je voudrais {amount} de {fresh} et {buy}, s'il vous plaît. = {amount} of {fresh} and {buy}, please.
+h: en: some of them | Instead of repeating the noun, use "en": "J'en prends deux" is I'll take two of them, "j'en ai" is I have some.
+h: Things that agree | A describing word matches its noun: "le melon est bon", "la pêche est bonne", "les pêches sont bonnes". The e brings the last consonant back to life.
+t: Le marchand | At a Saturday market in Provence | Fill your bag and taste something
+< Bonjour ! Qu'est-ce qu'il vous faut ? = Hello! What do you need?
+< Bonjour ! C'est à vous ? = Hello! Is it your turn?
+? Ask for some fruit or veg
+> Je voudrais {amount} de {fresh} / {amount} de {fresh}, s'il vous plaît / Il me faut des {fresh} / Vous avez des {fresh} ? / Je voudrais des {fresh}
++ Et voilà, tout frais de ce matin. = There you go, fresh this morning.
+< Regardez ces pêches. Elles sont belles, non ? = Look at these peaches. Beautiful, aren't they?
+? Ask to taste one, or if they're ripe
+> Je peux goûter ? / Elles sont mûres ? / Oui, je peux goûter ? / Oui, elles sont belles / Oui, j'en prends deux
++ Allez-y, goûtez ! = Go on, taste!
+< Alors, c'est bon ? Vous en voulez combien ? = Well, is it good? How many do you want?
+? Say how many
+> J'en prends deux / J'en voudrais quatre / Oui, c'est bon, j'en prends trois / Quatre, s'il vous plaît / {amount}, s'il vous plaît / Deux / J'en prends {*} / J'en voudrais {*}
++ Allez, je vous en mets une de plus. = Come on, I'll throw in an extra one.
+< Un peu de fromage avec ça ? = A bit of cheese with that?
+? Say yes to a bit, or no thanks
+> Oui, un petit morceau / Un peu, s'il vous plaît / Oui, {bit} de {block} / Oui, s'il vous plaît / Non merci, c'est tout / Oui, un peu de fromage / Non, ce sera tout
+< Ce sera tout ? = Will that be all?
+? Finish up and ask how much
+> Oui, c'est combien ? / Oui, ce sera tout / C'est tout, merci. C'est combien ? / Ça fait combien ? / Je voudrais aussi {buy}
++ Neuf euros. Bon week-end ! = Nine euros. Have a good weekend!
+m: Write your next shopping list in French, amounts included.
+
+# Buying clothes | Ask for your size, try something on and decide
+g: Why doesn't he take the first one? | It's too small | It's too expensive | He doesn't like blue
+d: Vendeur: Bonjour, je peux vous renseigner ? = Hello, can I help you?
+d: Tom: Je regarde, merci. = I'm just looking, thanks.
+d: Tom: En fait, vous avez cette chemise en bleu ? = Actually, do you have this shirt in blue?
+d: Vendeur: Oui. Vous faites quelle taille ? = Yes. What size are you?
+d: Tom: Je fais du L. Je peux l'essayer ? = I'm a large. Can I try it on?
+d: Vendeur: Les cabines sont au fond. = The changing rooms are at the back.
+d: Tom: Elle est trop petite. Vous avez la taille au-dessus ? = It's too small. Do you have the next size up?
+d: Vendeur: Bien sûr. Celle-là vous va très bien ! = Of course. That one really suits you!
+d: Tom: Merci. Je la prends. = Thanks. I'll take it.
+p: Je regarde, merci. / Je regarde seulement, merci. / Je regarde juste, merci. = I'm just looking, thanks.
+p: Je peux l'essayer ? / Je peux essayer ? / Est-ce que je peux l'essayer ? = Can I try it on?
+p: Vous avez plus grand ? / Vous avez la taille au-dessus ? / Est-ce que vous avez plus grand ? = Do you have a bigger one?
+p: C'est trop petit. / Il est trop petit. / Elle est trop petite. = It's too small.
+p: Ça me va ? / Ça me va bien ? = Does it suit me? | "Aller" again. Clothes "go" to you.
+p: Je le prends. / Je la prends. / Je vais le prendre. = I'll take it. | "Le" or "la" means it, and it comes before the verb.
+p: Ça ne me plaît pas. / Ça me plaît pas. / Je n'aime pas. = I don't like it.
+w wear: cette chemise = this shirt; ce pantalon = these trousers; cette veste = this jacket; ce t-shirt = this T-shirt; ces chaussures = these shoes; ce pull = this jumper; ce maillot de bain = these swimmers
+w colour: en bleu = in blue; en noir = in black; en blanc = in white; en vert = in green; en rouge = in red; en gris = in grey; en plus grand = in a bigger size; en plus petit = in a smaller size
+w fit: trop petit = too small; trop grand = too big; trop long = too long; trop serré = too tight; parfait = perfect
+f: Vous avez {wear} {colour} ? / Est-ce que vous avez {wear} {colour} ? / Avez-vous {wear} {colour} ? = Do you have {wear} {colour}?
+f: J'aime bien {wear}. / J'aime {wear}. = I like {wear}.
+f: C'est {fit}. = It's {fit}.
+f: Je peux essayer {wear} ? / Est-ce que je peux essayer {wear} ? = Can I try on {wear}?
+h: This: ce, cette, ces | "Ce pantalon", "cette veste", "ces chaussures". Before a masculine vowel it's "cet": "cet hôtel". Same pattern as le, la, les.
+h: it goes before the verb | "Je le prends", "je la prends", "je les prends". English says I take it. French says I it take.
+t: Mehdi | In a clothes shop in Lille | Find something that fits and buy it
+< Bonjour, je peux vous aider ? = Hello, can I help you?
+? Ask for something in a colour or size
+> Vous avez {wear} {colour} ? / Je cherche {wear} / Oui, vous avez {wear} {colour} ? / Je regarde, merci
++ D'accord, je suis là si besoin. = OK, I'm here if you need me.
+< Vous faites quelle taille ? = What size are you?
+? Tell him your size
+> Je fais du M / Je fais du L / Taille M / Du L / M, s'il vous plaît / Je fais du {*} / Taille {*} / Je ne sais pas
++ Tenez, voilà. = Here you are.
+< Vous voulez l'essayer ? = Do you want to try it on?
+? Say yes and ask where
+> Oui, je peux l'essayer ? / Oui, où sont les cabines ? / Oui, s'il vous plaît / Je peux essayer {wear} ? / Oui, merci
++ Les cabines sont juste là. = The changing rooms are just there.
+< Alors, ça va ? = So, how is it?
+? Say how it fits
+> C'est {fit} / Oui, c'est parfait / C'est trop petit, vous avez plus grand ? / Oui, ça va / Il est {fit}
++ Moi, je trouve que ça vous va bien. = Well, I think it suits you.
+< Alors, qu'est-ce que vous décidez ? = So, what have you decided?
+? Take it, or don't
+> Je le prends / Je la prends / Je vais réfléchir / Non merci, c'est trop cher / Non, ça ne me plaît pas / D'accord, je le prends
++ Très bien, merci à vous. = Very good, thank you.
+m: Describe what you're wearing in French, with colours.
+
+# At the chemist | Say what hurts, how long it's been and understand what to take
+g: What's wrong with Tom? | A headache and a fever | A broken arm | A toothache
+d: Tom: Bonjour, je ne me sens pas bien. = Hello, I don't feel well.
+d: Pharmacien: Qu'est-ce que vous avez ? = What's wrong?
+d: Tom: J'ai mal à la tête et j'ai de la fièvre. = I have a headache and a fever.
+d: Pharmacien: Depuis quand ? = Since when?
+d: Tom: Depuis hier soir. = Since last night.
+d: Pharmacien: Vous prenez d'autres médicaments ? = Are you taking any other medicine?
+d: Tom: Non. Vous avez quelque chose contre la douleur ? = No. Do you have something for the pain?
+d: Pharmacien: Prenez un comprimé trois fois par jour, après les repas. = Take one tablet three times a day, after meals.
+p: Je ne me sens pas bien. / Je me sens pas bien. = I don't feel well.
+p: J'ai mal à la tête. = I have a headache. | "J'ai mal à" plus a body part covers every ache you'll ever have.
+p: Depuis hier. = Since yesterday.
+p: Vous avez quelque chose pour la toux ? / Vous avez quelque chose contre la toux ? / Est-ce que vous avez quelque chose pour la toux ? = Do you have something for a cough?
+p: J'ai besoin d'un médecin. / Il me faut un médecin. = I need a doctor.
+p: C'est grave ? / Est-ce que c'est grave ? = Is it serious?
+p: Appelez une ambulance ! = Call an ambulance! | From any phone in Europe: 112.
+p: Combien de fois par jour ? = How many times a day?
+w body: à la tête = head; à la gorge = throat; au ventre = stomach; au dos = back; au genou = knee; au pied = foot; à l'épaule = shoulder; aux dents = tooth
+w sick: de la fièvre = a fever; un rhume = a cold; un coup de soleil = sunburn; une allergie = an allergy; la grippe = the flu
+w since: hier = since yesterday; ce matin = since this morning; deux jours = for two days; une semaine = for a week; lundi = since Monday
+f: J'ai mal {body}. = I have a sore {body}. 
+f: J'ai {sick}. = I have {sick}.
+f: J'ai mal {body} depuis {since}. = I've had a sore {body} {since}.
+f: J'ai {sick} depuis {since}. = I've had {sick} {since}.
+h: j'ai mal | You don't say your head hurts. You say "I have pain at the head": "j'ai mal à la tête". À plus le gives "au dos", and à plus les gives "aux dents".
+h: depuis | For something still going on, French uses the present: "j'ai mal depuis deux jours". "Depuis" does the work of both since and for.
+t: Le pharmacien | In a chemist's with a green cross outside | Explain what's wrong and get something for it
+< Bonjour, qu'est-ce qui ne va pas ? = Hello, what's wrong?
+< Bonjour, je peux vous aider ? = Hello, can I help you?
+? Say what hurts or what you have
+> J'ai mal {body} / J'ai {sick} / Je ne me sens pas bien / Bonjour, j'ai mal {body}
++ Je vois. = I see.
+< C'est depuis quand ? = Since when?
+? Say how long
+> Depuis {since} / J'ai mal depuis {since} / Depuis hier soir / Depuis trois jours / Depuis {*} jours
++ D'accord. = OK.
+< Vous avez aussi de la fièvre ? = Do you have a fever as well?
+? Answer
+> Oui, un peu / Non, je n'ai pas de fièvre / Oui, j'ai de la fièvre / Non / Oui / Je ne sais pas
+< Vous prenez d'autres médicaments ? = Are you taking any other medicine?
+? Answer
+> Non / Non, rien / Oui / Non, je ne prends rien / Non, je ne prends pas de médicaments / Oui, je prends des médicaments
++ Bien. Prenez ça, un comprimé après chaque repas. = Good. Take this, one tablet after each meal.
+< Vous avez des questions ? = Do you have any questions?
+? Ask how many times a day, or if it's serious
+> Combien de fois par jour ? / C'est grave ? / Je dois voir un médecin ? / Combien de jours ? / Non, merci / C'est combien ?
++ Tout est écrit sur la boîte. Et si ça continue, allez voir un médecin. = It's all written on the box. And if it carries on, go and see a doctor.
+m: After your next workout, say what's sore: "j'ai mal au dos", "j'ai mal à l'épaule".
+
+== Making friends
+# What you do | Say what you do, what you study and ask about someone's work
+g: What does Tom do? | He's an electrician | He's a teacher | He's looking for work
+d: Inès: Tu fais quoi dans la vie ? = What do you do?
+d: Tom: Je suis électricien. Et toi ? = I'm an electrician. And you?
+d: Inès: Je suis étudiante. J'étudie le droit. = I'm a student. I study law.
+d: Tom: Ça te plaît ? = Do you like it?
+d: Inès: Oui, mais c'est beaucoup de travail. = Yes, but it's a lot of work.
+d: Tom: Moi, je commence à six heures du matin ! = I start at six in the morning!
+d: Inès: La vache ! Et tu finis à quelle heure ? = Wow! And what time do you finish?
+d: Tom: Vers trois heures. Après, je vais à la plage. = Around three. Then I go to the beach.
+p: Tu fais quoi dans la vie ? / Qu'est-ce que tu fais dans la vie ? / Qu'est-ce que vous faites dans la vie ? = What do you do for a living? | "What do you do in life?" It's a friendly question, not a deep one.
+p: Je suis étudiant. / Je suis étudiante. = I'm a student. | No "un" before a job: just "je suis étudiant".
+p: Je travaille dans un bureau. = I work in an office.
+p: Ça te plaît ? / Ça vous plaît ? = Do you like it? | Word for word "does it please you?". The answer is "oui, ça me plaît".
+p: Je commence à sept heures. = I start at seven.
+p: Je suis à mon compte. / Je travaille à mon compte. = I work for myself.
+p: Je cherche du travail. / Je cherche un travail. = I'm looking for work.
+w job: étudiant = a student; électricien = an electrician; cuisinier = a chef; ingénieur = an engineer; infirmier = a nurse; professeur = a teacher; mécanicien = a mechanic; coach sportif = a personal trainer
+w work: dans un bureau = in an office; sur un chantier = on a building site; dans un magasin = in a shop; dans un restaurant = in a restaurant; à la maison = at home; dans une mine = in a mine
+w study: le droit = law; le commerce = business; l'informatique = IT; la médecine = medicine; l'histoire = history
+f: Je suis {job}. = I'm {job}.
+f: Je travaille {work}. = I work {work}.
+f: J'étudie {study}. = I study {study}.
+f: Mon frère est {job}, il travaille {work}. / Mon frère est {job} et il travaille {work}. = My brother is {job}, he works {work}.
+h: No a before a job | "Je suis électricien", not "je suis un électricien". A woman is often "électricienne", "étudiante", "infirmière".
+h: faire: to do and to make | "Je fais, tu fais, il fait, vous faites." It does sport, weather, cooking and beds: "je fais du sport", "il fait beau".
+t: Inès | At a flat party in Montpellier | Swap jobs and find something in common
+< Alors, tu fais quoi dans la vie ? = So, what do you do?
+? Tell her
+> Je suis {job} / Je travaille {work} / J'étudie {study} / Je cherche du travail / Je suis {*}
++ Ah, intéressant ! = Oh, interesting!
+< Et ça te plaît ? = And do you like it?
+? Say yes or no, and why
+> Oui, ça me plaît / Oui, c'est génial / Oui, c'est sympa / Oui, j'adore / Oui, c'est {*} / Non, c'est ennuyeux / Oui, beaucoup / Non, pas vraiment / Oui, mais c'est beaucoup de travail / Non, ça ne me plaît pas
++ Je comprends. = I get it.
+< Tu commences à quelle heure le matin ? = What time do you start in the morning?
+? Tell her
+> Je commence à sept heures / Je commence à {*} heures / À six heures / À {*} heures / Vers huit heures / Vers {*} heures / Ça dépend
++ Oh là là, moi, je dors encore ! = Oh wow, I'm still asleep then!
+< Et après le travail, tu fais quoi ? = And after work, what do you do?
+? Say one thing you do
+> Je vais à la plage / Je fais du sport / Je rentre à la maison / Je sors avec des amis / Je me repose / Je vais à {*} / Je {*}
++ Pas mal ! = Not bad!
+< Moi, je suis infirmière. = I'm a nurse.
+? Ask if she likes it, or where she works
+> Ça te plaît ? / Tu travailles où ? / Tu commences à quelle heure ? / Tu aimes ton travail ? / Et ça te plaît ?
++ Oui, j'adore, mais je travaille souvent la nuit. = Yes, I love it, but I often work nights.
+m: Explain your job or your study to an imaginary French person in three sentences.
+
+# What you're into | Talk about sport, music and what you do with your time
+g: What do they agree on? | Going surfing on Saturday | Watching a film | Joining a gym
+d: Hugo: Tu fais du sport ? = Do you do any sport?
+d: Tom: Oui, je fais de la muscu et je cours. = Yes, I lift and I run.
+d: Hugo: Tous les jours ? = Every day?
+d: Tom: Non, quatre fois par semaine. Et toi ? = No, four times a week. And you?
+d: Hugo: Moi, je préfère le surf. = I prefer surfing.
+d: Tom: J'adore le surf ! Il y a des vagues ici ? = I love surfing! Are there waves here?
+d: Hugo: Oui, samedi elles seront belles. Ça te dit ? = Yes, they'll be good on Saturday. Keen?
+d: Tom: Carrément ! = Absolutely!
+p: Qu'est-ce que tu aimes faire ? / Tu aimes faire quoi ? / Qu'est-ce que vous aimez faire ? = What do you like doing?
+p: Je fais du sport. = I do sport. | faire + du, de la or des is how you talk about nearly every activity.
+p: J'adore le surf. = I love surfing. | With likes and hates, use "le" or "la": "j'aime la musique", all music.
+p: Je préfère courir le matin. = I prefer running in the morning.
+p: Trois fois par semaine. = Three times a week.
+p: Je n'aime pas trop le foot. / J'aime pas trop le foot. = I'm not that into soccer. | "Pas trop" is a polite no.
+p: Ça m'intéresse. = I'm interested in that.
+p: Carrément ! / Grave ! = Absolutely! | Young, casual, and everyone says it.
+w sport: du surf = go surfing; de la muscu = do weights; du vélo = go cycling; de la natation = go swimming; de la boxe = do boxing; du yoga = do yoga; de la course à pied = go running; de la guitare = play guitar
+w love: le surf = surfing; la musique = music; le cinéma = films; les jeux vidéo = video games; la cuisine = cooking; le foot = soccer; la lecture = reading; la nature = nature
+w often: tous les jours = every day; deux fois par semaine = twice a week; le week-end = on weekends; le soir = in the evening; de temps en temps = now and then; le matin = in the morning
+f: Je fais {sport} {often}. = I {sport} {often}.
+f: J'adore {love}. = I love {love}.
+f: Tu fais {sport} ? / Vous faites {sport} ? / Est-ce que tu fais {sport} ? = Do you {sport}?
+f: Je n'aime pas trop {love}. / J'aime pas trop {love}. = I'm not that into {love}.
+h: faire du, aimer le | Doing takes "du, de la": "je fais du surf". Loving takes "le, la": "j'aime le surf". One is some of it, the other is all of it.
+h: Two verbs in a row | The second verb stays in its basic form: "j'aime courir", "je préfère nager", "je veux partir". No extra word needed.
+t: Hugo | In the surf club car park | Find out what he's into and set something up
+< Alors, qu'est-ce que tu aimes faire, toi ? = So, what do you like doing?
+< Tu fais quoi de ton temps libre ? = What do you do in your free time?
+? Tell him something you're into
+> J'adore {love} / J'aime {love} / Je fais {sport} / Je fais {sport} {often} / J'aime faire {sport} / J'aime {*} / Je fais {*}
++ Ah ouais, moi aussi ! = Oh yeah, me too!
+< Tu en fais souvent ? = Do you do it often?
+? Say how often
+> {often} / Oui, {often} / J'en fais {often} / Trois fois par semaine / Oui, souvent / Oui, assez souvent / Non, pas souvent / Non, rarement
++ Pas mal ! = Not bad!
+< Et le foot, tu aimes ? = And soccer, do you like it?
+? Say yes, or a polite no
+> Oui, j'adore / Pas trop / Je n'aime pas trop le foot / Oui, j'aime le foot / Non, je préfère {love} / Non, je préfère faire {sport} / Oui, j'aime bien / Non, je n'aime pas / Non, j'aime pas ça
++ Ici, c'est une religion ! = Here, it's a religion!
+< Samedi, je vais surfer avec des potes. Ça te dit ? = I'm going surfing with some mates on Saturday. Keen?
+? Say yes, or say you can't
+> Carrément ! / Oui, avec plaisir / Oui, ça me dit bien / Désolé, je ne peux pas / Oui, bonne idée / Oui, à quelle heure ?
++ OK ! On sera ici à neuf heures. = OK! We'll be here at nine.
+< Tu as une planche ? = Do you have a board?
+? Answer
+> Oui, j'ai une planche / Non, je n'ai pas de planche / Non, je n'en ai pas / Non, je peux louer une planche ? / Oui / Non
++ Pas de souci, on s'arrangera. = No worries, we'll sort it out.
+m: Follow one French account about the thing you're into. Read the next three captions out loud.
+
+# Making plans | Invite someone, agree a time and place, and get out of it politely
+g: What are they doing? | Going for a drink on Friday | Going to the cinema tonight | Cancelling a dinner
+d: Tom: Tu fais quoi vendredi soir ? = What are you doing Friday night?
+d: Léa: Rien de spécial, pourquoi ? = Nothing special, why?
+d: Tom: Ça te dit d'aller boire un verre ? = Want to go for a drink?
+d: Léa: Avec plaisir ! On se retrouve où ? = I'd love to! Where shall we meet?
+d: Tom: Devant le cinéma, vers vingt heures ? = Outside the cinema, around eight?
+d: Léa: Plutôt vingt et une heures, je travaille. = Nine would be better, I'm working.
+d: Tom: Ça marche. Je t'envoie un message. = Works for me. I'll message you.
+d: Léa: Parfait. À vendredi ! = Perfect. See you Friday!
+p: Tu fais quoi ce soir ? / Qu'est-ce que tu fais ce soir ? / Tu fais quelque chose ce soir ? = What are you doing tonight?
+p: Ça te dit d'aller boire un verre ? / Ça te dit de boire un verre ? / Tu veux aller boire un verre ? = Want to go for a drink? | "Ça te dit" plus "de" is the easy, no-pressure invite.
+p: On se retrouve où ? / On se retrouve où, alors ? / Où est-ce qu'on se retrouve ? = Where shall we meet?
+p: Ça marche. / Ça me va. / D'accord. = Works for me. | You'll hear this fifty times a day.
+p: Désolé, je ne peux pas. / Désolé, je peux pas. / Je ne peux pas, désolé. = Sorry, I can't.
+p: Une autre fois, peut-être. / Peut-être une autre fois. = Another time, maybe.
+p: Je suis en retard. / Je vais être en retard. = I'm running late.
+p: J'arrive ! = I'm on my way! | Also what you yell when someone calls you to dinner.
+w when: ce soir = tonight; demain = tomorrow; vendredi soir = on Friday night; samedi = on Saturday; dimanche après-midi = on Sunday afternoon; la semaine prochaine = next week; ce week-end = this weekend
+w do: aller au cinéma = go to the cinema; boire un verre = go for a drink; aller à la plage = go to the beach; manger au resto = eat out; faire une balade = go for a walk; regarder le match = watch the match; sortir = go out; cuisiner = cook
+w spot: devant le cinéma = outside the cinema; chez moi = at my place; au bar = at the bar; à la gare = at the station; chez toi = at your place
+f: Ça te dit de {do} ? / Tu veux {do} ? = Want to {do}?
+f: On se retrouve {spot} {when} ? / On se retrouve {when} {spot} ? = Shall we meet {spot} {when}?
+f: Je vais {do} {when}. / {when}, je vais {do}. = I'm going to {do} {when}.
+f: Désolé, je ne peux pas {when}. / Désolé, {when}, je ne peux pas. / Désolé, je peux pas {when}. = Sorry, I can't {when}.
+h: Going to: je vais | "Je vais" plus a basic verb is the easy future: "je vais sortir", "on va manger". Conjugate "aller" and you can talk about tomorrow.
+h: on means we | Nobody says "nous" when they're talking to mates. It's "on": "on va au ciné", "on se retrouve où ?". It takes the same verb form as "il".
+t: Léa | By text, then on the phone | Ask her to do something and lock in a time and place
+< Salut toi ! Quoi de neuf ? = Hey you! What's new?
+? Ask what she's doing some time this week
+> Tu fais quoi {when} ? / Qu'est-ce que tu fais {when} ? / Pas grand-chose, tu fais quoi {when} ? / Tu es libre {when} ?
++ Rien de prévu, pourquoi ? = Nothing planned, why?
+< Tu as une idée ? = Do you have an idea?
+? Invite her to do something
+> Ça te dit de {do} ? / Tu veux {do} ? / On peut {do} / Ça te dit d'aller boire un verre ? / Oui, on va {do} ?
++ Ah oui, bonne idée ! = Oh yes, good idea!
+< On se retrouve où ? = Where shall we meet?
+? Suggest a place
+> {spot} / On se retrouve {spot} / {spot}, ça te va ? / Devant {place}
++ Ça marche. = Works for me.
+< À quelle heure ? = What time?
+? Suggest a time
+> À huit heures, ça te va ? / Vers sept heures / À vingt heures / À {*} heures / Vers {*} heures / On se retrouve à {*} heures
++ Hmm, je finis tard ce jour-là. = Hmm, I finish late that day.
+< On peut se voir une heure plus tard ? = Can we meet an hour later?
+? Agree
+> Ça marche / D'accord / Pas de problème / Oui, ça me va / Oui, bien sûr / Oui, pas de souci
++ Super, merci ! = Great, thanks!
+< Bon, je file. On s'écrit ? = Right, I'm off. We'll text?
+? Say goodbye until then
+> À bientôt ! / Oui, à {when} ! / À plus / Oui, je t'envoie un message / Oui, on s'écrit / Oui, bonne soirée
+m: Say your plans for the weekend out loud with "je vais", at least three of them.
+
+# Family and mates | Describe the people in your life
+g: Who is in the photo? | Tom's family | Tom's soccer team | Léa's friends
+d: Léa: C'est qui, sur la photo ? = Who's that in the photo?
+d: Tom: C'est ma famille. Voilà mon père et ma mère. = It's my family. That's my dad and my mum.
+d: Léa: Et lui, c'est ton frère ? = And him, is he your brother?
+d: Tom: Oui, c'est mon petit frère. Il a dix-neuf ans. = Yes, he's my little brother. He's nineteen.
+d: Léa: Il te ressemble ! Vous vous entendez bien ? = He looks like you! Do you get on well?
+d: Tom: Oui, il est très drôle. Et toi, tu as des frères et sœurs ? = Yes, he's really funny. And you, do you have brothers and sisters?
+d: Léa: J'ai une grande sœur. Elle est plus sérieuse que moi. = I have a big sister. She's more serious than me.
+d: Tom: Et tes parents, ils habitent où ? = And your parents, where do they live?
+d: Léa: Ils habitent en Bretagne. = They live in Brittany.
+p: Tu as des frères et sœurs ? / Est-ce que tu as des frères et sœurs ? / Vous avez des frères et sœurs ? = Do you have brothers and sisters?
+p: J'ai un frère et une sœur. = I have a brother and a sister.
+p: Il a vingt ans. = He's twenty. | You have your age in French, you aren't it.
+p: On s'entend bien. / Nous nous entendons bien. = We get on well.
+p: C'est mon meilleur ami. / C'est mon meilleur pote. = He's my best mate.
+p: Elle est plus grande que moi. = She's taller than me. | plus … que is more … than. "Moins … que" is less … than.
+p: Ils me manquent. = I miss them. | It's backwards: "they are missing to me".
+p: Tu as quel âge ? / Quel âge as-tu ? / Quel âge tu as ? / Vous avez quel âge ? / Quel âge avez-vous ? = How old are you?
+w kin: mon père = my dad; ma mère = my mum; mon petit frère = my little brother; ma grande sœur = my big sister; mon grand-père = my grandad; ma cousine = my cousin; mon meilleur ami = my best mate; mon coloc = my housemate
+w trait: drôle = funny; sympa = nice; timide = shy; calme = calm; gentil = kind; sportif = sporty; sérieux = serious; généreux = generous
+w flaw: têtu = stubborn; bavard = talkative; bizarre = weird; paresseux = lazy
+w peer: mon grand frère = my big brother; ma petite sœur = my little sister; mon voisin = my neighbour; ma meilleure amie = my best friend
+w boy: mon père = my dad; mon frère = my brother; mon meilleur ami = my best mate; mon coloc = my housemate; mon patron = my boss
+w age: dix-huit ans = eighteen; vingt et un ans = twenty-one; trente ans = thirty; vingt-huit ans = twenty-eight
+f: {boy} est très {trait}. = {boy} is really {trait}.
+f: {boy} est moins {trait} que moi. = {boy} is less {trait} than me.
+f: {peer} a {age}. = {peer} is {age}.
+f: Je m'entends bien avec {kin}. = I get on well with {kin}.
+f: {boy} est un peu {flaw}, mais je l'adore. = {boy} is a bit {flaw}, but I love him.
+h: My, your, his | "Mon, ton, son" with masculine, "ma, ta, sa" with feminine, "mes, tes, ses" with plural. Before a vowel it's always "mon": "mon amie". It matches the thing, not the owner: "sa sœur" is his sister or her sister.
+h: Describing words change | Add e for a woman: "il est grand, elle est grande". Words in -eux go to -euse: "sérieux, sérieuse". Words already ending in e stay put: "drôle".
+t: Léa | Looking at photos on your phone | Tell her about your people
+< C'est qui, là, sur la photo ? = Who's that there, in the photo?
+? Tell her who it is
+> C'est {kin} / C'est ma famille / C'est mon frère / C'est {boy} / C'est {peer}
++ Ah, sympa ! = Oh, nice!
+< Il est comment, ton meilleur ami ? = What's your best mate like?
+? Describe him
+> Il est {trait} / Il est très {trait} / Il est {trait} et {*} / Il est un peu {flaw} / Il est {*} / Il est plus {trait} que moi
++ Ha, je vois le genre ! = Ha, I know the type!
+< Et tu as des frères et sœurs ? = And do you have brothers and sisters?
+? Tell her
+> Oui, j'ai un frère / Oui, j'ai une sœur / J'ai un frère et une sœur / Non, je suis fils unique / Non, je suis fille unique / Oui, j'ai deux frères / Non / J'ai {*}
+< Vous vous entendez bien, dans ta famille ? = Do you all get on well in your family?
+? Say how it is
+> Oui, on s'entend bien / Oui, très bien / Je m'entends bien avec {kin} / Ça dépend / Pas toujours / Oui, mais ils me manquent
++ C'est important, la famille. = Family's important.
+< Et toi, tu as quel âge, au fait ? = And how old are you, by the way?
+? Tell her
+> J'ai {age} / {age} / J'ai vingt-deux ans / J'ai vingt-cinq ans / J'ai {*} ans
++ On a presque le même âge ! = We're almost the same age!
+m: Open your camera roll and describe three people in French, one line each.
+
+# Your weekend | Tell someone what you did
+g: How was his weekend? | He went to a party and watched a match | He worked all weekend | He was sick in bed
+d: Karim: Alors, ton week-end ? = So, your weekend?
+d: Tom: Super ! Samedi, j'ai regardé le match avec des amis. = Great! On Saturday I watched the match with some friends.
+d: Karim: Ah oui ? Et vous avez gagné ? = Oh yeah? And did you win?
+d: Tom: Non, on a perdu. Mais on a bien rigolé. = No, we lost. But we had a good laugh.
+d: Karim: Et dimanche ? = And Sunday?
+d: Tom: J'ai dormi jusqu'à midi, puis j'ai fait du vélo. = I slept till midday, then I went cycling.
+d: Karim: Moi, je n'ai rien fait. = I did nothing.
+d: Tom: C'est bien aussi ! = That's good too!
+p: Tu as passé un bon week-end ? / T'as passé un bon week-end ? / Vous avez passé un bon week-end ? = Did you have a good weekend?
+p: J'ai regardé le match. = I watched the match. | j'ai + the past form. It covers both I watched and I have watched.
+p: Qu'est-ce que tu as fait ? / Tu as fait quoi ? / T'as fait quoi ? / Qu'est-ce que vous avez fait ? = What did you do?
+p: Je n'ai rien fait. / J'ai rien fait. = I did nothing.
+p: On a bien rigolé. / On a bien ri. = We had a good laugh.
+p: C'était génial. / C'était super. = It was awesome.
+p: J'ai oublié. = I forgot.
+p: J'ai déjà mangé. = I've already eaten. | "Déjà" and "bien" sit between the two parts.
+w did: regardé un film = watched a film; mangé au restaurant = ate out; travaillé = worked; fait du sport = did some sport; vu des amis = saw some friends; cuisiné = cooked; joué au foot = played soccer; lu un livre = read a book; pris un verre = had a drink; fait la fête = partied
+w past: hier = yesterday; hier soir = last night; samedi = on Saturday; le week-end dernier = last weekend; ce matin = this morning
+f: J'ai {did} {past}. / {past}, j'ai {did}. = I {did} {past}.
+f: On a {did} ensemble. / Nous avons {did} ensemble. = We {did} together.
+f: Tu as {did} ? / T'as {did} ? / Vous avez {did} ? / Est-ce que tu as {did} ? = You {did}?
+f: {past}, on a {did}. / On a {did} {past}. = {past}, we {did}.
+h: The past in two pieces | "Avoir" plus the past form: "j'ai mangé, tu as mangé, on a mangé". Verbs in -er end in é. The common odd ones: "fait, vu, pris, lu, bu, dit, mis".
+h: No in the past | Wrap the first piece: "je n'ai pas mangé", "je n'ai rien fait", "je n'ai jamais vu ça". In speech: "j'ai pas mangé".
+t: Karim | Monday morning at the gym | Tell him about your weekend and ask about his
+< Salut ! Alors, tu as passé un bon week-end ? = Hi! So, did you have a good weekend?
+? Say how it was
+> Oui, c'était génial / Oui, super / Oui, et toi ? / C'était {like} / Pas mal, merci / Oui, très bien, merci / C'était {*}
+< Qu'est-ce que tu as fait ? = What did you do?
+< Raconte ! Tu as fait quoi ? = Tell me! What did you do?
+? Tell him one thing you did
+> J'ai {did} / J'ai {did} {past} / On a {did} / Je n'ai rien fait / Je suis allé à la plage / J'ai {*} / Je suis allé {*} / On a {*}
++ Ah, bien ! = Oh, nice!
+< Avec qui ? = Who with?
+? Say who with
+> Avec {who} / Avec {kin} / Seul / Tout seul / Avec mes amis / J'étais avec {who} / J'étais seul / Avec {*}
+< Et dimanche ? = And Sunday?
+? Tell him about Sunday
+> J'ai {did} / Dimanche, j'ai {did} / Je n'ai rien fait / Rien / On a {did} / J'ai dormi / J'ai {*} / Je suis allé {*}
++ Pas mal, comme dimanche ! = Not a bad Sunday!
+< Moi, j'ai raté le match. = I missed the match.
+? Ask him what he did
+> Qu'est-ce que tu as fait ? / Tu as fait quoi ? / Tu as travaillé ? / Pourquoi ? / Et toi, tu as fait quoi ?
++ J'ai aidé ma sœur à déménager. Je suis mort ! = I helped my sister move. I'm dead!
+m: Before bed tonight, say five things you did today. Start each one with "j'ai".
+
+# Telling a travel story | Say where you went, how you got there and what went wrong
+g: What went wrong? | He got off at the wrong stop | He lost his passport | It rained all week
+d: Inès: Tu es allé à Nice ? C'était comment ? = You went to Nice? How was it?
+d: Tom: Magnifique, mais je suis arrivé très tard. = Beautiful, but I arrived really late.
+d: Inès: Pourquoi ? = Why?
+d: Tom: Je suis descendu à la mauvaise gare ! = I got off at the wrong station!
+d: Inès: Non ! Et qu'est-ce que tu as fait ? = No! And what did you do?
+d: Tom: J'ai attendu deux heures, puis j'ai pris un bus. = I waited two hours, then I took a bus.
+d: Inès: Et tu es resté combien de temps ? = And how long did you stay?
+d: Tom: Trois jours. Je suis rentré hier. = Three days. I got back yesterday.
+p: Je suis allé à Nice. = I went to Nice. | Verbs of coming and going use "je suis", not "j'ai".
+p: Je suis arrivé en retard. = I arrived late.
+p: Je suis resté trois jours. = I stayed three days.
+p: D'abord, j'ai pris le train. = First, I took the train. | d'abord, puis, ensuite, enfin: first, then, next, finally. Four words that make it a story.
+p: C'était comment ? / Comment c'était ? = How was it?
+p: Heureusement, tout s'est bien passé. = Luckily, it all went well.
+p: Tu es déjà allé en Australie ? / Vous êtes déjà allé en Australie ? / Est-ce que tu es déjà allé en Australie ? = Have you ever been to Australia? | "Déjà" means already, and ever.
+p: Je n'y suis jamais allé. / J'y suis jamais allé. = I've never been there.
+w went: allé à la plage = went to the beach; parti tôt = left early; arrivé en retard = arrived late; resté chez moi = stayed home; sorti avec des amis = went out with friends; rentré tard = got home late; tombé en panne = broke down; tombé malade = got sick
+w land: en France = to France; en Italie = to Italy; en Espagne = to Spain; au Japon = to Japan; au Portugal = to Portugal; aux États-Unis = to the US; en Grèce = to Greece
+w link: d'abord = first; puis = then; ensuite = next; enfin = finally; après = after that
+f: Je suis {went} {past}. / {past}, je suis {went}. = I {went} {past}.
+f: Je suis allé {land}. = I went {land}.
+f: {link}, je suis {went}. = {link}, I {went}.
+f: {link}, j'ai {did}. = {link}, I {did}.
+f: Tu es déjà allé {land} ? / Vous êtes déjà allé {land} ? = Have you ever been {land}?
+h: j'ai or je suis | Coming, going, staying and falling take "je suis": allé, venu, arrivé, parti, resté, sorti, rentré, tombé. Nearly everything else takes "j'ai". A woman adds an e, "je suis allée", but it sounds the same.
+h: Countries have a gender | Countries ending in e are mostly feminine: "en France, en Italie". Most others take "au": "au Japon". Plurals take "aux": "aux États-Unis".
+t: Inès | On a terrace with a drink | Tell her about a trip you took
+< Tu voyages beaucoup ? Tu es allé où, dernièrement ? = Do you travel a lot? Where have you been lately?
+? Say where you went
+> Je suis allé {land} / Je suis allé à {*} / Oui, je suis allé {land} / {land} / Je suis allé à {town}
++ Oh, j'en rêve ! = Oh, I dream of that!
+< C'était comment ? = How was it?
+? Say how it was
+> C'était {like} / C'était génial / C'était magnifique / C'était super, mais très cher / Très beau / C'était {*}
+< Tu es resté combien de temps ? = How long did you stay?
+? Tell her
+> Je suis resté {stay} / {stay} / {*} jours / {*} semaines
+< Et là-bas, qu'est-ce que tu as fait ? = And what did you do there?
+? Tell her two things, with first and then
+> D'abord, j'ai {did}, puis je suis {went} / J'ai {did} / Je suis {went} / J'ai {did} et je suis {went} / Je suis {went}, puis j'ai {did} / J'ai {*} / Je suis allé {*}
++ Trop bien ! = So good!
+< Il y a eu des problèmes ? = Were there any problems?
+? Tell her something went wrong, or that it all went well
+> Oui, je suis arrivé en retard / Oui, je suis tombé en panne / Oui, j'ai perdu {*} / Oui, j'ai raté {*} / Non, tout s'est bien passé / J'ai raté mon train / Oui, j'ai raté le train / Oui, je suis tombé malade / Non, pas de problèmes
++ Ça fait de bons souvenirs ! = That makes for good memories!
+< Moi, je ne suis jamais allée en Australie. = I've never been to Australia.
+? Tell her she should go, or ask her something
+> Tu dois venir / Il faut venir / C'est magnifique / Tu veux venir ? / C'est loin, mais c'est génial / Tu es déjà allée {land} ?
++ Un jour, promis ! = One day, promise!
+m: Tell the story of your best trip in five sentences: d'abord, puis, ensuite, enfin.
+
+== Living in it
+# On the phone | Call to book, leave a message and spell your name
+g: Why is Tom calling? | To book a table | To order a pizza | To complain
+d: Restaurant: Le Petit Port, bonjour. = Le Petit Port, hello.
+d: Tom: Bonjour, je vous appelle pour réserver une table. = Hello, I'm calling to book a table.
+d: Restaurant: Oui, pour quel jour ? = Yes, for which day?
+d: Tom: Pour demain soir, vers vingt heures. = For tomorrow night, around eight.
+d: Restaurant: Pour combien de personnes ? = For how many people?
+d: Tom: Quatre. On peut s'asseoir dehors ? = Four. Can we sit outside?
+d: Restaurant: Oui, sans problème. C'est à quel nom ? = Yes, no problem. What name is it under?
+d: Tom: Miller. M, I, deux L, E, R. = Miller. M, I, double L, E, R.
+d: Restaurant: C'est noté. À demain ! = Got it. See you tomorrow!
+p: Je vous appelle pour réserver une table. / J'appelle pour réserver une table. / Je voudrais réserver une table. = I'm calling to book a table.
+p: C'est au nom de Miller. / Au nom de Miller. = It's under Miller.
+p: Je peux laisser un message ? / Est-ce que je peux laisser un message ? = Can I leave a message?
+p: Vous pouvez me rappeler ? / Tu peux me rappeler ? / Pouvez-vous me rappeler ? = Can you call me back?
+p: Ne quittez pas. = Hold the line. | You'll hear this a lot. It means stay on.
+p: Je vous entends mal. / Je t'entends mal. / Je ne vous entends pas bien. = I can't hear you well.
+p: Je voudrais annuler ma réservation. / Je dois annuler ma réservation. = I'd like to cancel my booking.
+p: C'est de la part de qui ? = Who's calling?
+w call: réserver une table = book a table; prendre rendez-vous = make an appointment; annuler ma réservation = cancel my booking; changer la date = change the date; parler au patron = speak to the boss; avoir des informations = get some information
+w want: dehors = outside; en terrasse = on the terrace; à l'intérieur = inside; près de la fenêtre = near the window; au calme = somewhere quiet
+f: Je vous appelle pour {call}. / J'appelle pour {call}. = I'm calling to {call}.
+f: Je voudrais {call}, s'il vous plaît. = I'd like to {call}, please.
+f: On peut s'asseoir {want} ? / Est-ce qu'on peut s'asseoir {want} ? = Can we sit {want}?
+f: C'est possible de {call} ? / Est-ce que c'est possible de {call} ? = Is it possible to {call}?
+h: Why you're calling: pour | "Pour" plus a basic verb is in order to: "j'appelle pour réserver", "je viens pour surfer". It answers why in one word.
+h: Letters that trip you up | Say E as "uh", I as "ee", G as "zhay", J as "zhee". Learn to spell your own name and email. Double letters: "deux L". The @ sign is "arobase" and a dot is "point".
+t: Le restaurant | On the phone, a bit noisy | Book a table for tomorrow
+< Allô, restaurant Le Port, bonjour ! = Hello, Le Port restaurant!
+? Say why you're calling
+> Bonjour, je vous appelle pour réserver une table / Je voudrais réserver une table / J'appelle pour réserver / Bonjour, je voudrais réserver / Une table pour demain, s'il vous plaît
++ Très bien. = Very good.
+< C'est pour quel jour ? = Which day is it for?
+? Give a day
+> Pour {when} / {when} / C'est pour {when} / Demain soir
+< Vers quelle heure ? = Around what time?
+? Give a time
+> Vers huit heures / À vingt heures / Vers vingt heures, s'il vous plaît / À {*} heures / Vers {*} heures
+< Vous serez combien ? = How many will you be?
+? Say how many
+> Nous serons quatre / Quatre personnes / On sera deux / Deux / Pour quatre personnes / Pour deux personnes / Trois / Six / Nous serons {*} / On sera {*} / {*} personnes
++ Alors, il me reste une table. = Right, I've got one table left.
+< Vous préférez dehors ou à l'intérieur ? = Would you prefer outside or inside?
+? Choose
+> {want}, s'il vous plaît / On préfère {want} / Je préfère {want} / {want}, si possible
+< C'est à quel nom ? = What name is it under?
+? Give your name and spell it if you can
+> Au nom de {*} / C'est au nom de {*} / Je m'appelle {*} / Mon nom est {*}
++ C'est noté, à bientôt ! = Got it, see you soon!
+m: Spell your full name and your suburb in French, out loud, until it's smooth.
+
+# When things go wrong | Report a problem, ask for your money back and stay polite
+g: What's happened? | His bag was stolen | He was given the wrong meal | His flight was cancelled
+d: Tom: Bonjour, on m'a volé mon sac. = Hello, my bag's been stolen.
+d: Policier: Où est-ce que ça s'est passé ? = Where did it happen?
+d: Tom: Dans le métro, il y a une heure. = On the metro, an hour ago.
+d: Policier: Qu'est-ce qu'il y avait dedans ? = What was in it?
+d: Tom: Mon portefeuille, mes clés et mon téléphone. = My wallet, my keys and my phone.
+d: Policier: Il est comment, ce sac ? = What does the bag look like?
+d: Tom: C'est un petit sac à dos noir. = It's a small black backpack.
+d: Policier: Remplissez ce formulaire, s'il vous plaît. = Fill in this form, please.
+p: J'ai perdu mon passeport. = I've lost my passport.
+p: On m'a volé mon téléphone. = My phone's been stolen. | "Someone has stolen me my phone." "On" is the someone.
+p: Il y a une heure. = An hour ago. | "Il y a" before a time means ago.
+p: Il y a une erreur dans l'addition. / Il y a une erreur sur l'addition. / Je crois qu'il y a une erreur dans l'addition. = There's a mistake in the bill.
+p: Ce n'est pas ce que j'ai commandé. / C'est pas ce que j'ai commandé. = This isn't what I ordered.
+p: Je voudrais être remboursé. / Je voudrais un remboursement. = I'd like a refund.
+p: Vous pouvez m'aider ? / Vous pouvez m'aider, s'il vous plaît ? / Tu peux m'aider ? / Pouvez-vous m'aider ? = Can you help me?
+p: Ce n'est pas grave. / C'est pas grave. = It doesn't matter.
+w lost: mon passeport = my passport; mon portefeuille = my wallet; mon téléphone = my phone; mes clés = my keys; ma valise = my suitcase; mon sac à dos = my backpack; ma carte bancaire = my bank card
+w ago: il y a une heure = an hour ago; il y a dix minutes = ten minutes ago; il y a deux jours = two days ago; ce matin = this morning; hier soir = last night
+w where: dans le métro = on the metro; dans le train = on the train; à la plage = at the beach; dans un taxi = in a taxi; au restaurant = at the restaurant; dans la rue = in the street
+f: J'ai perdu {lost} {where}. = I lost {lost} {where}.
+f: On m'a volé {lost} {ago}. / {ago}, on m'a volé {lost}. = Someone stole {lost} {ago}.
+f: J'ai laissé {lost} {where}. / J'ai oublié {lost} {where}. = I left {lost} {where}.
+f: J'ai perdu {lost} {ago}. / {ago}, j'ai perdu {lost}. = I lost {lost} {ago}.
+h: Polite power words | Start with "excusez-moi" and "je crois que": "je crois qu'il y a une erreur". It gets you further than being right. "Je voudrais" still works when you're angry.
+h: il y a, twice | "Il y a une erreur" is there is a mistake. "Il y a une heure" is an hour ago. A time after it means ago.
+t: L'agent | At the lost property office | Report what you lost and describe it
+< Bonjour, qu'est-ce qui vous arrive ? = Hello, what's happened?
+? Say what you lost or had stolen
+> J'ai perdu {lost} / On m'a volé {lost} / Bonjour, j'ai perdu {lost} {where} / J'ai laissé {lost} {where}
++ Oh, je suis désolé. = Oh, I'm sorry.
+< Ça s'est passé où ? = Where did it happen?
+? Say where
+> {where} / C'était {where} / Je crois que c'était {where} / Je ne sais pas
+< Et quand ? = And when?
+? Say when
+> {ago} / {past} / Il y a deux heures / C'était {ago}
+< Vous pouvez le décrire ? = Can you describe it?
+? Describe it: colour, size
+> Il est noir / C'est petit et noir / Il est petit et bleu / C'est un petit sac noir / Elle est grande et rouge / Il est gris / Il est grand / Il est {*} / Elle est {*} / C'est {*}
++ Je regarde… Vous avez de la chance ! = Let me look… You're in luck!
+< C'est bien ça ? = Is this it?
+? You can't believe it. React
+> Oui, c'est ça, merci beaucoup ! / Oui, merci ! / C'est bien ça / Oui, c'est à moi / Oui, génial
++ Faites attention la prochaine fois ! = Be careful next time!
+< Il faut signer ici. Vous avez un stylo ? = You need to sign here. Do you have a pen?
+? Answer
+> Oui, j'ai un stylo / Non, je n'ai pas de stylo / Non, je n'en ai pas / Non, désolé / Oui, voilà / Vous avez un stylo ?
+m: Pat your pockets and name what's in them: "mon téléphone, mes clés, mon portefeuille".
+
+# A date | Pay a compliment, talk about what you're looking for and set up the next one
+g: How is the date going? | Well, they plan to meet again | Badly, she leaves early | He forgot her name
+d: Tom: Tu es très élégante ce soir. = You look great tonight.
+d: Manon: Merci, c'est gentil. Toi aussi, tu es beau. = Thanks, that's kind. You look good too.
+d: Tom: Ça fait longtemps que tu habites ici ? = Have you lived here long?
+d: Manon: Cinq ans. Je suis venue pour mes études. = Five years. I came to study.
+d: Tom: Et qu'est-ce qui te fait rire ? = And what makes you laugh?
+d: Manon: Ton accent ! Non, je plaisante, il est mignon. = Your accent! No, I'm joking, it's cute.
+d: Tom: J'ai passé une très bonne soirée. = I've had a really good night.
+d: Manon: Moi aussi. On se revoit bientôt ? = Me too. Shall we see each other again soon?
+d: Tom: J'aimerais beaucoup. = I'd like that a lot.
+p: Tu es très élégante. / Tu es très belle. / Tu es très beau. = You look great. | For a man: "tu es très élégant", "tu es très beau".
+p: Tu me plais. / Tu me plais beaucoup. = I like you. | This is the one that means it. "Je t'aime bien" is only as a friend.
+p: J'ai passé une très bonne soirée. / J'ai passé une bonne soirée. = I had a really good night.
+p: J'aimerais te revoir. / J'aimerais bien te revoir. / Je voudrais te revoir. = I'd like to see you again.
+p: Je plaisante ! / Je rigole ! = I'm joking!
+p: Parle-moi de toi. = Tell me about yourself.
+p: Tu es célibataire ? = Are you single?
+p: On s'écrit ? / On s'appelle ? = We'll text?
+w find: drôle = funny; intéressante = interesting; très gentille = really kind; très belle = really beautiful; différente = different; courageuse = brave
+w seek: quelque chose de sérieux = something serious; une relation simple = something easy; de nouveaux amis = new friends; quelqu'un de drôle = someone funny; quelqu'un de sportif = someone sporty
+w dream: voyager = travel; vivre à l'étranger = live overseas; apprendre à cuisiner = learn to cook; avoir un chien = have a dog; ouvrir un café = open a café; faire le tour du monde = go around the world
+f: Je te trouve {find}. = I think you're {find}.
+f: Je cherche {seek}. = I'm looking for {seek}.
+f: Un jour, j'aimerais {dream}. / J'aimerais {dream} un jour. = One day, I'd like to {dream}.
+f: Tu aimerais {dream} ? / Est-ce que tu aimerais {dream} ? = Would you like to {dream}?
+h: J'aimerais: softer wanting | "J'aimerais" and "je voudrais" both mean I'd like. "J'aimerais" is warmer, and good for dreams and plans.
+h: me and te go first | "Tu me plais", "je te trouve drôle", "je t'appelle". The person comes before the verb, and shrinks to m' and t' before a vowel.
+t: Manon | At a wine bar in the Marais | Make her laugh, find out what she wants and see if she'd like to meet again
+< Salut ! Désolée, je suis un peu en retard. = Hi! Sorry, I'm a bit late.
+? Tell her it's fine, and pay her a compliment
+> Ce n'est pas grave, tu es très belle / Pas de problème / C'est pas grave / Tu es très élégante / Je te trouve {find} / Pas de souci / Ne t'inquiète pas / T'inquiète
++ Merci, c'est gentil ! = Thanks, that's kind!
+< Alors, parle-moi un peu de toi. = So, tell me a bit about yourself.
+? Tell her who you are
+> Je suis {job} / Je viens d'Australie / J'adore {love} / Je travaille {work} / Je fais {sport} / Je suis australien et {*} / Je suis {*} / J'aime {*}
++ C'est intéressant. = That's interesting.
+< Tu cherches quoi, en ce moment ? = What are you looking for at the moment?
+? Be honest
+> Je cherche {seek} / {seek} / Je ne sais pas / Je ne sais pas encore
++ J'aime bien ta réponse. = I like that answer.
+< Et ton rêve, c'est quoi ? = And what's your dream?
+? Tell her
+> J'aimerais {dream} / Un jour, j'aimerais {dream} / Mon rêve, c'est de {dream} / Mon rêve, c'est {*} / Je voudrais {dream} / J'aimerais {*}
++ Oh, moi aussi ! = Oh, me too!
+< Il est tard, je dois rentrer. J'ai passé une bonne soirée. = It's late, I should head home. I had a good night.
+? Say so did you, and that you'd like to see her again
+> Moi aussi, j'aimerais te revoir / Moi aussi / J'aimerais te revoir / J'ai passé une très bonne soirée / On se revoit bientôt ? / Moi aussi, on se revoit {when} ?
++ Avec plaisir. Écris-moi ! = I'd love to. Text me!
+m: Work out one good question that isn't about work, and say it in French until it sounds natural.
+
+# Finding a place to live | Ask about a flat, the rent and what comes with it
+g: What does Tom like about the flat? | It's bright and quiet | It's cheap and big | It has a garden
+d: Propriétaire: Voilà l'appartement. Il fait trente mètres carrés. = Here's the flat. It's thirty square metres.
+d: Tom: Il est lumineux ! C'est calme, comme quartier ? = It's bright! Is it a quiet area?
+d: Propriétaire: Très calme. Le métro est à cinq minutes. = Very quiet. The metro is five minutes away.
+d: Tom: Le loyer est de combien ? = How much is the rent?
+d: Propriétaire: Sept cents euros, charges comprises. = Seven hundred euros, bills included.
+d: Tom: Il est meublé ? = Is it furnished?
+d: Propriétaire: Oui, avec une machine à laver. = Yes, with a washing machine.
+d: Tom: Il me plaît beaucoup. Il est libre quand ? = I like it a lot. When is it available?
+d: Propriétaire: À partir du premier mars. = From the first of March.
+p: Le loyer est de combien ? / C'est combien, le loyer ? / Combien coûte le loyer ? = How much is the rent?
+p: Les charges sont comprises ? / Est-ce que les charges sont comprises ? = Are bills included? | "Charges" are building costs, often with water. Power and internet are usually extra, so ask.
+p: Je cherche un appartement. / Je cherche un appart. = I'm looking for a flat.
+p: Je peux visiter quand ? / Quand est-ce que je peux visiter ? / Quand est-ce que je peux le visiter ? = When can I see it?
+p: Il est libre à partir de quand ? / C'est libre à partir de quand ? / Il est libre quand ? = When is it available from?
+p: C'est meublé ? / Il est meublé ? / Est-ce que c'est meublé ? = Is it furnished?
+p: J'ai besoin de réfléchir. / Je dois réfléchir. = I need to think about it.
+p: Je le prends ! / Je prends l'appartement ! = I'll take it!
+w has: un balcon = a balcony; une machine à laver = a washing machine; un ascenseur = a lift; une place de parking = a parking spot; une cuisine équipée = a fitted kitchen; du chauffage = heating; une baignoire = a bath
+w flat: lumineux = bright; calme = quiet; petit = small; bien situé = well located; trop cher = too expensive; un peu sombre = a bit dark; tout neuf = brand new
+w need: un appartement = a flat; une chambre = a room; une colocation = a share house; un studio = a studio
+f: Il y a {has} ? / Est-ce qu'il y a {has} ? / Y a-t-il {has} ? = Is there {has}?
+f: L'appartement est {flat}. = The flat is {flat}.
+f: Je cherche {need} avec {has}. = I'm looking for {need} with {has}.
+f: J'ai besoin de {need}. = I need {need}.
+f: Il est {flat} et il y a {has}. / L'appartement est {flat} et il y a {has}. = It's {flat} and there's {has}.
+h: avoir besoin de | "J'ai besoin de" is I need, for a thing or an action: "j'ai besoin d'un appart", "j'ai besoin de dormir".
+h: Where the describing word goes | Most come after: "un appartement lumineux". A small club goes before: petit, grand, beau, bon, nouveau, vieux. "Un petit appartement calme."
+t: Madame Leroy | Showing you a flat in Rennes | Ask the right questions and decide
+< Bonjour ! Vous venez pour l'appartement ? = Hello! Are you here for the flat?
+? Say yes and what you're looking for
+> Oui, je cherche {need} / Oui, bonjour / Oui, je viens pour l'appartement / Bonjour, je cherche {need} avec {has}
++ Entrez, je vous en prie. = Come in, please.
+< Voilà le salon. Qu'est-ce que vous en pensez ? = Here's the living room. What do you think?
+? Give your opinion
+> C'est {flat} / Il est {flat} / J'aime beaucoup / Il me plaît / C'est très beau / L'appartement est {flat} / C'est {*} / Je pense que {*} / J'aime {*} / Je n'aime pas {*}
+< Vous avez des questions sur l'appartement ? = Do you have any questions about the flat?
+? Ask what it has
+> Il y a {has} ? / Est-ce qu'il y a {has} ? / C'est meublé ? / Il est meublé ? / Le quartier est calme ?
++ Oui, tout à fait. = Yes, absolutely.
+< Autre chose ? = Anything else?
+? Ask about the rent
+> Le loyer est de combien ? / C'est combien, le loyer ? / Les charges sont comprises ? / C'est combien par mois ?
++ Six cent cinquante euros par mois, charges comprises. = Six hundred and fifty euros a month, bills included.
+< Vous le voulez pour quand ? = When do you want it for?
+? Say when, or ask when it's free
+> À partir de {when} / Pour {when} / Il est libre quand ? / Il est libre à partir de quand ? / Tout de suite / Maintenant / Le mois prochain
+< Alors, ça vous intéresse ? = So, are you interested?
+? Decide
+> Oui, je le prends / J'ai besoin de réfléchir / Oui, ça m'intéresse / Non, c'est trop cher / Je dois réfléchir / Oui, beaucoup
++ Très bien, on reste en contact. = Very good, we'll stay in touch.
+m: Walk through your place and describe each room as if you were renting it out.
+
+# How it used to be | Talk about where you grew up and how life was
+g: What was Tom's childhood like? | He was always outside | He moved every year | He hated school
+d: Manon: Tu étais comment, enfant ? = What were you like as a kid?
+d: Tom: J'étais très timide, mais j'étais toujours dehors. = I was really shy, but I was always outside.
+d: Manon: Tu habitais où ? = Where did you live?
+d: Tom: On habitait dans une petite ville près de la mer. = We lived in a small town near the sea.
+d: Manon: Et qu'est-ce que tu faisais après l'école ? = And what did you do after school?
+d: Tom: J'allais à la plage avec mon frère. On nageait tous les jours. = I used to go to the beach with my brother. We swam every day.
+d: Manon: Le rêve ! Chez nous, il pleuvait tout le temps. = The dream! Where we were, it rained all the time.
+d: Tom: Maintenant, tout a changé. Il y a des immeubles partout. = Now it's all changed. There are buildings everywhere.
+p: Quand j'étais petit, j'habitais au bord de la mer. / Quand j'étais petit, j'habitais près de la mer. / Quand j'étais petite, j'habitais au bord de la mer. = When I was little, I lived by the sea. | This past is for how things were, not one event.
+p: J'étais timide. = I was shy.
+p: On jouait dehors tous les jours. = We used to play outside every day.
+p: Il y avait beaucoup de monde. = There were a lot of people. | "Il y a" becomes "il y avait".
+p: Avant, c'était différent. = It was different before.
+p: Tout a changé. = Everything's changed.
+p: Je me souviens. / Je m'en souviens. = I remember.
+p: Tu étais comment, enfant ? / Tu étais comment quand tu étais petit ? = What were you like as a kid?
+w was: timide = shy; sportif = sporty; toujours dehors = always outside; mauvais élève = a bad student; très curieux = really curious; fan de foot = a soccer fan
+w used: je jouais au foot = I played soccer; je faisais du skate = I skateboarded; j'allais à la pêche = I went fishing; je regardais des dessins animés = I watched cartoons; je mangeais trop de bonbons = I ate too many lollies
+w life: j'habitais à la campagne = I lived in the country; je détestais l'école = I hated school; j'avais les cheveux longs = I had long hair; j'avais peur du noir = I was scared of the dark
+w back: avant = before; à l'époque = back then; tous les étés = every summer; après l'école = after school; quand j'avais dix ans = when I was ten
+f: Quand j'étais petit, j'étais {was}. / J'étais {was} quand j'étais petit. = When I was little, I was {was}.
+f: Quand j'étais petit, {used}. = When I was little, {used}.
+f: {back}, {used}. = {back}, {used}.
+f: Quand j'étais petit, {life}. / {life} quand j'étais petit. = When I was little, {life}.
+f: À l'époque, j'étais {was}. = Back then, I was {was}.
+h: Two pasts | "J'ai mangé" is one finished event. "Je mangeais" is how it was, or what you used to do. A story uses both: "il pleuvait, alors je suis rentré".
+h: Making it | Endings: "-ais, -ais, -ait, -ait, -iez, -aient". All but one sound the same: "eh". So "je faisais, tu faisais, il faisait" are said identically.
+t: Manon | On a long train ride | Tell her about growing up
+< Tu as grandi où, toi ? = Where did you grow up?
+? Say where you lived
+> J'habitais {live} / Quand j'étais petit, j'habitais {live} / J'ai grandi en Australie / J'ai grandi {live} / J'ai grandi à {*} / On habitait {live}
++ Ah, je vois ! = Oh, I see!
+< Et tu étais comment, enfant ? = And what were you like as a kid?
+? Describe yourself
+> J'étais {was} / J'étais {trait} / J'étais {was} et {*} / J'étais assez {trait} / J'étais {*}
++ Vraiment ? Tu as changé ! = Really? You've changed!
+< Tu faisais quoi après l'école ? = What did you do after school?
+? Tell her something you used to do
+> {used} / Je jouais avec mes amis / Après l'école, {used} / On jouait dehors / J'allais à la plage
+< Et l'école, tu aimais ça ? = And school, did you like it?
+? Be honest
+> Oui, j'aimais bien / Non, je détestais l'école / Pas trop / Oui, c'était bien / Non, c'était ennuyeux / Oui, j'adorais / Ça dépendait
++ Moi, pareil. = Same here.
+< Et ta ville, elle a changé ? = And has your town changed?
+? Tell her
+> Oui, tout a changé / Oui, beaucoup / Avant, c'était différent / Non, pas vraiment / Avant, c'était {like} / Non, c'est pareil
++ C'est pareil partout. = It's the same everywhere.
+m: Ask someone older what their town was like, then retell one thing in French.
+
+# What you think | Give an opinion, agree, disagree and say why
+g: What are they arguing about? | Whether to live in the city or the country | Which film to watch | Who pays for dinner
+d: Karim: À mon avis, la vie en ville est plus intéressante. = In my opinion, city life is more interesting.
+d: Tom: Je ne suis pas d'accord. C'est trop cher et trop bruyant. = I disagree. It's too expensive and too noisy.
+d: Karim: Oui, mais il y a plus de travail. = Yes, but there's more work.
+d: Tom: C'est vrai. Mais je pense qu'on vit mieux à la campagne. = That's true. But I think you live better in the country.
+d: Karim: Pourquoi ? = Why?
+d: Tom: Parce qu'on a plus de temps et plus d'espace. = Because you have more time and more space.
+d: Karim: Ça dépend. Moi, je m'ennuierais. = It depends. I'd get bored.
+d: Tom: Tu as peut-être raison. = Maybe you're right.
+p: Je pense que tu as raison. / Je crois que tu as raison. = I think you're right. | Being right is something you have: "avoir raison". Being wrong is "avoir tort".
+p: Je ne suis pas d'accord. / Je suis pas d'accord. = I disagree.
+p: À mon avis, c'est une bonne idée. / Pour moi, c'est une bonne idée. = In my opinion, it's a good idea.
+p: Parce que c'est important. = Because it's important.
+p: Ça dépend. = It depends.
+p: C'est vrai, mais c'est cher. = That's true, but it's expensive. | Agree first, then turn. "Oui, mais…" is a national sport.
+p: Qu'est-ce que tu en penses ? / Tu en penses quoi ? / Qu'est-ce que vous en pensez ? = What do you think about it?
+p: Je m'en fiche. / Ça m'est égal. = I don't care. | "Ça m'est égal" is the polite one.
+w topic: le télétravail = working from home; la vie en ville = city life; le sport = sport; la télé = TV; l'argent = money; la cuisine française = French food; les réseaux sociaux = social media
+w view: important = important; dangereux = dangerous; inutile = useless; nécessaire = necessary; intéressant = interesting; surestimé = overrated; bon pour la santé = good for your health
+w why: c'est trop cher = it's too expensive; on a plus de temps = you have more time; c'est plus simple = it's simpler; les gens sont sympas = people are nice; ça change la vie = it changes your life; on perd du temps = you waste time
+f: Je pense que {topic}, c'est {view}. / Je crois que {topic}, c'est {view}. / Pour moi, {topic}, c'est {view}. / À mon avis, {topic}, c'est {view}. = I think {topic} is {view}.
+f: Je suis d'accord, parce que {why}. / Je suis d'accord parce que {why}. = I agree, because {why}.
+f: Je ne suis pas d'accord, parce que {why}. / Je suis pas d'accord, parce que {why}. = I disagree, because {why}.
+f: C'est vrai, mais {why}. / Oui, c'est vrai, mais {why}. = That's true, but {why}.
+h: que can't be skipped | English drops "that". French never does: "je pense que c'est bien". Before a vowel it's "qu'": "je pense qu'il a raison".
+h: Topic first, then c'est | In speech, put the topic up front and comment on it: "la télé, c'est nul". It's how people really talk, and you get out of matching the ending.
+t: Karim | Late, at his kitchen table | Argue your side without falling out
+< Pour ou contre le télétravail ? Qu'est-ce que tu en penses ? = For or against working from home? What do you think?
+< Les réseaux sociaux, tu en penses quoi ? = What do you think about social media?
+? Give your opinion
+> Je pense que c'est {view} / À mon avis, c'est {view} / Pour moi, c'est {view} / Je suis pour / Je suis contre / Ça dépend / C'est {*} / Je pense que {*} / J'aime {*} / Je n'aime pas {*}
++ Ah, je m'en doutais ! = Ha, I thought so!
+< Et pourquoi ? = And why?
+? Give a reason
+> Parce que {why} / Parce que c'est {view} / {why} / Parce que c'est {like} / Parce que {*}
+< Moi, je pense que tu as tort. = I think you're wrong.
+? Stand your ground, or give him a point
+> Je ne suis pas d'accord / C'est vrai, mais {why} / Non, j'ai raison / Peut-être, mais {why} / Tu as peut-être raison / Pourquoi ? / Tu as raison / Ça dépend
++ Bon, j'admets, c'est un bon argument. = OK, I admit, that's a good point.
+< On vit mieux en ville ou à la campagne, à ton avis ? = In your view, do you live better in the city or the country?
+? Pick one and say why
+> En ville, parce que {why} / À la campagne, parce que {why} / Je préfère la ville / Je préfère la campagne / En ville / À la campagne / Je pense qu'on vit mieux {live} / Je préfère {*} / Je pense que {*}
++ On ne sera jamais d'accord ! = We'll never agree!
+< Et la cuisine française, franchement ? = And French food, honestly?
+? Tell him the truth
+> C'est {like} / J'adore / C'est surestimé / C'est très bon / Je pense que c'est {view} / Je l'adore, mais c'est cher / C'est {*} / J'aime {*}
++ Attention à ce que tu dis ! = Careful what you say!
+m: Pick a headline today and give your opinion on it in French, with one "parce que".
+
+# What's next | Talk about plans, hopes and what you'd do if
+g: What's Tom's plan? | To save up and move to France | To buy a house in Sydney | To go back to school
+d: Inès: Qu'est-ce que tu vas faire après ce voyage ? = What are you going to do after this trip?
+d: Tom: Je vais rentrer et mettre de l'argent de côté. = I'm going to go home and put some money aside.
+d: Inès: Pour quoi faire ? = What for?
+d: Tom: J'aimerais revenir vivre ici l'année prochaine. = I'd like to come back and live here next year.
+d: Inès: Sérieux ? Et si tu ne trouves pas de travail ? = Seriously? And what if you don't find work?
+d: Tom: Si je ne trouve pas, je serai prof d'anglais. = If I don't, I'll be an English teacher.
+d: Inès: Si j'avais ton courage, je partirais demain ! = If I had your courage, I'd leave tomorrow!
+d: Tom: Viens avec moi, alors ! = Come with me, then!
+p: J'ai envie de changer de vie. = I feel like changing my life. | avoir envie de: to feel like. Works for a coffee or a new country.
+p: J'espère revenir bientôt. = I hope to come back soon.
+p: L'année prochaine, je serai en France. = Next year, I'll be in France.
+p: Si j'ai le temps, je viendrai. = If I have time, I'll come. | After "si", use the present, never the future.
+p: Si j'étais riche, je voyagerais. = If I were rich, I'd travel.
+p: On verra. = We'll see.
+p: Je vais essayer. = I'm going to try.
+p: Ça en vaut la peine. / Ça vaut la peine. / Ça vaut le coup. = It's worth it.
+w goal: apprendre le français = learn French; trouver un travail = find a job; économiser = save money; déménager = move house; courir un marathon = run a marathon; arrêter de fumer = quit smoking; acheter une maison = buy a house; revenir en France = come back to France
+w soon: l'année prochaine = next year; le mois prochain = next month; cet été = this summer; un jour = one day; dans deux ans = in two years; bientôt = soon
+w dowhat: je voyagerais partout = I'd travel everywhere; j'arrêterais de travailler = I'd stop working; j'achèterais un bateau = I'd buy a boat; j'aiderais ma famille = I'd help my family; je vivrais au bord de la mer = I'd live by the sea
+f: {soon}, je vais {goal}. / Je vais {goal} {soon}. = {soon}, I'm going to {goal}.
+f: J'ai envie de {goal}. / Je veux {goal}. = I want to {goal}.
+f: Si j'étais riche, {dowhat}. = If I were rich, {dowhat}.
+f: J'espère {goal} {soon}. = I hope to {goal} {soon}.
+h: Three futures | "Je vais partir" for plans. "Je partirai" for promises and predictions. "J'aimerais partir" for dreams. Start with the first one; it's always understood.
+h: If | "Si" plus present, then future: "si je peux, je viendrai". "Si" plus "j'étais" or "j'avais", then the -rais form: "si j'avais le temps, je viendrais".
+t: Inès | Your last night in France | Tell her what's next, and what you'd do if you could
+< Alors, tu rentres demain. Qu'est-ce que tu vas faire ? = So, you're going home tomorrow. What are you going to do?
+? Tell her your plan
+> Je vais {goal} / Je vais travailler / {soon}, je vais {goal} / Je vais rentrer et {goal} / J'ai envie de {goal} / Je vais {*} / Je voudrais {*}
++ C'est un beau projet. = That's a great plan.
+< Tu vas revenir un jour ? = Will you come back one day?
+? Tell her when
+> Oui, j'espère revenir {soon} / Oui, {soon} / J'espère / Oui, bien sûr / Je vais revenir {soon} / On verra
++ Tu as intérêt ! = You'd better!
+< Et si tu étais riche, tu ferais quoi ? = And if you were rich, what would you do?
+? Dream a bit
+> {dowhat} / Si j'étais riche, {dowhat} / Je voyagerais / J'achèterais une maison / Je ne travaillerais plus / J'achèterais {*} / Je {*}
++ Emmène-moi avec toi ! = Take me with you!
+< Tu vas continuer le français ? = Are you going to keep up your French?
+? Promise her something
+> Oui, je vais continuer / Oui, tous les jours / Bien sûr, je vais pratiquer {often} / Je vais essayer / Oui, promis / Oui, je vais parler français {often} / Oui
++ Tu as fait beaucoup de progrès, tu sais. = You've come a long way, you know.
+< Tu vas me manquer. = I'm going to miss you.
+? Say it back, and say goodbye
+> Toi aussi, tu vas me manquer / Toi aussi, à bientôt / Tu vas me manquer aussi / Merci pour tout / À bientôt / On se reverra
++ Bon voyage, et à très vite ! = Safe travels, and see you very soon!
+m: Record a one-minute voice note to yourself about next year, in French. Keep it. Listen again in three months.
+
+# Holding your own | Join a fast group chat, react, buy time and tell a joke
+g: What's the vibe? | Friends teasing each other at dinner | A job interview | A serious argument
+d: Hugo: Franchement, Tom, ton français, c'est du lourd ! = Honestly, Tom, your French is impressive!
+d: Tom: Arrête, tu te moques de moi ! = Stop it, you're making fun of me!
+d: Léa: Mais non, il est sérieux. Tu te débrouilles super bien. = No, he's serious. You manage really well.
+d: Tom: Ben… comment dire… je fais des erreurs tout le temps. = Well… how can I put it… I make mistakes all the time.
+d: Hugo: Et alors ? Tout le monde te comprend ! = So what? Everyone understands you!
+d: Tom: Du coup, c'est toi qui paies l'apéro ? = So, you're paying for the drinks?
+d: Léa: Ha ! Là, tu parles comme un vrai Français. = Ha! Now you sound like a real Frenchman.
+d: Tom: J'ai eu de bons profs. = I had good teachers.
+p: Tu te moques de moi ? / Tu te fiches de moi ? = Are you making fun of me?
+p: Comment dire… = How can I put it… | Buys you two seconds and sounds more French than "um".
+p: Du coup, on fait quoi ? / Alors, on fait quoi ? = So, what are we doing? | "Du coup" is so, anyway and as a result. It's in every second sentence.
+p: Je me débrouille. = I get by.
+p: N'importe quoi ! = Rubbish! | For anything ridiculous.
+p: Ça m'étonne. = That surprises me. | "Ça m'étonnerait" means I doubt it.
+p: Tu vois ce que je veux dire ? / Vous voyez ce que je veux dire ? = You know what I mean?
+p: C'est pas faux. / Ce n'est pas faux. = Fair point. | "It's not false." A dry way to admit they're right.
+w react: Sérieux ? = Seriously?; Trop bien ! = So good!; La honte ! = How embarrassing!; N'importe quoi ! = Rubbish!; C'est abusé ! = That's over the top!
+w easy: Tant mieux ! = Glad to hear it!; Tant pis ! = Oh well!; Pas de souci ! = No worries!
+w fill: en fait = actually; franchement = honestly; du coup = so; bref = anyway; en gros = basically; par contre = on the other hand
+w say: je suis crevé = I'm wrecked; j'ai la flemme = I can't be bothered; je suis à la bourre = I'm running late; c'est nul = it's rubbish; ça craint = that sucks; j'en ai marre = I'm fed up; j'ai un creux = I'm peckish
+f: {fill}, {say}. = {fill}, {say}.
+f: Quoi ? {react} = What? {react}
+f: Ah bon ? {easy} = Oh really? {easy}
+f: Désolé, {say}. = Sorry, {say}.
+f: {fill}, je pense que {why}. = {fill}, I think {why}.
+h: Real spoken French is squashed | "Je suis" becomes "chuis", "tu as" becomes "t'as", "il y a" becomes "y a", and "ne" disappears. You don't have to talk like that. You do have to hear it.
+h: Reacting is half of talking | In a group you mostly react: "sérieux ?", "tant mieux", "n'importe quoi". Throw one in early and people talk to you, not around you.
+t: Hugo | At dinner with six people talking at once | Hold your own at a noisy table
+< Alors, l'Australien, tu survis ? = So, Aussie, are you surviving?
+? Say you're getting by
+> Je me débrouille / Oui, ça va / Oui, je me débrouille, merci / {fill}, {say} / Oui, mais vous parlez trop vite
++ Ha ! Bien joué. = Ha! Well played.
+< Léa dit que tu cuisines mieux que moi. C'est vrai ? = Léa says you cook better than me. Is it true?
+? Tease him back
+> C'est pas faux / Oui, c'est vrai / N'importe quoi ! / Franchement, oui / Bien sûr / Non, tu te moques de moi / Tu te moques de moi ?
++ Oh, la trahison ! = Oh, the betrayal!
+< Hier, je me suis endormi au bureau et je me suis réveillé devant mon patron. = Yesterday I fell asleep at the office and woke up in front of my boss.
+? React
+> La honte ! / Sérieux ? / {react} / Non, sérieux ? / N'importe quoi ! / C'est pas vrai !
++ Je te jure ! = I swear!
+< Du coup, on sort après, ou tu es fatigué ? = So, are we going out after, or are you tired?
+? You're keen, or you're wrecked. Tell him
+> Carrément ! / Franchement, {say} / {say} / Oui, on sort / Désolé, {say} / Oui, on va où ? / Oui, bonne idée
+< Allez, raconte-nous un truc sur l'Australie. = Go on, tell us something about Australia.
+? Tell the table one thing
+> En Australie, il y a {*} / En Australie, on {*} / {fill}, en Australie, il fait chaud / C'est très loin / Il y a beaucoup de {*} / Chez moi, il y a {*}
++ Attends, quoi ? Sérieux ? = Wait, what? Seriously?
+< Allez, à toi l'honneur. On trinque à quoi ? = Go on, you do the honours. What are we drinking to?
+? Make a toast
+> À nous ! / À l'amitié ! / À la vôtre ! / Santé ! / À la France ! / À l'Australie ! / Tchin !
++ Santé ! = Cheers!
+m: Watch five minutes of a French show with French subtitles. Write down three things people actually said.
