@@ -3709,15 +3709,17 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
  if(k==='off'){if(!confirm('Disconnect Strava? New sessions stop syncing. Ones already synced stay in your history.'))return;STBUSY=1;renderStrava();
   try{await stCall('disconnect');const cur=getSt();cur.athlete=null;put(SK,cur);SYNC.scan();STERR='';toast('<b>Strava disconnected</b>','forge')}catch(x){STERR=x.message}STBUSY=0;renderStrava()}});
 // ---------- Garmin watch app: sends the next week's runs to the watch (garmin-watch/, supabase/functions/watch) ----------
-// Only the app's owner sees this until the watch app is in Garmin's store: nobody else has it to link. The Forge writes the
-// runs to mc.watch.v1 on this phone once mc.watch.on is '1'; wtPub sends them when they change.
-let WTBUSY=0,WTERR='',WTT=0,WTCHK=0;
+// Everyone signed in can link a watch. The Forge writes the sessions to mc.watch.v1 on this phone once mc.watch.on is '1';
+// wtPub sends them when they change. wtFresh has the Forge work them out again each time the app opens, and on a new day.
+let WTBUSY=0,WTERR='',WTT=0,WTCHK=0,WTDAY='';
 const wtGet=k=>{try{return localStorage.getItem('mc.watch.'+k)||''}catch(e){return ''}},wtPut=(k,v)=>{try{v?localStorage.setItem('mc.watch.'+k,v):localStorage.removeItem('mc.watch.'+k)}catch(e){}};
 const wtOn=()=>wtGet('on')==='1'&&!DEMO&&wtGet('u')===(GMUID||wtGet('u'));
 async function wtCall(action,extra){const c=SCFG(),se=await gmSession();if(!se)throw new Error('Sign in first');
  let r;try{r=await fetch(c.SUPABASE_URL+'/functions/v1/watch',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+se.access_token,apikey:c.SUPABASE_KEY},body:JSON.stringify({action,...(extra||{})})})}catch(e){throw new Error("Can't reach the server. Check your connection.")}
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||(r.status===404?'The watch server isn\'t set up yet':'Server error'));return{...j,u:se.user.id}}
-function wtLinked(u){wtPut('on','1');wtPut('u',u);wtPut('sent','');const go=()=>{try{FR.forge.contentWindow.forgeToday()}catch(e){}wtPub()};if(FR.forge)go();else mount('forge',$('v-forge')).then(()=>setTimeout(go,300)).catch(()=>{})}
+function wtFresh(){if(!wtOn()||!on('forge'))return;WTDAY=tday();const go=()=>{try{FR.forge.contentWindow.forgeToday()}catch(e){}wtPub()};mount('forge',$('v-forge')).then(()=>setTimeout(go,300)).catch(()=>{})}
+function wtLinked(u){wtPut('on','1');wtPut('u',u);wtPut('sent','');wtFresh()}
+setTimeout(wtFresh,3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WTDAY&&WTDAY!==tday())setTimeout(wtFresh,1500)});
 const wtClear=()=>['on','u','sent','at','v1'].forEach(k=>wtPut(k,''));
 function wtQueue(){if(!wtOn())return;clearTimeout(WTT);WTT=setTimeout(wtPub,1500)}
 async function wtPub(){try{if(!wtOn()||!window.MC_SB)return;const v=wtGet('v1');if(!v||v===wtGet('sent'))return;const se=await gmSession();if(!se||se.user.id!==wtGet('u'))return;
