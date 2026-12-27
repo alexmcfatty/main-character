@@ -42,6 +42,8 @@ for name, src in PAGES.items():
         html = html[:a] + '\n' + HEAD + html[a:]
         b = html.rindex('</body>')
         html = html[:b] + READY + TAIL + '\n' + html[b:]
+    c = html.index('<meta charset="utf-8">') + len('<meta charset="utf-8">')
+    html = html[:c] + '<script>' + (WEB / 'nofill.js').read_text().strip() + '</script>' + html[c:]   # no "AutoFill Contact" over the keyboard
     # fonts load alongside the page instead of holding it up
     html = re.sub(r'<link href="(https://fonts\.googleapis\.com/css2[^"]+)" rel="stylesheet">', r'''<link href="\1" rel="stylesheet" media="print" onload="this.media='all'">''', html)
     if name == 'train.html':   # a megabyte of programs: phones read it much faster as data than as code
@@ -60,20 +62,32 @@ shutil.copy(ROOT / 'food' / 'foods-extra.json', OUT / 'foods-extra.json')
 shutil.copy(ROOT / 'sanctum' / 'bible-kw.json', OUT / 'bible-kw.json')   # Bible chapter key words (World English Bible, public domain)
 (OUT / 'watch').mkdir(exist_ok=True)
 shutil.copy(ROOT / 'garmin-watch' / 'test-run.fit', OUT / 'watch' / 'test-run.fit')   # one test run for the Garmin watch app
+# Languages: its own page and one file per language, downloaded only when opened
+lang = (ROOT / 'lang' / 'index.html').read_text()
+for tag, f in (('__ENGINE__', 'engine.js'), ('__KIT__', 'kit.js'), ('__APP__', 'app.js')):   # rules, places and people, screens
+    assert lang.count(tag) == 1; lang = lang.replace(tag, (ROOT / 'lang' / f).read_text().replace('</script', '<\\/script'))
+lang = re.sub(r'<link href="(https://fonts\.googleapis\.com/css2[^"]+)" rel="stylesheet">', r'''<link href="\1" rel="stylesheet" media="print" onload="this.media='all'">''', lang)
+(OUT / 'lang.html').write_text(lang)
+shutil.copytree(ROOT / 'lang' / 'packs', OUT / 'lang', dirs_exist_ok=True, ignore=shutil.ignore_patterns('.*'))
 shutil.copytree(ROOT / 'siege' / 'crew', OUT / 'crew', dirs_exist_ok=True)   # Siege's raider pictures
+# the character: drawn in a worker, so the page never waits for it. A new drawing gets a new version, so kept pictures are redrawn
+char = (ROOT / 'hub' / 'char.js').read_text() + "\n;onmessage=e=>{const{i,o,bust}=e.data;let svg='',err=0;try{svg=(bust?charBust:charSVG)(o)}catch(x){err=String(x)}postMessage({i,svg,err})};\n"
+(OUT / 'char.js').write_text(char)
+hp = (OUT / 'index.html').read_text(); assert hp.count('__CV__') == 1
+(OUT / 'index.html').write_text(hp.replace('__CV__', hashlib.sha1(char.encode()).hexdigest()[:8]))
 shutil.copytree(WEB / 'masters', OUT / 'masters', dirs_exist_ok=True, ignore=shutil.ignore_patterns('.*'))   # the head for each zone, in the app and on notifications
 # install files (icon, manifest, offline worker), privacy page and hosting headers
 for f in (WEB / 'pwa').iterdir():
     if f.name == 'icon.svg':
         continue
     data = f.read_bytes()
-    if f.name == 'privacy.html':
+    if f.name in ('privacy.html', 'terms.html'):
         data = data.replace(b'CONTACT_EMAIL', CONTACT_EMAIL.encode())
     (OUT / f.name).write_bytes(data)
 # the offline worker gets a list of every file and its fingerprint, so phones only download what changed
 CORE = [*PAGES, *EXTRAS, 'manifest.webmanifest', 'icon-192.png'] + sorted('masters/' + f.name for f in (WEB / 'masters').glob('*.jpg'))
 def print_of(f): return hashlib.sha256((OUT / f).read_bytes()).hexdigest()[:16]
-LAZY = ['foods-au.json', 'foods-extra.json', 'bible-kw.json'] + sorted('crew/' + f.name for f in (OUT / 'crew').iterdir() if f.is_file() and not f.name.startswith('.'))
+LAZY = ['foods-au.json', 'foods-extra.json', 'bible-kw.json', 'lang.html', 'char.js'] + sorted('lang/' + f.name for f in (OUT / 'lang').glob('*.json')) + sorted('crew/' + f.name for f in (OUT / 'crew').iterdir() if f.is_file() and not f.name.startswith('.'))
 sw = (WEB / 'pwa' / 'sw.js').read_text()
 for tag, L in (('__CORE__', CORE), ('__LAZY__', LAZY)):
     assert sw.count(tag) == 1
@@ -84,3 +98,35 @@ import subprocess, sys
 if subprocess.run([sys.executable, str(ROOT / 'training' / 'tools' / 'check_spacing.py')]).returncode:
     sys.exit('Not published: fix the training plan spacing above first')
 print('Built', len(PAGES), 'pages and', len(EXTRAS), 'scripts into', OUT.relative_to(ROOT))
+
+# ---------- the iPhone app's copy: python3 website/build.py --ios  (into ios/www, which Xcode puts inside the app) ----------
+if '--ios' in sys.argv:
+    IOS = ROOT / 'ios' / 'www'
+    if IOS.exists(): shutil.rmtree(IOS)
+    shutil.copytree(OUT, IOS, ignore=shutil.ignore_patterns('sw.js', 'manifest.webmanifest', '_headers', 'strava-app.html', 'watch', '.*'))
+    shutil.copy(WEB / 'native.js', IOS / 'native.js')
+    lib = ROOT / 'ios' / 'vendor' / 'supabase.min.js'   # the sign-in library, kept inside the app
+    page = (IOS / 'index.html').read_text()
+    def swap(a, b):
+        global page
+        assert page.count(a) == 1, a[:60]
+        page = page.replace(a, b)
+    swap('<link rel="manifest" href="manifest.webmanifest">', '')
+    swap('<link rel="preconnect" href="https://cdn.jsdelivr.net">', '')
+    swap('<script src="config.js"></script>', '<script src="config.js"></script><script src="native.js"></script>')
+    swap('<script>' + (WEB / 'updates.js').read_text().strip() + '</script>', '')   # updates come through the App Store
+    if lib.exists():
+        shutil.copy(lib, IOS / 'supabase.min.js')
+        swap(SUPABASE_JS, 'supabase.min.js')
+    (IOS / 'index.html').write_text(page)
+    # the betting course isn't in the iPhone app at all: Apple wants gambling apps from registered companies only
+    v = (IOS / 'vault.html').read_text()
+    a, b = v.index('// ---------- matched betting course'), v.index('// ---------- this week')
+    v = v[:a] + "const mbCard=()=>'';\n" + v[b:]
+    v = re.sub(r'\.mbc[^{}]*\{[^}]*\}', '', v)
+    (IOS / 'vault.html').write_text(v)
+    for f in IOS.rglob('*.html'):
+        assert not re.search(r'matched.?bet|bookmaker|betstop|1800 858', f.read_text(), re.I), f'{f.name} still mentions betting'
+    todo = [m for ok, m in ((lib.exists(), 'ios/vendor/supabase.min.js is missing (the app would download code, which Apple rejects)'),
+                            ('example.com' not in CONTACT_EMAIL, 'CONTACT_EMAIL is still the placeholder')) if not ok]
+    print('iPhone copy in ios/www.', 'NOT READY FOR THE STORE: ' + '; '.join(todo) if todo else 'Ready for Xcode.')

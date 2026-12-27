@@ -359,6 +359,12 @@ select{-webkit-appearance:none;appearance:none;padding-right:34px;background-ima
 .upn .gr{flex:1;min-width:0}.upn .ey{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .upn .nm{display:block;font-weight:600;font-size:15px;line-height:1.3;margin-top:2px}.upn small{display:block;color:var(--soft);font-size:13px}
 .upn .btn{flex:none;min-height:38px;padding:6px 14px;font-size:14px;border-radius:99px}
+.psc{margin-top:12px;background:var(--pan);border:1px solid color-mix(in srgb,var(--p) 45%,var(--hair));border-radius:var(--r);box-shadow:var(--sh);padding:16px 16px 8px}
+.psc h3{font-size:18px;font-weight:600}.psc>p{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--soft)}.psc>.lnk{min-height:44px;font-size:14px}
+.psu{list-style:none;margin:6px 0 0;padding:0}.psu li{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--hair)}.psu li:first-child{border-top:0}
+.psb{flex:1;min-width:0}.psb b{display:block;font-size:15px;font-weight:600;line-height:1.3}.psb small{display:block;font-size:13px;line-height:1.4;color:var(--soft);margin-top:2px}
+.psl{flex:none;min-width:82px;min-height:50px;padding:6px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--p) 55%,transparent);background:color-mix(in srgb,var(--p) 12%,transparent);color:var(--ink);font:inherit;text-align:center;cursor:pointer}.psl b{display:block;font-size:17px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}.psl small{font-size:12px;color:var(--soft)}
+.psf{display:flex;gap:8px;overflow-x:auto;margin:10px -2px 4px;padding:2px;scrollbar-width:none}.psf button{flex:none;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--hair);background:transparent;color:var(--ink);font:inherit;font-size:14px}.psf button[aria-pressed=true]{background:var(--ink);color:var(--pan);border-color:var(--ink)}
 .upd{margin:12px 2px 0;font-size:13px;color:var(--soft)}
 #ents{margin-top:6px}
 .mcard{background:var(--pan);border:1px solid var(--hair);border-radius:var(--r);box-shadow:var(--sh);margin-top:10px;overflow:hidden}
@@ -639,7 +645,7 @@ fieldset legend .inf{margin-left:4px}
 #vtabs [role=tab]::after,#ltabs [role=tab]::after,#lgSlot button::after,.seg3 button::after,.dnav::after,.swap::after,.mhow summary::after,.inf::after,.mch .add::after,.lnk::after,.ented::after,#lgX::after,.ico::after,label.tick::after,.btn::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);border-radius:inherit}
 .dnav{min-width:44px;min-height:44px}.mhow summary,.av>summary{min-height:44px}
 #lgSlot{padding-top:8px;padding-bottom:8px;margin-bottom:7px}/* the slot row scrolls sideways, which clips the hit areas: room for them inside */
-#rcp{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}#rcp[hidden]{display:none!important}
+#rcp,.rcpo{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}#rcp[hidden],.rcpo[hidden]{display:none!important}
 .rcpp{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:var(--r) var(--r) 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:var(--sh2)}
 .rcph{display:flex;justify-content:space-between;align-items:center}.rcpx{width:36px;height:36px;border-radius:50%;border:0;background:var(--fill2);color:var(--ink);font-size:20px}
 .rcpp h3{margin:6px 0 4px;font-size:22px}.rcpp h4{margin:16px 0 6px;font-size:15px}.rcpi,.rcps{margin:0;padding-left:20px;display:grid;gap:6px}.rcpi b{margin-right:6px}
@@ -661,6 +667,7 @@ fieldset legend .inf{margin-left:4px}
   <div class="card" id="lost" hidden></div>
   <div class="hero" id="tsum"></div>
   <div class="lacts"><button type="button" class="btn" id="logOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Log food</button><button type="button" class="btn ghost" id="mealOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/></svg>Build a meal</button></div>
+  <div id="psn"></div>
   <div id="upNext"></div>
   <div class="entbar"><button type="button" class="ented" id="entEd" aria-pressed="false" hidden>Edit</button></div>
   <div id="ents"></div>
@@ -1472,7 +1479,9 @@ function targets(){
   if(kcal<floor){kcal=floor;floored=true}
   kcal=Math.round(kcal/10)*10;
   const pkg=Math.min(kg,27*Math.pow((+P.cm||178)/100,2));/* carrying a lot of weight: protein is set from a BMI-27 weight, not total weight */
-  const p=r5(pkg*{lose:2.2,recomp:2.2,maint:1.8,build:2}[g]);
+  /* a target set by hand on Today wins here too, so both screens always show the same number */
+  let hp=0;try{hp=+((load('hub.game.v1')||{}).ptgt)||0}catch(e){}
+  const p=hp>=40&&hp*4<=kcal*.6?hp:r5(pkg*{lose:2.2,recomp:2.2,maint:1.8,build:2}[g]);
   let f,c;
   if(A.style==='low'){c=g==='build'?110:g==='maint'?90:75;f=(kcal-4*p-4*c)/9}
   else{f=kcal*(A.style==='ani'?.4:A.style==='hor'?.32:.35)/9;c=(kcal-4*p-9*f)/4}
@@ -3066,6 +3075,74 @@ function openRecipe(di,j){const m=(WEEK[di]||[])[j];if(!m)return;const keep=SEL;
 function closeRecipe(){const o=$('rcp');if(o)o.hidden=true;document.documentElement.classList.remove('rcpon');try{parent.postMessage({mc:'sheet',open:false},location.origin)}catch(e){}}
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-rcp]');if(!g||e.target.closest('[data-ate]'))return;const [di,j]=g.dataset.rcp.split(':').map(Number);openRecipe(di,j)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('rcp')&&!$('rcp').hidden)closeRecipe();const g=e.target.closest&&e.target.closest('[data-rcp]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.click()}});
+/* ---------- high-protein snacks for when protein is behind late in the day ----------
+   [id, name, how, contains, food families, minutes + s (a servo sells it) + v (plant), foods [key, name, g, unit, unit g, kcal, p, c, f per 100 g]]. AUSNUT 2023 and USDA numbers */
+const PSN=[
+["yogwhey","Greek yoghurt and whey","Stir a scoop through a bowl of yoghurt","dairy lactose","yog","1",[["a:u170903","Yogurt, Greek, plain, lowfat",200,"",0,73.0,9.9,3.9,1.9],["a:30105002","Protein powder, whey based, >70% protein",35,"1 scoop",35,375,85,1.6,2.2]]],
+["prawns","Cooked prawns, peeled","200 g of meat, about 400 g with shells. Lemon and salt","shellfish","","0",[["a:15201008","Prawn, banana, aquacultured, flesh, purchased cooked",200,"",0,103,23.2,0,1]]],
+["chook","BBQ chook breast","Pull the breast off a hot chook, skin off","poultry","chicken","0",[["a:18301008","Chicken, barbecued, without skin, commercial",150,"",0,147,26.7,0,4.4]]],
+["wheymilk","Whey shake on milk","One scoop, 300 ml milk, shake","dairy lactose","milk","1",[["a:30105002","Protein powder, whey based, >70% protein",35,"1 scoop",35,375,85,1.6,2.2],["a:19101002","Milk, cow, fluid, regular fat (~3.5%)",309,"",0,65,3.3,5.4,3.4]]],
+["tuna","Two tins of tuna","95 g tins in springwater, drained. Salt, pepper, lemon","fish","","1",[["a:u171986","Fish, tuna, light, canned in water, without salt, drained solids",140,"1 small tin",70,116,25.5,0,0.8]]],
+["roo","Kangaroo steak","Hot pan, 2 to 3 minutes a side, keep it pink","redmeat","roo steak","8",[["a:18201004","Kangaroo, steak/fillet, cooked",150,"",0,143,26.9,0.5,3.6]]],
+["salmon","Tin of red salmon","210 g tin, drained. Lemon or hot sauce","fish","salmon","1",[["a:15401005","Salmon, red, unflavoured, canned, drained",150,"1 tin",150,147,24.4,0,5.5]]],
+["whites","Egg white scramble","A cup of carton whites and 2 whole eggs, 3 minutes in the pan","eggs","egg","4",[["a:17101007","Egg, chicken, white (albumen) only, raw",200,"",0,47,11.2,0.4,0],["a:17101003","Egg, chicken, whole, hard-boiled",94,"1 egg",47,136,12.4,0.7,9.4]]],
+["hpyog","High-protein yoghurt","300 g from a big tub, no added sugar","dairy lactose","yog","0",[["a:19208006","Yoghurt, flavoured/added fruit, low fat (<1%), no added sugar, high protein",300,"",0,54,9.6,2.3,0.3]]],
+["cottage","Tub of cottage cheese","The whole 250 g tub. Pepper, or honey","dairy lactose","cottage","0",[["a:19404001","Cheese, cottage, reduced fat",250,"1 tub",250,93,12.5,4.8,2]]],
+["mussel","Pot of mussels","Vac-packed 1 kg pot, 4 minutes in the microwave","shellfish","mussel","5",[["a:15202001","Mussel, cooked",200,"",0,105,16,4.7,2.3]]],
+["hpmilk","500 ml high-protein milk","Drink it. The easiest one here","dairy lactose","milk","0s",[["a:19104002","Milk, cow, fluid, reduced fat (~1%), increased protein",515,"",0,51,6,3.3,1.5]]],
+["whey","Whey and water","One scoop. Thirty seconds, almost all protein","dairy lactose","","1",[["a:30105002","Protein powder, whey based, >70% protein",35,"1 scoop",35,375,85,1.6,2.2]]],
+["rollup","Ham and cheese roll-ups","4 slices of lean ham around 2 slices of light mozzarella","pork dairy","","2",[["a:18602001","Ham, leg, lean",100,"1 slice",25,112,17,2,2.5],["a:19402003","Cheese, mozzarella, reduced fat",42,"1 slice",21,267,31.3,0,15.3]]],
+["chtin","Two small tins of chicken","85 g tins in water, drained. Mustard or hot sauce","poultry","chicken","1",[["a:18606004","Chicken, breast, flesh, canned in water, drained",140,"1 small tin",70,99,20.6,0.6,1.5]]],
+["corned","Lean corned beef","3 slices from the deli counter. Mustard","redmeat","","0",[["a:18603001","Beef, corned, lean, cooked",156,"1 slice",52,102,18.4,0.2,3]]],
+["dchick","Sliced roast chicken","A 150 g deli pack, straight from the fridge","poultry","chicken","0",[["a:18605002","Chicken, roast, deli-sliced",150,"",0,125,18.7,3.7,3.8]]],
+["quark","Bowl of quark","200 g, plain or with cinnamon","dairy lactose","","1",[["a:19404005","Cheese, quark",200,"",0,82,13.6,2.9,1.1]]],
+["smoked","Smoked salmon","A 100 g pack, lemon, pepper","fish","salmon","0",[["a:15102003","Salmon, smoked, sliced",100,"1 pack",100,188,24.3,0,10.1]]],
+["eggs","Four boiled eggs","9 minutes, or buy them boiled","eggs","egg","9s",[["a:17101003","Egg, chicken, whole, hard-boiled",188,"1 egg",47,136,12.4,0.7,9.4]]],
+["sard","Tin of sardines","In springwater, drained. Lemon","fish","sardine","1",[["a:15401013","Sardine, canned in water, drained",90,"1 tin",90,170,22.1,0,9.1]]],
+["jerky","50 g beef jerky","Keep a bag in the car","redmeat soy gluten","","0s",[["a:18607001","Jerky, beef, all flavours",50,"",0,288,35.6,27.3,4.1]]],
+["bar","High-protein bar","A 70 g one. Look for 20 g or more on the front","dairy lactose soy nuts","","0s",[["a:28305002","Bar, high protein, reduced carbohydrate, chocolate flavour",70,"1 bar",70,392,33.4,30.5,13.5]]],
+["soyshake","Soy protein shake","One scoop and water","soy","","1v",[["a:30105010","Protein powder, soy based, >70% protein",35,"1 scoop",35,392,78.8,9.4,3.4]]],
+["tofu","Smoked tofu","200 g, sliced. No cooking needed","soy","tofu","1v",[["a:20601007","Tofu (soy bean curd), smoked, as purchased",200,"",0,130,12.8,0,8.3]]],
+["edam","Edamame","1 cup shelled, from the freezer, 3 minutes in the microwave. Salt","soy","","4v",[["a:u168411","Edamame, frozen, prepared",155,"1 cup",155,121,11.9,3.7,5.2]]],
+["lupin","Tin of lupins","200 g, drained and rinsed. Olive oil and lemon","","","1v",[["a:25102006","Bean, lupin, canned, drained",200,"",0,97,9.8,2.5,2.2]]],
+["lentil","Tin of lentils","250 g with lemon, salt and herbs","","","1v",[["a:25102014","Lentil, canned",250,"",0,92,7.3,11.9,0.5]]]];
+let PSF='all',PSX=null;
+const psOut=x=>{const a=av(),T=x[3].split(' '),fam=x[4].split(' ');
+  if(T.includes('soy')&&(soyOff()||a.g.includes('soy')))return true;
+  if(x[5].includes('v')&&(A.style==='ani'||!isVegan()&&A.nosoy!==false))return true;
+  if(A.milk==='none'&&fam.includes('milk'))return true;
+  if(T.some(t=>t&&(a.g.includes(t)||t==='pork'&&a.g.includes('redmeat'))))return true;
+  return FAM.some(m=>a.f.includes(m.i)&&(fam.includes(m.i)||m.kw.test(x[1])))};
+const psTot=x=>x[6].reduce((t,i)=>({k:t.k+i[5]*i[2]/100,p:t.p+i[6]*i[2]/100,c:t.c+i[7]*i[2]/100}),{k:0,p:0,c:0});
+const psMin=x=>parseInt(x[5])||0;
+function psGap(){const k=todayK(),dt=WT[dowOf(k)],D=LOG.days[k]||{p:0,kcal:0};return{tg:dt.p,p:D.p,gap:Math.max(0,Math.round(dt.p-D.p)),k:Math.round(dt.kcal-D.kcal)}}
+/* closest to the gap first, and the least effort first; never the same three every night */
+function psList(){const G=psGap(),d=kDate(todayK()).getDate();
+  return PSN.filter(x=>!psOut(x)&&(A.style!=='low'||psTot(x).c<=15)).map((x,i)=>{const t=psTot(x);
+    return{x,t,s:Math.abs(Math.min(G.gap||35,50)-t.p)*.7+psMin(x)*1.5+(G.k>0&&t.k>G.k+100?12:0)+((i*7+d*5)%11)*.9}}).sort((a,b)=>a.s-b.s)}
+/* three different kinds of food, not three shakes */
+const psTop=L=>{const u=new Set(),o=L.filter(({x})=>{const k=x[3].split(' ')[0];return!u.has(k)&&u.add(k)});return[...o,...L.filter(y=>!o.includes(y))].slice(0,3)};
+const psRow=({x,t})=>`<li><div class="psb"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></div><button type="button" class="psl" data-psl="${x[0]}" aria-label="Log ${esc(x[1])}, ${Math.round(t.p)} grams of protein"><b>${Math.round(t.p)} g</b><small>${Math.round(t.k)} kcal</small></button></li>`;
+/* shows from 5pm when under 70% of the day's protein is in, and from 7:30pm for any real gap */
+function renderPS(){const el=$('psn');if(!el)return;const k=viewK(),G=psGap(),n=nowMin(),on=k===todayK()&&G.tg>0&&G.p>0&&(n>=1020&&G.p<G.tg*.7||n>=1170&&G.gap>=15);
+  const L=on?psList():[];
+  if(!L.length){el.innerHTML='';return}
+  const di=dowOf(k),done=pkSet(LOG.days[k]),din=done.size?(WEEK[di]||[]).filter(m=>!done.has(pkOf(m))&&m.t>=n-60).reduce((s,m)=>s+m.tot.p,0):0;
+  el.innerHTML=`<section class="psc" aria-label="Finish your protein"><h3>${G.gap} g of protein to go</h3><p>${din>=10?`Your planned meals still to come cover about ${Math.round(Math.min(din,G.gap))} g. `:''}${L[0].t.p>=G.gap-3?'One of these gets you there':L[0].t.p>=G.gap*.6?'One of these gets you most of the way':'Quick ones to close the gap'}. Tap the number to log it.</p><ul class="psu">${psTop(L).map(psRow).join('')}</ul><button type="button" class="lnk" data-psall>All ${L.length} high-protein snacks</button></section>`}
+function openPS(){PSF='all';let o=$('pso');if(!o){o=document.createElement('div');o.id='pso';o.className='rcpo';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','High-protein snacks');document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-psx]'))closePS();const f=e.target.closest('[data-psf]');if(f){PSF=f.dataset.psf;drawPS()}})}
+  drawPS();o.hidden=false;document.documentElement.classList.add('rcpon');tellHub(1);o.querySelector('[data-psx]').focus()}
+function closePS(){const o=$('pso');if(!o||o.hidden)return;o.hidden=true;document.documentElement.classList.remove('rcpon');tellHub(0)}
+function drawPS(){const G=psGap(),F2=[['all','All'],['now','Nothing to make'],['lite','Under 200 kcal'],['servo','From a servo']],T=x=>PSF==='now'?psMin(x.x)===0:PSF==='lite'?x.t.k<=200:PSF==='servo'?x.x[5].includes('s'):1,L=psList().filter(T);
+  $('pso').innerHTML=`<div class="rcpp"><div class="rcph"><span class="ey">${G.gap?G.gap+' g of protein to go':'Protein done for today'}</span><button type="button" class="rcpx" data-psx aria-label="Close">×</button></div><h3>High-protein snacks</h3><div class="psf">${F2.map(([k,n])=>`<button type="button" data-psf="${k}" aria-pressed="${k===PSF}">${n}</button>`).join('')}</div>${L.length?`<ul class="psu">${L.map(psRow).join('')}</ul>`:'<p class="muted">Nothing here fits what you eat. Try another filter.</p>'}<p class="note">${soyOff()&&!av().g.includes('soy')?'Bars, jerky and edamame are left out because most contain soy. You can allow soy in Setup. ':''}Allergies? Always read the label.</p></div>`}
+async function psLog(id){const x=PSN.find(y=>y[0]===id);if(!x||PSX===id)return;PSX=id;setTimeout(()=>PSX=null,900);
+  try{await Promise.race([loadFoods(),new Promise(r=>setTimeout(r,1200))])}catch(e){}
+  const its=x[6].map(i=>{const fd=resolveFood(i[0])||{key:i[0],n:i[1],k:i[5],p:i[6],c:i[7],f:i[8],m:null,ms:i[3]?[[i[3],i[4]]]:[]};return{food:fd,g:i[2],q:i[3]?r1(i[2]/i[4]):i[2],ul:i[3]||'g'}});
+  closePS();const back=LSLOT;LSLOT=null;
+  if(its.length>1)logMeal(x[1],its);else logFood(its[0].food,its[0].g,{l:its[0].ul,g:its[0].ul==='g'?1:x[6][0][4]},its[0].q);
+  LSLOT=back;refreshPlanCards()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-psl],[data-psall]');if(!b)return;if(b.dataset.psl)psLog(b.dataset.psl);else openPS()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePS()});
+setInterval(()=>{if(!document.hidden&&WT.length&&TS)renderPS()},300000);
 function renderUpNext(){
   const k=viewK(),el=$('upNext');
   if(k!==todayK()||!WEEK.length){el.innerHTML='';return}
@@ -3111,13 +3188,13 @@ function renderTrack(){
   const groups=[[],[],[],[]];for(const e of D.entries)groups[e.ml??mlOf(new Date(e.t).getHours()*60)].push(e);
   const hub=inHub()&&k===todayK(),pics=hub?mealPics():{};if(hub)PICLAST=picKey();
   $('ents').innerHTML=groups.map((g,i)=>{const kc=g.reduce((s,e)=>s+e.kcal,0),pr=g.reduce((s,e)=>s+e.p,0),mg=g.filter(mergeable).length,mm=MERGED&&MERGED.k===k&&g.some(e=>e.t===MERGED.t);
-    const foot=[!EDM&&mg>=2?`<button type="button" class="btn ghost sm" data-mkmeal="${i}">Make it a meal</button>`:'',hub&&!pics[i]&&g.length?`<button type="button" class="btn ghost sm snapb" data-snapslot="${i}">${CAMI} Snap this meal${MEALXP()?' · +25 XP':''}</button>`:''].filter(Boolean).join('');
+    const foot=[i===2&&k===todayK()&&!EDM?'<button type="button" class="btn ghost sm" data-psall>High-protein ideas</button>':'',!EDM&&mg>=2?`<button type="button" class="btn ghost sm" data-mkmeal="${i}">Make it a meal</button>`:'',hub&&!pics[i]&&g.length?`<button type="button" class="btn ghost sm snapb" data-snapslot="${i}">${CAMI} Snap this meal${MEALXP()?' · +25 XP':''}</button>`:''].filter(Boolean).join('');
     return`<section class="mcard${g.length?'':' empty'}" aria-label="${ML[i]}"><div class="mch"><h3>${ML[i]}</h3>${g.length?`<span class="tot"><b>${fmt(kc)}</b> kcal · ${Math.round(pr)} g P</span>`:''}${pics[i]&&g.length?'<span class="snapok" title="This meal has a photo">✓ Photo</span>':''}<button type="button" class="add" data-addml="${i}" aria-label="Log food to ${ML[i].toLowerCase()}">${PLUS}</button></div>${g.length?`<ul class="erows">${g.map(entRow).join('')}</ul>`:''}${mm?`<div class="mgd"><p>Now one meal.${MERGED.saved?'':' <button type="button" class="lnk" data-msave>Save to my meals</button>'} <button type="button" class="lnk" data-mundo>Undo</button></p>${MERGED.named?'':`<div class="mgn"><label for="mgN">${MERGED.orig.length>=3?'Name this meal?':'Name it (optional)'}</label><div class="row2"><input id="mgN" type="text" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" data-1p-ignore data-lpignore="true" enterkeyhint="done" placeholder="${esc((entryAt(MERGED.k,MERGED.t)||{}).name||'')}"><button type="button" class="btn sm" data-mname>Save name</button></div></div>`}</div>`:''}${foot?`<div class="mcf">${foot}</div>`:''}</section>`}).join('')
     +(EDM&&MSEL.size?`<div class="mselbar"><span>${MSEL.size} selected</span><button type="button" class="btn sm" data-mergesel${MSEL.size<2?' disabled':''}>Merge into one meal</button></div>`:'')
     +(D.entries.length?`<p class="swhint">${EDM?'Tap − to delete. Tick two or more foods to merge them into one meal.':'Tap a food to change or delete it. Swipe left, or press and hold, to delete.'}</p>`:'');
   $('ents').classList.toggle('editing',EDM&&!!D.entries.length);
   const eb=$('entEd');if(eb){eb.hidden=!D.entries.length;eb.textContent=EDM?'Done':'Edit';eb.setAttribute('aria-pressed',EDM)}
-  renderUpNext();renderInsights();
+  renderPS();renderUpNext();renderInsights();
   if(SEL===dowOf(todayK())&&WEEK[SEL]&&WEEK[SEL].length)$('meals').innerHTML=mealsHTML();
 }
 
@@ -3222,7 +3299,7 @@ function initTrack(){
   $('pad').innerHTML=['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(x=>`<button type="button" data-k="${x}" aria-label="${x==='⌫'?'Delete':x}">${x}</button>`).join('');
   drawQuick();renderRecipes();swipeInit();
   let st=null;try{st=localStorage.getItem(TABK)}catch(e){}
-  if(!profileSet()){showTab('setup');$('dProf').open=true}else showTab(st||'today');
+  if(!profileSet()){showTab('setup');$('dProf').open=true}else showTab('today');
   $('vtabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)showTab(b.id.slice(3))});
   for(const [id,list,fn,pre,cur] of [['vtabs',VT,showTab,'vt-',()=>CURTAB],['ltabs',LTS,setLTab,'t-',()=>LT]])$(id).addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const nx=list[(list.indexOf(cur())+(e.key==='ArrowRight'?1:list.length-1))%list.length];fn(nx);$(pre+nx).focus()});
   $('ltabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)setLTab(b.id.slice(2))});

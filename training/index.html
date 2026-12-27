@@ -604,6 +604,7 @@ function today(){exList();if(TDV&&TDV!==logDay()){dayView();return}TDV=null;
  <div class="stats">${solo?`<span><b>${esc(solo.big)}</b>${esc(solo.load.split(' · ')[0].toLowerCase())}</span>`:`<span><b>${E.length}</b>exercise${E.length===1?'':'s'}</span><span><b>${sets}</b>set${sets===1?'':'s'}</span>`}<span><b>~${mins}</b>min</span></div></div>
  ${n>1?`<div class="ring" id="ring">${ring(d,n)}</div>`:''}</div>
  ${wkn.rest||wkn.km?`<div class="rule"><b>This week: ${esc(fpBase(ph[0]))}</b>${wkn.rest?`<span>${esc(wkn.rest)}</span>`:''}${wkn.km?`<span class="rkm">${esc(wkn.km)} of running in total this week</span>`:''}</div>`:''}
+ ${paceRow(E)}
  ${S.logs.some(l=>l.sample)?'<p class="small dim" style="margin-top:12px">You are seeing five weeks of sample history so the app opens mid-use. It clears when you finish your first real session, and you start from week 1.</p>':''}
  </section>
  ${E.map((e,i)=>exCard(e,i,D)).join('')}
@@ -1069,7 +1070,8 @@ function progress(){
 const editLog=k=>fwOpen(k);
 function settings(){dlg(`<div class="dh"><h3>Settings and backup</h3><button class="x" data-act="close" aria-label="Close">×</button></div>
  <label>Weight unit</label><div class="seg" style="margin-top:6px"><button data-act="unit" data-u="kg" aria-pressed="${unit()==='kg'}">kg</button><button data-act="unit" data-u="lb" aria-pressed="${unit()==='lb'}">lb</button></div>
- <h3 style="margin-top:10px;font-size:20px">Your own program</h3><p class="small muted">Load any plan you built with Claude: lifting, running, triathlon.</p><div class="acts" style="margin-top:8px"><button class="btn ghost" data-act="openimp">Import from Claude</button></div>
+ <h3 style="margin-top:10px;font-size:20px">Your 5 km time</h3><p class="small muted">${+S.k5?`${mmss(+S.k5)}. Sets the pace for intervals and tempo runs, here and on your watch.`:'Turns efforts like "5 km pace" into a real pace, here and on your watch.'}</p><div class="acts" style="margin-top:8px"><button class="btn ghost" data-act="k5">${+S.k5?'Change it':'Add it'}</button></div>
+ <h3 style="margin-top:18px;font-size:20px">Your own program</h3><p class="small muted">Load any plan you built with Claude: lifting, running, triathlon.</p><div class="acts" style="margin-top:8px"><button class="btn ghost" data-act="openimp">Import from Claude</button></div>
  <h3 style="margin-top:18px;font-size:20px">Back up your logs</h3><p class="small muted">Everything lives in this browser. Save a backup file now and then, or copy the backup code into a note.</p>
  <div class="acts" style="margin-top:10px"><button class="btn ghost" data-act="export">Download backup</button><button class="btn ghost" data-act="copyb">Copy backup code</button></div>
  <h3 style="margin-top:18px;font-size:20px">Restore</h3><label for="rst" style="margin-top:6px">Paste a backup code</label><textarea id="rst" placeholder='{"v":2,...}'></textarea>
@@ -1595,7 +1597,7 @@ function todayLeft(){const keep=S;try{QUIET=true;S=JSON.parse(JSON.stringify(S))
   return{n:L.length+S.logs.filter(l=>l.date===t.T&&l.replaced).length,left:L.filter(i=>!doneIn(p,a.week,i)).map(i=>sName(t.ds[i][0]))}}catch(e){return{n:0,left:[]}}finally{S=keep;QUIET=false}}
 // ---------- Garmin watch: turn planned runs into workouts the watch can run itself (garmin-watch/, supabase/functions/watch) ----------
 // A step is {n:name, t:'time'|'dist'|'open', v:seconds|metres, k:'warm'|'easy'|'work'|'rec'|'cool', p:[fast,slow] seconds per km, o:note}; a repeat is {x:times, s:[steps]}.
-const FU=()=>S.unit||'kg';
+const FU=()=>S.unit||'kg',K5=()=>+S.k5||0;
 const WK=(()=>{
  const NUM='(\\d+(?:\\.\\d+)?)',UN='(km|min|mins|minutes|sec|s|m|h)(?![A-Za-z])';
  const len=(v,u)=>u==='km'?{t:'dist',v:v*1000}:u==='m'?{t:'dist',v:+v}:{t:'time',v:Math.round(v*(u==='h'?3600:/^min/.test(u)?60:1))};
@@ -1706,7 +1708,13 @@ const WK=(()=>{
   if(L&&L.v>0){if(n>1)return set(n,L);const im=inside(L,note,k,e.rest);if(im){im.forEach(x=>(x.x?x.s:[x]).forEach(st=>{if(st.k==='work'){if(k==='swim')Object.assign(st,swimX(st.o||''))}}));return im}
    return[deco(S(name,L,K),note,1)]}
   const far=reps.match(new RegExp(NUM+'\\+? ?'+UN,'i'));return[{...S(name,open,K,far?{h:far[0]}:{}),o:trim([reps,note].filter(Boolean).join(', '),60)}]}finally{SP='run'}}
- const steps=(e,k)=>k&&k!=='run'?endSteps(e,k):runSteps(e)||(k?[S(NAME(e.n),open,'easy',{o:trim([e.reps,e.note].filter(Boolean).join(', '),60)})]:null);
+ // plans written as an effort ("5 km pace", "threshold", "RPE 8") become real paces once they've given a 5 km time (S.k5, seconds).
+ // Multipliers follow the usual race-equivalence tables; the range is 2% either side
+ const EFF=[[/time trial/,0],[/\bM pace\b|marathon/i,1.145],[/3 ?- ?5 ?k/i,.98],[/\b3 ?km? pace/i,.96],[/\b10 ?km? pace/i,1.04],[/deload|sharpen|lighter/i,1.04],[/\b5 ?km?(?: pace|-ish)/i,1],[/threshold|\btempo|comfortably hard|\bRPE 7(?! ?- ?8)/i,1.07],[/vo2|RPE (?:8 ?- ?9|9)/i,1],[/RPE 7 ?- ?8/i,1.04],[/RPE 8/i,1.02],[/interval/i,1.02]];
+ function effort(e){const k=K5(),t=e.n+' '+String(e.note||'').replace(/–/g,'-');if(!(k>=720&&k<=3600)||paceOf(t)||!/interval|tempo|threshold|time trial|marathon pace/i.test(e.n)||/20 ?m|30 ?m|sprint|\buphill|\bhill/i.test(t))return null;
+  let x=EFF.find(z=>z[0].test(t));if(!x)return null;const f=x[1]||(/10 ?k/i.test(e.n)?1.04:/3 ?k/i.test(e.n)?.96:1),v=k/5*f;return[Math.round(v*.98),Math.round(v*1.02)]}
+ const aim=(L,e)=>{const p=L&&effort(e);if(p)L.forEach(x=>(x.x?x.s:[x]).forEach(st=>{if(st.k==='work'&&!st.p&&!/^(stride|uphill)/i.test(st.n)&&(st.t==='dist'?st.v>=200:st.v>=45))st.p=p}));return L};
+ const steps=(e,k)=>k&&k!=='run'?endSteps(e,k):aim(runSteps(e),e)||(k?[S(NAME(e.n),open,'easy',{o:trim([e.reps,e.note].filter(Boolean).join(', '),60)})]:null);
  // ---- gym ----
  // Garmin's own numbers for the common lifts, so the watch knows a bench press is a bench press: name:category.exercise
  const GX=Object.fromEntries('back squat:28.6|tempo back squat:28.6|pause squat:28.6|front squat:28.8|goblet squat:28.37|hack squat:28.9|leg press:28.0|pistol squat:28.47|step-up:28.66|dumbbell step-up:28.32|bench press:0.1|bench press (back-off):0.1|paused bench press:0.1|close-grip bench press:0.4|incline bench press:0.8|incline dumbbell press:0.9|dumbbell bench press:0.6|dumbbell floor press:0.7|neutral-grip db press:0.13|deadlift:8.0|romanian deadlift:8.23|trap bar deadlift:8.17|pull-up:21.38|weighted pull-up:21.24|chin-up:21.39|lat pulldown:21.13|straight-arm pulldown:21.20|band-assisted pull-up:21.42|barbell row:23.45|bent-over row:23.45|dumbbell row:23.2|single-arm dumbbell row:23.2|seated cable row:23.18|chest-supported row:23.40|chest-supported dumbbell row:23.40|single-arm cable row:23.20|inverted row:23.35|face pull:23.5|overhead press:24.14|push press:24.3|dumbbell shoulder press:24.24|seated dumbbell shoulder press:24.17|arnold press:24.1|dumbbell push press:24.8|lateral raise:14.34|cable lateral raise:14.14|dumbbell fly:9.2|incline dumbbell fly:9.3|cable fly:9.0|dumbbell curl:7.37|incline dumbbell curl:7.22|hammer curl:7.16|ez-bar curl:7.38|preacher curl:7.19|lying leg curl:15.0|seated leg curl:15.0|sliding leg curl:15.6|leg extension:6.33|triceps pushdown:30.19|overhead cable triceps extension:30.5|dumbbell overhead triceps extension:30.15|skull crusher:30.13|dip:30.2|dips:30.2|weighted dip:30.40|standing calf raise:1.18|calf raise:1.18|seated calf raise:1.6|single-leg calf raise:1.15|hip thrust:10.1|bulgarian split squat:17.18|walking lunge:17.78|walking lunges:17.78|reverse lunge:17.82|dumbbell reverse lunge:17.82|push-up:22.77|weighted push-up:22.40|diamond push-up:22.15|pike push-up:22.84|wall push-up:22.90|plank:19.43|side plank:19.66|mountain climber:19.34|hanging leg raise:16.1|hanging knee raise:16.0|cable crunch:6.1|reverse crunch:6.46|dead bug:11.1|superman hold:13.29|farmer\'s carry:3.7|farmers carry:3.7|box jump:20.33|jump squat:20.37|depth jump:20.7|burpees:29.0|hang power clean:18.0|sled push:45.4'.split('|').map(x=>x.split(':')));
@@ -1780,7 +1788,12 @@ const WK=(()=>{
   if(w.k==='ride')return INDOOR.test(t)&&OUT.test(t)?[['Outside',F('ride')],['Indoors',F('indoor')]]:INDOOR.test(t)?[['Indoors',F('indoor')]]:OUT.test(t)?[['Outside',F('ride')]]:[['Outside',F('ride')],['Indoors',F('indoor')]];
   if(w.k==='swim')return/open.?water|ocean|\bsea\b|\blake\b/i.test(t)?[['Open water',F('open')]]:/50 ?m pool/i.test(t)?[['50 m pool',F('swim',50)]]:[['25 m pool',F('swim',25)],['50 m pool',F('swim',50)]];
   return[['',F(w.k==='gym'?w.c?'cardio':'gym':'run')]]}
- return{steps,session,plan,files,head,fit,b64,L1:LEN}})();
+ return{steps,session,plan,files,head,fit,b64,L1:LEN,effort}})();
+const mmss=v=>Math.floor(v/60)+':'+String(Math.round(v%60)).padStart(2,'0');
+// today's target paces, or the way to get them
+function paceRow(E){const Q=E.filter(e=>/interval|tempo|threshold|time trial/i.test(e.n)&&FMT.kindOf([e.n,e.sets,e.reps,e.rest,e.note])==='run'&&!/\d:\d\d ?(?:min)? ?\/ ?km/.test(e.note||''));if(!Q.length)return '';const L=[...new Set(Q.map(e=>{const p=WK.effort(e);return p?`${e.n} ${mmss(p[0])}-${mmss(p[1])}/km`:''}).filter(Boolean))];
+ return L.length?`<div class="rule"><b>Your pace today</b><span>${L.map(esc).join('<br>')}</span><button class="link" data-act="k5" style="justify-self:start">From your ${mmss(+S.k5)} 5 km. Change it</button></div>`:+S.k5?'':`<div class="rule"><b>Know your exact pace</b><span>Add your 5 km time and every interval gets a pace, here and on your watch.</span><button class="link" data-act="k5" style="justify-self:start">Add my 5 km time</button></div>`}
+function k5Dlg(){const k=+S.k5||0;dlg(`<div class="dh"><h3>Your 5 km time</h3><button class="x" data-act="close" aria-label="Close">×</button></div><p class="small muted">Your best in the last couple of months, all out. A guess is fine. Update it after a time trial.</p><div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;margin-top:12px"><label>Minutes<input id="k5m" style="width:100%;min-height:50px;font-size:20px;text-align:center" inputmode="numeric" maxlength="2" placeholder="25" value="${k?Math.floor(k/60):''}"></label><b style="padding-bottom:12px">:</b><label>Seconds<input id="k5s" style="width:100%;min-height:50px;font-size:20px;text-align:center" inputmode="numeric" maxlength="2" placeholder="00" value="${k?String(k%60).padStart(2,'0'):''}"></label></div><button class="btn wide" style="margin-top:16px" data-act="k5save">Save</button>`)}
 // yesterday, today and the next 6 days for the watch, in mc.watch.v1 (this phone only; the hub sends it). Worked out on a copy, so nothing in the Forge moves.
 // z:1 marks a day or session with nothing to start: a rest day, or one that's done
 function publishWatch(){let on=0;try{on=localStorage.getItem('mc.watch.on')==='1'}catch(e){}if(!on)return;const keep=S,q=QUIET,list=[];
@@ -1944,6 +1957,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case 'impundo':impUndo();break;
  case 'delc':if(t.dataset.sure){S.custom=S.custom.filter(x=>x.id!==t.dataset.id);syncCustom();if(!byId(S.active.pid))S.active={pid:P[0].id,week:1,day:0};save();programs();toast('Program deleted. Your logged sessions are kept.')}else{t.dataset.sure=1;t.textContent='Tap again to delete'}break;
  case 'close':dclose();break;
+ case 'k5':k5Dlg();break;
+ case 'k5save':{const m=parseInt($('k5m').value)||0,x=parseInt($('k5s').value)||0,k=m*60+x;if(x>59||k<720||k>3600){toast('Enter a time between 12:00 and 60:00');break}S.k5=k;save();dclose();show(VIEW);try{publishToday()}catch(e){}toast('Paces set from '+mmss(k));break}
  case 'unit':S.unit=t.dataset.u;save();settings();show(VIEW);break;
  case 'export':exportB();break;
  case 'copyb':copy(JSON.stringify(S));break;

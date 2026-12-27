@@ -251,6 +251,14 @@ html.mgon,html.mgon body{overflow:hidden}
 .copt{display:grid;gap:6px;width:100%;text-align:left}.copt .chips{margin-top:0}
 .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .csol{font-size:13.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+/* chess coach */
+.cbar[hidden]{display:none}
+.sq.hi{box-shadow:inset 0 0 0 4px #2f9e6b}
+.csay{display:grid;gap:10px;justify-items:center;min-height:52px;padding:0 8px;text-align:center;font-size:15px;line-height:1.45;width:min(100%,480px);align-self:center}.csay p{margin:0}.cog{color:var(--good)}
+.coh{font:700 24px/1.2 Archivo,Inter,sans-serif;margin:0;color:var(--ink)}
+.colv,.cosk{display:grid;gap:8px;width:100%;text-align:left}.colv .mcopt,.cosk .mcopt{grid-template-columns:minmax(0,1fr) auto;display:grid;width:100%}.cosk em{font-style:normal;font-weight:700;font-size:13px;color:var(--soft);align-self:center}
+.mgs.cohm{justify-content:flex-start;gap:14px;padding:12px 0 24px}.cotop{display:grid;justify-items:center;gap:2px}.cotop b{font:700 52px/1 Archivo,Inter,sans-serif;font-variant-numeric:tabular-nums}.cotop small{color:var(--soft);font-size:13px}
+.cohm>p{margin:0}.cofx{grid-template-columns:minmax(0,1fr) auto;padding:12px 14px;border-radius:14px;background:var(--s2)}
 /* word game */
 .mgs.wg{justify-content:space-between;gap:10px;padding:6px 0}
 .wb{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(300px,72vw,46dvh);align-self:center;margin-top:4px}
@@ -313,8 +321,12 @@ html.mgon,html.mgon body{overflow:hidden}
 </div>
 <div class="card" id="mc">
 <div class="ch" style="align-items:center"><h2>Mind challenge</h2><button class="ib" type="button" id="mchow" aria-label="About the Mind challenge" aria-controls="mchelp" aria-expanded="false">i</button></div>
-<div class="help" id="mchelp" hidden style="margin-top:10px">Three short daily games. The <b>brain game</b> works your working memory, attention and quick thinking: five types rotate day to day (digit span, a maths sprint, colour clash, number patterns and word recall), getting harder as you improve. <b>Gambit</b> is a chess puzzle: find the forced mate, mate in 1 early in the week up to mate in 3 on weekends. <b>Cipher</b> is the daily five-letter word, the same for everyone.<br><br>You will get better at these games. Research is mixed on how far brain training carries over into everyday life, so treat it as a daily rep for focus, not a cure-all.<br><br><b>Rewards:</b> one scored go a day at each. Finishing any one ticks your Mind challenge practice, which counts toward your Dojo XP (once a day, however many you play). All three in a day, a brain game personal best (at most one a week) or every 7-day brain game streak each unlock a small Intel bonus for Siege. Practise as much as you like, including full games against the chess bot: practice is never scored.</div>
+<div class="help" id="mchelp" hidden style="margin-top:10px">Three short daily games. The <b>brain game</b> works your working memory, attention and quick thinking: five types rotate day to day (digit span, a maths sprint, colour clash, number patterns and word recall), getting harder as you improve. <b>Gambit</b> is a chess puzzle: find the forced mate, mate in 1 early in the week up to mate in 3 on weekends. <b>Cipher</b> is the daily five-letter word, the same for everyone.<br><br>You will get better at these games. Research is mixed on how far brain training carries over into everyday life, so treat it as a daily rep for focus, not a cure-all.<br><br><b>Rewards:</b> one scored go a day at each. Finishing any one ticks your Mind challenge practice, which counts toward your Dojo XP (once a day, however many you play). All three in a day, a brain game personal best (at most one a week) or every 7-day brain game streak each unlock a small Intel bonus for Siege. The <b>chess coach</b> plays at your level, stops you before a big mistake and turns your slips into practice. Finishing a coached game or drill also ticks the practice. Practise as much as you like, including full games against the bot: practice is never scored.</div>
 <div id="mcbody"></div>
+</div>
+<div class="card" id="lgc">
+<div class="ch"><h2>Languages</h2></div>
+<div class="mxr" style="margin-top:10px"><span class="mci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 3.500V16H4zM8 9h8M8 12h5"/></svg></span><div><b id="lgn"></b><small id="lgs"></small></div><button class="btn" type="button" id="lgo">Open</button></div>
 </div>
 <div class="card refl">
 <div class="ch"><h2>Reflect</h2><span class="small muted">Saved as you type</span></div>
@@ -461,6 +473,9 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.classList||!t.clas
 // ---------- journal and gratitudes: written by you ----------
 // Typing, or "Paste from a journal photo" (your own handwriting, read by your phone). Pasting other text straight in is off.
 ['paste','drop'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&(t.id==='jr'||/^g[012]$/.test(t.id||''))){e.preventDefault();const m=$('rfmsg');if(m){m.textContent=t.id==='jr'?'Type it, or use "Paste from a journal photo" for your handwriting.':'Type your gratitudes in your own words.';m.className='small rdbad'};if(t.id==='jr')$('pastehelp').hidden=false}},true));
+// straight to the writing box, from the + menu or the Reflect circle
+window.openReflect=()=>{const x=['g0','g1','g2'].map($).find(e=>e&&!e.value)||$('g0');if(!x)return;x.closest('.card').scrollIntoView({block:'start'});x.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-refl]');if(b){e.stopImmediatePropagation();openReflect()}},true);
 function rfMsg(){const m=$('rfmsg');if(!m)return;const st=reflectState(td()),mine=S.p.filter(p=>rKind(p)),dn=mine.filter(p=>rOK(p,st)),K=mine.filter(p=>!dn.includes(p)).map(rKind),bad=st.dup||st.rep.length;
  if(!mine.length){if(!S.p.length)return;m.className='small muted';if(st.g)m.innerHTML='Saved. Reflect isn\'t on your list, so it doesn\'t count yet. <button class="lnk" type="button" data-rfadd="1">Add Reflect</button>';else m.textContent='Saved here, just for you.';return}
  const ok=dn.length?'✓ '+dn.map(p=>p.n).join(', ')+' done for today.':'';
@@ -491,7 +506,15 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[da
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-cal],[data-calm]');if(!t)return;
  if(t.dataset.calm){const [y,m]=CALM.split('-').map(Number),dt=new Date(y,m-1+(+t.dataset.calm),1);CALM=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`;CALD=null;calCard();return}
  CALD=CALD===t.dataset.cal?null:t.dataset.cal;calCard();if(CALD)$('cald').scrollIntoView({block:'nearest'})});
-function render(){setTimeout(ssmShow,0);setTimeout(jrecShow,0);
+// Languages lives in its own page, loaded only when it's opened
+const LGN={fr:'French',ja:'Japanese',zh:'Mandarin',sv:'Swedish',es:'Spanish',de:'German',it:'Italian'};
+function lgShow(){let g=null,s=null;try{g=JSON.parse(localStorage.getItem('lg.v1'));s=g&&LGN[g.cur]?JSON.parse(localStorage.getItem('lg.'+g.cur)):null}catch(e){}
+ if(!s){$('lgn').textContent='Learn a language';$('lgs').textContent='By having conversations. Seven to pick from';return}
+ const n=new Date(),t=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5),due=Object.values(s.c||{}).filter(c=>c[2]<=t).length,k=Object.values(s.u||{}).filter(u=>u.s&8).length;
+ $('lgn').textContent=LGN[g.cur];$('lgs').textContent=[k?k+(k===1?' conversation':' conversations')+' done':'Your first conversation is waiting',due?due+' to bring back':''].filter(Boolean).join(' · ')}
+$('lgo').addEventListener('click',()=>{if(window.parent!==window)parent.postMessage({mc:'go',v:'lang'},location.origin);else location.href='lang.html'});
+addEventListener('storage',e=>{if(!e.key||e.key.startsWith('lg.'))lgShow()});
+function render(){setTimeout(lgShow,0);setTimeout(ssmShow,0);setTimeout(jrecShow,0);
  const d=td(),D=due(d);
  $('date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
  const faith=S.p.some(p=>/pray|prayer|scripture|bible|quran|qur'an|rosary|church|mass|mosque|temple|god|psalm|devotion|worship|salah|salat/i.test(p.n+' '+(p.s||'')));
@@ -500,7 +523,7 @@ function render(){setTimeout(ssmShow,0);setTimeout(jrecShow,0);
  $('newp').placeholder='Add a practice';
  $('samp').innerHTML=!S.p.length?'<div class="choose"><span class="eyebrow">Pick how you want to start</span><div class="ch2"><button class="opt" data-start="mind"><b>Mind only</b><span>Stillness, reading, reflection and learning</span></button><button class="opt" data-start="faith"><b>Faith and mind</b><span>The same, plus prayer and scripture</span></button></div><button class="mcopt" type="button" data-mcopt aria-pressed="'+MCOPT+'"><span class="tg" aria-hidden="true"></span><span><b>Add the daily Mind challenge</b><small>Optional, for Mind only: a 2-minute brain game that ticks itself</small></span></button></div>':(faith?'':'<p class="faith">Faith matters to you? <button class="lnk" data-addfaith="1">Add prayer and scripture</button></p>');
  const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>';
- $('list').innerHTML=S.p.length?S.p.map(p=>{const dueToday=D.includes(p),o=isOn(p.id,d),k=streak(p.id),mind=p.id===mindId(),auto=!!rKind(p)||mind;return `<div class="pr${dueToday?'':' off'}"><button class="ck" data-t="${esc(p.id)}" aria-pressed="${o}" ${!dueToday||auto?'disabled':''} aria-label="${esc(p.n)}">${CK}</button><div><b>${esc(p.n)}</b>${dueToday&&o?(proven(p.id,d)?' <span class="pvok">+XP</span>':' <span class="pvno">streak only</span>'):''}${(dueToday&&p.s)||!dueToday||auto?`<small>${dueToday?esc(p.s||''):'Not today'}${auto?(dueToday&&p.s?' · ':'')+(mind?(o?'Ticked by today\'s games':'Ticks itself when you finish any daily game <button class="lnk" type="button" data-mc="play">Play</button>'):'Ticks itself when you write'):''}</small>`:''}${dueToday&&o&&!auto&&isReadP(p)&&!proven(p.id,d)?'<small class="pvhint">Log it in your reading plan below to earn the XP</small>':''}${dueToday&&o&&!auto&&!isReadP(p)?`<input class="pnote" data-n="${esc(p.id)}" maxlength="300" placeholder="One line for XP" value="${esc(((S.nt||{})[d]||{})[p.id]||'')}" aria-label="Note for ${esc(p.n)}"><small class="pvhint">${/pray/i.test(p.n)?'What did you pray for?':/learn/i.test(p.n)?'What did you learn?':/social|scroll|phone/i.test(p.n)?'What did you do instead?':/still|silen|medit/i.test(p.n)?'What did you notice?':'How did it go?'} ${proven(p.id,d)?'XP earned.':'A few words earns the XP.'}</small>`:''}</div><div class="hr"><span class="st${k?' hot':''}">${k}<small>day streak</small></span><button class="del" data-d="${esc(p.id)}" aria-label="Delete ${esc(p.n)}">${BIN}</button></div></div>`}).join(''):'<p class="empty">No practices yet. Pick a starter set above, add your own below, or import from Claude.</p>';
+ $('list').innerHTML=S.p.length?S.p.map(p=>{const dueToday=D.includes(p),o=isOn(p.id,d),k=streak(p.id),mind=p.id===mindId(),auto=!!rKind(p)||mind;return `<div class="pr${dueToday?'':' off'}"><button class="ck" data-t="${esc(p.id)}" aria-pressed="${o}" ${!dueToday||auto&&!(rKind(p)&&!o)?'disabled':''} aria-label="${esc(p.n)}"${dueToday&&rKind(p)&&!o?' data-refl':''}>${CK}</button><div><b>${esc(p.n)}</b>${dueToday&&o?(proven(p.id,d)?' <span class="pvok">+XP</span>':' <span class="pvno">streak only</span>'):''}${(dueToday&&p.s)||!dueToday||auto?`<small>${dueToday?esc(p.s||''):'Not today'}${auto?(dueToday&&p.s?' · ':'')+(mind?(o?'Ticked by today\'s games':'Ticks itself when you finish any daily game <button class="lnk" type="button" data-mc="play">Play</button>'):'Ticks itself when you write'):''}</small>`:''}${dueToday&&o&&!auto&&isReadP(p)&&!proven(p.id,d)?'<small class="pvhint">Log it in your reading plan below to earn the XP</small>':''}${dueToday&&o&&!auto&&!isReadP(p)?`<input class="pnote" data-n="${esc(p.id)}" maxlength="300" placeholder="One line for XP" value="${esc(((S.nt||{})[d]||{})[p.id]||'')}" aria-label="Note for ${esc(p.n)}"><small class="pvhint">${/pray/i.test(p.n)?'What did you pray for?':/learn/i.test(p.n)?'What did you learn?':/social|scroll|phone/i.test(p.n)?'What did you do instead?':/still|silen|medit/i.test(p.n)?'What did you notice?':'How did it go?'} ${proven(p.id,d)?'XP earned.':'A few words earns the XP.'}</small>`:''}</div><div class="hr"><span class="st${k?' hot':''}">${k}<small>day streak</small></span><button class="del" data-d="${esc(p.id)}" aria-label="Delete ${esc(p.n)}">${BIN}</button></div></div>`}).join(''):'<p class="empty">No practices yet. Pick a starter set above, add your own below, or import from Claude.</p>';
  const dn=(S.done[d]||[]).filter(id=>D.some(p=>p.id===id)).length,pct=D.length?dn/D.length:0;
  $('pct').textContent=Math.round(pct*100)+'%';$('cnt').textContent=`${dn} of ${D.length} today`;$('arc').setAttribute('stroke-dashoffset',301.6*(1-pct));
  const g=S.g[d]||[];const wr=/^(g[012]|jr)$/.test((document.activeElement||{}).id||''),roll=WDAY!==d,stay=roll&&WDAY&&wr;if(!stay)WDAY=d;if(!stay)['g0','g1','g2'].forEach((id,i)=>{if(roll||document.activeElement!==$(id))$(id).value=g[i]||''});if(!stay&&(roll||document.activeElement!==$('jr')))$('jr').value=S.j[d]||'';
@@ -592,7 +615,7 @@ const mindId=()=>(S.p.find(p=>p&&(p.auto==='mind'||/^mind challenge/i.test(p.n||
 const mindPractice=()=>({id:'pm'+Date.now().toString(36),n:'Mind challenge',s:'Brain game, chess puzzle or word; ticks itself',auto:'mind'});
 const mStreak=()=>{const m=M();let n=0,i=m.d[td()]?0:1;while(n<400&&m.d[td(i)]){n++;i++}return n};
 const mBest=t=>Object.values(M().d).filter(x=>x&&x.type===t).reduce((b,x)=>Math.max(b,+x.score||0),0);
-function syncMind(){const id=mindId(),d=td(),m=M();if(!id||!(m.d[d]||m.c[d]||m.w[d]))return;const a=S.done[d]=S.done[d]||[];if(!a.includes(id))a.push(id)}
+function syncMind(){const id=mindId(),d=td(),m=M();if(!id||!(m.d[d]||m.c[d]||m.w[d]||(m.ch&&m.ch.d===d)))return;const a=S.done[d]=S.done[d]||[];if(!a.includes(id))a.push(id)}
 function addMind(){fresh();clearSample();if(!mindId())S.p.push(mindPractice());syncMind();save();render()}
 // save today's scored result once; returns what the result screen shows
 function record(type,score,ratio,lvl){fresh();const m=M(),d=td();if(m.d[d])return{...m.d[d],dup:1,nl:m.lv[m.d[d].type]||lvl,st:mStreak()};
@@ -822,13 +845,23 @@ const CH=(()=>{
    let x=VAL[p];const home=w>0?r===7:r===0;if(p===2||p===3)x+=6*(CEN[r]+CEN[f])-(home?12:0);else if(p===1)x+=(w>0?6-r:r-1)*(f>1&&f<6?8:3);else if(p===5)x+=2*(CEN[r]+CEN[f]);else if(p===6)x+=home?12:-8;e+=w*x}return e*s.t}
  const ord=(s,L)=>L.map(m=>[m,(s.b[m.t]?10*VAL[Math.abs(s.b[m.t])]-VAL[Math.abs(s.b[m.f])]:0)+(m.p?800:0)]).sort((a,c)=>c[1]-a[1]).map(x=>x[0]);
  function qs(s,a,be,d){const st=evalS(s);if(st>=be||d<=0)return st;if(st>a)a=st;
-  for(const m of ord(s,legal(s).filter(m=>s.b[m.t]||m.p))){make(s,m);const v=-qs(s,-be,-a,d-1);undo(s);if(v>=be)return v;if(v>a)a=v}return a}
+  for(const m of ord(s,gen(s).filter(m=>s.b[m.t]||m.p))){make(s,m);if(att(s,s.k[s.t>0?1:0],s.t)){undo(s);continue}const v=-qs(s,-be,-a,d-1);undo(s);if(v>=be)return v;if(v>a)a=v}return a}
  function ab(s,d,a,be,ply){const L=legal(s);if(!L.length)return chk(s)?-30000+ply:0;if(s.hm>=100)return 0;if(d<=0)return qs(s,a,be,4);
   for(const m of ord(s,L)){make(s,m);const v=-ab(s,d-1,-be,-a,ply+1);undo(s);if(v>=be)return v;if(v>a)a=v}return a}
  // pick a move: depth by level, with some noise at low levels so the bot is beatable
  function best(s,depth,noise){const L=ord(s,legal(s));let bm=null,bv=-1e9;
   for(const m of L){make(s,m);const v=-ab(s,depth-1,-1e9,-bv+noise,1)+(noise?Math.random()*noise:0);undo(s);if(v>bv){bv=v;bm=m}}return bm}
- return{load,fen,gen,legal,make,undo,chk,att,uci,san,mate,lost,best,evalS,sq,nm}})();
+ // every legal move with its value for the side to move, best first
+ function look(s,d){const o=[];for(const m of ord(s,legal(s))){make(s,m);const v=-ab(s,d-1,-1e9,1e9,1);undo(s);o.push({m,v})}return o.sort((a,b)=>b.v-a.v)}
+ // play like a person of roughly this rating: weaker players overlook things, they don't play at random
+ const mix=(r,T)=>{for(let i=1;i<T.length;i++)if(r<=T[i][0]){const[a,x]=T[i-1],[b,y]=T[i];return x+(y-x)*Math.max(0,(r-a)/(b-a))}return T[T.length-1][1]};
+ function play(s,r){if(r>=1500)return best(s,3,0);
+  const L=look(s,r<1100?1:2);if(!L.length)return null;const top=L[0].v,rnd=Math.random;
+  if(top>20000){if(rnd()<mix(r,[[300,.35],[700,.6],[1100,.95],[1500,1]]))return L[0].m;L.splice(0,L.filter(x=>x.v>20000).length);if(!L.length)return best(s,1,0)}
+  const cap=mix(r,[[300,950],[700,600],[1100,330],[1500,150]]),b=L[0].v;
+  if(rnd()<mix(r,[[300,.55],[600,.4],[850,.27],[1100,.15],[1500,.04]])){const C=L.filter(x=>b-x.v>=70&&b-x.v<=cap);if(C.length)return C[Math.floor(Math.pow(rnd(),1.3)*C.length)].m}
+  const T=mix(r,[[300,70],[1100,30],[1500,8]]),N=L.filter(x=>b-x.v<=T);return N[Math.floor(rnd()*N.length)].m}
+ return{load,fen,gen,legal,make,undo,chk,att,uci,san,mate,lost,best,look,play,evalS,sq,nm,VAL}})();
 
 // Puzzles: forced mates found by this engine in engine-vs-engine games, each checked to have exactly one winning move at every
 // turn (and no quicker mate). "fen|solution in UCI|rating". Daily: mate in 1 Mon-Tue, mate in 2 Wed-Fri, mate in 3 Sat-Sun.
@@ -839,7 +872,7 @@ function dailyPz(d){const n=dayNo(d),wd=(n+3)%7,wk=Math.floor((n+3)/7),cat=wd<2?
 const PN=['','pawn','knight','bishop','rook','queen','king'],GL=['','♟','♞','♝','♜','♛','♚'];
 function cDraw(g){const s=g.s,b=s.b,ck=CH.chk(s)?s.k[s.t>0?0:1]:-1,tg=new Set();if(g.sel!=null)for(const m of g.L)if(m.f===g.sel)tg.add(m.t);let h='';
  for(let i=0;i<64;i++){const r=g.flip?7-(i>>3):i>>3,f=g.flip?7-(i&7):i&7,q=r*16+f,v=b[q];
-  h+=`<button type="button" class="sq ${(r+f)&1?'d':'l'}${q===g.sel?' sel':''}${g.lm&&(q===g.lm[0]||q===g.lm[1])?' lm':''}${q===ck?' ck':''}${q===g.bad?' bad':''}${tg.has(q)?(v?' cap':' dot'):''}" data-k="q:${q}" aria-label="${CH.nm(q)}${v?' '+(v>0?'white ':'black ')+PN[Math.abs(v)]:''}">${v?`<span class="pc ${v>0?'w':'b'}">${GL[Math.abs(v)]}\uFE0E</span>`:''}${(i&7)===0?`<i class="rk">${8-r}</i>`:''}${i>>3===7?`<i class="fk">${'abcdefgh'[f]}</i>`:''}</button>`}
+  h+=`<button type="button" class="sq ${(r+f)&1?'d':'l'}${q===g.sel?' sel':''}${g.lm&&(q===g.lm[0]||q===g.lm[1])?' lm':''}${q===ck?' ck':''}${q===g.bad?' bad':''}${g.hi&&g.hi.includes(q)?' hi':''}${tg.has(q)?(v?' cap':' dot'):''}" data-k="q:${q}" aria-label="${CH.nm(q)}${v?' '+(v>0?'white ':'black ')+PN[Math.abs(v)]:''}">${v?`<span class="pc ${v>0?'w':'b'}">${GL[Math.abs(v)]}\uFE0E</span>`:''}${(i&7)===0?`<i class="rk">${8-r}</i>`:''}${i>>3===7?`<i class="fk">${'abcdefgh'[f]}</i>`:''}</button>`}
  $('cbd').innerHTML=h}
 function cAnim(g,f,t){const el=$('cbd').querySelector(`[data-k="q:${t}"] .pc`);if(!el||!el.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const z=el.parentNode.offsetWidth,c=q=>{const r=q>>4,x=q&7;return g.flip?[7-x,7-r]:[x,r]},a=c(f),b=c(t);
@@ -893,18 +926,19 @@ function cEnd(g,won){if(g.over)return;g.done=true;const secs=Math.round(g.el+(Da
  `</div><div class="mra"><button class="btn mgbtn" type="button" data-xr="done">Done</button><button class="btn g mgbtn" type="button" data-xr="chess">${g.scored?'Practise a puzzle, unscored':'Next puzzle'}</button><button class="btn g mgbtn" type="button" data-xr="bot">Play the bot</button></div></div>`;
  $('mg').scrollTop=0;vib(won?20:[30,40,30])}
 // ---- play the bot: practice only, never scored ----
-let BOTL=1,BOTC='w';
+const BOTS=[['Easy',330],['Casual',520],['Club',800],['Strong',1050],['Sharp',1500]];
+let BOTL=2,BOTC='w';try{BOTL=Math.max(1,Math.min(5,+localStorage.getItem('mind.botl')||2))}catch(e){}
 function botIntro(g){stg().className='mgs';stg().innerHTML=`<div class="mgintro"><span class="mci">${CXI.chess}</span><span class="eyebrow">Practice · not scored</span><p>A full game against the built-in engine. It runs on your phone, so it works offline.</p>
- <div class="copt"><span class="small muted">Level</span><div class="chips" id="blv">${['Casual','Club','Sharp'].map((x,i)=>`<button class="chip" type="button" data-k="lv:${i+1}" aria-pressed="${BOTL===i+1}">${x}</button>`).join('')}</div>
+ <div class="copt"><span class="small muted">Level</span><div class="chips" id="blv">${BOTS.map(([x],i)=>`<button class="chip" type="button" data-k="lv:${i+1}" aria-pressed="${BOTL===i+1}">${x}</button>`).join('')}</div>
  <span class="small muted">You play</span><div class="chips" id="bcl">${[['w','White'],['b','Black'],['r','Random']].map(([k,x])=>`<button class="chip" type="button" data-k="cl:${k}" aria-pressed="${BOTC===k}">${x}</button>`).join('')}</div></div>
  <button class="btn mgbtn" type="button" data-mg="start">Start game</button></div>`;
- g.key=k=>{if(k.startsWith('lv:'))BOTL=+k.slice(3);else if(k.startsWith('cl:'))BOTC=k.slice(3);else return;stg().querySelectorAll('#blv .chip').forEach((b,i)=>b.setAttribute('aria-pressed',BOTL===i+1));stg().querySelectorAll('#bcl .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==='cl:'+BOTC))}}
+ g.key=k=>{if(k.startsWith('lv:')){BOTL=+k.slice(3);try{localStorage.setItem('mind.botl',BOTL)}catch(e){}}else if(k.startsWith('cl:'))BOTC=k.slice(3);else return;stg().querySelectorAll('#blv .chip').forEach((b,i)=>b.setAttribute('aria-pressed',BOTL===i+1));stg().querySelectorAll('#bcl .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==='cl:'+BOTC))}}
 GM.bot=g=>{g.s=CH.load('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -');g.me=BOTC==='r'?(Math.random()<.5?1:-1):BOTC==='b'?-1:1;g.flip=g.me<0;g.L=CH.legal(g.s);g.sel=null;g.lm=null;g.rep=[];g.lvl=BOTL;
- stg().className='mgs cg';stg().innerHTML=cBoard(`<span>You: <b>${g.me>0?'White':'Black'}</b></span><span>${['','Casual','Club','Sharp'][g.lvl]} bot</span>`,'<div class="cbar"><button class="btn g" type="button" data-k="undo">Take back</button><button class="btn g" type="button" data-k="resign">Resign</button></div>');
+ stg().className='mgs cg';stg().innerHTML=cBoard(`<span>You: <b>${g.me>0?'White':'Black'}</b></span><span>${BOTS[g.lvl-1][0]} bot</span>`,'<div class="cbar"><button class="btn g" type="button" data-k="undo">Take back</button><button class="btn g" type="button" data-k="resign">Resign</button></div>');
  cDraw(g);g.key=(k)=>{if(k==='resign')return bEnd(g,'You resigned.',-1);if(k==='undo'){if(g.lock||g.s.h.length<2)return;CH.undo(g.s);if(g.s.t!==g.me)CH.undo(g.s);g.rep.splice(-2);g.L=CH.legal(g.s);g.lm=null;g.sel=null;cDraw(g);return cMsg('Taken back.')}
   cTap(g,k,m=>{cMove(g,m);if(!bCheck(g))bThink(g)})};
  if(g.s.t!==g.me)bThink(g);else cMsg('Your move.')};
-function bThink(g){g.lock=true;cMsg('Thinking…');g.after(280,()=>{const L=[[1,140],[2,45],[3,0]][g.lvl-1],m=CH.best(g.s,L[0],L[1]);g.lock=false;if(!m)return;cMove(g,m);if(!bCheck(g))cMsg(CH.chk(g.s)?'Check. Your move.':'Your move.')})}
+function bThink(g){g.lock=true;cMsg('Thinking…');g.after(280,()=>{const m=CH.play(g.s,BOTS[g.lvl-1][1]);g.lock=false;if(!m)return;cMove(g,m);if(!bCheck(g))cMsg(CH.chk(g.s)?'Check. Your move.':'Your move.')})}
 // game over? checkmate, stalemate, 50 moves, threefold repetition or bare kings
 function bCheck(g){const s=g.s,k=CH.fen(s);g.rep.push(k);
  if(!g.L.length)return bEnd(g,CH.chk(s)?(s.t===g.me?'Checkmate. The bot wins.':'Checkmate. You win.'):'Stalemate. A draw.',CH.chk(s)?(s.t===g.me?-1:1):0);
@@ -914,6 +948,148 @@ function bCheck(g){const s=g.s,k=CH.fen(s);g.rep.push(k);
  return false}
 function bEnd(g,txt,r){g.lock=true;g.key=k=>{if(k==='new'){openX('bot',false)}};cMsg(`<b>${txt}</b>`);vib(r>0?[20,40,20,40,60]:20);
  const bar=stg().querySelector('.cbar');if(bar)bar.innerHTML='<button class="btn" type="button" data-k="new">New game</button><button class="btn g" type="button" data-xr="done">Done</button>';return true}
+// ---------- Coach: games against a bot at your level that stops you at the moments worth learning from ----------
+// mind.ch = {r: level (the bot's own scale, not an official rating), n: games, w:{theme: slips}, sk:{skill:[next position, right first try, seen]},
+//            fix:[{f: position, u: best move, th: theme, b: box, due}], d: last day a game or drill was finished, log:[last 20 results]}
+// Finishing a game or a drill ticks the Mind challenge like the daily games do. It never adds XP of its own.
+const CO={mate:{n:'Finish the game',s:'Spot checkmate when it\'s there',i:'Before every move, look at your checks first. If their king has nowhere safe to go and nothing can block or take, the game is over.',h:'There\'s checkmate on the board. Look at every check.'},
+ free:{n:'Free pieces',s:'Take what nobody guards',i:'Most games under club level are decided by pieces left unguarded. After each of their moves ask: what did that stop protecting?',h:'Something of theirs isn\'t guarded. Which piece?'},
+ safe:{n:'Keep your pieces',s:'Notice what they\'re about to take',i:'Before you move, ask what their last move attacks. Then move the piece, guard it, or block the line.',h:'One of your pieces is about to be taken. Find it first.'},
+ count:{n:'Count the trade',s:'Know if a capture is worth it',i:'Pawn 1, knight 3, bishop 3, rook 5, queen 9. Before you take, count what you get, then what they take back.',h:'More than one capture is possible. Count what they take back.'},
+ fork:{n:'Forks',s:'One move, two targets',i:'A fork hits two things at once, so they can only save one. Look for squares where a knight or queen touches two loose pieces, or a piece and the king.',h:'One move can attack two things at once.'},
+ pin:{n:'Lines and pins',s:'Use the piece behind the piece',i:'Bishops, rooks and queens see through a line. If two of their pieces stand on one, the front one may be stuck, or has to step aside.',h:'Two of their pieces stand on one line.'}};
+const COK=Object.keys(CO),COP={"free":["r3kbnr/p3p2p/8/1p2q1p1/6b1/3P1N2/1PPP1KBP/1NB4R w kq -|f3e5","rn2kb1r/1bQp2p1/1pp1p3/7p/1pPq2P1/8/P3PP1R/RNB1KBN1 w Qkq h6|c7b7","4r1nr/4b1kp/n7/p2p1pPQ/1p1P4/p2K3P/P3P1R1/3R1B2 w - -|h5e8","1nbqkb2/rpp1np2/8/P5p1/P1N5/1QP4p/3PPP1r/1NB1K2R w K -|h1h2","2b1kb2/r2p1p2/1q2pPp1/p4n2/1pP3pr/3Q4/P2P1P2/1RB1KBNR b K -|h4h1","rnbqk3/2pp1p1p/1p5n/p3P2P/2P2p2/P2P4/P3P1r1/R2QKBNR w KQq -|f1g2","rnbqkbn1/pppppp2/6p1/8/7r/2P1P1PN/PP1P1P2/RNBQKB1R w KQq -|g3h4","1rbq1k2/p1pppprp/p5pQ/8/3b3P/NP1PPR2/P2B1PP1/4K1N1 w - -|e3d4","rnbk1bnr/ppqppp2/8/2N3p1/8/5P1p/PPPPP2P/R1BQKB1R b KQ -|c7c5","3qkb1r/rbp1pp2/3p3p/8/P4n2/2PP1PP1/RPQ1P2P/4K1NR w Kk -|g3f4","r2k1bnr/p3pp2/1p4pp/8/P2p3P/5NB1/1P2PK2/Rq3B1R w - -|a1b1","rn2kb1r/2pq1p1p/p2p4/1p1n3Q/3P1P1P/1P5R/P5P1/RN2KBN1 w Qk -|h5d5","1nb2B1r/3k4/5ppn/4p2p/8/5P2/P3P1PP/2K2BNR b - -|h8f8","1rq1kb1r/4n2p/5p2/1p1pN3/1p6/1P6/2P1P1PP/2QK1BNR b k -|f6e5","1n1q1knr/1bpp4/3p2pp/3P1p2/5P2/7P/4P1P1/1Q2KBNR w K -|b1b7","1n2k2r/1p2p2p/r2p3b/q2N1bp1/P2P2P1/1P3P2/2Q4P/R1B2K1R w k -|c2f5","5b1r/p5Rp/7n/R4p1P/P3pk2/3p1P2/3N4/4K3 b - -|f8g7","r2qkbnr/ppp1pp2/2np3p/8/7B/3P3P/bPP1PPP1/RN1QKBNR w KQkq -|a1a2","r2k3r/p3b2p/1pn5/2p2Q2/P1Pp2PP/Bq1P4/7R/2R1KB2 b - -|b3a3","1r1qkb1r/pp3ppp/n1ppbn2/8/3pN2P/5PP1/RPP1P3/2BQKBNR b Kk -|e6a2"],"fork":["2qbk1r1/3p1p2/4p1p1/8/4N2p/PP1P1Pn1/7R/1R2KBN1 w - -|e4d6","r4br1/p3p1pp/pk6/4q3/4N1P1/2Pp2P1/P2N1P2/R3K2R w KQ -|d2c4","1r3k2/5pp1/p2p4/2p2n2/P3R3/B3P3/8/RN3K2 b - -|f5g3","4k2r/n1P3p1/7p/8/p2N2nP/3P4/P5K1/3R2N1 b k -|g4e3","7r/n5p1/1k5p/8/p6P/3n1N1K/P7/3R2N1 b - -|d3f2","8/2p2p1p/p7/1k6/4n2P/1P3K2/2r1N3/1R5R w - -|e2d4","1n1q3r/r2bk2p/4pn2/6Q1/1PPP4/5P2/P5P1/R1BK3R w - -|g5c5","q1r1k3/1bp1p1b1/5pp1/4nP2/2P1p2P/N7/5Q2/1NB1K2R b K -|e5d3","rnb1k1n1/p1qp1ppr/8/1p4bp/1P6/7P/P2PK1P1/RNBQ1B1R b q -|c7e5","r3qk1r/2n4p/8/5b2/pp6/4QPPP/7R/RN1K1B2 w - -|e3c5","rnbqkbr1/2ppp2R/p4p2/6P1/1p2P1n1/1P1Q1N2/P1PP1PP1/RNB1KB2 w Qq -|d3d5","rnb1k1r1/4pp2/p2p1n2/1PqN2b1/7P/1P2P3/P4PPR/R1Q1KBN1 w Qq -|d5c7","r6r/5k1q/p1n2n2/1bQ4p/1R4P1/5P1N/3R4/2B1K3 w - -|h3g5","8/1pp2p2/3k4/8/Pn1pP1bq/N2P4/1RPK2P1/5B2 b - -|h4f2","3r3r/3k2b1/p2p4/P6p/6P1/2P4p/Q7/RNB2K2 w - -|a2f7","2bqkbnr/1ppp1pp1/r1n1p2p/8/1P6/2P1P3/P2P1PPP/RNBQK1NR w KQk -|b4b5","4k3/8/2nbP2p/2p5/4KP2/N7/8/8 w - -|e4d5","r1b1kb1r/pp5p/2p5/5p1R/Pn6/1PN1P3/3P1P2/R1BQKB1q b Qkq -|b4d3"],"count":["rnb1kbn1/1p2p3/p1ppP3/2q2Pp1/1B4Pp/5P2/3QN1BP/4K2R w - -|b4c5","r1q1k2r/p1p3bp/n2pBp2/6P1/6PP/2PP2Q1/PP6/RNB1K3 w Qkq -|e6c8","r1b1k1nr/ppnp1ppp/7q/8/8/1P3P2/P3P2P/RNBQKBNR w KQkq -|c1h6","1r6/2p3pQ/1r1kq3/8/1p4P1/5n1P/3P4/1NBKR3 w - -|e1e6","rn2k1nr/3q1p2/p1p5/1PP1p2p/1Q5P/1P4pB/2N1P3/2R1K1NR w Kkq -|h3d7","1n2k2r/2pp2pp/3b1q1n/7R/1p1Q1p2/r7/PP2PPP1/R1B1KBN1 w k -|d4f6","rnbq1k1r/2pp3p/p3pbp1/1p6/2P1P3/2Q4P/PP1NPPP1/R3KB1R b KQ -|f6c3","rn3b2/p1ppp1k1/7r/6Pq/6p1/2N1P3/3PB3/2BQK1N1 w - -|g5h6","r5k1/p6p/np6/2p3r1/N1P1P3/P7/P2QP1qP/2B1KR2 w - -|d2g5","2b1k3/b2p1p1r/2R2p1p/1Qp5/1p6/2N1P3/2PP3P/3K4 b - -|d7c6","1q2k1r1/3ppp1p/1Q4pb/2P5/7P/5PP1/P3PK2/1r3BNR b - -|b1b6","r7/3p4/p3pk2/3b2Np/1P2P2P/3P1P1B/3K4/8 w - -|e4d5","4kb1r/1p2pppp/2rpb3/p4P2/6P1/3P3P/4R2R/4KBN1 w k -|f5e6","5k2/p3n2P/3p1p2/2P2b2/p4r1q/2PP4/2N1PR2/3QK1N1 b - -|h4f2","1r3b2/p2kp3/7r/2Pp2P1/3Pn3/P3Q1p1/6P1/1qB1K2R w K -|g5h6","rn1q3r/1b6/ppp2k1p/3p4/1RPPn3/P2K1P1P/P3B2R/5Q2 w - -|f3e4","rnb3r1/p2Bkppp/1R2P2n/8/P7/2q1PNP1/2PQ1P1P/4K2R b K -|c3d2","r3kbnr/p1p1pp1p/p4n2/3q4/4p1P1/2N5/PPPPN1KP/R1BQ1R2 w kq -|c3d5","r2q1bnr/p1p1k2p/3p4/1p3p2/2P2P2/3n4/PP2N2P/RNQK1B1R b - -|d3c1","rnb1k1nr/ppp1ppbp/6p1/7q/P1p2P2/1N6/1P2P1PP/R1BQKB1R b KQkq a3|c4b3"],"safe":["3k1r2/3n1pp1/1pp4p/8/4Rn2/P4P2/5K1P/6R1 b - -|f4h3","4r1kB/p3b3/4p3/3p1P1P/P2P2P1/2P5/8/3K3R w - -|h8e5","r3k1nr/p2p3p/4ppp1/8/1P1Q4/P5P1/3PPP1P/RNB1KBNq w Qkq -|g1f3","8/4k3/p7/2N5/5P2/5K2/Pb1r4/2R5 w - -|c1e1","rnb1k1nr/p2p3p/3Pq3/1p6/1Pp1p1QP/P1P4R/3P2P1/RNB1KBN1 w Qkq -|g4h5","rnbq2nr/1pppkpbN/p3p3/7P/P7/2P5/1P1PPPP1/RNBQKB1R w KQ -|h7g5","1rb1kb1r/6p1/4q3/2P4p/1n3n2/pP3NP1/P4Q1P/R1B2K1R b k -|f4d3","1q2kb2/r3p3/3p1p2/pP4p1/2R5/N7/RPn1Kn2/5BN1 b - -|c2b4","r1q1kb2/p1p1pp2/3p4/5Pp1/p3Q2r/N6N/1PPP1KP1/R1B5 w q -|e4c6","2k2b2/5r2/pp3p2/8/P3NB2/1P4Pb/5N1P/3K4 b - -|h3e6","rnbqk1nr/pp5p/2ppp3/5pN1/4PPP1/2N4P/P1PP4/R1bQKBR1 b Qkq -|c1b2","5R2/4N3/4q2k/6pp/8/3BP3/1P3N1P/4K3 w - -|e7f5","rn1qkbnr/p1ppp3/bp3p2/6B1/6p1/2QP1N2/PPP1PP1P/RN2KB1R w KQkq -|f3d2","r4rk1/2qpbp1p/pp2pn2/1P6/8/P1P2P2/1Q2P1PP/RbBK1B1R b - -|b1f5","1r2kbnr/1ppqpp1p/3p4/p5P1/N6N/4P2R/PPPP1PP1/R1B1KB2 w Qk -|a4c3","rnb3kr/3p1p1p/pp4q1/Q7/2p3P1/2P5/P1P1K2P/R1B2BNR w - -|a5f5","rn6/1p1q3Q/2kp4/6B1/P2P2P1/1P3P1P/8/R4K1R w - -|h7c2","4k3/5pBb/pp6/8/P7/P5P1/8/1N2K3 w - -|b1c3","3qkb1r/rbp1pp2/3p3p/8/P1P2n2/3P1PP1/RPQ1P2P/4K1NR b Kk -|f4e6","rn1q1kn1/p2bp3/1p3b2/P2R1PQ1/4P3/1PP5/5PB1/RN2K1N1 w Q -|g5f4"],"pin":["1nr1k1r1/3p4/bP6/7P/3P4/N7/5N2/Q2K4 b - -|g8g1","3rk1nr/Q3p2p/2q3p1/3p4/P2P4/N3P3/P5P1/2B1KBN1 w - -|f1b5","4k3/p6P/2n2p2/2PN1b2/p5rq/2PP4/2N1PR2/1Q2K3 b - -|g4g1","r2k4/6p1/4p3/p1p4p/8/5R2/2P4P/4K2R w - -|f3f8","rnbqk3/4p1R1/p2p4/2p5/1p2P1p1/1P1B1N2/PBPP2P1/RN2K3 w q -|g7g8","2b3q1/2p1r1k1/4p3/p7/P1N2P2/N1P4Q/2K2P2/R7 w - a6|a1g1","2b3q1/p1p1r1k1/4p3/8/P1p2P2/N1P4Q/1NK2P2/R7 w - -|a1g1","8/1p3p2/3k1q2/2p5/PR1pP1b1/N2P4/2PK2P1/5B2 w - -|b4b6","1n3q2/1r1bk3/4pn1r/Q7/1PPP4/5PP1/P3K3/R6R w - -|a5c5","r2k3r/7p/1pn2b2/p1p5/q1Pp2PP/3P4/4Q1RR/4KB2 b - -|h8e8","6r1/1k6/1p1K4/6pp/P7/P1PB1P2/8/qN6 b - -|g8d8","rnbqkb1r/1pp1p1p1/7n/p4p1p/1P6/N4KP1/P1PP1P1P/R1BQ1B1R b kq b3|d8d5","2qb1k1r/3p1p2/4p1p1/8/7p/PP1P1PN1/1R4R1/4KBN1 b - -|c8c1","5bn1/p7/5p2/P1p3k1/K7/6P1/5N2/R6R w - -|h1h8","r4bnr/2n3kp/3pp3/p7/1pbP4/p3KQP1/P3PPRP/R4B2 w - a6|f3b7","1nrqk3/p1p2pR1/np6/4pP2/P3P3/1Rb5/2PPN2r/2BQK3 w - -|g7g8","2b1k2r/2pnppb1/2R5/6pp/6P1/4P3/3PNP1P/1NB2K1R b k -|c8b7","rn2k3/5p2/b2p1p2/3r4/8/1P2P3/P4PPR/R3KBN1 w q -|h2h8","r1bn1k2/ppppp3/3n4/5p2/2P2b2/NP1P3B/PQ2P2P/R3K3 w Q -|b2h8","r3q1n1/4p1b1/2Pp2pr/p3k3/PP4Q1/5P1P/3P3P/R1B1K1NR w KQ -|c1b2"]};
+const chS=()=>{const m=M(),c=m.ch=m.ch&&typeof m.ch==='object'?m.ch:{};c.w=c.w||{};c.sk=c.sk||{};c.fix=Array.isArray(c.fix)?c.fix:[];c.log=Array.isArray(c.log)?c.log:[];return c};
+const chDue=()=>chS().fix.filter(x=>x.due<=td());
+const chFocus=()=>{const w=chS().w,k=COK.filter(k=>w[k]>=1).sort((a,b)=>w[b]-w[a])[0];return k||null};
+const chSk=k=>k==='mate'?PZ.d[1].map(i=>PZ.all[i].split('|').slice(0,2).join('|')):COP[k];
+const PV=p=>CH.VAL[p],at=q=>CH.nm(q),pn=(s,q)=>PN[Math.abs(s.b[q])];
+const DIR={3:[-17,-15,15,17],4:[-16,-1,1,16],5:[-17,-16,-15,-1,1,15,16,17],2:[-33,-31,-18,-14,14,18,31,33],6:[-17,-16,-15,-1,1,15,16,17]};
+// enemy pieces that the piece on q attacks
+function cHits(s,q){const b=s.b,w=b[q]>0?1:-1,p=Math.abs(b[q]),o=[],on=x=>!(x&136);if(p===1)[-1,1].forEach(d=>{const x=q-16*w+d;if(on(x)&&b[x]*w<0)o.push(x)});
+ else DIR[p].forEach(d=>{let x=q+d;while(on(x)){if(b[x]){if(b[x]*w<0)o.push(x);break}if(p===2||p===6)break;x+=d}});return o}
+// two enemy pieces on one line from q, the back one worth attacking
+function cLine(s,q){const b=s.b,w=b[q]>0?1:-1,p=Math.abs(b[q]);if(p<3||p>5)return null;for(const d of DIR[p]){let x=q+d,a=-1;while(!(x&136)){if(b[x]){if(b[x]*w>0)break;if(a>=0){const A=Math.abs(b[a]),C=Math.abs(b[x]);if(A>1&&(C===6||A===6&&C>1||PV(C)>=PV(A)&&C>1))return[a,x];break}a=x}x+=d}}return null}
+// what a good move is about: a theme if there is one, and a sentence that's true of this position
+function cWhy(s,m){const b=s.b,p=Math.abs(b[m.f]),cap=Math.abs(b[m.t]),was=CH.att(s,m.f,-s.t),me=s.t;let o;
+ CH.make(s,m);const chk=CH.chk(s),LG=CH.legal(s),mate=chk&&!LG.length,back=LG.some(x=>x.t===m.t),big=cHits(s,m.t).filter(x=>{const y=Math.abs(b[x]);return y===6||PV(y)>PV(p)||y>1&&!CH.att(s,x,s.t)}),ln=cLine(s,m.t),
+  nm2=x=>`${pn(s,x)} on ${at(x)}`;
+ if(mate)o=['mate','Checkmate. The king has no safe square, and nothing can block or take.'];
+ else if(m.p)o=['',`Your pawn becomes a ${PN[m.p]}.`];
+ else if(cap&&!back)o=[cap>1?'free':'',`Nothing was guarding the ${PN[cap]} on ${at(m.t)}, so it's yours for free.`];
+ else if(cap&&PV(cap)>PV(p)+50)o=['count',`They can take back, but you get a ${PN[cap]} for a ${PN[p]}. That trade is good for you.`];
+ else if(!back&&big.length>1)o=['fork',`That hits the ${nm2(big[0])} and the ${nm2(big[1])} at once. They only get one move to deal with both.`];
+ else if(!back&&ln&&!cap){const A=Math.abs(b[ln[0]]),C=Math.abs(b[ln[1]]);o=['pin',A===6||PV(A)>PV(C)?`The ${nm2(ln[0])} is hit, with the ${nm2(ln[1])} right behind it on the same line.`:`The ${nm2(ln[0])} is stuck in front of the ${nm2(ln[1])}. If it moves, you take what's behind.`]}
+ else if(cap)o=['count',`You take the ${PN[cap]} on ${at(m.t)}, and the count works out for you.`];
+ else if(was&&!back&&p>1&&p<6)o=['safe',`Your ${PN[p]} was under attack on ${at(m.f)}. On ${at(m.t)} it's safe.`];
+ else if(m.fl&2)o=['','Castling tucks your king away and brings a rook into the game.'];
+ else if(chk)o=['','Check, so they have to answer you before doing anything else.'];
+ else o=['','Nothing flashy. It\'s just the most solid move here.'];
+ CH.undo(s);return{th:o[0],t:o[1],me}}
+// what a weak move allowed, or walked past. L = every move with its value before it was played
+function cBad(s,m,L){const best=L[0],mine=L.find(x=>CH.uci(x.m)===CH.uci(m)),w=cWhy(s,best.m),before=CH.evalS(s);let o;
+ if(best.v>20000&&mine.v<20000)return{kind:'miss',th:'mate',t:'You had checkmate here.',show:[best.m.f,best.m.t],t2:`${CH.san(s,best.m)} was checkmate.`};
+ const b=s.b,p=Math.abs(b[m.f]);
+ CH.make(s,m);const R=CH.look(s,2)[0],r=R&&R.m;
+ if(r&&R.v>20000)o={kind:'let',th:'mate',t:'Look at your king. What checks do they have?',show:[r.f,r.t],t2:`${CH.san(s,r)} ${(()=>{CH.make(s,r);const x=CH.chk(s)&&!CH.legal(s).length;CH.undo(s);return x?'is checkmate':'leads to checkmate'})()}.`};
+ else if(r&&mine.v<before-110){const c=Math.abs(b[r.t]);
+  if(c){const a=Math.abs(b[r.f]),moved=r.t===m.t;CH.make(s,r);const g=CH.legal(s).some(x=>x.t===r.t);CH.undo(s);o={kind:'let',th:c>1?'safe':'',t:moved?`Is your ${PN[c]} safe on ${at(r.t)}?`:'Before you let go: what can they take now?',show:[r.f,r.t],
+    t2:`Their ${PN[a]} can take your ${PN[c]} on ${at(r.t)}${g?(PV(c)>PV(a)+50?`, and a ${PN[a]} is all you'd get back`:', and the trade works out for them'):', and nothing takes back'}.`}}
+  else{const y=cWhy(s,r);o={kind:'let',th:y.th==='fork'||y.th==='pin'?y.th:'',t:'They have a strong reply. Can you see it?',show:[r.f,r.t],t2:y.th==='fork'||y.th==='pin'?`${CH.san(s,r)}: ${y.t.replace(/^That/,'it').replace(/^The/,'the').replace('They only get','You only get').replace('you take what','they take what')}`:`${CH.san(s,r)} is their best reply, and you come out behind.`}}}
+ CH.undo(s);
+ return o||{kind:'miss',th:w.th,t:w.th?CO[w.th].h:'There\'s something stronger here.',show:[best.m.f,best.m.t],t2:`${CH.san(s,best.m)}. ${w.t}`}}
+const cSay=(t,btn)=>{const e=$('csay');if(!e)return;e.innerHTML=`<p>${t}</p>${btn?`<div class="cbar">${btn}</div>`:''}`};
+const cB=(k,t,g)=>`<button class="btn${g?' g':''}" type="button" data-k="${k}">${t}</button>`;
+const coBoard=(top,bar)=>`<div class="cst">${top}</div><div class="cwr"><div class="cbd" id="cbd"></div><div class="cpro" id="cpro" hidden></div></div><p id="cmsg" hidden></p><div class="csay" id="csay" aria-live="polite"></div><div class="cbar" id="cobar">${bar||''}</div>`;
+const coGet=()=>{try{const x=JSON.parse(localStorage.getItem('mind.coach.v1'));return x&&Array.isArray(x.l)&&x.l.length?x:null}catch(e){return null}};
+const coPut=x=>{try{x?localStorage.setItem('mind.coach.v1',JSON.stringify(x)):localStorage.removeItem('mind.coach.v1')}catch(e){}};
+const LVN=r=>r<450?'Starting out':r<700?'Casual':r<950?'Solid':r<1250?'Club':'Strong';
+function openCoach(what){openX('coach',false);if(what)G.key(what)}
+function coachIntro(g){const c=chS(),due=chDue().length,fo=chFocus(),sv=coGet();
+ if(!c.r){stg().className='mgs';stg().innerHTML=`<div class="mgintro"><span class="mci">${CXI.chess}</span><p>You play a bot at your level. It stops you when you're about to give something away, shows you why, and turns your mistakes into practice.</p>
+  <div class="colv"><b>Where are you at?</b>${[[300,'Just learning','I know how the pieces move'],[500,'Casual','I play now and then'],[800,'Decent','I beat most of my mates'],[1150,'Strong','I play regularly online']].map(x=>`<button type="button" class="mcopt" data-k="r:${x[0]}"><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}</div><p class="small">It adjusts after every game, so a rough guess is fine.</p></div>`}
+ else stg().className='mgs cohm',stg().innerHTML=`<div class="cotop"><span class="eyebrow">Your level</span><b>${c.r}</b><small>${LVN(c.r)}${c.n?` · ${c.n} game${c.n>1?'s':''}`:''}${c.log.length>1?` · started at ${c.r0||c.log[0][1]}`:''}</small></div>
+  <button class="btn mgbtn" type="button" data-k="play">${sv?'Carry on your game':'Play a coached game'}</button>${sv?`<button class="lnk" type="button" data-k="fresh">Start a new one instead</button>`:''}
+  ${fo?`<p class="small muted">Working on: <b>${CO[fo].n.toLowerCase()}</b>. ${CO[fo].i}</p>`:''}
+  ${c.fix.length?`<div class="mxr cofx"><div><b>Your own mistakes</b><small>${due?`${due} ready to replay`:`Next one comes back ${c.fix.map(x=>x.due).sort()[0]===td(-1)?'tomorrow':'in a few days'}`}</small></div>${due?cB('fix','Fix'):''}</div>`:''}
+  <div class="cosk"><b class="eyebrow">Skills</b>${COK.map(k=>{const s=c.sk[k]||[0,0,0];return`<button type="button" class="mcopt" data-k="sk:${k}"><span><b>${CO[k].n}</b><small>${CO[k].s}</small></span><em>${s[2]?Math.round(100*s[1]/s[2])+'%':'New'}</em></button>`}).join('')}</div><p class="small muted">The percentage is how often you got it first try.</p>`;
+ g.key=k=>{if(k.startsWith('r:')){fresh();const c=chS();c.r=c.r0=+k.slice(2);save();return coachIntro(g)}
+  if(k==='fresh'){coPut(null);k='play'}if(k==='play'){g.started=true;return GM.coach(g)}
+  if(k==='fix')return drill(g,'fix',chDue().slice(0,5).map(x=>({f:x.f,u:x.u,th:x.th,own:1})));
+  if(k.startsWith('sk:')){const t=k.slice(3),B=chSk(t),i0=(c.sk[t]||[0])[0];return drill(g,t,Array.from({length:5},(_,i)=>{const[f,u]=B[(i0+i)%B.length].split('|');return{f,u,th:t}}))}}}
+// ---- a coached game ----
+GM.coach=g=>{const c=chS(),sv=coGet();g.r=sv?sv.r:Math.max(300,c.r-30);g.me=sv?sv.me:c.n&1?-1:1;g.s=CH.load('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -');g.l=[];g.mom=sv?sv.mom||[]:[];g.help=sv?sv.help||0:0;g.tips=sv?sv.tips||{}:{};g.flip=g.me<0;g.sel=null;g.lm=null;g.rep=[];
+ if(sv)for(const u of sv.l){const m=CH.legal(g.s).find(x=>CH.uci(x)===u);if(!m)break;CH.make(g.s,m);g.l.push(u);g.lm=[m.f,m.t];g.rep.push(CH.fen(g.s))}
+ g.L=CH.legal(g.s);g.cs=()=>{if(g.l.length)coPut({l:g.l,me:g.me,r:g.r,mom:g.mom,help:g.help,tips:g.tips})};
+ stg().className='mgs cg';stg().innerHTML=coBoard(`<span>You: <b>${g.me>0?'White':'Black'}</b></span><span>Bot level <b>${g.r}</b></span>`,cB('hint','Hint',1)+cB('undo','Take back',1)+cB('resign','Resign',1));cDraw(g);
+ g.key=k=>coKey(g,k);if(g.s.t!==g.me)coBot(g);else coTurn(g,g.l.length?'Your move.':c.n?'Your move. Before each one: what are they attacking, and what\'s loose?':'Your move. Tap a piece to see where it can go.')};
+function coTurn(g,t){g.hl=0;g.hi=null;g.warned=null;g.A=null;cSay(t);g.lock=false;g.after(30,()=>coA(g))}
+const coA=g=>g.A||(g.A=CH.look(g.s,2));
+function coBot(g){g.lock=true;const t0=Date.now();g.after(420,()=>{const m=CH.play(g.s,g.r);if(!m)return;g.after(Math.max(0,500-(Date.now()-t0)),()=>{const cap=Math.abs(g.s.b[m.t]);cMove(g,m);g.l.push(CH.uci(m));g.cs();if(coOver(g))return;
+  const chk=CH.chk(g.s);coTurn(g,chk?'Check. Move your king, block it, or take the piece.':cap?`They took your ${PN[cap]}. Can you take back?`:g.said||'Your move.');g.said=''})})}
+function coKey(g,k){
+ if(k==='home')return openCoach();
+ if(g.ask){const a=g.ask;if(k==='back'){g.ask=null;$('cobar').hidden=false;CH.undo(g.s);g.L=CH.legal(g.s);g.lm=a.lm;g.hi=null;g.help++;cDraw(g);g.lock=false;g.warned=a.f;return cSay(a.x.kind==='let'?'Good. Find something that doesn\'t allow that.':'Have another look.')}
+  if(k==='show'){a.seen=1;if(a.x.kind==='miss'&&a.on){CH.undo(g.s);a.on=0;g.lm=a.lm}g.hi=a.x.show;cDraw(g);if(a.x.kind==='miss')CH.make(g.s,a.m),a.on=1;return cSay(a.x.t2,cB('back','Take it back')+cB('keep','Play on',1))}
+  if(k==='keep'){g.ask=null;$('cobar').hidden=false;g.hi=null;return coGo(g,a.m,1)}return}
+ if(k==='resign'){if(!g.rs){g.rs=1;g.after(3500,()=>{g.rs=0});return cSay('Tap Resign again to give up this game. Playing on is good practice, even when you\'re behind.')}return coEnd(g,'You resigned.',-1)}
+ if(g.lock)return;
+ if(k==='undo'){if(g.l.length<2||g.s.h.length<2)return;CH.undo(g.s);CH.undo(g.s);g.l.splice(-2);g.rep.splice(-2);g.help++;g.L=CH.legal(g.s);g.lm=null;g.sel=null;g.cs();coTurn(g,'Taken back.');return cDraw(g)}
+ if(k==='hint'){const b=coA(g)[0].m,w=cWhy(g.s,b);g.help++;g.sel=null;const n=g.hl++;
+  if(!n)return cSay(w.th?CO[w.th].h:g.l.length<20?'Nothing to win yet. Bring out a piece that hasn\'t moved, or get your king castled.':'Nothing to win right now. Which of your pieces is doing the least? Give it a job.');
+  g.hi=n===1?[b.f]:[b.f,b.t];cDraw(g);return cSay(n===1?`Look at your ${pn(g.s,b.f)} on ${at(b.f)}.`:`${CH.san(g.s,b)}. ${w.t}`)}
+ cTap(g,k,m=>coMove(g,m))}
+function coMove(g,m){const L=coA(g),mine=L.find(x=>CH.uci(x.m)===CH.uci(m)),loss=Math.min(L[0].v,2000)-Math.max(Math.min(mine.v,2000),-2000),thr=g.r<600?230:g.r<900?170:120,f=CH.fen(g.s),
+  dead=mine.v>900&&L[0].v<20000||L[0].v<-1200;
+ if(loss>=thr&&!dead){const x=cBad(g.s,m,L),lm=g.lm;
+  if(!g.mom.some(y=>y.f===f)){g.mom.push({f,u:CH.uci(L[0].m),th:x.th,l:Math.round(loss),k:x.kind});g.cs()}
+  if(g.warned!==f){g.lock=true;g.hi=null;const T=g.T;CH.make(g.s,m);g.sel=null;g.lm=[m.f,m.t];g.L=[];cDraw(g);cAnim(g,m.f,m.t);vib([14,40,14]);g.ask={x,m,lm,f,on:1};$('cobar').hidden=true;
+   return cSay(x.t,cB('show','Show me')+cB('back','Take it back',1)+cB('keep','Play on',1))}}
+ g.said=loss<30?coPraise(g,m,L):'';coGo(g,m,0)}
+function coPraise(g,m,L){const w=cWhy(g.s,m),solid=L[1]&&L[0].v-L[1].v>=120;if(w.th&&solid)return`Good spot. ${w.t}`;const n=g.l.length>>1,p=Math.abs(g.s.b[m.f]);
+ if(m.fl&2)return'King safe. Now bring the rest of your pieces in.';
+ if(n<6&&p===5&&!g.tips.q){g.tips.q=1;return'Careful with an early queen. They can chase her and bring pieces out for free.'}
+ if(n>=9&&!g.tips.c&&g.s.c&(g.me>0?3:12)){g.tips.c=1;return'Your king\'s still in the middle. Castling soon would help.'}return''}
+function coGo(g,m,made){if(made){g.L=CH.legal(g.s);g.sel=null;cDraw(g)}else{g.hi=null;cMove(g,m)}g.l.push(CH.uci(m));g.cs();if(coOver(g))return;cSay('Thinking…');coBot(g)}
+function coOver(g){const s=g.s,k=CH.fen(s);g.rep.push(k);const chk=CH.chk(s);
+ if(!g.L.length)return coEnd(g,chk?(s.t===g.me?'Checkmate. They got you.':'Checkmate. You won.'):'Stalemate, so it\'s a draw.',chk?(s.t===g.me?-1:1):0);
+ if(s.hm>=100||g.rep.filter(x=>x===k).length>=3)return coEnd(g,'A draw.',0);
+ const pcs=s.b.filter(v=>v&&Math.abs(v)!==6);if(!pcs.length||pcs.length===1&&[2,3].includes(Math.abs(pcs[0])))return coEnd(g,'A draw. Not enough pieces left to win.',0);return false}
+function coEnd(g,txt,res){g.lock=true;g.done=true;g.ask=null;coPut(null);const n=g.l.length>>1,real=n>=8;fresh();const c=chS(),r0=c.r;
+ if(real){const E=1/(1+Math.pow(10,(g.r-c.r)/400));let d=(c.n<6?64:36)*((res+1)/2-E);if(d>0&&g.help>=4)d/=2;c.r=Math.round(Math.max(300,Math.min(1500,c.r+d)));c.n=(c.n||0)+1;c.log=[...c.log,[td(),c.r,res]].slice(-20);
+  COK.forEach(k=>{if(c.w[k])c.w[k]=Math.round(c.w[k]*70)/100});g.mom.forEach(x=>{if(CO[x.th])c.w[x.th]=(c.w[x.th]||0)+1})}
+ const top=g.mom.slice().sort((a,b)=>b.l-a.l).slice(0,3);top.forEach(x=>{if(!c.fix.some(y=>y.f===x.f))c.fix.push({f:x.f,u:x.u,th:x.th,b:0,due:td(-1)})});c.fix=c.fix.slice(-30);
+ const tick=real?chTick():null;save();render();vib(res>0?[20,40,20,40,60]:20);
+ const hung=g.mom.filter(x=>x.k==='let').length,miss=g.mom.length-hung,d=c.r-r0;
+ g.after(900,()=>{stg().className='mgs';stg().innerHTML=`<div class="mres"><span class="eyebrow">${n} moves</span><h2 class="coh">${txt}</h2>
+  <div class="mcs"><div><b>${c.r}</b><small>Level${d?` ${d>0?'+':''}${d}`:''}</small></div><div><b>${hung}</b><small>Gave away</small></div><div><b>${miss}</b><small>Missed</small></div></div>
+  <p class="muted">${!g.mom.length?'Not one big slip. That\'s a proper game.':hung>miss?'Most slips were pieces they could take. Next game, check what they attack before you move.':'Most slips were chances you walked past. Next game, look at every capture and check first.'}</p>
+  ${tick?`<div class="mrew">${tickRow(tick.first)}</div>`:''}<div class="mra">${top.length?`<button class="btn mgbtn" type="button" data-k="rev">Replay ${top.length===1?'the key moment':`the ${top.length} key moments`}</button>`:''}<button class="btn${top.length?' g':''} mgbtn" type="button" data-k="again">Play again</button><button class="btn g mgbtn" type="button" data-xr="done">Done</button></div></div>`;$('mg').scrollTop=0;
+  g.key=k=>{if(k==='rev')drill(g,'fix',top.map(x=>({f:x.f,u:x.u,th:x.th,own:1})));if(k==='again')openCoach('play')}});return true}
+// one tick a day, shared with the daily games
+function chTick(){const c=chS(),first=nDone()===0&&c.d!==td();c.d=td();syncMind();return{first}}
+// ---- drills: five positions, or your own mistakes coming back after 1, 3, 7 and 16 days ----
+function drill(g,id,items){g.done=true;g.cs=null;g.over=false;g.started=true;g.T.forEach(clearTimeout);const D={id,items,i:0,ok:0};g.D=D;
+ if(id!=='fix'&&!(chS().sk[id]||[0])[0]){stg().className='mgs';stg().innerHTML=`<div class="mgintro"><span class="mci">${CXI.chess}</span><b class="coh">${CO[id].n}</b><p>${CO[id].i}</p><p class="small">Five real positions. You get two goes at each.</p><button class="btn mgbtn" type="button" data-k="go">Start</button></div>`;g.key=()=>dNext(g);return}dNext(g)}
+function dNext(g){const D=g.D,it=D.items[D.i];if(!it)return dEnd(g);g.s=CH.load(it.f);g.me=g.s.t;g.flip=g.me<0;g.L=CH.legal(g.s);g.sel=g.lm=g.hi=null;g.A=null;g.lock=false;g.tr=0;
+ stg().className='mgs cg';stg().innerHTML=coBoard(`<span>${D.id==='fix'?'Your own game':CO[D.id].n}</span><span>${D.i+1} of ${D.items.length}</span>`,cB('hint','Hint',1));cDraw(g);
+ cSay(`You're ${g.me>0?'White':'Black'}. ${D.id==='fix'?'You slipped here. What\'s better?':D.id==='mate'?'Find checkmate.':D.id==='safe'?'Something\'s in danger. Save it.':'Find the best move.'}`);
+ g.key=k=>{if(k==='next'){D.i++;return dNext(g)}if(g.lock)return;const u=g.L.find(m=>CH.uci(m)===it.u);
+  if(k==='hint'){g.tr=Math.max(g.tr,1);if(!g.h1){g.h1=1;return cSay(it.th&&CO[it.th]&&!(D.id!=='fix'&&D.id!==it.th)?(it.own&&it.th==='safe'?'Which of your pieces can they take?':CO[it.th].h):'Look at every capture and check first.')}g.hi=[u.f];g.sel=null;cDraw(g);return cSay(`Look at your ${pn(g.s,u.f)} on ${at(u.f)}.`)}
+  cTap(g,k,m=>dTry(g,it,u,m))};g.h1=0}
+function dTry(g,it,u,m){const D=g.D,L=coA(g),v=L.find(x=>CH.uci(x.m)===CH.uci(m)).v,best=L.find(x=>CH.uci(x.m)===it.u).v,ok=CH.uci(m)===it.u||(D.id==='mate'?v>=29999:v>=Math.max(best,L[0].v)-40);
+ const nxt=cB('next',D.i+1<D.items.length?'Next':'Finish');g.hi=null;
+ if(ok){const w=cWhy(g.s,m);cMove(g,m);g.lock=true;if(!g.tr)D.ok++;it.r=!g.tr;flash(true);$('cobar').innerHTML=nxt;return cSay(`<b class="cog">Yes.</b> ${w.t}`)}
+ const x=cBad(g.s,m,L);g.lock=true;g.tr++;const f=m.f,t=m.t;CH.make(g.s,m);g.bad=t;g.sel=null;cDraw(g);cAnim(g,f,t);flash(false);
+ if(g.tr<2||g.tr===2&&g.h1&&!it.w){it.w=1;cSay(x.kind==='let'?`Not quite. ${x.t2}`:'Not the strongest. There\'s more on offer here.');g.after(1500,()=>{CH.undo(g.s);g.bad=null;g.L=CH.legal(g.s);cDraw(g);cAnim(g,t,f);g.lock=false});return}
+ g.after(900,()=>{CH.undo(g.s);g.bad=null;const w=cWhy(g.s,u),n=CH.san(g.s,u);g.L=CH.legal(g.s);cMove(g,u);it.r=false;$('cobar').innerHTML=nxt;cSay(`The move was <b>${n}</b>. ${w.t}`)})}
+function dEnd(g){const D=g.D,n=D.items.length;fresh();const c=chS();
+ if(D.id==='fix')D.items.forEach(it=>{const x=c.fix.find(y=>y.f===it.f);if(!x)return;if(it.r){x.b=(x.b||0)+1;if(x.b>=4)c.fix.splice(c.fix.indexOf(x),1);else x.due=td(-[1,3,7,16][x.b])}else{x.b=0;x.due=td(-1)}});
+ else{const s=c.sk[D.id]||[0,0,0];c.sk[D.id]=[(s[0]+n)%chSk(D.id).length||n,s[1]+D.ok,s[2]+n];if(D.ok>=4&&c.w[D.id])c.w[D.id]=Math.round(c.w[D.id]*50)/100}
+ const t=chTick();save();render();const id=D.id;
+ stg().className='mgs';stg().innerHTML=`<div class="mres"><span class="eyebrow">${id==='fix'?'Your own mistakes':CO[id].n}</span><b class="mscore sm">${D.ok}/${n}</b><p class="muted">${D.ok===n?'All first try. You see these now.':D.ok>=n/2?'Good. The ones you missed are the ones worth it.':'Hard set. Go slow: what\'s attacked, what\'s guarded, what changed?'}${id==='fix'?' They come back in a few days to make it stick.':''}</p><div class="mrew">${tickRow(t.first)}</div>
+  <div class="mra"><button class="btn mgbtn" type="button" data-k="play">Use it in a game</button>${id!=='fix'?'<button class="btn g mgbtn" type="button" data-k="more">Five more</button>':''}<button class="btn g mgbtn" type="button" data-k="home">Back to coach</button></div></div>`;$('mg').scrollTop=0;
+ g.key=k=>k==='play'?openCoach('play'):k==='more'?openCoach('sk:'+id):openCoach()}
 // ---------- Cipher: guess the daily five-letter word in six ----------
 // Word lists: answers are about 1,150 common, family-friendly words chosen by hand for this app. Allowed guesses are those plus the
 // five-letter words of Webster's Second International Dictionary (1934, public domain; macOS /usr/share/dict/web2), simple plurals
@@ -979,13 +1155,13 @@ function wEnd(g){if(g.over)return;const n=g.rows[g.rows.length-1]===g.ans?g.rows
  `</div><div class="mra"><button class="btn mgbtn" type="button" data-xr="share">Copy result</button><button class="btn g mgbtn" type="button" data-xr="done">Done</button><button class="btn g mgbtn" type="button" data-xr="word">${g.scored?'Practise a random word, unscored':'Next word'}</button></div></div>`;
  $('mg').scrollTop=0}
 // ---------- opening the extra games ----------
-const XN={chess:['Gambit','Daily chess puzzle'],bot:['Gambit','Play the bot'],word:['Cipher','Daily word']};
-function openX(kind,scored){fresh();const m=M(),d=td();if(kind==='bot'||(kind==='chess'&&m.c[d])||(kind==='word'&&m.w[d]))scored=false;
+const XN={chess:['Gambit','Daily chess puzzle'],bot:['Gambit','Play the bot'],coach:['Chess coach','Learn by playing'],word:['Cipher','Daily word']};
+function openX(kind,scored){fresh();const m=M(),d=td();if(kind==='bot'||kind==='coach'||(kind==='chess'&&m.c[d])||(kind==='word'&&m.w[d]))scored=false;
  if(G){G.over=true;G.T.forEach(clearTimeout)}G=mkG(kind,scored);G.keep=true;
- $('mgk').textContent=scored?"Today's challenge · scored":'Practice · unscored';$('mgt').textContent=XN[kind][0];$('mgp').hidden=true;$('mquit').hidden=true;
+ $('mgk').textContent=scored?"Today's challenge · scored":kind==='coach'?'Learn by playing':'Practice · unscored';$('mgt').textContent=XN[kind][0];$('mgp').hidden=true;$('mquit').hidden=true;
  $('mg').hidden=false;document.documentElement.classList.add('mgon');$('mg').scrollTop=0;
- (kind==='word'?wordIntro:kind==='bot'?botIntro:chessIntro)(G);setTimeout(()=>{const s=stg().querySelector('[data-mg=start]');s&&s.focus({preventScroll:true})},60)}
-async function xr(r,b){if(r==='done')return closeGame();if(r==='chess'||r==='word'||r==='bot')return openX(r,false);
+ (kind==='word'?wordIntro:kind==='bot'?botIntro:kind==='coach'?coachIntro:chessIntro)(G);setTimeout(()=>{const s=stg().querySelector('[data-mg=start]');s&&s.focus({preventScroll:true})},60)}
+async function xr(r,b){if(r==='done')return closeGame();if(r==='chess'||r==='word'||r==='bot'||r==='coach')return openX(r,false);
  if(r==='share'&&G&&G.share){let ok=false;try{await navigator.clipboard.writeText(G.share);ok=true}catch(e){}
   if(!ok){const t=document.createElement('textarea');t.value=G.share;t.setAttribute('readonly','');t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove()}
   b.textContent=ok?'Copied. Paste it anywhere':'Copy it from below';vib(10);if(!ok&&!b.nextElementSibling?.matches('.prompt')){const p=document.createElement('div');p.className='prompt';p.style.textAlign='left';p.textContent=G.share;b.after(p);const r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r)}}}
@@ -994,7 +1170,8 @@ function cxHTML(){const m=M(),d=td(),c=m.c[d],w=m.w[d],n=nDone(),b=m.d[d];
  return`<div class="mtd" aria-label="Today's three games"><span class="${b?'on':''}"><i>${b?'✓':'1'}</i>Brain</span><span class="${c?'on':''}"><i>${c?'✓':'2'}</i>Chess</span><span class="${w?'on':''}"><i>${w?'✓':'3'}</i>Word</span><small class="${n>=3?'on':''}">${n>=3?'◆ All three done. +1 Intel bonus for Siege.':'Any one ticks your Mind challenge. All three: +2 Intel in Siege.'}</small></div>`}
 function cxRows(){const m=M(),d=td(),c=m.c[d],w=m.w[d],p=pzOf(dailyPz(d)),cs=cStreak(),ws=wStreak();
  return`<div class="mx"><div class="mxr"><span class="mci">${CXI.chess}</span><div><b>Gambit</b><small>${PZN[p.n]} · rating ${m.cr||1000}${cs?` · streak ${cs}`:''}</small></div>${c?`<span class="mxd${c[1]>=3?' bad':''}">${c[1]>=3?'Missed':'✓ '+fmtT(c[2])}</span>`:'<button class="btn" type="button" data-cx="chess">Play</button>'}</div>`+
- `<div class="mxr"><span class="mci">${CXI.word}</span><div><b>Cipher</b><small>Daily word #${wNo(d)}${ws?` · streak ${ws}`:''}</small></div>${w?`<span class="mxd${w[0]?'':' bad'}">${w[0]?'✓ '+w[0]+'/6':'X/6'}</span>`:'<button class="btn" type="button" data-cx="word">Play</button>'}</div></div>`}
+ `<div class="mxr"><span class="mci">${CXI.word}</span><div><b>Cipher</b><small>Daily word #${wNo(d)}${ws?` · streak ${ws}`:''}</small></div>${w?`<span class="mxd${w[0]?'':' bad'}">${w[0]?'✓ '+w[0]+'/6':'X/6'}</span>`:'<button class="btn" type="button" data-cx="word">Play</button>'}</div>`+
+ `<div class="mxr"><span class="mci">${CXI.chess}</span><div><b>Chess coach</b><small>${m.ch&&m.ch.r?`Level ${m.ch.r}${chDue().length?` · ${chDue().length} to fix`:''}`:'Play a bot at your level and learn why'}</small></div><button class="btn g" type="button" data-cxp="coach">Learn</button></div></div>`}
 // a scored go that was cut off (reload, app closed) still counts, with the score it had reached
 {let t;try{t=JSON.parse(localStorage.getItem('mind.tmp.v1'))}catch(e){}if(t){try{localStorage.removeItem('mind.tmp.v1')}catch(e){}if(t.d===td()&&MT[t.type]&&!M().d[td()]&&(t.n|0)>0)record(t.type,Math.max(0,+t.score||0),.5,t.lvl||1)}}
 // what was already written today counts straight away (also after a practice is renamed or added)
