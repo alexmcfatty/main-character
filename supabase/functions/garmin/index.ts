@@ -40,6 +40,9 @@ const EP = {
   hrv:         '/hrv-service/hrv/daily/{start}/{end}',                 // CONFIRMED path
   heartRate:   '/wellness-service/wellness/dailyHeartRate',            // CONFIRMED path; ?date (one day). Resting HR fallback
   weight:      '/weight-service/weight/range/{start}/{end}',           // CONFIRMED path; ?includeAll=true
+  stress:      '/usersummary-service/stats/stress/daily/{start}/{end}', // CONFIRMED path
+  vo2:         '/metrics-service/metrics/maxmet/daily/{start}/{end}',   // CONFIRMED path; ?sport (optional)
+  sleepNight:  '/sleep-service/sleep/dailySleep',                       // CONFIRMED path; ?date (one night). Stages fallback
   bodyBattery: '/wellness-service/wellness/bodyBattery/reports/daily', // CONFIRMED path; ?startDate&endDate
 };
 const RANGE_DAYS = 28;        // ASSUMED safe window per range call (Garmin publishes no maximum); longer spans are split
@@ -228,7 +231,14 @@ function trimActivity(a: O) {
   };
 }
 type Act = ReturnType<typeof trimActivity>;
-type Day = { sleepMin?: number; sleepScore?: number; rhr?: number; hrv?: number; hrvStatus?: string; steps?: number; bb?: number; kg?: number };
+// deep/light/rem/awake: minutes. bs/be: minutes after midnight you fell asleep and woke. hlo/hhi: Garmin's own HRV range for you.
+// bbh/bbl: body battery high and low. im: intensity minutes (vigorous counts double, as Garmin does it).
+type Day = { sleepMin?: number; sleepScore?: number; rhr?: number; hrv?: number; hrvStatus?: string; steps?: number; bb?: number; kg?: number;
+  deep?: number; light?: number; rem?: number; awake?: number; bs?: number; be?: number; hlo?: number; hhi?: number; bbh?: number; bbl?: number;
+  stress?: number; kcal?: number; akcal?: number; im?: number; floors?: number; resp?: number; spo2?: number; vo2?: number; fat?: number };
+
+// field NAMES only (one level of nesting), never values
+const fieldNames = (o: O): string[] => Object.entries(o).flatMap(([k, v]) => v && typeof v === 'object' && !Array.isArray(v) ? [k, ...Object.keys(v as O).slice(0, 20).map((s) => k + '.' + s)] : [k]).slice(0, 80);
 
 async function fetchActivities(start: string, end: string): Promise<{ acts: Act[]; more: boolean }> {
   const acts: Act[] = [];
@@ -247,67 +257,125 @@ async function fetchActivities(start: string, end: string): Promise<{ acts: Act[
 // each wellness source is optional: a failure is noted in `skipped` and the rest still sync
 async function fetchWellness(start: string, end: string, skipped: string[]): Promise<Record<string, Day>> {
   const days: Record<string, Day> = {};
+  let writes = 0;
   const set = (d: string | null, k: keyof Day, v: number | string | null | undefined) => {
     if (!d || v == null || v === '' || (typeof v === 'number' && !isFinite(v))) return;
+    writes++;
     (days[d] ??= {} as Day)[k] = v as never;
   };
   const has = (d: string | null, k: keyof Day) => !!d && days[d]?.[k] != null;
+  let limited: HttpError | null = null;
   const range = async (name: string, fn: (a: string, b: string) => Promise<{ status: number; body: unknown }>, each: (o: O) => void) => {
     try {
+      let seen = 0, got = 0; let first: O | null = null;
       for (const [a, b] of chunks(start, end)) {
+        if (limited) return;
         const { status, body } = await fn(a, b);
         if (status >= 400) { skipped.push(`${name} (${status})`); return; }
-        records(body).forEach(each);
+        const w = writes;   // the loop below never waits, so only this source's own writes are counted
+        records(body).forEach((x) => { seen++; first ??= x; each({ ...((x.values && typeof x.values === 'object') ? x.values as O : {}), ...x }); });
+        got += writes - w;
       }
+      // Garmin answered but nothing was recognised: note the field NAMES (never values) in this function's log, so they can be added
+      if (seen && first && !got && name !== 'steps') console.log('garmin fields not read:', name, fieldNames(first).join(' '));
     } catch (e) {
-      if (e instanceof HttpError && e.code === 'rate_limited') throw e;
+      if (e instanceof HttpError && e.code === 'rate_limited') { limited = e; return; }
       skipped.push(name);
     }
   };
   const path = (p: string, a: string, b: string) => p.replace('{start}', a).replace('{end}', b);
-
-  await range('dailies', (a, b) => gget(EP.dailies, { startDate: a, endDate: b }), (o) => {
-    const d = dateOf(o);
-    set(d, 'steps', pn(o, 'totalSteps', 'steps'));
-    set(d, 'rhr', pn(o, 'restingHeartRate', 'restingHR'));
-    set(d, 'bb', pn(o, 'bodyBatteryMostRecentValue', 'bodyBatteryHighestValue', 'bodyBatteryAtWakeTime'));
-  });
-  await range('steps', (a, b) => gget(path(EP.steps, a, b)), (o) => {
-    const d = dateOf(o);
-    if (!has(d, 'steps')) set(d, 'steps', pn(o, 'totalSteps', 'steps', 'value'));
-  });
-  await range('sleep', (a, b) => gget(EP.sleep, { startDate: a, endDate: b }), (o0) => {
-    const o = (pick(o0, 'dailySleepDTO') as O) ?? o0;
+  const mins = (x: number | null) => (x == null ? null : Math.round(x / 60));
+  // a local clock time, from epoch milliseconds already shifted to local, or an ISO string
+  const clock = (v: unknown): number | null => {
+    const n = num(v);
+    if (n != null && n > 1e11) return Math.floor(n / 60000) % 1440;
+    const m = typeof v === 'string' ? v.match(/T(\d\d):(\d\d)/) : null;
+    return m ? +m[1] * 60 + +m[2] : null;
+  };
+  const pos = (x: number | null) => (x != null && x > 0 ? x : null);   // Garmin uses -1 and -2 for "not enough data"
+  const sleep = (o0: O) => {
+    const dto = pick(o0, 'dailySleepDTO') as O | undefined;
+    const o = dto ? { ...o0, ...dto } : o0;
     const d = dateOf(o) ?? dateOf(o0);
-    const s = pn(o, 'sleepTimeSeconds', 'sleepTimeInSeconds', 'totalSleepSeconds', 'durationInSeconds');
-    set(d, 'sleepMin', s == null ? null : Math.round(s / 60));
-    set(d, 'sleepScore', pn(o, 'sleepScores.overall.value', 'sleepScore', 'overallSleepScore.value', 'score'));
-    if (!has(d, 'rhr')) set(d, 'rhr', pn(o0, 'restingHeartRate'));
-    if (!has(d, 'hrv')) set(d, 'hrv', pn(o0, 'avgOvernightHrv'));
-  });
-  await range('hrv', (a, b) => gget(path(EP.hrv, a, b)), (o) => {
-    const d = dateOf(o);
-    set(d, 'hrv', pn(o, 'lastNightAvg', 'lastNight', 'weeklyAvg', 'hrvValue'));
-    const st = pick(o, 'status', 'hrvStatus');
-    if (typeof st === 'string') set(d, 'hrvStatus', st.toLowerCase().slice(0, 20));
-  });
-  await range('bodyBattery', (a, b) => gget(EP.bodyBattery, { startDate: a, endDate: b }), (o) => {
-    const d = dateOf(o);
-    if (!has(d, 'bb')) set(d, 'bb', pn(o, 'charged', 'endValue', 'bodyBatteryHigh'));
-  });
-  await range('weight', (a, b) => gget(path(EP.weight, a, b), { includeAll: 'true' }), (o0) => {
-    const o = (pick(o0, 'latestWeight') as O) ?? o0;
-    const d = dateOf(o0) ?? dateOf(o);
-    const w = pn(o, 'weight');                       // Garmin Connect usually reports grams
-    if (w != null && w > 0) set(d, 'kg', w > 1000 ? r1(w / 1000) : r1(w));
-  });
+    set(d, 'sleepMin', mins(pos(pn(o, 'sleepTimeSeconds', 'totalSleepTimeInSeconds', 'sleepTimeInSeconds', 'totalSleepSeconds', 'durationInSeconds'))));
+    set(d, 'sleepScore', pos(pn(o, 'sleepScores.overall.value', 'sleepScore', 'overallSleepScore.value', 'score')));
+    set(d, 'deep', mins(pn(o, 'deepSleepSeconds', 'deepTime', 'deepSleepTimeInSeconds', 'deepSleepDurationInSeconds')));
+    set(d, 'light', mins(pn(o, 'lightSleepSeconds', 'lightTime', 'lightSleepTimeInSeconds', 'lightSleepDurationInSeconds')));
+    set(d, 'rem', mins(pn(o, 'remSleepSeconds', 'remTime', 'remSleepTimeInSeconds', 'remSleepInSeconds')));
+    set(d, 'awake', mins(pn(o, 'awakeSleepSeconds', 'awakeTime', 'awakeTimeInSeconds', 'awakeDurationInSeconds')));
+    set(d, 'bs', clock(pick(o, 'sleepStartTimestampLocal', 'localSleepStartTimeInMillis', 'sleepStartTimeLocal')));
+    set(d, 'be', clock(pick(o, 'sleepEndTimestampLocal', 'localSleepEndTimeInMillis', 'sleepEndTimeLocal')));
+    if (!has(d, 'rhr')) set(d, 'rhr', pos(pn(o, 'restingHeartRate')));
+    if (!has(d, 'hrv')) set(d, 'hrv', pos(pn(o, 'avgOvernightHrv')));
+    if (!has(d, 'resp')) set(d, 'resp', r1(pos(pn(o, 'averageRespirationValue', 'respiration'))));
+    if (!has(d, 'spo2')) set(d, 'spo2', pos(pn(o, 'averageSpO2Value', 'spO2', 'averageSpo2')));
+  };
+
+  // every source at once. Each only fills its own fields, so the order they finish in doesn't matter
+  await Promise.all([
+    range('dailies', (a, b) => gget(EP.dailies, { startDate: a, endDate: b }), (o) => {
+      const d = dateOf(o);
+      set(d, 'steps', pn(o, 'totalSteps', 'steps'));
+      const rh = pos(pn(o, 'restingHeartRate', 'restingHR')); if (rh != null) set(d, 'rhr', rh);
+      set(d, 'bb', pos(pn(o, 'bodyBatteryMostRecentValue', 'bodyBatteryAtWakeTime')));
+      set(d, 'bbh', pos(pn(o, 'bodyBatteryHighestValue', 'bodyBatteryHighest')));
+      set(d, 'bbl', pos(pn(o, 'bodyBatteryLowestValue', 'bodyBatteryLowest')));
+      if (!has(d, 'stress')) set(d, 'stress', pos(pn(o, 'averageStressLevel', 'avgStressLevel')));
+      set(d, 'kcal', pos(pn(o, 'totalKilocalories', 'calories')));
+      set(d, 'akcal', pos(pn(o, 'activeKilocalories', 'activeCalories')));
+      set(d, 'floors', pn(o, 'floorsAscended', 'floorsClimbed'));
+      const mo = pn(o, 'moderateIntensityMinutes'), vi = pn(o, 'vigorousIntensityMinutes');
+      if (mo != null || vi != null) set(d, 'im', (mo ?? 0) + 2 * (vi ?? 0));
+      if (!has(d, 'resp')) set(d, 'resp', r1(pos(pn(o, 'avgWakingRespirationValue'))));
+      if (!has(d, 'spo2')) set(d, 'spo2', pos(pn(o, 'averageSpo2', 'averageSpO2')));
+    }),
+    range('steps', (a, b) => gget(path(EP.steps, a, b)), (o) => {
+      const d = dateOf(o);
+      if (!has(d, 'steps')) set(d, 'steps', pn(o, 'totalSteps', 'steps', 'value'));
+    }),
+    range('sleep', (a, b) => gget(EP.sleep, { startDate: a, endDate: b }), sleep),
+    range('hrv', (a, b) => gget(path(EP.hrv, a, b)), (o) => {
+      const d = dateOf(o);
+      set(d, 'hrv', pos(pn(o, 'lastNightAvg', 'lastNight', 'hrvValue')));
+      set(d, 'hlo', pos(pn(o, 'baseline.balancedLow'))); set(d, 'hhi', pos(pn(o, 'baseline.balancedUpper')));
+      const st = pick(o, 'status', 'hrvStatus');
+      if (typeof st === 'string') set(d, 'hrvStatus', st.toLowerCase().slice(0, 20));
+    }),
+    range('stress', (a, b) => gget(path(EP.stress, a, b)), (o) => {
+      const v = pos(pn(o, 'overallStressLevel', 'averageStressLevel', 'avgStressLevel')); if (v != null) set(dateOf(o), 'stress', v);
+    }),
+    range('bodyBattery', (a, b) => gget(EP.bodyBattery, { startDate: a, endDate: b }), (o) => {
+      const d = dateOf(o), va = pick(o, 'bodyBatteryValuesArray');
+      // [[time, level], ...] or [[time, status, level], ...]: the level is the last number from 0 to 100
+      const L = Array.isArray(va) ? va.map((x) => Array.isArray(x) ? x.slice(1).map(num).filter((n): n is number => n != null && n >= 0 && n <= 100).pop() : null).filter((n): n is number => n != null) : [];
+      if (L.length) { if (!has(d, 'bbh')) set(d, 'bbh', Math.max(...L)); if (!has(d, 'bbl')) set(d, 'bbl', Math.min(...L)); if (!has(d, 'bb')) set(d, 'bb', L[L.length - 1]); }
+    }),
+    range('vo2', (a, b) => gget(path(EP.vo2, a, b)), (o) => {
+      const g = (pick(o, 'generic') as O) ?? (pick(o, 'cycling') as O) ?? o;
+      set(dateOf(g) ?? dateOf(o), 'vo2', r1(pos(pn(g, 'vo2MaxPreciseValue', 'vo2MaxValue', 'vo2Max'))));
+    }),
+    range('weight', (a, b) => gget(path(EP.weight, a, b), { includeAll: 'true' }), (o0) => {
+      const o = (pick(o0, 'latestWeight') as O) ?? o0;
+      const d = dateOf(o0) ?? dateOf(o);
+      const w = pn(o, 'weight');                       // Garmin Connect usually reports grams
+      if (w != null && w > 0) set(d, 'kg', w > 1000 ? r1(w / 1000) : r1(w));
+      set(d, 'fat', r1(pos(pn(o, 'bodyFat'))));
+    }),
+  ]);
+  // sleep stages for the last two nights, if the summaries left them out
+  for (const d of [addDays(end, -1), addDays(end, -2)]) {
+    if (limited || d < start || has(d, 'deep')) continue;
+    try { const { status, body } = await gget(EP.sleepNight, { date: d }); if (status < 400 && body && typeof body === 'object') sleep(body as O); }
+    catch (e) { if (e instanceof HttpError && e.code === 'rate_limited') limited = e; }
+  }
+  if (limited) { const l = limited as HttpError; l.extra.days = days; throw l; }
   // resting HR fallback, one call per recent day, only when the summaries didn't carry it (last 3 days at most)
   for (let d = end, i = 0; i < 3 && d >= start; d = addDays(d, -1), i++) {
     if (has(d, 'rhr')) continue;
     try {
       const { status, body } = await gget(EP.heartRate, { date: d });
       if (status < 400) set(d, 'rhr', pn(body as O, 'restingHeartRate'));
-    } catch (e) { if (e instanceof HttpError && e.code === 'rate_limited') throw e; }
+    } catch (e) { if (e instanceof HttpError && e.code === 'rate_limited') { e.extra.days = days; throw e; } }
   }
   return days;
 }
@@ -351,9 +419,11 @@ async function handle(action: string, body: O) {
       if (!(e instanceof HttpError && e.code === 'rate_limited')) throw e;
       if (!acts.length) throw e;      // nothing at all: the app backs off and tries later
       limited = true; retry = Number(e.extra.retryAfter) || 900;
+      days = (e.extra.days as Record<string, Day>) ?? days;   // keep whatever arrived first
     }
     if (!limited) await writeCache({ last_sync: new Date().toISOString() });
-    return { since: start, until: end, more, rateLimited: limited, retryAfter: retry || undefined, skipped, activities: acts, days, ...keyLife(TOK) };
+    if (skipped.length) console.log('garmin skipped:', skipped.join(', '));
+    return { schema: 2, since: start, until: end, more, rateLimited: limited, retryAfter: retry || undefined, skipped, activities: acts, days, ...keyLife(TOK) };
   }
 
   if (action === 'probe') {
@@ -371,14 +441,16 @@ async function handle(action: string, body: O) {
         ['heartRate', EP.heartRate, { date: addDays(end, -1) }],
         ['weight', EP.weight.replace('{start}', addDays(end, -30)).replace('{end}', end), { includeAll: 'true' }],
         ['bodyBattery', EP.bodyBattery, { startDate: start, endDate: end }],
+        ['stress', EP.stress.replace('{start}', start).replace('{end}', end), {}],
+        ['vo2', EP.vo2.replace('{start}', addDays(end, -30)).replace('{end}', end), {}],
+        ['sleepNight', EP.sleepNight, { date: addDays(end, -1) }],
       ];
       for (const [name, path, q] of tries) {
         try {
           const { status, body: b } = await gget(path, q);
           const recs = records(b);
           const first = recs[0] ?? (b && typeof b === 'object' && !Array.isArray(b) ? (b as O) : null);
-          // field NAMES only (one level of nesting), never values
-          const keys = first ? Object.entries(first).flatMap(([k, v]) => v && typeof v === 'object' && !Array.isArray(v) ? [k, ...Object.keys(v as O).slice(0, 15).map((s) => k + '.' + s)] : [k]).slice(0, 80) : [];
+          const keys = first ? fieldNames(first) : [];
           out.push({ name, path, status, ok: status < 400, records: recs.length, keys });
         } catch (e) {
           out.push({ name, path, status: e instanceof HttpError ? e.code : 'error', ok: false, records: 0, keys: [] });

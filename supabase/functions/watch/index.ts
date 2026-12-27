@@ -71,7 +71,7 @@ async function watch(req, url) {
   if (a === 'list') {
     must(await admin.from('watch_links').update({ seen_at: iso(Date.now()) }).eq('token_hash', row.token_hash));
     const d = url.searchParams.get('d'), today = isDay(d) ? d : iso(Date.now()).slice(0, 10);
-    return json(req, { s: 'ok', l: runs.filter((r) => r && (!r.d || r.d >= today)).slice(0, 20).map((r) => ({ i: String(r.id), w: when(r.d, today), h: String(r.h), n: String(r.n), p: String(r.p ?? 'START to begin'), b: LOOK.find((x) => x[0] === r.k)?.[1] ?? 'Look in Workouts', ...(Array.isArray(r.v) && r.v.length > 1 ? { c: r.v.map((x) => String(x.n)) } : {}) })) });
+    return json(req, { s: 'ok', l: runs.filter((r) => r && (!r.d || r.d >= today)).slice(0, 20).map((r) => ({ i: String(r.id), w: when(r.d, today), h: String(r.h), n: String(r.n), p: String(r.p ?? 'START to begin'), b: LOOK.find((x) => x[0] === r.k)?.[1] ?? 'Look in Workouts', k: String(r.k ?? 'run'), o: COLOUR.find((x) => x[0] === r.k)?.[1] ?? 0xffaa00, ...(Array.isArray(r.v) && r.v.length > 1 ? { c: r.v.map((x) => String(x.n)) } : {}) })) });
   }
   if (a === 'fit') {
     const r = runs.find((x) => x && String(x.id) === url.searchParams.get('i'));
@@ -109,6 +109,7 @@ async function app(req) {
   return json(req, { error: 'Unknown action' }, 400);
 }
 
+const COLOUR = [['run', 0xff0000], ['ride', 0x55ff55], ['swim', 0x00aaff], ['gym', 0xffaa00]]; // each sport's colour on the watch
 // if a watch saves a session but won't let an app open it, this is where to find it
 const LOOK = [['run', 'Open Run, Workouts'], ['ride', 'Open Bike, Workouts'], ['swim', 'Open Pool Swim, Workouts'], ['gym', 'Open Strength, Workouts']];
 

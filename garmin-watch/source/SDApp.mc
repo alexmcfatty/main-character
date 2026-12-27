@@ -25,13 +25,15 @@ class SDApp extends Application.AppBase {
 }
 
 class SDView extends WatchUi.View {
-    private var _runs as Array = [];      // [{"i" id, "w" when, "h" headline, "n" name, "p" what START does, "b" where to look if it can't be opened, "c" choices}]
+    private var _runs as Array = [];      // [{"i" id, "w" when, "h" headline, "n" name, "k" sport, "o" its colour, "p" what START does, "b" where to look if it can't be opened, "c" choices}]
     private var _at as Number = 0;        // the run on screen
     private var _code as String or Null = null;
     private var _msg as String = "Loading...";
     private var _busy as Boolean = false;
     private var _timer as Timer.Timer or Null = null;
     private var _polls as Number = 0;
+    private var _pick as Number = 0;      // the choice being loaded
+    private var _again as Boolean = false; // already made room once for this download
     private var _had as Array = [];       // workouts on the watch before a download
     private var _want as Number or Null = null;
     private var _failed as Boolean = false;  // the last run didn't load
@@ -85,9 +87,11 @@ class SDView extends WatchUi.View {
             return;
         }
         var r = _runs[_at] as Dictionary;
-        line(dc, 20, small, r["w"] as String, Y);
-        line(dc, 42, big, r["h"] as String, W);
-        line(dc, 60, mid, r["n"] as String, G);
+        if (r["o"] instanceof Number) { Y = r["o"] as Number; }  // each sport has its own colour, from the server
+        var pic = icon(dc, r["k"], Y);
+        line(dc, pic ? 29 : 20, small, r["w"] as String, Y);
+        line(dc, pic ? 46 : 42, big, r["h"] as String, W);
+        line(dc, pic ? 63 : 60, mid, r["n"] as String, G);
         line(dc, 80, small, _msg.length() > 0 ? _msg : (r["p"] instanceof String ? r["p"] as String : "START to begin"), _msg.length() > 0 ? W : Y);
         // which run of the week this is, down the left edge
         if (_runs.size() > 1) {
@@ -98,6 +102,51 @@ class SDView extends WatchUi.View {
                 dc.fillCircle(12, h / 2 + (i - (n - 1) / 2.0) * gap, i == _at ? 4 : (n > 9 ? 2 : 3));
             }
         }
+    }
+
+    // ---------- the sport's symbol, drawn so it's sharp on every screen size and takes the sport's colour ----------
+    private function path(dc as Graphics.Dc, p as Array, pen as Float) as Void {
+        var u = dc.getHeight() * 0.0078, x = dc.getWidth() / 2, y = dc.getHeight() * 0.148;
+        dc.setPenWidth(Math.round(pen * u).toNumber() > 1 ? Math.round(pen * u).toNumber() : 1);
+        for (var i = 0; i + 3 < p.size(); i += 2) {
+            dc.drawLine(x + p[i] * u, y + p[i + 1] * u, x + p[i + 2] * u, y + p[i + 3] * u);
+            if (i > 0) { dc.fillCircle(x + p[i] * u, y + p[i + 1] * u, pen * u / 2); }  // round the corner
+        }
+    }
+    private function dot(dc as Graphics.Dc, cx as Numeric, cy as Numeric, r as Numeric, ring as Boolean) as Void {
+        var u = dc.getHeight() * 0.0078, x = dc.getWidth() / 2 + cx * u, y = dc.getHeight() * 0.148 + cy * u;
+        if (ring) { dc.setPenWidth(Math.round(1.6 * u).toNumber()); dc.drawCircle(x, y, r * u); } else { dc.fillCircle(x, y, r * u); }
+    }
+    private function icon(dc as Graphics.Dc, k as Object or Null, color as Number) as Boolean {
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
+        if ("run".equals(k)) {
+            dot(dc, 3.6, -8, 2.3, false);
+            path(dc, [1.6, -4.6, -0.8, 1.4], 3.2);
+            path(dc, [1.6, -4.4, 4.6, -1.2, 8, -2.6], 1.9);
+            path(dc, [1.6, -4.4, -3.6, -4.4, -5.6, -1], 1.9);
+            path(dc, [-0.8, 1.2, 3.6, 3.8, 2.4, 9.4], 2.2);
+            path(dc, [-0.8, 1.2, -3, 5.8, -8.6, 5.6], 2.2);
+        } else if ("ride".equals(k)) {
+            dot(dc, -6.4, 3.4, 4.4, true);
+            dot(dc, 6.4, 3.4, 4.4, true);
+            path(dc, [-6.4, 3.4, -2.6, -3.2, 4.2, -3.2, 0, 3.4, -6.4, 3.4], 1.5);
+            path(dc, [0, 3.4, -3.2, -5.6], 1.5);
+            path(dc, [-5.2, -5.8, -1.4, -5.8], 1.8);
+            path(dc, [6.4, 3.4, 3.4, -6.4, 6.8, -6.4], 1.5);
+        } else if ("swim".equals(k)) {
+            dot(dc, 6.2, -2.4, 2.4, false);
+            path(dc, [-7.6, 1.6, 1.8, -1.6, -2.2, -6.6, 3.4, -7.4], 2.4);
+            path(dc, [-10, 5.4, -7.5, 4, -5, 5.4, -2.5, 4, 0, 5.4, 2.5, 4, 5, 5.4, 7.5, 4, 10, 5.4], 1.5);
+            path(dc, [-10, 9, -7.5, 7.6, -5, 9, -2.5, 7.6, 0, 9, 2.5, 7.6, 5, 9, 7.5, 7.6, 10, 9], 1.5);
+        } else if ("gym".equals(k)) {
+            path(dc, [-10.6, 0, 10.6, 0], 1.9);
+            path(dc, [-5.2, -6, -5.2, 6], 2.8);
+            path(dc, [5.2, -6, 5.2, 6], 2.8);
+            path(dc, [-8.4, -3.8, -8.4, 3.8], 2.2);
+            path(dc, [8.4, -3.8, 8.4, 3.8], 2.2);
+        } else { return false; }
+        return true;
     }
 
     private function say(m as String) as Void { _msg = m; WatchUi.requestUpdate(); }
@@ -214,10 +263,15 @@ class SDView extends WatchUi.View {
 
     function load(choice as Number) as Void {
         if (_busy || _runs.size() == 0) { return; }
+        _pick = choice;
+        _again = false;
+        fetch();
+    }
+    private function fetch() as Void {
         _busy = true;
         _had = ids();
         say("Loading...");
-        get({ "a" => "fit", "i" => (_runs[_at] as Dictionary)["i"], "v" => choice }, Communications.HTTP_RESPONSE_CONTENT_TYPE_FIT, method(:onRun));
+        get({ "a" => "fit", "i" => (_runs[_at] as Dictionary)["i"], "v" => _pick }, Communications.HTTP_RESPONSE_CONTENT_TYPE_FIT, method(:onRun));
     }
 
     function onRun(code as Number, data as Dictionary or String or PersistedContent.Iterator or Null) as Void {
@@ -226,15 +280,35 @@ class SDView extends WatchUi.View {
             var run = data instanceof PersistedContent.Iterator ? data.next() as PersistedContent.Workout or Null : null;
             if (run == null) { run = added(); }
             if (run != null) { keep(run); open(run); return; }
+            if (full()) { makeRoom(); return; }
             // saved, but this watch won't let an app open that kind of session: say where it is
             var b = (_runs[_at] as Dictionary)["b"];
             say(b instanceof String ? b : "Look in Workouts");
             return;
         }
+        if (code == Communications.STORAGE_FULL) { makeRoom(); return; }
         if (openSaved(code == 404 ? "Plan changed" : "Didn't load (" + code + ")")) { return; }
         // the plan may have moved, or the watch may have been unlinked: check, but leave the message up
         _failed = true;
         refresh();
+    }
+
+    // A Fenix 7 holds about 25 workouts, counting every sport, Garmin's own and other apps'. Close to that, new ones don't save.
+    private function full() as Boolean {
+        var it = PersistedContent.getWorkouts(), n = 0;
+        while (it.next() != null) { n++; }
+        return n >= 24;
+    }
+    // give up our own saved sessions first, then try once more
+    private function makeRoom() as Void {
+        if (!_again && ids().size() > 0) {
+            _again = true;
+            Application.Storage.deleteValue("kept");
+            clear([]);
+            fetch();
+            return;
+        }
+        say("Full: delete a workout");
     }
 
     private function ids() as Array {
@@ -252,23 +326,29 @@ class SDView extends WatchUi.View {
         return null;
     }
 
-    // Which workout on the watch is which session: {session id => [workout id, headline]}. Watches cut long names short, so names can't be trusted.
+    // Which workout on the watch is which session: {session id => [workout id, headline, when saved]}. Watches cut long names short, so names can't be trusted.
     private function kept() as Dictionary {
         var k = Application.Storage.getValue("kept");
         return k instanceof Dictionary ? k as Dictionary : {};
     }
 
-    // Sessions still in the plan stay on the watch, for when the phone isn't there. Old ones go, so they don't fill the workout list
+    // The last 7 loaded stay on the watch while they're in the plan, for when the phone isn't there. No more than that: the watch only holds about 25
     private function keep(run as PersistedContent.Workout) as Void {
-        var was = kept(), now = {}, r = _runs[_at] as Dictionary;
-        for (var i = 0; i < _runs.size(); i++) {
-            var x = _runs[i] as Dictionary, k = was[x["i"]];
-            if (k != null && k[1].equals(x["h"])) { now[x["i"]] = k; }
+        var was = kept(), now = {}, r = _runs[_at] as Dictionary, stay = [run.getId()] as Array;
+        now[r["i"]] = [run.getId(), r["h"], Time.now().value()];
+        for (var n = 0; n < 6; n++) {
+            var best = null, id = null;
+            for (var i = 0; i < _runs.size(); i++) {
+                var x = _runs[i] as Dictionary, k = was[x["i"]] as Array or Null;
+                if (k != null && k.size() == 3 && now[x["i"]] == null && k[1].equals(x["h"]) && (best == null || (k[2] as Number) > (best[2] as Number))) { best = k; id = x["i"]; }
+            }
+            if (best != null) { now[id] = best; stay.add(best[0]); }
         }
-        now[r["i"]] = [run.getId(), r["h"]];
         Application.Storage.setValue("kept", now as Dictionary<Application.PropertyKeyType, Application.PropertyValueType>);
-        var ids = now.values(), stay = [] as Array;
-        for (var i = 0; i < ids.size(); i++) { stay.add((ids[i] as Array)[0]); }
+        clear(stay);
+    }
+    // remove our workouts from the watch, except these. Ones from Garmin or other apps are never touched
+    private function clear(stay as Array) as Void {
         var it = PersistedContent.getAppWorkouts(), old = [], w = it.next() as PersistedContent.Workout or Null;
         while (w != null) {
             if (stay.indexOf(w.getId()) < 0) { old.add(w); }

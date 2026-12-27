@@ -45,9 +45,13 @@ This uses Garmin's **Personal API**: a key you make for your own Garmin data. Ga
 2. **Settings** → **Connections** → **Garmin (personal)** → **Sync now**.
    - The first sync brings in the last 14 days. After that the app syncs by itself when you open it (every 30 minutes at most).
    - If you see "Coming soon" instead: open https://staydelusional.app/?garmin=check once. That re-checks straight away (normally the app checks once a day, or hourly after an error). Still "Coming soon"? Check `OWNER_UID` is your UID exactly (step b) and the function is named `garmin`.
-3. Your wellness strip (sleep, resting HR, HRV, steps) is on **You** → **Body**. Today's Garmin workout ticks your training directive, and a session that also came through Strava counts once.
+3. Your health dashboard is on **You** → **Body**: a call for today (from HRV, resting heart rate, sleep and training load against your own last 28 days), then sleep, heart, training, energy, weight and steps. The same call shows as one line on Today. The first sync fetches the last 90 days. Nights of 7 hours or more earn sleep XP from the day you connect. Today's Garmin workout ticks your training directive, and a session that also came through Strava counts once.
 
 ## First-time check (with Claude)
+
+**Goals that track themselves** (You → Body): sleep, bedtime, steps, weekly sessions, hours and km, intensity minutes, resting heart rate, VO2 max and weight. Daily wins pay 10 XP, weekly 30, longer ones 100. Everyone gets the ones Strava and their own logs can fill; the rest need Garmin. The watch also ticks Dojo standards and your own directives when their name states something it can prove, such as "In bed by 11pm" or "10,000 steps". It never unticks anything, and a tick you take off stays off. Training still needs its photo.
+
+The dashboard lists anything that isn't coming through, and the function's log in Supabase then names the fields Garmin sent that it didn't recognise (names only, never your numbers).
 
 Garmin hasn't published the exact names of the fields its data comes back in, so the function guesses Garmin Connect's usual names. To check them, ask Claude to add a one-off "probe" button, or run this in the browser console on the website while signed in:
 
