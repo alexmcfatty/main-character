@@ -46,13 +46,16 @@ self.addEventListener('fetch', e => {
 
 // Push notifications (sent by the "strava-hook" Edge Function when a new Strava activity lands).
 // Payload: {title, body, tag, url}. Tapping it opens the app on Today, where the recap asks for the photo.
+// The head on a notification: the master of the zone it's about, or the one who leads them all. Android and computers show it; iPhones show the app's own icon.
+const HEADS = { forge: 'forge', lab: 'lab', dojo: 'dojo', sanctum: 'dojo', vault: 'vault', engine: 'engine', siege: 'siege' };
+const headFor = d => 'masters/' + (String(d.tag || '').startsWith('strava-') ? 'forge' : new Map(Object.entries(HEADS)).get(String(d.url || '').split('#')[1]) || 'master') + '.jpg';
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data && e.data.text() }; }
   const title = d.title || 'Stay Delusional';
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || 'New activity synced. Open the app to bank it.',
-    tag: d.tag || 'mc', renotify: true, icon: 'icon-192.png', badge: 'icon-192.png', data: { url: d.url || './#hq' },
+    tag: d.tag || 'mc', renotify: true, icon: headFor(d), badge: 'icon-192.png', data: { url: d.url || './#hq' },
   }));
 });
 self.addEventListener('notificationclick', e => {

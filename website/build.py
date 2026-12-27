@@ -61,6 +61,7 @@ shutil.copy(ROOT / 'sanctum' / 'bible-kw.json', OUT / 'bible-kw.json')   # Bible
 (OUT / 'watch').mkdir(exist_ok=True)
 shutil.copy(ROOT / 'garmin-watch' / 'test-run.fit', OUT / 'watch' / 'test-run.fit')   # one test run for the Garmin watch app
 shutil.copytree(ROOT / 'siege' / 'crew', OUT / 'crew', dirs_exist_ok=True)   # Siege's raider pictures
+shutil.copytree(WEB / 'masters', OUT / 'masters', dirs_exist_ok=True, ignore=shutil.ignore_patterns('.*'))   # the head for each zone, in the app and on notifications
 # install files (icon, manifest, offline worker), privacy page and hosting headers
 for f in (WEB / 'pwa').iterdir():
     if f.name == 'icon.svg':
@@ -70,7 +71,7 @@ for f in (WEB / 'pwa').iterdir():
         data = data.replace(b'CONTACT_EMAIL', CONTACT_EMAIL.encode())
     (OUT / f.name).write_bytes(data)
 # the offline worker gets a list of every file and its fingerprint, so phones only download what changed
-CORE = [*PAGES, *EXTRAS, 'manifest.webmanifest', 'icon-192.png']
+CORE = [*PAGES, *EXTRAS, 'manifest.webmanifest', 'icon-192.png'] + sorted('masters/' + f.name for f in (WEB / 'masters').glob('*.jpg'))
 def print_of(f): return hashlib.sha256((OUT / f).read_bytes()).hexdigest()[:16]
 LAZY = ['foods-au.json', 'foods-extra.json', 'bible-kw.json'] + sorted('crew/' + f.name for f in (OUT / 'crew').iterdir() if f.is_file() and not f.name.startswith('.'))
 sw = (WEB / 'pwa' / 'sw.js').read_text()
