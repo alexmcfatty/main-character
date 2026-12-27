@@ -9,7 +9,7 @@ import Toybox.Time;
 import Toybox.Timer;
 import Toybox.WatchUi;
 
-// Stay Delusional on the wrist: shows the next week's planned sessions and hands the chosen one to the watch's own activity
+// Stay Delusional on the wrist: a screen per day, yesterday to 6 days ahead, with that day's planned sessions. Opens on today. It hands the chosen one to the watch's own activity
 // (Run, Bike, Bike Indoor, Pool Swim, Strength). Everything it says about a session comes from the server, so new kinds of
 // session don't need a new version of this app.
 // First open: the watch asks the server for a secret and a short code. Typing the code into the app links the two.
@@ -26,10 +26,20 @@ class SDApp extends Application.AppBase {
 
 class SDView extends WatchUi.View {
     private var _runs as Array = [];      // [{"i" id, "w" when, "h" headline, "n" name, "k" sport, "o" its colour, "p" what START does, "b" where to look if it can't be opened, "c" choices}]
-    private var _at as Number = 0;        // the run on screen
+    private var _at as Number = 0;        // the session picked
+    private var _days as Array = [];      // [[title, first session, one past the last, days from today]], worked out from _runs
+    private var _moved as Boolean = false; // UP or DOWN was pressed, so a fresh plan doesn't jump back to today
     private var _code as String or Null = null;
     private var _msg as String = "Loading...";
-    private var _busy as Boolean = false;
+    private var _busy as Boolean = false;      // checking the plan. Never holds up the buttons
+    private var _loading as Boolean = false;   // a session is on its way from the phone
+    private var _quiet as Boolean = false;     // ...today's, fetched ahead of time so START is instant
+    private var _job as Dictionary = {};       // the session being loaded
+    private var _after as Array or Null = null; // START pressed on another session while a quiet one was loading: [session, choice]
+    private var _tried as String = "";         // the session last fetched ahead of time, so a failure isn't repeated
+    private var _fresh as Number or Null = null; // when the plan was last checked
+    private var _fit as Dictionary = {};       // text -> the biggest font it fits in: measuring is the slow part of drawing
+    private var _pics as Dictionary = {};      // sport -> its symbol, drawn once
     private var _timer as Timer.Timer or Null = null;
     private var _polls as Number = 0;
     private var _pick as Number = 0;      // the choice being loaded
@@ -41,12 +51,58 @@ class SDView extends WatchUi.View {
     function initialize() {
         View.initialize();
         var l = Application.Storage.getValue("runs");
-        if (l instanceof Array) { _runs = l; _msg = ""; }
+        if (l instanceof Array) { _runs = l; _msg = ""; group(); _at = home(); }
+    }
+
+    // ---------- days ----------
+    // The watch names the days itself, so a plan saved yesterday still says the right thing with no phone around
+    private function group() as Void {
+        var names = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
+        var t = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+        var now = Time.Gregorian.moment({ :year => t.year, :month => t.month as Number, :day => t.day, :hour => 12 }).value();
+        var keep = [], days = [], last = null;
+        for (var i = 0; i < _runs.size(); i++) {
+            var r = _runs[i] as Dictionary, d = r["d"], off = null, title = r["w"] instanceof String ? r["w"] as String : "";
+            if (d instanceof String && d.length() == 10) {
+                var y = d.substring(0, 4).toNumber(), m = d.substring(5, 7).toNumber(), a = d.substring(8, 10).toNumber();
+                if (y != null && m != null && a != null) {
+                    off = Math.round((Time.Gregorian.moment({ :year => y, :month => m, :day => a, :hour => 12 }).value() - now) / 86400.0).toNumber();
+                    if (off < -1) { continue; }
+                    title = off == -1 ? "YESTERDAY" : off == 0 ? "TODAY" : off == 1 ? "TOMORROW" : names[((t.day_of_week as Number) - 1 + off) % 7];
+                }
+            }
+            if (days.size() == 0 || !title.equals(last)) { days.add([title, keep.size(), keep.size(), off]); last = title; }
+            keep.add(r);
+            days[days.size() - 1][2] = keep.size();
+        }
+        _runs = keep;
+        _days = days;
+        if (_at >= _runs.size()) { _at = 0; }
+    }
+    // where to open: today's first session still to do, or today itself when it's a rest day or all done
+    private function home() as Number {
+        for (var i = 0; i < _days.size(); i++) {
+            var d = _days[i] as Array;
+            if (d[3] != null && (d[3] as Number) < 0) { continue; }
+            var j = todo(d);
+            return j != null ? j : d[1] as Number;
+        }
+        return 0;
+    }
+    private function todo(d as Array) as Number or Null {
+        for (var j = d[1] as Number; j < (d[2] as Number); j++) { if ((_runs[j] as Dictionary)["z"] == null) { return j; } }
+        return null;
+    }
+    private function day() as Number {
+        for (var i = 0; i < _days.size(); i++) { if (_at < ((_days[i] as Array)[2] as Number)) { return i; } }
+        return 0;
     }
 
     function onShow() as Void {
         var w = _want;
         if (w != null) { _want = null; load(w); return; }
+        // straight back from a menu: the plan was only just checked
+        if (_fresh != null && _runs.size() > 0 && (System.getTimer() - (_fresh as Number)).abs() < 60000) { return; }
         refresh();
     }
     // picked from the menu: load it once this screen is back
@@ -56,12 +112,18 @@ class SDView extends WatchUi.View {
     // ---------- drawing ----------
     private function line(dc as Graphics.Dc, y as Number, fonts as Array, s as String, color as Number) as Void {
         var h = dc.getHeight(), r = h / 2.0, dy = y * h / 100 - r;
-        var room = 2 * Math.sqrt(r * r - dy * dy) - 26, f = fonts[fonts.size() - 1];
-        for (var i = 0; i < fonts.size(); i++) {
-            if (dc.getTextWidthInPixels(s, fonts[i]) <= room) { f = fonts[i]; break; }
+        var key = y + "|" + s, f = _fit[key];
+        if (f == null) {
+            var room = 2 * Math.sqrt(r * r - dy * dy) - 26;
+            f = fonts[fonts.size() - 1];
+            for (var i = 0; i < fonts.size(); i++) {
+                if (dc.getTextWidthInPixels(s, fonts[i]) <= room) { f = fonts[i]; break; }
+            }
+            if (_fit.size() > 90) { _fit = {}; }
+            _fit[key] = f;
         }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dc.getWidth() / 2, y * h / 100, f, s, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(dc.getWidth() / 2, y * h / 100, f as Graphics.FontDefinition, s, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     function onUpdate(dc as Graphics.Dc) as Void {
@@ -88,25 +150,51 @@ class SDView extends WatchUi.View {
         }
         var r = _runs[_at] as Dictionary;
         if (r["o"] instanceof Number) { Y = r["o"] as Number; }  // each sport has its own colour, from the server
-        var pic = icon(dc, r["k"], Y);
-        line(dc, pic ? 29 : 20, small, r["w"] as String, Y);
-        line(dc, pic ? 46 : 42, big, r["h"] as String, W);
-        line(dc, pic ? 63 : 60, mid, r["n"] as String, G);
-        line(dc, 80, small, _msg.length() > 0 ? _msg : (r["p"] instanceof String ? r["p"] as String : "START to begin"), _msg.length() > 0 ? W : Y);
-        // which run of the week this is, down the left edge
-        if (_runs.size() > 1) {
-            var h = dc.getHeight(), n = _runs.size(), gap = h / 20.0;
+        var off = r["z"] != null, at = day(), D = _days[at] as Array, first = D[1] as Number, many = (D[2] as Number) - first;
+        if (off) { Y = Graphics.COLOR_LT_GRAY; }
+        if (many == 1) {
+            var pic = !off && symbol(dc, r["k"], Y);
+            line(dc, pic ? 29 : 24, small, D[0] as String, Y);
+            line(dc, pic ? 46 : 46, big, r["h"] as String, W);
+            line(dc, pic ? 63 : 62, mid, r["n"] as String, G);
+        } else {
+            // several that day: the picked one big, the others a line each
+            line(dc, 14, small, D[0] as String, W);
+            var row = many == 2 ? 15 : many == 3 ? 12 : 26 / (many - 1), y = 49 - (28 + row * (many - 1)) / 2;
+            for (var i = 0; i < many; i++) {
+                var s = _runs[first + i] as Dictionary;
+                if (first + i == _at) {
+                    line(dc, y + 9, big, s["h"] as String, W);
+                    line(dc, y + 22, small, s["n"] as String, Y);
+                    y += 28;
+                } else {
+                    line(dc, y + row / 2, small, (s["n"] as String) + ": " + (s["h"] as String), G);
+                    y += row;
+                }
+            }
+        }
+        var hint = r["p"] instanceof String ? r["p"] as String : "START to begin";
+        if (off) {
+            // nothing to start here. If yesterday's was missed, point to it
+            var b = _days[0] as Array;
+            hint = D[3] != null && D[3] == 0 && at > 0 && b[3] == -1 && todo(D) == null && todo(b) != null ? "UP for yesterday" : "";
+        }
+        if (_msg.length() > 0) { line(dc, 80, small, _msg, W); }
+        else if (hint.length() > 0) { line(dc, 80, small, hint, Y); }
+        // which day of the week this is, down the left edge
+        if (_days.size() > 1) {
+            var h = dc.getHeight(), n = _days.size(), gap = h / 20.0;
             if (gap * n > h * 0.42) { gap = h * 0.42 / n; }
             for (var i = 0; i < n; i++) {
-                dc.setColor(i == _at ? Y : Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-                dc.fillCircle(12, h / 2 + (i - (n - 1) / 2.0) * gap, i == _at ? 4 : (n > 9 ? 2 : 3));
+                dc.setColor(i == at ? Y : Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+                dc.fillCircle(12, h / 2 + (i - (n - 1) / 2.0) * gap, i == at ? 4 : (n > 9 ? 2 : 3));
             }
         }
     }
 
     // ---------- the sport's symbol, drawn so it's sharp on every screen size and takes the sport's colour ----------
     private function path(dc as Graphics.Dc, p as Array, pen as Float) as Void {
-        var u = dc.getHeight() * 0.0078, x = dc.getWidth() / 2, y = dc.getHeight() * 0.148;
+        var u = _u > 0 ? _u : dc.getHeight() * 0.0078, x = _u > 0 ? _ox : dc.getWidth() / 2, y = _u > 0 ? _oy : dc.getHeight() * 0.148;
         dc.setPenWidth(Math.round(pen * u).toNumber() > 1 ? Math.round(pen * u).toNumber() : 1);
         for (var i = 0; i + 3 < p.size(); i += 2) {
             dc.drawLine(x + p[i] * u, y + p[i + 1] * u, x + p[i + 2] * u, y + p[i + 3] * u);
@@ -114,9 +202,34 @@ class SDView extends WatchUi.View {
         }
     }
     private function dot(dc as Graphics.Dc, cx as Numeric, cy as Numeric, r as Numeric, ring as Boolean) as Void {
-        var u = dc.getHeight() * 0.0078, x = dc.getWidth() / 2 + cx * u, y = dc.getHeight() * 0.148 + cy * u;
+        var u = _u > 0 ? _u : dc.getHeight() * 0.0078, x = (_u > 0 ? _ox : dc.getWidth() / 2) + cx * u, y = (_u > 0 ? _oy : dc.getHeight() * 0.148) + cy * u;
         if (ring) { dc.setPenWidth(Math.round(1.6 * u).toNumber()); dc.drawCircle(x, y, r * u); } else { dc.fillCircle(x, y, r * u); }
     }
+    // the symbol takes dozens of strokes, so it's drawn once and then stamped. Older watches without room for that draw it each time
+    private function symbol(dc as Graphics.Dc, k as Object or Null, color as Number) as Boolean {
+        if (!(k instanceof String) || !(Graphics has :createBufferedBitmap)) { return icon(dc, k, color); }
+        var key = (k as String) + color.toString(), p = _pics[key], w = dc.getWidth(), h = dc.getHeight(), top = (h * 0.045).toNumber(), side = (h * 0.21).toNumber();
+        try {
+            if (p == null || (p as Graphics.BufferedBitmapReference).get() == null) {
+                p = Graphics.createBufferedBitmap({ :width => side, :height => side });
+                var b = (p as Graphics.BufferedBitmapReference).get() as Graphics.BufferedBitmap or Null;
+                if (b == null) { return icon(dc, k, color); }
+                var d = b.getDc();
+                d.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+                d.clear();
+                _ox = side / 2; _oy = h * 0.148 - top; _u = h * 0.0078;
+                var ok = icon(d, k, color);
+                _u = 0.0;
+                if (!ok) { return false; }
+                _pics[key] = p;
+            }
+            dc.drawBitmap(w / 2 - side / 2, top, p as Graphics.BufferedBitmapReference);
+            return true;
+        } catch (e) { _u = 0.0; return icon(dc, k, color); }
+    }
+    private var _ox as Numeric = 0;
+    private var _oy as Numeric = 0;
+    private var _u as Float = 0.0;             // set while drawing into a stamp
     private function icon(dc as Graphics.Dc, k as Object or Null, color as Number) as Boolean {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
@@ -173,7 +286,7 @@ class SDView extends WatchUi.View {
             return;
         }
         var d = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT);
-        get({ "a" => "list", "r" => "0.3.0", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
+        get({ "a" => "list", "r" => "0.4.0", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
             Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON, method(:onList));
     }
 
@@ -223,7 +336,7 @@ class SDView extends WatchUi.View {
             // not linked any more, or the code ran out: start again with a fresh one
             Application.Storage.deleteValue("token");
             Application.Storage.deleteValue("runs");
-            _runs = []; _at = 0; _failed = false; _msg = "Loading...";
+            _runs = []; _days = []; _at = 0; _moved = false; _failed = false; _msg = "Loading...";
             refresh();
             return;
         }
@@ -231,9 +344,20 @@ class SDView extends WatchUi.View {
         stopPolling();
         _code = null;
         Application.Storage.deleteValue("code");
-        _runs = data["l"] as Array;
-        if (_at >= _runs.size()) { _at = 0; }
-        Application.Storage.setValue("runs", _runs as Array<Application.PropertyValueType>);
+        _fresh = System.getTimer();
+        if (_loading && !_quiet || _after != null) { return; }  // don't swap the list under a session that's opening
+        var now = data["l"] as Array;
+        if (!now.toString().equals(_runs.toString())) {
+            // stay on the session you were looking at, wherever it is in the new list. Not touched yet: today's
+            var id = _runs.size() > 0 ? (_runs[_at] as Dictionary)["i"] : null;
+            _runs = now; _at = 0;
+            Application.Storage.setValue("runs", _runs as Array<Application.PropertyValueType>);
+            group();
+            var found = false;
+            for (var i = 0; i < _runs.size(); i++) { if ((_runs[i] as Dictionary)["i"].equals(id)) { _at = i; found = true; break; } }
+            if (!found || !_moved) { _at = home(); }
+        }
+        ahead();
         if (_failed && _runs.size() > 0) { _failed = false; WatchUi.requestUpdate(); return; }
         _failed = false;
         say(_runs.size() > 0 ? "" : "Nothing planned\nthis week");
@@ -241,15 +365,17 @@ class SDView extends WatchUi.View {
 
     // ---------- buttons ----------
     function move(by as Number) as Void {
-        if (_runs.size() < 2 || _busy) { return; }
+        if (_runs.size() < 2 || _loading && !_quiet || _after != null) { return; }
         _at = (_at + by + _runs.size()) % _runs.size();
+        _moved = true;
         say("");
     }
 
     function start() as Void {
-        if (_busy) { return; }
+        if (_loading && !_quiet || _after != null) { return; }
         if (_runs.size() == 0) { if (_code == null) { say("Loading..."); } refresh(); return; }
-        if (!System.getDeviceSettings().phoneConnected) { openSaved("Connect your phone"); return; }
+        if ((_runs[_at] as Dictionary)["z"] != null) { return; }  // a rest day, or already done
+        if (!System.getDeviceSettings().phoneConnected) { openSaved(_runs[_at] as Dictionary, "Connect your phone"); return; }
         // outside or indoors? 25 m or 50 m pool? Ask before loading
         var r = _runs[_at] as Dictionary, c = r["c"];
         if (c instanceof Array && c.size() > 1) {
@@ -262,43 +388,91 @@ class SDView extends WatchUi.View {
     }
 
     function load(choice as Number) as Void {
-        if (_busy || _runs.size() == 0) { return; }
+        if (_runs.size() == 0) { return; }
+        var r = _runs[_at] as Dictionary, w = ready(r, choice);
+        if (w != null) { open(w); return; }              // already on the watch and still the same session
+        if (_loading) {
+            if (_job["i"].equals(r["i"]) && _pick == choice) { _quiet = false; }  // it's on its way: open it when it lands
+            else { _after = [r, choice]; }
+            say("Loading...");
+            return;
+        }
+        begin(r, choice, false);
+    }
+    private function begin(r as Dictionary, choice as Number, quiet as Boolean) as Void {
+        _job = r;
         _pick = choice;
+        _quiet = quiet;
         _again = false;
         fetch();
     }
+    // the copy on the watch, if it's exactly what the plan says now. The server marks each version of a session with "x"
+    private function ready(r as Dictionary, choice as Number) as PersistedContent.Workout or Null {
+        var k = kept()[r["i"]], x = r["x"];
+        if (!(x instanceof String) || !(k instanceof Array) || k.size() < 5 || !x.equals(k[3]) || k[4] != choice) { return null; }
+        return saved(k[0]);
+    }
+    private function saved(id as Object or Null) as PersistedContent.Workout or Null {
+        var it = PersistedContent.getAppWorkouts(), w = it.next() as PersistedContent.Workout or Null;
+        while (w != null) {
+            if (w.getId().equals(id)) { return w; }
+            w = it.next() as PersistedContent.Workout or Null;
+        }
+        return null;
+    }
+    // fetch today's session before it's asked for, so START opens it straight away. Quietly, once, and only with plenty of room
+    private function ahead() as Void {
+        if (_loading || _runs.size() == 0) { return; }
+        var r = _runs[home()] as Dictionary, x = r["x"];
+        if (!(x instanceof String) || r["z"] != null || !"TODAY".equals(r["w"]) || _tried.equals(x) || ready(r, 0) != null || count() > 18) { return; }
+        _tried = x;
+        begin(r, 0, true);
+    }
     private function fetch() as Void {
-        _busy = true;
+        _loading = true;
         _had = ids();
-        say("Loading...");
-        get({ "a" => "fit", "i" => (_runs[_at] as Dictionary)["i"], "v" => _pick }, Communications.HTTP_RESPONSE_CONTENT_TYPE_FIT, method(:onRun));
+        if (!_quiet) { say("Loading..."); }
+        get({ "a" => "fit", "i" => _job["i"], "v" => _pick }, Communications.HTTP_RESPONSE_CONTENT_TYPE_FIT, method(:onRun));
     }
 
     function onRun(code as Number, data as Dictionary or String or PersistedContent.Iterator or Null) as Void {
-        _busy = false;
+        _loading = false;
+        var next = _after;
+        if (_quiet) {
+            // nobody is waiting for this one: keep it if it came, say nothing if it didn't
+            if (code == 200) {
+                var got = data instanceof PersistedContent.Iterator ? data.next() as PersistedContent.Workout or Null : null;
+                if (got == null) { got = added(); }
+                if (got != null) { keep(got); }
+            }
+            _quiet = false;
+            if (next != null) { _after = null; begin(next[0] as Dictionary, next[1] as Number, false); }
+            return;
+        }
         if (code == 200) {
             var run = data instanceof PersistedContent.Iterator ? data.next() as PersistedContent.Workout or Null : null;
             if (run == null) { run = added(); }
             if (run != null) { keep(run); open(run); return; }
             if (full()) { makeRoom(); return; }
             // saved, but this watch won't let an app open that kind of session: say where it is
-            var b = (_runs[_at] as Dictionary)["b"];
+            var b = _job["b"];
             say(b instanceof String ? b : "Look in Workouts");
             return;
         }
         if (code == Communications.STORAGE_FULL) { makeRoom(); return; }
-        if (openSaved(code == 404 ? "Plan changed" : "Didn't load (" + code + ")")) { return; }
+        if (openSaved(_job, code == 404 ? "Plan changed" : "Didn't load (" + code + ")")) { return; }
         // the plan may have moved, or the watch may have been unlinked: check, but leave the message up
         _failed = true;
         refresh();
     }
 
     // A Fenix 7 holds about 25 workouts, counting every sport, Garmin's own and other apps'. Close to that, new ones don't save.
-    private function full() as Boolean {
+    private function count() as Number {
         var it = PersistedContent.getWorkouts(), n = 0;
         while (it.next() != null) { n++; }
-        return n >= 24;
+        return n;
     }
+    private function full() as Boolean { return count() >= 24; }
     // give up our own saved sessions first, then try once more
     private function makeRoom() as Void {
         if (!_again && ids().size() > 0) {
@@ -326,7 +500,7 @@ class SDView extends WatchUi.View {
         return null;
     }
 
-    // Which workout on the watch is which session: {session id => [workout id, headline, when saved]}. Watches cut long names short, so names can't be trusted.
+    // Which workout on the watch is which session: {session id => [workout id, headline, when saved, version, choice]}. Watches cut long names short, so names can't be trusted.
     private function kept() as Dictionary {
         var k = Application.Storage.getValue("kept");
         return k instanceof Dictionary ? k as Dictionary : {};
@@ -334,13 +508,13 @@ class SDView extends WatchUi.View {
 
     // The last 7 loaded stay on the watch while they're in the plan, for when the phone isn't there. No more than that: the watch only holds about 25
     private function keep(run as PersistedContent.Workout) as Void {
-        var was = kept(), now = {}, r = _runs[_at] as Dictionary, stay = [run.getId()] as Array;
-        now[r["i"]] = [run.getId(), r["h"], Time.now().value()];
+        var was = kept(), now = {}, r = _job, stay = [run.getId()] as Array;
+        now[r["i"]] = [run.getId(), r["h"], Time.now().value(), r["x"] instanceof String ? r["x"] : "", _pick];
         for (var n = 0; n < 6; n++) {
             var best = null, id = null;
             for (var i = 0; i < _runs.size(); i++) {
                 var x = _runs[i] as Dictionary, k = was[x["i"]] as Array or Null;
-                if (k != null && k.size() == 3 && now[x["i"]] == null && k[1].equals(x["h"]) && (best == null || (k[2] as Number) > (best[2] as Number))) { best = k; id = x["i"]; }
+                if (k != null && k.size() >= 3 && now[x["i"]] == null && k[1].equals(x["h"]) && (best == null || (k[2] as Number) > (best[2] as Number))) { best = k; id = x["i"]; }
             }
             if (best != null) { now[id] = best; stay.add(best[0]); }
         }
@@ -360,14 +534,11 @@ class SDView extends WatchUi.View {
     }
 
     // no signal: use the copy already on the watch, but only if it's the session on screen
-    private function openSaved(otherwise as String) as Boolean {
-        var r = _runs[_at] as Dictionary, k = kept()[r["i"]];
+    private function openSaved(r as Dictionary, otherwise as String) as Boolean {
+        var k = kept()[r["i"]];
         if (k != null && k[1].equals(r["h"])) {
-            var it = PersistedContent.getAppWorkouts(), w = it.next() as PersistedContent.Workout or Null;
-            while (w != null) {
-                if (w.getId() == k[0]) { open(w); return true; }
-                w = it.next() as PersistedContent.Workout or Null;
-            }
+            var w = saved(k[0]);
+            if (w != null) { open(w); return true; }
         }
         say(otherwise);
         return false;

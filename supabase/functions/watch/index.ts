@@ -4,7 +4,7 @@
 //
 // The watch calls it with GET. It has no sign-in, so it holds its own secret and sends it as the x-watch-token header:
 //   ?a=pair              a new watch: {s:'pair', t:<secret>, c:<code>}. The code lasts 10 minutes
-//   ?a=list&d=YYYY-MM-DD {s:'wait'} until the code is typed into the app, then {s:'ok', l:[{i,w:'TODAY',h:'5 km',n:'Easy run',p:'START to run it',c?:['Outside','Indoors']}]};
+//   ?a=list&d=YYYY-MM-DD {s:'wait'} until the code is typed into the app, then {s:'ok', l:[{i,x:<version>,d:<day>,z?:1 (nothing to start),w:'TODAY',h:'5 km',n:'Easy run',p:'START to run it',c?:['Outside','Indoors']}]};
 //                        {s:'new'} when the watch isn't known any more and should ask for a new code
 //   ?a=fit&i=<id>&v=<n>  that session as a workout file. v picks one of its choices (c in the list), such as indoors
 // The app calls it with POST and the signed-in person's Supabase token:
@@ -41,11 +41,12 @@ function pick(n) {
 const iso = (ms) => new Date(ms).toISOString();
 
 const isDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s ?? '') && !isNaN(Date.parse(s + 'T00:00:00Z'));
+const DAYS = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
 const WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], MO = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-function when(d, today) {
+function when(d, today, days) {
   if (!d) return 'NEXT UP';
   const n = Math.round((Date.parse(d) - Date.parse(today)) / 864e5), x = new Date(d + 'T00:00:00Z');
-  return n === 0 ? 'TODAY' : n === 1 ? 'TOMORROW' : `${WD[x.getUTCDay()]} ${x.getUTCDate()} ${MO[x.getUTCMonth()]}`;
+  return n === 0 ? 'TODAY' : n === 1 ? 'TOMORROW' : days ? (n === -1 ? 'YESTERDAY' : DAYS[x.getUTCDay()]) : `${WD[x.getUTCDay()]} ${x.getUTCDate()} ${MO[x.getUTCMonth()]}`;
 }
 
 async function pair(req) {
@@ -71,11 +72,15 @@ async function watch(req, url) {
   if (a === 'list') {
     must(await admin.from('watch_links').update({ seen_at: iso(Date.now()) }).eq('token_hash', row.token_hash));
     const d = url.searchParams.get('d'), today = isDay(d) ? d : iso(Date.now()).slice(0, 10);
-    return json(req, { s: 'ok', l: runs.filter((r) => r && (!r.d || r.d >= today)).slice(0, 20).map((r) => ({ i: String(r.id), w: when(r.d, today), h: String(r.h), n: String(r.n), p: String(r.p ?? 'START to begin'), b: LOOK.find((x) => x[0] === r.k)?.[1] ?? 'Look in Workouts', k: String(r.k ?? 'run'), o: COLOUR.find((x) => x[0] === r.k)?.[1] ?? 0xffaa00, ...(Array.isArray(r.v) && r.v.length > 1 ? { c: r.v.map((x) => String(x.n)) } : {}) })) });
+    // 0.4 and later show a week by day: yesterday, rest days and finished sessions (z) too. Older ones only list what's still to do
+    const days = (url.searchParams.get('r') ?? '') >= '0.4', from = days ? iso(Date.parse(today) - 864e5).slice(0, 10) : today;
+    const L = runs.filter((r) => r && (!r.d || r.d >= from) && (days || !r.z)).slice(0, days ? 32 : 20);
+    const X = await Promise.all(L.map(async (r) => (await hash(JSON.stringify([r.f, r.v]))).slice(0, 10)));   // changes whenever the workout itself does
+    return json(req, { s: 'ok', l: L.map((r, n) => ({ i: String(r.id), x: X[n], w: when(r.d, today, days), ...(days ? { d: String(r.d ?? '') } : {}), ...(r.z ? { z: 1 } : {}), h: String(r.h), n: String(r.n), p: String(r.p ?? 'START to begin'), b: LOOK.find((x) => x[0] === r.k)?.[1] ?? 'Look in Workouts', k: String(r.k ?? 'run'), o: COLOUR.find((x) => x[0] === r.k)?.[1] ?? 0xffaa00, ...(Array.isArray(r.v) && r.v.length > 1 ? { c: r.v.map((x) => String(x.n)) } : {}) })) });
   }
   if (a === 'fit') {
     const r = runs.find((x) => x && String(x.id) === url.searchParams.get('i'));
-    if (!r) return json(req, { error: 'That session has moved' }, 404);
+    if (!r || r.z) return json(req, { error: 'That session has moved' }, 404);
     const v = Array.isArray(r.v) ? r.v[Number(url.searchParams.get('v')) || 0] : null; // outside or indoors, 25 m or 50 m pool
     return new Response(Uint8Array.from(atob(v?.f ?? r.f), (c) => c.charCodeAt(0)), { headers: { ...cors(req), 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store' } });
   }
