@@ -47,6 +47,8 @@ for f in EXTRAS:
 shutil.copy(ROOT / 'food' / 'foods-au.json', OUT / 'foods-au.json')
 shutil.copy(ROOT / 'food' / 'foods-extra.json', OUT / 'foods-extra.json')
 shutil.copy(ROOT / 'sanctum' / 'bible-kw.json', OUT / 'bible-kw.json')   # Bible chapter key words (World English Bible, public domain)
+(OUT / 'watch').mkdir(exist_ok=True)
+shutil.copy(ROOT / 'garmin-watch' / 'test-run.fit', OUT / 'watch' / 'test-run.fit')   # one test run for the Garmin watch app
 shutil.copytree(ROOT / 'siege' / 'crew', OUT / 'crew', dirs_exist_ok=True)   # Siege's raider pictures
 # install files (icon, manifest, offline worker), privacy page and hosting headers
 for f in (WEB / 'pwa').iterdir():
