@@ -42,6 +42,8 @@ for name, src in PAGES.items():
         html = html[:a] + '\n' + HEAD + html[a:]
         b = html.rindex('</body>')
         html = html[:b] + READY + TAIL + '\n' + html[b:]
+    if '__PRACTICES__' in html:   # the mind practices' rules, shared by the Standards page and the Games and Chess page
+        assert html.count('__PRACTICES__') == 1; html = html.replace('__PRACTICES__', (ROOT / 'sanctum' / 'practices.js').read_text())
     c = html.index('<meta charset="utf-8">') + len('<meta charset="utf-8">')
     html = html[:c] + '<script>' + (WEB / 'nofill.js').read_text().strip() + '</script>' + html[c:]   # no "AutoFill Contact" over the keyboard
     # fonts load alongside the page instead of holding it up

@@ -161,25 +161,57 @@ footer{padding-block:20px 28px;color:var(--soft);font-size:13px}
 .toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .toast button{background:var(--gold);color:var(--goldk);border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;flex:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.lnk{background:none;border:0;padding:0 2px;min-height:44px;color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.ib{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--soft);font:italic 700 13px/1 Georgia,serif;padding:0;position:relative;flex:none;display:inline-grid;place-items:center}
+.ib::after{content:"";position:absolute;inset:-8px}
+.ib:hover{color:var(--ink);border-color:var(--soft)}
+.refl{display:grid;gap:14px}
+.gr{display:grid;gap:8px}
+.gi{position:relative;display:block}
+.gi span{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-size:13px;font-weight:700;pointer-events:none}
+.gi input{padding-left:46px}
+.jt{display:flex;gap:8px;align-items:center}
+.jt .btn{flex:1 1 auto;white-space:normal;text-align:center}
+.help{background:var(--s2);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;color:var(--soft)}
+.help b{color:var(--ink)}
+.pvok{font-size:11px;font-weight:700;color:var(--gold,#c8a24a);margin-left:6px}.pvno{font-size:11px;color:var(--soft,#999);margin-left:6px}.pvhint{display:block;color:var(--soft)}
+.pnote{display:block;width:100%;margin-top:6px;min-height:38px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px}
+#rdc{margin:16px 0}.rdbox{padding:16px;border:1px solid var(--line);border-radius:16px}.rdbox h3{margin:4px 0 6px}.rdbar{height:8px;border-radius:99px;background:color-mix(in srgb,currentColor 10%,transparent);overflow:hidden;margin:8px 0 6px}.rdbar i{display:block;height:100%;background:var(--accent,#b98bb0)}
+.rdf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}.rdf label,.rdsum{display:grid;gap:4px;font-size:13px}.rdf input,.rdf select,.rdsum textarea,.rdbox label input{width:100%;min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit}
+.rdsum textarea{min-height:110px;margin-top:4px}.rdbad{color:#d4574b!important}.rdok{margin:10px 0}.seg2{display:flex;gap:8px;margin:10px 0}.opt2{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit}.opt2[aria-pressed=true]{border-color:var(--accent,#b98bb0);font-weight:700}
+.rdfin{margin:10px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold,#c8a24a) 14%,transparent)}
+.rdokc{color:var(--acc,#b98bb0)!important}.calnav{display:flex;align-items:center;justify-content:space-between;margin:10px 0 6px}.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.calg>span{font-size:11px;color:var(--soft,#999);padding:2px 0}
+.cd{aspect-ratio:1;border-radius:10px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;font-size:13px;opacity:.45}.cd.has{opacity:1;border-color:var(--line);background:color-mix(in srgb,var(--acc,#b98bb0) 16%,transparent);font-weight:700}.cd.t{outline:2px solid var(--acc,#b98bb0);outline-offset:-2px}.cd.sel{background:var(--acc,#b98bb0);color:#fff}
+.dv{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.dv h3{margin:0 0 6px}.dv h4{margin:12px 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft,#999)}.dv ol,.dv ul{margin:0;padding-left:20px}.dvj{white-space:normal;line-height:1.5;margin:4px 0}
+.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+textarea{padding:12px 14px;line-height:1.6;resize:vertical}select{color-scheme:inherit}select option{color:initial}#jr{min-height:130px}
+/* one column: today's score, the list, then everything else folded away */
+.wrap{max-width:720px}.top{display:block;padding-block:16px 12px}
+.score{display:grid;grid-template-columns:72px minmax(0,1fr) 104px;gap:14px;align-items:center;padding:14px 16px;margin-bottom:12px}.rw{width:72px;height:72px}.rw b{font-size:18px}
+#cnt{font:650 17px/1.25 Archivo,Inter,sans-serif;margin:0}#msg{display:block;border:0;padding:0;margin-top:3px}
+.week{gap:4px;margin:0}.week i{height:36px;border-radius:5px;margin-bottom:4px}.week i span{border-radius:5px 5px 0 0}.week div{font-size:10px}
+.habit{min-height:64px;padding:9px 0;gap:12px;grid-template-columns:44px minmax(0,1fr) auto}.chk{width:44px;height:44px}
+.grp{font-size:13px;font-weight:600;color:var(--soft);padding:16px 0 6px;border-top:1px solid var(--line)}.grp:first-child{border-top:0;padding-top:12px}.grp+.habit{border-top:0}
+.do{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:none;font-weight:600;font-size:14px;color:var(--acc)}.editing .do,.editing .pnote,.editing .pvhint{display:none}
+.folds{display:grid;gap:10px;padding-block:8px 32px}.fold>summary{display:grid;grid-template-columns:auto minmax(0,1fr) 22px;gap:12px;align-items:center;min-height:60px;padding:0 16px;cursor:pointer;list-style:none}.fold>summary::-webkit-details-marker{display:none}
+.fold h2{font-size:17px}.fold>summary span{text-align:right;font-size:13px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cv{width:22px;height:22px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.fold[open] .cv{transform:rotate(180deg)}
+.fold>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:20px}.fb{padding:0 16px 18px;display:grid;gap:12px}.refl{display:block}.fold .rdbox{border:0;padding:0}.rdf select{min-height:48px;padding:0 12px;font-size:16px;border-radius:12px;background:var(--bg)}.rdf input{min-height:48px;border-radius:12px}.rdbar i{background:var(--acc)}.opt2{min-height:44px}.opt2[aria-pressed=true]{border-color:var(--acc)}#rdc{margin:0}.fold .grid{padding:4px 0 0;margin:0}.fold .packs{margin:0 -16px;padding-inline:16px;scroll-padding-inline:16px}.pack{background:var(--s2);box-shadow:none}
+@media(max-width:340px){.score{grid-template-columns:64px minmax(0,1fr)}.week{grid-column:1/-1}.rw{width:64px;height:64px}}
 </style>
 </head>
 <body>
 <div class="wrap top">
-<div id="left">
 <h1>Daily standards</h1>
 <p class="date" id="date"></p>
+<section class="score card" aria-label="Today"><div class="rw"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="50" fill="none" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg><b id="pct">0%</b></div><div class="sc1"><b id="cnt"></b><span class="small muted" id="msg"></span></div><div class="week" id="week" role="img" aria-label="Last 7 days"></div></section>
+<div id="left">
 <div id="ssm" class="tip" hidden><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h4v-4h4v-4h4V6h4"/></svg></span><div><b>Start small, then stack</b><span class="small muted" id="ssmt"></span><div class="acts"><button class="btn g sm" type="button" id="ssmok">Got it</button></div></div></div>
 <div id="dup" class="tip" hidden><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></span><div><b>Already covered</b><span class="small muted" id="dupt"></span><div class="acts"><button class="btn sm" type="button" data-dup="go">Tidy up</button><button class="btn g sm" type="button" data-dup="keep">Keep both</button></div></div></div>
 <div id="sup" class="tip" hidden><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5a5 5 0 01-7-7l10-10a5 5 0 017 7zM8.5 8.5l7 7"/></svg></span><div><b>Take supplements?</b><span class="small muted">Add it as a daily standard. Tick it, or snap a photo to prove it.</span><div class="acts"><button class="btn sm" type="button" data-sup="add">Add it</button><button class="btn g sm" type="button" data-sup="no">No thanks</button></div></div></div>
+<div id="jrec" class="tip" hidden><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></span><div><b>Recommended: journal most days</b><span class="small muted">Five minutes of gratitudes and a few lines clears your head and shows your progress. Totally optional.</span><div class="acts"><button class="btn sm" type="button" data-jrec="add">Add it</button><button class="btn g sm" type="button" data-jrec="no">No thanks</button></div></div></div>
 <div class="card" id="list"></div>
-<div class="add"><div class="addrow"><input id="new" placeholder="Add a standard" aria-label="New habit"><button class="btn" id="addb">Add</button></div><div class="tools"><button class="btn g" id="edit">Edit list</button><button class="btn g" id="impb">Import from Claude</button></div></div>
+<div class="add"><div class="addrow"><input id="new" placeholder="Add a standard" aria-label="New standard"><button class="btn" id="addb">Add</button></div><div class="tools"><button class="btn g" id="edit">Edit list</button><button class="btn g" id="impb">Import from Claude</button></div></div>
 </div>
-<aside class="score card">
-<div class="ring"><div class="rw"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="50" fill="none" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg><b id="pct">0%</b></div>
-<div><span class="eyebrow">Today</span><span id="cnt"></span></div></div>
-<div><span class="eyebrow">Last 7 days</span><div class="week" id="week"></div></div>
-<p id="msg"></p>
-</aside>
 </div>
 <section class="wrap imp" id="imp" hidden aria-labelledby="imph">
 <div class="impbox card">
@@ -199,34 +231,180 @@ footer{padding-block:20px 28px;color:var(--soft);font-size:13px}
 <div class="row"><button class="btn" id="apl" hidden>Apply</button><button class="btn g" id="und" hidden>Undo import</button><span class="small" id="imsg" aria-live="polite"></span></div>
 </div>
 </section>
-<section class="band"><div class="wrap">
-<div class="sh"><div><h2>Four-week view</h2><p class="small muted" id="samp">Each square is a day, today on the right.</p></div></div>
-<div class="grid card" id="grid"></div>
-<div class="sh" style="margin-top:32px"><div><h2 id="packsh">Starter packs</h2><p class="small muted">Add a ready-made set. Habits you already have are skipped.</p></div></div>
-<div class="packs" id="packs"></div>
-</div></section>
+<div class="wrap folds">
+<details class="fold card refl" id="f-refl"><summary><h2>Reflect</h2><span id="s-refl"></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><div class="fb"><h3>Three things I'm grateful for</h3><div class="gr"><label class="gi"><span aria-hidden="true">1</span><input id="g0" maxlength="80" placeholder="Something that went right" aria-label="Gratitude 1"></label><label class="gi"><span aria-hidden="true">2</span><input id="g1" maxlength="80" placeholder="Someone you're glad of" aria-label="Gratitude 2"></label><label class="gi"><span aria-hidden="true">3</span><input id="g2" maxlength="80" placeholder="A small win" aria-label="Gratitude 3"></label></div>
+<h3 style="margin-top:6px">Today's journal <span class="small muted" style="font-weight:400">optional</span></h3>
+<div class="jt"><button class="btn g" type="button" id="pastephoto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Paste from a journal photo</button><button class="ib" type="button" id="pastehow" aria-label="How it works" aria-controls="pastehelp">i</button></div>
+<p class="help" id="pastehelp" hidden><b>Fastest on iPhone:</b> open the Camera and point it at your page. Tap the <b>text icon</b> (bottom right, a small box with lines) → <b>Select All</b> → <b>Copy</b>. Come back here and tap <b>Paste from a journal photo</b>. Already took a photo? Open it in Photos and do the same.<br><b>Android:</b> open the Camera or Google Lens → <b>Text</b> → <b>Select all</b> → <b>Copy</b>, then tap Paste from a journal photo.<br>Your phone reads the handwriting itself; nothing is uploaded. Typing works too. Pasting straight into the box is off, so your journal stays in your own words.</p>
+<textarea id="jr" maxlength="6000" placeholder="What did today teach you? What are you carrying into tomorrow?"></textarea>
+<p class="small muted" id="rfmsg"></p></div></details>
+<details class="fold card" id="f-read"><summary><h2>Reading plan</h2><span id="s-read"></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><div class="fb"><div id="rdc"></div></div></details>
+<details class="fold card" id="f-back"><summary><h2>Look back</h2><span id="s-back"></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><div class="fb"><div id="calc"></div></div></details>
+<details class="fold card" id="f-four"><summary><h2>Last four weeks</h2><span id="s-four"></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><div class="fb"><p class="small muted" id="samp"></p><div class="grid" id="grid"></div></div></details>
+<details class="fold card" id="f-packs"><summary><h2>Starter packs</h2><span id="s-packs"></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary><div class="fb"><p class="small muted">Add a ready-made set. Anything you already have is skipped.</p><div class="packs" id="packs"></div></div></details>
+</div>
 <div class="toast" id="toast" role="status" hidden><span id="tmsg"></span><button id="tund">Undo</button></div>
-<footer class="wrap">Your ticks are saved in this browser only. Aim for consistency, not perfection: 80% of days is a great month.</footer>
 <script>
 {
-// Everything has one home, so nothing is asked for twice: training, walks and steps in the Forge, protein in the Lab, spending in the Vault,
-// reading and the social-free morning in Mind, the Dojo's other half. A third entry names that zone: the Dojo only offers it when the zone is switched off.
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const td=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dow=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c).getDay()};
+// ---------- the mind side of the list: what's in it (sn.v1) and the reading, writing and look-back panels ----------
+__PRACTICES__
+const mOn=()=>{try{const g=JSON.parse(localStorage.getItem('hub.game.v1'));return !(g&&g.zones&&g.zones.sanctum===false)}catch(e){return true}};
+// ---------- reading plan: the Bible (with your version) or any book, a daily goal, tracked to the last chapter ----------
+// rd = {b:{bible,code,name,ver,unit:'chapter'|'page',total,at,goal,start}, log:{date:{from,to,sum,v:[],ok}}, fin:[{name,ver,end,days}]}
+// The same XP whichever you read: faith is never required for anything.
+let BK=null,BKP=null,RDK='bible';
+const BVER=['NIV','ESV','KJV','NKJV','NLT','CSB','NASB','NRSV','WEB','Other'];
+function bkLoad(){if(BK)return Promise.resolve(BK);if(BKP)return BKP;BKP=fetch('bible-kw.json').then(r=>r.ok?r.json():null).then(j=>{BK=j;return j}).catch(()=>null).then(j=>{if(!j)setTimeout(()=>{BKP=null},15000);return j});return BKP}
+const stemW=w=>{for(const x of ['ings','ing','edly','ed','eth','est','es','s'])if(w.length>x.length+3&&w.endsWith(x))return w.slice(0,-x.length);return w};
+// how many of the chapters' key words (people, places, ideas) the summary mentions (null if the word list isn't loaded)
+function bkHits(code,from,to,text){if(!BK||!BK.kw)return null;const K=new Set();for(let c=from;c<=to;c++)(BK.kw[code+'.'+c]||'').split(' ').forEach(k=>k&&K.add(k));
+ const W=new Set(String(text||'').toLowerCase().replace(/[’']s\b/g,'').match(/[a-z]{4,}/g)||[]);const hit=new Set();W.forEach(w=>{const s=stemW(w);if(K.has(s))hit.add(s)});return hit.size}
+const rdKey=()=>{const r=S.rd||{},l=(r.log||{})[td()];return JSON.stringify([r.b&&[r.b.name,r.b.at],l&&l.ok,RDK,BK?1:0,td()])};let RDW='';
+function rdCard(){const k=rdKey(),old={};if(k===RDW)$('rdc').querySelectorAll('[id^="rd-"]').forEach(e=>{if('value' in e)old[e.id]=e.value});if(k===RDW&&$('rdc').contains(document.activeElement))return;RDW=k;rdDraw();Object.keys(old).forEach(i=>{if($(i))$(i).value=old[i]})}
+function rdDraw(){const el=$('rdc');if(!el)return;
+ const faith=S.p.some(p=>/pray|scripture|bible|psalm|devotion|worship/i.test(p.n+' '+(p.s||''))),rd=S.rd||{},b=rd.b,d=td(),lg=(rd.log||{})[d];
+ if(!b){const fin=(rd.fin||[]).slice(-1)[0],justFin=fin&&fin.end===d;
+  el.innerHTML=`<div class="rdbox">${justFin?`<p class="rdfin">✓ You finished <b>${esc(fin.name)}</b>. Pick your next one.</p>`:''}<h3>${faith?'Read the Bible or any book, a little every day':'Read a book, a little every day'}</h3><p class="small muted">Set a daily goal and the app tracks you to the end. A short summary of what you read earns the XP. Only you ever see what you write; others only see that you're consistent.</p>
+  ${faith?`<div class="seg2"><button type="button" class="opt2" data-rdk="bible" aria-pressed="${RDK!=='book'}">The Bible</button><button type="button" class="opt2" data-rdk="book" aria-pressed="${RDK==='book'}">Another book</button></div>`:''}
+  ${(faith&&RDK!=='book')?`<div class="rdf"><label>Book<select id="rd-bk">${BK?BK.books.map(x=>`<option value="${x[0]}">${esc(x[1])} · ${x[2]} ch</option>`).join(''):'<option>Loading…</option>'}</select></label><label>Version<select id="rd-ver">${BVER.map(v=>`<option>${v}</option>`).join('')}</select></label><label>Chapters a day<select id="rd-goal">${[1,2,3,4,5].map(n=>`<option ${n===2?'selected':''}>${n}</option>`).join('')}</select></label></div>`
+  :`<div class="rdf"><label>Book title<input id="rd-name" maxlength="80" placeholder="e.g. Meditations"></label><label>Track by<select id="rd-unit"><option value="chapter">Chapters</option><option value="page">Pages</option></select></label><label>How many in total<input id="rd-total" inputmode="numeric" placeholder="e.g. 12"></label><label>A day<input id="rd-goal" inputmode="numeric" value="2"></label></div>`}
+  <button type="button" class="btn" data-rd="start">Start reading</button></div>`;if(faith&&RDK!=='book'&&!BK)bkLoad().then(j=>{if(j)rdDraw();else if($('rd-bk'))$('rd-bk').innerHTML='<option>No connection. Try again soon</option>'});return}
+ const U=b.unit==='page'?'page':'chapter',Us=U+'s',done=Math.min(b.total,b.at-1),pct=Math.round(done/b.total*100),from=Math.min(b.at,b.total),to=Math.min(b.total,b.at+b.goal-1);
+ const strk=(()=>{let n=0,i=lg&&lg.ok?0:1;while(n<400&&((rd.log||{})[td(i)]||{}).ok){n++;i++}return n})();
+ const head=`<span class="eyebrow">${b.bible&&b.ver?esc(b.ver):'Your book'}</span><h3>${esc(b.name)}</h3><div class="rdbar"><i style="width:${pct}%"></i></div><p class="small muted">${done} of ${b.total} ${Us} · ${pct}%${strk?` · ${strk}-day streak`:''} · goal ${b.goal} a day</p>`;
+ if(lg&&lg.ok){el.innerHTML=`<div class="rdbox">${head}<p class="rdok">✓ Today: ${lg.to>lg.from?Us:U} ${lg.from}${lg.to>lg.from?'–'+lg.to:''} read and summarised. XP banked.</p><button type="button" class="lnk" data-rd="edit">Edit today's entry</button> · <button type="button" class="lnk" data-rd="change">Change book</button></div>`;return}
+ el.innerHTML=`<div class="rdbox">${head}<p><b>Today: ${to>from?Us:U} ${from}${to>from?'–'+to:''}</b></p>
+  <div class="rdf"><label>Read from<input id="rd-from" inputmode="numeric" value="${(lg&&lg.from)||from}"></label><label>to<input id="rd-to" inputmode="numeric" value="${(lg&&lg.to)||to}"></label></div>
+  <label class="rdsum">What did you read? A short summary in your own words${b.bible?': the people, places and ideas':''}<textarea id="rd-sum" maxlength="3000" placeholder="${b.bible?'e.g. Jesus talks with Nicodemus at night about being born again…':'The main idea, and one thing you\'ll take from it…'}">${esc((lg&&lg.sum)||'')}</textarea></label>
+  ${b.bible?`<label class="small">Two favourite verses (optional, just for you)<input id="rd-v1" maxlength="300" placeholder="e.g. John 3:16, or the words themselves" value="${esc(((lg&&lg.v)||[])[0]||'')}"><input id="rd-v2" maxlength="300" style="margin-top:6px" value="${esc(((lg&&lg.v)||[])[1]||'')}"></label>`:''}
+  <p class="small muted" id="rd-msg">${b.bible?'At least 25 words that mention who or what the chapters are about.':'At least 25 words in your own words.'} Only you see this.</p>
+  <button type="button" class="btn" data-rd="log">Log today's reading</button> <button type="button" class="lnk" data-rd="change">Change book</button></div>`;if(b.bible)bkLoad()}
+function rdStart(){fresh();clearSample();S.rd=S.rd||{log:{},fin:[]};const bible=!!$('rd-bk');let b;
+ if(bible){const bk=BK&&BK.books.find(x=>x[0]===$('rd-bk').value);if(!bk)return;b={bible:1,code:bk[0],name:bk[1],ver:$('rd-ver').value,unit:'chapter',total:bk[2],at:1,goal:+$('rd-goal').value||2,start:td()}}
+ else{const name=String($('rd-name').value||'').trim().slice(0,80),total=parseInt($('rd-total').value),goal=parseInt($('rd-goal').value)||1;if(!name||!(total>0)){($('rd-name').value?$('rd-total'):$('rd-name')).focus();return}
+  b={bible:0,name,unit:$('rd-unit').value==='page'?'page':'chapter',total:Math.min(5000,total),at:1,goal:Math.max(1,Math.min(200,goal)),start:td()}}
+ S.rd.b=b;save();render()}
+async function rdLog(){fresh();const rd=S.rd,b=rd&&rd.b;if(!b)return;const d=td(),msg=$('rd-msg'),sum=String($('rd-sum').value||'').trim();
+ const from=Math.max(1,parseInt($('rd-from').value)||b.at),to=Math.min(b.total,Math.max(from,parseInt($('rd-to').value)||from));
+ const bad=t=>{msg.textContent=t;msg.className='small rdbad'};
+ if(words(sum)<25)return bad(`Write a little more: ${words(sum)} of 25 words.`);
+ const prev=Object.entries(rd.log||{}).filter(([k])=>k!==d).map(([,x])=>String(x.sum||'').toLowerCase().trim());
+ if(prev.includes(sum.toLowerCase()))return bad('That matches an earlier entry. Write about today\'s reading.');
+ if(b.bible){await bkLoad();const h=bkHits(b.code,from,to,sum);if(h!=null&&h<2)return bad(`Mention who or what ${b.name} ${from}${to>from?'–'+to:''} is about: a person, place or idea from the ${to>from?'chapters':'chapter'}.`)}
+ const v=b.bible?[$('rd-v1').value,$('rd-v2').value].map(x=>String(x||'').trim().slice(0,300)).filter(Boolean):[];
+ const was=(rd.log||{})[d];rd.log=rd.log||{};rd.log[d]={from,to,sum,v,ok:1,at:Date.now(),name:b.name,ver:b.ver||'',unit:b.unit==='page'?'page':'chapter'};
+ b.at=Math.max(was?1:b.at,to+1);
+ if(b.at>b.total){rd.fin=rd.fin||[];rd.fin.push({name:b.name,ver:b.ver||'',end:d,days:Object.keys(rd.log).filter(k=>k>=b.start).length});rd.b=null}
+ save();render()}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-rd],[data-rdk]');if(!t)return;
+ if(t.dataset.rdk){RDK=t.dataset.rdk;rdCard();return}const a=t.dataset.rd;
+ if(a==='start')rdStart();else if(a==='log')rdLog();
+ else if(a==='edit'){fresh();const lg=S.rd&&S.rd.log[td()];if(lg&&S.rd.b){lg.ok=0;S.rd.b.at=lg.from}save();render()}
+ else if(a==='change'){if(confirm('Stop this book and pick another? Your reading history stays.')){fresh();S.rd.b=null;save();render()}}});
+// the reading summary has to be typed: no pasting (or dropping) text in, so it's in your own words
+['paste','drop'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.id==='rd-sum'){e.preventDefault();const m=$('rd-msg');if(m){m.textContent='Type it in your own words. Pasting is off for summaries.';m.className='small rdbad'}}},true));
+document.addEventListener('beforeinput',e=>{const t=e.target;if(t&&t.id==='rd-sum'&&/^insertFromPaste|insertFromDrop/.test(e.inputType||''))e.preventDefault()},true);
+// a written note turns a tick into proof (and XP) for practices you can't otherwise show
+document.addEventListener('change',e=>{const t=e.target;if(!t.classList||!t.classList.contains('pnote'))return;fresh();const d=td();S.nt=S.nt||{};S.nt[d]=S.nt[d]||{};S.nt[d][t.dataset.n]=String(t.value||'').trim().slice(0,300);save();render()});
+// ---------- journal and gratitudes: written by you ----------
+// Typing, or "Paste from a journal photo" (your own handwriting, read by your phone). Pasting other text straight in is off.
+['paste','drop'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&(t.id==='jr'||/^g[012]$/.test(t.id||''))){e.preventDefault();const m=$('rfmsg');if(m){m.textContent=t.id==='jr'?'Type it, or use "Paste from a journal photo" for your handwriting.':'Type your gratitudes in your own words.';m.className='small rdbad'};if(t.id==='jr')$('pastehelp').hidden=false}},true));
+// straight to the writing box, from the + menu or the Reflect circle
+window.openReflect=()=>{const x=['g0','g1','g2'].map($).find(e=>e&&!e.value)||$('g0');if(!x)return;const f=$('f-refl');f.hidden=false;f.open=true;f.scrollIntoView({block:'start'});x.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-refl]');if(b){e.stopImmediatePropagation();openReflect()}},true);
+function rfMsg(){const m=$('rfmsg');if(!m)return;const st=reflectState(td()),mine=S.p.filter(p=>rKind(p)),dn=mine.filter(p=>rOK(p,st)),K=mine.filter(p=>!dn.includes(p)).map(rKind),bad=st.dup||st.rep.length;
+ if(!mine.length){if(!S.p.length)return;m.className='small muted';if(st.g)m.innerHTML='Saved. Reflect isn\'t on your list, so it doesn\'t count yet. <button class="lnk" type="button" data-rfadd="1">Add Reflect</button>';else m.textContent='Saved here, just for you.';return}
+ const ok=dn.length?'✓ '+dn.map(p=>p.n).join(', ')+' done for today.':'';
+ if(!K.length){m.className='small rdokc';m.textContent=ok+(st.jw?'':' Journal too if you feel like it.');return}
+ const needG=K.some(k=>k!=='j')&&!st.g,todo=needG?(st.dup?'Two of your gratitudes are the same. Make each one different.':st.rep.length?`"${st.rep[0]}" was one of yesterday's. Find something new to be grateful for.`:`${st.filled} of 3 gratitudes.`):`Journal: ${st.jw} of 20 words.`;
+ m.className='small '+(needG&&bad?'rdbad':ok?'rdokc':'muted');m.textContent=(ok?ok+' ':'')+todo}
+$('rfmsg').addEventListener('click',e=>{if(!e.target.closest('[data-rfadd]'))return;fresh();S.p.push({id:'p'+Date.now().toString(36),n:'Reflect',s:'Three things you\'re grateful for, written below'});syncReflect();save();render()});
+
+// ---------- look back: a private calendar of everything you wrote ----------
+let CALM=null,CALD=null;
+function dayHas(d){return !!(String((S.j||{})[d]||'').trim()||((S.g||{})[d]||[]).some(x=>x&&String(x).trim())||((S.rd&&S.rd.log)||{})[d]&&S.rd.log[d].ok||Object.values(((S.nt||{})[d])||{}).some(Boolean))}
+function calCard(){const el=$('calc');if(!el)return;const t=td();if(!CALM)CALM=t.slice(0,7);const [y,m]=CALM.split('-').map(Number),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),lead=(first.getDay()+6)%7;
+ const key=n=>`${y}-${String(m).padStart(2,'0')}-${String(n).padStart(2,'0')}`;let cells='';for(let i=0;i<lead;i++)cells+='<i></i>';
+ for(let n=1;n<=days;n++){const k=key(n),has=dayHas(k),fut=k>t;cells+=`<button type="button" class="cd${has?' has':''}${k===t?' t':''}${k===CALD?' sel':''}" ${fut||!has?'disabled':''} data-cal="${k}" aria-label="${k}${has?', has entries':''}">${n}</button>`}
+ el.innerHTML=`<p class="small muted">Only you can see this.</p><div class="calnav"><button type="button" class="ib" data-calm="-1" aria-label="Previous month">‹</button><b>${first.toLocaleDateString('en-AU',{month:'long',year:'numeric'})}</b><button type="button" class="ib" data-calm="1" aria-label="Next month" ${CALM>=t.slice(0,7)?'disabled':''}>›</button></div>
+ ${window.parent!==window?'<p class="small" style="margin:0 0 8px"><button type="button" class="lnk" data-calfull>See every zone for each day in your Calendar →</button></p>':''}<div class="calg"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>${cells}</div><div id="cald">${CALD?dayView(CALD):'<p class="small muted" style="margin-top:10px">Tap a marked day to read what you wrote.</p>'}</div>`}
+function dayView(d){const J=String((S.j||{})[d]||'').trim(),G=((S.g||{})[d]||[]).filter(x=>x&&String(x).trim()),L=((S.rd&&S.rd.log)||{})[d],N=((S.nt||{})[d])||{},mind=(((S.mind||{}).d)||{})[d];
+ const bk=L&&(L.name||(S.rd.b&&S.rd.b.name)||''),ver=L&&(L.ver||''),un=L&&(L.unit||'chapter'),nm=id=>(S.p.find(p=>p.id===id)||{}).n||'Practice';
+ const date=new Date(d+'T12:00:00').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ return `<div class="dv"><h3>${esc(date)}</h3>
+ ${G.length?`<h4>Grateful for</h4><ol>${G.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+ ${J?`<h4>Journal</h4><p class="dvj">${esc(J).replace(/\n/g,'<br>')}</p>`:''}
+ ${L&&L.ok?`<h4>Read</h4><p><b>${esc(bk)}</b>${ver?' · '+esc(ver):''} · ${L.to>L.from?esc(un)+'s '+L.from+'–'+L.to:esc(un)+' '+L.from}</p><p class="dvj">${esc(L.sum||'')}</p>${(L.v||[]).length?`<p class="small muted">Favourite verses: ${L.v.map(esc).join(' · ')}</p>`:''}`:''}
+ ${Object.entries(N).filter(([,v])=>v).length?`<h4>Notes</h4><ul>${Object.entries(N).filter(([,v])=>v).map(([id,v])=>`<li><b>${esc(nm(id))}:</b> ${esc(v)}</li>`).join('')}</ul>`:''}
+ ${mind&&mind.score!=null?`<p class="small muted">Mind challenge: ${esc(mind.score)}</p>`:''}</div>`}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-calfull]')){try{parent.postMessage({mc:'opencal',d:CALD||td()},location.origin)}catch(x){}return}});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-cal],[data-calm]');if(!t)return;
+ if(t.dataset.calm){const [y,m]=CALM.split('-').map(Number),dt=new Date(y,m-1+(+t.dataset.calm),1);CALM=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`;CALD=null;calCard();return}
+ CALD=CALD===t.dataset.cal?null:t.dataset.cal;calCard();if(CALD)$('cald').scrollIntoView({block:'nearest'})});
+function render(){const d=td(),g=S.g[d]||[],wr=/^(g[012]|jr)$/.test((document.activeElement||{}).id||''),roll=WDAY!==d,stay=roll&&WDAY&&wr;if(!stay)WDAY=d;if(!stay)['g0','g1','g2'].forEach((id,i)=>{if(roll||document.activeElement!==$(id))$(id).value=g[i]||''});if(!stay&&(roll||document.activeElement!==$('jr')))$('jr').value=S.j[d]||'';
+ const o=mOn(),st=reflectState(d),b=(S.rd||{}).b,lg=((S.rd||{}).log||{})[d];$('f-refl').hidden=$('f-read').hidden=$('f-back').hidden=!o;
+ $('s-refl').textContent=st.g?'Done today':st.filled?st.filled+' of 3':'Three gratitudes';$('s-read').textContent=lg&&lg.ok?'Done today':b?b.name:'Pick a book';
+ rdCard();rfMsg();calCard();if(window.stdDraw)stdDraw()}
+// writing: save once typing pauses (or the field loses focus), not on every key, so the hub isn't re-scoring half a word
+// WDAY = the day the words on screen belong to. The Home Screen app can stay open overnight, so they're always saved to that day, then a
+// new day starts with empty boxes. Someone still writing over midnight finishes the day they started.
+let wT=0;const wrote=()=>{S.g=S.g||{};S.j=S.j||{};const g=S.g[WDAY]||[];return ['g0','g1','g2'].some((x,i)=>$(x).value!==(g[i]||''))||$('jr').value!==(S.j[WDAY]||'')};
+const writeSave=()=>{clearTimeout(wT);wT=0;fresh();if(!wrote())return;clearSample();const d=WDAY;S.g[d]=['g0','g1','g2'].map(x=>$(x).value);S.j[d]=$('jr').value;syncReflect(d);save();render()};
+// paste text copied from a photo (iPhone Live Text): tidy line breaks, then save like typing would
+const tidy=t=>String(t||'').replace(/\r/g,'').replace(/[^\S\n]+/g,' ').replace(/([^.!?:;\n])\n(?!\n)/g,'$1 ').replace(/\n{3,}/g,'\n\n').replace(/[\u0000-\u0008\u000b-\u001f]/g,'').trim();
+$('pastehow').addEventListener('click',()=>{$('pastehelp').hidden=!$('pastehelp').hidden;$('pastehow').setAttribute('aria-expanded',!$('pastehelp').hidden)});
+$('pastephoto').addEventListener('click',async()=>{const j=$('jr');let t='';try{t=await navigator.clipboard.readText()}catch(e){}
+ if(!t){$('pastehelp').hidden=false;j.focus();return}const add=tidy(t);j.value=(j.value.trim()?j.value.trim()+'\n\n':'')+add;j.dispatchEvent(new Event('input',{bubbles:true}));j.dispatchEvent(new Event('change',{bubbles:true}))});
+['g0','g1','g2','jr'].forEach(id=>{$(id).addEventListener('input',()=>{clearTimeout(wT);wT=setTimeout(writeSave,800)});$(id).addEventListener('change',writeSave)});
+const dayRoll=back=>{if(document.hidden){if(wT)writeSave();return}if(WDAY===td())return;const a=document.activeElement;if(a&&/^(g[012]|jr)$/.test(a.id)){if(!back)return;a.blur()}if(wT)writeSave();fresh();render()};
+document.addEventListener('visibilitychange',()=>dayRoll(1));setInterval(dayRoll,30000);
+addEventListener('pagehide',()=>{if(wT)writeSave()});
+// what the list below needs to show, tick, add and remove a mind practice
+const pr_=id=>S.p.find(p=>p.id===id),asks=p=>/pray/i.test(p.n)?'What did you pray for?':/learn/i.test(p.n)?'What did you learn?':/social|scroll|phone/i.test(p.n)?'What did you do instead?':/still|silen|medit/i.test(p.n)?'What did you notice?':'How did it go?';
+window.MND={on:mOn,all:()=>mOn()?S.p:[],due:(p,d)=>!Array.isArray(p.w)||!p.w.length||p.w.includes(dow(d)),isOn,streak,
+ kind:p=>p.id===mindId()?'play':rKind(p)?'write':isReadP(p)?'read':'',
+ // the line under a practice: what earns its XP, and the note box once it's ticked
+ extra(p){const d=td(),o=isOn(p.id,d),k=MND.kind(p),ok=proven(p.id,d);if(!o)return'';if(k==='read')return ok?'':'<small class="pvhint">Add a short summary to earn the XP</small>';if(k)return'';
+  return`<input class="pnote" data-n="${esc(p.id)}" maxlength="300" placeholder="${asks(p)}" value="${esc(((S.nt||{})[d]||{})[p.id]||'')}" aria-label="Note for ${esc(p.n)}">${ok?'':'<small class="pvhint">A few words earns the XP</small>'}`},
+ tick(id){fresh();const d=td(),a=S.done[d]=S.done[d]||[],i=a.indexOf(id);i>-1?a.splice(i,1):a.push(id);save();render()},
+ has:n=>S.p.some(p=>p.n.toLowerCase()===n.toLowerCase()),
+ add(n,s,w){if(!n||MND.has(n))return;fresh();S.p.push(/^mind challenge/i.test(n)?mindPractice():{id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),n:n.slice(0,60),s:s||'',...(w&&w.length?{w}:{})});syncReflect();save();render()},
+ del(id){fresh();const i=S.p.findIndex(p=>p.id===id);if(i<0)return null;const[p]=S.p.splice(i,1);save();return{p,i}},
+ back(x){fresh();if(!pr_(x.p.id))S.p.splice(Math.min(x.i,S.p.length),0,x.p);save();render()},
+ day(id,i){fresh();const p=pr_(id);if(!p)return;let w=p.w&&p.w.length?[...p.w]:[0,1,2,3,4,5,6];w=w.includes(i)?w.filter(x=>x!==i):[...w,i];if(!w.length)return;if(w.length===7)delete p.w;else p.w=w.sort();save();render()},
+ set(it){fresh();const p=S.p.find(x=>x.n.toLowerCase()===it.n.toLowerCase());if(!p)return MND.add(it.n,it.s,it.w);p.n=it.n;p.s=it.s;if(it.w)p.w=it.w;else delete p.w;save()},
+ copy:()=>JSON.stringify(S),paste(t){S=JSON.parse(t);save();render()},noJ:()=>!!S.noJ,skipJ(){fresh();S.noJ=1;save();render()},wrote:()=>S.p.some(p=>/reflect|journal/i.test(p.n||''))};
+$('f-read').addEventListener('toggle',()=>{if($('f-read').open&&S.p.some(p=>/scripture|bible/i.test(p.n)))bkLoad()});
+render();
+}
+{
+// Everything has one home, so nothing is asked for twice: training, walks and steps in the Forge, protein in the Lab, spending in the Vault.
+// A third entry names that zone: it's only offered here when the zone is switched off. 'mind' entries join the mind practices (sn.v1),
+// which this list shows together with the standards (ds.v1). Each keeps its own save and XP, as they always have.
 const PACKS=[
 ['Body',[['Take supplements','Whatever you already take. Prove it with a photo if you like'],['2 litres of water','More on training days'],['Stretch 10 minutes','After training or before bed'],['Train or walk 30 min','Any movement counts','forge'],['10,000 steps','Or your own step target','forge'],['Hit protein target','About 1.6–2.2 g per kg','lab']]],
 ['Sleep',[['In bed by 11pm','Same time every night'],['No screens 30 min before bed','Wind down properly'],['Morning daylight 10 min','Sets your body clock'],['No caffeine after 2pm','Caffeine lasts hours']]],
-['Focus',[['One deep-work block','90 minutes, notifications off'],['Do the hardest task first','Before checking messages'],['Plan tomorrow tonight','Write the top 3 tasks'],['No socials first hour','No scrolling. Straight into work is fine','sanctum'],['Read 10 pages','Any book','sanctum']]],
+['Focus',[['One deep-work block','90 minutes, notifications off'],['Do the hardest task first','Before checking messages'],['Plan tomorrow tonight','Write the top 3 tasks'],['No socials first hour','No scrolling. Straight into work is fine','mind']]],
+['Mind',[['Stillness','10 minutes, no phone, no noise','mind'],['Read','A few pages of a book that makes you think','mind'],['Reflect','Three things you\'re grateful for','mind'],['Learn something','20 minutes of a course, lecture or skill','mind'],['Mind challenge','Brain game, chess puzzle or word; ticks itself','mind']]],
+['Faith',[['Pray','Start or end the day talking to God','mind'],['Read scripture or wisdom','A chapter, a psalm or a few pages','mind']]],
 ['Nutrition',[['2 fruit and 5 veg serves','A veg serve is about 75 g'],['Cook at home','At least one meal'],['No sugary drinks','Swap for sparkling water']]],
 ['Money',[['One hour on a side hustle','Build income outside your job'],['Learn one money skill','A video, a chapter, a course lesson'],['Log every dollar spent','Awareness first','vault'],['No impulse buys','Wait 48 hours on anything over A$50','vault']]],
 ['Discipline',[['Up at the same time','Weekends too'],['Cold shower','Start uncomfortable on purpose'],['No porn, no doomscrolling','Protect your attention']]]];
 const zoneOn=z=>{try{const g=JSON.parse(localStorage.getItem('hub.game.v1'));return !(g&&g.zones&&g.zones[z]===false)}catch(e){return true}};
-const packOf=L=>L.filter(x=>!x[2]||!zoneOn(x[2]));
+const packOf=L=>L.filter(x=>!x[2]||x[2]==='mind'||!zoneOn(x[2]));
 const isSupp=n=>/supplement|creatine|vitamin|fish oil|magnesium/i.test(n||'');
 // [home zone, its name, why it's already covered, what counts as the same thing]
 const HOMES=[['forge','Forge','your training is logged there',/\b(train(ing)?|walk(s|ing)?|run(s|ning)?|jog(ging)?|cardio|work ?outs?|gym|swim(ming)?|cycl(e|ing)|bike)\b|\d ?k? steps\b|\bsteps? (goal|target)/i],
  ['lab','Lab','it tracks your food',/\bprotein\b|\bcalories\b/i],['vault','Vault','it tracks your spending',/impulse|(log|track).{0,14}(dollar|spend|expens)/i],
- ['sanctum','Mind section','that\'s where your reading lives',/^read(ing)?\b(?!.*(e-?mails?|messages|news|contract))|\bread(ing)? (\d|a |my )/i],
- ['sanctum','Mind section','it\'s one of your practices there',/gratitude|grateful|journal|stillness|meditat|\bpray|\b(no|not?hing|avoid|without)\b.{0,12}(phone|social|scroll).{0,24}(first|morning|wak)|(phone|social|scroll)\w*[- ]free.{0,16}(first|morning|hour)/i]];
+ ['sanctum','Mind part of this list','you already have it there',/^read(ing)?\b(?!.*(e-?mails?|messages|news|contract))|\bread(ing)? (\d|a |my )/i],
+ ['sanctum','Mind part of this list','you already have it there',/gratitude|grateful|journal|stillness|meditat|\bpray|\b(no|not?hing|avoid|without)\b.{0,12}(phone|social|scroll).{0,24}(first|morning|wak)|(phone|social|scroll)\w*[- ]free.{0,16}(first|morning|hour)/i]];
 const homeOf=n=>/\bbed\b|business|hustle|client|leads?\b|\bads?\b|\bdog\b|\bbag\b|clothes|shoes|notes|website|content/i.test(n)||isSupp(n)?null:HOMES.find(h=>h[3].test(n)&&zoneOn(h[0]))||null;
+const isMind=n=>/^(reflect|stillness|learn something|mind challenge|pray)|\bprayer\b|scripture|bible|psalm|\bchurch\b/i.test(n)||(HOMES.find(h=>h[0]==='sanctum'&&h[3].test(n))&&(homeOf(n)||[])[0]==='sanctum');
+const stdOn=()=>zoneOn('dojo')||!MND.on(),toMind=(n,m)=>MND.on()&&(!stdOn()||m||isMind(n)),hasIt=n=>S.h.some(h=>h.n.toLowerCase()===n.toLowerCase())||MND.all().some(p=>p.n.toLowerCase()===n.toLowerCase());
 const td=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=i=>document.getElementById(i);
@@ -251,55 +429,65 @@ const dueOn=d=>S.h.filter(h=>due(h,d));
 const dayPct=d=>{const L=dueOn(d);return L.length?L.filter(h=>on(h.id,d)).length/L.length:0};
 const nid=()=>'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 // burnout guard: early on, nudge people with a long list to lock in a few first. Advice only, never blocks adding.
-function ssmShow(){const el=document.getElementById('ssm');if(!el)return;const n=(S.h||[]).length,days=Object.keys(S.done||{}).filter(k=>(S.done[k]||[]).length).length;el.hidden=!!(S.sample||S.noSS||n<=4||days>=21);if(!el.hidden)document.getElementById('ssmt').textContent='You have '+n+' standards. Going all out in week one is how most people burn out by week three. Lock in 2 or 3 until they run on autopilot (about three weeks), then add more. Your call.'}
+function ssmShow(){const el=document.getElementById('ssm');if(!el)return;const n=S.h.length+MND.all().length,days=Object.keys(S.done||{}).filter(k=>(S.done[k]||[]).length).length;el.hidden=!!(S.sample||S.noSS||n<=4||days>=21);if(!el.hidden)document.getElementById('ssmt').textContent='You have '+n+' standards. Going all out in week one is how most people burn out by week three. Lock in 2 or 3 until they run on autopilot (about three weeks), then add more. Your call.'}
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='ssmok'){S.noSS=1;save();tips()}});
 // one tip at a time: a double-up first, then supplements, then "start small"
-const dups=()=>S.sample?[]:S.h.filter(h=>!(S.dupOK||[]).includes(h.id)&&homeOf(h.n));
-function tips(){const D=dups(),sp=!D.length&&!S.noSup&&S.h.length>0&&!S.h.some(h=>isSupp(h.n));$('dup').hidden=!D.length;$('sup').hidden=!sp;
+const dups=()=>S.sample?[]:S.h.filter(h=>{if((S.dupOK||[]).includes(h.id))return false;const H=homeOf(h.n);return H&&(H[0]!=='sanctum'||MND.all().some(p=>H[3].test(p.n)||/gratitude|grateful|journal/i.test(h.n)&&/^reflect/i.test(p.n)))});
+function tips(){const D=dups(),sp=!D.length&&!S.noSup&&S.h.length>0&&!S.h.some(h=>isSupp(h.n)),jj=!D.length&&!sp&&MND.on()&&!MND.noJ()&&!MND.wrote()&&S.h.length+MND.all().length>0;$('dup').hidden=!D.length;$('sup').hidden=!sp;$('jrec').hidden=!jj;
  if(D.length){const Z=[...new Set(D.map(h=>homeOf(h.n)[1]))];$('dupt').textContent=D.length===1?`"${D[0].n}" belongs in the ${Z[0]}: ${homeOf(D[0].n)[2]}. Take it off this list so you only do it once?`:`${D.map(h=>'"'+h.n+'"').join(', ')} already live in the ${Z.length>1?Z.slice(0,-1).join(', the ')+' and the '+Z[Z.length-1]:Z[0]}. Take them off this list so you only do each once?`}
- if(D.length||sp)$('ssm').hidden=true;else ssmShow()}
-// taking one off never loses it: a reading or Mind habit moves across if Mind doesn't have one like it yet
-function tidyUp(){fresh();const D=dups();if(!D.length)return;const h0=S.h.slice();let sn=null,sn0=localStorage.getItem('sn.v1');try{sn=JSON.parse(sn0)}catch(e){}if(sn&&(sn.sample||!Array.isArray(sn.p)))sn=null;let mv=0;
- const drop=D.filter(h=>{const H=homeOf(h.n);if(H[0]!=='sanctum')return true;if(sn&&sn.p.some(p=>H[3].test(p.n||'')||(/gratitude|grateful|journal/i.test(h.n)&&/^reflect/i.test(p.n||''))))return true;if(!sn)return false;sn.p.push({id:'p'+Date.now().toString(36)+mv++,n:h.n,s:h.s||'',...(h.w&&h.w.length?{w:h.w}:{})});return true});
- const held=D.filter(h=>!drop.includes(h));if(held.length)S.dupOK=[...(S.dupOK||[]),...held.map(h=>h.id)];
- if(mv)try{localStorage.setItem('sn.v1',JSON.stringify(sn))}catch(e){return}S.h=S.h.filter(h=>!drop.includes(h));save();render();if(!drop.length)return;
- lastDel={all:h0,sn:mv?sn0:null,ids:drop.map(h=>h.id)};$('tmsg').textContent=mv===drop.length?'Moved to Mind':'Tidied up';$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(hideToast,8000)}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dup],[data-sup],[data-ph]');if(!b)return;
+ if(D.length||sp||jj)$('ssm').hidden=true;else ssmShow()}
+function tidyUp(){fresh();const D=dups();if(!D.length)return;const h0=S.h.slice();S.h=S.h.filter(h=>!D.includes(h));save();render();lastDel={all:h0,ids:D.map(h=>h.id)};toastUp('Tidied up',8000)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dup],[data-sup],[data-ph],[data-jrec]');if(!b)return;
  if(b.dataset.ph){try{parent.postMessage({mc:'snapsupp',id:b.dataset.ph},location.origin)}catch(x){}return}
+ if(b.dataset.jrec){b.dataset.jrec==='add'?MND.add('Reflect','Three things you\'re grateful for'):MND.skipJ();return}
  if(b.dataset.dup==='go'){tidyUp();return}fresh();if(b.dataset.dup)S.dupOK=[...(S.dupOK||[]),...dups().map(h=>h.id)];else if(b.dataset.sup==='add')add(PACKS[0][1][0][0],'Whatever you already take');else S.noSup=1;save();render()});
+// one list, two saves: k is 'd' for a standard, 'm' for a mind practice
+const rowsAll=()=>[...(stdOn()?S.h.map(h=>({k:'d',h})):[]),...MND.all().map(h=>({k:'m',h}))];
+const iDue=(x,d)=>x.k==='m'?MND.due(x.h,d):due(x.h,d),iOn=(x,d)=>x.k==='m'?MND.isOn(x.h.id,d):on(x.h.id,d);
+const share=d=>{const L=rowsAll().filter(x=>iDue(x,d));return L.length?L.filter(x=>iOn(x,d)).length/L.length:0};
+const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 3.2-1.2 5-2.8 6.9C7.6 10.8 6 12.6 6 15.4 6 19 8.7 22 12 22s6-2.8 6-6.4c0-2.3-1-4.2-2.3-5.6-.2 1.7-1 2.9-2.2 3.4.3-3.6-.4-8.3-1.5-11.4z"/></svg>',BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>';
+function rowHTML(x){const h=x.h,m=x.k==='m',t=td(),o=iOn(x,t),r=!iDue(x,t),k=m?MND.streak(h.id):streak(h),dl=dayLabel(h.w),kd=m?MND.kind(h):'',act=!o&&!r&&{play:'Play',write:'Write',read:'Read'}[kd],lock=r&&m||kd==='play'&&o||kd==='write'&&o;
+ const note=String(h.s||'').replace(/,? ?(written|write them) below$/,''),sm=[dl?`<span class="dl">${r?'Rest day · ':''}${esc(dl)}</span>`:'',esc(note)].filter(Boolean).join(' · ');
+ const days=`<span class="days" role="group" aria-label="Days for ${esc(h.n)}">${ORD.map(i=>`<button data-h="${esc(h.id)}" data-l="${x.k}" data-w="${i}" aria-pressed="${!dl||h.w.includes(i)}">${DN[i]}</button>`).join('')}</span>`;
+ return `<div class="habit${r?' rest':''}${o?' done':''}"><button class="chk" aria-pressed="${o}" data-t="${esc(h.id)}" data-l="${x.k}"${act&&kd!=='read'?` data-act="${kd}"`:''} ${lock?'disabled':''} aria-label="${act&&kd!=='read'?act+': ':'Mark '}${esc(h.n)}${act&&kd!=='read'?'':' done'}">${CK}</button><div><b>${esc(h.n)}</b>${sm?`<small>${sm}</small>`:''}${m?r?'':MND.extra(h):isSupp(h.n)&&!r&&parent!==window?(((S.px||{})[t]||[]).includes(h.id)?'<small class="phd">Photo added</small>':`<button class="ph" type="button" data-ph="${esc(h.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add a photo</button>`):''}</div><div class="hr">${act?`<button type="button" class="do" data-act="${kd}" aria-label="${act}: ${esc(h.n)}">${act}</button>`:`<span class="streak${k?' hot':''}" aria-label="${k} day streak"><span class="fl">${FL}${k}</span><small>streak</small></span>`}<button class="del" data-d="${esc(h.id)}" data-l="${x.k}" aria-label="Delete ${esc(h.n)}">${BIN}</button></div>${days}</div>`}
+window.stdDraw=()=>render();
 function render(){setTimeout(tips,0);
  $('date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
- const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 3.2-1.2 5-2.8 6.9C7.6 10.8 6 12.6 6 15.4 6 19 8.7 22 12 22s6-2.8 6-6.4c0-2.3-1-4.2-2.3-5.6-.2 1.7-1 2.9-2.2 3.4.3-3.6-.4-8.3-1.5-11.4z"/></svg>',BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>';
- $('list').innerHTML=S.h.length?S.h.map(h=>{const k=streak(h),o=on(h.id,td()),r=!due(h,td()),dl=dayLabel(h.w);
-  const days=`<span class="days" role="group" aria-label="Days for ${esc(h.n)}">${ORD.map(i=>`<button data-h="${esc(h.id)}" data-w="${i}" aria-pressed="${!dl||h.w.includes(i)}">${DN[i]}</button>`).join('')}</span>`;
-  return `<div class="habit${r?' rest':''}${o?' done':''}"><button class="chk" aria-pressed="${o}" data-t="${esc(h.id)}" aria-label="Mark ${esc(h.n)} done">${CK}</button><div><b>${esc(h.n)}</b>${dl||h.s?`<small>${dl?`<span class="dl">${r?'Rest day · ':''}${esc(dl)}</span>${h.s?' · ':''}`:''}${esc(h.s||'')}</small>`:''}${isSupp(h.n)&&!r&&parent!==window?(((S.px||{})[td()]||[]).includes(h.id)?'<small class="phd">Photo added</small>':`<button class="ph" type="button" data-ph="${esc(h.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add a photo</button>`):''}</div><div class="hr"><span class="streak${k?' hot':''}" aria-label="${k} day streak"><span class="fl">${FL}${k}</span><small>streak</small></span><button class="del" data-d="${esc(h.id)}" aria-label="Delete ${esc(h.n)}">${BIN}</button></div>${days}</div>`}).join(''):'<div class="empty"><div class="ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Set your first standard</b><p>One small thing you do every day, no matter what. Add your own below or start from a pack.</p><button class="btn g" type="button" data-go="packsh">Browse starter packs</button></div>';
- const p=dayPct(td()),L=dueOn(td()),n=L.filter(h=>on(h.id,td())).length;
- $('pct').textContent=Math.round(p*100)+'%';$('cnt').textContent=!S.h.length?' No standards yet':L.length?` ${n} of ${L.length} done today`:' Rest day: nothing due today';
+ const I=rowsAll(),D=I.filter(x=>x.k==='d'),P=I.filter(x=>x.k==='m'),ae=document.activeElement,pn=ae&&ae.classList&&ae.classList.contains('pnote')?{n:ae.dataset.n,v:ae.value,s:ae.selectionStart}:null;
+ $('list').innerHTML=I.length?(D.length&&P.length?'<div class="grp">Every day</div>':'')+D.map(rowHTML).join('')+(D.length&&P.length?'<div class="grp">Mind</div>':'')+P.map(rowHTML).join(''):'<div class="empty"><div class="ei" aria-hidden="true">'+CK+'</div><b>Set your first standard</b><p>One small thing you do every day, no matter what. Add your own below or start from a pack.</p><button class="btn g" type="button" data-go="f-packs">Browse starter packs</button></div>';
+ if(pn){const e=[...document.querySelectorAll('.pnote')].find(e=>e.dataset.n===pn.n);if(e){e.value=pn.v;e.focus({preventScroll:true});try{e.setSelectionRange(pn.s,pn.s)}catch(x){}}}
+ const L=I.filter(x=>iDue(x,td())),n=L.filter(x=>iOn(x,td())).length,p=L.length?n/L.length:0;
+ $('pct').textContent=Math.round(p*100)+'%';$('cnt').textContent=!I.length?'No standards yet':!L.length?'Rest day':n===L.length?'All done today':`${n} of ${L.length} done`;
  $('arc').setAttribute('stroke-dashoffset',314.16*(1-p));
- $('week').innerHTML=Array.from({length:7},(_,i)=>{const d=td(6-i),v=dayPct(d);return `<div${i===6?' class="t"':''}><i><span style="height:${v*100}%"></span></i>${new Date(d+'T12:00').toLocaleDateString('en-AU',{weekday:'short'})}</div>`}).join('');
- const avg=Array.from({length:7},(_,i)=>dayPct(td(i))).reduce((a,b)=>a+b,0)/7;
- $('msg').textContent=!S.h.length?'Add your first standard and tick it today to start a streak.':`7-day average ${Math.round(avg*100)}%. `+(avg>=.8?'Excellent consistency. Keep the bar where it is.':avg>=.5?'Solid. Pick the one habit you miss most and make it easier.':'Too many standards at once? Cut to the two that matter most.');
- $('grid').innerHTML=S.h.map(h=>`<div class="gl"><span class="small">${esc(h.n)}</span><div class="cells">${Array.from({length:28},(_,i)=>`<i class="${on(h.id,td(27-i))?'on':''}${due(h,td(27-i))?'':' off'}${i===27?' t':''}"></i>`).join('')}</div></div>`).join('');
- $('samp').textContent='Each square is a day, today on the right.'+(S.h.some(h=>h.w&&h.w.length)?' Outlined squares are rest days.':'')+(S.h.length?'':' Your standards show here once you add them.');
- $('packs').innerHTML=PACKS.map(([n,L0],i)=>{const L=packOf(L0),have=L.every(x=>S.h.some(h=>h.n.toLowerCase()===x[0].toLowerCase()));return `<div class="pack card"><div class="ph"><h3>${esc(n)}</h3><span>${L.length} standards</span></div><ul>${L.map(x=>`<li>${esc(x[0])}</li>`).join('')}</ul><button class="btn ${have?'q':'g'}" data-p="${i}"${have?' disabled':''}>${have?'Added':`Add ${esc(n.toLowerCase())} pack`}</button></div>`}).join('');
+ $('week').innerHTML=Array.from({length:7},(_,i)=>{const d=td(6-i);return `<div${i===6?' class="t"':''}><i><span style="height:${share(d)*100}%"></span></i>${new Date(d+'T12:00').toLocaleDateString('en-AU',{weekday:'narrow'})}</div>`}).join('');
+ const avg=Array.from({length:7},(_,i)=>share(td(i))).reduce((a,b)=>a+b,0)/7;
+ $('msg').textContent=!I.length?'Add your first one below':`7-day average ${Math.round(avg*100)}%`;
+ $('grid').innerHTML=I.map(x=>`<div class="gl"><span class="small">${esc(x.h.n)}</span><div class="cells">${Array.from({length:28},(_,i)=>`<i class="${iOn(x,td(27-i))?'on':''}${iDue(x,td(27-i))?'':' off'}${i===27?' t':''}"></i>`).join('')}</div></div>`).join('');
+ $('samp').textContent=I.length?'Each square is a day, today on the right.'+(I.some(x=>x.h.w&&x.h.w.length)?' Outlined squares are rest days.':''):'Your standards show here once you add them.';
+ $('packs').innerHTML=PACKS.map(([n,L0],i)=>{const L=packOf(L0),have=L.every(x=>hasIt(x[0]));return `<div class="pack card"><div class="ph"><h3>${esc(n)}</h3><span>${L.length} standards</span></div><ul>${L.map(x=>`<li>${esc(x[0])}</li>`).join('')}</ul><button class="btn ${have?'q':'g'}" data-p="${i}"${have?' disabled':''}>${have?'Added':`Add ${esc(n.toLowerCase())} pack`}</button></div>`}).join('');
 }
+// Write opens Reflect, Read opens the reading plan, Play starts today's brain game
+function act(k){if(k==='write')return openReflect();if(k==='play'){try{parent.postMessage({mc:'play'},location.origin)}catch(e){}return}
+ const f=$('f-read');f.open=true;f.scrollIntoView({behavior:'smooth',block:'start'})}
 const clearSample=()=>{if(S.sample){S.done={};delete S.sample}};
 $('list').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
- if(t.dataset.go){const g=$(t.dataset.go);g&&g.scrollIntoView({behavior:'smooth',block:'start'});return}
- if(t.dataset.t){fresh();clearSample();const d=td(),a=S.done[d]=S.done[d]||[],i=a.indexOf(t.dataset.t);i>-1?a.splice(i,1):a.push(t.dataset.t);save();render()}
- if(t.dataset.d){fresh();const i=S.h.findIndex(h=>h.id===t.dataset.d);if(i<0)return;const [h]=S.h.splice(i,1);save();render();showUndo(h,i)}
- if(t.dataset.h){fresh();const h=S.h.find(x=>x.id===t.dataset.h);if(!h)return;const i=+t.dataset.w;let w=h.w&&h.w.length?[...h.w]:[0,1,2,3,4,5,6];w=w.includes(i)?w.filter(x=>x!==i):[...w,i];if(!w.length)return;if(w.length===7)delete h.w;else h.w=w.sort();save();render();const b=document.querySelector(`.days button[data-h="${CSS.escape(h.id)}"][data-w="${i}"]`);b&&b.focus()}});
+ if(t.dataset.go){const g=$(t.dataset.go);if(g)g.open=true;g&&g.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(t.dataset.act)return act(t.dataset.act);const mi=t.dataset.l==='m';
+ if(t.dataset.t){if(mi)return MND.tick(t.dataset.t);fresh();clearSample();const d=td(),a=S.done[d]=S.done[d]||[],i=a.indexOf(t.dataset.t);i>-1?a.splice(i,1):a.push(t.dataset.t);save();render()}
+ if(t.dataset.d){if(mi){const m=MND.del(t.dataset.d);render();if(m)showUndo(m.p,0,m);return}fresh();const i=S.h.findIndex(h=>h.id===t.dataset.d);if(i<0)return;const [h]=S.h.splice(i,1);save();render();showUndo(h,i)}
+ if(t.dataset.h){if(mi)return MND.day(t.dataset.h,+t.dataset.w);fresh();const h=S.h.find(x=>x.id===t.dataset.h);if(!h)return;const i=+t.dataset.w;let w=h.w&&h.w.length?[...h.w]:[0,1,2,3,4,5,6];w=w.includes(i)?w.filter(x=>x!==i):[...w,i];if(!w.length)return;if(w.length===7)delete h.w;else h.w=w.sort();save();render();const b=document.querySelector(`.days button[data-h="${CSS.escape(h.id)}"][data-w="${i}"]`);b&&b.focus()}});
 let lastDel=null,tTimer=0;
 const hideToast=()=>{clearTimeout(tTimer);$('toast').hidden=true;lastDel=null};
-function showUndo(h,i){lastDel={h,i};$('tmsg').textContent=`Deleted "${h.n}"`;$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(hideToast,6000)}
-$('tund').addEventListener('click',()=>{if(!lastDel)return;if(lastDel.all){const L=lastDel;fresh();S.h=[...L.all,...S.h.filter(h=>!L.all.some(x=>x.id===h.id))];S.dupOK=[...(S.dupOK||[]),...L.ids];if(L.sn!=null)localStorage.setItem('sn.v1',L.sn);save();render();hideToast();return}const {h,i}=lastDel;if(!S.h.some(x=>x.id===h.id))S.h.splice(Math.min(i,S.h.length),0,h);save();render();hideToast();const b=document.querySelector(`[data-t="${CSS.escape(h.id)}"]`);b&&b.focus()});
+function toastUp(t,ms){$('tmsg').textContent=t;$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(hideToast,ms)}
+function showUndo(h,i,m){lastDel={h,i,m};toastUp(`Deleted "${h.n}"`,6000)}
+$('tund').addEventListener('click',()=>{if(!lastDel)return;if(lastDel.all){const L=lastDel;fresh();S.h=[...L.all,...S.h.filter(h=>!L.all.some(x=>x.id===h.id))];S.dupOK=[...(S.dupOK||[]),...L.ids];save();render();hideToast();return}if(lastDel.m){MND.back(lastDel.m);hideToast();return}const {h,i}=lastDel;if(!S.h.some(x=>x.id===h.id))S.h.splice(Math.min(i,S.h.length),0,h);save();render();hideToast();const b=document.querySelector(`[data-t="${CSS.escape(h.id)}"]`);b&&b.focus()});
 $('toast').addEventListener('mouseenter',()=>clearTimeout(tTimer));$('toast').addEventListener('mouseleave',()=>{if(lastDel)tTimer=setTimeout(hideToast,3000)});
 const DN30='No phone for first 30 min';if(S.h.some(h=>h.n===DN30)){S.h.forEach(h=>{if(h.n===DN30)h.n='No socials for first 30 min'});save()}
-const add=(n,s)=>{if(!n||S.h.some(h=>h.n.toLowerCase()===n.toLowerCase()))return;S.h.push({id:nid(),n,s:s||''})};
+const add=(n,s,m)=>{if(!n||hasIt(n))return;if(toMind(n,m))return MND.add(n,s);S.h.push({id:nid(),n,s:s||''})};
 $('addb').addEventListener('click',()=>{const v=$('new').value.trim();if(v){fresh();add(v);$('new').value='';save();render()}});
 $('new').addEventListener('keydown',e=>{if(e.key==='Enter')$('addb').click()});
 $('edit').addEventListener('click',()=>{const l=$('left').classList.toggle('editing');$('edit').textContent=l?'Done editing':'Edit list'});
-$('packs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const i=b.dataset.p;fresh();packOf(PACKS[i][1]).forEach(x=>add(x[0],x[1]));save();render()});
+$('packs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const i=b.dataset.p;fresh();packOf(PACKS[i][1]).forEach(x=>add(x[0],x[1],x[2]==='mind'));save();render()});
 
 /* ---------- Import from Claude ---------- */
 const PROMPT=`I use a free daily habit tracker called Daily standards (the Dojo). It holds a short list of standards: actions I tick off each day to build streaks. Each standard has a name, a short note, and optionally the days of the week it applies to. A standard with no days applies every day.
@@ -307,7 +495,8 @@ const PROMPT=`I use a free daily habit tracker called Daily standards (the Dojo)
 Turn my goals or routine (below) into a list of standards. Rules:
 - 3 to 10 standards is ideal, 20 at most. Each must be a clear action I can tick off as done or not done today, e.g. "Stretch 10 minutes", not "Get flexible".
 - "name": 60 characters at most. "note": one short line (under 100 characters) with the target or the reason.
-- Leave out training, walking, running, steps, protein, spending, reading, gratitude and journaling unless I ask for them here: other parts of the app already track those.
+- Leave out training, walking, running, steps, protein and spending unless I ask for them here: other parts of the app already track those.
+- Mind habits are welcome too: reading, stillness, learning, gratitude, and prayer or scripture only if I mention my faith (keep my wording). Name a gratitude habit starting with "Reflect" and a journaling one "Journal", so writing in the app ticks them. A daily brain game is named exactly "Mind challenge".
 - Only add "days" when a standard is not daily. Allowed values: "mon", "tue", "wed", "thu", "fri", "sat", "sun".
 - Use Australian English, metric units, and A$ for any money.
 - If something essential is missing (for example which days I train, or what I'm working towards), ask me first and send the JSON only once you have it.
@@ -354,9 +543,9 @@ function readReply(text){
  try{o=JSON.parse(t)}catch(e){try{o=JSON.parse(t.replace(/[“”]/g,'"').replace(/,\s*([}\]])/g,'$1'))}catch(e2){return {err:"The reply isn't valid JSON, so it may be cut off or edited. Ask Claude: \"Send that again as one valid JSON object.\""}}}
  if(!o||typeof o!=='object'||Array.isArray(o))return {err:'The reply should be one JSON object that starts with { and has a "standards" list.'};
  const app=str(o.app).toLowerCase();
- if(app&&app!=='dojo')return {err:APPS[app]?`This reply is for ${APPS[app]}, not the Dojo. Paste it into that tool instead.`:`"app" is "${app}", but this is the Dojo. It should be "dojo".`};
+ if(app&&app!=='dojo'&&app!=='sanctum')return {err:APPS[app]?`This reply is for ${APPS[app]}, not the Dojo. Paste it into that tool instead.`:`"app" is "${app}", but this is the Dojo. It should be "dojo".`};
  if(o.v!=null&&+o.v!==1)return {err:`This reply is format version ${o.v}; this page reads version 1. Ask Claude to use "v": 1.`};
- const L=o.standards||o.habits;
+ const L=o.standards||o.habits||o.practices;
  if(!Array.isArray(L))return {err:'The reply has no "standards" list. It needs "standards": [ { "name": ..., "note": ... } ].'};
  if(!L.length)return {err:'The "standards" list is empty.'};
  if(L.length>25)return {err:`That's ${L.length} standards; the limit is 25. Ask Claude to cut it to the ones that matter most.`};
@@ -373,7 +562,7 @@ function readReply(text){
 const mode=()=>document.querySelector('input[name=mode]:checked').value;
 const sameW=(a,b)=>(a&&a.length?a.join():'')===(b&&b.length?b.join():'');
 function plan(items,m){
- const cur=S.sample?[]:S.h,byName=new Map(cur.map(h=>[h.n.toLowerCase(),h])),hit=new Set(),r={add:[],upd:[],same:[],del:[]};
+ const cur=rowsAll().map(x=>x.h),byName=new Map(cur.map(h=>[h.n.toLowerCase(),h])),hit=new Set(),r={add:[],upd:[],same:[],del:[]};
  for(const it of items){const h=byName.get(it.n.toLowerCase());
   if(!h)r.add.push(it);else{hit.add(h.id);(h.s||'')===it.s&&sameW(h.w,it.w)&&h.n===it.n?r.same.push(it):r.upd.push(it)}}
  if(m==='replace')r.del=cur.filter(h=>!hit.has(h.id));
@@ -395,7 +584,8 @@ $('pvw').addEventListener('click',()=>{$('imsg').textContent='';const r=readRepl
 $('paste').addEventListener('input',()=>{parsed=null;$('prev').replaceChildren();$('apl').hidden=true;$('ierr').textContent=''});
 document.querySelectorAll('input[name=mode]').forEach(x=>x.addEventListener('change',showPreview));
 $('apl').addEventListener('click',()=>{if(!parsed)return;fresh();const m=mode(),r=plan(parsed,m);
- undoS=JSON.parse(JSON.stringify(S));
+ undoS={d:JSON.stringify(S),m:MND.copy()};const D0=S.h.slice(),mine=it=>MND.all().some(p=>p.n.toLowerCase()===it.n.toLowerCase())||!D0.some(h=>h.n.toLowerCase()===it.n.toLowerCase())&&toMind(it.n),M_=parsed.filter(mine),all=parsed;parsed=parsed.filter(x=>!M_.includes(x));
+ if(m==='replace')MND.all().filter(p=>!all.some(x=>x.n.toLowerCase()===p.n.toLowerCase())).forEach(p=>MND.del(p.id));M_.forEach(it=>MND.set(it));
  if(S.sample){S.h=[];S.done={};delete S.sample}
  const byName=new Map(S.h.map(h=>[h.n.toLowerCase(),h]));
  const mk=it=>{const h=byName.get(it.n.toLowerCase())||{id:nid()};h.n=it.n;h.s=it.s;if(it.w)h.w=it.w;else delete h.w;return h};
@@ -404,7 +594,7 @@ $('apl').addEventListener('click',()=>{if(!parsed)return;fresh();const m=mode(),
  save();render();parsed=null;$('prev').replaceChildren();$('apl').hidden=true;$('paste').value='';$('und').hidden=false;
  $('imsg').textContent=`Done: ${r.add.length} added, ${r.upd.length} updated${r.del.length?`, ${r.del.length} removed`:''}.`;
  $('left').scrollIntoView({behavior:'smooth',block:'start'})});
-$('und').addEventListener('click',()=>{if(!undoS)return;S=undoS;undoS=null;save();render();$('und').hidden=true;$('imsg').textContent='Import undone. Your previous list is back.'});
+$('und').addEventListener('click',()=>{if(!undoS)return;S=JSON.parse(undoS.d);save();MND.paste(undoS.m);undoS=null;render();$('und').hidden=true;$('imsg').textContent='Import undone. Your previous list is back.'});
 window.openImport=()=>{$('imp').hidden=false;$('imp').scrollIntoView({behavior:'smooth',block:'start'});$('imph').focus({preventScroll:true})};
 $('impb').addEventListener('click',()=>window.openImport());
 $('impx').addEventListener('click',()=>{$('imp').hidden=true;$('impb').focus()});

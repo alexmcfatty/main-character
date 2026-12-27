@@ -590,7 +590,7 @@ input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--brass)}
 #tabs a[aria-current=page]{color:var(--ink)}
 :root[data-theme=light] #tabs{background:rgba(251,250,247,.98)}
 @media(max-width:600px){#nav a{font-size:clamp(13px,3.9vw,15px)}}
-#djseg{padding:10px max(14px,3vw) 12px;max-width:680px;margin:0 auto;width:100%}#djseg .seg{display:grid;grid-template-columns:1fr 1fr}#djseg .seg button{min-height:44px}
+#djseg{padding:10px max(14px,3vw) 12px;max-width:680px;margin:0 auto;width:100%}#djseg .seg{display:grid;grid-template-columns:repeat(4,auto)}#djseg .seg button{min-height:44px;padding:0 4px}
 .djn{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--soft)}.djn b{color:var(--ink)}.djn .btn{flex:none;white-space:nowrap}
 .tg.sub{margin-left:16px;padding-left:14px;border-left:2px solid var(--line)}
 /* ---- Social: feed ---- */
@@ -998,13 +998,13 @@ let PUTWARN=0;const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}ca
 const Z={
  forge:{n:'The Forge',a:'Strength',src:'train.html',d:'Training programs, set logging, personal bests.',imp:'Your own training block: lifting, running, triathlon, any sport.'},
  lab:{n:'The Lab',a:'Fuel',src:'fuel.html',d:'Calorie and protein targets, meal plans built around training.',imp:'Your own targets, meal plan or foods.'},
- dojo:{n:'The Dojo',a:'Discipline',src:'dojo.html',d:'Daily standards, plus Mind: reading, gratitude, journal and daily games. Faith if it\'s yours.',imp:'Your own standards and routines.'},
+ dojo:{n:'The Dojo',a:'Discipline',src:'dojo.html',d:'Daily standards, reading, gratitude and a journal, plus mind games, languages and chess. Faith if it\'s yours.',imp:'Your own standards and routines.'},
  vault:{n:'The Vault',a:'Wealth',src:'vault.html',d:'Spending, weekly money goals and net worth.'},
- sanctum:{n:'The Dojo',a:'Discipline',src:'sanctum.html',d:'Stillness, reading, gratitude, journal and daily games. Faith if it\'s yours.',imp:'Your own practices, in your own words and faith if you have one.'},
+ sanctum:{n:'The Dojo',a:'Discipline',src:'sanctum.html',d:'Stillness, reading, gratitude and journal, on your Standards list. Faith if it\'s yours.',imp:'Your own practices, in your own words and faith if you have one.'},
  engine:{n:'The Engine Room',s:'Engine',a:'Recovery',src:'',d:'Sleep, heart, energy and steps, plus goals that track themselves. Best with a Garmin, works without one.'}};
 const ZK=Object.keys(Z);
-// The Dojo has two halves: 'dojo' (daily standards) and 'sanctum' (Mind). Each keeps its own save, switch and XP, exactly as when they were two zones,
-// so nobody's history or daily XP moved when they merged. zu() gives the zone people see; ZV is the list of zones people see.
+// The Dojo has two halves: 'dojo' (daily standards) and 'sanctum' (mind practices). Both are ticked on the one Standards page (dojo.html). Each keeps its
+// own save, switch and XP, as when they were two zones, so nobody's history moved. sanctum.html is the Games and Chess tabs. here() is the page on screen. zu() gives the zone people see; ZV is the list of zones people see.
 const zu=z=>z==='sanctum'?'dojo':z,ZV=ZK.filter(z=>z!=='sanctum'),zn=z=>z==='sanctum'?'Mind':Z[z].n.replace('The ','');
 const cum=L=>75*L*(L-1);
 const lvOf=x=>{let L=1;while(cum(L+1)<=x)L++;return L};
@@ -1098,7 +1098,7 @@ const SYNC={adapter:null,pulled:0,meta:get('hub.sync.v1')||{},pushing:false,
    if(M.ok(L)&&M.ok(R)){const x=M.mix(L,R,!(m&&m.at>=r.at)),s=M.sig(x),toR=s===M.sig(R),toL=s===M.sig(L),out=toR?r.value:toL?cur:JSON.stringify(x);
     try{if(out!==cur)localStorage.setItem(r.key,out)}catch(e){return}this.meta[r.key]=toR?{h:this.hash(out),at:r.at}:{h:this.hash(out),at:Math.max(Date.now(),+r.at+1),dirty:1};if(!toR)mine=1;if(!toL)n++;else put('hub.sync.v1',this.meta);return}}
   if(m&&m.at>=r.at)return;try{if(r.value==null)localStorage.removeItem(r.key);else localStorage.setItem(r.key,r.value)}catch(e){return}this.meta[r.key]=r.value==null?{h:null,at:r.at,del:1}:{h:this.hash(r.value),at:r.at};n++});
-  if(n){put('hub.sync.v1',this.meta);Object.keys(FR).forEach(z=>{FR[z]=null;READY[z]=null;const el=$('v-'+z);if(el)el.innerHTML=''});mergeG(get('hub.game.v1')||{});show(document.documentElement.dataset.zone||'hq')}if(mine)this.push();return n},
+  if(n){put('hub.sync.v1',this.meta);Object.keys(FR).forEach(z=>{FR[z]=null;READY[z]=null;const el=$('v-'+z);if(el)el.innerHTML=''});mergeG(get('hub.game.v1')||{});show(here())}if(mine)this.push();return n},
  // download first, always: nothing is uploaded until the account's own copy has been read and merged
  async pull(){if(!this.adapter)return 0;if(this.pulling)return this.pulling;return this.pulling=(async()=>{try{const R=await this.adapter.pull();this.pulled=Date.now();this.apply(R);return 1}catch(e){return 0}finally{this.pulling=null}})()},
  async connect(adapter){this.scan();this.adapter=adapter;await this.pull();if(adapter.onChange)adapter.onChange(rows=>this.apply(rows));this.push();try{dispatchEvent(new Event('mc:synced'))}catch(e){}}};
@@ -1252,7 +1252,7 @@ const gKey=k=>k==='q:train'||k==='q:train2'||(k==='q:recover'||k==='x:meal')&&to
 const gateOn=(cfg,d)=>!!(cfg&&cfg.gateFrom&&d>=cfg.gateFrom);
 const hasPic=(cfg,d,id)=>{const L=(cfg.pl||{})[d]||{};return id==='train'||id==='recover'?Object.keys(L).some(k=>k==='q:train'||k==='q:recover'||k.startsWith('a:')):!!(L['q:protein']||L['q:fuel']||d>=RESTGATE&&Object.keys((cfg.mp||{})[d]||{}).length)};
 // First goal for each zone that's on but not set up yet. Pays once when it's fully set up: more for your focus zones.
-const SUN={forge:['Set up the Forge: pick your program','A program or race plan for your goal'],lab:['Set up the Lab: your targets','Calories and protein for your goal'],dojo:['Set up the Dojo: 3 daily standards','The things you do every day, no matter what'],vault:['Set up the Vault: your budget','Pay, bills and what you want to save'],sanctum:['Set up Mind: 3 daily practices','Mind only, or faith and mind'],engine:['Set up the Engine Room: one goal, one night of sleep','Pick a goal and get last night\'s sleep in']};
+const SUN={forge:['Set up the Forge: pick your program','A program or race plan for your goal'],lab:['Set up the Lab: your targets','Calories and protein for your goal'],dojo:['Set up the Dojo: 3 daily standards','The things you do every day, no matter what'],vault:['Set up the Vault: your budget','Pay, bills and what you want to save'],sanctum:['Add 3 mind practices','Stillness, reading, gratitude, or prayer'],engine:['Set up the Engine Room: one goal, one night of sleep','Pick a goal and get last night\'s sleep in']};
 const SUXP=(z,d)=>pr(z,d)==='focus'?200:120;
 function isSetUp(z){try{
  if(z==='forge'){const t=get('tb.v2');return !!(t&&t.active&&t.active.pid&&!t.pick)}
@@ -1286,13 +1286,12 @@ const TOURS={
   ['#vt-plan','Meals sorted for you','A day of eating that fits your target, with recipes.'],
   ['#vt-setup','Make it yours','Set your diet, your budget and the foods you won\'t eat. The plan sticks to it.']],
  dojo:[['#list','Your daily standards','Tap one when it\'s done. Do them most days and the streak builds.'],
-  ['.add','Add your own','Start with a few. Three you do beat ten you skip.']],
+  ['.add','Add your own','Start with a few. Three you do beat ten you skip.'],
+  ['.refl','Reflect','Write three things you\'re grateful for. The journal is there if you want it, and only you can read it.']],
  vault:[['#left','Your week','Set a weekly limit and always see what\'s left to spend.'],
   ['#log','Log it in seconds','Type the amount, tap what it was. Tap another day to fix it up.'],
   ['#goals','Weekly goals','Money put aside, extra off debt, side income. Each one you hit earns XP.']],
- sanctum:[['#list','Your daily practices','Tick one when it\'s done. Add a line about it to earn the XP.'],
-  ['#mc','Train your mind','Three short games, new every day.'],
-  ['.refl','Reflect','Write three things you\'re grateful for. The journal is there if you want it, and only you can read it.']],
+ sanctum:[['#pg-games .hero','Train your mind','Three short games, new every day. Finish any one and your Mind challenge ticks itself.']],
  engine:[['.engt','Two things a day','Get last night\'s sleep in, then get your steps or a walk done. Seven hours or more earns extra.'],
   ['#gmcard .wgc, #wgcard','Goals that track themselves','Pick a target once. Your watch, Strava and what you log do the ticking.']],
  wire:[['#wire .comp','Post your proof','A photo of the work earns XP. Choose Public or Only me before you post.'],
@@ -1301,7 +1300,7 @@ const TOURS={
  me:[['#youtabs','Everything you\'ve done','Your level, body, wins and calendar, all in one place.'],
   ['#v-me [data-open="settings"]','Set it up your way','Turn sections on or off, choose what you focus on, and pick your notifications.']]};
 let TI=-1,TK='';
-const tutL=()=>TK?TOURS[TK].map(x=>[x[0],{wire:'Social',me:'You',sanctum:'The Dojo: Mind'}[TK]||Z[TK].n,x[1],x[2]]):TUT,tutDoc=()=>TK&&FR[TK]?FR[TK].contentDocument:document;
+const tutL=()=>TK?TOURS[TK].map(x=>[x[0],{wire:'Social',me:'You',sanctum:'The Dojo: Games'}[TK]||Z[TK].n,x[1],x[2]]):TUT,tutDoc=()=>TK&&FR[TK]?FR[TK].contentDocument:document;
 // selectors in order of preference, separated by commas: the first one that's visible wins
 const tutEl=q=>{try{for(const x of q.split(', ')){const e=[...tutDoc().querySelectorAll(x)].find(e=>e.offsetWidth&&e.offsetHeight);if(e)return e}}catch(e){}return null};
 function tutShow(i){const L=tutL();let st=L[i],t=null;
@@ -1317,7 +1316,7 @@ function tutEnd(){TI=-1;const el=$('tut'),k=TK;TK='';if(el)el.remove();if(DEMO)r
 let TOURT=0;
 // waits until the section has loaded and nothing is open on top of it, and gives up if they've moved on
 function tourMaybe(k,n=0){clearTimeout(TOURT);if(TI>=0&&TK&&TK!==k){TI=-1;TK='';const el=$('tut');if(el)el.remove()}
- if(DEMO||!G.onb||!TOURS[k]||(G.tr&&G.tr[k])||n>40||ZK.includes(k)&&!on(k))return;
+ if(DEMO||!G.onb||!TOURS[k]||(G.tr&&G.tr[k])||n>40||ZK.includes(k)&&!von(zu(k)))return;
  TOURT=setTimeout(()=>{if(document.documentElement.dataset.zone!==k||TI>=0||(G.tr&&G.tr[k]))return;
   const z=ZK.includes(k);let busy=modalUp()||document.hidden||(z&&k!=='engine'&&!FR[k])||!!focusedInput();
   if(!busy&&z)try{const d=k==='engine'?$('v-engine'):FR[k].contentDocument;busy=!!d.querySelector('dialog[open],#sheet:not([hidden]),#logger:not([hidden]),#imp:not([hidden])')||!TOURS[k][0][0].split(', ').some(q=>[...d.querySelectorAll(q)].some(e=>e.offsetWidth))}catch(e){busy=true}
@@ -1509,16 +1508,15 @@ const TABI={hq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function nav(){djSeg();const cur=zu(document.documentElement.dataset.zone),inZ=ZK.includes(cur);let un=0;try{un=unreadN()}catch(e){}
  $('nav').hidden=!inZ;if(inZ)$('nav').innerHTML=ZVON().map(z=>`<a href="#${z}" data-v="${z}" style="--c:var(--${z})" aria-current="${z===cur?'page':'false'}"><i></i>${z===cur?head(z,26):''}${Z[z].n.replace(/^The /,'<span class="th">The </span>')}</a>`).join('');if(inZ)requestAnimationFrame(()=>{const a=$('nav').querySelector('[aria-current=page]');const n=$('nav');if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2});
  $('tabs').innerHTML=[['hq','Today'],['zones','Zones'],0,['wire','Social'],['me','You']].map(t=>{if(!t)return '<button class="plus" data-qs="menu" aria-label="Log something"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>';const[v,n]=t;return `<a href="#${v}" aria-current="${(v==='zones'?inZ||cur==='zones':v===cur)?'page':'false'}">${TABI[v]}<span>${n}</span>${v==='wire'&&un?'<span class="dot">'+un+'</span>':v==='hq'&&PHN&&cur!=='hq'?'<span class="dot" aria-label="photos needed">'+PHN+'</span>':''}</a>`}).join('')}
-// Standards | Mind, at the top of the Dojo. A half that's off shows what it is and a button to turn it on
+// The Dojo's tabs. Languages is its own app, so it opens full screen
+let DPG='games';const here=()=>{const z=document.documentElement.dataset.zone;return z==='sanctum'?DPG:z||'hq'};
 function djSeg(){const el=$('djseg');if(!el)return;const cur=document.documentElement.dataset.zone,h=zu(cur)==='dojo';el.hidden=!h;if(!h)return;
- same(el,`<div class="seg" role="group" aria-label="The Dojo">${[['dojo','Standards'],['sanctum','Mind']].map(([z,n])=>`<button type="button" data-djs="${z}" aria-pressed="${z===cur}">${n}</button>`).join('')}</div>${djNote()}`)}
-// people who used the Sanctum get told once where it went
-const djNote=()=>!DEMO&&G.onb&&!G.djn&&on('sanctum')&&G.born<'2026-12-28'?'<div class="djn"><span><b>The Sanctum lives in the Dojo now.</b> It\'s under Mind, with everything you\'ve written and earned.</span><button type="button" class="btn g s" data-djn="1">Got it</button></div>':'';
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-djs],[data-djn],[data-djon]');if(!b)return;e.stopPropagation();const D=b.dataset;
- if(D.djn){G.djn=1;saveG();djSeg();if(document.documentElement.dataset.zone==='zones')renderZones();return}
- if(D.djon){if(DEMO)return;G.zones={...G.zones,[D.djon]:true};recordZones();saveG();$('v-'+D.djon).innerHTML='';render(true);show(D.djon);return}
- show(D.djs,1)},true);
-const djOffer=z=>`<div class="wrap day"><div class="card" style="--c:var(--dojo)"><h2>${z==='dojo'?'Daily standards':'Mind'}</h2><p class="muted">${z==='dojo'?'The few things you do every day, no matter what. Tick them off and build the streak.':'Reading, three gratitudes, a private journal and three short daily games. Prayer and scripture if faith matters to you.'}</p><button class="btn wide" data-djon="${z}">Turn on ${z==='dojo'?'standards':'Mind'}</button><p class="small muted">It adds one more task a day. Turn it off any time in Settings.</p></div></div>`;
+ same(el,`<div class="seg" role="group" aria-label="The Dojo">${[['dojo','Standards'],['games','Games'],['lang','Languages'],['chess','Chess']].map(([z,n])=>`<button type="button" data-djs="${z}" aria-pressed="${z===here()}">${n}</button>`).join('')}</div>${djNote()}`)}
+// people who used the Mind page get told once where it went
+const djNote=()=>!DEMO&&G.onb&&G.djn!==2&&on('sanctum')&&G.born<'2026-12-29'&&here()==='dojo'?'<div class="djn"><span><b>Your Mind practices are on this page now.</b> Games, Languages and Chess have their own tabs.</span><button type="button" class="btn g s" data-djn="1">Got it</button></div>':'';
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-djs],[data-djn]');if(!b)return;e.stopPropagation();const D=b.dataset;
+ if(D.djn){G.djn=2;saveG();djSeg();return}
+ show(D.djs)},true);
 // ---------- celebrations (transform and opacity only; reduced motion gets a fade) ----------
 let CELAT=null;
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1949,17 +1947,18 @@ const snReflectId=o=>((o&&o.p||[]).find(p=>p&&/^reflect/i.test(p.n||''))||{}).id
 // the Sanctum's Mind challenge (auto:'mind') ticks itself when today's scored go ends, so the hub opens the game instead of ticking it
 const snMindId=o=>((o&&o.p||[]).find(p=>p&&(p.auto==='mind'||/^mind challenge/i.test(p.n||'')))||{}).id;
 const mindToday=()=>{try{const m=(get('sn.v1')||{}).mind,x=m&&m.d&&m.d[today()];return x&&x.score!=null?x:null}catch(e){return null}};
-function openReflect(){show('sanctum');mount('sanctum',$('v-sanctum')).then(f=>setTimeout(()=>{try{f.contentWindow.openReflect()}catch(e){}},250))}
-function openMind(){try{closeQ()}catch(e){}show('sanctum');mount('sanctum',$('v-sanctum')).then(f=>{setTimeout(()=>{try{const b=f&&f.contentDocument.querySelector('[data-mc="play"]');if(b)b.click()}catch(e){}},200)})}
+function openReflect(){show('dojo');mount('dojo',$('v-dojo')).then(f=>setTimeout(()=>{try{f.contentWindow.openReflect()}catch(e){}},250))}
+function openMind(){try{closeQ()}catch(e){}show('games');mount('sanctum',$('v-sanctum')).then(f=>{setTimeout(()=>{try{const b=f&&f.contentDocument.querySelector('[data-mc="play"]');if(b)b.click()}catch(e){}},200)})}
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.mc==='play')openMind()});
 // supplements: tick it, or prove it with a photo. The photo goes to friends unless they choose public, and ticks the standard once posted.
 const isSupp=n=>/supplement|creatine|vitamin|fish oil|magnesium/i.test(n||'');
 function suppSnap(id){const o=get('ds.v1'),h=o&&(o.h||[]).find(x=>x.id===id);if(!h||DEMO)return;try{closeQ()}catch(e){}snapCamera({k:'x:supps',z:'dojo',label:'Supplements taken',xp:0,vis:'private',supp:id})}
 function suppDone(id){const o=get('ds.v1');if(!o||!(o.h||[]).some(x=>x.id===id))return;const d=today(),add=(k)=>{o[k]=o[k]||{};const a=o[k][d]=o[k][d]||[];if(!a.includes(id))a.push(id)};add('done');add('px');Object.keys(o.px).forEach(k=>{if(k<addD(d,-14))delete o.px[k]});put('ds.v1',o);if(FR.dojo){FR.dojo=null;READY.dojo=null;const el=$('v-dojo');if(el)el.innerHTML='';if(document.documentElement.dataset.zone==='dojo')show('dojo')}SYNC.scan();render()}
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.mc==='snapsupp')suppSnap(String(e.data.id||''))});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-supp]');if(!b)return;e.preventDefault();e.stopPropagation();suppSnap(b.dataset.supp)},true);
-function tickSub(key){const[app,id]=[key.slice(0,2),key.slice(3)],k=app==='ds'?'ds.v1':'sn.v1',z=app==='ds'?'dojo':'sanctum',o=get(k);if(!o)return;
- if(app==='sn'&&id===snMindId(o)){if(((o.done||{})[today()]||[]).includes(id)||mindToday()){toast('<b>Mind challenge done</b>'+(mindToday()?'scored '+mindToday().score+' · ':'')+'practise any time in the Dojo','sanctum');try{closeQ()}catch(e){}show('sanctum')}else openMind();return}
- if(app==='sn'&&id===snReflectId(o)){try{closeQ()}catch(e){}openReflect();return}const d=today();o.done=o.done||{};const a=o.done[d]=o.done[d]||[],i=a.indexOf(id);if(i>-1)a.splice(i,1);else{a.push(id);sfx('q')}put(k,o);if(FR[z]){FR[z]=null;READY[z]=null;const el=$('v-'+z);if(el)el.innerHTML=''}SYNC.scan();render()}
+function tickSub(key){const[app,id]=[key.slice(0,2),key.slice(3)],k=app==='ds'?'ds.v1':'sn.v1',z='dojo',o=get(k);if(!o)return;
+ if(app==='sn'&&id===snMindId(o)){if(((o.done||{})[today()]||[]).includes(id)||mindToday()){toast('<b>Mind challenge done</b>'+(mindToday()?'scored '+mindToday().score+' · ':'')+'practise any time in the Dojo','sanctum');try{closeQ()}catch(e){}show('games')}else openMind();return}
+ if(app==='sn'&&id===snReflectId(o)){try{closeQ()}catch(e){}openReflect();return}const d=today();o.done=o.done||{};const a=o.done[d]=o.done[d]||[],i=a.indexOf(id);if(i>-1)a.splice(i,1);else{a.push(id);sfx('q')}put(k,o);if(FR[z]){FR[z]=null;READY[z]=null;const el=$('v-'+z);if(el)el.innerHTML='';if(here()===z)show(z)}SYNC.scan();render()}
 function proofBtn(q){if(DEMO||!PROOFY(q))return '';const k='q:'+q.id;return postedKeys().has(k)?'<span class="small muted">posted</span>':`<button class="btn g s" data-snap="${esc(k)}">${PHOTO(k)?'Add proof':'Share'}</button>`}
 function snapItems(){if(!S)return[];const Q=quests(S.R,today(),S.Gq,S.cfg).filter(PROOFY).map(q=>{const x=q.logged&&photoDue(today(),1).find(y=>y.k==='q:'+q.id);return{k:'q:'+q.id,z:q.z,label:x?x.label:q.t,xp:q.xp}});return[...Q,...getV().a.filter(a=>a.date===today()).map(a=>({k:'a:'+a.id,z:'forge',label:'Activity: '+actLabel(a),xp:100})),...photoDue(today(),1).filter(x=>x.k==='q:train2')]}
 function checkSnaps(){if(DEMO||!S)return;const items=snapItems(),keys=new Set(items.map(i=>i.k));
@@ -2905,7 +2904,7 @@ function renderDay(Q,n,needN){
   else if(q.z==='forge'){const xl=S.R.logs.filter(l=>l.date===t&&l.xt).pop()||(S.R.xa||[]).filter(a=>a.date===t).pop(),last=S.R.logs.filter(l=>l.date===t&&!l.xt).pop(),ac=S.R.act.filter(a=>a.date===t).pop();b=q.ok?(last?esc(stName(last.name||'Trained')):ac?esc(devSrc(ac)&&ac.lbl||actLabel(ac)):q0.id==='recover'?'Recovered':'Trained'):q0.logged?'Snap it':q0.part?`${q0.part.n-q0.part.left.length} of ${q0.part.n} done`:q0.id==='recover'?'Rest day':'Train';sub=q0.part?'Still to go: '+esc(q0.part.left.join(', '))+' · +'+DBLXP+' XP':q.ok?(q0.via?'Banked via '+(SRCN[q0.via]||'Strava'):'Banked for today'):q0.logged?(q0.via?'Synced from '+(SRCN[q0.via]||'Strava')+'. One photo banks it':'Logged. Tap to take the photo'):q0.id==='recover'?(q0.gate?'Recover, then show it with a photo':'Walk or stretch for 20 minutes'):xl?'Extra logged. Still to go: '+esc(xl.xt):myEvent()&&myEvent().rd&&!DEMO?`${EVENTS[myEvent().ev]} in ${Math.max(0,Math.round((pd(myEvent().rd)-pd(t))/864e5))} days`:(x=>x&&x.pick)(get('tb.v2'))?'Pick your race and date':(T=>T&&T.state==='planned'&&T.date<=t&&T.name?esc(String(T.name).replace(/^\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*(am|pm)?\s*-\s*/i,'').slice(0,40))+(T.items&&T.items.length===1&&T.items[0].reps?' · '+esc(String(T.items[0].reps).slice(0,20)):''):"Start today's session")(get('tb.today'))}
   else if(q.z==='lab'){const p=sumP(t),T=pTgt(),pr=q.qs.find(x=>x.id==='protein');b=`${p}<small> / ${T} g</small>`;sub=q.ok?'Food done':p>=T&&pr&&!pr.ok?'Target hit. Needs one meal photo':pr&&pr.ok?'Protein banked. Ate to plan?':p>0&&T>p&&new Date().getHours()>=17?`${T-p} g to go. Quick ideas inside`:'protein so far'}
   else if(q.z==='vault'){const m=sumS(t);b=money(m);sub=q.ok?'Tracked, no impulse buys':(L.sp||[]).length?'Any impulse buys?':'Tap to add a spend'}
-  else{const D=djDue(t),dn=D.filter(x=>x.ok),half=k=>q.qs.find(x=>x.z===k&&!x.setup),open=k=>half(k)&&!half(k).ok,nxh=D.find(x=>!x.ok&&open(x.z)),su=q.qs.find(x=>x.setup),pf=!nxh&&q.qs.find(x=>!x.ok&&!x.setup);b=`${dn.length}<small> of ${D.length}</small>`;sub=q.ok?(dn.length<D.length?'Enough for today':'All kept'):nxh&&nxh.n?'Next: '+esc(nxh.n):pf?'A line each in Mind earns the XP':su?esc(su.t):'Tap to tick';at=`data-tile="${nxh?nxh.z:pf?pf.z:su?su.z:djp()}"`}
+  else{const D=djDue(t),dn=D.filter(x=>x.ok),half=k=>q.qs.find(x=>x.z===k&&!x.setup),open=k=>half(k)&&!half(k).ok,nxh=D.find(x=>!x.ok&&open(x.z)),su=q.qs.find(x=>x.setup),pf=!nxh&&q.qs.find(x=>!x.ok&&!x.setup);b=`${dn.length}<small> of ${D.length}</small>`;sub=q.ok?(dn.length<D.length?'Enough for today':'All kept'):nxh&&nxh.n?'Next: '+esc(nxh.n):pf?'A line each earns the XP':su?esc(su.t):'Tap to tick';at=`data-tile="${nxh?nxh.z:pf?pf.z:su?su.z:djp()}"`}
   const ph=!DEMO&&(q.z==='forge'&&q0.logged||q.z==='lab'&&!q.ok&&photoDue(t).some(x=>x.z==='lab'));return{...q,h:`<button class="tile${ph?' pho':''}${q.z==='forge'?' w':''}${q.ok?' ok':''}${q.z===nextZ?' nx':''}" ${at} data-z="${q.z}" style="--c:var(--${q.z});--f:${TF[q.z]||0}"><span class="tz"><span>${Zn}</span><span>${q.ok?'✓':ph?CAMI:q.z===nextZ?'Next':''}</span></span><span><span class="tb">${b}</span><span class="ts" style="display:block">${sub}</span></span></button>`}});
  const odd=zt.filter(x=>x.z!=='forge').length%2===1;if(odd&&!(!DEMO&&G.st&&zs.length<3)&&tl.length>1){const x=tl[tl.length-1];x.h=x.h.replace('class="tile','class="tile w')} // no gap beside a tile on its own
  const addT=!DEMO&&G.st&&zs.length<3?`<button class="tile add${zt.some(x=>x.z==='forge')===(zt.length%2===0)?'':' w'}" data-go="zones"><span class="tb">+ Add a zone</span><span class="ts">When you're ready for more</span></button>`:'';
@@ -3163,7 +3162,7 @@ function renderZones(){const t=today(),w=wkStart(t),Q=quests(S.R,t,S.Gq,S.cfg),d
   dojo(){const D=djDue(t),mt=on('sanctum')&&mindToday();return D.length?`${D.filter(x=>x.ok).length} of ${D.length} done today${mt?' · Mind challenge '+esc(mt.score):''}<br><span class="muted">${on('sanctum')?on('dojo')?'Standards, reading, gratitude and journal':'Reading, gratitude and journal':'Your standards and their streaks'}</span>`:on('dojo')?'Set your daily standards':'Choose your practices'},
   vault(){const m=ds.filter(d=>d>=w).reduce((a,d)=>a+sumS(d),0);return `${money(Math.round(m*100)/100)} spent this week<br><span class="muted">${S.mlv?'Money level '+(S.mlv+1):'Spending, weekly goals and net worth'}</span>`},
   engine(){const n=S.R.slp.find(x=>x.date===t),L=wgList(),X=L.length?wgData():null;return `${n&&+n.h?hxHM(+n.h*60)+' slept last night':'Last night isn\'t in yet'}<br><span class="muted">${L.length?L.filter(g=>wgState(g,X).ok).length+' of '+L.length+' goals hit':'Sleep, heart, energy and goals'}</span>`}};
- same($('zones'),djNote()+ZVON().map(z=>{const v=ds.map(d=>S.ev.reduce((a,e)=>a+(zu(e.z)===z&&e.date===d?e.xp:0),0)),m=Math.max(1,...v);return `<a class="zc2" href="#${z}" style="--c:var(--${z})"><div class="zr">${head(z,56)}<div class="zx"><h3>${Z[z].n}</h3><p>${ln[z]()}</p></div><div class="zb" role="img" aria-label="XP over the last 7 days">${v.map(x=>`<i class="${x?'':'z'}" style="height:${Math.round(x/m*100)}%"></i>`).join('')}</div></div></a>`}).join('')+(DEMO?'':`<div style="margin-top:12px">${siegeBtn()}</div>`)+(DEMO?'':ZV.filter(z=>!von(z)).map(z=>`<div class="zoff" style="--c:var(--${z})">${head(z,44)}<div><b>${Z[z].n}</b><span>${Z[z].d}</span></div><button class="btn g s" data-zon="${z}" aria-label="Turn on ${Z[z].n}">Turn on</button></div>`).join(''))+`<p class="small muted" style="margin:14px 2px 0">Turn zones on or off, or bring your own plan from Claude, in <button class="linkb" data-open="settings">Settings</button>.</p>`)}
+ same($('zones'),ZVON().map(z=>{const v=ds.map(d=>S.ev.reduce((a,e)=>a+(zu(e.z)===z&&e.date===d?e.xp:0),0)),m=Math.max(1,...v);return `<a class="zc2" href="#${z}" style="--c:var(--${z})"><div class="zr">${head(z,56)}<div class="zx"><h3>${Z[z].n}</h3><p>${ln[z]()}</p></div><div class="zb" role="img" aria-label="XP over the last 7 days">${v.map(x=>`<i class="${x?'':'z'}" style="height:${Math.round(x/m*100)}%"></i>`).join('')}</div></div></a>`}).join('')+(DEMO?'':`<div style="margin-top:12px">${siegeBtn()}</div>`)+(DEMO?'':ZV.filter(z=>!von(z)).map(z=>`<div class="zoff" style="--c:var(--${z})">${head(z,44)}<div><b>${Z[z].n}</b><span>${Z[z].d}</span></div><button class="btn g s" data-zon="${z}" aria-label="Turn on ${Z[z].n}">Turn on</button></div>`).join(''))+`<p class="small muted" style="margin:14px 2px 0">Turn zones on or off, or bring your own plan from Claude, in <button class="linkb" data-open="settings">Settings</button>.</p>`)}
 function renderLogCard(){const t=today(),ds=[...Array(7)].map((_,i)=>addD(t,i-6)),H=Object.entries(DEMO?{}:getL().d).filter(([,x])=>x.kg).sort((a,b)=>a[0].localeCompare(b[0])),T=pTgt(),bar=(f,g,c)=>`<div class="mini">${ds.map(d=>{const v=f(d);return `<div><i class="${v>=g?'ok':''}" style="height:${Math.min(1,v/g)*100}%;${v>=g?'background:var(--'+c+')':''}"></i>${'SMTWTFS'[pd(d).getDay()]}</div>`}).join('')}</div>`;
  $('logcard').innerHTML=`<div class="sh"><h2>Daily numbers</h2><button class="btn g s" data-qs="menu">Log</button></div><div class="small muted">Protein, last 7 days (target ${T} g)</div>${bar(sumP,T,'lab')}<div class="small muted" style="margin-top:14px">Water, last 7 days (2 L line)</div>${bar(d=>dayL(d).w||0,2000,'dojo')}<p style="margin:14px 0 0">${H.length?`<b class="hud" style="font-size:23px">${H[H.length-1][1].kg} kg</b> <span class="small muted">last weighed ${pd(H[H.length-1][0]).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}${H.length>1?`, ${(H[H.length-1][1].kg-H[0][1].kg>0?'+':'')+(H[H.length-1][1].kg-H[0][1].kg).toFixed(1)} kg since ${pd(H[0][0]).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}`:''}</span>`:'<span class="muted small">No weigh-ins yet.</span>'}</p>`}
 // ---------- Calendar: every day in one place (only you see it) ----------
@@ -3275,27 +3274,29 @@ function mount(z,el){if(z==='engine')return Promise.resolve(null); // part of th
  })();
 }
 // Loading zones ahead of time. Never before the account's own copy has been downloaded and merged: a zone opened on an old copy could save over the new one.
-const WARM={},WKEYS={forge:/^tb\./,lab:/^(hub\.(foodlog|food|profile|week|foodtrack)|wfplan)/,dojo:/^ds\./,vault:/^(ml\.|hub\.log)/,sanctum:/^sn\./};
+const WARM={},WKEYS={forge:/^tb\./,lab:/^(hub\.(foodlog|food|profile|week|foodtrack)|wfplan)/,dojo:/^(ds|sn)\./,vault:/^(ml\.|hub\.log)/,sanctum:/^sn\./};
 const wSig=z=>SYNC.keys().filter(k=>WKEYS[z].test(k)).sort().map(k=>k+localStorage.getItem(k)).join('|');
 // opened for the first time after waiting in the background: if its data changed meanwhile, load it fresh
 function warmCheck(z){if(!(z in WARM))return;const same=WARM[z]===wSig(z);delete WARM[z];if(!same&&FR[z]){FR[z]=null;READY[z]=null}}
 let WARMING=false,TOUCHED=0;['pointerdown','keydown','scroll'].forEach(e=>document.addEventListener(e,()=>{TOUCHED=Date.now()},{capture:true,passive:true}));
 async function warmZones(){if(WARMING||DEMO||!G.onb||document.hidden||navigator.deviceMemory<3||window.MC_CONFIG&&!SYNC.pulled)return;WARMING=true;
  try{for(const z of [G.lastZone,...ZK].filter((z,i,a)=>WKEYS[z]&&a.indexOf(z)===i)){
-  if(!on(z)||FR[z]||READY[z])continue;if(Date.now()-TOUCHED<900||['cam','stcam','strc','stsn'].some(i=>$(i)&&!$(i).hidden)||focusedInput()||['siege','lang'].includes(document.documentElement.dataset.zone))break;
+  if(!von(zu(z))||FR[z]||READY[z])continue;if(Date.now()-TOUCHED<900||['cam','stcam','strc','stsn'].some(i=>$(i)&&!$(i).hidden)||focusedInput()||['siege','lang'].includes(document.documentElement.dataset.zone))break;
   const el=$('v-'+z);if(!el.hidden)continue;el.classList.add('pre');const f=await mount(z,el);if(f&&FR[z]===f&&el.hidden){await new Promise(res=>setTimeout(res,150));if(FR[z]===f&&el.hidden)WARM[z]=wSig(z)}el.classList.remove('pre');await new Promise(res=>setTimeout(res,120))}}
  catch(e){}WARMING=false}
 if(window.MC_CONFIG)addEventListener('mc:synced',()=>setTimeout(warmZones,700));else setTimeout(warmZones,1500);
 setInterval(warmZones,4000);
 function show(v,half){
- if(!half&&(v==='dojo'||v==='sanctum')&&!on(v)&&von('dojo'))v=djp(); // the Dojo opens on the half they use
+ if(v==='sanctum')v='dojo'; // Mind's old address, still used by quests, reminders and links
+ if(v==='games'||v==='chess'){DPG=window.DJPAGE=v;v='sanctum'}
+ if(v==='dojo'||v==='sanctum')half=1;
  if(v!=='hq'&&v!=='wire'&&v!=='me'&&v!=='zones'&&v!=='siege'&&v!=='lang'&&!(ZK.includes(v)&&(on(v)||half&&von(zu(v)))))v='hq';
  if(v==='forge'&&document.documentElement.dataset.zone!=='forge'&&FR.forge)try{FR.forge.contentWindow.forgeHome()}catch(e){}
  if(ZK.includes(v)&&G.lastZone!==v){G.lastZone=v;saveG()}
  document.documentElement.dataset.zone=v;if(SHEETZ!==v&&TABH.has('sheet')){SHEETZ='';tabsHide('sheet',false)}if(TABH.has('kb')&&!focusedInput())tabsHide('kb',false);
- $('hq').hidden=v!=='hq';$('v-wire').hidden=v!=='wire';$('v-me').hidden=v!=='me';$('v-zones').hidden=v!=='zones';const wasSiege=!$('v-siege').hidden;$('v-siege').hidden=v!=='siege';if(v==='siege')mountSiege();else if(wasSiege)uprightCheck(true);$('v-lang').hidden=v!=='lang';if(v==='lang')mountLang();ZK.forEach(z=>{const el=$('v-'+z);el.hidden=z!==v;if(z===v){el.classList.remove('pre');warmCheck(z)}if(z===v&&!on(z)){FR[z]=null;READY[z]=null;el.innerHTML=djOffer(z)}else if(z===v&&!FR[z]&&z!=='engine')mount(z,el)});
+ $('hq').hidden=v!=='hq';$('v-wire').hidden=v!=='wire';$('v-me').hidden=v!=='me';$('v-zones').hidden=v!=='zones';const wasSiege=!$('v-siege').hidden;$('v-siege').hidden=v!=='siege';if(v==='siege')mountSiege();else if(wasSiege)uprightCheck(true);$('v-lang').hidden=v!=='lang';if(v==='lang')mountLang();ZK.forEach(z=>{const el=$('v-'+z);el.hidden=z!==v;if(z===v){el.classList.remove('pre');warmCheck(z)}if(z===v&&!FR[z]&&z!=='engine')mount(z,el)});if(v==='sanctum'&&FR.sanctum)try{FR.sanctum.contentWindow.setPage(DPG)}catch(e){}
  nav();if(v==='hq'||v==='me'||v==='zones'||v==='engine')renderNext();if(v==='me')setTimeout(()=>{try{renderChar()}catch(e){}},30);if(v==='wire'){renderWire();renderNext()}
- if(!IOSAPP)try{history.replaceState(null,'','#'+v)}catch(x){} // iPhones drop camera permission when a Home Screen app's address changes
+ if(!IOSAPP)try{history.replaceState(null,'','#'+here())}catch(x){} // iPhones drop camera permission when a Home Screen app's address changes
  vpSoon(30);tourMaybe(v)
 }
 // Siege lives in siege.html, mounted like a zone (same-origin frame) but outside the zone list: it has no XP of its own.
@@ -3308,13 +3309,13 @@ async function mountSiege(){const el=$('v-siege');if(SG){try{SG.contentWindow.si
  try{const r=await fetch('siege.html');if(!r.ok)throw 0;const html=await r.text();const f=document.createElement('iframe');f.title='Siege';el.innerHTML='';el.append(f);const d=f.contentDocument;d.open();d.write(html);d.close();SG=f;
   try{const l=d.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&display=swap';d.head.append(l)}catch(e){}}
  catch(e){el.innerHTML='<p style="padding:24px">Siege couldn\'t load. Check your connection, then <button class="btn g" data-go="siege">try again</button></p>'}}
-// Languages: its own app in its own file, opened from Mind. Nothing of it loads until it's opened
+// Languages: its own app in its own file, opened from the Dojo. Nothing of it loads until it's opened
 let LGF=null;async function mountLang(){const el=$('v-lang');if(LGF){try{LGF.contentWindow.langShow&&LGF.contentWindow.langShow()}catch(e){}return}
  el.innerHTML='<div class="ld" style="min-height:100vh"><i></i>Loading Languages…</div>';
  try{const r=await fetch('lang.html');if(!r.ok)throw 0;const html=await r.text();const f=document.createElement('iframe');f.title='Languages';f.allow='microphone';el.innerHTML='';el.append(f);LGF=f;const d=f.contentDocument;d.open();d.write(html);d.close()}
  catch(e){LGF=null;el.innerHTML='<p style="padding:24px">Languages couldn\'t load. Check your connection, then <button class="btn g" data-go="lang">try again</button> or <button class="btn g" data-go="sanctum">go back</button></p>'}}
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.mc==='lang'&&SYNC.scan()){LASTR=Date.now()}});
-async function openImport(z){show(z);const f=await mount(z,$('v-'+z));try{if(f&&f.contentWindow.openImport){f.contentWindow.openImport();return}}catch(e){}toast(`<b>Coming soon</b>${esc(Z[z].n)}'s import isn't ready yet.`,z)}
+async function openImport(z){z=zu(z);show(z);const f=await mount(z,$('v-'+z));try{if(f&&f.contentWindow.openImport){f.contentWindow.openImport();return}}catch(e){}toast(`<b>Coming soon</b>${esc(Z[z].n)}'s import isn't ready yet.`,z)}
 const CPROMPT=`I use a self-improvement app with daily "directives": small actions I tick off each day for XP. Turn my goals below into 3 to 6 daily directives.
 
 Rules:
@@ -3332,7 +3333,7 @@ const BACKUP_KEYS=k=>/^(tb\.|ds\.|sn\.|ml\.|hub\.|wfplan|lg\.)/.test(k)&&k!=='hu
 function settingsHTML(){
  return `<div class="ph"><h2>Settings</h2><button class="x" data-close aria-label="Close">×</button></div>
  <h3 style="border:0;padding:0;margin-top:14px">Your zones</h3><p class="small muted">Run only what you care about. Switched-off zones leave your directives, weekly target and commendations. Their saved data stays put.</p>
- ${ZV.map(z=>`<div class="tg" style="--c:var(--${z})"><div><b>${Z[z].n}</b><span>${Z[z].d}</span></div><button class="sw" role="switch" aria-checked="${von(z)}" data-zone="${z}" aria-label="${Z[z].n}"></button></div>${z==='dojo'&&von(z)?[['dojo','Daily standards','The things you do every day'],['sanctum','Mind',Z.sanctum.d]].map(([k,n,d])=>`<div class="tg sub" style="--c:var(--dojo)"><div><b>${n}</b><span>${d}</span></div><button class="sw" role="switch" aria-checked="${!!G.zones[k]}" data-part="${k}" aria-label="${n}"></button></div>`).join(''):''}`).join('')}
+ ${ZV.map(z=>`<div class="tg" style="--c:var(--${z})"><div><b>${Z[z].n}</b><span>${Z[z].d}</span></div><button class="sw" role="switch" aria-checked="${von(z)}" data-zone="${z}" aria-label="${Z[z].n}"></button></div>${z==='dojo'&&von(z)?[['dojo','Daily standards','The things you do every day'],['sanctum','Mind practices',Z.sanctum.d]].map(([k,n,d])=>`<div class="tg sub" style="--c:var(--dojo)"><div><b>${n}</b><span>${d}</span></div><button class="sw" role="switch" aria-checked="${!!G.zones[k]}" data-part="${k}" aria-label="${n}"></button></div>`).join(''):''}`).join('')}
  <details style="margin-top:12px"><summary class="small" style="cursor:pointer;min-height:36px;color:var(--ink)">How points work, and why fewer zones can still win</summary>${pointsHTML()}</details>
  <h3>Your priorities</h3><p class="small muted">Rank what matters most right now. Focus zones are worth more of your points and get an extra daily directive. Light zones ask for one key thing a day and count for less. Your total stays fair either way.</p>
  ${ZVON().map(z=>`<div class="tg" style="--c:var(--${z})"><div><b>${Z[z].n}</b><span>${prv(z)==='focus'?'Worth ×'+PW.focus+' and an extra directive a day':prv(z)==='light'?'Worth ×'+PW.light+', one key directive a day':'Normal weight'}</span></div><div class="seg" role="group" aria-label="${Z[z].n} priority">${['focus','core','light'].map(k=>`<button data-prio="${z}:${k}" aria-pressed="${prv(z)===k}">${PN[k]}</button>`).join('')}</div></div>`).join('')}
@@ -3353,7 +3354,7 @@ function settingsHTML(){
  <div class="prompt" id="cprompt">${esc(CPROMPT)}</div><p><button class="btn g s" id="ccopy">Copy prompt</button></p>
  <textarea id="cpaste" placeholder="Paste Claude's reply here"></textarea><p><button class="btn s" id="cimp">Load directives</button> <span id="cmsg"></span></p>
  <h3>Bring your own plan</h3><p class="small muted">Each zone has its own prompt for Claude, so you can load a plan you've built yourself, like an Ironman block or a meal plan.</p>
- ${ZON().filter(z=>Z[z].imp).map(z=>`<div class="tg" style="--c:var(--${z})"><div><b>${z==='sanctum'?'The Dojo: Mind':Z[z].n}</b><span>${Z[z].imp}</span></div><button class="btn g s" data-imp="${z}">Open import</button></div>`).join('')}
+ ${ZVON().filter(z=>Z[z].imp).map(z=>`<div class="tg" style="--c:var(--${z})"><div><b>${Z[z].n}</b><span>${Z[z].imp}</span></div><button class="btn g s" data-imp="${z}">Open import</button></div>`).join('')}
  ${stSetHTML()}
  ${privSetHTML()}
  <h3>Sharing</h3><p class="small muted">Who sees your proof posts by default. You can change it on each post.</p>
@@ -3371,10 +3372,10 @@ function settingsHTML(){
  <p style="margin-top:14px"><button class="btn g s" id="replay">Replay the intro</button> <button class="btn g s" id="retour">Show the section guides again</button></p>`;
 }
 function pointsHTML(){const n=ZON().length,half=on('dojo')&&on('sanctum');return `<div class="small muted" style="margin-top:8px">
- <p><b style="color:var(--ink)">Every zone is worth the same:</b> up to 100 points a day for the core action, plus 50 for doing it properly. The Dojo has two halves, standards and Mind, and each half counts as a zone here.</p>
- <p>The Forge: a logged session, or recovery on a rest day (100). Every set done, a personal best, or a proper rest day (+50). Two sessions planned: the second adds +50 with its own photo. Rest days need a photo of how you recovered.<br>The Dojo: points for each standard kept that day (up to 100), and all of them (+50). With Mind on, your practices earn the same again.<br>The Lab: hit protein (50), and 25 for every meal you log with a photo, up to 4 a day.<br>The Vault: no impulse spending (50), log your spending (50). Both (+50). From 28 December, +50 for each weekly money goal you hit.</p>
+ <p><b style="color:var(--ink)">Every zone is worth the same:</b> up to 100 points a day for the core action, plus 50 for doing it properly. The Dojo has two halves, standards and mind practices, and each half counts as a zone here.</p>
+ <p>The Forge: a logged session, or recovery on a rest day (100). Every set done, a personal best, or a proper rest day (+50). Two sessions planned: the second adds +50 with its own photo. Rest days need a photo of how you recovered.<br>The Dojo: points for each standard kept that day (up to 100), and all of them (+50). With mind practices on, they earn the same again.<br>The Lab: hit protein (50), and 25 for every meal you log with a photo, up to 4 a day.<br>The Vault: no impulse spending (50), log your spending (50). Both (+50). From 28 December, +50 for each weekly money goal you hit.</p>
  <p><b style="color:var(--ink)">Balanced for fewer zones.</b> Zone points are multiplied so a smaller setup can keep up: 5 ÷ the zones in play, times a breadth rate. Running five or more earns the top rate. One zone earns 78% of it, two 85%, three 91%, four 96%. So someone who goes all in on one zone finishes a little behind someone who goes all in on five, never miles behind.</p>
- <p>You run ${n} zone${n>1?'s':''}${half?', counting standards and Mind separately':''}, so your zone points count ×${SCALE(n).toFixed(2)}. A Dojo day with no standards due sits out, and the others count for more that day. Switching zones changes things from today on; past days keep the zones you ran then.</p>
+ <p>You run ${n} zone${n>1?'s':''}${half?', counting standards and mind practices separately':''}, so your zone points count ×${SCALE(n).toFixed(2)}. A Dojo day with no standards due sits out, and the others count for more that day. Switching zones changes things from today on; past days keep the zones you ran then.</p>
  <p><b style="color:var(--ink)">Never miss twice.</b> One missed day cracks your streak instead of ending it. Make the next day count and it's repaired, with +25 Comeback XP. Two misses in a row reset it (a shield saves one). Days done is a lifetime count and never resets.</p><p><b style="color:var(--ink)">Floor days.</b> On a rough day, swap in 2-minute versions that keep the streak alive for 25 XP each. Four a month, never two in a row, no sweep or streak bonus.</p><p><b style="color:var(--ink)">Your priorities.</b> Each zone's points are weighted Focus ×1.6, Core ×1, Light ×0.6, then rebalanced so your daily total stays the same. Ranking a zone higher makes more of your points depend on it.</p>
  <p><b style="color:var(--ink)">The same for everyone:</b> your own and bonus directives (25 each, up to 100 a day), a clean sweep (+100), your streak (+10 a day, up to 100), and the weekly target (2,000 XP, +300).</p>
  <p><b style="color:var(--ink)">Milestones</b> like money levels, check-ins and iron weeks pay their full value to your attributes, and the breadth rate to your rank.</p>
@@ -3472,7 +3473,7 @@ function obFinish(win,go){const g=OGOAL[OB.g],isNew=!G.onb,t=today(),tr=!!(g.p||
   // training days start today, or tomorrow if it's already evening
   if(!get('hub.week.v1')){const st=((new Date().getDay()+6)%7)+(new Date().getHours()>=17?1:0),D=(p[2]===4?[0,1,3,5]:[0,2,4]).map(x=>(st+x)%7);put('hub.week.v1',{v:1,src:'seed',days:[...Array(7)].map((_,i)=>({type:D.includes(i)?'strength':'rest',time:D.includes(i)?'17:30':'',dur:D.includes(i)?'60':''}))})}}
  if(g.ev&&isNew&&!(tb&&Array.isArray(tb.logs)&&tb.logs.some(l=>!l.sample)))put('tb.v2',{v:2,active:{pid:'',week:1,day:0},logs:[],bw:[],drafts:{},swap:{},unit:'kg',custom:(tb&&tb.custom)||[],pick:g.cat[OB.a]||'all'});
- G.zones=nz;if(isNew){G.djn=1;G.mode='light';G.st=1}recordZones();G.onb=true;saveG();
+ G.zones=nz;if(isNew){G.djn=2;G.mode='light';G.st=1}recordZones();G.onb=true;saveG();
  ['forge','lab','dojo','vault','sanctum'].forEach(z=>{FR[z]=null;READY[z]=null;const el=$('v-'+z);if(el)el.innerHTML='';CL[z]=0;TF[z]=0});
  OB={};$('onb').hidden=true;if(win)sfx('q');SYNC.scan();if(tr){show(go?'forge':'hq');$('hq').scrollTop=0;if(!go)toast(isNew?(g.ev?"<b>You're in</b>pick your race when you're ready":"<b>You're in</b>your first session is in the Forge"):"<b>Zones on</b>nothing else changed",'forge');return}show('hq');$('hq').scrollTop=0;if(win&&!isNew)toast(`<b>Added</b>${esc(n)}, done for today`,faith?'sanctum':'dojo');else if(win)setTimeout(()=>toast(`<b>+${S.tot.toLocaleString()} XP</b>First tower lit. Level ${S.lv} already.`,faith?'sanctum':'dojo'),500);else toast("<b>You're in</b>it's on your list for today",'hq')}
 $('onb').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
