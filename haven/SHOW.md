@@ -108,3 +108,10 @@ The owner's words: she has to "collect eggs every day, and collect milk when it'
 ## A house for every animal (replaces the one barn)
 - `S.lv.hens/cows/sheep/pony`, 0..4 (hens start at 1). `S.lv.barn` is only the old save: `STUD_fix(S)` turns it into houses at least as good, every load, so nothing is ever lost. Data in 23-barns.js: `STUD[k].b[level-1]=[breed, one line]`. Pictures: houses `hens-1..4 sheep-1..4 pony-1..4 cows-4` (cows 1..3 are the old `barn-2..4`), breeds `beast-I-L` (I: 0 hen, 1 sheep, 2 cow, 3 pony). Models in render/barns.h.
 - Score is now hands 0..72 + practice 0..12 + produce 0..8 + upgrades 0..8. Hens and kitchen together lift Baking, cows Butter and cheese, the pony Best groomed and Pony jumping, sheep and studio The grand display. Better breeds also give better eggs, milk and wool (`STUD_q`).
+
+## Five looks for everything (the owner: "even the products look better and better as you level up and get better")
+- Pictures `lk-GOOD-L` and `lk-crate-L-KIND` (L 0..4: first go, neat, country kitchen, little shop, show table). Models in render/looks.h, all five of a good in one place. Render with `shoot.py WORK lk-jam:3` or `lk-crate:3:0`.
+- `FARM_look(k,q)` picks the look. Made goods follow the craft level (looks open at levels 1, 3, 5, 8). Eggs, milk and wool follow their animal house, and animals level 8 adds one. Fruit, veggies and flowers follow the orchard or garden level. A made good of 90+ looks one step finer, under 45 one step plainer.
+- Every picture goes through `FARM_pic(k,size,kind,quality,look)`. Without an `lk-` picture it falls back to the old `mk-`/`fm-` one.
+- Show entries stand on `gsplinth-N`, finer with the craft behind the class (`SHW_lk`, `SHW_onst`). The fifth value in a card's entry row is that look, so friends see it too. Neighbours' entries never get a stand. Ponies, the cheese board and the tiered display don't either.
+- Looks change nothing in the scores.
