@@ -72,6 +72,16 @@ lang = re.sub(r'<link href="(https://fonts\.googleapis\.com/css2[^"]+)" rel="sty
 (OUT / 'lang.html').write_text(lang)
 shutil.copytree(ROOT / 'lang' / 'packs', OUT / 'lang', dirs_exist_ok=True, ignore=shutil.ignore_patterns('.*'))
 shutil.copytree(ROOT / 'siege' / 'crew', OUT / 'crew', dirs_exist_ok=True)   # Siege's raider pictures
+# Haven, the women's version of Siege's spot: one page plus its pictures, downloaded only when opened. The look and words go inside the hub
+import runpy
+runpy.run_path(str(ROOT / 'haven' / 'build.py'))
+hv = (ROOT / 'haven' / 'index.html').read_text(); assert 'pics/' in hv
+(OUT / 'haven.html').write_text(hv.replace('pics/', 'haven/'))
+shutil.copytree(ROOT / 'haven' / 'pics', OUT / 'haven', dirs_exist_ok=True, ignore=shutil.ignore_patterns('.*', '*.json'))
+hp = (OUT / 'index.html').read_text()
+for tag, f in (('/*__HERCSS__*/', 'her.css'), ('/*__HERJS__*/', 'her.js')):
+    assert hp.count(tag) == 1; hp = hp.replace(tag, (ROOT / 'haven' / 'look' / f).read_text())
+(OUT / 'index.html').write_text(hp)
 # the character: drawn in a worker, so the page never waits for it. A new drawing gets a new version, so kept pictures are redrawn
 char = (ROOT / 'hub' / 'char.js').read_text() + "\n;onmessage=e=>{const{i,o,bust}=e.data;let svg='',err=0;try{svg=(bust?charBust:charSVG)(o)}catch(x){err=String(x)}postMessage({i,svg,err})};\n"
 (OUT / 'char.js').write_text(char)
@@ -89,7 +99,7 @@ for f in (WEB / 'pwa').iterdir():
 # the offline worker gets a list of every file and its fingerprint, so phones only download what changed
 CORE = [*PAGES, *EXTRAS, 'manifest.webmanifest', 'icon-192.png'] + sorted('masters/' + f.name for f in (WEB / 'masters').glob('*.jpg'))
 def print_of(f): return hashlib.sha256((OUT / f).read_bytes()).hexdigest()[:16]
-LAZY = ['foods-au.json', 'foods-extra.json', 'bible-kw.json', 'lang.html', 'char.js'] + sorted('lang/' + f.name for f in (OUT / 'lang').glob('*.json')) + sorted('crew/' + f.name for f in (OUT / 'crew').iterdir() if f.is_file() and not f.name.startswith('.'))
+LAZY = ['haven.html'] + sorted('haven/' + f.name for f in (OUT / 'haven').iterdir() if f.suffix in ('.webp', '.jpg')) + ['foods-au.json', 'foods-extra.json', 'bible-kw.json', 'lang.html', 'char.js'] + sorted('lang/' + f.name for f in (OUT / 'lang').glob('*.json')) + sorted('crew/' + f.name for f in (OUT / 'crew').iterdir() if f.is_file() and not f.name.startswith('.'))
 sw = (WEB / 'pwa' / 'sw.js').read_text()
 for tag, L in (('__CORE__', CORE), ('__LAZY__', LAZY)):
     assert sw.count(tag) == 1
