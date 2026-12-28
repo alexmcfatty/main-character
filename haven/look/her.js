@@ -7,9 +7,11 @@ const I={forge:'<path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/>',lab:'<path d="
 window.HERHEAD=(z,s)=>`<span class="hic" style="--s:${s}px;--ic:var(--${z==='sanctum'?'dojo':I[z]&&z!=='siege'?z:'hq'})" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${I[z==='sanctum'?'dojo':z]||I.hq}</svg></span>`;
 // Haven's wallet: 1 credit per 10 XP, less what's been spent there. Siege keeps its own
 window.HVTOT=()=>S?S.tot:null;
-const HVS=()=>get('hub.haven.v1')||{},HCR=()=>{const h=HVS();return Math.max(0,Math.floor(Math.max(0,S.tot||0)/10)-(h.spent||0)+(h.earned||0))};
+const HVS=()=>get('hub.haven.v1')||{},HCR=()=>{const h=HVS();return Math.max(0,Math.floor(Math.max(0,S.tot||0)/10)-(h.spent||0)+(h.earned||0)+(h.won||0))};
+// what's waiting at home: today's line if she's been in, otherwise the one thing that's always true in the morning
+const HLN=()=>{const h=HVS(),l=Array.isArray(h.line)?h.line:[];const t=String(l[0]===today()?l[1]||'':h.farm&&(h.lv||{}).barn?'Fresh eggs to collect':'').replace(/[<>&]/g,'');return t||HCR().toLocaleString('en-AU')+' credits to spend'};
 const HPIC=()=>{let p='';const k=themeNow();try{p=localStorage.getItem('mc.haven.'+k)||''}catch(e){}return p||`haven/start${k==='dark'?'n':''}.jpg`};
-window.HERBTN=()=>`<button class="sgcta" data-go="siege">${HERHEAD('siege',44)}<span><b>Haven</b><span>${HCR().toLocaleString('en-AU')} credits to spend</span></span><em>Go home →</em></button>`;
+window.HERBTN=()=>`<button class="sgcta" data-go="siege">${HERHEAD('siege',44)}<span><b>Haven</b><span>${HLN()}</span></span><em>Go home →</em></button>`;
 // You, on Progress: what she has built, never a body or a size
 const HNM={home:['','The little cottage','Cottage with a porch','The homestead','Homestead with a wing','Two storeys','The grand homestead'],car:['','The old hatch','The little SUV','The big four-wheel drive','The black SUV','The convertible']};
 window.HERME=el=>{const h=HVS(),l=h.lv||{},g=Math.max(h.good||0,(get('hub.today.v1')||{}).gd||0),k=(h.kids||[]).length;el.className='herme';same(el,`<button type="button" class="hvp" data-go="siege" aria-label="Go to Haven"><img src="${HPIC()}" alt=""></button><div class="chl">${[['Your home',HNM.home[l.home||1]],['Your car',HNM.car[l.car||1]],['Your land',`${g} good day${g===1?'':'s'} of growing`],...(k?[['Your family',(h.kids||[]).map(x=>x.n).filter(Boolean).join(', ')||`${k} kid${k===1?'':'s'}`]]:[])].map(([n,v])=>`<button type="button" data-go="siege"><span><b data-nw>${n}</b><small data-nw>${esc(v)}</small></span></button>`).join('')}</div>`)};
