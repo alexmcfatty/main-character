@@ -59,13 +59,13 @@ function charIn(el,s){s=chFix(String(s||''));if(!el||!s||el.dataset.ck===s)retur
 const chBar=(z,lv)=>`<span class="chp" style="--c:var(--${z})"><b>${lv}<small> of ${HMAX}</small></b><i><u style="width:${lv/HMAX*100}%"></u></i></span>`;
 let HPL=0;
 // a look ahead: from where he is now to level 40 in everything
-async function himPlay(){const el=$('chart'),b=$('chplay'),s=charStr();if(HPL||b.dataset.on){HPL=0;delete b.dataset.on;b.textContent='See him at 40';el.dataset.ck='';charIn(el,s);return}
+async function himPlay(){const el=$('chart'),b=$('chplay'),s=charStr();if(HPL||b.dataset.on){HPL=0;delete b.dataset.on;b.textContent='See him at level 40';el.dataset.ck='';charIn(el,s);return}
  const me=HPL=Date.now(),v0=chNums(s),N=20;b.dataset.on=1;b.textContent='Back to now';el.dataset.ck='play';
  try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=1;i<N;i++){await hDraw(el,v0.map(n=>Math.round(hLerp(n,HMAX,i/N))));await new Promise(r=>setTimeout(r,170));if(HPL!==me)return}
-  await hDraw(el,Array(5).fill(HMAX))}catch(e){if(HPL===me){delete b.dataset.on;b.textContent='See him at 40';el.dataset.ck='';toast('<b>Couldn\'t load that</b>Try again when you\'re online','hq')}}
+  await hDraw(el,Array(5).fill(HMAX))}catch(e){if(HPL===me){delete b.dataset.on;b.textContent='See him at level 40';el.dataset.ck='';toast('<b>Couldn\'t load that</b>Try again when you\'re online','hq')}}
  if(HPL===me)HPL=0}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#chplay'))himPlay()});
 function renderChar(){const el=$('chbox');if(!el||DEMO||!S)return;if(HER)return window.HERME&&HERME(el);const L=charLv(),s=charStr(),on1=CHZ.filter(([z])=>z==='dojo'?on('dojo')||on('sanctum'):on(z));
- if(!el.firstChild)el.innerHTML='<div class="chs"><div class="cha" id="chart" role="img" aria-label="Your character"></div><button type="button" class="btn g s" id="chplay">See him at 40</button></div><div class="chl" id="chl"></div>';
+ if(!el.firstChild)el.innerHTML='<div class="chs"><div class="cha" id="chart" role="img" aria-label="Your character"></div><button type="button" class="btn g s" id="chplay">See him at level 40</button></div><div class="chl" id="chl"></div>';
  same($('chl'),on1.map(([z,n])=>`<button type="button" data-go="${z==='dojo'&&!on('dojo')?'sanctum':z}"><span><b>${n}</b><small>${L[z].nx}</small></span>${chBar(z,L[z].lv)}</button>`).join(''));
  if(!$('v-me').hidden&&!$('chplay').dataset.on)charIn($('chart'),s)}
