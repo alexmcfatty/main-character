@@ -243,7 +243,7 @@ ul.err{padding-left:18px}
 .cam{position:relative;margin-top:10px;border-radius:8px;overflow:hidden;background:#000}.cam video{width:100%;height:min(50vh,360px);display:block;object-fit:cover}
 .cam .aim{position:absolute;left:8%;right:8%;top:38%;height:24%;border:2px solid var(--gold);border-radius:8px;pointer-events:none}
 .cam .btn{position:absolute;right:8px;bottom:8px}
-.cf .grid2{margin-top:8px}.cf h3{font-size:19px}
+.cf .grid2{margin-top:8px}.cf textarea{width:100%;min-height:64px;resize:vertical}.cfo{display:flex;align-items:center;gap:10px;min-height:44px;align-self:end}.cfo input{width:22px;height:22px;min-height:0}.miss label{display:block;margin-top:14px}.miss #msLab{margin-top:12px}.cf h3{font-size:19px}
 .shop li.got span{text-decoration:line-through;color:var(--soft)}
 .sl{display:flex;gap:10px;align-items:center;margin:0;font-size:15px;font-weight:400;color:var(--ink);cursor:pointer;min-height:36px}
 .sl input{width:20px;height:20px;min-height:0;padding:0;accent-color:var(--gold);flex:none}
@@ -931,8 +931,10 @@ fieldset legend .inf{margin-left:4px}
     <div id="scanOut" role="status" aria-live="polite"></div>
     <form class="cf" id="cf" autocomplete="off" hidden>
       <h3 id="cfH">Add a food</h3>
-      <p class="note" id="cfNote">Copy the <b>per 100 g</b> column from the nutrition panel.</p>
+      <label for="cfT">Scan the nutrition panel</label><textarea id="cfT" rows="2" autocomplete="off" placeholder="Tap here, then tap again and choose Scan Text"></textarea><p class="note" id="cfTm" role="status"></p>
+      <p class="note" id="cfNote">Or type the <b>per 100 g</b> column.</p>
       <div style="margin-top:8px"><label for="cfN">Name</label><input id="cfN" maxlength="60" required></div>
+      <div class="grid2"><div><label for="cfB">Brand</label><input id="cfB" maxlength="30"></div><label class="cfo"><input type="checkbox" id="cfO"> Organic</label></div>
       <div class="grid2">
         <div><label for="cfK">Energy (kcal)</label><input id="cfK" inputmode="decimal" placeholder="or kJ below"></div>
         <div><label for="cfKJ">Energy (kJ)</label><input id="cfKJ" inputmode="decimal"></div>
@@ -945,10 +947,10 @@ fieldset legend .inf{margin-left:4px}
         <div><label for="cfNa">Sodium (mg)</label><input id="cfNa" inputmode="decimal"></div>
         <div><label for="cfSv">Serving size (g)</label><input id="cfSv" inputmode="decimal"></div>
       </div>
-      <p class="err" id="cfErr" role="alert"></p>
+      <p class="err" id="cfErr" role="alert"></p><p class="note" id="cfShare" hidden>The label is added for everyone, so the next person's scan finds it. Your name isn't.</p>
       <div class="row"><button class="btn" type="submit">Save and log</button><button class="btn ghost" type="button" id="cfX">Cancel</button></div>
     </form>
-    <p class="note">Barcodes are looked up on Open Food Facts, a free public database run by volunteers. Check the numbers against the pack. Products you scan are kept on this phone, so they work offline next time. Photo scanning of nutrition labels isn't available: type the per 100 g column instead.</p>
+    <p class="note">Scans check our own list of organic and niche Australian brands first, then labels other members have added, then <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>. Recipes change, so check the numbers against the pack.</p>
   </div>
   <div class="pane" id="p-quick" role="tabpanel" aria-labelledby="t-quick" hidden>
     <div class="qf" id="qf"></div>
@@ -2299,7 +2301,7 @@ const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const LEAF='<span class="leaf" role="img" aria-label="Organic" title="Organic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5C11 3.5 5 7.6 5 14.6c0 1.5.4 2.9 1.1 4L3.3 21.3l1.4 1.4 2.8-2.8c1.1.7 2.4 1.1 3.9 1.1 6.6 0 9.1-6.6 9.1-17.5z"/></svg></span>';
 const mchips=(p,c,f)=>`<span class="mcs" aria-label="Protein ${Math.round(p)} g, carbs ${Math.round(c)} g, fat ${Math.round(f)} g"><i class="xp">P ${Math.round(p)}</i><i class="xc">C ${Math.round(c)}</i><i class="xf">F ${Math.round(f)}</i></span>`;
 function resRow(fd,attr,i){
-  const T=tidy(fd.n,fd.key),u=unitsOf(fd)[1],kind=/^a:d/.test(fd.key)?'dish':{u:'yours',o:'product',r:'meal',p:'plan food'}[fd.key[0]];
+  const T=tidy(fd.n,fd.key),u=unitsOf(fd)[1],kind=/^a:d/.test(fd.key)?'dish':{u:'yours',o:'product',b:'product',s:'product',r:'meal',p:'plan food'}[fd.key[0]];
   return`<li><button type="button" data-${attr}="${i}"><span class="rt"><span><span class="tn">${esc(T.t)}</span>${qtag(quals(fd.n,fd.key,qualOrg(fd)))}${T.d?` <em>${esc(T.d)}</em>`:''}${fd.dq?` <em>${esc(fd.dq)}</em>`:''}${fd.org?' '+LEAF:''}${PSET.has(fd.key)?'<span class="tag pt">in your pantry</span>':kind?`<span class="tag">${kind}</span>`:''}</span><small>${fd.b?esc(fd.b)+' · ':''}${fmt(fd.k)} kcal · ${r1(fd.p)} g protein per 100 g${u?` · ${esc(amtText({u:u.l}))}`:''}</small></span><span class="plus" aria-hidden="true">+</span></button></li>`
 }
 let LOGFIX=false,EDM=false,LPT=0,LOG={v:1,days:{}},TS=null,VIEW=null,LASTK=todayK(),WGT=null,CURTAB='today',LT='search',ADDTO=false,EXTRA=null;
@@ -2477,6 +2479,8 @@ function search(q){
     const head=fd.w1&&fd.w1.length&&fd.w1.every(w=>qt.includes(w))?2:0,cook=qt.some(t=>/^(cook|bak|fri|fry|grill|roast|boil|steam|bbq)/.test(t));
     out.push([s+bonus+head+(cook?0:fd.pop||0)+(fd.w1&&fd.w1.length===1?.4:0)-(fd.w.length-(/stir-fried/.test(fd.n)?6:0)-(/microwaved or steamed/.test(fd.n)?3:0)-(/no added fat/.test(fd.n)?3:0))*.07+(rec.has(fd.key)?2:0)+(PSET.has(fd.key)?3:0)-(fd.grp===32?3:0)-(/, skin, /.test(fd.n)&&!qt.includes('skin')?2:0),fd])};
   for(const fd of extras())look(fd,fd.key.startsWith('a:')?0:1);
+  if(BR&&!GENW&&DB)GENW=new Set(DB.list.flatMap(f=>f.w1));
+  if(BR)for(const fd of BR.list)look(fd,qt.some(x=>x.length>2&&!(GENW&&GENW.has(x))&&fd.bw.some(w=>w.startsWith(x)))?.5:-3);/* basics first, unless you name the brand */else loadBrands();
   if(DB)for(const fd of DB.list)look(fd,0);
   out.sort((a,b)=>b[0]-a[0]||a[1].n.length-b[1].n.length);
   return sameFood(out.slice(0,160).map(x=>x[1]),rec).slice(0,40)
@@ -2503,7 +2507,7 @@ function sameFood(list,rec){
   }
   return keep.sort((a,b)=>a.i-b.i).map(x=>x.fd)
 }
-const srcName=fd=>/^a:u/.test(fd.key)?'USDA FoodData Central':/^a:d/.test(fd.key)?'Dish, worked out from AUSNUT ingredients':({a:'AUSNUT 2023 (FSANZ)',o:'Open Food Facts',u:'Your food',r:'Your recipe',x:'Logged entry',p:'Plan food (AFCD)'})[fd.key[0]]||'';
+const srcName=fd=>/^a:u/.test(fd.key)?'USDA FoodData Central':/^a:d/.test(fd.key)?'Dish, worked out from AUSNUT ingredients':({b:"From the brand's website",s:'Added by a member',a:'AUSNUT 2023 (FSANZ)',o:'Open Food Facts',u:'Your food',r:'Your recipe',x:'Logged entry',p:'Plan food (AFCD)'})[fd.key[0]]||'';
 function resolveFood(key,fallback){
   if(key.startsWith('r:')){const r=TS.recipes.find(x=>'r:'+x.id===key);return r&&r.items.length?recipeFood(r):null}
   if(key.startsWith('u:'))return TS.cust[key.slice(2)]||fallback||panFood(key)||null;
@@ -2527,12 +2531,77 @@ function offMap(code,p){
   const sq=+p.serving_quantity,ms=sq>0&&sq<2000?[[`1 serve (${r1(sq)} g)`,r1(sq)]]:[];
   return{...((p.labels_tags||[]).some(t=>t==='en:organic'||t==='en:australian-certified-organic')?{org:1}:{}),key:'o:'+code,n:String(p.product_name||'').trim().slice(0,70)||'Unnamed product',b:String(p.brands||'').split(',')[0].trim().slice(0,30),k:Math.round(k),p:r1(P||0),c:r1(C||0),f:r1(Fa||0),m,ms,code,odd:k>950||(P||0)+(C||0)+(Fa||0)>105}
 }
+/* ---------- reading a nutrition panel from text (iPhone's Scan Text, or pasted) ---------- */
+const LT_=String.raw`(?:\s*[-–,:.]*\s*total\b)?`,LBL=[['p',/protein/],['sf',/sat(?:urate[sd]?|\.)?\b(?:\s*fat(?:ty acids)?)?/],['f',new RegExp('(?:total\\s+)?\\bfats?\\b'+LT_)],['su',/(?:total\s+)?sugars?\b/],['c',new RegExp('(?:total\\s+)?\\bcarb(?:ohydrates?|s)?\\b'+LT_)],['fb',new RegExp('(?:dietary\\s+)?\\bfib(?:re|er)\\b'+LT_)],['na',/sodium/]];
+function readLabel(raw){
+  const t=String(raw||'').slice(0,4000).toLowerCase().replace(/(\d)\s*,\s*(\d{3})(?!\d)/g,'$1$2').replace(/(\d),(\d)/g,'$1.$2').replace(/(\d)\s*\.\s+(\d)/g,'$1.$2').replace(/\bo(?=\.\d)/g,'0').replace(/k\s*j\b/g,'kj').replace(/\s+/g,' ').replace(/\benergy\s*\((?:per )?100 ?(?:g|ml)\)/g,'per 100g energy').replace(/\s*\((?:per )?100 ?(?:g|ml)\)/g,' ').replace(/less than /g,'<');
+  let best=null;for(const m of t.matchAll(/\benergy\b/g)){const x=panelAt(t,m.index);if(x&&(!best||x.sure&&!best.sure||x.sure===best.sure&&x.n>best.n))best=x}
+  if(best)delete best.n;return best
+}
+function panelAt(t,at){
+  const body=t.slice(at,at+900),pos=[{k:'kj',i:0,e:6}];let hold=body;
+  for(const [k,re] of LBL){const m=re.exec(hold);if(m){pos.push({k,i:m.index,e:m.index+m[0].length});hold=hold.slice(0,m.index)+' '.repeat(m[0].length)+hold.slice(m.index+m[0].length)}}
+  if(pos.length<4)return null;pos.sort((a,b)=>a.i-b.i);
+  // which column is per 100 g: count the column headings just before the energy row
+  const head=t.slice(Math.max(0,at-130),at).replace(/serving size\s*:?\s*[\d.]+\s*(g|ml)/g,' ').replace(/servings? per[^\d]{0,20}\d+/g,' '),cols=[...head.matchAll(/(?:per|qty|quantity|\/)?\s*(?:(\d+(?:\.\d+)?)\s*(?:g|ml|gm)\b|(?:a |one )?serv(?:e|ing)?s?\b)/g)].map(m=>m[1]==='100'?1:0);
+  let col=cols.lastIndexOf(1);if(col>0){let s=col;while(s>0&&!cols[s-1]&&col-s<2)s--;col-=s}
+  const sv=/serv(?:ing|e)\s*size\s*:?\s*(?:[^\d]{0,20})?(\d+(?:\.\d+)?)\s*(g|ml)/.exec(t.slice(Math.max(0,at-330),at));
+  const nums=(s,k)=>{const o=[];let end=0;for(const m of s.matchAll(/<?\s*(\d+(?:\.\d+)?)\s*(kj|kcal|cal|mg|g|ml|%)?(?![\d.])/g)){if(m.index-end>(o.length?22:40))break;end=m.index+m[0].length;let v=+m[1];const u=m[2]||'';if(u==='%'||u==='ml')continue;if(k==='kj'){if(u!=='kj')continue}else if(k==='na'){if(u==='g')v*=1000}else if(u==='mg')v/=1000;else if(u==='kj'||/cal/.test(u))continue;o.push(v)}return o};
+  const out={},rows=pos.map((p,i)=>({k:p.k,n:nums(body.slice(p.e,i+1<pos.length?pos[i+1].i:p.e+70),p.k)})),full=rows.filter(r=>r.n.length);
+  if(full.length>=Math.ceil(rows.length*.6)&&rows[0].n.length){const w=rows[0].n.length,j=w<2?0:Math.min(col<0?1:col,w-1);full.forEach(r=>{out[r.k]=r.n[Math.min(j,r.n.length-1)]});if(w>1)out.two=1}
+  else{ // the phone read it a column at a time: every name first, then every number
+    const T=[...body.slice(pos[pos.length-1].e).matchAll(/(\d+(?:\.\d+)?)\s*(kj|kcal|cal|mg|g|%)/g)].filter(m=>!/cal|%/.test(m[2])),L=pos.length,off=T.length>=2*L&&col!==0?L:0;
+    if(T.length<L)return null;pos.forEach((p,i)=>{const m=T[i+off];let v=+m[1];if(p.k==='na'){if(m[2]==='g')v*=1000}else if(p.k!=='kj'&&m[2]==='mg')v/=1000;out[p.k]=v});if(off)out.two=1
+  }
+  if(out.kj==null)return null;if(sv)out.sv=+sv[1];
+  if(out.su>(out.c||0)+1)delete out.su;if(out.sf>(out.f||0)+1)delete out.sf;
+  const est=17*(out.p||0)+17*(out.c||0)+37*(out.f||0)+8*(out.fb||0);out.h=cols.includes(1)?1:0;out.n=full.length;
+  out.sure=!!(out.h||out.two)&&['p','c','f'].every(k=>out[k]!=null&&out[k]<=100)&&out.kj<=3800&&Math.abs(est-out.kj)<=Math.max(60,out.kj*.15);
+  return out
+}
+
+/* ---------- brand foods: organic and niche Australian products, numbers from each brand's own page (foods-brands.json) ---------- */
+let BR=null,BRP=null,GENW=null;
+function loadBrands(){return BRP=BRP||fetch('foods-brands.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  const list=[],code=new Map();
+  for(const x of d.f){const [id,n,b,org,k,p,c,f,fb,su,sf,na,sv,codes]=x,B=(d.brands[b]||[''])[0],fd={...(org?{org:1}:{}),key:'b:'+id,n,b:B,k,p,c,f,m:[fb,su,sf,na,...Array(12).fill(null)],ms:sv?[[`1 serve (${r1(sv)} g)`,r1(sv)]]:[]};
+    fd.w=words(n+' '+B);fd.w1=words(n);fd.bw=words(B);fd.mw=[];fd.pop=0;list.push(fd);for(const cc of codes||[])code.set(String(cc).replace(/^0+/,''),fd)}
+  return BR={list,code}}).catch(()=>{BRP=null;return null})}
+const brandCode=c=>BR&&BR.code.get(String(c).replace(/^0+/,''));
+const HUBW=(()=>{try{return parent!==window&&parent.location.origin===location.origin?parent:null}catch(e){return null}})();
+const late=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms,null))]);
+/* labels other members have typed in, by barcode */
+async function sharedFood(code){try{if(!HUBW||!HUBW.foodFind)return null;const x=await late(HUBW.foodFind(code),4000);if(!x||!Array.isArray(x.v))return null;
+  const v=x.v.map(y=>y==null||!isFinite(+y)||+y<0?null:r1(+y)),fd={...(x.org?{org:1}:{}),key:'s:'+code,n:String(x.name||'').slice(0,60),b:String(x.brand||'').slice(0,30),k:Math.round(v[0]),p:v[1]||0,c:v[2]||0,f:v[3]||0,m:[v[4],v[5],v[6],v[7],...Array(12).fill(null)].map(y=>y??null),ms:v[8]?[[`1 serve (${v[8]} g)`,v[8]]]:[],code};
+  return fd.n&&v.slice(0,4).every(y=>y!=null)&&okFood(fd)&&fd.k<=950&&fd.p+fd.c+fd.f<=105?fd:null}catch(e){return null}}
+function shareFood(fd){try{if(HUBW&&HUBW.foodShare&&fd.code)HUBW.foodShare({code:fd.code,name:fd.n,brand:fd.b||'',org:!!fd.org,v:[fd.k,fd.p,fd.c,fd.f,...fd.m.slice(0,4),(fd.ms[0]||[])[1]??null]})}catch(e){}}
+/* a scan that isn't known: pick what it is, or read its label. Either way the barcode is remembered */
+let MISS=null;
+function openMiss(o){
+  MISS={...o,res:[]};$('cf').hidden=true;
+  $('scanOut').innerHTML=`<div class="cf miss"><h3>New one. What is it?</h3><p class="note">${o.offline?"You're offline, so only the foods on this phone can be checked. ":''}Do this once and this barcode is remembered.</p>
+  <button type="button" class="btn wide" id="msLab">Read its label</button>
+  <label for="msQ">Or find it by brand and name</label><input id="msQ" autocomplete="off" placeholder="e.g. Barambah yoghurt"><ul class="res" id="msR"></ul></div>`;
+  $('msLab').onclick=()=>openCustom({code:o.code,name:o.name,scan:1});
+  const q=$('msQ'),go=()=>{MISS.res=q.value.trim().length>1?search(q.value.trim()).slice(0,8):[];$('msR').innerHTML=MISS.res.map((fd,i)=>resRow(fd,'ms',i)).join('')};
+  q.value=o.name||'';q.oninput=go;Promise.all([loadFoods().catch(()=>{}),loadBrands()]).then(()=>{if($('msQ')===q)go()});
+  $('msR').onclick=e=>{const b=e.target.closest('[data-ms]'),fd=b&&MISS.res[+b.dataset.ms];if(!fd)return;const id=Date.now().toString(36);
+    const c={...(fd.org?{org:1}:{}),key:'u:'+id,n:fd.n,b:fd.b||'',k:fd.k,p:fd.p,c:fd.c,f:fd.f,m:fd.m||null,ms:fd.ms||[],code:MISS.code};TS.cust[id]=c;saveTS();EXTRA=null;if(/^b:/.test(fd.key))shareFood({...c,m:c.m||[]});scanMsg(`Remembered. Next time this barcode is <b>${esc(tidy(fd.n,fd.key).t)}</b>.`);openSheet(c)}
+}
+function fillLabel(){
+  const x=readLabel($('cfT').value),el=$('cfTm');if(!$('cfT').value.trim()){el.textContent='';return}
+  if(!x){el.textContent="Couldn't find the panel in that. Try again with the whole table in view, or type the numbers.";return}
+  const put=(id,v)=>{$(id).value=v==null?'':r1(v)};put('cfK',null);put('cfKJ',x.kj);put('cfP',x.p);put('cfF',x.f);put('cfC',x.c);put('cfSu',x.su);put('cfSf',x.sf);put('cfFb',x.fb);put('cfNa',x.na);if(x.sv)put('cfSv',x.sv);
+  el.innerHTML=x.sure?'<b>Got it.</b> Quick check against the pack, then save.':'<b>Check these.</b> The numbers don\'t quite add up, so one may have been misread.';
+}
 async function lookupBarcode(raw){
   const code=String(raw||'').replace(/\D/g,'');
   if(code.length<8||code.length>14)return{err:"That doesn't look like a barcode: they have 8 to 14 digits."};
   const mine=Object.values(TS.cust).find(f=>f.code===code);if(mine)return{food:mine,from:'mine'};
   const c=offCache()[code];if(c)return{food:c,from:'cache'};
+  await late(loadBrands(),5000);const bf=brandCode(code);if(bf)return{food:bf,from:'brand'};
   if(navigator.onLine===false)return{offline:true,code};
+  const sh=await sharedFood(code);if(sh)return{food:sh,from:'shared'};
   let name='';
   for(const cc of code.length===12?[code,'0'+code]:[code]){
     let j;
@@ -2573,13 +2642,12 @@ async function doLookup(code){
   const r=await lookupBarcode(code);
   if(r.err)return scanMsg(esc(r.err));
   if(r.food){scanMsg(`Found <b>${esc(r.food.n)}</b>${r.food.b?' · '+esc(r.food.b):''}.${r.food.odd?' <b>These numbers look wrong: check them against the pack.</b>':''}`);openSheet(r.food);return}
-  scanMsg(r.offline?"You're offline, so it can't be looked up. Enter it from the label and it's saved for next time.":r.error?"Open Food Facts didn't answer. Enter it from the label, or try again.":`No nutrition data for ${esc(r.code)} on Open Food Facts yet. Enter it from the label and it's saved for next time.`);
-  openCustom({code:r.code,name:r.name});
+  openMiss({code:r.code,name:r.name,offline:r.offline});
 }
 function openCustom(o={}){
-  const f=$('cf');f.hidden=false;f.reset();$('cfErr').textContent='';f.dataset.code=o.code||'';
+  const f=$('cf');f.hidden=false;f.reset();$('cfErr').textContent='';$('cfTm').textContent='';f.dataset.code=o.code||'';$('cfShare').hidden=!o.code||!HUBW;
   $('cfN').value=o.name||'';$('cfH').textContent=o.code?`Add barcode ${o.code}`:'Add a food from its label';
-  $('cfN').focus();
+  $(o.scan?'cfT':'cfN').focus();f.scrollIntoView({block:'start'});
 }
 function saveCustom(e){
   e.preventDefault();
@@ -2593,8 +2661,8 @@ function saveCustom(e){
   const sv=v('cfSv');if(sv!=null&&!(sv>0&&sv<=2000))bad.push('Serving size should be 1 to 2,000 g.');
   if(bad.length){$('cfErr').textContent=bad.join(' ');return}
   const id=Date.now().toString(36),code=$('cf').dataset.code||'',opt=i=>{const x=v(i);return x==null||!isFinite(x)||x<0?null:r1(x)};
-  const fd={key:'u:'+id,n:name.slice(0,60),k:Math.round(k),p:r1(p),c:r1(c),f:r1(f),m:[opt('cfFb'),opt('cfSu'),opt('cfSf'),opt('cfNa'),...Array(12).fill(null)],ms:sv?[[`1 serve (${r1(sv)} g)`,r1(sv)]]:[],...(code?{code}:{})};
-  TS.cust[id]=fd;saveTS();$('cf').hidden=true;scanMsg(`Saved <b>${esc(fd.n)}</b> to your foods.`);openSheet(fd);
+  const fd={key:'u:'+id,n:name.slice(0,60),b:$('cfB').value.trim().slice(0,30),...($('cfO').checked?{org:1}:{}),k:Math.round(k),p:r1(p),c:r1(c),f:r1(f),m:[opt('cfFb'),opt('cfSu'),opt('cfSf'),opt('cfNa'),...Array(12).fill(null)],ms:sv?[[`1 serve (${r1(sv)} g)`,r1(sv)]]:[],...(code?{code}:{})};
+  TS.cust[id]=fd;saveTS();if(code)shareFood(fd);$('cf').hidden=true;scanMsg(`Saved <b>${esc(fd.n)}</b> to your foods.`);openSheet(fd);
 }
 
 /* ---------- the serving sheet ---------- */
@@ -2861,6 +2929,7 @@ function renderAddBar(){
 function startDB(){
   if(DB)return;
   $('qStat').innerHTML='<span class="spin"></span>Loading Australian foods…';
+  loadBrands().then(b=>{if(b&&$('q').value.trim())runSearch()});
   loadFoods().then(()=>{{const nx=DB.list.filter(f=>/^a:[ud]/.test(f.key)).length;$('qStat').textContent=`${fmt(DB.list.length-nx)} Australian foods (FSANZ AUSNUT 2023)${nx?`, ${fmt(nx)} more cuts and dishes`:''}, plus your own.`}runSearch();if(MB)mbSearch();if($('panQ')&&$('panQ').value)panSearch()})
     .catch(()=>{$('qStat').textContent=navigator.onLine===false?"You're offline and the food list isn't on this phone yet. Your own foods, recents and Quick add still work.":"The food list didn't load. Your own foods and Quick add still work. Try again later."});
 }
@@ -3375,7 +3444,7 @@ function initTrack(){
   $('qRes').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const fd=RES[+b.dataset.r];if(!fd)return;const r=TS.rec.find(x=>x.food.key===fd.key);openSheet(fd,r?{q:r.q,ul:r.ul}:{})});
   $('picks').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const k=b.dataset.pick,r=TS.rec.find(x=>x.food.key===k),fd=resolveFood(k,(r||{}).food||panFood(k));if(fd)openSheet(fd,r&&!PADD?{q:r.q,ul:r.ul}:{});else toast('That recipe was deleted.')});
   $('camGo').addEventListener('click',camOpen);$('camX').addEventListener('click',()=>{camClose();scanMsg('')});
-  $('labGo').addEventListener('click',()=>{scanMsg('');openCustom()});
+  $('labGo').addEventListener('click',()=>{scanMsg('');openCustom({scan:1})});$('cfT').addEventListener('input',fillLabel);
   $('codeF').addEventListener('submit',e=>{e.preventDefault();doLookup($('code').value)});
   $('cf').addEventListener('submit',saveCustom);$('cfX').addEventListener('click',()=>{$('cf').hidden=true});
   $('qLog').addEventListener('click',qLog);

@@ -2546,6 +2546,9 @@ let VISF=null;
 async function siegeVisit(u){const p=PLAYERS[u];if(!sbOk(p)||VISF)return;buzz();const h=document.createElement('div');h.className='sgvisit';h.innerHTML='<div class="ld"><i></i>Opening the gates…</div>';document.body.append(h);VISF={h,back:document.activeElement};
  try{const f=await sgFrame(h,p);if(!VISF||VISF.h!==h){return}h.querySelector('.ld').remove();f.focus()}catch(e){siegeVisitEnd();toast("<b>Couldn't open their block</b>check your connection",'hq')}}
 window.siegeVisitEnd=()=>{const v=VISF;VISF=null;if(!v)return;v.h.remove();uprightCheck(true);try{v.back&&v.back.isConnected&&v.back.focus({preventScroll:true})}catch(e){}};
+// food labels members add from a scan: barcode and panel only, never who added it (supabase/foods.sql)
+window.foodFind=async code=>{try{const{data}=await sb.rpc('find_food',{c:String(code)});return Array.isArray(data)?data[0]||null:data||null}catch(e){return null}};
+window.foodShare=async x=>{try{await sb.from('shared_foods').upsert({code:String(x.code),name:x.name,brand:x.brand,org:!!x.org,v:x.v},{onConflict:'code,by'})}catch(e){}};
 function achOf(u,p){const me=u===ME,h={...(me?G.ach:p.ach)};if(!me){const m=sbOk(p)?+p.sb.m||1:0;[['l10',p.lv>=10],['l20',p.lv>=20],['l30',p.lv>=30],['m5',m>=5],['m10',m>=10],['st7',p.st>=7],['st30',p.st>=30],['st100',p.st>=100]].forEach(([k,ok])=>{if(ok&&!h[k])h[k]=1})}
  return ACHR.filter(k=>h[k]).map(k=>({a:ACH.find(x=>x[0]===k),d:h[k]})).filter(x=>x.a)}
 // how many people hold one, once enough players share theirs for it to mean something
