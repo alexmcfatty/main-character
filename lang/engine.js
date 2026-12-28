@@ -17,7 +17,10 @@ const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'s
 const clean=s=>String(s).normalize('NFC').toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?¿¡«»"“”:;…()。、！？：；「」・～]/g,' ').replace(/[-–—]/g,' ').replace(/\s+/g,' ').trim();
 const toks=s=>clean(s).replace(/(\d) ?h(?= |$|\d)/g,'$1 heures ').replace(/(^| )([jdlcnmts]|qu) (?=[aeiouyhéèêàâ])/g,"$1$2'").replace(/(^| )([jcdl])(ai|aime|habite|est|etait|était|accord|hôtel|hotel)(?= |$)/g,"$1$2'$3").replace(/'/g,"' ").split(' ').filter(x=>x&&x!=="'");
 function lev(a,b){const n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
-const wcost=(a,b)=>{if(a===b)return 0;if(a.length<4&&b.length<4&&(a.endsWith("'")!==b.endsWith("'"))&&a.replace(/[eai']$/,'')===b.replace(/[eai']$/,''))return .15;const x=fold(a),y=fold(b);if(x===y)return .15;const n=Math.max(x.length,y.length),l=lev(x,y);return n>=8&&l<=2||n>=4&&l<=1?.35:1};
+// a forgotten accent is the right word: it always counts, and the app shows where the accent goes
+const ACCENT=.05,umlaut=s=>s.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
+const isL=c=>/[\p{L}\p{N}]/u.test(c),only=s=>[...fold(s.toLowerCase())].filter(isL).join('');
+const wcost=(a,b)=>{if(a===b)return 0;if(a.length<4&&b.length<4&&(a.endsWith("'")!==b.endsWith("'"))&&a.replace(/[eai']$/,'')===b.replace(/[eai']$/,''))return .15;const x=fold(a),y=fold(b);if(x===y||a===umlaut(b))return ACCENT;const n=Math.max(x.length,y.length),l=lev(x,y);return n>=8&&l<=2||n>=4&&l<=1?.35:1};
 // line up two sentences word by word: [cost, [[what they wrote, what it should be, cost]]]
 function align(A,B,W){const w1=w=>W&&W(w)?.7:1,sub=(a,b)=>{const c=wcost(a,b);return c<1?c:W&&W(a)&&W(b)?1.2:1.5};const m=A.length,n=B.length,d=Array.from({length:m+1},()=>new Array(n+1).fill(0));for(let i=1;i<=m;i++)d[i][0]=d[i-1][0]+w1(A[i-1]);for(let j=1;j<=n;j++)d[0][j]=d[0][j-1]+w1(B[j-1]);
  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+w1(A[i-1]),d[i][j-1]+w1(B[j-1]),d[i-1][j-1]+sub(A[i-1],B[j-1]));
@@ -55,14 +58,19 @@ function Course(P){
  const noFree=T=>{let s=' '+T.join(' ')+' ';free.forEach(f=>{s=s.split(' '+f+' ').join(' ')});return s.trim().split(' ').filter(Boolean)};
  // judge an answer against every accepted version
  C.judge=(said,alts)=>{let best=null;if(!clean(said))return{v:'none',best:alts[0],d:[]};
-  for(const t of alts){let c,d=[],n;
+  for(const t of alts){let c,d=[],n,split=false;
    if(cjk){const a=toLatin(said,t),b=loose(C.latin(t),code),raw=clean(said).replace(/ /g,'')===clean(t).replace(/ /g,'');n=Math.max(1,b.length);c=raw?0:lev(a,b)/n*6;n=6;if(!raw&&c>0&&HAN.test(a))c+=.3}
-   else{const A=toks(said),B=toks(t);let r=align(A,B,isStop);const A2=noFree(A),B2=noFree(B);if(A2.length&&B2.length&&(A2.length!==A.length||B2.length!==B.length)){const r2=align(A2,B2,isStop);if(r2[0]<r[0])r=r2}[c,d]=r;n=B.length}
+   else{const A=toks(said),B=toks(t);let r=align(A,B,isStop);const A2=noFree(A),B2=noFree(B);if(A2.length&&B2.length&&(A2.length!==A.length||B2.length!==B.length)){const r2=align(A2,B2,isStop);if(r2[0]<r[0])r=r2}[c,d]=r;n=B.length;/* every letter right, only an accent, a space or an apostrophe out: that's right */if(c&&only(said)===only(t)&&only(t).length>1){const raw=[...said.toLowerCase().normalize('NFC')].filter(isL).join('');let i=0;c=ACCENT;split=d.some(x=>x[2]>ACCENT);d=(t.toLowerCase().normalize('NFC').match(/[\p{L}\p{N}]+['’]?/gu)||[]).map(b=>{const w=b.replace(/['’]/g,''),got=raw.slice(i,i+w.length);i+=w.length;return[got,b,got!==w&&fold(w)!==w?ACCENT:0]})}}
    const v=c===0?'perfect':c<=.72&&d.every(x=>x[2]<1)&&(!cjk||c<=.6)?'ok':c<=Math.max(1.5,n*.3)?'close':'no';
-   if(!best||c<best.c)best={v,c,best:t,d}}
-  return best};
+   if(!best||c<best.c)best={v,c,best:t,d,split}}
+  if(cjk)best.d=best.v==='perfect'?[]:C.diff(said,best.best);return best};
+ // which words of a Japanese or Mandarin answer came out differently: [[what they said, in Latin letters or characters, the word, how far off]]
+ C.diff=(said,t)=>{const R=(C.read(t)||[]).filter(x=>/[^\s.,!?。、！？…，]/.test(x[0])).map(([a,b])=>[a,loose(b||a,code)]).filter(x=>x[1]),A=toLatin(said,t),B=R.map(x=>x[1]).join(''),own=R.flatMap((x,i)=>[...x[1]].map(()=>i)),m=A.length,n=B.length,d=Array.from({length:m+1},(_,i)=>Array.from({length:n+1},(_,j)=>i?j?0:i:j));
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(A[i-1]===B[j-1]?0:1));
+  const got=R.map(()=>''),hit=R.map(()=>0);let i=m,j=n;while(i||j){if(i&&j&&A[i-1]===B[j-1]&&d[i][j]===d[i-1][j-1]){got[own[j-1]]=A[i-1]+got[own[j-1]];hit[own[j-1]]++;i--;j--}else if(j&&d[i][j]===d[i][j-1]+1)j--;else if(i&&j&&d[i][j]===d[i-1][j-1]+1){got[own[j-1]]=A[i-1]+got[own[j-1]];i--;j--}else{let k=own[Math.min(n-1,Math.max(0,j-1))];const k2=own[j];/* a leftover sound belongs to the word that went wrong, not the good one before it */if(k2!=null&&k2!==k&&!hit[k2]&&got[k2])k=k2;if(k!=null)got[k]=A[i-1]+got[k];i--}}
+  return R.flatMap(([w,l],k)=>{if(hit[k]===l.length&&got[k].length>l.length+1&&(got[k].startsWith(l)||got[k].endsWith(l))){const a=got[k].startsWith(l);return a?[[l,w,0],[got[k].slice(l.length),'',1]]:[[got[k].slice(0,-l.length),'',1],[l,w,0]]}const extra=got[k].length-hit[k],miss=l.length-hit[k],c=!miss&&!extra?0:(miss+extra)/l.length;return[[got[k],w,c===0?0:c<=.34&&l.length>3?.35:1]]})};
  // the kind of slip: a swapped little word, a missing word, a different ending
- C.slip=j=>{if(cjk||!j.d.length)return'';const w=j.d.filter(x=>x[2]>=.5);if(!w.length)return j.d.some(x=>x[2]===.15)?'accent':j.d.some(x=>x[2])?'spelling':'';
+ C.slip=j=>{if(cjk||!j.d.length)return'';const w=j.d.filter(x=>x[2]>=.5);if(!w.length)return j.d.some(x=>x[2]===ACCENT)?'accent':j.d.some(x=>x[2])?'spelling':'';
   for(const[a,b]of w){if(a&&b){const A=a.toLowerCase(),B=b.toLowerCase();if((P.mix||[]).some(m=>m.includes(A)&&m.includes(B)))return'mix';const f=Math.min(4,Math.floor(Math.min(a.length,b.length)*.6));if(f>=3&&fold(a).slice(0,f)===fold(b).slice(0,f))return'ending'}}
   const x=w.map(y=>y[0]).filter(Boolean).sort().join(),y=w.map(z=>z[1]).filter(Boolean).sort().join();return x&&x===y?'order':w.some(z=>!z[0])&&!w.some(z=>z[0])?'missing':'word'};
  // ---- conversations: does what they said do the job, however they put it? ----

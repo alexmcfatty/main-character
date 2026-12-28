@@ -42,3 +42,12 @@ Its own part of the app (`lang/index.html` → `lang.html` on the site), opened 
 Colouring, sorting and the past tense drill are at the end of `write.js`. Memory is kept in `lg.<code>` under `h`, as `G<set>:<word>` and `V<group>:<number>`.
 
 Saved on the phone and synced as `lg.v1` (settings) and `lg.<code>` (progress).
+
+## Corrections, comebacks and word games
+
+- `src/why/<code>.txt` holds why an answer is wrong. `p:` who each verb form is for, `m:` small words and what they mean, `f:` verb | when | forms (6, or 1 with no person), `w:` wrong > right | reason (`-` means missing or not needed, `{a}` what they said, `{b}` the right word), `o:` word order. `tools/pack.py` puts it in the pack.
+- `reasons(j)` in `write.js` picks the explanation: gender, verb form or time, the `w:` table, then plain meanings. `selfCheck` reads people's own sentences in conversations and messages, and only flags slips that are wrong whatever they meant. Every sentence in the course must pass it with no false alarms.
+- Anything missed comes back in the same lesson, in another form the app can check, until it is right without help (a little help is fine from the fourth go). Conversation questions that needed help are asked again at the end, up to three times. A place opens once the ones before it are done, or by passing the quick check.
+- Word games: `pop` (catch what they say), `memo` (turn over pairs), `snap` (quick fire), `spell` (build the word), `fade` (the disappearing sentence). `gameOf` rotates them so a batch of words is never the same game twice running.
+- "Can't talk right now" (`QUIET` in `app.js`) turns everything spoken, and building sentences from tiles, into writing with a space for every letter (`slots`). It lasts until they tap "I can talk now" or reopen the app.
+- Missing accents, apostrophes and gaps always count as right, and the app shows where they go (`ACCENT` in `engine.js`, `accHTML` and `accFix` in `write.js`).

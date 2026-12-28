@@ -1,0 +1,69 @@
+p: I (yo) | you, a friend (tú) | he, she or polite you | we (nosotros) | you lot in Spain (vosotros) | they, or you lot (ustedes)
+o: Small words like me, te and lo go before the doing word. Most describing words go after the thing.
+m: yo = I; tú = you; tu = your; mi = my; mí = me; me = me; te = you; se = himself, herself or itself; nos = us; lo = it; la = the, or it; el = the; él = he; los = the (more than one); las = the (more than one); un = a; una = a; de = of or from; del = of the; al = to the; a = to; en = in or on; con = with; sin = without; para = for; por = for, through or because of; y = and; o = or; pero = but; no = no or not; sí = yes; si = if; que = that; qué = what; quién = who; cómo = how; cuándo = when; dónde = where; cuánto = how much; cuál = which; aquí = here; allí = there; hoy = today; mañana = tomorrow or morning; ayer = yesterday; ahora = now; muy = very; mucho = a lot; poco = a little; más = more; menos = less; bien = well; mal = badly; bueno = good; buena = good; algo = something; nada = nothing; también = too; ya = already; todo = all; gracias = thanks; hola = hello; hay = there is or there are; este = this; esta = this; ese = that; eso = that; otro = another; otra = another; solo = only; día = day; noche = night; tarde = afternoon, or late; hora = hour; tiempo = time or weather; vez = time (how often); dos = two; tres = three; su = his, her or your; desde = since or from; hasta = until
+f: to be (what you are) | now | soy | eres | es | somos | sois | son
+f: to be (where or how you are) | now | estoy | estás | está | estamos | estáis | están
+f: to be (what you are) | the past ("was") | era | eras | era | éramos | erais | eran
+f: to be (where or how you are) | the past ("was") | estaba | estabas | estaba | estábamos | estabais | estaban
+f: to go | now | voy | vas | va | vamos | vais | van
+f: to go | the past | fui | fuiste | fue | fuimos | fuisteis | fueron
+f: to go | the basic form | ir
+f: to have | now | tengo | tienes | tiene | tenemos | tenéis | tienen
+f: to have | the past | tuve | tuviste | tuvo | tuvimos | tuvisteis | tuvieron
+f: to want | now | quiero | quieres | quiere | queremos | queréis | quieren
+f: to be able to | now | puedo | puedes | puede | podemos | podéis | pueden
+f: to do | now | hago | haces | hace | hacemos | hacéis | hacen
+f: to do | the past | hice | hiciste | hizo | hicimos | hicisteis | hicieron
+f: to do | the basic form | hacer
+f: to eat | now | como | comes | come | comemos | coméis | comen
+f: to eat | the past | comí | comiste | comió | comimos | comisteis | comieron
+f: to eat | the basic form | comer
+f: to drink | now | bebo | bebes | bebe | bebemos | bebéis | beben
+f: to drink | the past | bebí | bebiste | bebió | bebimos | bebisteis | bebieron
+f: to speak | now | hablo | hablas | habla | hablamos | habláis | hablan
+f: to speak | the past | hablé | hablaste | habló | hablamos | hablasteis | hablaron
+f: to speak | the basic form | hablar
+f: to work | now | trabajo | trabajas | trabaja | trabajamos | trabajáis | trabajan
+f: to work | the past | trabajé | trabajaste | trabajó | trabajamos | trabajasteis | trabajaron
+f: to work | the basic form | trabajar
+f: to buy | now | compro | compras | compra | compramos | compráis | compran
+f: to buy | the past | compré | compraste | compró | compramos | comprasteis | compraron
+f: to live | now | vivo | vives | vive | vivimos | vivís | viven
+f: to need | now | necesito | necesitas | necesita | necesitamos | necesitáis | necesitan
+f: to be called | now | llamo | llamas | llama | llamamos | llamáis | llaman
+f: to be called | the past | llamé | llamaste | llamó | llamamos | llamasteis | llamaron
+f: to come | now | vengo | vienes | viene | venimos | venís | vienen
+f: to see | now | veo | ves | ve | vemos | veis | ven
+f: to see | the past | vi | viste | vio | vimos | visteis | vieron
+f: to know | now | sé | sabes | sabe | sabemos | sabéis | saben
+f: to understand | now | entiendo | entiendes | entiende | entendemos | entendéis | entienden
+f: to have done | now | he | has | ha | hemos | habéis | han
+w: soy,eres,es,somos,son > estoy,estás,está,estamos,están | ser is for what something is. Where it is, or how it is right now, takes estar: {b}.
+w: estoy,estás,está,estamos,están > soy,eres,es,somos,son | estar is for where and how you are right now. What or who you are takes ser: {b}.
+w: es,está,son,están > hay | hay is "there is". es and está are only "is".
+w: soy,estoy > tengo | Spanish "has" hunger, thirst, cold and years. It doesn't "be" them.
+w: soy,eres,es > tengo,tienes,tiene | Spanish "has" hunger, thirst, cold and years. It doesn't "be" them.
+w: por > para | para points at a goal, a person or a deadline. por is the reason or the way through.
+w: para > por | por is the reason, the swap or the way through. para is for a goal.
+w: muy > mucho,mucha | muy goes with a describing word. On its own, or with a thing, it's {b}.
+w: mucho,mucha > muy | In front of a describing word, a lot becomes muy.
+w: bueno,buena > bien | bueno describes a thing. bien is how something goes.
+w: bien > bueno,buena | bien is how something goes. A thing is {b}.
+w: de > del | de and el join up into del.
+w: a > al | a and el join up into al.
+w: yo > me | With gusta, duele and names, it's done "to me": me.
+w: yo > mí | After a, para and por, I turns into mí.
+w: gusta > gustan | More than one thing, so it's gustan.
+w: gustan > gusta | One thing, or doing something, so it's gusta.
+w: el,la > los,las | There's more than one, so it's {b}.
+w: los,las > el,la | There's only one, so it's {b}.
+w: tu > tú | tú with the accent is you. tu is your.
+w: si > sí | sí with the accent is yes. si is if.
+w: que > qué | qué with the accent is what. que is that.
+w: el > él | él with the accent is he. el is the.
+w: - > a | A person after the doing word takes a in front, and so does going to a place.
+w: - > me,te,le,se,nos | {b} says who it's done to, and Spanish needs it.
+w: - > no | no goes straight before the doing word.
+w: - > que | tener que means have to. The que has to be there.
+w: - > el,la,los,las,un,una | Spanish keeps the little word here, even when English drops it.
+w: - > de | {b} links the two words here.

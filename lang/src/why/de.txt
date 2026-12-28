@@ -1,0 +1,76 @@
+p: ich | du | er, sie or es | wir | ihr | sie, or polite Sie
+o: The doing word sits second, right after the first idea. A second doing word goes to the very end.
+m: ich = I; du = you (a friend); er = he; sie = she, they, or polite you; es = it; wir = we; ihr = you lot; mich = me; mir = to me; dich = you; dir = to you; uns = us; ihnen = to you (polite); der = the; die = the; das = the; den = the; dem = the; ein = a; eine = a; einen = a; einem = a; einer = a; kein = no or not a; keine = no or not a; keinen = no or not a; nicht = not; nichts = nothing; und = and; oder = or; aber = but; mit = with; ohne = without; für = for; von = from or of; aus = from or out of; nach = to a town or country, or after; zu = to; zum = to the; zur = to the; in = in; im = in the; an = at or on; am = at the, or on a day; auf = on; bei = at; um = at a time; bis = until; hier = here; da = there; wo = where; wann = when; wie = how; was = what; wer = who; warum = why; ja = yes; nein = no; gut = good; gute = good; guten = good; schön = nice; sehr = very; viel = a lot; mehr = more; noch = still or another; nur = only; auch = too; gern = gladly; heute = today; morgen = tomorrow; gestern = yesterday; jetzt = now; alles = everything; etwas = something; mein = my; meine = my; meinen = my; dein = your; deine = your; bitte = please; danke = thanks; zeit = time; uhr = o'clock; tag = day; abend = evening; zwei = two; man = you or people; wenn = if or when; weil = because; als = than; so = so; mal = time (how often), or "just"
+f: to be | now | bin | bist | ist | sind | seid | sind
+f: to be | the past ("was") | war | warst | war | waren | wart | waren
+f: to have | now | habe hab | hast | hat | haben | habt | haben
+f: to have | the past ("had") | hatte | hattest | hatte | hatten | hattet | hatten
+f: to have | polite ("would like") | hätte | hättest | hätte | hätten | hättet | hätten
+f: to like (polite want) | now | möchte | möchtest | möchte | möchten | möchtet | möchten
+f: to be able to | now | kann | kannst | kann | können | könnt | können
+f: to want | now | will | willst | will | wollen | wollt | wollen
+f: to have to | now | muss | musst | muss | müssen | müsst | müssen
+f: to go | now | gehe geh | gehst | geht | gehen | geht | gehen
+f: to go | the last word after bin | gegangen
+f: to travel or drive | now | fahre | fährst | fährt | fahren | fahrt | fahren
+f: to travel or drive | the last word after bin | gefahren
+f: to come | now | komme | kommst | kommt | kommen | kommt | kommen
+f: to come | the last word after bin | gekommen
+f: to do | now | mache mach | machst | macht | machen | macht | machen
+f: to do | the last word after habe | gemacht
+f: to take | now | nehme | nimmst | nimmt | nehmen | nehmt | nehmen
+f: to take | the last word after habe | genommen
+f: to eat | now | esse | isst | isst | essen | esst | essen
+f: to eat | the last word after habe | gegessen
+f: to drink | now | trinke | trinkst | trinkt | trinken | trinkt | trinken
+f: to drink | the last word after habe | getrunken
+f: to speak | now | spreche | sprichst | spricht | sprechen | sprecht | sprechen
+f: to speak | the last word after habe | gesprochen
+f: to work | now | arbeite | arbeitest | arbeitet | arbeiten | arbeitet | arbeiten
+f: to work | the last word after habe | gearbeitet
+f: to live | now | wohne | wohnst | wohnt | wohnen | wohnt | wohnen
+f: to be called | now | heiße | heißt | heißt | heißen | heißt | heißen
+f: to need | now | brauche | brauchst | braucht | brauchen | braucht | brauchen
+f: to know | now | weiß | weißt | weiß | wissen | wisst | wissen
+f: to buy | now | kaufe | kaufst | kauft | kaufen | kauft | kaufen
+f: to buy | the last word after habe | gekauft
+f: to see | now | sehe | siehst | sieht | sehen | seht | sehen
+f: to see | the last word after habe | gesehen
+f: to understand | now | verstehe | verstehst | versteht | verstehen | versteht | verstehen
+w: der > den | A der word turns into den when it's the thing you do something to, and after für or durch.
+w: der,das,den > dem | After mit, zu, von, bei and aus, and for where something is, der and das turn into dem.
+w: die > der | die turns into der after mit, zu, von, bei and aus, and for where something is.
+w: den > der | den is for the thing something is done to. This one is doing it, so it's der.
+w: ein > einen | A der word takes einen when it's the thing you do something to, like what you order or need.
+w: einen > ein | einen is only for der words that something is done to. Here it's ein.
+w: ein,einen > einem | After mit, zu, von, bei and aus, and for where something is, ein turns into einem.
+w: eine > einer | eine turns into einer after mit, zu, von, bei and aus, and for where something is.
+w: kein > keinen | A der word takes keinen when it's the thing you do something to.
+w: mein > meinen | A der word takes meinen when it's the thing you do something to.
+w: nicht > kein,keine,keinen | In front of a thing with no "the", not becomes {b}.
+w: kein,keine,keinen > nicht | kein is for "not a" thing. Anything else takes nicht.
+w: mich > mir | mir is "to me". It goes with tut weh, gefällt, and after mit.
+w: mir > mich | mich is me when something is done straight to me.
+w: ich > mir | It's done "to me" here, so ich turns into mir.
+w: dich > dir | dir is "to you". It goes with geht's, gefällt, and after mit.
+w: ich > mich | Something is done to me here, so ich turns into mich.
+w: habe,hast,hat,haben > bin,bist,ist,sind | Going, coming and travelling make their past with sein: {b}.
+w: bin,bist,ist,sind > habe,hast,hat,haben | sein is for what you are, and the past of going places. Here it's {b}.
+w: du > sie | du is for friends. With a stranger it's Sie.
+w: sie > du | Sie is for strangers. This is a friend, so it's du.
+w: zu > nach | Towns and countries take nach. People and buildings take zu.
+w: nach > zu,zum,zur | nach is for towns and countries. People and buildings take {b}.
+w: in > nach | Going to a town or country takes nach. in is for being there.
+w: in > im | in and dem join up into im.
+w: in > ins | in and das join up into ins.
+w: zu > zum,zur | zu joins up with the little word after it: {b}.
+w: an > am | an and dem join up into am. Days take am.
+w: im > am | Days and parts of the day take am. Months take im.
+w: am > um | Clock times take um. Days take am.
+w: will > möchte | will is a blunt "want". möchte is the polite one.
+w: gut > gute,guten,gutes,guter | In front of a thing, gut picks up an ending: {b}.
+w: - > zu | A second doing word at the end sometimes needs zu in front.
+w: - > nicht | nicht goes near the end, or before the bit you're saying no to.
+w: - > ein,eine,einen,der,die,das,den,dem | German keeps the little word here.
+w: - > mich,dich | {b} belongs with this doing word, even though English leaves it out.
+w: - > gern | Doing word plus gern is how you say you like doing it.

@@ -92,6 +92,28 @@ def gram(f, P):
             for w_ in [re.sub(r"^(\w+ |un')", '', t) for t, _ in b[2]] + G['x'][i].split():
                 if side.setdefault(w_, i) != i: bad.append(f'gram {f.stem}: {w_} is on both sides')
     return G
+def why(f):
+    """src/why/<code>.txt: why an answer is wrong. p: who each verb form is for, m: small words, f: verb | when | forms, w: wrong > right | reason, o: word order"""
+    W = {'p': [], 'm': {}, 'f': [], 'w': [], 'o': ''}
+    for n, l in enumerate(f.read_text().split('\n'), 1):
+        l = l.strip()
+        if not l: continue
+        k, _, v = l.partition(':'); v = v.strip(); a = [x.strip() for x in v.split('|')]; at = f'why/{f.name}:{n}'
+        if k == 'p': W['p'] = a
+        elif k == 'o': W['o'] = v
+        elif k == 'm':
+            for x in v.split(';'):
+                t, _, e = x.partition('='); t = t.strip()
+                if not e.strip() or t in W['m']: bad.append(f'{at}: check {t}')
+                W['m'][t] = e.strip()
+        elif k == 'f':
+            c = [x.split() for x in a[2:]]; len(c) in (1, 6) or bad.append(f'{at}: needs 1 or 6 forms')
+            W['f'].append([a[0], a[1], c])
+        elif k == 'w':
+            m = a[0].split(' > '); len(m) == 2 and len(a) == 2 or bad.append(f'{at}: needs wrong > right | reason')
+            W['w'].append([[] if m[0] == '-' else m[0].split(','), m[1].split(','), a[1]])
+        else: bad.append(f'{at}: what is this? {l[:50]}')
+    return W
 ids_ = lambda P: 'id' in P['units'][0]
 def segs(P):
     """every bit of target text that can appear on its own, for readings"""
@@ -117,6 +139,8 @@ for f in sorted((L / 'src').glob('??.txt')):
     if bad: continue
     g = f.parent / 'gram' / f.name
     if g.exists(): P['gram'] = gram(g, P)
+    y = g.parent.parent / 'why' / g.name
+    if y.exists(): P['why'] = why(y)
     if bad: continue
     if P['code'] in ('ja', 'zh'):
         have = json.loads(RD.read_text()) if RD.exists() else {}; S = segs(P); need = [s for s in S if s not in have.get(P['code'], {})]

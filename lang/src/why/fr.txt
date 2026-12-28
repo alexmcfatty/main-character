@@ -1,0 +1,80 @@
+p: je | tu | il, elle or on | nous | vous | ils or elles
+o: Small words like le, me and y go before the doing word. Most describing words go after the thing.
+m: je = I; j' = I; tu = you (a friend); vous = you (a stranger, or a group); nous = us or we; on = we; il = he or it; elle = she or it; ils = they; elles = they; moi = me; toi = you; le = the; la = the; l' = the; les = the (more than one); un = a; une = a; des = some; du = some or of the; de = of or from; d' = of or from; à = to or at; au = to the or at the; aux = to the (more than one); et = and; ou = or; où = where; mais = but; pas = not; ne = the first half of "not"; n' = the first half of "not"; plus = more, or no more; très = very; trop = too much; bien = well; bon = good; bonne = good; quand = when; comment = how; combien = how much; quel = which; quelle = which; qui = who; que = that or what; qu' = that or what; quoi = what; pourquoi = why; ici = here; là = there; y = there; en = some of it, or in; avec = with; sans = without; pour = for; par = by; dans = in; sur = on; sous = under; chez = at someone's place; ça = that; c' = it or that; ce = this; cette = this; mon = my; ma = my; mes = my; ton = your; ta = your; tes = your; son = his or her; sa = his or her; ses = his or her; votre = your; me = me; m' = me; te = you; t' = you; se = himself or herself; s' = himself or herself, or if; si = if; aussi = too; oui = yes; non = no; merci = thanks; bonjour = hello; bonsoir = good evening; salut = hi; rien = nothing; jamais = never; tout = all; peu = a little; près = near; loin = far; gauche = left; droite = right; deux = two; trois = three; hier = yesterday; demain = tomorrow; soir = evening; matin = morning; jour = day; heure = hour; temps = time or weather; fois = time (how often)
+f: to be | now | suis | es | est | sommes | êtes | sont
+f: to be | the past ("was") | étais | étais | était | étions | étiez | étaient
+f: to be | the bit after ai | été
+f: to have | now | ai | as | a | avons | avez | ont
+f: to have | the past ("had") | avais | avais | avait | avions | aviez | avaient
+f: to go | now | vais | vas | va | allons | allez | vont
+f: to go | the bit after suis | allé allée allés allées
+f: to go | the basic form | aller
+f: to do | now | fais | fais | fait | faisons | faites | font
+f: to do | the basic form | faire
+f: to want | now | veux | veux | veut | voulons | voulez | veulent
+f: to want | polite ("would like") | voudrais | voudrais | voudrait | voudrions | voudriez | voudraient
+f: to be able to | now | peux | peux | peut | pouvons | pouvez | peuvent
+f: to have to | now | dois | dois | doit | devons | devez | doivent
+f: to take | now | prends | prends | prend | prenons | prenez | prennent
+f: to take | the bit after ai | pris prise
+f: to take | the basic form | prendre
+f: to come | now | viens | viens | vient | venons | venez | viennent
+f: to come | the bit after suis | venu venue venus
+f: to know | now | sais | sais | sait | savons | savez | savent
+f: to say | now | dis | dis | dit | disons | dites | disent
+f: to see | now | vois | vois | voit | voyons | voyez | voient
+f: to see | the bit after ai | vu vue
+f: to see | the basic form | voir
+f: to understand | now | comprends | comprends | comprend | comprenons | comprenez | comprennent
+f: to understand | the bit after ai | compris
+f: to eat | now | mange | manges | mange | mangeons | mangez | mangent
+f: to eat | the bit after ai | mangé
+f: to eat | the basic form | manger
+f: to speak | now | parle | parles | parle | parlons | parlez | parlent
+f: to speak | the bit after ai | parlé
+f: to speak | the basic form | parler
+f: to like | now | aime | aimes | aime | aimons | aimez | aiment
+f: to like | polite ("would like") | aimerais | aimerais | aimerait | aimerions | aimeriez | aimeraient
+f: to work | now | travaille | travailles | travaille | travaillons | travaillez | travaillent
+f: to work | the bit after ai | travaillé
+f: to live | now | habite | habites | habite | habitons | habitez | habitent
+f: to look for | now | cherche | cherches | cherche | cherchons | cherchez | cherchent
+f: to be called | now | appelle | appelles | appelle | appelons | appelez | appellent
+f: to stay | now | reste | restes | reste | restons | restez | restent
+f: to stay | the bit after suis | resté restée restés
+f: to leave | now | pars | pars | part | partons | partez | partent
+f: to leave | the bit after suis | parti partie partis
+f: to watch | now | regarde | regardes | regarde | regardons | regardez | regardent
+f: to watch | the bit after ai | regardé
+w: ai,as,a,avons,avez,ont > suis,es,est,sommes,êtes,sont | {b} is for what you are, and for going, coming, staying and leaving in the past. {a} is for having.
+w: suis,es,est,sommes,êtes,sont > ai,as,a,avons,avez,ont | French uses "have" here, not "be". Hunger, thirst, age and most past sentences go with avoir.
+w: du,des,un,une > de,d' | After pas, or after a word for how much, it shrinks to {b}.
+w: de,d' > du | de and le join up into du.
+w: de > des | More than one of something, so it's des.
+w: le > au | à and le join up into au.
+w: à > au | à and le join up into au.
+w: au > à | Towns take plain à. au is only à and le joined up.
+w: le,la > l' | The next word starts with a vowel sound, so le or la shrinks to l'.
+w: je > j' | The next word starts with a vowel sound, so je shrinks to j'.
+w: le,la,l' > les | There's more than one, so it's les.
+w: les > le,la,l' | There's only one, so it isn't les.
+w: vous > tu | vous is for strangers and groups. This is one friend, so it's tu.
+w: tu > vous | tu is for friends. This is a stranger or a group, so it's vous.
+w: votre > ton,ta,tes | votre goes with vous. With a friend it's {b}.
+w: ton,ta,tes > votre | {a} is for friends. With a stranger it's votre.
+w: ma,ta,sa > mon,ton,son | {b} is for un words, and also for une words that start with a vowel sound.
+w: bon > bien | bon describes a thing. bien is how something goes or gets done.
+w: bien > bon,bonne | bien is how something goes. A thing is {b}.
+w: très > trop | très is very. trop is too much, or "so" when you're chatting.
+w: c' > il,elle | c'est is for what something is. {b} is for one particular thing.
+w: ou > où | où with the accent is where. ou on its own is or.
+w: où > ou | ou is or. With the accent it's where.
+w: - > pas | You need pas after the doing word to make it a no.
+w: - > ne,n' | The full "not" is ne … pas. Leaving out {b} is fine when you're chatting.
+w: - > de,d' | {b} links the two words here.
+w: - > à | You need à to get to a place or a time.
+w: - > un,une,le,la,l',les,des,du | French nouns nearly always need a little word in front, even when English skips it.
+w: - > y | y stands for "there", and French needs it.
+w: - > en | en stands for "of them" or "some", and French needs it.
+w: - > est,suis,es,êtes | The sentence needs its "be" word: {b}.
+w: - > ai,as,a,avez | The past needs {b} in front.

@@ -1,0 +1,50 @@
+o: When and where come before the doing word: "I tomorrow at home eat".
+m: 我 = I or me; 你 = you; 您 = you, politely; 他 = he; 她 = she; 我们 = we; 是 = is or am, joining two things; 有 = have, or there is; 没 = not, for the past and for having; 没有 = don't have, or didn't; 不 = not; 的 = 's, or links a description; 了 = shows it's done or changed; 过 = have done before; 吗 = makes it a yes or no question; 呢 = "and what about…?"; 吧 = "let's", or "right?"; 在 = at or in; 去 = go to; 来 = come; 到 = arrive or to; 从 = from; 和 = and; 跟 = with; 也 = too; 都 = all; 很 = very, or just links a description; 太 = too; 真 = really; 什么 = what; 谁 = who; 哪儿 = where; 哪里 = where; 怎么 = how; 怎么样 = how is it; 几 = how many (a few); 多少 = how much; 什么时候 = when; 为什么 = why; 这 = this; 那 = that; 这个 = this one; 那个 = that one; 这里 = here; 这儿 = here; 一 = one; 二 = two, for counting; 两 = two of something; 三 = three; 个 = the everyday counter; 要 = want or will; 想 = would like to; 会 = can (you learned it), or will; 能 = can (it's possible); 可以 = can (it's allowed); 喜欢 = like; 做 = do; 吃 = eat; 喝 = drink; 看 = look or watch; 买 = buy; 说 = say or speak; 点 = o'clock, or order; 今天 = today; 明天 = tomorrow; 昨天 = yesterday; 现在 = now; 好 = good; 对 = right; 谢谢 = thanks; 请 = please; 还 = still or also; 再 = again; 就 = just or then; 给 = give or for; 住 = live; 叫 = be called; 得 = shows how well it's done
+w: 不 > 没 | 没 is for things that didn't happen, and for not having. 不 is for don't and won't.
+w: 不 > 没有 | 没有 is for things that didn't happen, and for not having. 不 is for don't and won't.
+w: 没 > 不 | 不 is for don't, won't and isn't. 没 is for didn't, and not having.
+w: 没有 > 不 | 不 is for don't, won't and isn't. 没有 is for didn't, and not having.
+w: 二 > 两 | Two of something is 两. 二 is only the number, for counting and phone numbers.
+w: 两 > 二 | For counting and numbers it's 二. 两 is two of something.
+w: 是 > 很 | Describing words don't take 是. 很 goes there instead: 我很好.
+w: 很 > 是 | 是 joins two things: I am Alex. 很 goes with describing words.
+w: 是 > 在 | Where something is takes 在. 是 only joins two things.
+w: 在 > 是 | 是 joins two things. 在 is for where something is.
+w: 是 > 有 | "There is" and having take 有.
+w: 会 > 能 | 能 is whether it's possible. 会 is something you've learned.
+w: 能 > 会 | 会 is something you've learned, like a language. 能 is whether it's possible.
+w: 会 > 可以 | 可以 is asking if it's allowed. 会 is something you've learned.
+w: 能 > 可以 | 可以 asks if it's allowed. 能 asks if it's possible.
+w: 想 > 要 | 要 is want a thing, or going to. 想 is feel like doing.
+w: 要 > 想 | 想 is feel like doing, and sounds softer. 要 is a firm want.
+w: 吗 > 呢 | 呢 bounces the question back: and you? 吗 makes a new yes or no question.
+w: 呢 > 吗 | 吗 makes a yes or no question. 呢 bounces one back.
+w: 吗 > 吧 | 吧 is for a suggestion: let's. 吗 asks.
+w: 吧 > 吗 | 吗 asks yes or no. 吧 suggests.
+w: 了 > 过 | 过 means you've done it before, ever. 了 means it's done.
+w: 过 > 了 | 了 means it's done. 过 means you've ever done it.
+w: 几 > 多少 | 几 is for a small number, up to about ten. Prices and big numbers take 多少.
+w: 多少 > 几 | 几 is for a small number, and always for the time and the date.
+w: 和 > 也 | 也 is too, and goes before the doing word. 和 only joins two things.
+w: 你 > 您 | 您 is the polite you.
+w: - > 吗 | 吗 on the end turns it into a yes or no question.
+w: - > 了 | 了 shows it's done, or that something changed.
+w: - > 很 | Describing words need 很 in front, even when you don't mean "very".
+w: - > 的 | 的 links the first word to the thing after it.
+w: - > 个 | You can't go straight from a number or 这 to a thing. A counter goes between.
+w: - > 杯 | Number, then counter, then thing. Drinks take 杯.
+w: - > 张 | Number, then counter, then thing. Flat things take 张.
+w: - > 在 | 在 goes before the place.
+w: - > 是 | 是 joins the two things.
+w: - > 没 | 没 goes before the doing word to say it didn't happen.
+w: - > 不 | 不 goes straight before the doing word.
+w: - > 吧 | 吧 on the end makes it "let's".
+w: - > 呢 | 呢 on the end bounces the question back.
+w: 个 > 杯 | Drinks are counted with 杯. 个 is only the everyday one.
+w: 个 > 张 | Flat things are counted with 张.
+w: 个 > 本 | Books are counted with 本.
+w: 个 > 件 | Clothes on top are counted with 件.
+w: 个 > 条 | Long, thin things are counted with 条.
+w: 个 > 只 | Most animals are counted with 只.
+w: 个 > 位 | 位 is the polite counter for people.
+w: 是 > - | You don't need 是 here. It only joins two things, like I am Alex.

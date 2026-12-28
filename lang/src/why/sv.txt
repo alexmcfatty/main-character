@@ -1,0 +1,108 @@
+o: The doing word is always second. Start with idag and it's "idag går jag", not "idag jag går".
+m: jag = I; du = you; han = he; hon = she; vi = we; ni = you lot; de = they; mig = me; dig = you; oss = us; det = it, or that; den = it, or that; en = a; ett = a; och = and; eller = or; men = but; att = to, or that; med = with; utan = without; till = to; från = from; för = for, or too; av = of or by; på = on or at; i = in; om = about or if; inte = not; ingen = no or nobody; inget = nothing; ja = yes; nej = no; här = here; där = there; dit = to there; var = where, or was; när = when; hur = how; vad = what; vem = who; vilken = which; varför = why; idag = today; imorgon = tomorrow; igår = yesterday; nu = now; bra = good or well; mycket = a lot; lite = a little; mer = more; bara = only; också = too; redan = already; tack = thanks; hej = hi; min = my; mitt = my; mina = my; din = your; ditt = your; dina = your; sin = his or her own; något = something; någon = someone; allt = everything; alla = everyone; som = who, which or as; än = than; tid = time; klockan = o'clock; dag = day; kväll = evening; två = two; tre = three; gärna = gladly; upp = up; ner = down; efter = after; hos = at someone's place
+f: to be | now | är
+f: to be | the past ("was") | var
+f: to be | the form after har | varit
+f: to be | the basic form | vara
+f: to have | now | har
+f: to have | the past ("had") | hade
+f: to have | the form after har | haft
+f: to have | the basic form | ha
+f: to go or walk | now | går
+f: to go or walk | the past | gick
+f: to go or walk | the form after har | gått
+f: to go or walk | the basic form | gå
+f: to do | now | gör
+f: to do | the past | gjorde
+f: to do | the form after har | gjort
+f: to do | the basic form | göra
+f: to travel | now | åker
+f: to travel | the past | åkte
+f: to travel | the form after har | åkt
+f: to travel | the basic form | åka
+f: to come | now | kommer
+f: to come | the past | kom
+f: to come | the form after har | kommit
+f: to come | the basic form | komma
+f: to eat | now | äter
+f: to eat | the past | åt
+f: to eat | the form after har | ätit
+f: to eat | the basic form | äta
+f: to drink | now | dricker
+f: to drink | the past | drack
+f: to drink | the form after har | druckit
+f: to drink | the basic form | dricka
+f: to take | now | tar
+f: to take | the past | tog
+f: to take | the form after har | tagit
+f: to take | the basic form | ta
+f: to see | now | ser
+f: to see | the past | såg
+f: to see | the form after har | sett
+f: to see | the basic form | se
+f: to be able to | now | kan
+f: to be able to | the past, and the polite form | kunde
+f: to want | now | vill
+f: to want | the past | ville
+f: to be going to | now | ska
+f: to be going to | the past, and polite ("would") | skulle
+f: to speak | now | pratar
+f: to speak | the past | pratade
+f: to speak | the form after har | pratat
+f: to speak | the basic form | prata
+f: to work | now | jobbar
+f: to work | the past | jobbade
+f: to work | the form after har | jobbat
+f: to work | the basic form | jobba
+f: to live | now | bor
+f: to live | the past | bodde
+f: to live | the form after har | bott
+f: to live | the basic form | bo
+f: to be called | now | heter
+f: to be called | the past | hette
+f: to be called | the basic form | heta
+f: to meet | now | träffar
+f: to meet | the past | träffade
+f: to meet | the form after har | träffat
+f: to meet | the basic form | träffa
+f: to buy | now | köper
+f: to buy | the past | köpte
+f: to buy | the form after har | köpt
+f: to buy | the basic form | köpa
+f: to like | now | gillar
+f: to like | the past | gillade
+f: to like | the basic form | gilla
+f: to know | now | vet
+f: to know | the past | visste
+f: to know | the basic form | veta
+w: jag > mig | Something is done to me here, so jag turns into mig.
+w: du > dig | Something is done to you here, so du turns into dig.
+w: mig > jag | I'm the one doing it, so it's jag.
+w: dig > du | You're the one doing it, so it's du.
+w: vi > oss | Something is done to us here, so vi turns into oss.
+w: det > den | den stands in for an en word. det is for ett words.
+w: den > det | det stands in for an ett word, and for "it" in general, like the weather.
+w: min > mitt | This is an ett word, so min turns into mitt.
+w: mitt > min | This is an en word, so it's min.
+w: din > ditt | This is an ett word, so din turns into ditt.
+w: ditt > din | This is an en word, so it's din.
+w: min,mitt > mina | There's more than one, so it's mina.
+w: är > finns | finns is "there is". är is only "is".
+w: är > har | Swedish "has" this one. It doesn't "be" it.
+w: på > i | {b} is for inside something, and for most towns and countries. på is for on, and places you go to do something.
+w: i > på | på is for on, for days, and for places you go to do something. i is for inside.
+w: till > på,i | till is moving to somewhere. Being there takes {b}.
+w: på,i > till | You're moving there, so it's till.
+w: var > vart,dit | Moving somewhere takes {b}. var is for being there.
+w: där > dit | dit is to there. där is for being there.
+w: för > till | A present or a message goes till someone.
+w: mycket > många | Things you can count take många. mycket is for an amount.
+w: många > mycket | An amount takes mycket. många is for things you can count.
+w: bra > bättre | bättre is better. bra is good.
+w: nej > inte | nej is the answer. "Not" inside a sentence is inte.
+w: - > inte | inte goes straight after the doing word.
+w: - > att | att links to the next doing word here.
+w: - > om,på,av,till,med,i,för | {b} belongs with this doing word. Learn them as one piece.
+w: - > det | Swedish needs something in the "it" spot, so det goes in.
+w: - > en,ett | Swedish needs en or ett in front here, like English needs "a".
+w: - > är | The sentence needs its "is": är.

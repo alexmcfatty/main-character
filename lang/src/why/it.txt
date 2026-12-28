@@ -1,0 +1,72 @@
+p: I (io) | you, a friend (tu) | he, she or polite you | we (noi) | you lot (voi) | they (loro)
+o: Small words like mi, ti and lo go before the doing word. Most describing words go after the thing.
+m: io = I; tu = you; lui = he; lei = she, or polite you; noi = we; mi = me; ti = you; si = himself, herself or itself; ci = there, or us; ne = of it; lo = it, or the; la = the, or it; il = the; i = the (more than one); gli = the (more than one); le = the (more than one); un = a; una = a; uno = a; di = of or from; del = of the; della = of the; a = to or at; al = to the; alla = to the; da = from, or to someone's place; dal = from the; in = in; nel = in the; con = with; per = for; su = on; e = and; o = or; ma = but; non = not; no = no; sì = yes; se = if; che = that or what; cosa = what; chi = who; come = how; quando = when; dove = where; quanto = how much; perché = why or because; qui = here; lì = there; oggi = today; domani = tomorrow; ieri = yesterday; ora = now, or hour; molto = very or a lot; troppo = too much; poco = a little; più = more; bene = well; male = badly; buono = good; buona = good; buon = good; tutto = all; niente = nothing; mai = never or ever; ancora = still or again; anche = too; grazie = thanks; prego = you're welcome; ciao = hi or bye; mio = my; mia = my; tuo = your; tua = your; questo = this; questa = this; altro = another; altra = another; giorno = day; sera = evening; tempo = time or weather; volta = time (how often); due = two; tre = three
+f: to be | now | sono | sei | è | siamo | siete | sono
+f: to be | the past ("was") | ero | eri | era | eravamo | eravate | erano
+f: to be | the bit after sono | stato stata stati
+f: to have | now | ho | hai | ha | abbiamo | avete | hanno
+f: to have | the past ("had") | avevo | avevi | aveva | avevamo | avevate | avevano
+f: to go | now | vado | vai | va | andiamo | andate | vanno
+f: to go | the bit after sono | andato andata andati andate
+f: to go | the basic form | andare
+f: to do | now | faccio | fai | fa | facciamo | fate | fanno
+f: to do | the bit after ho | fatto
+f: to do | the basic form | fare
+f: to feel, or to stay | now | sto | stai | sta | stiamo | state | stanno
+f: to want | now | voglio | vuoi | vuole | vogliamo | volete | vogliono
+f: to want | polite ("would like") | vorrei | vorresti | vorrebbe | vorremmo | vorreste | vorrebbero
+f: to be able to | now | posso | puoi | può | possiamo | potete | possono
+f: to have to | now | devo | devi | deve | dobbiamo | dovete | devono
+f: to take | now | prendo | prendi | prende | prendiamo | prendete | prendono
+f: to take | the bit after ho | preso presa
+f: to take | the basic form | prendere
+f: to speak | now | parlo | parli | parla | parliamo | parlate | parlano
+f: to speak | the bit after ho | parlato
+f: to speak | the basic form | parlare
+f: to eat | now | mangio | mangi | mangia | mangiamo | mangiate | mangiano
+f: to eat | the bit after ho | mangiato mangiata
+f: to eat | the basic form | mangiare
+f: to work | now | lavoro | lavori | lavora | lavoriamo | lavorate | lavorano
+f: to work | the bit after ho | lavorato
+f: to understand | now | capisco | capisci | capisce | capiamo | capite | capiscono
+f: to understand | the bit after ho | capito
+f: to be called | now | chiamo | chiami | chiama | chiamiamo | chiamate | chiamano
+f: to live | now | abito | abiti | abita | abitiamo | abitate | abitano
+f: to come | now | vengo | vieni | viene | veniamo | venite | vengono
+f: to come | the bit after sono | venuto venuta venuti
+f: to know | now | so | sai | sa | sappiamo | sapete | sanno
+f: to look for | now | cerco | cerchi | cerca | cerchiamo | cercate | cercano
+f: to see | now | vedo | vedi | vede | vediamo | vedete | vedono
+f: to see | the bit after ho | visto vista
+w: ho,hai,ha,abbiamo,avete,hanno > sono,sei,è,siamo,siete | {b} is for what you are, and for going, coming and staying in the past. {a} is for having.
+w: sono,sei,è,siamo,siete > ho,hai,ha,abbiamo,avete,hanno | Italian uses "have" here, not "be". Hunger, thirst, age and most past sentences go with avere.
+w: sono,sei,è > sto,stai,sta | How you're feeling takes stare: {b}.
+w: sto,stai,sta > sono,sei,è | {b} is for what or where something is. {a} is mostly for how you feel.
+w: è > c' | c'è is "there is". è alone is only "is".
+w: un > uno | Before s plus another letter, or z, un turns into uno.
+w: uno > un | uno is only for words starting with z, or s plus another letter. Otherwise it's un.
+w: una > un' | The next word is female and starts with a vowel, so una shrinks to un'.
+w: il > lo | Before s plus another letter, or z, il turns into lo.
+w: lo > il | lo is only for words starting with z, or s plus another letter. Otherwise it's il.
+w: il,lo,la > l' | The next word starts with a vowel, so it shrinks to l'.
+w: il,la,l',lo > i,gli,le | There's more than one, so it's {b}.
+w: i,gli,le > il,la,l',lo | There's only one, so it's {b}.
+w: a > al,alla | a joins up with the little word after it: {b}.
+w: di > del,della,dell' | di joins up with the little word after it: {b}.
+w: in > nel,nella,nell' | in joins up with the little word after it: {b}.
+w: da > dal,dalla | da joins up with the little word after it: {b}.
+w: buono,buona > bene | buono describes a thing. bene is how something goes.
+w: bene > buono,buona,buon | bene is how something goes. A thing is {b}.
+w: piace > piacciono | More than one thing, so it's piacciono.
+w: piacciono > piace | One thing, or doing something, so it's piace.
+w: io > mi | With piace and names, it's done "to me": mi.
+w: e > è | è with the accent is "is". e is "and".
+w: no > non | no is the answer. "Not" inside a sentence is non.
+w: tu > lei | tu is for friends. With a stranger it's lei.
+w: lei > tu | lei is for strangers. This is a friend, so it's tu.
+w: - > non | non goes straight before the doing word.
+w: - > mi,ti,si,ci | {b} says who it's done to, and Italian needs it.
+w: - > ho,hai,ha,sono,sei,è | The sentence needs {b} here.
+w: - > un,una,uno,il,la,lo,l',i,gli,le | Italian keeps the little word here, even when English drops it.
+w: - > di | {b} links the two words here.
+w: - > a | You need a to get to a town or a time.

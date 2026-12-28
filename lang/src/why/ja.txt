@@ -1,0 +1,37 @@
+o: The doing word always goes last. Everything else comes before it, each with its little marker after it.
+m: は = marks what you're talking about; が = marks who or what does it, or what you like or have; を = marks the thing you do something to; に = to, at a time, or where something is; で = where you do something, or how; へ = towards; の = 's, or of; と = and, or with; も = too; か = makes it a question; から = from, or because; まで = until; よ = "I'm telling you"; ね = "right?"; です = is or am, politely; でした = was, politely; だ = is, casually; 私 = I; 僕 = I (a bloke); 何 = what; 誰 = who; どこ = where; いつ = when; いくら = how much; どう = how; どれ = which one; これ = this one; それ = that one; あれ = that one over there; この = this; その = that; ここ = here; そこ = there; はい = yes; いいえ = no; いい = good; とても = very; 少し = a little; ちょっと = a bit; もう = already, or another; まだ = still, or not yet; 今日 = today; 明日 = tomorrow; 昨日 = yesterday; 今 = now; 一緒 = together; ください = please give me; お願い = please; すみません = excuse me or sorry; ありがとう = thanks; 好き = like; 大丈夫 = all good; あります = there is (things); います = there is (people and animals); ありません = there isn't; いません = isn't here; します = do; しました = did; 行きます = go; 行きました = went; 来ます = come; 来ました = came; 食べます = eat; 食べました = ate; 食べません = don't eat; 飲みます = drink; 飲みました = drank; 見ます = watch; 見ました = watched; でも = but; じゃあ = well then; また = again; 電車 = train; 駅 = station; 友達 = friend; 本当 = really
+w: は > が | が points at who or what it is, and goes with 好き, あります, います and わかります. は just sets the topic.
+w: が > は | は sets what you're talking about. が picks out who or what.
+w: が,は > を | を marks the thing you do something to: eat it, drink it, buy it.
+w: を > が | With 好き, あります, わかります and ほしい, it's が, not を.
+w: に,へ > で | Where you do something takes で. に is for where something is, or where you're heading.
+w: で > に | Where something is, where you're heading, and clock times take に. で is where you do something.
+w: を > に | You head to it or meet it, so it takes に.
+w: に > を | You do it straight to the thing, so it takes を.
+w: は > も | も means too, and takes the place of は.
+w: と > や | と lists everything. や lists a few.
+w: です > でした | でした is was. です is now.
+w: でした > です | です is now. でした is was.
+w: だ > です | だ is for mates. です is the polite one.
+w: あります > います | People and animals take います. Things take あります.
+w: います > あります | Things take あります. People and animals take います.
+w: します > しました | ます is now or later. ました is done.
+w: 行きます > 行きました | ます is now or later. ました is done.
+w: 食べます > 食べました | ます is now or later. ました is done.
+w: 飲みます > 飲みました | ます is now or later. ました is done.
+w: 見ます > 見ました | ます is now or later. ました is done.
+w: 食べます > 食べません | ません makes it "don't". ます is "do".
+w: 食べません > 食べます | ます is "do". ません is "don't".
+w: あります > ありません | ません makes it "there isn't".
+w: - > を | を goes after the thing you do something to. Mates drop it, but it's right to say it.
+w: - > は | は goes after what you're talking about.
+w: - > が | が goes after who or what it is.
+w: - > に | に goes after a time, or where you're heading.
+w: - > で | で goes after where you do something, or what you do it with.
+w: - > の | の joins two things, like 's in English.
+w: - > と | と goes after the person you're with.
+w: - > か | か on the end makes it a polite question.
+w: - > です | です finishes it off politely.
+w: - > も | も after a word means "too".
+w: - > ください | ください on the end makes it "please give me".
+w: - > お願い | お願いします is the polite "please" on the end.
