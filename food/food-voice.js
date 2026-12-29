@@ -399,9 +399,23 @@ function nums(t){
 /* ---------- the parse: words in, items out */
 const phraseAt=(W,i,L)=>{for(let n=Math.min(6,W.length-i);n>0;n--){const s=W.slice(i,i+n);if(s.some(x=>x===','||x==='.'))continue;const k=s.map(x=>typeof x==='number'?String(x):st1(x)).join(' ');if(L.has(k))return{n,l:L.get(k)}}return null};
 const unitOf=w=>{if(typeof w!=='string')return'';if(U1[w])return w;const s=w.endsWith('s')?w.slice(0,-1):w;if(U1[s]&&s.length>1)return s;const b=w==='glasses'?'glass':w==='dashes'?'dash':w==='splashes'?'splash':w==='bunches'?'bunch':w==='spoonfuls'?'spoonful':s;return U2.includes(b)?UA[b]||b:U2.includes(w)?UA[w]||w:''};
+/* "the egg whites of 4 eggs", "4 eggs, just the whites": all one thing, 4 egg whites */
+const EN='(\\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:half )?a dozen|a couple(?: of)?)',EL_='(?:[\\s,]|\\b(?:but|like|just|only|so|as in|thats|its|it was|they were|and they were|and it was|i mean|meaning|basically|you know|um|uh|the|of the)\\b)*';
+const EGR=[[new RegExp(`\\b(?:the )?(?:egg )?(white|yolk)s?(?: only)?,? (?:worth )?(?:of|from|out of) (?:like |about |the )*${EN} eggs?\\b`,'g'),'$2 egg $1s'],
+ [new RegExp(`\\b${EN} eggs?,? worth of (?:the |just )*(?:egg )?(white|yolk)s?\\b`,'g'),'$1 egg $2s'],
+ [new RegExp(`\\b${EN} eggs?\\b(?=[\\s,])(?!,? (?:the )?(?:\\d|and (?!they|it)))${EL_}\\b(?:egg )?(white|yolk)s\\b(?! of| from| worth| out)(?: only)?`,'g'),'$1 egg $2s']];
+const eggs=t=>{t=norm(t).replace(/['’]/g,'').replace(/\beggwhite/g,'egg white');for(const[a,b]of EGR)t=t.replace(a,b);return t};
+/* the same food said twice is one lot, unless they say it's another one */
+const APART=/\b(another|extra|more|also|plus|as well|separate|separately|different|on top of that|other)\b/;
+const finer=(a,b)=>a&&b&&a.id!==b.id&&((a.id==='egg'&&/^egg (white|yolk)$/.test(b.id))||(a.key[0]==='?'&&!!WHICH[a.key.slice(1)]&&WHICH[a.key.slice(1)][1].some(z=>key1(z[1])===b.id)));
+function once(I,t){if(APART.test(norm(t)))return I;const out=[];
+ for(const y of I){const x=y.l&&!y.box&&!/^(and|then|with|on|in|over|into|&|followed|after|alongside)$/.test(y.sep||'')&&out.find(x=>x.l&&!x.box&&(x.ml??-1)===(y.ml??-1)&&x.day===y.day&&(x.l.id===y.l.id||finer(x.l,y.l)||finer(y.l,x.l))&&(x.q==null||y.q==null||(x.q===y.q&&x.u===y.u)||!!U1[x.u]!==!!U1[y.u]));
+  if(!x){out.push(y);continue}
+  const k=finer(x.l,y.l)?y:x,o=k===x?y:x;if(k.q==null||(o.q!=null&&U1[o.u]&&!U1[k.u])){k.q=o.q;k.u=o.u}k.size=k.size||o.size;k.org=k.org??o.org;k.how=[...new Set([...x.how,...y.how])];k.sep=x.sep;k.link=x.link;out[out.indexOf(x)]=k}
+ return out}
 let IDN=0;const blank=()=>({id:++IDN,l:null,un:[],q:null,u:'',size:0,org:null,how:[],ml:null,day:0,link:0});
 function parse(text,o={}){
- const L=lex(),W=nums(text),out=[],no=new Set();let cur=blank(),meal=null,day=0,lead=null,trail=null,orgAll=null,sep=true,same=null,usual=null;
+ text=eggs(text);const L=lex(),W=nums(text),out=[],no=new Set();let cur=blank(),meal=null,day=0,lead=null,trail=null,orgAll=null,sep=true,same=null,usual=null;
  const has=c=>!!(c.l||c.un.length),close=()=>{if(has(cur)){cur.ml=meal;cur.day=day;out.push(cur);cur=blank()}else if(cur.q!=null||cur.u||cur.org!=null||cur.size||cur.how.length){const k=blank();Object.assign(k,{q:cur.q,u:cur.u,org:cur.org,size:cur.size,how:cur.how});cur=k}};
  const tagMeal=(m,i)=>{/* "eggs for breakfast": said straight after the food, so it's about what came before */
   const adj=!sep&&(has(cur)||out.length)&&!lead;if(adj){close();for(let j=out.length-1;j>=0&&out[j].ml==null;j--)out[j].ml=m;trail=1;meal=null}else{close();meal=m;lead=1}};
@@ -454,6 +468,7 @@ function parse(text,o={}){
  /* leftover meal words: "a, b for lunch" where nothing led */
  for(const x of I){if(orgAll!=null&&x.org==null)x.org=orgAll}
  const tailMl=meal;if(!lead&&!I.some(x=>x.ml!=null)&&tailMl!=null)I.forEach(x=>x.ml=tailMl);
+ I=once(I,text);
  for(const x of I)if(x.l&&x.l.id==='water')no.add('water');
  return{items:I.map(x=>settle(x)).filter(Boolean),no,same,usual,ml:meal,day,qty:cur.q!=null?{q:cur.q,u:cur.u}:cur.size?{size:cur.size}:null,org:orgAll!=null?orgAll:cur.org,W}}
 const SPREADY=/^(butter|margarine|avocado|peanut butter|almond butter|vegemite|jam|honey|nutella|ricotta|cream cheese|hummus)$/;
@@ -524,7 +539,7 @@ function recall(o){/* "same as yesterday" and "the usual" */
  const es=((LOG.days[day]||{}).entries||[]).filter(e=>o.p.ml==null||(e.ml??mlOf(new Date(e.t).getHours()*60))===ml);
  const out=[];es.forEach((e,j)=>{(e.items||(e.key||e.g?[e]:[])).forEach((i,k)=>{const x=fromEntry({...i,n:i.n||e.name},j*50+k);if(o.p.ml==null)x.ml=e.ml??null;out.push(x)})});return out}
 const usualMeals=ml=>{const R=TS.recipes.filter(r=>r.items.length),w=ml!=null?ML[ml].toLowerCase().slice(0,5):'',a=R.filter(r=>/usual/i.test(r.n)||(w&&r.n.toLowerCase().includes(w))).map(r=>({n:r.n,its:r.items.map(i=>({key:i.food.key,n:i.food.n,g:i.g/r.sv,q:i.q,ul:i.ul,kcal:0}))}));
- const cnt={},from=addDays(todayK(),-45);for(const k in LOG.days){if(k<from)continue;for(const e of LOG.days[k].entries){if((e.ml??-1)!==(ml??mlOf(nowMin())))continue;const c=cnt[e.name]=cnt[e.name]||{n:e.name,its:e.items||[{key:e.key,n:e.name,g:e.g,kcal:e.kcal,p:e.p,c:e.c,f:e.f}],c:0};if(c.its.every(i=>i.key||i.g))c.c++}}
+ const cnt={},from=addDays(todayK(),-45);for(const k in LOG.days){if(k<from)continue;/* everything in that meal that day, as one */const E=LOG.days[k].entries.filter(e=>(e.ml??-1)===(ml??mlOf(nowMin())));if(!E.length)continue;const its=E.flatMap(e=>e.items||[{key:e.key,n:e.name,g:e.g,kcal:e.kcal,p:e.p,c:e.c,f:e.f}]),id=its.map(i=>i.n).sort().join('|'),c=cnt[id]=cnt[id]||{n:E.map(e=>e.name).join(', '),its,c:0};if(its.every(i=>i.key||i.g))c.c++}
  return[...a,...Object.values(cnt).sort((x,y)=>y.c-x.c)].slice(0,5)};
 /* ---------- the questions. Only what's missing, most important first ---------- */
 const andList=a=>listAnd(a);
@@ -585,19 +600,19 @@ const kc=x=>{const f=fdOf(x);return f?f.k*x.g/100:0};
 /* ---------- "actually make that three", "take off the toast", "the eggs were organic" ---------- */
 const EDIT=/\b(remove|delete|take (off|out|away)|get rid of|scrap|scratch|didnt have|did not have|didnt eat|no longer|leave out|drop)\b/,CHG=/\b(change|make|swap|switch|should be|was actually|were actually|actually|instead|not|i meant|i mean|no wait|sorry)\b/;
 const findX=y=>{const c=[...S.items].reverse();return c.find(x=>x.l&&y.l&&x.l.id===y.l.id)||c.find(x=>x.l&&y.l&&(nm(x).includes(y.l.id)||y.l.id.includes(x.l.id)||(y.l.id==='bread'&&x.l.f.has('sp'))||(y.l.id==='milk'&&MILKY.test(x.l.id))||(y.l.id==='steak'&&/fillet|rump|sirloin|steak/.test(x.l.id))||(y.l.id==='coffee'&&/flat white|long black/.test(x.l.id))))};
-function fix(t){t=norm(t).replace(/['’]/g,'').trim();if(!t)return'';const more=/\b(another|also|add|plus|as well|extra|and i had|i forgot|more)\b/.test(t);
+function fix(t){t=eggs(t).trim();if(!t)return'';const more=/\b(another|also|add|plus|as well|extra|and i had|i forgot|more)\b/.test(t);
  let m=/^(?:change|swap|switch|make|turn)?\s*(?:the\s+)?(.+?)\s+(?:to|for|into|with)\s+(.+)$/.exec(t);
  if(m&&/^(change|swap|switch|make|turn)\b/.test(t)){const a=parse(m[1]).items[0],x=a&&findX(a),b=parse(m[2]);if(x){const y=b.items[0];if(y&&y.l&&y.l.id!==x.l.id){const old=x;y.ml=old.ml;y.day=old.day;if(y.q==null&&old.q!=null&&!old.u===!y.l.u.e){y.q=old.q;weigh(y)}S.items.splice(S.items.indexOf(old),1,y);return`Swapped ${nm(old)} for ${nm(y)}`}if(amtFrom(m[2],x))return`${cap(nm(x))}: ${amt(x)}`}}
  if(EDIT.test(t)){const p=parse(t.replace(EDIT,' ')).items.filter(y=>y.l),h=p.map(findX).filter(Boolean);if(h.length){h.forEach(drop);return`Took off ${andList(h.map(nm))}`}const l=S.items[S.items.length-1];if(l&&/\b(that|last|it)\b/.test(t)){drop(l);return`Took off ${nm(l)}`}return''}
  const p=parse(t);if(/\borganic\b|\bregular\b/.test(t)&&!more){const v=/\b(not|non|regular)\b/.test(t)?0:1,h=p.items.filter(y=>y.l&&y.q==null).map(findX).filter(Boolean),all=/\b(all|everything|both)\b/.test(t)?S.items:h;if(all.length){all.forEach(x=>{if(x.l&&x.l.f.has('o')){x.org=v;const f=fdOf(x);if(f&&orgKey(f.key))TS.org[f.key]=!!v}});saveTS();return v?'Marked organic':'Marked regular'}}
  if(!p.items.length){if(p.same||p.usual)return'';if(p.qty&&p.qty.q!=null&&S.items.length){const x=S.items[S.items.length-1];if(amtFrom(t,x))return`${cap(nm(x))}: ${amt(x)}`}if(p.ml!=null||p.day){if(p.ml!=null){S.ml=p.ml;S.items.forEach(x=>x.ml=null)}if(p.day){S.day=p.day;S.items.forEach(x=>x.day=0)}return`Moved to ${p.day?'yesterday ':''}${ML[p.ml??S.ml??mlOf(nowMin())].toLowerCase()}`}return''}
- const done=[];const add=[];for(const y of p.items){const x=y.l&&!more&&findX(y);if(x&&y.q!=null&&(CHG.test(t)||x.l.id===y.l.id)){x.q=y.q;x.u=y.u;x.size=y.size;x.est=0;weigh(x);x.need=0;done.push(`${nm(x)}: ${amt(x)}`)}else if(x&&y.how.length){x.how.push(...y.how);done.push(nm(x))}else if(!x&&(more||y.l&&(S.phase!=='ask'||/\b(had|ate|with)\b/.test(t)))){const z=S.items[S.items.length-1];if(z){y.ml=y.ml??z.ml;y.day=y.day||z.day}add.push(y)}}
+ const done=[];const add=[];for(const y of p.items){const x=y.l&&!more&&findX(y);if(x&&y.q!=null&&(CHG.test(t)||x.l.id===y.l.id)){x.q=y.q;x.u=y.u;x.size=y.size;x.est=0;weigh(x);x.need=0;done.push(`${nm(x)}: ${amt(x)}`)}else if(x&&!more&&finer(x.l,y.l)){/* "they were egg whites" */if(y.q==null){y.q=x.q;y.u=x.u;y.size=x.size}y.ml=x.ml;y.day=x.day;y.how=[...new Set([...x.how,...y.how])];weigh(y);S.items.splice(S.items.indexOf(x),1,y);done.push(`${nm(y)}: ${amt(y)}`)}else if(x&&y.how.length){x.how.push(...y.how);done.push(nm(x))}else if(!x&&(more||y.l&&(S.phase!=='ask'||/\b(had|ate|with)\b/.test(t)))){const z=S.items[S.items.length-1];if(z){y.ml=y.ml??z.ml;y.day=y.day||z.day}add.push(y)}}
  if(add.length){const a=join({items:add,no:p.no});done.push('added '+andList(a.map(nm)))}return cap(done.join(', '))}
 /* everything they've said so far, with corrections worked in as they go */
 function take(t){const parts=(' '+t+' ').split(/\b(no wait|no sorry|oh wait|wait no|scratch that|scrap that|i mean|i meant|actually no|sorry no|actually make that|make that|sorry i mean|or actually)\b/i);
  for(let i=0;i<parts.length;i++){const s=parts[i].trim();if(i%2){const w=s.toLowerCase(),nx=(parts[i+1]||'').trim();if(/scratch|scrap/.test(w)&&!/^(the|that)\b/.test(nx)){const l=S.items.pop();if(!nx){i++;continue}}
    i++;if(!nx)continue;const ps=nx.split(/,|\band\b|\bthen\b|\bwith\b/),h=ps[0],p=parse(h),y=p.items[0],l=S.items[S.items.length-1];
-   if(y&&y.l&&l&&!/scratch|scrap/.test(w)){const x=findX(y);if(x&&y.q!=null){x.q=y.q;x.u=y.u;weigh(x);x.need=0}else if(!x){const k=S.items.pop();y.ml=y.ml??k.ml;y.day=k.day;if(y.q==null&&k.q!=null&&!y.q1){y.q=k.q;y.u=k.u;weigh(y)}S.items.push(y)}}
+   if(y&&y.l&&l&&!/scratch|scrap/.test(w)){const x=findX(y);if(x&&finer(x.l,y.l)){if(y.q==null){y.q=x.q;y.u=x.u;weigh(y)}y.ml=y.ml??x.ml;y.day=x.day;S.items.splice(S.items.indexOf(x),1,y)}else if(x&&y.q!=null){x.q=y.q;x.u=y.u;weigh(x);x.need=0}else if(!x){const k=S.items.pop();y.ml=y.ml??k.ml;y.day=k.day;if(y.q==null&&k.q!=null&&!y.q1){y.q=k.q;y.u=k.u;weigh(y)}S.items.push(y)}}
    else if(p.qty&&l)amtFrom(h,l);else if(y)join(p);
    const rest=nx.slice(h.length).replace(/^\s*(,|and|then|with)\s*/,'');if(rest)one(rest);continue}
   if(s)one(s)}}
@@ -617,26 +632,32 @@ function groups(){const G=new Map();for(const x of S.items){const i=toItem(x);if
 const nameOf=L=>{const n=L.map(([x])=>title(x)),u=[...new Set(n)],m=u.slice().sort((a,b)=>0);return u.length>3?`${u[0]}, ${u.slice(1,3).map(low).join(', ')} and more`:u.length===1?u[0]:u[0]+(u.length>2?', '+u.slice(1,-1).map(low).join(', '):'')+' and '+low(u[u.length-1])};
 function commit(){const R=[];let k=0;for(const G of groups()){const day=G.day?addDays(todayK(),G.day):viewK(),L=G.L;let r;
   for(const[x,i]of L){if(x.l&&!x.done)remember(i.fd,i.q,(i.fd.ms||[]).some(m=>m[0]===i.ul)?i.ul:'g')}
-  if(L.length===1){const[x,i]=L[0];r=addEntry({name:i.n,kcal:i.v.kcal,p:i.v.p,c:i.v.c,f:i.v.f,m:i.v.m,g:i.g,u:amtLabel(i.q,{l:i.ul,g:i.ul==='g'?1:i.g/i.q}),key:i.fd.key,src:'search',ml:G.ml,...(i.org?{org:1}:{})},day);k+=i.v.kcal}
-  else{const t=itemsTot(L.map(([x,i])=>({food:i.fd,g:i.g})));k+=t.kcal;r=addEntry({name:S.name||nameOf(L),kcal:t.kcal,p:t.p,c:t.c,f:t.f,m:t.m,src:'meal',ml:G.ml,items:L.map(([x,i])=>({key:i.fd.key,n:i.n,...(i.fd.b?{b:i.fd.b}:{}),g:i.g,q:i.q,ul:i.ul,kcal:i.v.kcal,p:i.v.p,c:i.v.c,f:i.v.f,...(i.org?{org:1}:{})})),...(L.every(([x,i])=>i.org)?{org:1}:{})},day)}
-  if(r)R.push(r)}
+  /* every food is its own line in the log, the same as adding them one by one, so each can be changed or taken off */
+  for(const[x,i]of L){r=addEntry({name:i.n,kcal:i.v.kcal,p:i.v.p,c:i.v.c,f:i.v.f,m:i.v.m,g:i.g,u:amtLabel(i.q,{l:i.ul,g:i.ul==='g'?1:i.g/i.q}),key:i.fd.key,src:'search',ml:G.ml,...(i.org?{org:1}:{})},day);k+=i.v.kcal;if(r)R.push(r)}}
  return{R,k}}
 function saveMeal(n){const L=S.items.map(toItem).filter(Boolean);if(!L.length)return;TS.recipes=[{id:Date.now().toString(36),n:n.slice(0,60),sv:1,items:L.map(i=>({food:snap(i.fd),g:i.g,q:(i.fd.ms||[]).some(m=>m[0]===i.ul)?i.q:i.g,ul:(i.fd.ms||[]).some(m=>m[0]===i.ul)?i.ul:'g'}))},...TS.recipes.filter(r=>r.n.toLowerCase()!==n.toLowerCase())];saveTS()}
 /* ================= speaking and hearing ================= */
-const SR=()=>window.SpeechRecognition||window.webkitSpeechRecognition,cut27=()=>/Version\/27\./.test(navigator.userAgent);
+const SR=()=>window.SpeechRecognition||window.webkitSpeechRecognition,cut27=()=>{/* opened from the Home Screen, an iPhone leaves its version out, so only a version known to be older is safe to cut */const u=navigator.userAgent,v=/Version\/(\d+)/.exec(u);return v?+v[1]>=27:/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)};
 /* inside the app the voice belongs to the hub's page, which the + menu's tap has already woken up */
 const SW=()=>{try{if(window.parent!==window&&window.parent.speechSynthesis)return window.parent}catch(e){}return window},SY=()=>SW().speechSynthesis;
 /* the best Australian voice on the phone */
 const voice=()=>{const V=SY().getVoices(),e=V.filter(v=>/^en/i.test(v.lang));return e.find(v=>/en.AU/i.test(v.lang)&&/premium|enhanced|natural|siri/i.test(v.name))||e.find(v=>/en.AU/i.test(v.lang))||e.find(v=>/en.GB/i.test(v.lang))||e[0]||null};
 let SAYN=0;const hushV=()=>{SAYN++;try{SY().cancel()}catch(e){}};
 function say(t){return new Promise(res=>{if(!VP.say||!(SY())||VL_T)return res();hushV();const me=++SAYN,u=new (SW().SpeechSynthesisUtterance)(t);u.lang='en-AU';u.rate=1.06;const v=voice();if(v)u.voice=v;const end=()=>{clearTimeout(tm);res()},tm=setTimeout(end,1500+t.length*95);u.onend=u.onerror=end;try{SY().speak(u)}catch(e){end()}})}
-/* One listen at a time and it's never cut off: stopping one early leaves the microphone deaf on iOS 27. An old one that's still open gets taken over */
-const M={r:null,h:null,cur:'',base:''};let VL_T=null;
-function listen(h){if(VL_T){VL_T(h);return}M.h=h;if(M.r){M.base=M.cur;return}const R=SR();if(!R){M.h=null;return h.end('','none')}
- let r;try{r=new R()}catch(e){M.h=null;return h.end('','none')}M.r=r;M.cur=M.base='';let err='',began=0;r.lang='en-AU';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
- const mine=()=>{const t=M.cur.trim();return M.base&&t.startsWith(M.base.trim())?t.slice(M.base.trim().length).trim():t};
- r.onstart=r.onaudiostart=()=>{began=1;M.h&&M.h.on&&M.h.on()};r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=(t&&!/\s$/.test(t)?' ':'')+e.results[i][0].transcript;M.cur=t;M.h&&M.h.text&&M.h.text(mine())};
- r.onerror=e=>{err=e.error||'error'};r.onend=()=>{if(M.r!==r)return;M.r=null;const h=M.h,t=mine();M.h=null;h&&h.end(t,err)};
+/* One listen at a time and it's never cut off: stopping one early leaves the microphone deaf on iOS 27. An old one that's still open and has heard
+   nothing gets taken over. One that has heard something is left to finish first, so old words never land in the next answer. One that hangs is let go */
+const M={r:null,h:null,cur:'',at:0,old:0,n:0};let VL_T=null;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&M.r)M.old=1});
+function listen(h){if(VL_T){VL_T(h);return}M.h=h;const n=++M.n,w=M.r;
+ if(w&&(M.old||(!M.cur&&Date.now()-M.at>30000)))M.r=null;
+ else if(w){const had=!!M.cur;setTimeout(()=>{if(M.r!==w||M.n!==n||M.h!==h)return;if(had){M.r=null;return listen(h)}if(!M.cur){M.r=null;M.h=null;h.end('','stuck')}},had?3000:12000);if(had)M.wait=1;return}
+ const R=SR();if(!R){M.h=null;return h.end('','none')}
+ let r;try{r=new R()}catch(e){M.h=null;return h.end('','none')}M.r=r;M.cur='';M.old=M.wait=0;M.at=Date.now();let err='',began=0,tm=0;r.lang='en-AU';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+ const fin=()=>{clearTimeout(tm);if(M.r!==r)return;M.r=null;const h=M.h,t=M.cur.trim(),w=M.wait;M.h=null;M.cur='';M.wait=0;if(h&&w)return void setTimeout(()=>{if(!M.r&&!M.h)listen(h)},150);h&&h.end(t,err)};
+ r.onstart=r.onaudiostart=()=>{began=1;M.r===r&&M.h&&M.h.on&&M.h.on()};r.onresult=e=>{if(M.r!==r)return;began=1;let t='';for(let i=0;i<e.results.length;i++)t+=(t&&!/\s$/.test(t)?' ':'')+e.results[i][0].transcript;const same=t===M.cur;M.cur=t;if(!M.wait&&M.h&&M.h.text)M.h.text(t.trim());
+  /* it ends itself a moment after the last words. If it never says so, carry on without it */
+  const L=e.results[e.results.length-1];if(L&&L.isFinal){clearTimeout(tm);tm=setTimeout(fin,1500)}else if(!same){clearTimeout(tm);tm=setTimeout(fin,8000)}};
+ r.onerror=e=>{err=e.error||'error'};r.onend=fin;
  try{r.start()}catch(e){M.r=null;M.h=null;return h.end('','start')}
  setTimeout(()=>{if(!began&&M.r===r){M.r=null;const h=M.h;M.h=null;h&&h.end('','stuck')}},5000)}
 const ignore=()=>{M.h=null;if(M.r&&!cut27())try{M.r.stop()}catch(e){}};
