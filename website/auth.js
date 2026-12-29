@@ -34,7 +34,8 @@
 #mcgate .msg{min-height:22px;margin-top:14px;font-size:14px;color:var(--brass)}
 #mcgate .msg.err{color:var(--risk,#e6a49c)}
 #mcacct{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
-#mcacct .small{display:block;margin-bottom:10px}`;
+#mcacct .small{display:block;margin-bottom:10px}
+#mcacct .pwf{margin-top:14px}#mcacct .pwf[hidden]{display:none}#mcacct .pwf input{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line,#272a2f);background:var(--s1,#0e0f11);color:inherit;padding:0 14px;font:inherit;font-size:16px;margin-bottom:10px}#mcacct .pwm{margin:10px 0 0;color:var(--brass,#d6b56d)}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   let mode = 'in';   // in | up | reset (the new password itself is chosen on reset.html): everyone lands on Sign in, with Create account one tap away
@@ -75,6 +76,7 @@
     if (/email not confirmed/i.test(m)) return 'Confirm your email first: check your inbox for the link.';
     if (/already registered|already been registered/i.test(m)) return 'That email already has an account. Sign in instead.';
     if (/password should be|at least/i.test(m)) return 'Use a password of at least 8 characters.';
+    if (/only request this after/i.test(m)) return 'An email went out moments ago. Check your inbox for the newest one, or wait a minute and try again.';
     if (/email rate limit/i.test(m)) return 'Too many reset emails have gone out. Try again in an hour.';
     if (/rate limit|too many/i.test(m)) return 'Too many tries. Wait a minute and try again.';
     if (/failed to fetch|network/i.test(m)) return "Can't reach the server. Check your connection.";
@@ -148,9 +150,24 @@
     const put = () => {
       if (!p.firstChild || $('mcacct')) return;
       const d = document.createElement('div'); d.id = 'mcacct';
-      d.innerHTML = '<span class="small muted"></span><button class="btn g s" type="button">Sign out</button>';
+      d.innerHTML = '<span class="small muted"></span><button class="btn g s" type="button" data-a="pw">Change password</button> <button class="btn g s" type="button" data-a="out">Sign out</button>'
+        + '<form class="pwf" novalidate hidden><label class="small" for="mcnew">New password (at least 8 characters)</label><input id="mcnew" type="text" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn s" type="submit">Save password</button><div class="small pwm" role="status"></div></form>';
       d.querySelector('span').textContent = 'Signed in as ' + (user.email || 'you');
-      d.querySelector('button').addEventListener('click', () => { if (confirm('Sign out on this device?')) signOut(); });
+      const pf = d.querySelector('.pwf'), pi = d.querySelector('#mcnew'), pm = d.querySelector('.pwm');
+      d.querySelector('[data-a=pw]').addEventListener('click', () => { pf.hidden = !pf.hidden; pm.textContent = ''; if (!pf.hidden) pi.focus(); });
+      // no email needed: you're already signed in here
+      pf.addEventListener('submit', async e => {
+        e.preventDefault(); const b = pf.querySelector('button'); if (b.disabled) return;
+        if (pi.value.length < 8) { pm.textContent = 'Use a password of at least 8 characters.'; return; }
+        b.disabled = true; pm.textContent = 'Saving…';
+        try {
+          const { error } = await sb.auth.updateUser({ password: pi.value });
+          if (error && error.code !== 'same_password') throw error;
+          pi.value = ''; pm.textContent = 'Password saved. Use it to sign in anywhere else.';
+        } catch (x) { pm.textContent = nice(x); }
+        b.disabled = false;
+      });
+      d.querySelector('[data-a=out]').addEventListener('click', () => { if (confirm('Sign out on this device?')) signOut(); });
       p.appendChild(d);
     };
     new MutationObserver(put).observe(p, { childList: true }); put();

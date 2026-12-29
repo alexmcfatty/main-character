@@ -54,7 +54,7 @@
     const em = $('em').value.trim();
     if (!/^\S+@\S+\.\S+$/.test(em)) throw { text: 'Enter your email.' };
     try { await api('POST', 'recover?redirect_to=' + encodeURIComponent(location.origin + location.pathname), { email: em }); }
-    catch (x) { if (x.status === 429) throw { text: 'Too many reset emails have gone out. Try again in an hour.' }; throw x; }
+    catch (x) { if (/only request this after/i.test(x.text)) throw { text: 'An email went out moments ago. Check your inbox for the newest one, or wait a minute and try again.' }; if (x.status === 429) throw { text: 'Too many reset emails have gone out. Try again in an hour.' }; throw x; }
     say('ask', 'If that email has an account, a new link is on its way. Check junk too.');
   });
   if (token) view('pick');
