@@ -772,6 +772,11 @@ footer{line-height:1.55}
 .tst{border-radius:12px;border-left-width:1px;border-color:var(--line2);box-shadow:var(--e2)}
 .prt{border-radius:var(--r2)}
 @media(max-width:380px){.cfoot{flex-wrap:wrap}.lbr button{padding:6px 10px}}
+/* ---- top: clear of the iPhone clock and battery. Sticky and a solid colour, so iOS 26 doesn't blur what's under the status bar ---- */
+:root{--sat:max(env(safe-area-inset-top,0px),var(--satf,0px))}
+.top{position:sticky;top:0;z-index:5;padding-top:var(--sat)}
+.dlg:not(#onb){padding-top:var(--sat)}
+@media(max-width:600px){:root:is([data-zone=hq],[data-zone=zones],[data-zone=wire],[data-zone=me]) .top{background:var(--bg)}#toast{top:calc(10px + var(--sat))}}
 /* ---- bottom bar: clear of the iPhone home indicator; slides away for sheets and the keyboard ---- */
 :root #tabs{padding-bottom:max(10px,calc(env(safe-area-inset-bottom,0px) + 8px));transition:margin-bottom .22s cubic-bezier(.2,.8,.2,1),opacity .18s}
 :root #tabs.away{margin-bottom:calc(-1 * var(--th,84px));opacity:0;pointer-events:none}
@@ -3252,7 +3257,14 @@ addEventListener('orientationchange',()=>{VVMAX=0;setTimeout(vpFix,350)});
 // iOS scrolls the whole page up to show a focused field (often one inside a zone's frame) and sometimes leaves it there once the keyboard closes:
 // the app sits ~100px up, the zone's top tabs slide under the status bar, the tab bar floats over an empty band, and taps on the fixed sheets
 // land ~100px off target (dead X buttons). The page itself never scrolls (each view scrolls inside), so whenever no keyboard is up, put it back.
-function vpFix(){if(focusedInput()&&vvKb())return;const se=document.scrollingElement||document.documentElement;
+// Opened from the Home Screen, iOS normally starts the app below the clock and battery, but now and then gives it the whole screen. The top
+// bar then needs the status bar's height added. CSS gets that from iOS (--sat); if iOS says 0 while the app covers the whole screen, fill it in.
+function topFix(){if(!IOSAPP||window.SDN)return;const r=document.documentElement,full=innerHeight>innerWidth&&innerHeight>=screen.height-1;r.style.setProperty('--satf',full?(screen.height>=800?'62px':'20px'):'0px')}
+topFix();addEventListener('resize',topFix);
+// A zone that was drawn while hidden had no width, and Safari can keep the heights it worked out then (cards stretched to half the screen).
+// Lay it out afresh the moment it's shown, keeping its scroll position.
+function relay(z){try{const d=FR[z].contentDocument,s=d.scrollingElement,y=s.scrollTop,b=d.body;b.style.display='none';void b.offsetHeight;b.style.display='';void b.offsetHeight;if(s.scrollTop!==y)s.scrollTop=y}catch(e){}}
+function vpFix(){topFix();if(focusedInput()&&vvKb())return;const se=document.scrollingElement||document.documentElement;
  if(scrollY||se.scrollTop||document.body.scrollTop){scrollTo(0,0);se.scrollTop=0;document.body.scrollTop=0}
  Object.keys(FR).forEach(z=>{const v=$('v-'+z);if(FR[z]&&v&&v.scrollTop)v.scrollTop=0});const t=$('tabs');if(t&&!focusedInput()&&!vvKb()&&TABH.has('kb'))tabsHide('kb',false)}
 var VPT=0;function vpSoon(ms){clearTimeout(VPT);VPT=setTimeout(vpFix,ms||120)}
@@ -3300,7 +3312,7 @@ function show(v,half){
  if(v==='forge'&&document.documentElement.dataset.zone!=='forge'&&FR.forge)try{FR.forge.contentWindow.forgeHome()}catch(e){}
  if(ZK.includes(v)&&G.lastZone!==v){G.lastZone=v;saveG()}
  document.documentElement.dataset.zone=v;if(SHEETZ!==v&&TABH.has('sheet')){SHEETZ='';tabsHide('sheet',false)}if(TABH.has('kb')&&!focusedInput())tabsHide('kb',false);
- $('hq').hidden=v!=='hq';$('v-wire').hidden=v!=='wire';$('v-me').hidden=v!=='me';$('v-zones').hidden=v!=='zones';const wasSiege=!$('v-siege').hidden;$('v-siege').hidden=v!=='siege';if(v==='siege')mountSiege();else if(wasSiege)uprightCheck(true);$('v-lang').hidden=v!=='lang';if(v==='lang')mountLang();ZK.forEach(z=>{const el=$('v-'+z);el.hidden=z!==v;if(z===v){el.classList.remove('pre');warmCheck(z)}if(z===v&&!FR[z]&&z!=='engine')mount(z,el)});if(v==='sanctum'&&FR.sanctum)try{FR.sanctum.contentWindow.setPage(DPG)}catch(e){}
+ $('hq').hidden=v!=='hq';$('v-wire').hidden=v!=='wire';$('v-me').hidden=v!=='me';$('v-zones').hidden=v!=='zones';const wasSiege=!$('v-siege').hidden;$('v-siege').hidden=v!=='siege';if(v==='siege')mountSiege();else if(wasSiege)uprightCheck(true);$('v-lang').hidden=v!=='lang';if(v==='lang')mountLang();ZK.forEach(z=>{const el=$('v-'+z),was=el.hidden;el.hidden=z!==v;if(z===v){el.classList.remove('pre');warmCheck(z);if(was&&FR[z])relay(z)}if(z===v&&!FR[z]&&z!=='engine')mount(z,el)});if(v==='sanctum'&&FR.sanctum)try{FR.sanctum.contentWindow.setPage(DPG)}catch(e){}
  nav();if(v==='hq'||v==='me'||v==='zones'||v==='engine')renderNext();if(v==='me')setTimeout(()=>{try{renderChar()}catch(e){}},30);if(v==='wire'){renderWire();renderNext()}
  if(!IOSAPP)try{history.replaceState(null,'','#'+here())}catch(x){} // iPhones drop camera permission when a Home Screen app's address changes
  vpSoon(30);tourMaybe(v)
