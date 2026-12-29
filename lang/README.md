@@ -57,8 +57,10 @@ Saved on the phone and synced as `lg.v1` (settings) and `lg.<code>` (progress).
 
 French only for now: it switches on for a language that has `packs/<code>-ear.json`. Write the script in `src/ear/<code>.txt` (format in `src/ear/FORMAT.md`), then run `python3 lang/tools/ear.py <code>`.
 
-- A line counts once it's said from memory, first go, on a later day. A place is passed by ear when every line counts and the conversation is held. The next visit on screen opens with a written recap, and only that ticks the place. Lines that slip go back into the next run.
-- A new place opens in the same run only when the current one is solid.
+- A place goes through five stages out loud, like the steps on screen: Listen, Phrases, Build, Recap, Talk (`EST`, `eStage`, `stageUp`). Finished stages are saved as `ST.a[place+'stg'+0-4]` and never undone. A step already done on screen counts.
+- Phrases and Build finish when every line has been taught and said right alone once, or had a good few goes (`got`). Recap is one go at each of up to 13, misses once more. Talk needs half of it alone the first time, and gets easier to pass on later goes, so nobody is stuck on one place.
+- Finishing Talk finishes the place everywhere (`earPass`). `ST.u[i].ve` is the day, and until `vk` is set the next lesson on screen opens with a checkup (`vPlace`, `OPEN.vrec`). A bad checkup never undoes the place; it comes back the next day (`vr`).
+- Lines from before come back as a memory check: up to six at the start, then one every few questions. They never hold a stage back.
 - A right answer moves on by itself. Anything else: what they have so far, or just the word that was off, or a second and third go with more help each time, then it builds the line with them a piece at a time (`turn_`, `walk_`). Never more than that on one line.
 - A bad accent isn't the same as not knowing (`look1`, `KIN`, `PAIR`, `TIPS`): sounds English speakers mix up cost a third of a real miss. They get told what it heard and how to make the sound, once per run, then it counts.
 - Every run keeps a log on the phone (`lg.runs`, last three, words only). "Go over your last session" shows the trouble lines and copies the lot (`earLog`, `runText`).
