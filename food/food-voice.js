@@ -65,7 +65,9 @@ rice|white rice|jasmine rice|basmati rice|basmati|steamed rice;a:12102003;cup190
 brown rice;a:12102007;cup168 bowl230 packet250 handful75;168;a
 fried rice;a:13510004;cup190 bowl300 plate350;300;a
 pasta|spaghetti|penne|fettuccine|linguine|macaroni|spirals;a:12401004;cup150 bowl260 plate300 handful60;220;a r=a:12401003
-spaghetti bolognese|spag bol|spaghetti bol|spag bog|bolognese|pasta bolognese|spaghetti and meatballs|pasta and mince;a:13508010;bowl400 plate450 cup250;400;a
+spaghetti bolognese|spag bol|spaghetti bol|spag bog|bolognese|pasta bolognese|pasta and mince;a:13508010;bowl400 plate450 cup250;400;a pm
+spaghetti and meatballs|spaghetti with meatballs|spaghetti meatballs|spag and meatballs|spaghetti meatball|meatballs and spaghetti|pasta and meatballs|pasta with meatballs|meatballs and pasta|meatball pasta|meatball spaghetti;a:13508010;bowl400 plate450 cup250;400;a dsh
+pasta sauce|napoli sauce|napoletana sauce|tomato pasta sauce|marinara sauce|sugo;a:23104003;cup275 tbsp22 serve125;110;a
 lasagne|lasagna;a:13508003;e300 piece300 slice300 serve300;300;a
 mac and cheese|macaroni and cheese;a:13508005;bowl350 cup240;300;a
 noodles|rice noodles|egg noodles;a:12403004;cup175 bowl250 packet200;200;a
@@ -546,6 +548,7 @@ const andList=a=>listAnd(a);
 function amtOpts(x){const l=x.l,u=l.u,o=[],add=(t,g,q,un)=>{if(!o.some(z=>Math.abs(z.g-g)<g*.08))o.push({l:t,g,q,u:un})},last=LASTQ({key:keyOf(x)});
  const seen=(LOG.days[todayK()]||{}).entries;if(last){const g=last.ul==='g'?last.q:(unitsOf(last.food).find(z=>z.l===last.ul)||{g:0}).g*last.q;if(g>0&&g<2000)o.push({l:`Same as last time, ${Math.round(g)} g`,g,q:g,u:'g',last:1})}
  if(u.e&&(u.e<100||l.f.has('sp')||u.slice===u.e)){for(const n of u.e<10?[5,10,20,30]:l.typ/u.e>4?[3,5,8,10]:[1,2,3,4])add(String(n),n*u.e,n,'')}
+ else if(l.f.has('dsh')||l.f.has('pm')){add('Small bowl, 300 g',300,300,'g');add('Normal bowl, 400 g',400,400,'g');add('Big bowl, 550 g',550,550,'g')}
  else if(u.schooner){add('Can or bottle',u.can||332,1,'can');add('Schooner',425,1,'schooner');add('Pint',570,1,'pint');if(u.can)add('Two',2*u.can,2,'can');add('Three',3*(u.can||332),3,'can')}
  else if(u.palm){add('Palm size, 120 g',120,1,'palm');if(u.e)add(`1 whole, ${u.e} g`,u.e,1,'');add('200 g',200,200,'g');add('300 g',300,300,'g')}
  else if(u.small&&u.large){add('Small',u.small,1,'');add('Medium',u.medium||u.regular||l.typ,1,'');add('Large',u.large,1,'')}
@@ -556,11 +559,17 @@ function amtOpts(x){const l=x.l,u=l.u,o=[],add=(t,g,q,un)=>{if(!o.some(z=>Math.a
  else for(const[k,n]of Object.entries(u).slice(0,3))add('A '+k,n,1,k);
  if(l.id==='avocado'){o.length=0;add('Quarter',40,.25,'');add('Half',80,.5,'');add('A whole one',159,1,'')}
  return o.slice(0,5)}
-const unitQ=x=>{const u=x.l.u,n=many(x);if(u.e&&(u.e<100||u.slice===u.e)&&x.l.id!=='avocado')return x.l.id==='bacon'?'How many rashers of bacon?':x.l.f.has('sp')||u.slice===u.e?`How many slices of ${nm(x)}?`:`How many ${/s$/.test(n)?n:plural(n)}?`;return/[^s]s$/.test(nm(x))||/chips|wedges|noodles/.test(nm(x))?`How big a serve of ${nm(x)}?`:`How much ${nm(x)}?`};
+const unitQ=x=>{const u=x.l.u,n=many(x);if(x.l.f.has('dsh')||x.l.f.has('pm'))return`How much ${nm(x)} all up?`;if(u.e&&(u.e<100||u.slice===u.e)&&x.l.id!=='avocado')return x.l.id==='bacon'?'How many rashers of bacon?':x.l.f.has('sp')||u.slice===u.e?`How many slices of ${nm(x)}?`:`How many ${/s$/.test(n)?n:plural(n)}?`;return/[^s]s$/.test(nm(x))||/chips|wedges|noodles/.test(nm(x))?`How big a serve of ${nm(x)}?`:`How much ${nm(x)}?`};
 function applyAmt(x,o){x.q=o.q;x.u=o.u;x.size=0;if(o.u==='g'){x.byg=o.last?0:1;x.g=o.q;x.est=0;if(o.last&&x.l.raw&&TS.rec.find(r=>r.food.key===x.l.raw))x.byg=0}else{weigh(x);x.g=o.g||x.g;x.est=0}x.need=0}
 /* understand an amount on its own: "two", "about 200 grams", "a cup and a half" */
 function amtFrom(t,x){const W=nums(t.replace(/\b(a|one) cup and a half\b/,'1.5 cups'));let q=null,u='',size=0;for(let i=0;i<W.length;i++){if(typeof W[i]==='number'&&q==null){q=W[i];u=unitOf(W[i+1])}else if(q==null&&unitOf(W[i])){q=1;u=unitOf(W[i])}else if(W[i]in SIZE&&!size)size=SIZE[W[i]]}
  if(q==null&&/\b(whole|one|a)\b/.test(W.join(' '))&&x.l.u.e&&!size)q=1;if(q==null&&/palm|hand/.test(t)){q=1;u='palm'}if(q==null&&!size)return false;x.q=q;x.u=u;x.size=size;x.need=0;x.est=0;x.q1=1;weigh(x);x.est=0;x.need=0;return x.g>0}
+/* "spaghetti and meatballs": one amount for the lot, then each part on its own line. Meatballs they counted stay counted */
+const DISH=[['spaghetti',.45],['pasta sauce',.27],['meatball',.28]];
+function split(x){const n=/^meatball/.test(x.said||'')&&x.q>0&&!x.u?x.q:0,i=S.items.indexOf(x),mb=n*25,tot=n?mb/.28:x.g,rest=n?Math.min(tot,550)-Math.min(mb,150):0,P=[];
+ for(const[nme,sh]of DISH){const y=blank();y.l=byName(nme);y.n=nme==='meatball'?'meatballs':nme;y.ml=x.ml;y.day=x.day;y.org=x.org;y.dish=1;if(n&&nme==='meatball'){y.q=n;weigh(y)}else{weigh(y);y.g=Math.round((n?rest*sh/.72:tot*sh)/5)*5;y.est=1}y.need=0;P.push(y)}
+ S.items.splice(i,1,...P)}
+const resize=(L,g)=>{const t=L.reduce((a,x)=>a+x.g,0);for(const x of L){x.g=Math.round(x.g*g/t/5)*5;x.q=null;x.u='';x.est=1;x.need=0}};
 const adds=(x,n,g)=>{const y=blank();y.l=byName(n);if(!y.l)return null;y.n=n;y.ml=x.ml;y.day=x.day;weigh(y);if(g)y.g=g;y.est=1;y.need=0;y.of=x.id;S.items.push(y);return y};
 const Yn=/^(no|nope|nah|none|nothing|neither|not really|plain|dry|without|no thanks|didnt|nothing else)\b/,Ys=/^(yes|yeah|yep|yup|correct|all|both|everything|all of (them|it))\b/;
 function nextQ(){const A=S.asked,Q=(id,o)=>A.has(id)?null:{id,...o};let q;
@@ -573,8 +582,17 @@ function nextQ(){const A=S.asked,Q=(id,o)=>A.has(id)?null:{id,...o};let q;
   const W=WHICH[k][1].filter(z=>!(z[1]==='soy milk'&&soyOff()));q=Q('w'+x.id+k,{x,t:WHICH[k][0],o:W.map(([l,n])=>({l,go(){pick(n);learn('w:'+k,n)}})),free(t){const lw=norm(t).split(/[^a-z]+/),op=W.find(z=>norm(z[0]).split(/[^a-z]+/).some(w=>w.length>2&&!/^(with|like|flat|dash|milk|cream|and)$/.test(w)&&lw.includes(w)&&!W.some(y=>y!==z&&norm(y[0]).split(/[^a-z]+/).includes(w))));if(op){pick(op[1]);learn('w:'+k,op[1]);const am=nums(t);if(x.need&&am.some(z=>typeof z==='number'))amtFrom(t,x);return true}
     const p=parse(t).items.find(y=>y.l&&y.l.id!==x.l.id&&(y.l.key[0]!=='?'||y.l.id==='flat white'));if(k==='coffeemilk'){const m=p&&MILKY.test(p.l.id)&&(COFM[p.l.id]||'a:11202001')||(/\b(soy|macadamia|coconut)\b/.test(t)?'a:11202009':/\b(full|normal|regular|whole)\b/.test(t)?'a:11202001':/\b(light|lite|low)\b/.test(t)?'a:11202002':'');if(!m)return false;pick(m);learn('w:'+k,m);return true}
     if(!p){const f=parse(t+' '+k).items.find(y=>y.l&&y.l.key[0]!=='?');if(!f||f.l.id==='bread')return false;pick(f.l.id==='chicken'?'':f.l.as);return true}pick(p.l.as);if(p.q!=null&&x.q==null){x.q=p.q;x.u=p.u;x.need=0;weigh(x)}return true},skip(){pick(WHICH[k][1][0][1]);x.est=1}});if(q)return q}
+ for(const x of S.items)if(x.l&&x.l.id==='pasta'&&!x.done&&!x.dish&&!x.saucd){const M=mates(x);if(M.some(y=>isId(y,/^meatball$/))){x.saucd=1;if(!S.no.has('*')&&!S.no.has('pasta sauce')&&!M.some(y=>isId(y,/sauce|pesto|^gravy$/)))adds(x,'pasta sauce',110)}}
+ for(const x of S.items.slice())if(x.l&&x.l.f.has('dsh')&&!x.done&&/^meatball/.test(x.said||'')&&x.q>0&&!x.u)split(x);
  const need=S.items.filter(x=>x.need&&!x.done&&known(x));
  for(const x of need){q=Q('a'+x.id,{x,t:unitQ(x),o:[...amtOpts(x).map(o=>({l:o.l,go(){applyAmt(x,o)}})),{l:'Not sure',go(){x.need=0;x.est=1}}],amt:1,free:t=>amtFrom(t,x),skip(){x.need=0;x.est=1}});if(q)return q}
+ for(const x of S.items.slice())if(x.l&&x.l.f.has('dsh')&&!x.done)split(x);
+ if(!(avOn()&&av().g.includes('dairy'))&&!S.no.has('*')&&!S.no.has('parmesan')&&!S.no.has('cheese'))for(const x of S.items)if(!x.done&&x.l&&(x.l.f.has('pm')||(x.l.id==='pasta'&&(x.dish||x.saucd)))&&!mates(x).some(y=>isId(y,/parmesan|cheese|mozzarella|cheddar|pecorino/))){
+  const put=g=>{if(+g)adds(x,'parmesan',+g)},us=usualOf('parm');if(us!=null&&!A.has('p'+x.id)){A.add('p'+x.id);put(us);if(+us)S.items[S.items.length-1].usual=1;continue}
+  q=Q('p'+x.id,{x,t:'Any parmesan on top?',o:[['A sprinkle, 5 g',5],['A tablespoon, 10 g',10],['A handful, 20 g',20],['None',0]].map(([l,g])=>({l,go(){put(g);learn('parm',g)}})),
+   free(t){const n=norm(t),p=parse(t).items.find(y=>y.l&&/cheese|parmesan|mozzarella|cheddar/.test(y.l.id));if(p&&p.l.id!=='parmesan'&&p.l.key[0]!=='?'&&p.l.id!=='cheese'){adds(x,p.l.as,p.est?0:p.g);return true}
+    const g=/\b(sprinkle|little|bit|pinch|dash)\b/.test(n)?5:/\b(handful|heaps|lots|lot|loads|heap)\b/.test(n)?20:0;if(g){put(g);learn('parm',g);return true}
+    const y=blank();y.l=byName('parmesan');if(/\d|spoon|gram|\b(one|two|three|four|five|ten|twenty|thirty|cup)\b/.test(n)&&amtFrom(t,y)){put(y.g);return true}if(p||Ys.test(n)){put(10);learn('parm',10);return true}return false},none(){learn('parm',0)},skip(){}});if(q)return q}
  const bg=S.items.filter(x=>x.byg&&x.l&&x.l.raw&&x.raw==null&&!x.done&&x.g>=60);for(const x of bg){if(RAWW(x))x.raw=1;else if(x.how.some(h=>/cook|grill|roast|bak|fried|boil|steam|bbq/.test(h)))x.raw=0}
  const rw=bg.filter(x=>x.raw==null);if(rw.length){const us=usualOf('raw');if(us!=null)rw.forEach(x=>{x.raw=us;x.usual=1});else{const set=v=>{rw.forEach(x=>x.raw=v);learn('raw',v)};q=Q('raw'+rw.map(x=>x.id),{t:`Did you weigh the ${andList(rw.map(nm))} raw or cooked?`,h:'It changes the numbers a fair bit.',o:[{l:'Raw',go(){set(1)}},{l:'Cooked',go(){set(0)}}],free(t){if(/\b(raw|uncooked|before|dry)\b/.test(t))set(1);else if(/\b(cooked|after)\b/.test(t))set(0);else return false;return true},skip(){rw.forEach(x=>x.raw=0)}});if(q)return q}}
  for(const x of S.items)if(x.sand&&!x.done){const inn=mates(x).filter(y=>y.inb||SPREADY.test(y.l&&y.l.id||''));if(!inn.some(y=>y.inb)){q=Q('s'+x.id,{x,multi:1,t:'What was in the sandwich?',o:[['Ham','ham'],['Cheese','cheese'],['Chicken','chicken breast'],['Tuna','tuna'],['Egg','egg'],['Salad','salad'],['Butter','butter'],['Mayo','mayo']].map(([l,n])=>({l,go(){const y=adds(x,n,{'chicken breast':80,tuna:80,egg:51,salad:50,cheese:20}[n]);if(y)y.inb=1}})),free(t){const p=parse(t).items.filter(y=>y.l);if(!p.length)return false;p.forEach(y=>{y.inb=1;y.ml=x.ml;y.day=x.day;weigh(y);y.need=0});join({items:p,no:new Set()});return true},none(){}});if(q)return q}
@@ -606,6 +624,7 @@ function fix(t){t=eggs(t).trim();if(!t)return'';const more=/\b(another|also|add|
  if(EDIT.test(t)){const p=parse(t.replace(EDIT,' ')).items.filter(y=>y.l),h=p.map(findX).filter(Boolean);if(h.length){h.forEach(drop);return`Took off ${andList(h.map(nm))}`}const l=S.items[S.items.length-1];if(l&&/\b(that|last|it)\b/.test(t)){drop(l);return`Took off ${nm(l)}`}return''}
  const p=parse(t);if(/\borganic\b|\bregular\b/.test(t)&&!more){const v=/\b(not|non|regular)\b/.test(t)?0:1,h=p.items.filter(y=>y.l&&y.q==null).map(findX).filter(Boolean),all=/\b(all|everything|both)\b/.test(t)?S.items:h;if(all.length){all.forEach(x=>{if(x.l&&x.l.f.has('o')){x.org=v;const f=fdOf(x);if(f&&orgKey(f.key))TS.org[f.key]=!!v}});saveTS();return v?'Marked organic':'Marked regular'}}
  if(!p.items.length){if(p.same||p.usual)return'';if(p.qty&&p.qty.q!=null&&S.items.length){const x=S.items[S.items.length-1];if(amtFrom(t,x))return`${cap(nm(x))}: ${amt(x)}`}if(p.ml!=null||p.day){if(p.ml!=null){S.ml=p.ml;S.items.forEach(x=>x.ml=null)}if(p.day){S.day=p.day;S.items.forEach(x=>x.day=0)}return`Moved to ${p.day?'yesterday ':''}${ML[p.ml??S.ml??mlOf(nowMin())].toLowerCase()}`}return''}
+ {/* "make the spaghetti and meatballs 300 grams" after it's been split up */const y=p.items.find(y=>y.l&&y.l.f.has('dsh')),L=S.items.filter(x=>x.dish);if(y&&L.length&&!more){if(y.need||!(y.g>0))return'';resize(L,y.g);return`Spaghetti and meatballs: about ${Math.round(y.g)} g`}}
  const done=[];const add=[];for(const y of p.items){const x=y.l&&!more&&findX(y);if(x&&y.q!=null&&(CHG.test(t)||x.l.id===y.l.id)){x.q=y.q;x.u=y.u;x.size=y.size;x.est=0;weigh(x);x.need=0;done.push(`${nm(x)}: ${amt(x)}`)}else if(x&&!more&&finer(x.l,y.l)){/* "they were egg whites" */if(y.q==null){y.q=x.q;y.u=x.u;y.size=x.size}y.ml=x.ml;y.day=x.day;y.how=[...new Set([...x.how,...y.how])];weigh(y);S.items.splice(S.items.indexOf(x),1,y);done.push(`${nm(y)}: ${amt(y)}`)}else if(x&&y.how.length){x.how.push(...y.how);done.push(nm(x))}else if(!x&&(more||y.l&&(S.phase!=='ask'||/\b(had|ate|with)\b/.test(t)))){const z=S.items[S.items.length-1];if(z){y.ml=y.ml??z.ml;y.day=y.day||z.day}add.push(y)}}
  if(add.length){const a=join({items:add,no:p.no});done.push('added '+andList(a.map(nm)))}return cap(done.join(', '))}
 /* everything they've said so far, with corrections worked in as they go */
