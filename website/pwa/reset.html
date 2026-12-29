@@ -14,12 +14,10 @@
 <script>
 // Opened from the "Reset your password" email. It's separate from the app on purpose: the app rewrites its own address as it
 // opens, which used to throw away the code in the link. Phones that still hold an older copy of the app also load this page fresh.
-// The code is only used when Save is tapped, so an email app previewing the link can't use it up.
 (function () {
   const C = window.MC_CONFIG, $ = id => document.getElementById(id);
   const h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
-  const code = q.get('token_hash');
-  let token = h.get('type') === 'recovery' ? h.get('access_token') : null;   // links made before the email pointed here
+  const token = h.get('type') === 'recovery' ? h.get('access_token') : null;
   const view = id => ['pick', 'ask', 'done'].forEach(x => { $(x).hidden = x !== id; });
   const say = (f, t, err) => { const m = $(f).querySelector('.msg'); m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); };
   const again = why => { $('why').textContent = why; view('ask'); };
@@ -43,10 +41,6 @@
   form('pick', async () => {
     const pw = $('pw').value;
     if (pw.length < 8) throw { text: 'Use a password of at least 8 characters.' };
-    if (!token) {
-      try { token = (await api('POST', 'verify', { type: 'recovery', token_hash: code })).access_token; }
-      catch (x) { if (x.status === 403 || x.code === 'otp_expired') return again(DEAD); throw x; }
-    }
     try { await api('PUT', 'user', { password: pw }, token); }
     catch (x) {
       if (x.status === 401 || x.status === 403) return again(DEAD);
@@ -62,7 +56,7 @@
     catch (x) { if (x.status === 429) throw { text: 'Too many reset emails have gone out. Try again in an hour.' }; throw x; }
     say('ask', 'If that email has an account, a new link is on its way. Check junk too.');
   });
-  if (code || token) view('pick');
+  if (token) view('pick');
   else again(h.get('error') || q.get('error') ? DEAD : "Enter your email and we'll send you a link to choose a new password.");
 })();
 </script></body></html>
