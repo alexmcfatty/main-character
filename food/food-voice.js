@@ -607,7 +607,7 @@ function nextQ(){const A=S.asked,Q=(id,o)=>A.has(id)?null:{id,...o};let q;
  /* organic: once per food. After that it remembers, and the leaf on the row changes it */
  const O=S.items.filter(x=>x.l&&x.l.f.has('o')&&!x.done&&x.org==null&&fdOf(x)&&!(x.l.f.has('s')||x.g<50));for(const x of O){const v=TS.org[fdOf(x).key];if(v!=null){x.org=v?1:0;x.orgk=1}}
  const oq=O.filter(x=>x.org==null);if(oq.length){const one=oq.length===1,set=(f)=>{for(const x of oq){x.org=f(x)?1:0;const k=fdOf(x).key;if(orgKey(k))TS.org[k]=!!x.org}saveTS()};
-  q=Q('o'+oq.map(x=>x.id),one?{org:1,t:`${/[^s]s$/.test(title(oq[0]))?'Were':'Was'} the ${low(title(oq[0]))} organic?`,o:[{l:'Organic',go(){set(()=>1)}},{l:'Regular',go(){set(()=>0)}}],free(t){if(/\b(not|non|regular|normal|no|nope|nah)\b/.test(t))set(()=>0);else if(/\b(yes|yeah|yep|yup|organic|they were|it was|the)\b/.test(t))set(()=>1);else return false;return true},skip(){set(()=>0)}}
+  q=Q('o'+oq.map(x=>x.id),one?{org:1,t:`${/[^s]s$/.test(title(oq[0]))?'Were':'Was'} the ${low(title(oq[0]))} organic?`,o:[{l:'Organic',go(){set(()=>1)}},{l:'Regular',go(){set(()=>0)}}],free(t){if(/\b(not|non|regular|normal|no|nope|nah|none)\b/.test(t))set(()=>0);else if(/\b(yes|yeah|yep|yup|organic|they were|it was|the)\b/.test(t))set(()=>1);else return false;return true},skip(){set(()=>0)}}
    :{org:1,multi:1,all:1,t:'Which of these were organic?',s:`Were any of these organic? ${andList(oq.map(many))}.`,pre:A_org(),o:oq.map(x=>({l:cap(many(x)),x})),done(sel){set(x=>sel.some(o=>o.x===x))},nl:'None of them',free(t){t=norm(t);if(Yn.test(t)||/\bnone\b|^(not|non) organic|^regular|^normal/.test(t)){set(()=>0);return true}const but=/\b(except|but not|apart from|not the)\b/.test(t),ids=parse(t.replace(/\b(except|but not|apart from|not the|all|just|only|the|were|was|organic)\b/g,' ')).items.filter(y=>y.l).map(y=>y.l.id),hit=x=>ids.some(i=>i===x.l.id||x.l.id.includes(i)||(i==='bread'&&x.l.f.has('sp'))||(i==='milk'&&MILKY.test(x.l.id)));
      if(but){set(x=>!hit(x));return true}if(ids.length&&oq.some(hit)){set(hit);return true}if(Ys.test(t)||/\b(all|everything|both)\b/.test(t)){set(()=>1);return true}return false},none(){set(()=>0)},skip(){set(()=>0)}});if(q)return q}
  return null}
@@ -661,24 +661,31 @@ const SR=()=>window.SpeechRecognition||window.webkitSpeechRecognition,cut27=()=>
 const SW=()=>{try{if(window.parent!==window&&window.parent.speechSynthesis)return window.parent}catch(e){}return window},SY=()=>SW().speechSynthesis;
 /* the best Australian voice on the phone */
 const voice=()=>{const V=SY().getVoices(),e=V.filter(v=>/^en/i.test(v.lang));return e.find(v=>/en.AU/i.test(v.lang)&&/premium|enhanced|natural|siri/i.test(v.name))||e.find(v=>/en.AU/i.test(v.lang))||e.find(v=>/en.GB/i.test(v.lang))||e[0]||null};
-let SAYN=0;const hushV=()=>{SAYN++;try{SY().cancel()}catch(e){}};
-function say(t){return new Promise(res=>{if(!VP.say||!(SY())||VL_T)return res();hushV();const me=++SAYN,u=new (SW().SpeechSynthesisUtterance)(t);u.lang='en-AU';u.rate=1.06;const v=voice();if(v)u.voice=v;const end=()=>{clearTimeout(tm);res()},tm=setTimeout(end,1500+t.length*95);u.onend=u.onerror=end;try{SY().speak(u)}catch(e){end()}})}
-/* One listen at a time and it's never cut off: stopping one early leaves the microphone deaf on iOS 27. An old one that's still open and has heard
+let SAYN=0,SPOKE=0;const hushV=()=>{SAYN++;try{SY().cancel()}catch(e){}};
+/* An iPhone on iOS 27 goes deaf if anything is said while the microphone is open, so it waits for the microphone to close first.
+   wake: said just to get the microphone working, so it runs silently when the voice is switched off. skip: not worth waiting for */
+async function say(t,o={}){if(VL_T||!SY()||!(VP.say||(o.wake&&cut27())))return;hushV();const me=SAYN;
+ if(cut27()&&M.open){if(o.skip)return;for(let i=0;i<80&&M.open;i++){await new Promise(r=>setTimeout(r,150));if(me!==SAYN)return}M.open=null}
+ return new Promise(res=>{const u=new (SW().SpeechSynthesisUtterance)(t);u.lang='en-AU';u.rate=1.06;if(!VP.say)u.volume=0;const v=voice();if(v)u.voice=v;const end=()=>{clearTimeout(tm);if(me===SAYN)SPOKE=Date.now();res()},tm=setTimeout(end,cut27()?4000+t.length*130:1500+t.length*95);u.onend=u.onerror=end;try{SY().speak(u)}catch(e){end()}})}
+/* One listen at a time and it's never cut off: stopping one early leaves the microphone deaf on iOS 27. So does starting a second one without the phone
+   saying something out loud just before it (webkit.org/b/321436), so every listen there comes straight after a question or a short cue. An old one that's still open and has heard
    nothing gets taken over. One that has heard something is left to finish first, so old words never land in the next answer. One that hangs is let go */
-const M={r:null,h:null,cur:'',at:0,old:0,n:0};let VL_T=null;
+const M={r:null,open:null,h:null,cur:'',at:0,old:0,n:0};let VL_T=null;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&M.r)M.old=1});
 function listen(h){if(VL_T){VL_T(h);return}M.h=h;const n=++M.n,w=M.r;
- if(w&&(M.old||(!M.cur&&Date.now()-M.at>30000)))M.r=null;
+ if(w&&(M.old||(!M.cur&&Date.now()-M.at>30000)))M.r=M.open=null;
  else if(w){const had=!!M.cur;setTimeout(()=>{if(M.r!==w||M.n!==n||M.h!==h)return;if(had){M.r=null;return listen(h)}if(!M.cur){M.r=null;M.h=null;h.end('','stuck')}},had?3000:12000);if(had)M.wait=1;return}
  const R=SR();if(!R){M.h=null;return h.end('','none')}
- let r;try{r=new R()}catch(e){M.h=null;return h.end('','none')}M.r=r;M.cur='';M.old=M.wait=0;M.at=Date.now();let err='',began=0,tm=0;r.lang='en-AU';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+ if(cut27()&&Date.now()-SPOKE>3000){const e=$v('#vxS');if(e&&h.was==null){h.was=e.textContent;e.textContent='One moment'}return void say(h.cue||'Go on.',{wake:1}).then(()=>{if(M.n===n&&M.h===h){SPOKE=Date.now();listen(h)}})}
+ SPOKE=0;
+ let r;try{r=new R()}catch(e){M.h=null;return h.end('','none')}M.r=M.open=r;M.cur='';M.old=M.wait=0;M.at=Date.now();let err='',began=0,tm=0;r.lang='en-AU';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
  const fin=()=>{clearTimeout(tm);if(M.r!==r)return;M.r=null;const h=M.h,t=M.cur.trim(),w=M.wait;M.h=null;M.cur='';M.wait=0;if(h&&w)return void setTimeout(()=>{if(!M.r&&!M.h)listen(h)},150);h&&h.end(t,err)};
- r.onstart=r.onaudiostart=()=>{began=1;M.r===r&&M.h&&M.h.on&&M.h.on()};r.onresult=e=>{if(M.r!==r)return;began=1;let t='';for(let i=0;i<e.results.length;i++)t+=(t&&!/\s$/.test(t)?' ':'')+e.results[i][0].transcript;const same=t===M.cur;M.cur=t;if(!M.wait&&M.h&&M.h.text)M.h.text(t.trim());
+ r.onstart=r.onaudiostart=()=>{began=1;const e=$v('#vxS');if(M.r===r&&M.h&&M.h.was!=null&&e){e.textContent=M.h.was;M.h.was=null}};r.onresult=e=>{if(M.r!==r)return;began=1;let t='';for(let i=0;i<e.results.length;i++)t+=(t&&!/\s$/.test(t)?' ':'')+e.results[i][0].transcript;const same=t===M.cur;M.cur=t;if(!M.wait&&M.h&&M.h.text)M.h.text(t.trim());
   /* it ends itself a moment after the last words. If it never says so, carry on without it */
   const L=e.results[e.results.length-1];if(L&&L.isFinal){clearTimeout(tm);tm=setTimeout(fin,1500)}else if(!same){clearTimeout(tm);tm=setTimeout(fin,8000)}};
- r.onerror=e=>{err=e.error||'error'};r.onend=fin;
- try{r.start()}catch(e){M.r=null;M.h=null;return h.end('','start')}
- setTimeout(()=>{if(!began&&M.r===r){M.r=null;const h=M.h;M.h=null;h&&h.end('','stuck')}},5000)}
+ r.onerror=e=>{err=e.error||'error'};r.onend=()=>{if(M.open===r)M.open=null;fin()};
+ try{r.start()}catch(e){M.r=M.open=null;M.h=null;return h.end('','start')}
+ setTimeout(()=>{if(!began&&M.r===r){M.r=M.open=null;const h=M.h;M.h=null;h&&h.end('','stuck')}},5000)}
 const ignore=()=>{M.h=null;if(M.r&&!cut27())try{M.r.stop()}catch(e){}};
 /* ================= the screen ================= */
 const MICI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>',SPK=on=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>${on?'<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
@@ -717,21 +724,22 @@ const micBtn=(on,s)=>`<button type="button" class="vxm${s?' s':''}${on?' on':''}
 function micUI(on,msg){LIVE=on;const b=EL&&$v('.vxm');if(b){b.classList.toggle('on',!!on);b.setAttribute('aria-label',on?'Listening':'Tap to talk')}const s=EL&&$v('#vxS');if(s)s.textContent=msg||(on?'Listening':'Tap to talk')}
 const micOff=()=>{ignore();clearTimeout(QT_);micUI(0)};
 /* ---- 1. they talk. It stays quiet until they're finished */
-let HEARD='',PART='',QT_=0,QUIET=0;const ENDW=/[\s,.]*\b(and )?(that'?s (it|all|everything|about it|the lot)|that is (it|all|everything)|i'?m done|all done|i'?m finished|done|finished|end of list)( for (now|today|breakfast|lunch|dinner))?[\s.!]*$/i;
+let HEARD='',PART='',QT_=0,QUIET=0;const ENDW=/[\s,.]*(?<!\bwell )\b(and )?(that'?s (it|all|everything|about it|the lot)|that is (it|all|everything)|i'?m done|all done|i'?m finished|done|finished|end of list)( for (now|today|breakfast|lunch|dinner))?[\s.!]*$/i;
+const NOPE=/^(no|nope|nah|nothing|no thanks|no thank you|nothing else|no more)[\s.!]*$/i;
 const sayIt=()=>(HEARD+' '+PART).trim();
 function drawTalk(){const t=sayIt();if(!$v('#vxX')){const more=S.items.length;frame(`<h2 id="vxH">${more?'What else?':'What did you eat?'}</h2><div id="vxX"></div>`,`${micBtn(LIVE)}<button type="button" class="btn" data-v="done" hidden>Done</button><div class="vxr"><button type="button" class="lnk" data-v="type">Type it instead</button></div>`,S.day?'Yesterday':'')}
- const X=$v('#vxX');$v('[data-v=done]').hidden=!t;$v('[data-v=type]').hidden=!!t;$v('#vxH').hidden=!!t;
- if(!t){X.innerHTML=`<p class="sub">Say it all in one go, like you'd tell a mate. I'll ask about anything you missed.</p><ul class="vxeg"><li>“Four eggs on two slices of sourdough with butter, and a flat white.”</li><li>“For lunch, 200 grams of chicken with rice. Then a protein shake.”</li><li>“Same as yesterday.”</li></ul><p class="sub" style="margin-top:22px;font-size:13.5px">Your phone turns your voice into words. The app keeps the food, never the sound.</p>`;return}
+ const X=$v('#vxX');$v('[data-v=done]').hidden=!t;$v('#vxH').hidden=!!t;
+ if(!t){X.innerHTML=`<p class="sub">Take your time and pause when you like. When you tap Done or say “that's it”, I'll ask about anything you missed.</p><ul class="vxeg"><li>“Four eggs on two slices of sourdough with butter, and a flat white.”</li><li>“For lunch, 200 grams of chicken with rice. Then a protein shake.”</li><li>“Same as yesterday.”</li></ul><p class="sub" style="margin-top:22px;font-size:13.5px">Your phone turns your voice into words. The app keeps the food, never the sound.</p>`;return}
  let f='';try{const keep=S,k=fresh();S=k;take(t.replace(ENDW,''));f=S.items.map(x=>`<span class="${x.l?'':'q'}">${esc(x.l?`${title(x)}${x.q!=null&&!x.done&&known(x)||x.u?' · '+amt(x):x.q!=null?' · '+qtyS(x.q):''}`:x.name+'?')}</span>`).join('');S=keep}catch(e){}
  X.innerHTML=`<p class="vxt">${esc(cap(t))}</p><div class="vxf">${f}</div>`;const b=$v('.vxb');b.scrollTop=b.scrollHeight}
-function talk(){S.phase='listen';HEARD='';PART='';QUIET=0;LIVE=0;EL.innerHTML='';drawTalk();goTalk()}
-function goTalk(){if(S.phase!=='listen'||EL.hidden)return;micUI(1);const me=S;let last=Date.now();
- const quiet=()=>{clearTimeout(QT_);QT_=setTimeout(()=>{if(S===me&&S.phase==='listen'&&sayIt())doneTalk()},9000)};
- listen({text(t){if(S!==me||S.phase!=='listen')return;PART=t;last=Date.now();QUIET=0;drawTalk();if(ENDW.test(t)){clearTimeout(QT_);QT_=setTimeout(()=>{if(S===me&&S.phase==='listen'&&ENDW.test(sayIt()))doneTalk()},900)}else quiet()},
-  end(t,err){if(S!==me||S.phase!=='listen')return;PART='';if(t){HEARD=(HEARD+' , '+t).replace(/^ , /,'').trim();drawTalk()}if(ENDW.test(HEARD))return doneTalk();
+function talk(k=''){S.phase='listen';HEARD=k;PART='';QUIET=0;LIVE=0;EL.innerHTML='';drawTalk();goTalk()}
+/* a pause is never the end. It keeps listening, then waits with the microphone off, until they tap Done or say so */
+function goTalk(){if(S.phase!=='listen'||EL.hidden)return;clearTimeout(QT_);micUI(1);const me=S,more=()=>!!(HEARD||S.items.length);
+ listen({cue:!more()?QUIET?'I\'m listening.':'What did you eat?':QUIET?'Say that\'s it when you\'re done.':'What else?',text(t){if(S!==me||S.phase!=='listen')return;PART=t;QUIET=0;drawTalk();clearTimeout(QT_);if(ENDW.test(t))QT_=setTimeout(()=>{if(S===me&&S.phase==='listen'&&ENDW.test(sayIt()))doneTalk()},900)},
+  end(t,err){if(S!==me||S.phase!=='listen')return;PART='';if(t&&more()&&NOPE.test(t.trim()))return doneTalk();if(t){HEARD=(HEARD+' , '+t).replace(/^ , /,'').trim();drawTalk()}if(ENDW.test(HEARD))return doneTalk();
    if(/not-allowed|service|none/.test(err||''))return type(err==='none'?'This browser can\'t listen, so type it or use the microphone on your keyboard.':'The microphone is blocked. Allow it in your phone\'s settings, or type it here.');
    if(err==='stuck')return micUI(0,'The microphone didn\'t open. Tap to try again');
-   if(!t&&HEARD&&Date.now()-last>5000)return doneTalk();if(!t&&++QUIET>=(HEARD?2:3)){if(HEARD)return doneTalk();return micUI(0,'I didn\'t hear anything. Tap to talk')}setTimeout(goTalk,VL_T?0:150)}})}
+   if(!t&&++QUIET>=2)return micUI(0,HEARD?'Tap to add more, or tap Done':'I didn\'t hear anything. Tap to talk, or type it');setTimeout(goTalk,VL_T?0:150)}})}
 function doneTalk(){clearTimeout(QT_);const t=sayIt().replace(ENDW,'').trim();ignore();S.phase='ask';HEARD=PART='';LIVE=0;if(t){S.heard.push(t);const more=S.items.length;if(!(more&&(NOTE=fix(t))))take(t)}if(!S.items.length&&!S.pick){const m=S.msg||'I didn\'t catch any food there.';S.msg='';S.phase='listen';EL.innerHTML='';drawTalk();micUI(0,m+' Tap to try again');say(m);return}next()}
 /* typing works everywhere, and so does the keyboard's own microphone */
 function type(msg){clearTimeout(QT_);S.phase='type';ignore();LIVE=0;const t=sayIt();frame(`<h2>What did you eat?</h2>${msg?`<p class="sub">${esc(msg)}</p>`:''}<textarea id="vxT" aria-label="What you ate" placeholder="4 eggs, 2 slices of sourdough with butter, flat white">${esc(t)}</textarea>`,`<button type="button" class="btn" data-v="tdone"${t?'':' disabled'}>Done</button>${SR()&&!msg?'<div class="vxr"><button type="button" class="lnk" data-v="talk">Say it instead</button></div>':''}`);$v('#vxT').focus()}
@@ -774,12 +782,12 @@ function fixR(t){const n=norm(t).replace(/['’.,!?]/g,'').trim(),sv=/\bsave (?:
  if(/^(ok |okay |yes |yeah |yep |perfect |great |good )*(log (it|that|this|them)?|save it|yes|yeah|yep|yup|looks good|thats right|all good|correct|perfect|done|good|send it|thats it|lock it in)( please| thanks)?$/.test(n))return logIt();
  if(/^(cancel|close|never mind|forget it|stop)$/.test(n))return close();const c=S.items.length,r=fix(t);if(r){NOTE=r;const q=nextQ();if(q){ASKN=0;return next()}drawR();const T=sums();return say(`${r}. ${Math.round(T.k)} calories. Log it?`).then(()=>S&&S.phase==='review'&&!S.tap&&hearR())}
  micUI(0,'I didn\'t get that. Tap to try again');say('Sorry, I didn\'t get that. Try, add a banana, or, make it three eggs.').then(()=>S&&S.phase==='review'&&!S.tap&&!S.miss&&(S.miss=1,hearR()))}
-function logIt(){if(S.phase==='done')return;S.phase='done';micOff();hushV();const{R,k}=commit();const p=sums().p;close(1);refreshPlanCards();if(R.length)toast(`Logged ${fmt(k)} kcal, ${Math.round(p)} g protein`,()=>R.forEach(r=>removeEntry(r.day,r.t)));say('Logged.')}
+function logIt(){if(S.phase==='done')return;S.phase='done';micOff();hushV();const{R,k}=commit();const p=sums().p;close(1);refreshPlanCards();if(R.length)toast(`Logged ${fmt(k)} kcal, ${Math.round(p)} g protein`,()=>R.forEach(r=>removeEntry(r.day,r.t)));say('Logged.',{skip:1})}
 /* ---- taps. Once they start tapping it stops talking over them */
 function tap(e){const t=e.target.closest('button');if(!t||!S)return;const d=t.dataset,v=d.v;const quiet=()=>{S.tap=1;hushV();ignore();micUI(0)};
  if(v==='x')return close();if(v==='spk'){VP.say=VP.say?0:1;saveVP();t.innerHTML=SPK(VP.say);t.setAttribute('aria-pressed',!!VP.say);if(!VP.say)hushV();return}
- if(v==='mic'){hushV();if(LIVE){if(S.phase==='listen'){if(sayIt())return doneTalk();return micOff()}return micOff()}S.tap=0;if(S.phase==='listen'){QUIET=0;return goTalk()}if(S.phase==='ask'){TRY=0;return hearA()}if(S.phase==='review')return hearR();return}
- if(v==='done')return doneTalk();if(v==='type')return type();if(v==='talk')return talk();if(v==='tdone'){HEARD=$v('#vxT').value.trim();PART='';if(S.items.length){const h=HEARD;HEARD='';S.phase='ask';S.tap=1;const r=fix(h);if(r)NOTE=r;else take(h);return next()}S.tap=1;return doneTalk()}
+ if(v==='mic'){hushV();if(LIVE){if(S.phase==='listen'){HEARD=sayIt();PART='';micOff();if(HEARD)micUI(0,'Paused. Tap to add more, or tap Done');return}return micOff()}S.tap=0;if(S.phase==='listen'){QUIET=0;return goTalk()}if(S.phase==='ask'){TRY=0;return hearA()}if(S.phase==='review')return hearR();return}
+ if(v==='done')return doneTalk();if(v==='type')return type();if(v==='talk')return talk($v('#vxT').value.trim());if(v==='tdone'){HEARD=$v('#vxT').value.trim();PART='';if(S.items.length){const h=HEARD;HEARD='';S.phase='ask';S.tap=1;const r=fix(h);if(r)NOTE=r;else take(h);return next()}S.tap=1;return doneTalk()}
  if(v==='skip'){S.tap=1;return skipAll()}if(d.o!=null){const q=S.q,i=+d.o;quiet();if(q.multi){SEL.has(i)?SEL.delete(i):SEL.add(i);t.setAttribute('aria-pressed',SEL.has(i));$v('[data-v=sel]').textContent=selT();return}q.o[i].go();return next()}
  if(v==='all'){const q=S.q;quiet();q.done?q.done(q.o):q.o.forEach(o=>o.go());return next()}
  if(v==='sel'){const q=S.q,L=q.o.filter((o,i)=>SEL.has(i));quiet();if(q.done)q.done(L);else if(L.length)L.forEach(o=>o.go());else(q.none||(()=>{}))();return next()}
