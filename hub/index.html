@@ -1088,8 +1088,8 @@ function mergeFood(a,b){const nw=(+a.updated||0)>=(+b.updated||0)?a:b,od=nw===a?
  Object.values(out.days).forEach(D=>{D.entries.sort((x,y)=>x.t-y.t);labTot(D)});return out}
 const emptyDay=x=>!x||!Object.keys(x).length;
 function mergeLog(a,b){/* b is the newer copy */const d={...(a.d||{})};Object.entries(b.d||{}).forEach(([k,x])=>{if(!emptyDay(x)||emptyDay(d[k]))d[k]=x});return{...a,...b,d}}
-function mergeL(a,b){/* two copies of one language's progress: keep the best of both */const nw=(+a.at||0)>=(+b.at||0)?a:b,od=nw===a?b:a,o={...od,...nw,c:{...(od.c||{})},u:{...(od.u||{})},d:{...(od.d||{})},s:{...(od.s||{})},at:Math.max(+a.at||0,+b.at||0)};
- Object.entries(nw.c||{}).forEach(([k,x])=>{const y=o.c[k];if(!y||x[3]>y[3]||x[3]===y[3]&&x[4]>=y[4])o.c[k]=x});
+function mergeL(a,b){/* two copies of one language's progress: keep the best of both */const nw=(+a.at||0)>=(+b.at||0)?a:b,od=nw===a?b:a,o={...od,...nw,c:{...(od.c||{})},u:{...(od.u||{})},d:{...(od.d||{})},s:{...(od.s||{})},a:{...(od.a||{})},at:Math.max(+a.at||0,+b.at||0)};
+ ['c','a'].forEach(m=>Object.entries(nw[m]||{}).forEach(([k,x])=>{const y=o[m][k];if(!y||x[3]>y[3]||x[3]===y[3]&&x[4]>=y[4])o[m][k]=x}));
  Object.entries(nw.u||{}).forEach(([k,x])=>{const y=o.u[k];o.u[k]=y?{...y,...x,s:y.s|x.s,...(y.t||x.t?{t:Math.max(y.t||0,x.t||0),b:Math.max(y.b||0,x.b||0)}:{}),...(y.d||x.d?{d:Math.min(y.d||1e9,x.d||1e9)}:{})}:x});
  Object.entries(nw.d||{}).forEach(([k,x])=>{const y=o.d[k];o.d[k]=y?x.map((v,i)=>Math.max(v,y[i]||0)):x});Object.entries(nw.s||{}).forEach(([k,x])=>{o.s[k]=Math.max(x,o.s[k]||0)});
  ['rv','qc'].forEach(k=>{const v=[a[k],b[k]].filter(Boolean).sort().pop();if(v)o[k]=v});if(a.on||b.on)o.on=a.on||b.on;return o}
