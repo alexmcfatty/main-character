@@ -49,24 +49,29 @@ const PR=['Oui.','Parfait.','Très bien.','C\'est ça.','Bien.','Super.'];let PR
 // finish, and given time to end itself. Cutting it off is the last resort.
 // Early on it takes a while to find the words, so with o.slow the mic waits through the gaps until they say "done". A right answer
 // doesn't need it. "Done" reaches a French ear as donne, donc or dan.
-const DONE=/(^|\s)(done|donne|donnes|donné|donc|dan|danne|dans|don|dun|d'un|down|doune|fini|finis|terminé|j'ai fini|c'est fini)$/;
+const DONE=/(^|\s)(done|dones|dunn|dune|dame|dom|tonne|donnez|d'âne|danse|donne|donnes|donné|donc|dan|danne|dans|don|dun|d'un|down|doune|fini|finis|terminé|j'ai fini|c'est fini)$/;
 const unDone=t=>{const x=clean(t);return DONE.test(x)?x.replace(DONE,'').trim():null};
-function earMic(o={}){const T0=Date.now(),max=o.slow||0;let kept='',starts=0;
- const once=()=>new Promise(res=>{try{AC&&AC.state==='running'&&AC.suspend()}catch(e){}let r;try{r=REC=new SRC()}catch(e){return res({got:'',err:'error',L:[]})}let got='',L=[],over=0,ask=0,tm=0,er='',open=0;r.lang=o.lang||P.locale;r.interimResults=true;r.maxAlternatives=4;r.continuous=!!max;
-  const fin=cut=>{if(over)return;over=1;clearTimeout(tm);if(REC===r)REC=null;if(cut)try{r.abort()}catch(e){}res({got,L,err:got?'':er||'quiet',asked:ask})},arm=ms=>{clearTimeout(tm);tm=setTimeout(()=>{if(ask)return fin(1);ask=1;arm(1800);try{r.stop()}catch(e){fin(1)}},ms)};
-  arm(H&&H.heard?6000:25000);const opened=()=>{if(open)return;open=1;if(!ask)arm(max?Math.max(1500,max-(Date.now()-T0)):o.quiet||8000);o.open&&o.open()};r.onstart=r.onaudiostart=r.onspeechstart=opened;
-  r.onresult=e=>{opened();got=[...e.results].map(x=>x[0].transcript).join(' ');L=e.results.length===1?[...e.results[0]].map(x=>x.transcript):[got];o.text&&o.text(kept+got);if(ask)return;const all=(kept+' '+got).trim();
-   if(!max)return arm(e.results[e.results.length-1].isFinal?500:2000);arm(unDone(all)!==null?350:cmdOf([all])||o.ok&&o.ok(all)?1300:Math.min(12000,Math.max(3000,max)))};
+// Short listens one after another, never one long one: a long listen on an iPhone may never end, and wind or puffing keeps it going. Two
+// clocks decide, and only NEW words move them: a few seconds after their last word (dl), and a hard stop no noise can push back.
+function earMic(o={}){const T0=Date.now(),max=o.slow||0,after=o.copy?3000:6000,hard=T0+(max?max+8000:20000),now=()=>Date.now();let kept='',starts=0,dl=T0+(max||8000),last='';
+ const near=t=>{const w=t.trim().split(/\s+/),z=w.pop();return max&&o.ok&&w.length&&/^[dt]\p{L}{1,4}$/iu.test(z)&&o.ok(w.join(' '))?w.join(' '):''},right=t=>!!o.ok&&(o.ok(t)||!!near(t)),settled=t=>unDone(t)!==null||!!cmdOf([t])||right(t);
+ const once=()=>new Promise(res=>{try{AC&&AC.state==='running'&&AC.suspend()}catch(e){}let r;try{r=REC=new SRC()}catch(e){return res({got:'',err:'error',L:[],ask:1})}let got='',L=[],over=0,ask=0,tm=0,er='',open=0;r.lang=o.lang||P.locale;r.interimResults=true;r.maxAlternatives=4;r.continuous=false;
+  const fin=cut=>{if(over)return;over=1;clearTimeout(tm);if(REC===r)REC=null;if(cut)try{r.abort()}catch(e){}res({got,L,err:got?'':er||'quiet',ask})};
+  // k: 1 we have the answer, 2 only this bit is finished and they may still be going
+  const shut=(ms,k)=>{clearTimeout(tm);tm=setTimeout(()=>{ask=k;tm=setTimeout(()=>fin(1),1800);try{r.stop()}catch(e){fin(1)}},ms)};
+  shut(H&&H.heard?6000:25000,1);const opened=()=>{if(open)return;open=1;if(!ask)shut(max?Math.max(1500,dl-now()):o.quiet||8000,1);o.open&&o.open()};r.onstart=r.onaudiostart=r.onspeechstart=opened;
+  r.onresult=e=>{opened();got=[...e.results].map(x=>x[0].transcript).join(' ');L=e.results.length===1?[...e.results[0]].map(x=>x.transcript):[got];const all=(kept+' '+got).trim(),c=clean(all),fresh=c!==last,end=e.results[e.results.length-1].isFinal;if(fresh){last=c;dl=Math.min(hard,now()+after);o.text&&o.text(all)}
+   if(ask||!fresh&&!end)return;const cap_=ms=>Math.max(300,Math.min(ms,hard-now()));if(settled(all))return shut(cap_(max?800:end?500:1500),1);if(!max)return shut(cap_(end?500:1800),1);if(end&&dl-now()>1500)return shut(600,2);shut(cap_(dl-now()),1)};
   r.onerror=e=>{er=e.error||'error';clearTimeout(tm);tm=setTimeout(()=>fin(),600)};r.onend=()=>fin();try{r.start()}catch(e){er='error';fin()}});
  return(async()=>{for(;;){const z=await once();starts++;const all=(kept+' '+z.got).trim(),L=(z.L.length?z.L:[z.got]).map(x=>(kept+' '+x).trim()).filter(Boolean),dn=L.map(unDone);
-  /* the phone ended it by itself while they were still thinking: carry on from where they were */
-  if(max&&!z.asked&&starts<6&&!/not-allowed|service|audio-capture|network/.test(z.err)&&Date.now()-T0<max+(all?8000:0)&&dn.every(x=>x===null)&&!cmdOf(L)&&!(all&&o.ok&&L.some(o.ok))&&!(H&&(H.p||H.dead))){kept=all?all+' ':'';await wait(120);continue}
-  const only_=dn.some(x=>x==='');return{got:all,L:[...dn.filter(Boolean),...L],only:only_,err:all?'':z.err}}})()}
+  /* a pause, or the phone ended it by itself, while they were still thinking: carry on from where they were */
+  if(max&&z.ask!==1&&starts<9&&!/not-allowed|service|audio-capture|network/.test(z.err)&&now()<dl-700&&!L.some(settled)&&!(H&&(H.p||H.dead))){kept=all?all+' ':'';await wait(starts>4?500:120);continue}
+  const only_=dn.some(x=>x==='');return{got:all,L:[...dn.filter(Boolean),...L.map(near).filter(Boolean),...L],only:only_,err:all?'':z.err}}})()}
 // open the mic and wait for something. Gives {L:[guesses], cmd, none}
 async function hear_(o={}){await gate();if(H.rep){H.st('you');await gapT(o.t||'aaaaaaaaaaaaaaaaaaaa');return{L:[],rep:1}}
  if(H.tap&&!TEST){H.st('tap');await new Promise(r=>H.onTap=r);H.onTap=null;await gate()}
  H.st('you',o.show);if(TEST){H.sim+=4200;const L=[].concat(window.__hear?await window.__hear(o):o.t||'').filter(Boolean);return{L,cmd:cmdOf(L),none:!L.length}}
- if(H.mute<2){snd('go');await wait(170);await gate()}const r=await earMic({lang:o.lang,quiet:o.quiet,slow:H.slow&&!o.quiet?(o.copy?9000:22000):0,ok:t=>{const j=o.judge?o.judge([t]):o.alts&&!o.mean?earJudge([t],o.alts):null;return!!j&&/perfect|ok/.test(j.v)},open:()=>H&&H.st('open'),text:()=>H&&H.st('got')});await gate();
+ if(H.mute<2){snd('go');await wait(170);await gate()}const r=await earMic({lang:o.lang,quiet:o.quiet,copy:o.copy,slow:H.slow&&!o.quiet?(o.copy?9000:22000):0,ok:t=>{const j=o.judge?o.judge([t]):o.alts&&!o.mean?earJudge([t],o.alts):null;return!!j&&/perfect|ok/.test(j.v)},open:()=>H&&H.st('open'),text:()=>H&&H.st('got')});await gate();
  if(/not-allowed|service|audio-capture/.test(r.err||'')){if(H.heard&&!H.tap){H.tap=1;await en('Your phone wants a tap each time. Tap anywhere on the screen, then speak.');return hear_(o)}H.rep=1;await en('Your phone won\'t let me listen, so say each one in the gap and I\'ll say it after you. This is practice only. It won\'t move you along.');return{L:[],rep:1}}
  if(r.err==='network'){if(++H.net>1){H.rep=1;H.repAt=hclk();await en('No internet here, so I can\'t check you for now. Keep saying each one in the gap.');return{L:[],rep:1}}}else if(r.got)H.net=0;
  if(r.got){H.heard=1;H.mute=0;H.repW=9e4}else H.mute++;const L=(r.L&&r.L.length?r.L:[r.got]).filter(Boolean);return{L:r.only?[]:L,cmd:r.only?'only':cmdOf(L),none:!r.only&&!L.length}}
@@ -88,7 +93,7 @@ async function turn_(o){let help=0,miss=0,quiet=0;const t=o.alts[0],t0=hclk();co
    if(r.cmd==='again'){await o.ask();continue}if(r.cmd==='slow'){if(o.slow)await o.slow();else await o.ask();continue}
    /* don't know: the start first, then the lot */if(help){await tell_(o,t,'');return fin(1,j)}help=1;await en('It starts:');await fr(first_(t,o.parts));continue}
   if(r.none){quiet++;if(H.mute>=4){await en('I\'m not hearing you. If you are talking, the phone\'s microphone has dropped out. Keep going. Say each one in the gap, I\'ll say it after you, and I\'ll try the microphone again soon.');H.rep=1;H.repAt=hclk();await fr(t);return 0}
-   if(quiet===1){await o.ask();continue}if(quiet===2){help=1;await en('It starts:');await fr(first_(t,o.parts));continue}await tell_(o,t,'');return fin(1)}
+   if(quiet===1){await en('I didn\'t hear you. Here it is again.');await o.ask();continue}if(quiet===2){help=1;await en('It starts:');await fr(first_(t,o.parts));continue}await tell_(o,t,'');return fin(1)}
   if(good){await yes_();if(!o.mute&&(j.v!=='perfect'||help||miss||o.echo!==0))await fr(j.best);return fin(help?2:3,j)}
   miss++;/* the phone mishears too, so the first miss is only a second go. A cue they took another way gets the plain meaning, and that's no black mark */
   if(miss===1){if(o.plain){await en('I\'m after this one: '+o.e);continue}await en(j.v==='close'?'Nearly. One more go.':'Not that one. Try again.');if(j.v==='no'&&!o.cold){help=1;await fr(first_(t,o.parts))}continue}
@@ -111,7 +116,7 @@ async function earMean(id){const c=C.card(id),t=c.alts?c.alts[0]:c.w.t,e=c.alts?
 // ---- teaching
 async function meetPhrase(id){const c=C.card(id),x=earE(c.u),z=x&&x.p[+/p(\d+)$/.exec(id)[1]],t=c.alts[0];await en(`${H.new_?'Next one':'Here\'s your first one'}. ${c.e}`);H.new_=1;await fr(t);if(z){await mix_(z[1]);if(z[0].length>1){for(const[a,b]of z[0]){await fr(a,{slow:1});await en(b)}/* build it from the end, so the tune stays right */const n=z[0].length;if(n>2){await en('Say these after me.');for(let k=n-1;k>0;k--){const b=z[0].slice(k).map(y=>y[0]).join(' ').replace(/' /g,"'");await fr(b);H.st('you');await gapT(b)}}}}else if(c.note)await en(c.note.replace(/"/g,''));
  await en('The whole thing.');await fr(t,{slow:1});await fr(t);await learn_({id,alts:c.alts,e:c.e,parts:z&&z[0]})}
-async function learn_(o){await en('Now you.');const r=await hear_({t:o.alts[0],alts:o.alts,copy:1});if(r.cmd==='stop')throw(H.bye=1,STOP);if(!r.rep){const j=r.none?null:earJudge(r.L,o.alts);if(j&&(j.v==='perfect'||j.v==='ok'))await yes_();else{const w=j&&j.v==='close'&&reasonSay(j);if(w)await mix_(w);await fr(o.alts[0],{slow:1});await en('Once more.');const q=await hear_({t:o.alts[0],alts:o.alts,copy:1});if(!q.none&&!q.rep&&/perfect|ok/.test(earJudge(q.L,o.alts).v))await yes_();else if(!q.rep)await en('We\'ll come back to it.')}}else await fr(o.alts[0])}
+async function learn_(o){await en('Now you.');const r=await hear_({t:o.alts[0],alts:o.alts,copy:1});if(r.cmd==='stop')throw(H.bye=1,STOP);if(!r.rep){const j=r.none?null:earJudge(r.L,o.alts);if(j&&(j.v==='perfect'||j.v==='ok'))await yes_();else{const w=j&&j.v==='close'&&reasonSay(j);if(w)await mix_(w);else await en(r.none?'I didn\'t hear you.':'Nearly. Listen again.');await fr(o.alts[0],{slow:1});await en('Once more.');const q=await hear_({t:o.alts[0],alts:o.alts,copy:1});if(!q.none&&!q.rep&&/perfect|ok/.test(earJudge(q.L,o.alts).v))await yes_();else if(!q.rep)await en('We\'ll come back to it.')}}else await fr(o.alts[0])}
 async function meetWord(id){const c=C.card(id),x=earE(c.u),k=c.u+c.g;if(!H.grp.has(k)){H.grp.add(k);if(x&&x.w[c.g]&&!ST.a[c.u+c.g+'t']){ST.a[c.u+c.g+'t']=[1,0,0,day(),1];await mix_(x.w[c.g])}}await en(`New word. ${up1(c.w.e)}.`);await fr(c.w.t);await fr(c.w.t,{slow:1});await learn_({id,alts:[c.w.t],e:c.w.e});H.met.add(id);const nf=earSent(c,1);if(nf){ST.a[fKey(nf.f)]=[1,0,0,day(),1];await en('Here\'s one you can put it in. '+nf.e);await fr(nf.alts[0],{slow:1});await fr(nf.alts[0]);await learn_(nf);return}const s=earSent(c);if(s&&norm_(s.alts[0])!==norm_(c.w.t)){await en('Now put it to work.');await turn_({id,alts:s.alts,e:s.e,ask:()=>en(s.e),echo:1})}}
 const norm_=t=>clean(t);
 // the order things are met in a place: a line, a couple of words that go with it, a rule once there's something to hang it on
@@ -179,7 +184,7 @@ async function byeBye(){H.st('say');const N=H.fresh.filter(id=>C.card(id));if(!H
 
 // ---- the screen: black, one word, one button you have to hold, so a pocket can't press it
 function earUI(min){stageOff();$('ui').innerHTML=`<div class="ear" id="ear" data-s="say"><p class="et" id="et"></p><div class="ew"><i></i></div><h1 id="es" aria-live="off">Listen</h1><p class="ec" id="ec"></p><button type="button" class="eh" id="eh" aria-label="Hold to pause"><b>Hold to pause</b></button><div class="ep" id="ep" hidden>${btn('er','Carry on')}${btn('ef','Finish','g')}</div></div>`;
- const b=$('eh');let tm=0;const dn=e=>{e.preventDefault();b.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>{vib(20);H&&H.pause()},650)},up=()=>{b.classList.remove('on');clearTimeout(tm)};b.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(k=>b.addEventListener(k,up));b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')H&&H.pause()});
+ const b=$('eh');let tm=0;const dn=e=>{e.preventDefault();b.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>{vib(20);if(H&&!H.p){H.pause();speak('Paused.',{loc:'en-AU'})}},1500)},up=()=>{b.classList.remove('on');clearTimeout(tm)};b.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(k=>b.addEventListener(k,up));b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')H&&H.pause()});
  $('ear').addEventListener('click',e=>{if(H&&H.onTap&&!e.target.closest('button'))H.onTap()});KEYFN=k=>{if(k==='er'&&H)H.go();if(k==='ef'&&H){H.bye=1;H.dead=1;H.go()}}}
 const ESAY={say:'Listen',you:'Wait for it',open:'Your turn',got:'Got you',tap:'Tap, then speak',p:'Paused'};
 // waiting for "done" is on until they're through the first part, unless they choose
