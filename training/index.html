@@ -610,6 +610,7 @@ function today(){exList();if(TDV&&TDV!==logDay()){dayView();return}TDV=null;
  </section>
  ${E.map((e,i)=>exCard(e,i,D)).join('')}
  <button class="btn ghost wide" data-act="addex">+ Add an exercise</button>
+ ${window.parent!==window&&window.parent.snapLater?'<button class="btn ghost wide" data-act="snaplater" style="margin-top:10px">Take a photo for later</button>':''}
  <div class="box"><label for="notes">Session notes</label>${lnRow(lastSes(p,ds[a.day][0]),'data-act="notes"','Last time')}<textarea id="notes" placeholder="Sleep, energy, anything to remember">${esc(D.notes||'')}</textarea></div>
  ${whenBox()}
  <button class="btn wide" data-act="finish" id="finish">Finish session</button>
@@ -1898,6 +1899,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case 'day':TDV=null;S.active.day=+t.dataset.day;S.active.go=logDay();OPEN={};try{dclose()}catch(e){}save();show('today');scrollTo(0,0);break;
  case 'dayin':S.active.day=+t.dataset.day;OPEN={};save();today();break;
  case 'pickday':pickDay();break;
+ case 'snaplater':try{window.parent.snapLater()}catch(x){}break;
  case 'showrest':try{window.parent.postMessage({mc:'rest'},location.origin)}catch(x){}break;
  case 'backtoday':delete S.active.go;OPEN={};save();today();scrollTo(0,0);break;
  case 'cu-later':S.catchDone=(catchUp()||{}).date;CUNO=false;save();today();break;
