@@ -1,0 +1,305 @@
+// Levels 2 and 3 listening scenes for places 1, 2, 3, 27, 4, 28, 5, 6, 7, 8, 9, 31, 10, 12, 14, 15. Format: FORMAT-listen.md
+#1
+@2
+M Salut Julie, ça va ? / F Ça va, mais moi, c'est Emma. Julie, c'est ma sœur. / M Ah, pardon ! Elle est ici ? / F Non, elle est en voyage. / M Et toi, tu es ici avec des amis ? / F Non, avec ma famille.
+? Where's her sister? = Away travelling. = travel/trip/away/holiday/overseas/journey
+? Who is she here with? = Her family. = family/parents
+? Why does he say sorry to her? = He thought she was her sister. = sister/wrong/mistook/mistake/mixed/confus/thought/julie
+F Bonjour. Vous êtes ici pour le travail ? / M Oui, pour deux jours. Et vous ? / F Moi, je suis ici avec mon frère, Paul Martin. / M Paul Martin ? C'est votre frère ? / F Oui, pourquoi ? / M Je travaille pour lui !
+? How long is he here for? = Two days. = 2 day/2/couple
+? Who is she here with? = Her brother. = brother/bro
+? What do they work out at the end? = He works for her brother. = work/boss/employ
+@3
+M Salut ! Tu es ici avec ta sœur ? / F Non, avec mon copain. Il est là. / M Le grand, avec la bière ? / F Non, ça, c'est mon frère. Mon copain, c'est le petit, avec le chien. / M Ah, il est beau ! / F Merci ! / M Non, pas lui. Le chien !
+? Who's the tall one with the beer? = Her brother. = brother/bro
+? Is her boyfriend the tall one or the short one? = The short one. = short/small/little
+? Who was the compliment really for? = The dog. = dog/puppy
+F Moi, c'est Léa, et je suis ici pour une semaine avec ma famille. / F Il y a mon frère, ma sœur, et un homme avec un café. / F Il est très sympa, il dit bonjour, il mange avec nous. / F Mon frère dit : c'est un ami de ma sœur. / F Ma sœur dit : c'est un ami de mon frère. / F Du coup, c'est qui ?
+? How long is she here for? = A week. = week/7 day
+? What has the man got with him? = A coffee. = coffee
+? What's strange about him? = Nobody knows who he is. = know/stranger/no idea/who he/other/both
+#2
+@2
+M Bonjour, un café et un croissant, s'il vous plaît. / F Désolée, je n'ai plus de croissants. / M Un pain au chocolat, alors ? / F Non plus. J'ai du gâteau. / M D'accord, un café et une part de gâteau. / F Ah, je n'ai plus de café.
+? What did he want to eat at first? = A croissant. = croissant
+? What does she have to eat? = Cake. = cake
+? What's the trouble with this café? = It's run out of nearly everything. = run out/ran out/out of/sold out/nothing/no coffee/no croissant/no food/not much/hardly
+F Bonjour. Un thé et une bière, s'il vous plaît. / M Voilà. La bière pour monsieur, et le thé pour madame. / F Non, la bière, c'est pour moi ! / M Oh, pardon ! Et avec ça ? / F Une crêpe pour lui, s'il vous plaît.
+? What is she drinking? = The beer. = beer
+? What is her friend going to eat? = A crêpe. = crepe/crêpe/pancake
+? What did the waiter get wrong? = He gave them each other's drinks. = drink/beer/tea/swap/mixed/wrong way
+@3
+F Bonjour, vous désirez ? / M Un café, s'il vous plaît. / F Au lait ? / M Non, sans lait. / F À emporter ? / M Non, ici. C'est tout ! / F Et un croissant, peut-être ? / M Non ! Un café ! Juste un café !
+? Does he want his coffee white or black? = Black. = black/no milk/without milk
+? Where is he going to drink it? = There, in the café. = here/there/cafe/stay/have in/sit
+? Why is he losing his patience? = She keeps asking him questions. = question/ask/keep/croissant/just want/only want/offer
+M Le matin, je vais au café avec mon ami Paul. / M Moi, je prends un petit café, c'est tout. / M Paul, il prend un grand café, un jus d'orange, deux croissants et une crêpe. / M Après, il dit : l'addition, s'il vous plaît ! / M Et là, surprise, il a pas d'argent. / M Du coup, l'addition, c'est toujours pour moi !
+? What does the man telling the story have? = Just a small coffee. = coffee
+? How many croissants does his friend have? = Two. = 2/couple
+? Why does he always end up paying? = His friend never has any money. = money/cash/wallet/broke
+#3
+@2
+F Bonjour, je cherche le musée. / M Plus lentement, s'il vous plaît. / F Pardon. Où est le musée ? / M Désolé, je ne sais pas. Je suis australien. / F Ah bon ? Moi aussi !
+? What does he ask her to do? = Speak more slowly. = slow
+? What is she looking for? = The museum. = museum
+? What do they find out at the end? = They're both Australian. = australia/aussie/same country/same place
+F Qu'est-ce que ça veut dire, là ? / M Je ne sais pas, c'est en allemand. / F Mais tu parles allemand, non ? / M Un peu. Attends. Ah ! Ça veut dire : fermé. / F Fermé ? Oh non, j'ai faim, moi !
+? What language is the sign in? = German. = german
+? How well does he speak it? = A little bit. = little/bit/not well/not very/not much/not great
+? Why isn't she happy with what it says? = The place is closed and she's hungry. = closed/shut/hungry/not open
+@3
+F La plage est fermée. / M Pardon ? Vous pouvez répéter ? / F La plage est fermée ! / M Plus lentement, s'il vous plaît. / F La plage, elle est fermée. Pas ouverte ! / M Ah, d'accord ! Fermée ! Merci ! / F De rien. / M Et la plage, ça veut dire quoi ?
+? What does he ask for the second time? = For her to go slower. = slow
+? Which word does he finally understand? = Closed. = closed/shut/not open
+? What does he still not know? = What the word for beach means. = beach/plage
+F J'apprends l'anglais avec mon ami Ben. / F Ben parle très vite, et moi, je comprends rien. / F Je dis : plus lentement, s'il te plaît ! / F Et Ben, il parle plus fort. / F Maintenant, je dis oui à tout, c'est plus simple. / F Du coup, samedi, je fais un marathon avec lui !
+? What does Ben do when she asks him to slow down? = He speaks louder. = loud/shout/yell/volume
+? What does she say to everything now? = Yes. = yes/yeah/yep
+? What has that got her into? = Running a marathon. = marathon/run/race
+#27
+@2
+M Excusez-moi, où sont les toilettes ? / F Au fond, à droite. Mais c'est occupé. / M Ah. Il y a d'autres toilettes ? / F Oui, à la boulangerie. Mais c'est deux euros. / M Deux euros ? Tant pis, je ne peux pas attendre !
+? What's wrong with the toilet here? = Somebody's in it. = taken/occup/someone/somebody/busy/use/engaged/not free/not available
+? Where is there another one? = At the bakery. = baker
+? Why is he happy to pay two euros? = He can't wait. = wait/hurry/desperat/bust/urgent/rush/hold
+M J'ai très faim, et la boulangerie est fermée. / F Et le supermarché ? / M Fermé aussi. / F J'ai une banane, si tu veux. / M Super ! Merci beaucoup ! / F De rien. C'est dix euros.
+? What's closed besides the supermarket? = The bakery. = baker
+? What has she got? = A banana. = banana
+? What's the catch? = She wants ten euros for it. = 10/pay/money/charg/sell/cost/euro/not free
+@3
+F Tu dors ? / M Non, j'ai peur. / F Peur ? Pourquoi ? / M Il y a quelqu'un dans la cuisine. / F C'est mon frère. Il a toujours faim. / M Mais ton frère est à Paris ! / F Ah oui. Maintenant, moi aussi, j'ai peur !
+? Which room is somebody in? = The kitchen. = kitchen
+? Where is her brother really? = In Paris. = paris
+? Why does she get scared too? = It can't be her brother in there. = brother/stranger/someone else/somebody else/not him/burglar/intruder/robber/who
+M J'ai besoin de dormir, mais il y a un chien à côté. / M À minuit, il a faim. / M À deux heures, il a soif. / M À trois heures, il a peur, je sais pas pourquoi. / M Et moi, à sept heures, je travaille ! / M Le matin, je bois cinq cafés, et le chien, lui, il dort.
+? What's the dog's problem at midnight? = It's hungry. = hungry/food/eat/fed
+? What time does the man start work? = Seven. = 7
+? What's so unfair about the mornings? = The dog's asleep and he has to work. = dog sleep/dog asleep/dog rest/dog nap/he work
+#4
+@2
+F Tu viens d'où ? / M D'Australie. J'habite sur la côte. / F Génial ! Tu restes combien de temps ici ? / M Tout l'été. / F Alors, on va à la plage demain ? / M Euh, non merci. J'ai peur de l'eau !
+? Where in Australia does he live? = On the coast. = coast/beach/sea/ocean
+? How long is he staying? = All summer. = summer
+? Why doesn't he want to go to the beach? = He's scared of the water. = scared/afraid/fear/frighten/water/terrif
+M Vous êtes d'ici ? / F Oui, j'habite près de la plage. Et vous ? / M Moi, je viens de Paris. J'adore, c'est très tranquille ici. / F Tranquille ? Attendez samedi ! / M Pourquoi ? / F Samedi, il y a cinq mille touristes !
+? Where is he from? = Paris. = paris
+? What does he love about the place? = It's quiet. = quiet/calm/peace/tranquil/relax
+? What's going to change on Saturday? = Thousands of tourists are coming. = tourist/crowd/busy/people/pack/visitor/5000/thousand
+@3
+M T'es française ? / F Non, je suis belge. Et toi ? / M Australien. / F Génial ! Y a des kangourous chez toi ? / M Non, j'habite en ville. / F Et des serpents ? / M Ça, oui. Dans la salle de bains ! / F Bon, moi, je reste en Belgique !
+? Where is she from? = Belgium. = belgi
+? Why doesn't he have kangaroos at his place? = He lives in the city. = city/town
+? What puts her off going to Australia? = The snakes. = snake/serpent
+F J'habite à la campagne, loin de tout. / F C'est magnifique, mais y a pas de café, pas de cinéma, rien. / F Mon copain, lui, il vient de Londres. / F La première semaine, il dit : c'est génial, c'est tranquille ! / F La deuxième semaine, il dit : c'est un peu trop tranquille. / F Et maintenant, il parle avec les vaches !
+? Does she live in the city, on the coast or in the country? = In the country. = country/farm
+? Where does her boyfriend come from? = London. = london
+? How can you tell it's got too quiet for him? = He talks to the cows. = cow/cattle/animal
+#28
+@2
+F On se voit mardi ? / M Mardi, je travaille. Mercredi ? / F Mercredi, j'ai un cours. Jeudi soir ? / M Oui, je suis libre jeudi. À huit heures ? / F Parfait ! Attends. Jeudi, c'est mon anniversaire !
+? Why can't he do Tuesday? = He's working. = work/job
+? Which day do they settle on? = Thursday. = thursday
+? What had she forgotten? = Her own birthday. = birthday
+M Excusez-moi, vous avez l'heure ? / F Oui, il est neuf heures et demie. / M Oh non ! Mon cours est à neuf heures ! / F Un cours ? Aujourd'hui ? / M Bah oui, on est lundi. / F Non, monsieur, on est dimanche !
+? What time is it? = Half past nine. = 9 30/half 9/930
+? What does he think he's late for? = A class. = class/lesson/course/lecture
+? Why isn't he really late? = It's Sunday, not Monday. = sunday/wrong day/weekend/not monday
+@3
+F C'est quoi, ton numéro ? / M Zéro six, douze, quarante, seize, onze. / F Zéro six, douze, quatorze ? / M Non, pas quatorze, quarante ! / F Quarante, d'accord. Et après ? / M Seize, onze. / F Mince, j'ai plus de batterie. Tu peux l'écrire ?
+? Which number did she hear by mistake? = Fourteen. = 14
+? What should it have been? = Forty. = 40
+? Why does he have to write it down in the end? = Her phone's gone flat. = battery/flat/dead/died/charge
+M Chez nous, la boulangerie est fermée le lundi. / M Le mardi, elle ouvre à sept heures. / M Le mercredi, la boulangère est chez sa mère, donc c'est fermé. / M Le jeudi, y a plus de pain à neuf heures. / M Le vendredi, on sait jamais. / M Du coup, le samedi, tout le monde est devant la porte à six heures !
+? What time does the bakery open on Tuesdays? = Seven. = 7
+? Where does the baker go on Wednesdays? = To her mum's. = mum/mother/mom/parent
+? Why is everyone there so early on Saturday? = It's so often closed or out of bread. = closed/shut/never open/hardly open/not open/isn't open/rarely/run out/runs out/ran out/sell out/sells out/sold out/no bread/miss out/hard
+#5
+@2
+M C'est combien, ces lunettes ? / F Cinquante euros. / M Quinze euros ? Je les prends ! / F Non, monsieur. Cinquante ! / M Ah. C'est trop cher. Bon, je prends juste la carte postale.
+? What price did he think he heard for the glasses? = Fifteen euros. = 15
+? How much were they really? = Fifty euros. = 50
+? What does he end up buying? = Just a postcard. = postcard/post card
+F Je prends le livre et le sac, s'il vous plaît. / M Ça fait soixante-quinze euros. / F Je peux payer par carte ? / M Oui, mais la machine est très lente aujourd'hui. Il faut attendre vingt minutes. / F Bon, je vais au distributeur !
+? How much does it come to? = Seventy-five euros. = 75
+? How long would paying by card take? = Twenty minutes. = 20
+? Why does she go to get cash? = The card machine's too slow. = slow/wait/long/20/quick/fast/time
+@3
+F C'est combien, la lampe ? / M Quatre-vingt-dix euros. / F Mais elle est vieille ! / M Bah oui, madame, c'est pour ça ! / F Soixante ? / M Quatre-vingts. / F Soixante-dix, et je prends la chaise aussi. / M Ah non, la chaise, c'est ma chaise !
+? How much does he want for the lamp at first? = Ninety euros. = 90
+? What's her first offer? = Sixty euros. = 60
+? Why can't she have the chair? = It's his own chair. = his/own/belong/sitting/sits/not for sale/isn't for sale
+F Au marché, je vois un sac magnifique. / F Le monsieur dit : cent euros. / F Moi, je dis : c'est trop cher, et je pars. / F Et là, il dit : quatre-vingts ! Soixante ! Bon, quarante ! / F Du coup, je prends le sac, je suis super contente. / F Et ma sœur arrive, avec le même sac. / F Elle a payé combien ? Quinze euros !
+? What was the first price for the bag? = A hundred euros. = 100/hundred
+? What did she get it for? = Forty euros. = 40
+? What spoils it for her? = Her sister got the same one for fifteen. = sister/15/cheap/less
+#6
+@2
+M Excusez-moi, je cherche la plage. / F C'est loin ! Vous êtes en voiture ? / M Non, à pied. / F Alors, prenez le bus. L'arrêt est en face de la banque. / M Super. Et le prochain bus, c'est quand ? / F Demain matin !
+? What place does he want to get to? = The beach. = beach
+? Where's the bus stop? = Opposite the bank. = bank
+? Why isn't the bus much help? = There isn't one until tomorrow. = tomorrow/morning/not today/no bus today
+F Pardon, l'hôtel de la gare, c'est où ? / M C'est tout droit, à côté du supermarché. / F Et la gare, elle est juste là ? / M Ah non ! La gare est à vingt minutes d'ici. / F Mais pourquoi ça s'appelle l'hôtel de la gare ? / M Bonne question !
+? What's the hotel next to? = The supermarket. = supermarket/shop/grocery
+? How far away is the station? = Twenty minutes. = 20
+? What's silly about the hotel's name? = It's the station hotel, but it's nowhere near the station. = station/far/not near/isn't near/nowhere near
+@3
+F À gauche, là ! / M À gauche ? / F Non, pardon, l'autre gauche ! / M À droite, alors ! / F Oui, voilà, et après, tout droit. / M Tout droit ? Mais tout droit, y a la mer ! / F Attends, je regarde. Ah, le plan est à l'envers !
+? Which way did she really mean at the start? = Right. = right
+? What's straight ahead of them? = The sea. = sea/ocean/water/beach
+? Why are her directions so bad? = She's holding the map upside down. = upside/map/wrong way/backward
+M Je cherche mon hôtel, et je suis complètement perdu. / M Un monsieur me dit : c'est à gauche, après la pharmacie. / M Une dame dit : ah non, c'est à droite, après le cinéma ! / M Ils parlent, ils parlent, et moi, j'attends. / M Dix minutes après, un enfant arrive. / M Il dit : l'hôtel ? Bah, il est juste là, derrière vous !
+? The man says it's on the left, after what? = The chemist. = chemist/pharmacy
+? Who gives him the right answer? = A child. = child/kid/boy/girl
+? Where was the hotel the whole time? = Right behind him. = behind/back
+#7
+@2
+F Un billet pour Nice, s'il vous plaît. / M Aller simple ? / F Non, aller-retour. Le prochain train part à quelle heure ? / M Dans trois minutes ! / F Oh là là ! C'est quel quai ? / M Quai douze. Courez, madame !
+? What kind of ticket does she want? = A return. = return/round/both ways/there and back
+? Which platform is it? = Twelve. = 12
+? Why does he tell her to run? = The train leaves in three minutes. = 3/leav/about to go/soon/miss/depart
+M Excusez-moi, cette place est libre ? / F Non, désolée, c'est la place de mon chien. / M Votre chien a un billet ? / F Bien sûr ! Regardez, monsieur. / M D'accord. Et moi, je n'ai pas de place !
+? Who has the seat next to her? = Her dog. = dog/puppy
+? What does she show him? = The dog's ticket. = ticket
+? What's he left without? = A seat. = seat/place/spot/sit/chair
+@3
+M Vite, le train part à midi ! / F Il est quelle heure, là ? / M Midi moins dix ! / F T'as les billets ? / M Oui, les billets, les bagages, j'ai tout ! / F Et les enfants ? / M Les enfants ? Ils sont pas avec toi ? / F Mince, ils sont au café !
+? What time is it? = Ten to twelve. = 10 12/11 50/1150/10 to/10 midday/10 noon
+? What has he got apart from the luggage? = The tickets. = ticket
+? What have they left behind? = Their children. = child/kid/son/daughter
+F Je suis dans le train pour Bordeaux, tranquille. / F Un monsieur arrive et me dit : madame, c'est ma place. / F Je regarde mon billet : place vingt. / F Il regarde son billet : place vingt aussi. / F On comprend pas, du coup on appelle le contrôleur. / F Et lui, il me dit : Bordeaux ? Ah non, madame, ce train va à Lille !
+? What's her seat number? = Twenty. = 20
+? Who do they call over? = The ticket inspector. = inspector/conductor/guard/controller/staff/ticket/attendant
+? What had she really done wrong? = She got on the wrong train. = wrong train/different train/another train/lille/other train/not her train
+#8
+@2
+M Bonsoir, j'ai réservé une chambre calme. / F Oui, la chambre douze. Elle est très calme. / M Parfait. Mais c'est quoi, cette musique ? / F Ah, c'est le bar. Il est juste sous votre chambre. / M Et il ferme à quelle heure ? / F À quatre heures du matin.
+? What's his room number? = Twelve. = 12
+? What's right under his room? = The bar. = bar/pub
+? How long will he have to put up with it? = Until four in the morning. = 4
+F Allô, la réception ? La clim ne marche pas. / M Désolé, madame. C'est quelle chambre ? / F La trente. Et la télé ne marche pas non plus ! / M Vous avez mis la carte à côté de la porte ? / F Quelle carte ? Ah ! Voilà, maintenant, tout marche.
+? What's the first thing she complains about? = The air con. = air/aircon/cooling
+? Which room is she in? = Thirty. = 30
+? What was the real problem? = She hadn't put the card in by the door. = card
+@3
+M Bonjour, je viens pour le petit déjeuner. / F Désolée, monsieur, c'est fini. / M Déjà ? Mais il est dix heures ! / F Non, il est onze heures. On a changé d'heure cette nuit. / M Ah, mince ! Y a plus rien ? / F Si, il reste un croissant. / M Génial ! Je le prends ! / F Ah non, il est pour moi !
+? What time is it really? = Eleven. = 11
+? Why did he get the time wrong? = The clocks changed overnight. = clock/daylight/time change/changed time/hour/change
+? Why can't he have the last croissant? = She's keeping it for herself. = she/her/receptionist/staff/lady/woman
+M J'arrive tard à l'hôtel, et je suis super fatigué. / M Ma clé marche pas, mais la porte est ouverte. / M Du coup, j'entre, et je vais au lit. / M Et là, y a déjà quelqu'un dans le lit ! / M Il crie, je crie, tout l'hôtel arrive. / M En fait, moi, c'est la chambre quinze, et là, c'est la seize.
+? What doesn't work? = His key. = key
+? What does he find in the bed? = Somebody already in it. = someone/somebody/man/guy/person/people/stranger/another/bloke
+? What had he done? = Gone into the wrong room. = wrong/next door/16/someone else's room/different room/not his room
+#9
+@2
+F Bonsoir, vous avez réservé ? / M Oui, une table pour deux. / F Vous êtes seul ? / M Mon amie arrive. Je vais prendre une bière. / F Monsieur, ça fait une heure. Vous voulez manger ? / M Non. Une autre bière, s'il vous plaît.
+? How many people is the table for? = Two. = 2
+? How long has he been waiting? = An hour. = hour/60
+? What's gone wrong with his evening? = His friend hasn't turned up. = stood/not com/didn't/hasn't/not show/no show/never/late/not turn/alone/not there/not here/isn't there/isn't here
+F Je ne mange pas de viande. Vous me conseillez quoi ? / M La salade, madame. / F Mais il y a du jambon dans la salade ! / M Juste un petit peu. / F Bon, et la soupe ? / M Très bonne ! C'est une soupe au poulet.
+? What does he recommend first? = The salad. = salad
+? What does she spot in it? = Ham. = ham
+? What isn't he getting? = She doesn't eat meat. = meat/vegetarian/vego/veggie
+@3
+M C'est bon, ton poulet ? / F Délicieux. Et toi, ton poisson ? / M Bof, il est froid. Je peux goûter ton poulet ? / F Oui, un petit peu. / M Mmm ! Et tes frites ? / F Hé, c'est mes frites ! / M Tu veux mon poisson ? / F Non merci, il est froid !
+? What did he order? = The fish. = fish
+? What does he try to take besides the chicken? = Her chips. = chip/fries
+? Why does he want hers instead of his? = His is cold. = cold
+F Je mange au resto avec mon père, à Londres. / F La carte est en anglais, et mon père parle pas anglais. / F Il me dit : t'inquiète, et il montre un plat sur la carte. / F Dix minutes après, le serveur arrive avec une glace énorme. / F Mon père dit : parfait, c'est exactement ça ! / F Il mange toute la glace, et après, il commande un steak.
+? Why can't her dad read the menu? = It's in English. = english/language
+? What does the waiter bring him? = A huge ice cream. = ice/dessert/gelato
+? How does her dad cover up his mistake? = He pretends it's just what he wanted. = pretend/act/perfect/want/meant/exactly/purpose/eats it/ate it/ordered
+#31
+@2
+M Allô ? T'as pas vu mon téléphone ? / F Non, chais pas où il est. / M Mince ! J'ai pas le temps, moi, je bosse dans dix minutes. / F Attends. Tu m'appelles avec quoi, là ? / M Bah, avec mon téléphone. Ah ! Laisse tomber.
+? What has he lost? = His phone. = phone/mobile
+? How soon does he start work? = In ten minutes. = 10
+? Where was it all along? = In his hand, he was calling on it. = hand/call/using/ear/talking/holding/on it/had it
+F T'as l'air fatigué, toi. / M Ouais, j'ai pas dormi. Y avait une fête chez le voisin. / F Ah, mince ! Et t'as appelé la police ? / M Bah non, pourquoi ? / F Pour le bruit ! / M Mais non, la fête, c'était super. J'y étais !
+? Whose place was the party at? = The neighbour's. = neighbo/next door
+? Who does she think he should have called? = The police. = police/cop
+? Why didn't he complain? = He was at the party himself. = he was at/he was there/went/partying/there/attend/invited/guest/joined/enjoy/fun
+@3
+M On y va ? / F Ouais. Mince, j'ai plus de batterie. / M T'inquiète, y a un chargeur dans ma bagnole. / F Elle est où, ta bagnole ? / M Bah, devant le resto. / F Y a pas de bagnole devant le resto. / M Quoi ? Ah oui, c'est mon frère qui l'a !
+? What does she need? = A charger. = charg/battery/power
+? Where did he think his car was? = Outside the restaurant. = restaurant/outside/front
+? Why isn't it there? = His brother's got it. = brother/bro
+M Mon pote Karim, il dit toujours : t'inquiète. / M On part en week-end, y a plus d'essence dans la bagnole : t'inquiète. / M Y a pas de réseau, on est perdus : t'inquiète. / M On a pas de tente : t'inquiète, y a un hôtel. / M On arrive à l'hôtel, il est fermé. / M Et là, Karim me regarde et il dit : bon, là, je m'inquiète un peu.
+? What does the car run out of? = Petrol. = petrol/fuel/gas
+? What's the problem with the hotel? = It's closed. = closed/shut/not open/isn't open
+? What's different about his mate at the end? = He's finally worried. = worr/panic/stress/concern/nervous/anxious
+#10
+@2
+F Bonjour, elles sont mûres, les pêches ? / M Goûtez, madame ! / F Mmm ! J'en prends deux kilos. / M Voilà. Et avec ceci ? / F Un melon, pour ce soir. / M Ah non, pas ce soir ! Il sera bon dimanche.
+? What does she taste? = A peach. = peach
+? How much does she buy? = Two kilos. = 2
+? Why does he tell her not to eat the melon tonight? = It isn't ripe yet. = ripe/ready/sunday/wait/early/hard/green
+M Un morceau de fromage, s'il vous plaît. / F Comme ça ? / M Non, un peu moins, s'il vous plaît. / F Vous n'aimez pas mon fromage ? / M Si, mais c'est pour mon chat !
+? What is he buying? = Cheese. = cheese
+? Does he want more or less than she offers? = Less. = less/small
+? Why doesn't he need much? = It's for his cat. = cat/kitten
+@3
+M On a tout ? / F Oui, le pain, le beurre, les tomates. / M Et les œufs ? / F Dans le sac, sous tes pommes de terre. / M Sous les pommes de terre ? Mais y en a cinq kilos ! / F Ah, mince. / M Bon, ben ce soir, on mange une omelette !
+? What was in the bag under the potatoes? = The eggs. = egg
+? How many kilos of potatoes are there? = Five. = 5
+? Why are they having an omelette tonight? = The eggs got squashed. = broke/crush/squash/smash/crack/squish/damage
+F Le samedi, je vais au marché pour acheter trois tomates. / F Le premier marchand me dit : goûtez mes fraises ! / F C'est trop bon, du coup j'en prends un kilo. / F Après, y a le miel, le fromage, les olives, le jambon. / F Je rentre à la maison avec quatre gros sacs. / F Je regarde dans les sacs, et là : pas de tomates !
+? What does she taste first? = Strawberries. = strawberr/berr
+? How many bags does she come home with? = Four. = 4
+? What's gone wrong when she gets home? = She forgot the tomatoes she went for. = tomato/forgot/forget
+#12
+@2
+M Bonjour, j'ai mal au dos depuis samedi. / F Qu'est-ce que vous avez fait ? / M J'ai aidé un ami. On a porté son piano. / F Et votre ami, ça va ? / M Oui, très bien. Lui, il a juste ouvert la porte !
+? Since when has his back been sore? = Since Saturday. = saturday
+? What did he move? = A piano. = piano
+? Why is his friend fine? = He only opened the door. = door/didn't carry/didn't lift/didn't help/didn't do/did nothing
+F J'ai très mal aux dents. / M Depuis longtemps ? / F Depuis une semaine. / M Une semaine ? J'appelle le dentiste ! / F Non, non ! C'est bon, je n'ai plus mal !
+? What hurts? = Her teeth. = tooth/teeth
+? How long has it been going on? = A week. = week/7 day
+? Why does she suddenly say she's better? = She's scared of the dentist. = scared/afraid/fear/frighten/dentist/terrif/nervous
+@3
+F Qu'est-ce que vous avez ? / M J'ai très mal à la gorge. / F Depuis quand ? / M Depuis trois jours. / F Vous avez de la fièvre ? / M Non, mais je fais du karaoké. / F Ah ! Combien de fois par semaine ? / M Tous les soirs !
+? What's sore? = His throat. = throat
+? How long has he had it? = Three days. = 3
+? What's he been doing to cause it? = Singing karaoke every night. = sing/sang/karaoke/sung
+M Mon frère a un rhume, un tout petit rhume. / M Mais lui, il reste au lit et il dit : c'est grave, appelle un médecin ! / M Le matin, il a mal à la tête, le soir, il a mal partout. / M Moi, je fais la soupe, je fais le thé, je fais tout. / M Et là, un pote l'appelle : tu viens faire un foot ? / M Deux minutes après, il est dehors, en short !
+? What's his brother actually got? = Just a cold. = cold/sniffle
+? What does he make for his brother? = Soup and tea. = soup/tea
+? What gets his brother out of bed? = A game of soccer. = soccer/football/footy/match/game
+#14
+@2
+F Tu aimes le sport ? / M J'adore ! J'en fais trois fois par semaine. / F Ah bon ? Tu fais quoi ? / M Du foot, de la boxe, du surf. / F Tout ça ? Où ? / M Sur mon canapé, avec les jeux vidéo !
+? How often does he say he does it? = Three times a week. = 3
+? Name one of his sports. = Soccer, boxing or surfing. = soccer/football/footy/box/surf
+? What's the truth about his sport? = It's all video games on the couch. = game/gaming/couch/sofa/virtual/console
+F Tu aimes la musique ? / M Oui, mais pas la guitare ! Chez mes voisins, quelqu'un en fait tous les soirs, c'est horrible. / F Ah, mince. Tu habites où ? / M Rue de la Gare, au numéro douze. / F Au douze ? Moi aussi. Et je fais de la guitare.
+? What instrument can't he stand? = The guitar. = guitar
+? What number does he live at? = Number twelve. = 12
+? What does he find out at the end? = She's the neighbour who plays. = neighbo/next door/same building/same address/same place/she/her
+@3
+F Tu fais quoi, le week-end ? / M J'adore courir dans la nature. / F C'est vrai ? Moi aussi ! Demain, je cours vingt kilomètres. Ça te dit ? / M Vingt ? Euh, à quelle heure ? / F À six heures du matin. / M Ah. En fait, je préfère la lecture.
+? How far is she running tomorrow? = Twenty kilometres. = 20
+? What time does she start? = Six in the morning. = 6
+? What does he suddenly say he'd rather do? = Read. = read/book
+F Mon copain, il adore la cuisine. / F Le dimanche, il prépare un grand repas, ça dure quatre heures. / F Il met de la musique, il chante, il est trop content. / F Le problème, c'est que c'est jamais bon. / F Moi, je dis rien, je dis : mmm, délicieux ! / F Et le soir, quand il dort, je mange une pizza.
+? How long does he spend cooking? = Four hours. = 4
+? What does he do while he's cooking? = Sings to music. = sing/sang/music/song
+? Why does she eat pizza at night? = His cooking's never any good. = never good/bad/terrible/awful/horrible/not good/isn't good/wasn't good/can't cook/not nice/disgust/gross/doesn't like/didn't like/hates
+#15
+@2
+M Ça te dit d'aller au resto vendredi ? / F Vendredi, je peux pas, je travaille. / M Samedi, alors ? / F Samedi, je vois ma sœur. / M Et dimanche ? / F Dimanche, euh, je me lave les cheveux. Une autre fois, peut-être !
+? What does he invite her to do? = Eat out. = restaurant/eat/dinner/meal/lunch
+? Who is she seeing on Saturday? = Her sister. = sister
+? What is she really telling him? = She's not interested. = interest/doesn't want/doesn't like/keen/excuse/reject/means no/saying no/said no/no thanks/no way/never/brush
+F Je suis devant le cinéma. T'es où ? / M Devant le cinéma, moi aussi ! / F Je te vois pas. Moi, je suis en face d'une banque. / M Une banque ? Ici, en face, y a un bar. / F Attends. Y a combien de cinémas dans cette ville ? / M Ah. Deux !
+? What's opposite her? = A bank. = bank
+? And opposite him? = A bar. = bar/pub
+? Why can't they find each other? = They're at two different cinemas. = 2/different/wrong/another/other
+@3
+F Tu fais quoi samedi soir ? / M Je vais sortir, pourquoi ? / F Non, non ! Reste chez toi ! / M Mais pourquoi ? / F Euh, il va pleuvoir. / M Attends, samedi, c'est mon anniversaire. Vous préparez un truc ? / F Mais non ! Au fait, t'aimes le chocolat ?
+? What does she want him to do on Saturday night? = Stay home. = stay/home/not go out/don't go out
+? What excuse does she come up with? = It's going to rain. = rain/weather/wet
+? What is she trying to hide? = A surprise birthday party. = party/surprise/birthday
+M Vendredi, je vais au cinéma avec des potes. / M On se retrouve à huit heures, devant la gare. / M À huit heures, y a personne, juste moi. / M À huit heures et demie, mon pote Paul m'envoie un message : j'arrive ! / M Quand Paul dit j'arrive, en fait, il est sous la douche. / M À neuf heures et quart, ils sont enfin là. / M Du coup, pas de film, on va boire un verre.
+? Where are they meeting? = Outside the station. = station
+? Where is his mate really when he says he's coming? = In the shower. = shower
+? Why do they go for a drink instead of seeing the film? = His mates turned up too late. = late/miss/too long/started

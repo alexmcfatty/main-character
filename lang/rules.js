@@ -1,0 +1,42 @@
+// ---------- the rules: taught when they first apply, brought up again when they matter, fixed on the spot when someone keeps slipping ----------
+// packs/<code>-rules.json: [{k,n,u,say,tag,use,slip,q:[[english,[answers]]]}]. ST.a['='+key] = [slips lately, lessons done, day of the last lesson, last day, times]
+const RULEP={},RULEL=['fr'];let RUS=null;
+async function getRules(){const c=P&&P.code;if(!RULEL.includes(c)||RULEP[c])return RULEP[c];try{const r=await fetch('lang/'+c+'-rules.json');if(r.ok){const x=await r.json();x.forEach(z=>{z.re=new RegExp(z.use,'iu');z.at=P.units.findIndex(u=>u.id===z.u)+1;z.sl=new Set(z.slip)});RULEP[c]=x}}catch(e){}return RULEP[c]}
+const rules_=()=>P&&RULEP[P.code]||[],ruleSt=r=>ST.a['='+r.k]||[0,0,0,0,0],ruleSet=(r,f)=>{const a=ruleSt(r).slice();f(a);a[3]=day();a[4]++;ST.a['='+r.k]=a;return a};
+// which rule did that slip break?
+function slipRule(j){if(!j||!j.d||j.v==='no'||j.v==='none'||!rules_().length)return null;const c=w=>clean(w||'').replace(/'$/,"'");for(const[a,b,w]of j.d){if(!w)continue;const k=a&&b?`${c(a)}>${c(b)}`:b?`-${c(b)}`:`+${c(a)}`;const r=rules_().find(r=>r.sl.has(k));if(r)return r}return null}
+const ruleSlip=r=>ruleSet(r,a=>{a[0]=Math.min(6,a[0]+1)}),ruleGood=t=>{for(const r of rules_()){const a=ST.a['='+r.k];if(a&&a[0]>0&&r.re.test(t))a[0]=Math.max(0,+(a[0]-.34).toFixed(2))}};
+const ruleBad=r=>{const a=ruleSt(r);return a[0]>=2&&(a[2]!==day()||a[0]>=4)},ruleDone=r=>ruleSet(r,a=>{a[0]=Math.max(0,a[0]-1.5);a[1]++;a[2]=day()});
+const RGAP=[1,3,7,16,35],ruleDue=r=>{const a=ruleSt(r);return a[1]>0&&day()-a[2]>=RGAP[Math.min(RGAP.length-1,a[1]-1)]};
+// neighbours in the list are opposites, so take them in pairs
+const ruleQs=(r,n,ok)=>{const L=r.q.filter(q=>!ok||ok(q[1][0])),s=L.length>n?2*rnd(Math.floor((L.length-n)/2)+1):0;return L.slice(s,s+n)};
+const ruleTalk=(t,f)=>t.split(/(\[[^\]]*\])/).map(p=>p[0]==='['?f(p.slice(1,-1)):esc(p)).join('');
+const ruleItems=(r,n)=>ruleQs(r,n).map((q,i)=>({k:i%3===1?'throw':'flip',alts:q[1],e:q[0],u:r.at,rl:r.k}));
+EX.fixr=(x,next)=>{const r=x.r;ruleDone(r);les(`<p class="soft sm">${x.why||'How it works'}</p><h2 class="rl2">${esc(r.n)}</h2><p class="en l">${ruleTalk(r.say,t=>`<b lang="${P.locale}">${esc(t)}</b>`)}</p><div class="exs">${r.q.slice(0,2).map(q=>`<div>${hearB(q[1][0])}<span>${T(q[1][0])}<small>${esc(q[0])}</small></span></div>`).join('')}</div>${btn('n','Try it '+ic('go'))}`,k=>k==='n'&&next(0),'in')};
+const ruleRun=r=>run([{k:'fixr',r,u:r.at},...ruleItems(r,5)],{t:r.n});
+// after an answer on screen: a rule they keep breaking gets its lesson right there
+let WJ=null;function ruleAfter(s,x,g){const r=g&&(g<3||WJ)?slipRule(WJ):null;if(r&&!x.rl)ruleSlip(r);else if(g===3)alts_(x)&&ruleGood((alts_(x)||[''])[0]);WJ=null;if(r&&!s.quiet&&!x.rl&&ruleBad(r)&&!(s.rf||(s.rf=new Set())).has(r.k)){s.rf.add(r.k);s.q.splice(s.i+1,0,{k:'fixr',r,u:r.at,why:'This one keeps catching you. One minute to fix it'},...ruleItems(r,4))}}
+const ruleList=()=>{const L=rules_().filter(r=>r.at<=Math.max(curU(),earOn()?earCur()||1:1));return L.length?`<h2>The rules so far</h2><p class="soft sm">Slip on one twice and it comes back by itself.</p>${L.map(r=>{const a=ruleSt(r);return row('rl:'+r.k,r.n,a[0]>=1?'Needs a bit of work':a[1]>1?'Going well':a[1]?'Learnt':'Have a look')}).join('')}`:''};
+OPEN.rl=k=>{const r=rules_().find(z=>z.k===k);if(r)ruleRun(r)};
+OPEN.rcheck=()=>0;
+
+// ---------- what they already know, from anywhere. Nobody gets taught a word they walked in with ----------
+// lv 2: they just said it from cold. 1: they told us, so it gets asked once, cold, and never taught
+function knowIt(id,lv){const d=day(),a=ST.a[id];if(lv===2)ST.a[id]=[2,d,0,d,(a?a[4]:0)+3];else if(!a)ST.a[id]=[1,0,0,d-1,3];ST.a['!'+id]=[1,0,0,d,1];if(!ST.c[id]){score(id,3);if(lv!==2){ST.c[id][3]=d-1;ST.c[id][2]=d}}}
+const knew=id=>!!ST.a['!'+id];
+// words we haven't taught, sitting in something they got right
+function overheard(t){if(!H||!t)return;const s=' '+wrds(t).map(phW).join(' ')+' ';for(let i=1;i<=P.units.length;i++)for(const id of C.ids(i).w){if(met(id))continue;const w=wrds(C.card(id).w.t).map(phW).join(' ');if(w.length>4&&s.includes(' '+w+' '))knowIt(id,1)}}
+OPEN.know=()=>{const cur=Math.max(1,curU()),on=new Set(),un=P.units.map((u,i)=>i+1).filter(i=>C.ids(i).w.concat(C.ids(i).p).some(id=>!met(id)&&!ST.c[id]));let at=Math.max(0,un.findIndex(i=>i>=cur)),n=0;
+ const pg=()=>{const i=un[at];if(i==null)return page(`<h1>That's all of it</h1><p class="soft">${n?`${n} things marked as known. Each one gets asked once, from cold, and never taught.`:'Nothing left to mark.'}</p>${btn('v:path','Done')}`,()=>{},{t:''});const z=C.ids(i),L=[...z.w,...z.p].filter(id=>!met(id)&&!ST.c[id]);
+  page(`<h1>What you already know</h1><p class="soft">${esc(unit(i).n)}. Tap the ones you could say without help. I'll ask you each one once, and skip the lesson.</p><div class="kw">${L.map(id=>{const c=C.card(id),t=c.alts?c.alts[0]:c.w.t;return`<button type="button" class="chip" data-k="kn:${id}" aria-pressed="false"><b lang="${P.locale}">${esc(t)}</b><small>${esc(c.alts?c.e:c.w.e)}</small></button>`}).join('')}</div>${btn('kx','Next place '+ic('go'))}<div class="au">${lnk('ka','I know all of these','c')}${lnk('kd','That\'s all I know','c')}</div>`,(k,b)=>{if(k.startsWith('kn:')){const id=k.slice(3);on.has(id)?on.delete(id):on.add(id);b.setAttribute('aria-pressed',on.has(id));vib(6);return 1}if(k==='ka')L.forEach(id=>on.add(id));if(k==='ka'||k==='kx'||k==='kd'){on.forEach(id=>knowIt(id,1));n+=on.size;on.clear();save();at=k==='kd'?1e9:at+1;pg();return 1}},{t:''})};G.kn=1;saveG();pg()};
+// the first couple of lessons only look around: a few things from every place in the course, whatever level they think they are
+const DISC=()=>ST.a['!disc']||[0,1,0,0,0],discOn=()=>earOn()&&DISC()[0]<2&&!DISC()[2];
+const discSet=(n,pos,end)=>{ST.a['!disc']=[n,pos,end?1:0,day(),DISC()[4]+1];save()};
+// three from a place to start with, from different groups, plus a line. Any luck and the rest of the place gets asked too
+function discPick(i){const z=C.ids(i),free=id=>!met(id)&&!ST.c[id],G_={};z.w.filter(free).forEach(id=>{const g=C.card(id).g;(G_[g]=G_[g]||[]).push(id)});const W=shuf(Object.values(G_)).map(L=>L.slice().sort((a,b)=>C.card(a).w.t.length-C.card(b).w.t.length)),f=[];for(let k=0;f.length<3&&W.some(L=>L[k]);k++)W.forEach(L=>f.length<3&&L[k]&&f.push(L[k]));const p=z.p.filter(free);if(p.length)f.push(p[0]);return{first:f,rest:[...z.w,...z.p].filter(id=>free(id)&&!f.includes(id))}}
+OPEN.disc=()=>{const D=DISC();let i=Math.max(1,D[1]),q=[],hits=0,asked=0,dry=0,got=0;const N=P.units.length,cap=60,id0=++RUN;SS={t:'What you know',id:id0,f:.03};
+ const end=()=>{const all=i>N||dry>=20&&D[0]>0;discSet(D[0]+1,i,all);G.kn=1;saveG();SS=null;NOW=null;page(`<h1>${got?`You already know ${got}`:'A clean start'}</h1><p class="soft">${got?`I won't teach you ${got===1?'that one':'those'}. Each gets asked once, from cold, to make sure it's really there.`:'Nothing to skip, so we start from the very beginning.'}${all?'':' Next lesson I\'ll look through the rest.'}</p>${btn('v:path','Go to the journey')}${all?'':btn('disc','Keep looking now','g')}`,()=>{},{t:''})};
+ const fill_=()=>{while(!q.length){if(hits){const r=discPick(i).rest;hits=0;if(r.length&&!fill_.r){fill_.r=1;q=shuf(r);return 1}}if(fill_.on){i++;fill_.on=0;fill_.r=0}if(i>N)return 0;q=discPick(i).first;fill_.on=1;fill_.r=0}return 1};
+ const nx=()=>{if(RUN!==id0)return;if(asked>=cap||dry>=20||!fill_())return end();const id=q.shift(),c=C.card(id),t=c.alts?c.alts[0]:c.w.t,e=c.alts?c.e:c.w.e;let dn=0,tm=0;scene(i,'close');NOW={ok:0,x:{k:'disc',id}};
+  const go=ok=>{asked++;if(ok){knowIt(id,1);got++;hits++;dry=0}else dry++;save();barTo(Math.min(1,asked/cap));nx()};
+  les(`<p class="soft sm" id="dq">Do you know this one?</p>${F(t,'xl')}<p class="en kmean" id="km" style="visibility:hidden">${esc(e)}</p>${au(t)}<div class="kyn"><button type="button" class="btn g" data-k="kno">Not yet</button><button type="button" class="btn" data-k="kyes">I know it</button></div>`,k=>{if(dn&&k==='kno'){clearTimeout(tm);return go(0)}if(dn||k!=='kno'&&k!=='kyes')return;dn=1;hush();if(k==='kno')return wait(TEST?0:60).then(()=>go(0));vib(10);$('km').style.visibility='';$('dq').textContent='It means';const y=q1('[data-k=kyes]'),n=q1('[data-k=kno]');y.disabled=true;n.textContent='Oops, no';tm=setTimeout(()=>RUN===id0&&go(1),TEST?0:1100)},'in');speak(t,{p:1,sex:asked%2?'f':'m'})};nx()};

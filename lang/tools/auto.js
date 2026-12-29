@@ -8,6 +8,7 @@ function look(where){count.screens=(count.screens||0)+1;const W=innerWidth;if(do
  const p=$1('.pan');if(p&&p.scrollHeight>p.clientHeight+2)note('scrolls',`${where} +${p.scrollHeight-p.clientHeight}`);
  const t=$1('#ui').innerText;if(/undefined|NaN|\[object|null\b/.test(t))note('text',where+': '+t.match(/.{0,30}(undefined|NaN|\[object|null\b).{0,20}/)[0]);if(/—/.test(t))note('dash',where);if(!t.trim())note('blank',where)}
 const wrong=.18;async function act(){const N=L().NOW,x=N&&N.x,C=L().C;
+ if($1('[data-k=sk1]'))return click(rn()<.5?'sk1':'disc');if($1('[data-k=kyes]')){count.disc=(count.disc||0)+1;return click(rn()<.3?'kyes':'kno')}if(x&&x.k==='fixr')count.fixr=(count.fixr||0)+1;
  if($1('.gr'))return click('g:'+(rn()<.15?1:rn()<.3?2:3));if($1('.dock.one'))return click(rn()<.06?'nt':'r');if($1('#mk')&&$1('#mk').dataset.k==='spk'&&!$1('.vd')&&rn()<.02)click('spk');
  if($1('[data-k=n]'))return click('n');
  if(x&&x.k==='throw'&&!$1('#dock')){const T=N.T,bad=rn()<wrong;const left=$a('#tray .ti');let list=T.map(t=>t.t);if(bad)list=list.slice().reverse();for(const w of list){const b=$a('#tray .ti').find(e=>e.dataset.t===w);if(b){b.click();await sl(0)}}if(rn()<.2){const b=$1('#line .ti');if(b){b.click();await sl(0);b.click()}}if(!$1('[data-k=n]'))click('c');if(!$1('[data-k=n]')){for(const b of $a('#line .ti'))b.click();for(const w of T.map(t=>t.t)){const b=$a('#tray .ti').find(e=>e.dataset.t===w);if(b)b.click()}if(!$1('[data-k=n]'))click('c')}if(!$1('[data-k=n]')){note('throw stuck',T.map(t=>t.t).join('|'));return 0}return 1}
@@ -36,7 +37,7 @@ const ended=()=>!L().SS;
 const ready=async()=>{for(let i=0;i<400&&!(L()&&L().P&&!($1('.pg')&&/Getting/.test($1('.pg').innerText)));i++)await sl(10);if(document.fonts)await document.fonts.ready};
 if(D==='auto'){document.body.classList.add('still');await ready();const l=L(),P=l.P;const from=+q.get('from')||1,to=Math.min(P.units.length,+q.get('to')||99);
  if(from===1){look('welcome');click('w:2');await play('placement',ended);look('placed');click('v:today');look('today0')}
- l.ST.c={};l.ST.u={};l.ST.on='x';l.save();l.home();look('today1');
+ l.ST.c={};l.ST.u={};l.ST.a={'!disc':[2,1,1,0,1]};l.ST.on='x';l.save();l.home();look('today1');
  for(let i=1;i<from;i++)l.ST.u[i]={s:31,v:1};l.save();
  for(let i=from;i<=to;i++){for(const s of[1,2,4,32,8]){l.home();look('today');await sl(1);l.OPEN.step(i+'.'+s);const ok=await play(`${i}.${s}`,ended);look(`${i}.${s} end`);if(!ok){l.home()}const b=(l.ST.u[i]||{}).s|0;if(!(b&s))note('not ticked',i+'.'+s)}
   if($1('[data-k=log]')){click('log');look('log')}l.home();l.OPEN.step(i+'.16');look('real');click('did');look('after real');

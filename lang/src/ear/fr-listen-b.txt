@@ -1,0 +1,305 @@
+// Longer scenes for the ear, levels 2 and 3. Format in FORMAT-listen.md
+#29
+@2
+F Tu te lèves à quelle heure, d'habitude ? / M À cinq heures. / F Cinq heures ! Tu vas courir ? / M Non, c'est mon chat. À cinq heures, il a faim. / F Et après, tu dors ? / M Moi, non. Lui, oui !
+? What time does he get up? = Five. = 5
+? What does she guess he's getting up to do? = Go for a run. = run/jog
+? Why is he really up that early? = His cat is hungry. = cat/feed
+F Allô ? Tu es où ? / M Dans le bus. Je rentre vers sept heures. / F Tu peux faire les courses ? / M D'accord. Et qui prépare le dîner ? / F Toi ! Moi, je prends un bain.
+? Where is he when she rings? = On the bus. = bus
+? What time will he get home? = Around seven. = 7
+? Why isn't she making dinner? = She's having a bath. = bath/tub
+@3
+M T'es prête ? On part dans cinq minutes ! / F Ben non, j'attends la salle de bains. / M Encore ? Y a qui dedans ? / F Mon frère. Il est là depuis une heure. / M Une heure ! Mais il fait quoi ? / F Il chante. / M À six heures du matin ? / F Ouais, tous les jours. Les voisins en ont marre.
+? How soon are they meant to leave? = In five minutes. = 5
+? What is she waiting for? = The bathroom. Her brother's in it. = bathroom/shower/brother
+? Why are the neighbours fed up? = Her brother sings at six every morning. = sing/song
+M Moi, je travaille la nuit, dans une boulangerie. / M Je me lève à dix heures du soir. / M Je prends mon petit déjeuner, et ma copine, elle, elle se couche. / M Je fais du pain jusqu'à six heures du matin. / M Après, je rentre, et elle, elle se lève. / M Du coup, on se voit dix minutes par jour. / M Mais bon, y a toujours du pain frais à la maison !
+? What does he make at work? = Bread. = bread/bak/baguette
+? What time does he get up? = Ten at night. = 10/22
+? What's hard about it for him and his girlfriend? = They only see each other ten minutes a day. = 10 minutes/see each other/see her/see him/opposite/hardly/barely/never/time together
+#16
+@2
+M C'est ta sœur, là, sur la photo ? / F Non, c'est ma mère ! / M Ta mère ? Elle a quel âge ? / F Cinquante-deux ans. Et elle est plus sportive que moi. / M Elle fait quoi, comme sport ? / F De la boxe !
+? Who's in the photo? = Her mum. = mum/mother/mom
+? How old is she? = Fifty-two. = 52
+? What sport does she do? = Boxing. = box
+F Tu t'entends bien avec ton coloc ? / M Oui, il est très gentil. Mais il est trop bavard. / F Il te parle le matin ? / M Non, il parle à son poisson ! / F À son poisson ? C'est bizarre ! / M Oui. Et le poisson a l'air triste.
+? What's his housemate's one flaw? = He talks too much. = talk/chat
+? Who does he talk to in the morning? = His fish. = fish
+? How does the listener seem to be taking it? = It looks sad. = sad/unhappy/miserable/depressed
+@3
+F C'est ton frère, le grand, là ? / M Lequel ? / F Celui avec le pull rouge. Il est trop beau ! / M Ah non, lui, c'est mon cousin. / F Et il est célibataire ? / M Ben non, il se marie samedi. / F Samedi ? Oh non ! / M Par contre, mon frère, il est célibataire. Il est là, il dort sur le canapé.
+? Who is the guy in the red jumper? = His cousin. = cousin
+? Why is she out of luck? = He's getting married on Saturday. = married/marry/wedding/engaged/fiance
+? What is the brother doing? = Sleeping on the couch. = sleep/asleep/nap/couch/sofa/lounge
+F Ma grand-mère a quatre-vingts ans, et elle est plus têtue que moi. / F Elle habite toute seule, dans une petite maison à la campagne. / F Elle a pas la télé, mais elle a une moto. / F Tous les dimanches, elle fait trente kilomètres pour venir manger chez nous. / F Mon père, il a peur, il veut lui acheter une voiture. / F Mais elle, elle dit toujours : les voitures, c'est pour les vieux !
+? How old is her grandmother? = Eighty. = 80
+? How does she get to Sunday lunch? = On her motorbike. = motor/bike
+? Why doesn't she want a car? = She says cars are for old people. = old people/for old/old folk/elderly/oldies/not old/isn't old
+#30
+@2
+F Entre ! Donne-moi ta veste. / M Merci. Tiens, c'est pour toi. / F Oh, un gâteau ! C'est gentil. / M Ça sent bon ! Tu prépares quoi ? / F Rien, c'est le voisin qui cuisine. Nous, on commande des pizzas !
+? What did he bring? = A cake. = cake
+? Who's making that good smell? = The neighbour. = neighbour/neighbor/next door
+? What are the two of them going to eat? = Pizza. = pizza
+M Tu veux encore un peu de poulet ? / F Non merci. C'est délicieux, mais je n'ai plus faim. / M Dommage. Il y a une tarte au chocolat. / F Ah ! Alors, je veux bien. / M Un petit morceau ? / F Non, un gros !
+? What does she turn down? = More chicken. = chicken/chook
+? What reason does she give? = She's full. = full/not hungry/isn't hungry/no longer hungry/wasn't hungry/enough
+? What changes her mind? = Chocolate tart. = choc/tart/dessert/pie
+@3
+F Salut ! Mais… qu'est-ce que tu fais là ? / M Ben, je viens dîner. Il est huit heures ! / F Oui, mais le dîner, c'est demain ! / M Quoi ? On est pas vendredi ? / F Non, on est jeudi. / M La honte ! Bon, je rentre, désolé. / F Mais non, reste ! Y a de la soupe, et tu peux mettre la table.
+? What time does he turn up? = Eight o'clock. = 8
+? What did he get wrong? = The day. Dinner's tomorrow. = day/tomorrow/date/night/early
+? How does it end? = He stays for soup. = stay/soup/set table
+M Ce soir, je mange chez les parents de ma copine, pour la première fois. / M Sa mère est adorable, elle me tutoie tout de suite. / M Son père, lui, il parle pas, il me regarde. / M Et là, leur chien arrive, et il mange mon steak ! / M Moi, je dis : c'est pas grave, j'ai plus faim. / M Et son père, il rigole, et il me donne la moitié de son steak.
+? Whose place is he at? = His girlfriend's parents' place. = parent/girlfriend/in law
+? What happens to his steak? = The dog eats it. = dog
+? How can you tell the dad likes him in the end? = He laughs and gives him half his steak. = laugh/half/shar/give/gave
+#17
+@2
+M Alors, ton week-end ? / F Samedi, j'ai joué au foot avec des collègues. / M Et vous avez gagné ? / F Non, on a perdu neuf à zéro. / M Neuf à zéro ! Contre qui ? / F Contre des enfants de dix ans.
+? What did she play on Saturday? = Soccer. = soccer/football/footy
+? How many goals did the other side score? = Nine. = 9
+? Why is the result so embarrassing? = They lost to ten-year-old kids. = kid/child/10
+F Qu'est-ce que tu as fait hier soir ? / M J'ai cuisiné pour ma copine. Des pâtes au saumon. / F Oh, c'est mignon ! C'était bon ? / M Non. J'ai oublié les pâtes sur le feu ! / F Oh là là. Et vous avez mangé quoi ? / M Un sandwich, dans la voiture.
+? What was he making? = Salmon pasta. = pasta/salmon/spaghetti
+? What went wrong? = He forgot it on the stove. = forgot/forget/burn/stove/overcook/left
+? How did dinner end up? = A sandwich in the car. = sandwich/car
+@3
+M T'as fait quoi samedi soir ? / F Rien. J'ai lu un livre, et j'ai dormi. / M T'as pas vu mon message ? / F Quel message ? / M Ben, pour mon anniversaire ! On a fait la fête chez moi. / F Oh non ! J'avais oublié mon téléphone au bureau. / M C'est pas grave, y avait quarante personnes. / F Quarante ? Et personne m'a cherchée ?
+? What did she do on Saturday night? = Read a book and slept. = read/book/sleep/slept/nothing
+? What did she miss? = His birthday party. = birthday/party
+? Why didn't she know about it? = She'd left her phone at work. = phone/message/text
+F Samedi, j'ai aidé un ami à déménager. / F Chez lui, c'est au sixième étage, sans ascenseur. / F On a descendu le canapé, le lit, le frigo, tout. / F Le soir, on a mangé une pizza par terre, on était morts. / F Et là, sa copine a appelé. / F Elle a dit : en fait, je préfère l'ancien appart. / F Du coup, dimanche, on a tout remonté !
+? What was she helping a friend do? = Move house. = move/moving/shift
+? What made it such hard work? = Sixth floor, no lift. = lift/elevator/6/6th/sixth/stair
+? What did they end up doing on Sunday? = Carrying it all back up. = back/again/return
+#13
+@2
+F Vous faites quoi dans la vie ? / M Je suis coach sportif. Et vous ? / F Moi, je fais des gâteaux. J'ai un petit magasin. / M Ah ! Mes clients adorent les gâteaux. / F Oui, je sais. Ils viennent chez moi tous les matins !
+? What does he do? = He's a personal trainer. = trainer/coach/pt/fitness
+? What does she make? = Cakes. = cake
+? What does she know that he doesn't? = His clients come to her shop every morning. = client/customer/every morning/every day/her shop
+M Tu commences à quelle heure ? / F À neuf heures, dans un bureau. / M Et ça te plaît ? / F Non, c'est ennuyeux. Et mon patron crie tout le temps. / M Alors, pourquoi tu restes ? / F Parce que c'est mon père.
+? Where does she work? = In an office. = office
+? What's her boss like? = He yells all the time. = yell/shout/scream/loud
+? Why doesn't she leave? = The boss is her dad. = dad/father
+@3
+F Bonjour, vous cherchez du travail ? / M Oui, je suis mécanicien. / F Parfait. Vous avez le permis ? / M Ah non, je conduis pas. / F Un mécanicien qui conduit pas ? / M Ben non, moi, je répare des vélos. / F Mais ici, on répare des camions ! / M C'est pas grave, j'apprends vite.
+? What's his trade? = He's a mechanic. = mechanic
+? What can't he do? = Drive. = driv/licence/license
+? Why is he the wrong person for this place? = He fixes bikes and they fix trucks. = bike/bicycle/cycl/truck/lorries/lorry
+M Je suis prof d'histoire dans un lycée. / M Le premier jour, j'étais super stressé. / M J'arrive dans la classe, je dis bonjour, et je commence à parler. / M Au bout de vingt minutes, une fille lève la main. / M Elle me dit : monsieur, ici, c'est le cours d'anglais. / M La honte ! J'étais dans la mauvaise salle. / M Et le prof d'anglais, lui, il était assis au fond, il écoutait !
+? What does he teach? = History. = history
+? How long did he talk before someone spoke up? = Twenty minutes. = 20
+? What had he done wrong? = He was in the wrong room. = wrong/english
+#32
+@2
+F On fait quoi dimanche ? / M On va au lac ? Il va faire beau. / F D'accord. On y va à vélo ? / M À vélo ? C'est à soixante kilomètres ! / F Alors, en train ? / M Oui. Comme ça, je peux dormir !
+? Where do they want to go? = To the lake. = lake
+? What's wrong with her first idea? = It's sixty kilometres, too far to ride. = far/60/long
+? Why does he like the train? = He can sleep. = sleep/nap/rest/snooze
+M Regarde, il neige ! / F En avril ? C'est bizarre. / M On ne peut pas prendre la voiture. / F Tant pis. On reste ici et on fait une fondue. / M On a du fromage ? / F Non, mais la voisine en a. Vas-y !
+? What's the weather doing? = Snowing. = snow
+? What month is it? = April. = april
+? Why does he have to go next door? = To get some cheese. = chees
+@3
+F T'as pris les manteaux ? / M Ben non, il fait trente degrés ! / F Oui, ici. Mais là-haut, il fait cinq degrés. / M Cinq ? En juillet ? / F On va à la montagne, hein, pas à la plage ! / M Mais moi, je suis en short ! / F Et t'as mis quoi dans ton sac ? / M Ben… une serviette et des lunettes de soleil.
+? What didn't he bring? = The coats. = coat/jacket
+? How warm is it where they're going? = Five degrees. = 5
+? What's he actually dressed and packed for? = The beach. = beach/swim/summer/hot/heat/warm/sun
+F En août, on est partis camper en forêt avec des amis. / F Le premier jour, il faisait super beau. / F Mais la nuit, y a eu un orage énorme, et la tente est partie avec le vent ! / F Du coup, on a dormi dans la voiture. / F On était cinq, dans une toute petite voiture, avec un chien mouillé. / F Et le matin, on a retrouvé la tente… dans un arbre !
+? Where were they camping? = In a forest. = forest/wood/bush
+? Where did they end up sleeping? = In the car. = car
+? Where did the tent turn up? = In a tree. = tree
+#18
+@2
+M Tu es allée au Portugal ? C'était comment ? / F Magnifique ! Mais j'ai perdu ma valise. / M Oh non ! Et qu'est-ce que tu as fait ? / F J'ai acheté un maillot de bain et un t-shirt. / M C'est tout ? / F Oui ! Je suis restée dix jours à la plage.
+? Which country did she go to? = Portugal. = portugal
+? What went wrong? = She lost her suitcase. = suitcase/bag/luggage/case
+? Why did she get by with so few clothes? = She spent ten days at the beach. = beach/swim
+F Tu es rentré à quelle heure ? / M À trois heures du matin. / F Trois heures ! Pourquoi ? / M Je suis tombé en panne à la campagne. / F Et qui t'a aidé ? / M Un vieux monsieur, avec son tracteur !
+? What time did he get home? = Three in the morning. = 3
+? What happened on the way? = He broke down. = broke/break
+? What got him out of trouble? = An old man with a tractor. = tractor/farmer/old man/old guy/old bloke
+@3
+F Alors, l'Italie, c'était bien ? / M Ben, je suis jamais arrivé en Italie. / F Comment ça ? / M J'ai pris le mauvais train. / F Et t'es arrivé où, du coup ? / M À Bruxelles ! / F Mais c'est pas du tout la même direction ! / M Ouais, mais franchement, les frites étaient géniales.
+? Where was he meant to go? = Italy. = italy
+? Why didn't he make it? = He took the wrong train. = wrong
+? What was the upside of where he ended up? = The chips were awesome. = chip/fries/food/frites
+F Il y a cinq ans, je suis partie en Grèce toute seule. / F Le premier jour, j'ai loué un vélo et je me suis perdue. / F Je suis arrivée dans un petit village, j'avais chaud, j'avais soif. / F Une vieille dame m'a vue, et elle m'a dit : entre, entre ! / F Chez elle, y avait cinquante personnes, c'était un mariage ! / F J'ai dansé jusqu'à deux heures du matin. / F Et maintenant, je retourne les voir tous les étés.
+? How was she getting around when she got lost? = On a hired bike. = bike/bicycle/cycl/riding
+? What was going on at the old lady's house? = A wedding. = wedding/marriage/married
+? How can you tell they've stayed friends? = She goes back to see them every summer. = back/summer/every year/return/visit
+#21
+@2
+F J'aime bien ta chemise. / M Merci, elle est à mon frère. / F Et la voiture ? / M À mon frère aussi. / F Et ce beau sourire ? / M Ah non, ça, c'est à moi !
+? What does she compliment first? = His shirt. = shirt
+? Whose car is it? = His brother's. = brother/bro
+? What does he say is really his own? = His smile. = smil
+F Désolée, je suis en retard ! / M Ce n'est pas grave. J'ai parlé avec la serveuse. / F Ah oui ? De quoi ? / M De toi. Elle dit que tu viens ici tous les mardis. / F Oui… C'est ma sœur !
+? Why does she say sorry? = She's late. = late
+? What has he found out about her? = She comes here every Tuesday. = tuesday/every week/regular/weekly
+? How does the waitress know so much? = She's her sister. = sister
+@3
+F Et toi, c'est quoi, ton rêve ? / M Tu vas rigoler. / F Mais non, promis ! / M J'aimerais vivre à la campagne, avec dix chiens. / F Dix chiens ? Sérieux ? / M Tu vois, tu rigoles ! / F Non, je te trouve mignon. Ma grand-mère, elle en a douze. / M Douze ? Bon, on va la voir quand ?
+? Why doesn't he want to tell her at first? = He thinks she'll laugh. = laugh/fun/joke/tease/silly
+? What does he dream of? = Living in the country with ten dogs. = dog/country
+? Why is he so keen to meet her grandmother? = She's got twelve dogs. = dog/12
+M Ma copine, je l'ai rencontrée grâce à la pluie. / M J'avais pas de parapluie, et elle m'a dit : viens, on partage. / M On a marché une demi-heure, et on a parlé de tout. / M Devant chez moi, j'étais trop timide, j'ai juste dit merci. / M Et là, je vois que j'ai encore son parapluie ! / M Du coup, je l'ai attendue tous les matins au même endroit. / M Le quatrième jour, elle est arrivée, et elle m'a dit : enfin !
+? What did she share with him? = Her umbrella. = umbrella/brolly
+? Why did he only say thanks at his door? = He was too shy. = shy/timid/nervous
+? How did he find her again? = He waited in the same spot every morning. = wait/same place/same spot/every morning/every day
+#11
+@2
+F Bonjour, je cherche une robe rouge pour un mariage. / M Voilà. Vous voulez l'essayer ? / F Oui. Alors, elle me va bien ? / M Elle est parfaite ! C'est votre mariage ? / F Non, c'est le mariage de mon ex.
+? What colour dress is she after? = Red. = red
+? What does he think of it on her? = It's perfect. = perfect/suit/great/good
+? Whose wedding is it? = Her ex's. = ex/exes/former/old boyfriend
+M Ce pull est trop petit. Vous avez la taille au-dessus ? / F Monsieur, c'est un pull pour enfants. / M Ah ! Et les pulls pour hommes ? / F Au fond, à droite. / M Mais moi, je veux le pull avec le dinosaure !
+? What is he trying on? = A jumper. = jumper/sweater/pullover/jersey
+? Why doesn't it fit? = It's a kids' one. = kid/child
+? Why won't he just take a men's one? = He wants the one with the dinosaur. = dino
+@3
+F Alors, ça me va ? / M Ouais, c'est bien. / F T'as pas regardé, t'es sur ton téléphone ! / M Mais si ! La robe bleue, elle est super. / F Elle est verte. / M Ah. Ben, elle est super en vert aussi ! / F T'en as marre, hein ? / M Ça fait trois heures, et on est encore dans le premier magasin !
+? What is he looking at instead of her? = His phone. = phone/mobile
+? What colour is the dress really? = Green. = green
+? Why has he had enough? = Three hours, and it's still the first shop. = 3/hour/1st shop/first shop/same shop/too long
+F Hier, j'ai acheté des chaussures, cinquante euros. / F Dans le magasin, elles étaient parfaites. / F Je rentre chez moi, j'ouvre la boîte, et là, je vois deux chaussures gauches ! / F Du coup, je retourne au magasin. / F Et devant moi, y a une dame avec la même boîte. / F Elle, elle avait deux chaussures droites ! / F On a bien rigolé, et on est allées boire un café ensemble.
+? How much were the shoes? = Fifty euros. = 50
+? What was wrong with them? = They were both left shoes. = left/same foot
+? How did it get sorted out? = Another woman had the two right ones. = woman/lady/right/swap/exchang/trade/someone else/customer
+#19
+@2
+F Bonjour, je voudrais prendre rendez-vous. / M Oui, pour quel jour ? / F Jeudi, si possible. C'est pour une coupe de cheveux. / M Une coupe de cheveux ? Madame, ici, c'est un garage ! / F Ah ! Et vous pouvez regarder ma voiture ?
+? Which day does she want? = Thursday. = thursday
+? What does she want done? = A haircut. = hair
+? What kind of place has she rung? = A garage. = garage/mechanic
+F Bonjour, je voudrais laisser un message pour le patron. / M Oui, c'est de la part de qui ? / F De sa femme. Ses clés sont dans mon sac. / M Ah ! Vous pouvez passer au bureau ? / F Non. Je suis dans le train pour Nice !
+? Who's calling? = The boss's wife. = wife
+? Where are his keys? = In her bag. = bag/purse/handbag
+? Why can't she drop them off? = She's on a train to Nice. = train/nice
+@3
+M Allô, oui ? / F Bonjour, je vous appelle pour réserver une table. / M Euh… pour combien de personnes ? / F Huit, samedi soir. En terrasse, si possible. / M Ah, j'ai pas de terrasse, moi, j'ai un petit balcon. / F C'est pas le restaurant Le Port ? / M Ben non, madame, vous êtes chez moi ! / F Oh, pardon !
+? How many people is the booking for? = Eight. = 8
+? What has he got instead of a terrace? = A little balcony. = balcon
+? What's the mix-up? = She rang someone's home, not the restaurant. = home/house/wrong number/not restaurant/isn't restaurant/his place/wrong place/apartment/flat
+M La semaine dernière, j'ai appelé pour changer la date d'un rendez-vous. / M On m'a dit : ne quittez pas. / M Alors j'ai attendu, avec la petite musique, pendant quarante minutes. / M J'ai fait la vaisselle, j'ai fait le ménage, j'ai tout fait ! / M Et enfin, une dame me répond : bonjour, c'est à quel nom ? / M Et là, plus de batterie ! / M Le pire, c'est que je chante encore la musique.
+? What was he trying to change? = The date of an appointment. = appointment/date/booking/meeting
+? How long was he on hold? = Forty minutes. = 40
+? What went wrong when someone finally answered? = His phone went flat. = battery/flat/died/dead/charge
+#20
+@2
+M Excusez-moi, il y a une erreur dans l'addition. / F Ah bon ? Où ça ? / M Il y a trois desserts, et je suis seul. / F Oui, monsieur. Vous avez mangé trois desserts. / M Ah oui, c'est vrai. Ils étaient très bons !
+? What does he complain about? = The bill. = bill/check
+? How many desserts are on it? = Three. = 3
+? So who was right, and why? = She was. He ate all three. = she/waitress/ate/eat/eaten/her
+F Bonjour, on m'a volé mon vélo ! / M Quand ça ? / F Il y a dix minutes, devant la boulangerie. / M Il est comment ? / F Petit et rouge. / M Comme le vélo là-bas, devant la pharmacie ?
+? What does she say was stolen? = Her bike. = bike/bicycle/cycle
+? What does it look like? = Small and red. = red/small/little
+? Where does it seem to be really? = Outside the chemist. = chemist/pharmacy
+@3
+M Bonjour, je voudrais être remboursé pour ce réveil. / F Il marche pas ? / M Si, si, il marche très bien. / F Alors, c'est quoi, le problème ? / M Il sonne tous les matins à six heures ! / F Ben oui, monsieur, c'est un réveil. / M Oui, mais moi, à six heures, je dors !
+? What is he bringing back? = An alarm clock. = alarm/clock
+? What time does it go off? = Six. = 6
+? Why does he want his money back? = It wakes him up, and he wants to sleep. = sleep/asleep/wake/woke/waking
+F La semaine dernière, j'ai laissé mon téléphone dans un taxi. / F Du coup, j'ai appelé mon numéro avec le téléphone d'un ami. / F Et là, c'est un petit garçon qui répond ! / F Il me dit : j'adore votre chien, il est trop drôle. / F En fait, il regardait toutes mes photos ! / F Sa mère m'a rendu le téléphone une heure après. / F Et le petit, il m'a demandé : je peux garder la photo du chien ?
+? Where did she leave her phone? = In a taxi. = taxi/cab
+? Who picked up when she rang it? = A little boy. = boy/kid/child
+? How did he know about her dog? = He was going through her photos. = photo/picture/pic/pics
+#22
+@2
+F Voilà l'appartement. Il est petit, mais très lumineux. / M Oui, mais… il n'y a pas de cuisine ? / F Si, elle est dans la salle de bains. / M Dans la salle de bains ? / F Oui, c'est pratique ! Vous pouvez cuisiner sous la douche.
+? What's good about the flat? = It's bright. = bright/light/sunny/sunlight
+? Where's the kitchen? = In the bathroom. = bathroom
+? How does she try to sell him on that? = It's handy, you can cook in the shower. = shower/practical/handy/convenient/same time
+M Le loyer est de combien ? / F Trois cents euros par mois. / M C'est tout ? Et c'est bien situé ! / F Oui, le métro est juste là. / M Alors, c'est quoi, le problème ? / F C'est au dixième étage, et il n'y a pas d'ascenseur.
+? How much is the rent? = Three hundred euros a month. = 300
+? What's right nearby? = The metro. = metro/train/station/subway/underground
+? Why is it so cheap? = It's on the tenth floor with no lift. = lift/elevator/10/10th/tenth/stair
+@3
+F Alors, la chambre te plaît ? / M Ouais, elle est super. Vous êtes combien dans la coloc ? / F On est trois, plus le serpent. / M Le serpent ? / F Ouais, il est gentil, il dort tout le temps. / M Et il dort où ? / F Ben, ici, dans ta chambre. Y a plus de soleil. / M Ah… Je crois que j'ai besoin de réfléchir.
+? How many people live there? = Three. = 3
+? What pet have they got? = A snake. = snake/python
+? Why does he suddenly need to think about it? = The snake sleeps in that room. = snake/room/sleep
+M Quand je suis arrivé à Rennes, j'ai visité quinze appartements. / M Le premier était trop cher, le deuxième était trop sombre, et le troisième sentait le poisson. / M Enfin, j'ai trouvé un petit studio, tout neuf, avec un balcon. / M J'ai dit tout de suite : je le prends ! / M Le premier soir, j'entends quelqu'un chanter, super fort. / M C'était ma voisine, elle chante à l'opéra. / M Au début, j'en avais marre, mais maintenant, je vais à tous ses concerts !
+? How many flats did he look at? = Fifteen. = 15
+? What was wrong with the third one? = It smelled of fish. = fish/smel/stink/stank
+? How can you tell he's come around to his neighbour? = He goes to all her concerts. = concert/show/gig/performance/watch
+#23
+@2
+F Tu étais comment, enfant ? / M J'avais peur de tout. Du noir, des chiens, de l'eau. / F De l'eau ? Mais tu es prof de surf ! / M Oui. Un jour, mon frère m'a poussé dans la mer. / F Et maintenant, tu n'as plus peur ? / M Si, des chiens !
+? What does he do for work now? = He teaches surfing. = surf
+? What did his brother do to him? = Pushed him in the sea. = push/shove/threw/throw/chuck
+? What is he still scared of? = Dogs. = dog
+M Avant, cet hôtel, c'était une école. / F Tu allais à cette école ? / M Oui, et je détestais ça ! / F Et on dort où, ce soir ? / M Chambre douze. C'était ma salle de maths !
+? What did the building use to be? = A school. = school
+? How did he feel about the place back then? = He hated it. = hate/not like/didn't like/dislike
+? What's funny about their room tonight? = It was his maths classroom. = math/class
+@3
+F Quand j'étais petite, on avait pas de portable. / M Et vous faisiez comment, pour voir vos amis ? / F Ben, on allait chez eux, à vélo. / M Et s'ils étaient pas là ? / F On attendait devant la porte, et on jouait avec leur chien. / M Pendant combien de temps ? / F Une heure, deux heures, ça dépendait. / M La vache ! Moi, après cinq minutes, j'en ai marre.
+? What didn't they have when she was little? = Mobile phones. = phone/mobile
+? What did they do while they waited for their friends? = Played with the dog. = dog
+? How is he different? = He's fed up after five minutes. = 5/patien/impatient/can't wait/fed up/bored/sick of
+M Quand j'étais petit, j'allais à la pêche avec mon grand-père, tous les dimanches. / M On se levait à cinq heures, il faisait froid, et on parlait pas. / M On attrapait jamais rien, mais alors, rien du tout. / M Et pourtant, on rentrait toujours avec deux beaux poissons. / M Ma grand-mère était super fière. / M Un jour, j'ai compris : il les achetait au marché ! / M Et ma grand-mère, elle, elle le savait depuis le début.
+? Who did he go fishing with? = His grandfather. = grandfather/grandad/granddad/grandpa/pop
+? How many fish did they always come home with? = Two. = 2
+? What was the secret? = He bought them at the market. = bought/buy/market/shop
+#24
+@2
+M À mon avis, les chats sont plus intelligents que les chiens. / F Je ne suis pas d'accord. Mon chien sait ouvrir la porte ! / M Mon chat aussi. / F Et il m'apporte mes chaussures. / M Mon chat, il dort, et c'est moi qui travaille. / F Bon, d'accord, tu as raison !
+? Which animal does he think is smarter? = Cats. = cat
+? What does her dog bring her? = Her shoes. = shoe
+? What argument wins her over? = His cat sleeps while he works. = sleep/work
+F Tu es pour ou contre le télétravail ? / M Pour ! On a plus de temps. / F C'est vrai. Et tu travailles mieux à la maison ? / M Non, je mange toute la journée ! / F Alors, pourquoi tu aimes ça ? / M Parce que je peux travailler en pyjama.
+? What's his first argument for working from home? = You have more time. = time
+? What does he do all day at home? = Eat. = eat/snack/food
+? What's his real reason for liking it? = He can work in his pyjamas. = pyjama/pajama/pj
+@3
+F Alors, le film, t'en penses quoi ? / M Franchement, c'était nul. / F Nul ? Mais t'as pleuré ! / M J'ai pas pleuré, j'avais un truc dans l'œil. / F Pendant deux heures ? / M Bon, d'accord, la fin était belle. / F Ah, tu vois ! / M Mais c'était trop long quand même.
+? What does he say about the film at first? = It was rubbish. = rubbish/bad/terrible/awful/crap/suck/hate/not good/no good/useless
+? How does he explain the tears? = He had something in his eye. = eye
+? What does he finally admit he liked? = The ending. = end
+F Moi, j'étais contre les réseaux sociaux, mais vraiment contre. / F Je disais toujours : on perd du temps, c'est inutile. / F Et puis, un jour, j'ai perdu mon perroquet. / F J'ai mis sa photo en ligne, et j'ai attendu. / F Deux heures après, un monsieur m'écrit : votre perroquet est dans ma cuisine, il mange mon pain ! / F Il habitait à trois rues de chez moi. / F Du coup, maintenant, je suis un peu moins contre.
+? What was she against? = Social media. = social/facebook/instagram
+? What was her parrot doing when it turned up? = Eating a man's bread in his kitchen. = eat/bread/kitchen
+? Why has she softened? = It helped her find her parrot. = parrot/bird/found/find/pet
+#25
+@2
+M L'année prochaine, je vais arrêter de travailler. / F Sérieux ? Et tu vas faire quoi ? / M Acheter un bateau et partir en Grèce. / F Tu sais conduire un bateau ? / M Non, mais je vais apprendre. / F Ah… Moi, je vais prendre l'avion !
+? What's he giving up next year? = Work. = work/job
+? What's the hole in his plan? = He can't drive a boat. = driv/sail/know how/can't/cannot/learn/steer
+? How would she rather get there? = By plane. = plane/fly/flight/aeroplane/airplane/air
+F Si tu étais riche, tu ferais quoi ? / M J'achèterais une grande maison au bord de la mer. / F Je pourrais venir ? / M Bien sûr ! Tu aurais ta chambre. / F C'est gentil ! Et là, tu peux payer les cafés ? / M Ah non, désolé, je ne suis pas riche !
+? Where would his big house be? = By the sea. = sea/beach/ocean/coast/water
+? What would she get? = Her own room. = room/bedroom
+? What won't he do for her today? = Pay for the coffees. = coffee/pay
+@3
+M Alors, demain, tu commences le sport ? / F Ouais, demain, je vais courir à six heures. / M T'as dit la même chose lundi. / F Oui, mais lundi, il pleuvait. / M Et mardi ? / F Mardi, j'avais mal au genou. / M Et demain, ce sera quoi ? / F Demain ? Ah mais demain, c'est dimanche. On court pas le dimanche !
+? What does she say she'll do tomorrow? = Go for a run. = run/jog
+? What was Monday's excuse? = It was raining. = rain/wet/weather
+? And why won't it happen tomorrow either? = It's Sunday. = sunday
+F Dans deux mois, je vais déménager au Japon. / F J'ai trouvé un travail dans un petit restaurant français, là-bas. / F Le problème, c'est que je parle pas japonais. / F Enfin, je sais dire bonjour, merci et poulet. / F Ma mère, elle pleure tous les jours, elle dit que c'est trop loin. / F Et hier, j'ai vu un billet d'avion sur sa table. / F En fait, elle arrive une semaine après moi !
+? When is she moving? = In two months. = 2
+? What's her big problem? = She doesn't speak Japanese. = japanese/language/speak
+? What has her mum gone and done? = Bought a plane ticket to join her. = ticket/flight/come/coming/follow/visit/join/going/plane
+#26
+@2
+F Enfin ! Tu es là ! / M Désolé, j'étais à la bourre. / F Du coup, on a mangé sans toi. / M Vous avez tout mangé ? J'ai un creux, moi ! / F Non, il reste de la salade. / M De la salade ? Tu te moques de moi ?
+? What did they do without him? = They ate. = eat/ate/dinner/lunch/food/meal
+? What's left for him? = Some salad. = salad
+? How does he take that? = He thinks she's having a laugh. = not happy/not impress/isn't happy/annoy/unhappy/angry/disappoint/upset/fun/joke/joking/kidding/badly/laugh/mad/offended/disgust/shock
+M Franchement, j'en ai marre de mon coloc. / F Pourquoi ? / M Il mange tout dans le frigo, et il dit que c'est le chat. / F Et alors ? C'est peut-être vrai ! / M On n'a pas de chat !
+? Who is he fed up with? = His housemate. = housemate/flatmate/roommate/room mate/house mate/flat mate
+? What's the problem? = He eats everything in the fridge. = eat/ate/food/fridge/steal
+? Why is the excuse rubbish? = They haven't got a cat. = no cat/don't cat/not cat/haven't cat/doesn't cat/isn't cat/without cat/hasn't cat
+@3
+F T'as vu mes cheveux ? / M Euh… ouais, c'est… comment dire… / F Quoi ? C'est nul ? / M Mais non, c'est… original ! / F Original ? Oh, la honte ! / M Mais qui t'a fait ça ? / F Ben, moi, dans la cuisine, avec des ciseaux. / M Ah ! Du coup, t'as économisé de l'argent !
+? What are they talking about? = Her hair. = hair
+? Who did it? = She did it herself. = she/herself/her/self
+? What's the best thing he can find to say in the end? = At least she saved money. = money/save/saving/cheap/free
+M Hier soir, j'étais crevé, du coup je me suis endormi dans le bus. / M Je me réveille, y a plus personne, et il fait tout noir. / M En fait, le chauffeur m'avait pas vu, et il était rentré chez lui ! / M J'appelle ma copine, je lui dis : je suis enfermé dans le bus. / M Elle me dit : n'importe quoi, t'es au bar ! / M J'ai attendu une heure, et enfin, un monsieur a ouvert la porte. / M Et là, il me regarde, et il me demande mon ticket !
+? Where did he fall asleep? = On the bus. = bus
+? Where did his girlfriend think he was? = At the bar. = bar/pub
+? What was the cheeky part at the end? = The man asked for his ticket. = ticket

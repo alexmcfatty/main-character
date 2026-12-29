@@ -1,0 +1,322 @@
+// Short scenes for the ear. #<place id from fr.txt>, then scenes: F or M says a line, "/" between lines.
+// ? question in English = the answer read out = words that count as right ("/" between choices, every word of one choice has to be there)
+#1
+F Salut ! Moi, c'est Julie. / M Moi, c'est Marc. Je suis ici avec mon frère. / F Et moi, avec ma sœur.
+? Who's Marc here with? = His brother. = brother/bro
+? And who is she here with? = Her sister. = sister/sis
+M Ça va ? / F Oui, ça va bien, merci. Je suis ici pour le travail. / M Moi, je suis en voyage avec des amis.
+? Why is she here? = For work. = work/job/business
+? Who is he travelling with? = Some friends. = friend/mate
+F Tu es ici pour une semaine ? / M Oui, avec ma famille. À bientôt ! / F À bientôt !
+? How long is he here for? = A week. = a week/1 week/one week/7 days
+? Who's with him? = His family. = family
+#2
+M Bonjour ! / F Bonjour. Je voudrais un thé et une part de gâteau, s'il vous plaît. / M C'est tout ? / F Oui, c'est tout, merci.
+? What does she want to drink? = A tea. = tea
+? And to eat? = A slice of cake. = cake
+F Bonjour, vous avez des sandwichs ? / M Oui, des sandwichs au jambon. / F Super. Un sandwich à emporter, s'il vous plaît.
+? What kind of sandwiches have they got? = Ham. = ham
+? Is she eating it there or taking it away? = Taking it away. = away/take/taking/to go/with her
+M Une bière, s'il vous plaît. / F La même chose, s'il vous plaît. / M L'addition, c'est pour moi.
+? What does she end up with? = A beer, the same as him. = beer/same
+? What does he offer to do? = Pay the bill. = pay/shout/treat/on him/get bill/cover
+#3
+F Vous parlez anglais ? / M Non, désolé. Je parle italien et français. / F Moi, j'apprends l'espagnol.
+? Which language does he speak apart from French? = Italian. = italian
+? What is she learning? = Spanish. = spanish
+M Je n'ai pas compris. Vous pouvez répéter ? / F Oui. Le musée est fermé. / M Ah, merci !
+? What did he ask her to do? = Repeat it. = repeat/again
+? What's the news about the museum? = It's closed. = clos/shut/not open
+F Plus lentement, s'il vous plaît. / M Pardon. Vous pouvez attendre une minute ? / F D'accord.
+? What does she want him to do? = Slow down. = slow/fast/quick
+? What does he ask her to do? = Wait a minute. = wait/hold on/hang on/minute
+#27
+M J'ai très faim. / F Moi, j'ai soif. / M Il y a un supermarché près d'ici.
+? What's up with him? = He's hungry. = hungry/hunger/starving
+? What's close by? = A supermarket. = supermarket/shop/grocery/store
+F Excusez-moi, il y a une pharmacie près d'ici ? / M Oui, mais elle est fermée.
+? What is she looking for? = A chemist. = chemist/pharmacy
+? What's the bad news? = It's closed. = clos/shut/not open
+M J'ai froid. / F Et moi, j'ai sommeil. J'ai besoin de dormir. / M Moi, j'ai besoin d'un chargeur.
+? How is he feeling? = Cold. = cold/freez/chilly
+? What does he need? = A charger. = charge
+#4
+F Tu viens d'où ? / M Je viens d'Australie. J'habite à Sydney. / F C'est loin ! Tu restes combien de temps ? / M Trois jours.
+? Where does he live? = Sydney. = sydney
+? How long is he staying? = Three days. = 3 days/3 day
+M Et toi, tu es d'ici ? / F Non, j'habite à la campagne. C'est tranquille. / M Moi, j'habite près de la plage.
+? Where does she live? = In the country. = country/rural/bush
+? What does he live near? = The beach. = beach
+F C'est ta première fois en France ? / M Oui. C'est magnifique, mais c'est très cher. / F Oui, c'est vrai !
+? Has he been to France before? = No, it's his first time. = no/first/1st/never/hasn't
+? What's his one complaint? = It's expensive. = expensive/price/pricey/dear/cost
+#28
+M Le cours de surf, c'est quand ? / F Mardi, à sept heures et quart. / M Parfait, merci.
+? Which day is the surf lesson? = Tuesday. = tuesday
+? What time? = Quarter past seven. = quarter past 7/quarter after 7/7 15/715
+F On se voit jeudi ? / M Non, samedi. À midi ? / F Oui, midi, c'est bien.
+? Which day did they settle on? = Saturday. = saturday
+? What time? = Midday. = midday/noon/12
+M Le musée est fermé le lundi. / F Et le dimanche ? / M Le dimanche, il ouvre à neuf heures.
+? Which day is the museum shut? = Monday. = monday
+? What time does it open on Sunday? = Nine. = 9
+#5
+F C'est combien, le livre ? / M Douze euros. / F Et la carte postale ? / M Deux euros.
+? How much is the book? = Twelve euros. = 12
+? How much is the postcard? = Two euros. = 2
+M Le sac, c'est quatre-vingts euros. / F C'est trop cher ! / M D'accord, soixante-dix. / F Je le prends.
+? What did the bag cost to start with? = Eighty euros. = 80
+? What did she get it for? = Seventy euros. = 70
+F Je peux payer par carte ? / M Non, désolé. / F Je n'ai pas de liquide. / M Il y a un distributeur à côté.
+? Do they take cards? = No. = no/not/don't
+? What's next door? = A cash machine. = cash/atm/machine
+#6
+M Excusez-moi, où est la gare ? / F C'est tout droit, puis à gauche. / M C'est loin ? / F Non, dix minutes à pied.
+? He goes straight ahead, then which way? = Left. = left
+? How long is the walk? = Ten minutes. = 10
+F Je cherche le musée. / M Il est en face du cinéma. / F Merci beaucoup !
+? What is she looking for? = The museum. = museum
+? What's it opposite? = The cinema. = cinema/movie/theatre/theater/picture
+M Je suis perdu. Je cherche mon hôtel. / F Prenez la première rue à droite. / M À droite, d'accord.
+? Where is he trying to get to? = His hotel. = hotel
+? Which way does he turn? = Right, at the first street. = right
+#7
+F Un billet pour Marseille, s'il vous plaît. / M Aller-retour ? / F Oui. Le train part à quelle heure ? / M À huit heures.
+? Where is she going? = Marseille. = marse/marcel/mar say
+? What time's the train? = Eight o'clock. = 8
+M Ce train va à Paris ? / F Non, il va à Lyon. Il faut changer. / M Ah non !
+? Where is this train really going? = Lyon. = lyon/leon/lion
+? What will he have to do? = Change trains. = change/changing/another/switch/swap/transfer
+F J'ai raté mon train. / M Le prochain part dans dix minutes, quai deux. / F Merci !
+? What happened to her? = She missed her train. = miss
+? How long until the next one? = Ten minutes. = 10
+#8
+M Bonsoir, j'ai une réservation pour trois nuits. / F Oui. Deux personnes ? / M Oui, un lit double, s'il vous plaît.
+? How many nights? = Three. = 3
+? What bed does he want? = A double. = double
+F Bonjour, la douche ne marche pas. / M Désolé. Je regarde ça demain matin. / F Demain ?
+? What's broken? = The shower. = shower
+? When will he look at it? = Tomorrow morning. = tomorrow
+M Le petit déjeuner est compris ? / F Oui, à partir de sept heures. / M Et je peux avoir une serviette ?
+? What time does breakfast start? = Seven. = 7
+? What does he ask for? = A towel. = towel
+#9
+F Bonsoir, une table pour quatre, s'il vous plaît. / M Oui. Vous voulez boire quelque chose ? / F Une carafe d'eau.
+? How many people? = Four. = 4
+? What does she order to drink? = Water. = water
+M Qu'est-ce que vous me conseillez ? / F Le poisson, il est très frais. / M Moi, je vais prendre le poulet avec du riz.
+? What does she recommend? = The fish. = fish
+? What does he have with his chicken? = Rice. = rice
+M Un steak bien cuit, s'il vous plaît. / F Moi, je ne mange pas de viande. Je vais prendre la soupe. / M C'est tout ?
+? How does he like his steak? = Well done. = well done/well cooked/cooked well/cooked through
+? Why is she having soup? = She doesn't eat meat. = meat/vegetarian/vego/vegan
+#31
+M T'as une idée pour ce soir ? / F Non, chais pas. J'ai pas le temps. / M Pas de souci.
+? What does he want from her? = An idea for tonight. = idea/suggest
+? What hasn't she got? = Time. = time/busy
+F Y a personne ici. / M C'est fermé, je crois. / F On va dans un autre resto ?
+? Why is nobody there? = It's closed. = clos/shut/not open
+? What does she suggest? = Another restaurant. = another/different/other/somewhere else/elsewhere
+M Je suis au boulot. J'ai cinq minutes. / F T'as un chargeur ? / M Ouais, dans ma bagnole.
+? Where is he? = At work. = work/job/office
+? Where's the charger? = In his car. = car
+#10
+F Bonjour, trois kilos de pommes, s'il vous plaît. / M Et avec ça ? / F Un peu de fromage. Ce sera tout.
+? How many kilos of apples? = Three. = 3
+? What else does she get? = Some cheese. = cheese
+M Je peux goûter les fraises ? / F Oui, elles sont très fraîches. / M C'est bon ! J'en prends deux kilos.
+? What does he taste? = Strawberries. = strawberr
+? How much does he buy? = Two kilos. = 2
+F Il faut acheter du pain et des œufs. / M On a du lait ? / F Oui, on a du lait.
+? What do they need besides bread? = Eggs. = eggs/egg
+? What have they already got? = Milk. = milk
+#12
+M Ça ne va pas ? / F Non, j'ai mal à la tête depuis hier. / M Tu as de la fièvre ? / F Oui.
+? What hurts? = Her head. = head
+? Since when? = Since yesterday. = yesterday
+F Bonjour, vous avez quelque chose pour la gorge ? / M Oui, voilà. Trois fois par jour. / F Merci.
+? What's sore? = Her throat. = throat
+? How many times a day does she take it? = Three. = 3
+M J'ai mal au dos et au genou. / F C'est grave ? / M Non, c'est le sport.
+? His back hurts. What else? = His knee. = knee
+? What does he blame? = Sport. = sport/exercis/workout/working out
+#14
+F Qu'est-ce que tu aimes faire ? / M J'adore le surf. J'en fais tous les jours. / F Moi, je préfère la lecture.
+? How often does he surf? = Every day. = every day/everyday/daily/each day
+? What does she prefer? = Reading. = read/book
+M Tu fais du sport ? / F Oui, du yoga, deux fois par semaine. / M Moi, je n'aime pas trop le foot.
+? What does she do? = Yoga. = yoga
+? What isn't he a fan of? = Soccer. = soccer/football/footy
+F Je cours le matin, de temps en temps. / M Moi, je fais du vélo le week-end. / F On y va ensemble ?
+? What time of day does she run? = In the morning. = morning
+? What does he do on weekends? = Cycling. = cycl/bike/biking/ride/riding
+#15
+M Tu fais quoi ce soir ? / F Rien. / M Ça te dit d'aller au cinéma ? / F Carrément !
+? What's his idea? = Going to the cinema. = cinema/movie/film
+? How does she feel about it? = She's really keen. = keen/yes/yeah/yep/absolutely/definite/total/love/excit/up for
+F On se retrouve où ? / M Chez moi, à huit heures. / F D'accord. Je vais être un peu en retard, désolée !
+? Where are they meeting? = At his place. = his/him/man's/guy's
+? What time? = Eight. = 8
+M On va à la plage demain ? / F Désolée, je ne peux pas. Samedi ? / M Ça marche.
+? What does he want to do tomorrow? = Go to the beach. = beach
+? When does she suggest instead? = Saturday. = saturday
+#29
+F Je me lève à six heures. / M C'est tôt ! Moi, je me lève à huit heures. / F Je m'entraîne le matin.
+? What time does she get up? = Six. = 6
+? What does she do in the morning? = She trains. = trains/training/exercis/work out/works out/working out/workout/gym
+M Qui fait la vaisselle ? / F Toi ! Moi, je prépare le dîner. / M D'accord, d'accord.
+? What's his job tonight? = The dishes. = dish/wash
+? What is she doing? = Making dinner. = dinner/cook/meal
+F Il rentre tard, ton frère ? / M Oui, vers minuit. Il travaille dans un restaurant. / F Il dort quand ?
+? What time does his brother get home? = Around midnight. = midnight/12
+? Where does he work? = In a restaurant. = restaurant
+#16
+M Tu as des frères et sœurs ? / F Oui, une grande sœur. Elle a trente ans. / M Elle est comment ? / F Très drôle !
+? How old is her sister? = Thirty. = 30
+? What's she like? = Really funny. = funny/hilarious/laugh/humour/humor
+F C'est qui, sur la photo ? / M Mon grand-père. Il me manque. / F Il a l'air gentil.
+? Who's in the photo? = His grandfather. = grandfather/grandad/granddad/grandpa/grand father/grand dad/pop
+? How does he feel about him? = He misses him. = miss
+M Mon coloc est sympa, mais il est paresseux. / F Et têtu ? / M Non, ça va.
+? Who is he talking about? = His housemate. = housemate/flatmate/roommate/room mate/house mate/flat mate
+? What's wrong with him? = He's lazy. = lazy/slack
+#30
+F Entre ! Je te présente mes parents. / M Bonsoir ! Merci pour l'invitation. / F Tu peux mettre la table ?
+? Who does she introduce? = Her parents. = parent/mum dad/mother father/folks
+? What does she ask him to do? = Set the table. = set table/setting table/lay table/laying table
+M Tu peux me passer le sel ? / F Voilà. Tu veux du pain aussi ? / M Non, merci. C'est délicieux !
+? What does he want passed? = The salt. = salt
+? What does he say no to? = Bread. = bread
+F Il manque un couteau. / M J'arrive. Et l'eau ? / F Elle est sur la table.
+? What's missing? = A knife. = knife/knives
+? What else does he ask about? = The water. = water
+#17
+M Tu as passé un bon week-end ? / F Oui, j'ai vu des amis samedi. Et toi ? / M Moi, j'ai travaillé.
+? What did she do on Saturday? = Saw some friends. = friend/mate
+? What did he do? = He worked. = work
+F Qu'est-ce que tu as fait hier soir ? / M J'ai regardé un film, et j'ai cuisiné. / F Moi, je n'ai rien fait.
+? What did he do besides cooking? = Watched a film. = film/movie
+? What did she do? = Nothing. = nothing/anything
+M On a mangé au restaurant ce matin. / F Ce matin ? / M Oui, après la fête. C'était génial.
+? What time of day did they eat out? = In the morning. = morning
+? What had they been to before that? = A party. = party
+#13
+F Tu fais quoi dans la vie ? / M Je suis électricien. Et toi ? / F Je suis infirmière. Je commence à sept heures.
+? What does he do? = He's an electrician. = electric/sparky
+? What time does she start? = Seven. = 7
+M Tu travailles où ? / F À la maison. Je suis à mon compte. / M Moi, je travaille sur un chantier.
+? Where does she work? = At home. = home
+? Where does he work? = On a building site. = building/construct/site
+F Tu cherches du travail ? / M Non, je suis étudiant. J'étudie l'histoire. / F Ça te plaît ? / M Beaucoup.
+? What does he do? = He's a student. = student/studying/studies/uni/university
+? What is he studying? = History. = history
+#32
+M Il fait beau aujourd'hui ! / F Oui, mais il va pleuvoir demain. / M Alors, on va à la mer maintenant.
+? What's the weather going to do tomorrow? = Rain. = rain
+? Where are they going now? = The seaside. = sea/seaside/beach/coast/ocean
+F En juillet, on va à la montagne. / M En train ? / F Non, en voiture.
+? Which month? = July. = july
+? How are they getting there? = By car. = car/drive/driving
+M Il fait très froid ici en janvier. / F Moi, je préfère le mois d'août. / M Il fait trop chaud en août !
+? What's it like in January? = Really cold. = cold/freez
+? Why doesn't he like August? = It's too hot. = hot/heat
+#18
+F Je suis allée en Italie. / M C'était comment ? / F Génial, mais je suis tombée malade.
+? Where did she go? = Italy. = italy
+? What went wrong? = She got sick. = sick/ill/unwell
+M D'abord, j'ai pris le train. Ensuite, un taxi. / F Et après ? / M Je suis arrivé en retard !
+? What did he take first? = The train. = train
+? How did it end? = He got there late. = late
+F Tu es déjà allé au Japon ? / M Non, jamais. Mais je suis resté un mois en Espagne.
+? Has he been to Japan? = No, never. = no/never/not
+? How long was he in Spain? = A month. = a month/1 month/one month
+#21
+M Tu es très belle ce soir. / F Merci ! Tu es drôle. / M J'aimerais te revoir. / F Moi aussi.
+? What does she think of him? = He's funny. = funny
+? What does he want? = To see her again. = again/another date/2nd date/second date
+F C'est quoi, ton rêve ? / M Ouvrir un café. Et toi ? / F Faire le tour du monde.
+? What does he dream of opening? = A café. = cafe/café/coffee
+? What does she want to do? = Travel around the world. = world/travel
+M Tu cherches quoi ? / F Quelque chose de sérieux. / M Moi aussi. On s'écrit demain ?
+? What is she looking for? = Something serious. = serious/long term
+? When will they message? = Tomorrow. = tomorrow
+#11
+F Je peux essayer cette veste ? / M Oui. Quelle taille ? / F Je ne sais pas. Celle-là est trop petite. / M Attendez, j'ai plus grand.
+? What does she want to try on? = A jacket. = jacket/coat/blazer
+? What's wrong with the one she's got? = Too small. = small/tight/not big
+M Vous avez ce pull en noir ? / F Non, en bleu ou en vert. / M En bleu, alors. Je le prends.
+? Which colour did he want at first? = Black. = black
+? Which one did he buy? = The blue one. = blue
+F Ça me va, ces chaussures ? / M Oui, mais elles sont chères. / F Combien ? / M Cent euros.
+? What is she trying on? = Shoes. = shoe
+? How much are they? = A hundred euros. = 100/hundred
+#19
+M Allô ? Je voudrais réserver une table pour ce soir. / F Pour combien de personnes ? / M Six. En terrasse, s'il vous plaît.
+? How many people? = Six. = 6
+? Where do they want to sit? = On the terrace, outside. = terrace/outside/outdoor/patio
+F Bonjour, je voudrais annuler ma réservation. / M C'est à quel nom ? / F Martin. Pour vendredi.
+? What is she calling about? = To cancel her booking. = cancel
+? Which day was it for? = Friday. = friday
+M Je peux parler au patron ? / F Il n'est pas là. Vous pouvez rappeler demain ? / M Je vais laisser un message.
+? Who does he want? = The boss. = boss/manager/owner
+? What does he do in the end? = Leaves a message. = message
+#20
+F On m'a volé mon sac ! / M Où ça ? / F Dans le métro, il y a dix minutes.
+? What was stolen? = Her bag. = bag/handbag/purse
+? Where? = On the metro. = metro/train/subway/underground
+M J'ai perdu mes clés. / F Encore ? / M Oui, à la plage, hier soir.
+? What has he lost? = His keys. = keys/key
+? When did he lose them? = Last night. = night/evening
+F Excusez-moi, ce n'est pas ce que j'ai commandé. / M Désolé ! C'était le poisson ? / F Non, le poulet.
+? What's the problem? = It's not what she ordered. = wrong/what order/not order/didn't order/mistake/mix
+? What had she asked for? = The chicken. = chicken
+#22
+M L'appartement est meublé ? / F Oui, et il y a une machine à laver. / M Et le loyer ? / F Huit cents euros.
+? What comes with the flat, apart from the furniture? = A washing machine. = washing/washer
+? How much is the rent? = Eight hundred euros. = 800
+F Je cherche une chambre dans une colocation. / M Elle est libre en septembre. / F C'est calme ? / M Oui, mais un peu sombre.
+? When is the room free? = September. = september
+? What's the downside? = It's a bit dark. = dark/gloomy/not light/much light/enough light/not bright
+M Il y a un balcon ? / F Oui, mais il n'y a pas d'ascenseur. / M J'ai besoin de réfléchir.
+? What's missing? = A lift. = lift/elevator
+? What's his answer? = He needs to think about it. = think/consider
+#23
+F Tu étais comment, enfant ? / M J'étais timide. Et toi ? / F Moi, je jouais dehors tous les jours.
+? What was he like as a kid? = Shy. = shy/quiet/timid
+? What did she do every day? = Play outside. = outside/outdoor
+M Quand j'avais dix ans, j'habitais à la campagne. / F Tu aimais l'école ? / M Non, je détestais ça !
+? Where did he live when he was ten? = In the country. = country/rural/bush
+? How did he feel about school? = He hated it. = hate/not like/didn't like/dislike/detest/couldn't stand
+F Avant, il y avait un cinéma ici. / M Et maintenant ? / F Maintenant, c'est un supermarché. Tout a changé.
+? What used to be here? = A cinema. = cinema/movie/theatre/theater/picture
+? What is it now? = A supermarket. = supermarket/shop/grocery/store
+#24
+M À mon avis, le télétravail est une bonne idée. / F Pourquoi ? / M Parce qu'on a plus de temps.
+? What is he in favour of? = Working from home. = home/remote
+? Why? = You have more time. = time
+F La vie en ville, c'est trop cher. / M Je ne suis pas d'accord. / F Ah bon ? Moi, je préfère la campagne.
+? What's her problem with the city? = It's too expensive. = expensive/cost/dear/price/pricey
+? Where would she rather be? = In the country. = country/rural/bush
+M Qu'est-ce que tu penses des réseaux sociaux ? / F On perd du temps. / M C'est vrai. Mais c'est drôle !
+? What are they talking about? = Social media. = social
+? What's her view? = It wastes time. = waste/wasting/lose time/losing time
+#25
+F L'année prochaine, je vais apprendre l'italien. / M Moi, j'ai envie de déménager. / F Où ? / M À Bordeaux.
+? What will she learn next year? = Italian. = italian
+? What does he want to do? = Move house. = move/moving/relocat
+M Si j'étais riche, j'arrêterais de travailler. / F Moi, j'achèterais un bateau ! / M On verra.
+? What would he do if he were rich? = Stop working. = stop/quit/retire/not work/wouldn't work
+? What would she buy? = A boat. = boat/yacht
+F Un jour, je veux courir un marathon. / M C'est difficile ! / F Oui, mais ça en vaut la peine.
+? What's her goal? = To run a marathon. = marathon
+? He says it's hard. Why do it, then? = It's worth it. = worth
+#26
+M Je suis crevé. / F Tu as travaillé hier soir ? / M Non, on a fait la fête. / F N'importe quoi !
+? How is he feeling? = Wrecked, really tired. = tired/wreck/exhaust/knacker/shattered/stuffed
+? What was he doing last night? = Partying. = party/parti/celebrat/went out
+F Du coup, on fait quoi ? / M Franchement, j'ai la flemme. / F Moi, j'ai un creux. On mange ?
+? How does he feel about doing something? = He can't be bothered. = bother/lazy/motivat/effort
+? What does she want to do? = Eat. = eat/eating/food/hungry/peckish/snack/bite
+M Je suis à la bourre, désolé ! / F Pas de souci. Je suis au bar. / M J'arrive dans cinq minutes.
+? What's his problem? = He's running late. = late
+? Where is she? = At the bar. = bar/pub

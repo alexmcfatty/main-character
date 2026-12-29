@@ -1,0 +1,244 @@
+R gender | Male or female words | 1
+say: Every noun is male or female, and the little word in front has to match. [un café], but [une bière]. [mon frère], but [ma sœur]. Learn the two together, as one lump, and you never have to think about it.
+tag: Ask yourself: male or female?
+use: (?<![\p{L}-])(?:un(?! peu)|une|le|la|mon(?! amie)|ma|ton(?! amie)|ta|ce|cette)(?!\p{L})
+slip: un>une une>un le>la la>le mon>ma ma>mon ton>ta ta>ton son>sa sa>son ce>cette cette>ce
+q: my brother = mon frère
+q: my sister = ma sœur
+q: my girlfriend = ma copine / ma petite amie
+q: a coffee = un café
+q: a beer = une bière
+q: a tea = un thé
+q: a crêpe = une crêpe
+q: my family = ma famille
+
+R tu | Friend or stranger | 1
+say: There are two ways to say you. One mate, or a kid, is [tu]. A stranger, or any group, is [vous]. The verb changes too: [tu es], but [vous êtes]. Not sure? Go with [vous]. It's never rude.
+tag: Who are you talking to: a mate, or a stranger?
+use: (?<!\p{L})(?:tu|toi|t['’](?:as|es)|vous)(?!\p{L})(?<!s['’]il vous)
+slip: tu>vous vous>tu toi>vous vous>toi te>vous es>êtes êtes>es as>avez avez>as peux>pouvez pouvez>peux ton>votre votre>ton ta>votre
+q: And you? To a mate = Et toi ?
+q: And you? To a stranger = Et vous ?
+q: You're on holiday, to a mate = tu es en vacances / t'es en vacances
+q: You're on holiday, to a stranger = vous êtes en vacances
+q: Can you repeat that? To a mate = Tu peux répéter ? / Est-ce que tu peux répéter ? / Peux-tu répéter ?
+q: Can you repeat that? To a stranger = Vous pouvez répéter ? / Est-ce que vous pouvez répéter ? / Pouvez-vous répéter ?
+
+R no | Saying not | 3
+say: To say not, wrap the verb: [ne] before it and [pas] after it. [je parle] becomes [je ne parle pas]. Chatting with mates, most people drop the [ne]. The [pas] is the bit you can't lose.
+tag: Put pas straight after the verb.
+use: (?<!\p{L})(?:ne \p{L}+|n['’]\p{L}+|je \p{L}+|j['’]\p{L}+|c['’]est|tu \p{L}+|on \p{L}+|vous \p{L}+|il \p{L}+|elle \p{L}+) pas(?!\p{L})
+slip: -pas non>pas no>pas
+q: I speak French = je parle français / je parle le français
+q: I don't speak French = je ne parle pas français / je parle pas français / je ne parle pas le français / je parle pas le français
+q: I don't know = je ne sais pas / je sais pas
+q: I don't understand = je ne comprends pas / je comprends pas / je n'ai pas compris / j'ai pas compris
+q: I'm on holiday = je suis en vacances
+q: I'm not on holiday = je ne suis pas en vacances / je suis pas en vacances
+q: It's not open = ce n'est pas ouvert / c'est pas ouvert
+
+R basic | Two verbs in a row | 3
+say: When two verbs come together, only the first one changes. The second stays in its basic form, the one you'd find in a dictionary. [je parle] is I speak, but [je peux parler] is I can speak.
+tag: Two verbs together: the second one stays basic.
+use: (?<!\p{L})(?:peux|peut|pouvez|peuvent|veux|veut|voulez|voudrais|voudrait|aimerais|dois|doit|devez|faut|aime|aimes|aimez|adore|préfère)(?:-(?:vous|tu|je|on))?(?: (?:pas|bien|trop|y|en|me|te|se|le|la|les|nous|vous))*(?: | [mtls]['’])(?!hier)\p{L}+(?:er|ir|re)(?!\p{L})
+slip: répète>répéter aide>aider parle>parler mange>manger paye>payer paie>payer attends>attendre dors>dormir pars>partir fais>faire prends>prendre bois>boire sors>sortir
+q: I speak French = je parle français / je parle le français
+q: I'd like to speak French = je voudrais parler français / j'aimerais parler français / je voudrais parler le français / j'aimerais parler le français
+q: I'm waiting = j'attends
+q: Can you wait? To a stranger = Vous pouvez attendre ? / Est-ce que vous pouvez attendre ? / Pouvez-vous attendre ?
+q: Can you help me? To a mate = Tu peux m'aider ? / Est-ce que tu peux m'aider ? / Peux-tu m'aider ?
+q: I'd like to sleep = je voudrais dormir / j'aimerais dormir
+q: Can I pay? = Je peux payer ? / Est-ce que je peux payer ? / On peut payer ?
+
+R have | I have hunger | 27
+say: In French you aren't hungry, you have hunger: [j'ai faim]. Same with thirsty, hot, cold, sleepy and scared, and later on your age. For most other things you still use am: [je suis en vacances].
+tag: In French you have it, you aren't it.
+use: (?<!\p{L})(?:ai|as|a|avons|avez|ont|avais|avait|aviez)(?: (?:pas|plus|très|trop|un peu|toujours|encore|vraiment))* (?:faim|soif|chaud|froid|sommeil|peur|mal|raison|tort|[\p{L}-]+ ans)(?!\p{L})
+slip: suis>ai es>as est>a êtes>avez sommes>avons sont>ont
+q: I'm hungry = j'ai faim
+q: I'm on holiday = je suis en vacances
+q: I'm cold = j'ai froid
+q: I'm thirsty = j'ai soif
+q: I'm here for work = je suis ici pour le travail / je suis là pour le travail
+q: I'm scared = j'ai peur
+q: Are you hungry? To a mate = Tu as faim ? / T'as faim ? / Est-ce que tu as faim ? / As-tu faim ?
+q: Are you hot? To a stranger = Vous avez chaud ? / Est-ce que vous avez chaud ? / Avez-vous chaud ?
+
+R ask | Asking a question | 27
+say: French has no extra word for do or does. Say the plain sentence and lift your voice at the end: [Tu parles français ?] Or put [est-ce que] on the front and leave the rest alone: [Est-ce que tu parles français ?]
+tag: Forget the English do. Plain sentence, voice up.
+use: ^(?!.*(?<!\p{L})(?:où|quand|comment|combien|pourquoi|quoi|quel\p{L}*|qui|qu['’]est)(?!\p{L}))(?=.*(?<!\p{L})(?:je|j['’]|tu|t['’]|il|elle|on|vous|ils|c['’]est|ça|y a)).*\?
+slip: +fais +faites +fait -ce
+q: Is it open? = C'est ouvert ? / Est-ce que c'est ouvert ? / Vous êtes ouverts ? / Vous êtes ouvert ? / Est-ce ouvert ?
+q: It's open = c'est ouvert
+q: Do you speak English? To a mate = Tu parles anglais ? / Est-ce que tu parles anglais ? / Parles-tu anglais ?
+q: You speak English, to a mate = tu parles anglais
+q: Do you have croissants? To a stranger = Vous avez des croissants ? / Est-ce que vous avez des croissants ? / Avez-vous des croissants ?
+q: Do you understand? To a mate = Tu comprends ? / Est-ce que tu comprends ? / Comprends-tu ? / Tu as compris ? / T'as compris ?
+q: Can I have a coffee? = Je peux avoir un café ? / Est-ce que je peux avoir un café ? / Puis-je avoir un café ?
+
+R who | The verb changes with who | 4
+say: With most verbs, I, he, she and you to a mate all sound the same: [je parle], [tu parles], [il parle]. Only [vous] changes, ending with the same sound as [café]: [vous parlez]. Am and is are the odd ones: [je suis], [il est].
+tag: Who's doing it? Make the verb match.
+use: (?<!\p{L})(?:(?:je |j['’]|tu |il |elle |on )(?:habite|parle|reste|cherche|travaille|aime|mange|regarde|joue|adore|rentre|commence)s?|vous (?:habit|parl|rest|cherch|travaill|aim|mang|regard|jou|ador|rentr|commenc)ez|je suis|tu es|il est|elle est|on est)(?!\p{L})(?! (?:déjà )?(?:all|arriv|rest|part|sort|rentr|tomb|ven))(?! [\p{L}-]+ heure)
+slip: suis>es es>suis suis>est est>suis es>est est>es suis>êtes êtes>suis est>êtes êtes>est habitez>habite habite>habitez habitez>habites habites>habitez parlez>parle parle>parlez parlez>parles parles>parlez restez>reste reste>restez restez>restes restes>restez
+q: I live in Sydney = j'habite à Sydney
+q: You live in Sydney, to a stranger = vous habitez à Sydney
+q: You live in Sydney, to a mate = tu habites à Sydney / t'habites à Sydney
+q: My brother speaks French = mon frère parle français / mon frère parle le français
+q: You speak French, to a stranger = vous parlez français / vous parlez le français
+q: My sister is on holiday = ma sœur est en vacances
+q: I'm staying a week = je reste une semaine
+q: You're staying a week, to a stranger = vous restez une semaine
+
+R squash | To the, from the | 6
+say: [à] means to or at, and [de] means of or from. In front of a male word they squash together with the: [au musée], [à côté du musée]. In front of a female word, nothing changes: [à la gare], [à côté de la gare].
+tag: Only à with le, or de with le, squashes together.
+use: (?<!\p{L})(?:au(?! revoir| moins| fait| début)(?!\p{L})|à la (?!fois|même)|(?:près|loin|côté|bout|face|partir) (?:du|de la)(?!\p{L}))
+slip: à>au au>à de>du
+q: to the museum = au musée
+q: to the station = à la gare
+q: to the supermarket = au supermarché
+q: to the beach = à la plage
+q: next to the cinema = à côté du cinéma
+q: next to the bank = à côté de la banque
+q: opposite the museum = en face du musée
+q: opposite the station = en face de la gare
+
+R some | Always say some | 9
+say: English says I eat chicken. French says I eat some chicken: [je mange du poulet]. Male is [du], female is [de la], more than one is [des]. The food never stands on its own.
+tag: Don't leave out some: du, de la or des.
+use: (?<!\p{L})(?:mang\p{L}+|prend\p{L}*|voudrais|aimerais|veux|voulez|boi\p{L}+|buvez|achet\p{L}+|achète|avez|as|ai|a|faut|fais|faire|fait|faites|avec) (?:du |des |de la |de l['’])
+slip: -du -des le>du les>des la>du des>du du>des
+q: I eat chicken = je mange du poulet
+q: I eat soup = je mange de la soupe
+q: I eat vegetables = je mange des légumes
+q: I'd like some water = je voudrais de l'eau / j'aimerais de l'eau
+q: I'd like some cheese = je voudrais du fromage / j'aimerais du fromage
+q: I'd like some chips = je voudrais des frites / j'aimerais des frites
+q: I eat fish = je mange du poisson
+q: I eat pasta = je mange des pâtes
+
+R de | After not, or an amount | 9
+say: After not, or after any amount, all the words for some shrink to plain [de]. [je mange du pain], but [je ne mange pas de pain]. Same with a kilo of tomatoes: [un kilo de tomates].
+tag: After not, or after an amount, it's just de.
+use: (?<!\p{L})(?:(?:pas|jamais|plus) d(?:e (?!la )|['’](?!accord|ici))|(?:kilos?|livres?|peu|beaucoup|morceaux?|bouts?|verres?|bouteilles?|carafes?|sachets?|assez|(?<!la )parts?|tranches?) d(?:e (?!la )|['’](?!ici)))
+slip: du>de des>de un>de une>de la>de les>de
+q: I eat pork = je mange du porc
+q: I don't eat pork = je ne mange pas de porc / je mange pas de porc
+q: I have a key = j'ai une clé
+q: I don't have a key = je n'ai pas de clé / j'ai pas de clé
+q: I don't eat fish = je ne mange pas de poisson / je mange pas de poisson
+q: a kilo of tomatoes = un kilo de tomates
+q: a bit of cheese = un peu de fromage / un morceau de fromage / un bout de fromage
+q: There's no hot water = il n'y a pas d'eau chaude / il y a pas d'eau chaude / y a pas d'eau chaude
+
+R going | What you're going to do | 15
+say: To talk about what's coming up, say going, then the basic verb, just like English. [je vais manger], [tu vas manger], [on va manger]. Leave out the English to, because [manger] already means to eat.
+tag: The right form of going, then the basic verb.
+use: (?<!\p{L})(?:vais|vas|va|allons|allez|vont)(?: (?:pas|bien|y|en|me|te|se|le|la|les|nous|vous))*(?: | [mtls]['’])(?!hier)\p{L}+(?:er|ir|re)(?!\p{L})
+slip: +à vas>vais va>vais vais>vas vais>va va>vas vas>va allez>vas vas>allez allez>va va>allez aller>vais aller>va
+q: I'm going to eat = je vais manger
+q: I'm eating = je mange / je suis en train de manger
+q: We're going to eat = on va manger / nous allons manger
+q: You're going to eat, to a mate = tu vas manger
+q: My brother is going to pay = mon frère va payer
+q: You're going to pay, to a stranger = vous allez payer
+q: I'm going to sleep on the train = je vais dormir dans le train
+
+R myself | Getting up, going to bed | 29
+say: Some everyday verbs carry a little word, like saying I get myself up. [je me lève], [tu te lèves], [il se lève]. Same with going to bed: [je me couche]. The little word changes with who.
+tag: These verbs keep their little word: me, te or se.
+use: (?<!\p{L})(?:je m(?:e |['’])|tu t(?:e |['’])|(?:il|elle|on|ils|elles|frère|sœur|père|mère) s(?:e |['’])|vous vous )(?=\p{L})
+slip: -me -te -se -m' -t' -s' se>me me>se te>me me>te se>te te>se
+q: I get up early = je me lève tôt
+q: I eat early = je mange tôt
+q: You get up early, to a mate = tu te lèves tôt
+q: My brother gets up early = mon frère se lève tôt
+q: I go to bed late = je me couche tard
+q: My sister goes to bed late = ma sœur se couche tard
+q: You go to bed late, to a mate = tu te couches tard
+q: You get up early, to a stranger = vous vous levez tôt
+
+R agree | Describing him or her | 16
+say: Describing words change to match who or what you're describing. For a man, [il est petit]. For a woman, [elle est petite], and you hear the end come alive. Some never change, like [drôle].
+tag: Describing words match: male or female?
+use: (?<!\p{L})(?<!(?:fait|sent|c['’]est|c['’]était|plus)(?: (?:très|trop|si|super))? )(?:petite?(?! déj)|grande?|bon(?! appétit)|bonne|beau|belle|gentil|gentille|sérieux|sérieuse|généreux|généreuse|heureux|heureuse|sportif|sportive)s?(?!\p{L})
+slip: petit>petite petite>petit grand>grande grande>grand bon>bonne bonne>bon beau>belle belle>beau gentil>gentille gentille>gentil sérieux>sérieuse sérieuse>sérieux généreux>généreuse généreuse>généreux heureux>heureuse heureuse>heureux sportif>sportive sportive>sportif
+q: My brother is tall = mon frère est grand
+q: My sister is tall = ma sœur est grande
+q: My dad is serious = mon père est sérieux
+q: My mum is serious = ma mère est sérieuse
+q: He's sporty = il est sportif
+q: She's sporty = elle est sportive
+q: my little brother = mon petit frère
+q: my little sister = ma petite sœur
+
+R past | What you did | 17
+say: To say what you did, use two pieces: have, then the past word. [je mange] is I eat, and [j'ai mangé] is I ate. We ate is [on a mangé]. A few past words are odd, like [fait] and [vu].
+tag: Two pieces: a bit of have, then the past word.
+use: (?<!\p{L})(?:ai|as|a|avons|avez|ont)(?: (?:déjà|bien|pas|rien|jamais|tout|trop|beaucoup))* (?:\p{L}+é|fait|vu|pris|lu|bu|dit|mis|eu|perdu|compris|dormi|fini|ri)(?!\p{L})
+slip: -ai -as -a -avez mange>mangé regarde>regardé travaille>travaillé joue>joué cuisine>cuisiné oublie>oublié fais>fait vois>vu prends>pris lis>lu bois>bu
+q: I eat = je mange
+q: I ate = j'ai mangé
+q: I worked yesterday = j'ai travaillé hier / hier, j'ai travaillé
+q: We watched a film = on a regardé un film / nous avons regardé un film / on a vu un film / nous avons vu un film
+q: I do sport = je fais du sport
+q: I did sport yesterday = j'ai fait du sport hier / hier, j'ai fait du sport
+q: You ate, to a mate = tu as mangé / t'as mangé
+q: I forgot = j'ai oublié
+
+R went | Went, came, stayed, left | 18
+say: Most past sentences start with have, but going, coming, staying and leaving use am. So [j'ai mangé], but [je suis allé], [je suis resté], [je suis parti]. Think of it as moving, or not moving.
+tag: Going, coming, staying, leaving: use am, not have.
+use: (?<!\p{L})(?:suis|es|est|sommes|êtes|sont)(?: (?:déjà|pas|jamais|tous|bien))* (?:allé|arrivé|resté|rentré|tombé|parti|sorti|venu|revenu)e?s?(?!\p{L})
+slip: ai>suis as>es a>est avons>sommes avez>êtes ont>sont
+q: I went to Nice = je suis allé à Nice / je suis allée à Nice
+q: I took the train = j'ai pris le train
+q: I stayed three days = je suis resté trois jours / je suis restée trois jours
+q: I arrived late = je suis arrivé en retard / je suis arrivée en retard / je suis arrivé tard / je suis arrivée tard
+q: I left early = je suis parti tôt / je suis partie tôt
+q: I ate early = j'ai mangé tôt
+q: We went to the beach = on est allés à la plage / on est allé à la plage / on est allées à la plage / nous sommes allés à la plage / nous sommes allées à la plage
+q: My brother got home late = mon frère est rentré tard
+
+R before | Me, you and it go first | 21
+say: English says I call you. French says I you call: [je t'appelle]. Me, you, him, her and it all jump in front of the verb. [tu m'appelles] is you call me, and [je le prends] is I'll take it.
+tag: Me, you and it jump in front of the verb.
+use: (?<!\p{L})(?:je (?:te |le |la |les |vous |[tl]['’])|tu (?:me |le |la |les |[ml]['’])|(?:il|elle|on|ça|vous) (?:me |te |le |la |les |[mtl]['’])|(?:peux|peut|pouvez|vais|voudrais|aimerais) (?:me |te |le |la |les |[mtl]['’]))(?=\p{L})
+slip: moi>me toi>te moi>m' toi>t' lui>le elle>la ça>le +moi +toi
+q: I'll call you, to a mate = je t'appelle / je vais t'appeler / je t'appellerai
+q: You're calling me, to a mate = tu m'appelles
+q: I love you = je t'aime
+q: I'd like to see you again, to a mate = je voudrais te revoir / j'aimerais te revoir / j'aimerais bien te revoir
+q: Can you help me? To a mate = Tu peux m'aider ? / Est-ce que tu peux m'aider ? / Peux-tu m'aider ?
+q: I'll take the jumper = je prends le pull / je vais prendre le pull
+q: I'll take it, the jumper = je le prends / je vais le prendre
+q: I'll take it, the jacket = je la prends / je vais la prendre
+
+R was | How things used to be | 23
+say: One thing that happened uses the past in two pieces: [j'ai joué hier]. How things were, or what you used to do, takes one softer word: [je jouais], [j'étais], [c'était]. If you'd say used to or was, that's your one.
+tag: Did it once, or how things were? Pick your past.
+use: (?<!\p{L})(?<!si j['’])(?<!s['’]il )(?:étai|avai|faisai|jouai|habitai|mangeai|regardai|allai|travaillai|pleuvai|parlai|buvai|voyai)(?:s|t|ent)(?!\p{L})
+slip: est>était suis>étais été>étais été>était ai>avais a>avait eu>avais fait>faisait joue>jouais joué>jouais habite>habitais mangé>mangeais regardé>regardais
+q: It was great = c'était génial / c'était super / c'était top
+q: I was shy = j'étais timide
+q: I used to play soccer = je jouais au foot / avant, je jouais au foot
+q: I played soccer yesterday = j'ai joué au foot hier / hier, j'ai joué au foot
+q: when I was little = quand j'étais petit / quand j'étais petite
+q: I used to live in Sydney = j'habitais à Sydney / avant, j'habitais à Sydney
+q: I was hungry = j'avais faim
+q: There were a lot of people = il y avait beaucoup de monde / y avait beaucoup de monde / il y avait beaucoup de gens / y avait beaucoup de gens
+
+R that | Never skip that | 24
+say: English says I think it's good, and drops the word that. French always keeps it: [je pense que c'est bien]. After I think, I know or I hope, put [que] in before the next bit.
+tag: I think that, I know that. Keep the que.
+use: (?<!\p{L})(?:pens|croi|sai|espèr|dit|trouv)\p{L}*(?: pas)? qu(?:e |['’])
+slip: -que -qu'
+q: It's expensive = c'est cher
+q: I think it's expensive = je pense que c'est cher / je crois que c'est cher / je trouve que c'est cher
+q: I know it's expensive = je sais que c'est cher
+q: You're right, to a mate = tu as raison / t'as raison
+q: I think you're right, to a mate = je pense que tu as raison / je crois que tu as raison / je pense que t'as raison / je crois que t'as raison
+q: I think he's right = je pense qu'il a raison / je crois qu'il a raison
+q: I think it's important = je pense que c'est important / je crois que c'est important / je trouve que c'est important

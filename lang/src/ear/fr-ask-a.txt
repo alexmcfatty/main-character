@@ -1,0 +1,194 @@
+// Talk back, part one. A: a question to the learner = English | a good answer = English | any one of these words makes the reply sensible.
+// T: change the sentence. what to do | start = English | every right answer, best first = English
+#1
+A Comment tu t'appelles ? = What's your name? | Je m'appelle Alex. = My name's Alex. | appelle / moi / suis
+A Salut ! Alors, ça va bien ? = Hi! So, are you well? | Oui, ça va super bien, merci. = Yes, I'm really well, thanks. | oui / non / va / bien / mal / super / merci / fatigué / fatiguée
+A Tu as des frères et sœurs ? = Do you have brothers and sisters? | Oui, un frère et une sœur. = Yes, a brother and a sister. | oui / non / frère / frères / sœur / sœurs / unique
+A Tu habites seul ou avec ta famille ? = Do you live alone or with your family? | J'habite avec ma famille. = I live with my family. | seul / seule / famille / copine / copain / ami / amis / amie / frère / sœur / parents / femme / mari / enfants / coloc / colocs / avec
+A Tu es ici en voyage ou pour le travail ? = Are you here travelling or for work? | Je suis ici pour le travail. = I'm here for work. | voyage / travail / travaille / vacances / habite / deux
+A Bon, je dois y aller. Au revoir ! = Right, I have to go. Bye! | Au revoir, à bientôt ! = Bye, see you soon! | revoir / bientôt / salut / demain / plus / plaisir / ciao / journée / soirée / accord / enchanté / enchantée
+T ask | Tu es ici avec ta sœur. = You're here with your sister. | Tu es ici avec ta sœur ? / Est-ce que tu es ici avec ta sœur ? / Es-tu ici avec ta sœur ? / T'es ici avec ta sœur ? = Are you here with your sister?
+T ask | Vous êtes ici pour une semaine. = You're here for a week. | Vous êtes ici pour une semaine ? / Est-ce que vous êtes ici pour une semaine ? / Êtes-vous ici pour une semaine ? = Are you here for a week?
+T ask | Tu es en voyage avec ton frère. = You're travelling with your brother. | Tu es en voyage avec ton frère ? / Est-ce que tu es en voyage avec ton frère ? / Es-tu en voyage avec ton frère ? / T'es en voyage avec ton frère ? = Are you travelling with your brother?
+T ask | Ton ami s'appelle Tom. = Your mate's name is Tom. | Ton ami s'appelle Tom ? / Est-ce que ton ami s'appelle Tom ? / Ton ami s'appelle-t-il Tom ? = Is your mate's name Tom?
+T ask | Ta famille va très bien. = Your family's very well. | Ta famille va très bien ? / Est-ce que ta famille va très bien ? / Ta famille va-t-elle très bien ? = Is your family very well?
+#2
+A Tu vas prendre un café ou un thé ? = Are you going to have a coffee or a tea? | Je vais prendre un thé au lait. = I'm going to have a tea with milk. | café / thé / lait / eau / l'eau / jus / rien / chocolat / bière / chose / non
+A Alors, un croissant ou une part de gâteau ? = So, a croissant or a slice of cake? | Une part de gâteau, merci. = A slice of cake, thanks. | croissant / croissants / part / gâteau / deux / rien / non / crêpe / chocolat
+A Vous avez terminé ? = Have you finished? | Oui, l'addition, s'il vous plaît. = Yes, the bill, please. | oui / non / terminé / fini / l'addition / addition / payer / merci / encore / bon
+A Et ton sandwich, c'est pour manger sur place ? = And your sandwich, is it to eat in? | Non, c'est à emporter. = No, it's to take away. | oui / non / place / emporter / ici
+A Bonjour ! Vous désirez ? = Hello! What would you like? | Bonjour, je voudrais une bière, s'il vous plaît. = Hello, I'd like a beer, please. | voudrais / prendre / prends / avoir / plaît / café / thé / bière / eau / jus / vin / croissant / sandwich / crêpe / gâteau / pain
+A L'addition, c'est pour toi ou pour moi ? = Is the bill on you or on me? | C'est pour moi ! = It's on me! | moi / toi / deux / nous / vous
+T ask | Vous avez du gâteau au chocolat. = You have chocolate cake. | Vous avez du gâteau au chocolat ? / Est-ce que vous avez du gâteau au chocolat ? / Avez-vous du gâteau au chocolat ? = Do you have chocolate cake?
+T ask | Je peux avoir un verre d'eau. = I can have a glass of water. | Je peux avoir un verre d'eau ? / Est-ce que je peux avoir un verre d'eau ? / Puis-je avoir un verre d'eau ? = Can I have a glass of water?
+T ask | Le thé est pour ton ami. = The tea is for your friend. | Le thé est pour ton ami ? / Est-ce que le thé est pour ton ami ? / Le thé est-il pour ton ami ? = Is the tea for your friend?
+T ask | Tu vas prendre un jus d'orange. = You're going to have an orange juice. | Tu vas prendre un jus d'orange ? / Est-ce que tu vas prendre un jus d'orange ? / Vas-tu prendre un jus d'orange ? = Are you going to have an orange juice?
+T ask | C'est un sandwich au jambon. = It's a ham sandwich. | C'est un sandwich au jambon ? / Est-ce que c'est un sandwich au jambon ? / Est-ce un sandwich au jambon ? = Is it a ham sandwich?
+#3
+A Tu parles quelles langues ? = Which languages do you speak? | Je parle anglais et un peu français. = I speak English and a little French. | anglais / français / espagnol / allemand / italien / chinois / japonais / grec / arabe
+A Tu apprends le français pour le travail ou pour les vacances ? = Are you learning French for work or for holidays? | Pour les vacances, et pour ma copine ! = For holidays, and for my girlfriend! | travail / vacances / voyage / voyager / voyages / famille / ami / amis / amie / copine / copain / femme / mari / plaisir / parler / parle / habiter / vivre / deux / j'aime
+A Le contraire de fermer, c'est quoi ? = What's the opposite of to close? | Le contraire, c'est ouvrir. = The opposite is to open. | ouvrir / ouvre / ouvert / sais / répéter / compris / comprends
+A Dans ta famille, qui comprend le français ? = Who understands French in your family? | Moi, et ma sœur un peu. = Me, and my sister a little. | moi / personne / mère / père / frère / sœur / femme / mari / copine / copain / fils / fille / enfants
+A Pardon, je parle vite, non ? = Sorry, I'm talking fast, aren't I? | Oui, moins vite, s'il te plaît. = Yes, slower, please. | oui / non / vite / lentement / peu / doucement / va / répéter / comprends / compris
+A Excusez-moi, le musée ferme à quelle heure ? = Excuse me, what time does the museum close? | Désolé, je ne sais pas. = Sorry, I don't know. | sais / désolé / désolée / pardon / heure / heures / midi / fermé / ferme / comprends / compris / bientôt
+T not | Je comprends bien l'espagnol. = I understand Spanish well. | Je ne comprends pas bien l'espagnol. / Je comprends pas bien l'espagnol. = I don't understand Spanish well.
+T not | Ma sœur parle italien. = My sister speaks Italian. | Ma sœur ne parle pas italien. / Ma sœur parle pas italien. / Ma sœur ne parle pas l'italien. / Ma sœur parle pas l'italien. = My sister doesn't speak Italian.
+T ask | Vous pouvez parler plus fort. = You can speak up. | Vous pouvez parler plus fort ? / Est-ce que vous pouvez parler plus fort ? / Pouvez-vous parler plus fort ? = Can you speak up?
+T ask | Ton frère parle allemand. = Your brother speaks German. | Ton frère parle allemand ? / Est-ce que ton frère parle allemand ? / Ton frère parle-t-il allemand ? = Does your brother speak German?
+T not | Je peux attendre ici. = I can wait here. | Je ne peux pas attendre ici. / Je peux pas attendre ici. = I can't wait here.
+#27
+A Tu as faim, là ? = Are you hungry right now? | Oui, j'ai très faim ! = Yes, I'm really hungry! | oui / non / faim / soif / peu
+A Il fait chaud ou froid chez toi ? = Is it hot or cold where you live? | Il fait beaucoup plus chaud ! = It's much hotter! | chaud / froid / beau / bon / doux / frais / dépend / deux
+A Tu as peur de quoi, toi ? = What are you scared of? | Moi ? Je n'ai peur de rien ! = Me? I'm not scared of anything! | peur / rien / serpent / serpents / araignée / araignées / requin / requins / chien / chiens / noir / l'eau / eau / avion / l'avion / hauteur / vide / mort / tout / clowns
+A Il y a une boulangerie près de chez toi ? = Is there a bakery near your place? | Oui, il y a une boulangerie tout près. = Yes, there's a bakery very close by. | oui / non / près / loin / deux / supermarché / boulangerie / pas
+A Pardon, il y a des toilettes ici ? = Excuse me, is there a toilet here? | Oui, au fond, à gauche. = Yes, at the back, on the left. | oui / non / fond / gauche / droite / là / sais / désolé / désolée
+A Il fait chaud ! Tu veux un verre d'eau ? = It's hot! Do you want a glass of water? | Oui, je veux bien, merci. = Yes, I'd love one, thanks. | oui / non / merci / veux / soif / plaisir / volontiers / bière / jus / va
+T not | Il y a un distributeur ici. = There's a cash machine here. | Il n'y a pas de distributeur ici. / Il y a pas de distributeur ici. / Y a pas de distributeur ici. = There's no cash machine here.
+T not | J'ai besoin d'un médecin. = I need a doctor. | Je n'ai pas besoin d'un médecin. / J'ai pas besoin d'un médecin. / Je n'ai pas besoin de médecin. / J'ai pas besoin de médecin. = I don't need a doctor.
+T ask | La pharmacie est encore ouverte. = The chemist is still open. | La pharmacie est encore ouverte ? / Est-ce que la pharmacie est encore ouverte ? / La pharmacie est-elle encore ouverte ? = Is the chemist still open?
+T vous | Tu as un chargeur ? = Have you got a charger? | Vous avez un chargeur ? / Est-ce que vous avez un chargeur ? / Avez-vous un chargeur ? = Have you got a charger?
+T ask | C'est gratuit pour ma famille. = It's free for my family. | C'est gratuit pour ma famille ? / Est-ce que c'est gratuit pour ma famille ? / Est-ce gratuit pour ma famille ? = Is it free for my family?
+#4
+A Tu habites en ville ou à la campagne ? = Do you live in the city or in the country? | J'habite en ville. = I live in the city. | ville / campagne / côte / plage / mer / habite / deux
+A Elle est comment, ta ville ? = What's your city like? | Elle est magnifique et très tranquille. = It's gorgeous and very quiet. | belle / beau / grande / grand / petite / petit / tranquille / calme / sympa / magnifique / génial / géniale / cher / chère / bruyante / bien / jolie / aime / adore / différente
+A Les vacances en Australie, c'est cher ? = Are holidays in Australia expensive? | Oui, c'est très cher. = Yes, it's very expensive. | oui / non / cher / chère / chères / dépend / assez / peu / trop / beaucoup
+A Tu aimes la plage ? = Do you like the beach? | Oui, j'adore la plage ! = Yes, I love the beach! | oui / non / j'aime / aime / j'adore / adore / plage / beaucoup / déteste / préfère / surf / montagne
+A Et toi, tu es d'ici ? = And you, are you from here? | Non, je viens de Sydney. = No, I'm from Sydney. | oui / non / viens / habite / suis / Australie / australien / australienne
+A En France, tu restes combien de temps ? = In France, how long are you staying for? | Je reste trois semaines. = I'm staying for three weeks. | jour / jours / semaine / semaines / mois / an / ans / année / été / l'été / longtemps / sais / week-end
+T not | J'habite très loin d'ici. = I live very far from here. | Je n'habite pas très loin d'ici. / J'habite pas très loin d'ici. = I don't live very far from here.
+T he | Je reste ici trois jours. = I'm staying here three days. | Il reste ici trois jours. / Il reste trois jours ici. = He's staying here three days.
+T vous | Tu habites loin de la plage ? = Do you live far from the beach? | Vous habitez loin de la plage ? / Est-ce que vous habitez loin de la plage ? / Habitez-vous loin de la plage ? = Do you live far from the beach?
+T ask | C'est ta première fois à Biarritz. = It's your first time in Biarritz. | C'est ta première fois à Biarritz ? / Est-ce que c'est ta première fois à Biarritz ? / Est-ce ta première fois à Biarritz ? = Is it your first time in Biarritz?
+T not | C'est très différent chez moi. = It's very different where I'm from. | Ce n'est pas très différent chez moi. / C'est pas très différent chez moi. = It's not very different where I'm from.
+#28
+A On est quel jour aujourd'hui ? = What day is it today? | On est jeudi. = It's Thursday. | lundi / mardi / mercredi / jeudi / vendredi / samedi / dimanche / sais
+A Tu as l'heure ? = Have you got the time? | Oui, il est neuf heures dix. = Yes, it's ten past nine. | heure / heures / midi / minuit / sais / non / désolé / désolée
+A Un café demain matin, c'est possible ? = A coffee tomorrow morning, is that possible? | Oui, demain matin, c'est parfait ! = Yes, tomorrow morning is perfect! | oui / non / parfait / possible / désolé / désolée / libre / travaille / accord / heure / heures / plaisir / carrément / peux / super / bien / demain
+A Tu travailles le lundi ? = Do you work on Mondays? | Oui, de neuf heures à quatre heures. = Yes, from nine to four. | oui / non / heures / travaille / libre / lundi / mardi / toujours / jours / matin / après-midi
+A Tes vacances, c'est quand ? = When are your holidays? | C'est dans deux mois ! = In two months! | bientôt / semaine / semaines / mois / jour / jours / demain / aujourd'hui / été / l'été / hiver / l'hiver / janvier / février / mars / avril / mai / juin / juillet / août / septembre / octobre / novembre / décembre / sais / lundi / vendredi / samedi / année / noël / maintenant / vacances
+A Pour le cours de surf, vous êtes libre quand ? = When are you free for the surf lesson? | Je suis libre demain matin. = I'm free tomorrow morning. | lundi / mardi / mercredi / jeudi / vendredi / samedi / dimanche / demain / aujourd'hui / matin / après / soir / week / heures / maintenant
+T not | Le musée est ouvert le mardi. = The museum is open on Tuesdays. | Le musée n'est pas ouvert le mardi. / Le musée est pas ouvert le mardi. = The museum isn't open on Tuesdays.
+T ask | Le cours dure deux heures. = The lesson lasts two hours. | Le cours dure deux heures ? / Est-ce que le cours dure deux heures ? / Le cours dure-t-il deux heures ? = Does the lesson last two hours?
+T she | Je suis libre dimanche matin. = I'm free on Sunday morning. | Elle est libre dimanche matin. = She's free on Sunday morning.
+T vous | C'est quoi, ton numéro ? = What's your number? | C'est quoi, votre numéro ? / Quel est votre numéro ? / Votre numéro, c'est quoi ? = What's your number?
+T not | On est vendredi aujourd'hui. = It's Friday today. | On n'est pas vendredi aujourd'hui. / On est pas vendredi aujourd'hui. = It's not Friday today.
+#5
+A C'est cher, un café dans ta ville ? = Is a coffee expensive in your city? | Non, ce n'est pas très cher. = No, it's not very expensive. | oui / non / cher / dollars / dollar / euros / assez / trop / peu / dépend / va / coûte
+A Au café, tu paies par carte ou en liquide ? = At the café, do you pay by card or in cash? | Je paie par carte. = I pay by card. | carte / liquide / espèces / téléphone / dépend / deux
+A Tu as vingt euros. Tu prends le livre ou la bouteille de vin ? = You have twenty euros. Do you get the book or the bottle of wine? | Je prends la bouteille, bien sûr ! = I'm getting the bottle, of course! | livre / bouteille / vin / deux / rien
+A Douze euros pour une bière, ça va ? = Twelve euros for a beer, is that OK? | Non, c'est trop cher ! = No, that's too expensive! | oui / non / cher / chère / va / trop / beaucoup / normal
+A Désolé, la carte ne passe pas. Vous avez du liquide ? = Sorry, the card isn't going through. Do you have cash? | Oui, j'ai trente euros. = Yes, I have thirty euros. | oui / non / euros / liquide / espèces / carte / distributeur / désolé / désolée / attendez / voilà / rien
+A Voilà. Vous voulez un sac ? = Here you go. Do you want a bag? | Non merci, ça va. = No thanks, I'm fine. | oui / non / merci / veux / plaît / va
+T not | Je prends la carte postale. = I'm taking the postcard. | Je ne prends pas la carte postale. / Je prends pas la carte postale. = I'm not taking the postcard.
+T ask | Vous acceptez les cartes ici. = You take cards here. | Vous acceptez les cartes ici ? / Est-ce que vous acceptez les cartes ici ? / Acceptez-vous les cartes ici ? = Do you take cards here?
+T he | Je cherche un livre pas cher. = I'm looking for a cheap book. | Il cherche un livre pas cher. = He's looking for a cheap book.
+T not | Le billet coûte vingt euros. = The ticket costs twenty euros. | Le billet ne coûte pas vingt euros. / Le billet coûte pas vingt euros. = The ticket doesn't cost twenty euros.
+T vous | Tu peux payer en liquide ? = Can you pay in cash? | Vous pouvez payer en liquide ? / Est-ce que vous pouvez payer en liquide ? / Pouvez-vous payer en liquide ? = Can you pay in cash?
+#6
+A Il y a une gare dans ta ville ? = Is there a station in your town? | Oui, au bout de la rue. = Yes, at the end of the street. | oui / non / gare / loin / côté / bout / deux
+A Tu préfères marcher ou prendre le bus ? = Do you prefer walking or taking the bus? | Je préfère marcher. = I prefer walking. | marcher / marche / pied / bus / deux / dépend
+A La plage, c'est loin de chez toi ? = Is the beach far from your place? | Non, c'est à vingt minutes. = No, it's twenty minutes away. | oui / non / loin / minute / minutes / heure / heures / côté / près
+A Tu vas au travail à pied ? = Do you walk to work? | Non, je prends le bus. = No, I take the bus. | oui / non / pied / bus / train / métro / voiture / vélo / tram / moto / marche / loin / maison
+A Il y a quoi, en face de chez toi ? = What's opposite your place? | Il y a une banque et une boulangerie. = There's a bank and a bakery. | banque / boulangerie / supermarché / parc / rue / maison / maisons / plage / gare / arrêt / l'arrêt / café / restaurant / école / musée / cinéma / hôtel / hôpital / pharmacie / station / rien / voisin / voisins / immeuble / magasin / jardin / mer / arbres
+A Excusez-moi, le musée, c'est où ? = Excuse me, where's the museum? | C'est tout droit, puis à droite. = It's straight ahead, then on the right. | droit / droite / gauche / côté / face / bout / là / loin / près / rue / minutes / sais / désolé / désolée
+T not | La station de métro est loin. = The metro station is far away. | La station de métro n'est pas loin. / La station de métro est pas loin. = The metro station isn't far away.
+T we | Je cherche l'arrêt de bus. = I'm looking for the bus stop. | On cherche l'arrêt de bus. = We're looking for the bus stop.
+T ask | L'hôpital est à côté de la banque. = The hospital is next to the bank. | L'hôpital est à côté de la banque ? / Est-ce que l'hôpital est à côté de la banque ? / L'hôpital est-il à côté de la banque ? = Is the hospital next to the bank?
+T she | Je prends la première rue à gauche. = I take the first street on the left. | Elle prend la première rue à gauche. = She takes the first street on the left.
+T vous | Tu es près du cinéma ? = Are you near the cinema? | Vous êtes près du cinéma ? / Est-ce que vous êtes près du cinéma ? / Êtes-vous près du cinéma ? = Are you near the cinema?
+#7
+A Tu préfères le train ou le bus ? = Do you prefer the train or the bus? | Le train, c'est plus tranquille. = The train, it's more peaceful. | train / bus / métro / voiture / vélo / pied / marcher / avion / l'avion / deux
+A Le matin, tu pars de chez toi à quelle heure ? = What time do you leave home in the morning? | Je pars à huit heures. = I leave at eight. | heure / heures / tôt / tard / dépend / reste
+A Tu as déjà raté un train ? = Have you ever missed a train? | Oui, une fois, à Paris. = Yes, once, in Paris. | oui / non / jamais / raté / fois / souvent
+A En France, tu veux aller dans quelle ville ? = In France, which city do you want to go to? | Je veux aller à Marseille. = I want to go to Marseille. | paris / lyon / marseille / nice / bordeaux / dijon / biarritz / lille / toulouse / nantes / strasbourg / montpellier / cannes / grenoble / annecy / sais / toutes / aller
+A Bonjour ! Un aller simple ou un aller-retour ? = Hello! One way or return? | Un aller-retour, s'il vous plaît. = A return, please. | simple / retour
+A Pardon, cette place est libre ? = Excuse me, is this seat free? | Oui, bien sûr. = Yes, of course. | oui / non / sûr / libre / occupée / prise / désolé / désolée / prie
+T ask | Il faut changer à Dijon. = You have to change at Dijon. | Il faut changer à Dijon ? / Est-ce qu'il faut changer à Dijon ? / Faut-il changer à Dijon ? = Do you have to change at Dijon?
+T not | Mon train part à midi. = My train leaves at midday. | Mon train ne part pas à midi. / Mon train part pas à midi. = My train doesn't leave at midday.
+T he | J'arrive à Bordeaux ce soir. = I get to Bordeaux tonight. | Il arrive à Bordeaux ce soir. / Il arrive ce soir à Bordeaux. = He gets to Bordeaux tonight.
+T we | Je prends le prochain bus. = I'm taking the next bus. | On prend le prochain bus. = We're taking the next bus.
+T vous | Tu vas à Lyon demain ? = Are you going to Lyon tomorrow? | Vous allez à Lyon demain ? / Est-ce que vous allez à Lyon demain ? / Allez-vous à Lyon demain ? = Are you going to Lyon tomorrow?
+#8
+A Tu préfères l'hôtel, ou un lit chez des amis ? = Do you prefer a hotel, or a bed at friends' place? | L'hôtel, c'est plus calme. = A hotel, it's quieter. | hôtel / l'hôtel / ami / amis / lit / dépend / deux / camping
+A Tu as la clim chez toi ? = Do you have air con at your place? | Oui, dans ma chambre. = Yes, in my room. | oui / non / clim / ventilateur / chambre
+A Tu prends quoi au petit déjeuner ? = What do you have for breakfast? | Un café et du pain. = A coffee and some bread. | un / une / du / de / des / rien / café / thé / œufs
+A Vous voulez une chambre avec un lit double ou deux lits ? = Would you like a room with a double bed or two beds? | Un lit double, s'il vous plaît. = A double bed, please. | double / deux / lit / lits / grand / simple
+A Bonsoir, vous avez réservé ? = Good evening, have you booked? | Oui, pour trois nuits. = Yes, for three nights. | oui / non / réservation / réservé / nuit / nuits / nom
+A Il y a un problème avec votre chambre ? = Is there a problem with your room? | Oui, la douche ne marche pas. = Yes, the shower doesn't work. | oui / non / marche / problème / eau / douche / lumière / clim / télé / wifi / clé / froid / chaud / bruit
+T not | La télé marche très bien. = The TV works really well. | La télé ne marche pas très bien. / La télé marche pas très bien. = The TV doesn't work very well.
+T not | Il y a une serviette ici. = There's a towel here. | Il n'y a pas de serviette ici. / Il y a pas de serviette ici. / Y a pas de serviette ici. = There's no towel here.
+T ask | Le petit déjeuner est compris. = Breakfast is included. | Le petit déjeuner est compris ? / Est-ce que le petit déjeuner est compris ? / Le petit déjeuner est-il compris ? = Is breakfast included?
+T we | Je voudrais une chambre plus calme. = I'd like a quieter room. | On voudrait une chambre plus calme. = We'd like a quieter room.
+T vous | Tu as le code du wifi ? = Have you got the wifi password? | Vous avez le code du wifi ? / Est-ce que vous avez le code du wifi ? / Avez-vous le code du wifi ? = Have you got the wifi password?
+#9
+A Il y a quelque chose que tu ne manges pas ? = Is there anything you don't eat? | Oui, je ne mange pas de porc. = Yes, I don't eat pork. | oui / non / mange / tout / rien / porc / viande / poisson / gluten / fromage / soja / allergique
+A Ton steak, tu l'aimes comment ? = How do you like your steak? | À point, avec des frites. = Medium, with chips. | saignant / point / cuit / bleu / mange / viande
+A Tu vas manger quoi ce soir ? = What are you going to eat tonight? | Du poulet avec du riz. = Chicken with rice. | du / de / des / un / une / les / sais / rien / resto / restaurant
+A Et après le plat, fromage ou dessert ? = And after the main, cheese or dessert? | Un dessert, bien sûr ! = A dessert, of course! | fromage / dessert / gâteau / fruit / fruits / deux / rien / non / merci / chocolat / glace / café / crêpe / faim / l'addition
+A Bonsoir, vous êtes combien ? = Good evening, how many of you are there? | On est quatre. = There are four of us. | un / une / seul / seule / deux / trois / quatre / cinq / six / sept / huit / 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8
+A Alors, ça vous a plu ? = So, did you enjoy it? | Oui, c'était délicieux, merci. = Yes, it was delicious, thanks. | oui / non / délicieux / bon / excellent / parfait / merci / plu / super
+T not | Je mange de la viande. = I eat meat. | Je ne mange pas de viande. / Je mange pas de viande. = I don't eat meat.
+T past | Le poisson est très bon. = The fish is very good. | Le poisson était très bon. / Le poisson était très bon hier. / Hier, le poisson était très bon. = The fish was very good.
+T we | Je vais prendre la soupe. = I'll have the soup. | On va prendre la soupe. = We'll have the soup.
+T she | Je suis allergique aux noix. = I'm allergic to nuts. | Elle est allergique aux noix. = She's allergic to nuts.
+T vous | Tu es allergique au gluten ? = Are you allergic to gluten? | Vous êtes allergique au gluten ? / Est-ce que vous êtes allergique au gluten ? / Êtes-vous allergique au gluten ? = Are you allergic to gluten?
+#31
+A T'as beaucoup de boulot en ce moment ? = Have you got a lot of work on at the moment? | Ouais, beaucoup trop ! = Yeah, way too much! | oui / ouais / non / trop / pas / beaucoup / boulot / va
+A T'as l'air fatigué, toi. Ça va ? = You look tired. Are you OK? | Bah, j'ai pas assez dormi. = Well, I didn't sleep enough. | oui / ouais / non / va / fatigué / fatiguée / dormi / dormir / boulot / travail / travaille / bosse / sommeil / crevé / crevée / bien / souci / trop / nuit
+A T'as un pote qui parle français ? = Have you got a mate who speaks French? | Ouais, un pote du boulot. = Yeah, a mate from work. | oui / ouais / non / pote / potes / ami / amie / amis / copine / copain / personne
+A On va au resto ou on mange chez toi ? = Shall we go to a restaurant or eat at your place? | Au resto ! J'ai super faim. = To a restaurant! I'm super hungry. | resto / restaurant / chez / maison / faim / sais / égal / pizza
+A Pardon, j'ai dix minutes de retard ! Ça va ? = Sorry, I'm ten minutes late! Is that OK? | T'inquiète, pas de souci. = Don't worry, it's fine. | oui / ouais / inquiète / souci / problème / pas / va / rien
+A Tu veux boire un truc vite fait ? = Want to grab a quick drink? | Ouais, on y va ! = Yeah, let's go! | oui / ouais / non / va / veux / temps / désolé / désolée / carrément / plaisir / accord
+T not | Y a du réseau ici. = There's signal here. | Y a pas de réseau ici. / Il y a pas de réseau ici. / Il n'y a pas de réseau ici. = There's no signal here.
+T vous | T'as une bonne idée. = You've got a good idea. | Vous avez une bonne idée. = You've got a good idea.
+T we | Je cherche un chargeur de téléphone. = I'm looking for a phone charger. | On cherche un chargeur de téléphone. = We're looking for a phone charger.
+T not | J'ai cinq minutes, là. = I've got five minutes right now. | J'ai pas cinq minutes, là. / Je n'ai pas cinq minutes, là. = I haven't got five minutes right now.
+T he | Je sais pas comment faire. = I don't know how to do it. | Il sait pas comment faire. / Il ne sait pas comment faire. = He doesn't know how to do it.
+#10
+A Pour les légumes, tu préfères le marché ou le supermarché ? = For vegetables, do you prefer the market or the supermarket? | Le marché, tout est très frais ! = The market, everything's very fresh! | marché / supermarché / deux / dépend / frais / cher
+A C'est quoi, ton fruit préféré ? = What's your favourite fruit? | Les fraises, en été. = Strawberries, in summer. | fraise / fraises / pomme / pommes / pêche / pêches / banane / bananes / mangue / mangues / orange / oranges / melon / raisin / cerise / cerises / poire / poires / ananas / pastèque / kiwi / framboises / myrtilles / aime / adore / préfère
+A Tu manges beaucoup de pain ? = Do you eat a lot of bread? | Oui, tous les matins. = Yes, every morning. | oui / non / beaucoup / peu / jamais / trop / souvent / matins / jours
+A Je fais une salade. Il faut acheter quoi ? = I'm making a salad. What do we need to buy? | Des tomates, des olives et de l'huile. = Tomatoes, olives and oil. | salade / tomate / tomates / olive / olives / huile / l'huile / carotte / carottes / fromage / œufs / jambon / poulet / légumes / fruits / pommes / concombre / avocat / avocats / oignon / oignons / noix / pain / poisson / thon / rien / fraises / pêches / melon
+A Goûtez le melon ! Alors, il est bon ? = Taste the melon! So, is it good? | Oui, j'en prends deux ! = Yes, I'll take two! | oui / non / bon / délicieux / prends / mûr / sucré / excellent / super / merci / trop / très / parfait
+A Un kilo de tomates, c'est assez ? = Is a kilo of tomatoes enough? | Un peu plus, s'il vous plaît. = A bit more, please. | oui / non / assez / plus / moins / suffit / bon / parfait / merci / trop
+T not | Les pêches sont très mûres. = The peaches are very ripe. | Les pêches ne sont pas très mûres. / Les pêches sont pas très mûres. = The peaches aren't very ripe.
+T we | J'en voudrais trois kilos. = I'd like three kilos of them. | On en voudrait trois kilos. = We'd like three kilos of them.
+T past | C'est trop cher au marché. = It's too expensive at the market. | C'était trop cher au marché. / Hier, c'était trop cher au marché. / C'était trop cher au marché hier. / Hier, au marché, c'était trop cher. = It was too expensive at the market.
+T ask | Vous avez du jambon frais. = You have fresh ham. | Vous avez du jambon frais ? / Est-ce que vous avez du jambon frais ? / Avez-vous du jambon frais ? = Do you have fresh ham?
+T not | J'ai de l'huile d'olive. = I have some olive oil. | Je n'ai pas d'huile d'olive. / J'ai pas d'huile d'olive. = I don't have any olive oil.
+#12
+A Tu as mal quelque part aujourd'hui ? = Are you sore anywhere today? | Oui, j'ai mal au dos. = Yes, I have a sore back. | oui / non / mal / dos / genou / tête / jambe / jambes / épaule / pied / pieds / partout
+A Tu prends quoi quand tu as un rhume ? = What do you take when you have a cold? | Du thé avec du miel. = Tea with honey. | thé / miel / médicament / médicaments / comprimé / comprimés / soupe / rien / eau / l'eau / citron / jus / dors / lit / chaud / vitamine / vitamines / sirop / tisane / paracétamol / café / repos
+A À la plage, tu restes longtemps au soleil ? = At the beach, do you stay in the sun for long? | Non, j'ai vite trop chaud. = No, I get too hot quickly. | oui / non / longtemps / heure / heures / minutes / soleil / chaud / eau / l'eau / journée / dépend / crème / peau
+A Tu es allergique à quelque chose ? = Are you allergic to anything? | Non, je ne suis allergique à rien. = No, I'm not allergic to anything. | oui / non / allergique / rien / allergie
+A Vous avez de la fièvre depuis quand ? = How long have you had a fever? | Depuis hier soir. = Since last night. | depuis / hier / matin / soir / jour / jours / semaine / heures
+A Bienvenue à la pharmacie. Qu'est-ce que vous avez ? = Welcome to the chemist. What's wrong? | J'ai mal à la gorge. = I have a sore throat. | mal / fièvre / rhume / toux / grippe / allergie / soleil / tête / gorge / ventre / dos / sens
+T he | J'ai la grippe depuis lundi. = I've had the flu since Monday. | Il a la grippe depuis lundi. = He's had the flu since Monday.
+T not | Je me sens très bien. = I feel very well. | Je ne me sens pas très bien. / Je me sens pas très bien. = I don't feel very well.
+T ask | Il faut appeler une ambulance. = We need to call an ambulance. | Il faut appeler une ambulance ? / Est-ce qu'il faut appeler une ambulance ? / Faut-il appeler une ambulance ? = Do we need to call an ambulance?
+T not | J'ai besoin d'un comprimé. = I need a tablet. | Je n'ai pas besoin d'un comprimé. / J'ai pas besoin d'un comprimé. / Je n'ai pas besoin de comprimé. / J'ai pas besoin de comprimé. = I don't need a tablet.
+T vous | Tu prends d'autres médicaments ? = Are you taking any other medicine? | Vous prenez d'autres médicaments ? / Est-ce que vous prenez d'autres médicaments ? / Prenez-vous d'autres médicaments ? = Are you taking any other medicine?
+#14
+A Tu fais quel sport, toi ? = What sport do you do? | Je fais du vélo et de la muscu. = I do cycling and weights. | muscu / musculation / foot / football / course / courir / cours / vélo / natation / nager / nage / boxe / yoga / tennis / surf / surfer / rugby / basket / golf / danse / marche / randonnée / escalade / ski / pilates / judo / karaté / aucun / rien / sport / pas
+A Courir le matin, ça t'intéresse ? = Are you interested in running in the morning? | Non merci, je préfère dormir ! = No thanks, I'd rather sleep! | oui / non / carrément / préfère / soir / j'aime / j'adore / intéresse / m'intéresse / courir / cours / matin / pourquoi / trop / dormir
+A Tu aimes quelle musique ? = What music do you like? | J'aime un peu de tout. = I like a bit of everything. | tout / rock / rap / pop / jazz / classique / électro / techno / métal / reggae / country / guitare / piano / rien / française / français / chanson / musique
+A La cuisine, ça te plaît ? = Do you enjoy cooking? | Oui, mais je préfère manger ! = Yes, but I prefer eating! | oui / non / plaît / j'aime / j'adore / adore / aime / préfère / cuisine / manger / déteste / trop / beaucoup / peu / cuisiner
+A Les jeux vidéo, tu aimes ou pas ? = Video games, do you like them or not? | Pas trop, je préfère la lecture. = Not really, I prefer reading. | oui / non / trop / j'aime / j'adore / aime / adore / préfère / déteste / joue / rarement / souvent / beaucoup / pas / peu
+A Samedi, on va surfer. Ça te dit ? = We're going surfing on Saturday. Are you keen? | Carrément, avec plaisir ! = Definitely, I'd love to! | oui / non / carrément / plaisir / accord / peux / libre / désolé / désolée / heure / vagues / surfer / sais / super / idée / peur / travaille
+T not | J'aime beaucoup le foot. = I like soccer a lot. | Je n'aime pas beaucoup le foot. / J'aime pas beaucoup le foot. = I don't like soccer much.
+T we | Je fais du vélo le week-end. = I go cycling on weekends. | On fait du vélo le week-end. / Le week-end, on fait du vélo. = We go cycling on weekends.
+T she | J'adore aller au cinéma. = I love going to the movies. | Elle adore aller au cinéma. = She loves going to the movies.
+T vous | Tu fais du yoga tous les jours ? = Do you do yoga every day? | Vous faites du yoga tous les jours ? / Est-ce que vous faites du yoga tous les jours ? / Faites-vous du yoga tous les jours ? = Do you do yoga every day?
+T ask | Ton frère fait de la guitare. = Your brother plays guitar. | Ton frère fait de la guitare ? / Est-ce que ton frère fait de la guitare ? / Ton frère fait-il de la guitare ? = Does your brother play guitar?
+#15
+A Tu fais quoi ce week-end ? = What are you doing this weekend? | Je vais faire une balade. = I'm going to go for a walk. | vais / va / rien / travaille / reste / sais / sors / fais
+A Le vendredi soir, tu préfères un bar ou une soirée chez toi ? = On Friday nights, do you prefer a bar or a night at home? | Plutôt une soirée chez moi. = A night at home, I'd say. | bar / chez / maison / soirée / dépend / deux / sortir / rester / canapé / amis
+A Tu es souvent en retard ? = Are you often late? | Non, très rarement. = No, very rarely. | oui / non / souvent / rarement / jamais / toujours / parfois / retard / heure / l'heure / peu / temps
+A Ce soir, on mange chez toi ou chez moi ? = Tonight, are we eating at your place or mine? | Chez moi, vers sept heures. = At mine, around seven. | chez / toi / moi / resto / restaurant / égal / libre / peux
+A Ça te dit de regarder le match chez moi ? = Want to watch the match at my place? | Avec plaisir, à quelle heure ? = I'd love to, what time? | oui / non / plaisir / carrément / peux / désolé / désolée / dit / idée / marche / accord / heure / fois
+A On se retrouve où, demain ? = Where shall we meet tomorrow? | Devant la gare, à midi. = Outside the station, at midday. | devant / gare / cinéma / bar / café / resto / restaurant / plage / moi / toi / ici / centre / parc / ville
+T soon | Je mange au resto ce soir. = I'm eating out tonight. | Je vais manger au resto ce soir. / Ce soir, je vais manger au resto. = I'm going to eat out tonight.
+T soon | On prend un verre samedi. = We're having a drink on Saturday. | On va prendre un verre samedi. / Samedi, on va prendre un verre. = We're going to have a drink on Saturday.
+T not | Je peux sortir dimanche après-midi. = I can go out on Sunday afternoon. | Je ne peux pas sortir dimanche après-midi. / Je peux pas sortir dimanche après-midi. / Dimanche après-midi, je ne peux pas sortir. / Dimanche après-midi, je peux pas sortir. = I can't go out on Sunday afternoon.
+T we | Je vais aller à la plage. = I'm going to go to the beach. | On va aller à la plage. = We're going to go to the beach.
+T vous | Tu veux cuisiner avec moi ? = Do you want to cook with me? | Vous voulez cuisiner avec moi ? / Est-ce que vous voulez cuisiner avec moi ? / Voulez-vous cuisiner avec moi ? = Do you want to cook with me?
