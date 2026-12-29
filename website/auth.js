@@ -36,7 +36,7 @@
 #mcacct .small{display:block;margin-bottom:10px}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  let mode = 'in';   // in | up | reset | newpw: everyone lands on Sign in, with Create account one tap away
+  let mode = 'in';   // in | up | reset (the new password itself is chosen on reset.html): everyone lands on Sign in, with Create account one tap away
   const loaded = () => { const l = document.getElementById('mcload'); if (l) l.remove(); };
   function gate(show, note) {
     loaded();
@@ -48,12 +48,11 @@
       in: ['Welcome back', 'Sign in to pick up where you left off.', 'Sign in'],
       up: ['Stay Delusional', 'Your training, food, habits, money and faith in one place. Free.', 'Create account'],
       reset: ['Reset password', "Enter your email and we'll send you a link.", 'Send link'],
-      newpw: ['New password', 'Choose a new password for your account.', 'Save password'],
     }[mode];
     g.innerHTML = `<form class="card" novalidate>
       <div class="mark" aria-hidden="true"></div>
       <h1>${T[0]}</h1><p>${T[1]}</p>
-      ${mode !== 'newpw' ? '<label for="mcem">Email</label><input id="mcem" type="email" autocomplete="email" inputmode="email" required>' : ''}
+      <label for="mcem">Email</label><input id="mcem" type="email" autocomplete="email" inputmode="email" required>
       ${mode !== 'reset' ? `<label for="mcpw">Password</label><input id="mcpw" type="password" minlength="8" autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}" required>` : ''}
       <div class="row"><button class="btn" type="submit">${T[2]}</button></div>
       <div class="msg" id="mcmsg" role="status">${note || ''}</div>
@@ -73,13 +72,14 @@
     if (/email not confirmed/i.test(m)) return 'Confirm your email first: check your inbox for the link.';
     if (/already registered|already been registered/i.test(m)) return 'That email already has an account. Sign in instead.';
     if (/password should be|at least/i.test(m)) return 'Use a password of at least 8 characters.';
+    if (/email rate limit/i.test(m)) return 'Too many reset emails have gone out. Try again in an hour.';
     if (/rate limit|too many/i.test(m)) return 'Too many tries. Wait a minute and try again.';
     if (/failed to fetch|network/i.test(m)) return "Can't reach the server. Check your connection.";
     return m;
   };
   async function submit(f) {
     const b = f.querySelector('[type=submit]'), em = $('mcem') ? $('mcem').value.trim() : '', pw = $('mcpw') ? $('mcpw').value : '';
-    if (mode !== 'newpw' && !/^\S+@\S+\.\S+$/.test(em)) return say('Enter your email.', 1);
+    if (!/^\S+@\S+\.\S+$/.test(em)) return say('Enter your email.', 1);
     if (mode !== 'reset' && pw.length < 8) return say('Use a password of at least 8 characters.', 1);
     b.disabled = true; b.classList.add('busy'); say('');
     try {
@@ -89,11 +89,8 @@
         const { data, error } = await sb.auth.signUp({ email: em, password: pw, options: { emailRedirectTo: here } }); if (error) throw error;
         if (!data.session) { mode = 'in'; gate(true, 'Nearly there: tap the link we emailed you, then sign in.'); if ($('mcem')) $('mcem').value = em; return; }
       } else if (mode === 'reset') {
-        const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: here }); if (error) throw error;
-        say('If that email has an account, a reset link is on its way.');
-      } else if (mode === 'newpw') {
-        const { error } = await sb.auth.updateUser({ password: pw }); if (error) throw error;
-        mode = 'in'; const { data } = await sb.auth.getSession(); if (data.session) return start(data.session.user);
+        const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: new URL('reset.html', here).href }); if (error) throw error;
+        say('If that email has an account, a reset link is on its way. Check junk too.');
       }
     } catch (e) { say(nice(e), 1); }
     b.disabled = false; b.classList.remove('busy');
@@ -158,10 +155,9 @@
 
   // ---------- go ----------
   sb.auth.onAuthStateChange((ev, session) => {
-    if (ev === 'PASSWORD_RECOVERY') { mode = 'newpw'; started = false; gate(true); return; }
-    if (session && session.user && mode !== 'newpw' && (ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION')) setTimeout(() => start(session.user), 0);
+    if (session && session.user && (ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION')) setTimeout(() => start(session.user), 0);
     // back online after opening without internet: connect now
-    if (session && session.user && ev === 'TOKEN_REFRESHED' && !started && mode !== 'newpw') setTimeout(() => start(session.user), 0);
+    if (session && session.user && ev === 'TOKEN_REFRESHED' && !started) setTimeout(() => start(session.user), 0);
     if (ev === 'INITIAL_SESSION' && !session) {
       // no internet also ends up here. The sign-in is still saved on this phone (a real sign-out removes it), so keep the app open
       const ref = (C.SUPABASE_URL.match(/\/\/([^.]+)\./) || [])[1];

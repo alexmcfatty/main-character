@@ -1,6 +1,9 @@
 // Runs in <head>, before the app draws anything: hides the app until we know who's signed in.
 // The sign-in screen itself is drawn by auth.js at the end of the page.
 (function () {
+  // A password reset link that landed on the app: hand it to its own page now, before the app rewrites the address and loses the code
+  var lk = new URLSearchParams(location.hash.slice(1));
+  if ((lk.get('access_token') && lk.get('type') === 'recovery') || lk.get('error_code') === 'otp_expired') { location.replace('reset.html' + location.hash); return; }
   try {
     var ref = (window.MC_CONFIG.SUPABASE_URL.match(/\/\/([^.]+)\./) || [])[1];
     var tok = JSON.parse(localStorage.getItem('sb-' + ref + '-auth-token') || 'null');

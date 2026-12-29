@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>New password · Stay Delusional</title>
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#060607;color:#f5f2eb;font:16px/1.45 Inter,system-ui,sans-serif}main{width:100%;max-width:380px}h1{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}p{color:#9b9fa7;margin:0 0 20px}label{display:block;font-size:13px;color:#9b9fa7;margin:12px 0 6px}input{width:100%;min-height:48px;border-radius:10px;border:1px solid #272a2f;background:#0e0f11;color:inherit;padding:0 14px;font:inherit}input:focus{outline:2px solid #d6b56d;outline-offset:1px}button,.btn{display:block;width:100%;min-height:48px;margin-top:20px;border:0;border-radius:10px;background:#d6b56d;color:#171208;font:700 16px Inter,system-ui,sans-serif;text-align:center;line-height:48px;padding:0;text-decoration:none;touch-action:manipulation}button:disabled{opacity:.5}.msg{min-height:22px;margin-top:14px;font-size:14px;color:#d6b56d}.msg.err{color:#e6a49c}</style>
+<script src="config.js"></script></head>
+<body><main>
+<form id="pick" novalidate hidden><h1>New password</h1><p>Choose a new password for your account.</p>
+<label for="pw">New password (at least 8 characters)</label><input id="pw" type="password" minlength="8" autocomplete="new-password" required>
+<button type="submit">Save password</button><div class="msg" role="status"></div></form>
+<form id="ask" novalidate hidden><h1>Send a new link</h1><p id="why"></p>
+<label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" required>
+<button type="submit">Send link</button><div class="msg" role="status"></div></form>
+<section id="done" hidden><h1>Password saved</h1><p>Now sign in with your new password. If Stay Delusional is on your Home Screen, open it from there and sign in.</p><a class="btn" href="./">Sign in here instead</a></section>
+</main>
+<script>
+// Opened from the "Reset your password" email. It's separate from the app on purpose: the app rewrites its own address as it
+// opens, which used to throw away the code in the link. Phones that still hold an older copy of the app also load this page fresh.
+// The code is only used when Save is tapped, so an email app previewing the link can't use it up.
+(function () {
+  const C = window.MC_CONFIG, $ = id => document.getElementById(id);
+  const h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
+  const code = q.get('token_hash');
+  let token = h.get('type') === 'recovery' ? h.get('access_token') : null;   // links made before the email pointed here
+  const view = id => ['pick', 'ask', 'done'].forEach(x => { $(x).hidden = x !== id; });
+  const say = (f, t, err) => { const m = $(f).querySelector('.msg'); m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); };
+  const again = why => { $('why').textContent = why; view('ask'); };
+  const DEAD = "That reset link has expired or was already used. Enter your email and we'll send you another.";
+  async function api(method, path, body, bearer) {
+    let r;
+    try { r = await fetch(C.SUPABASE_URL + '/auth/v1/' + path, { method, headers: Object.assign({ 'Content-Type': 'application/json', apikey: C.SUPABASE_KEY }, bearer ? { Authorization: 'Bearer ' + bearer } : {}), body: JSON.stringify(body) }); }
+    catch (e) { throw { text: "Can't reach the server. Check your connection and try again." }; }
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw { status: r.status, code: d.error_code, text: d.msg || d.message || 'Something went wrong. Try again.' };
+    return d;
+  }
+  function form(id, go) {
+    $(id).addEventListener('submit', async e => {
+      e.preventDefault(); const b = $(id).querySelector('button'); if (b.disabled) return;
+      b.disabled = true; say(id, '');
+      try { await go(); } catch (x) { say(id, x.text || 'Something went wrong. Try again.', 1); }
+      b.disabled = false;
+    });
+  }
+  form('pick', async () => {
+    const pw = $('pw').value;
+    if (pw.length < 8) throw { text: 'Use a password of at least 8 characters.' };
+    if (!token) {
+      try { token = (await api('POST', 'verify', { type: 'recovery', token_hash: code })).access_token; }
+      catch (x) { if (x.status === 403 || x.code === 'otp_expired') return again(DEAD); throw x; }
+    }
+    try { await api('PUT', 'user', { password: pw }, token); }
+    catch (x) {
+      if (x.status === 401 || x.status === 403) return again(DEAD);
+      if (x.code !== 'same_password') throw x;   // it's already their password: nothing to change
+    }
+    history.replaceState(null, '', location.pathname);
+    $('pw').value = ''; view('done');
+  });
+  form('ask', async () => {
+    const em = $('em').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(em)) throw { text: 'Enter your email.' };
+    try { await api('POST', 'recover?redirect_to=' + encodeURIComponent(location.origin + location.pathname), { email: em }); }
+    catch (x) { if (x.status === 429) throw { text: 'Too many reset emails have gone out. Try again in an hour.' }; throw x; }
+    say('ask', 'If that email has an account, a new link is on its way. Check junk too.');
+  });
+  if (code || token) view('pick');
+  else again(h.get('error') || q.get('error') ? DEAD : "Enter your email and we'll send you a link to choose a new password.");
+})();
+</script></body></html>
