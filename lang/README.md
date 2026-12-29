@@ -59,6 +59,9 @@ French only for now: it switches on for a language that has `packs/<code>-ear.js
 
 - A line counts once it's said from memory, first go, on a later day. A place is passed by ear when every line counts and the conversation is held. The next visit on screen opens with a written recap, and only that ticks the place. Lines that slip go back into the next run.
 - A new place opens in the same run only when the current one is solid.
-- "Time to think" keeps the microphone open until "done". A right answer moves on without it.
+- A right answer moves on by itself. Anything else: what they have so far, or just the word that was off, or a second and third go with more help each time, then it builds the line with them a piece at a time (`turn_`, `walk_`). Never more than that on one line.
+- A bad accent isn't the same as not knowing (`look1`, `KIN`, `PAIR`, `TIPS`): sounds English speakers mix up cost a third of a real miss. They get told what it heard and how to make the sound, once per run, then it counts.
+- Every run keeps a log on the phone (`lg.runs`, last three, words only). "Go over your last run" shows the trouble lines and copies the lot (`earLog`, `runText`).
+- They can talk to it in plain English at any time (`CMDE`): I don't know, repeat that, slower, what's that in English, tell me the answer, explain it, next, where am I, take a break, stop.
 - "Till I stop" rolls one session into the next with a short look back between them.
 - If the microphone goes quiet for good it becomes listen and repeat, which never counts, and it keeps trying the microphone.
