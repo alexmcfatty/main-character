@@ -26,6 +26,7 @@
 #mcgate label{display:block;font-size:13px;color:var(--soft);margin:12px 0 6px}
 #mcgate input{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line,#272a2f);background:var(--s1,#0e0f11);color:inherit;padding:0 14px;font:inherit;font-size:16px}
 #mcgate input:focus{outline:2px solid var(--brass,#d6b56d);outline-offset:1px}
+#mcgate .pwbox{position:relative}#mcgate .pwbox input{padding-right:72px}#mcgate .eye{position:absolute;right:0;top:0;height:48px;min-width:64px;border:0;background:none;color:var(--brass,#d6b56d);font:inherit;font-size:14px}
 #mcgate .row{display:flex;gap:10px;margin-top:20px}
 #mcgate .row .btn{flex:1}
 #mcgate .link{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;padding:12px 0;text-decoration:underline;text-underline-offset:3px}
@@ -53,7 +54,7 @@
       <div class="mark" aria-hidden="true"></div>
       <h1>${T[0]}</h1><p>${T[1]}</p>
       <label for="mcem">Email</label><input id="mcem" type="email" autocomplete="email" inputmode="email" required>
-      ${mode !== 'reset' ? `<label for="mcpw">Password</label><input id="mcpw" type="password" minlength="8" autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}" required>` : ''}
+      ${mode !== 'reset' ? `<label for="mcpw">Password</label><div class="pwbox"><input id="mcpw" type="password" minlength="8" autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}" autocapitalize="off" autocorrect="off" spellcheck="false" required><button class="eye" type="button" aria-controls="mcpw">Show</button></div>` : ''}
       <div class="row"><button class="btn" type="submit">${T[2]}</button></div>
       <div class="msg" id="mcmsg" role="status">${note || ''}</div>
       ${mode === 'in' ? '<button class="link" type="button" data-m="up">New here? Create an account</button><br><button class="link" type="button" data-m="reset">Forgot password?</button>' : ''}
@@ -63,6 +64,8 @@
     const f = g.querySelector('form');
     f.addEventListener('submit', e => { e.preventDefault(); submit(f); });
     g.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { const em = $('mcem') && $('mcem').value; mode = b.dataset.m; gate(true); if (em && $('mcem')) $('mcem').value = em; }));
+    // see what you typed: a slip here when signing up locks you out later
+    const eye = g.querySelector('.eye'); if (eye) eye.addEventListener('click', () => { const i = $('mcpw'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; eye.textContent = on ? 'Hide' : 'Show'; });
     const first = g.querySelector('input'); if (first) setTimeout(() => first.focus(), 50);
   }
   function say(t, err) { const m = $('mcmsg'); if (m) { m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); } }

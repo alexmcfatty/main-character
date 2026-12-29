@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>New password · Stay Delusional</title>
-<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#060607;color:#f5f2eb;font:16px/1.45 Inter,system-ui,sans-serif}main{width:100%;max-width:380px}h1{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}p{color:#9b9fa7;margin:0 0 20px}label{display:block;font-size:13px;color:#9b9fa7;margin:12px 0 6px}input{width:100%;min-height:48px;border-radius:10px;border:1px solid #272a2f;background:#0e0f11;color:inherit;padding:0 14px;font:inherit}input:focus{outline:2px solid #d6b56d;outline-offset:1px}button,.btn{display:block;width:100%;min-height:48px;margin-top:20px;border:0;border-radius:10px;background:#d6b56d;color:#171208;font:700 16px Inter,system-ui,sans-serif;text-align:center;line-height:48px;padding:0;text-decoration:none;touch-action:manipulation}button:disabled{opacity:.5}.msg{min-height:22px;margin-top:14px;font-size:14px;color:#d6b56d}.msg.err{color:#e6a49c}</style>
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#060607;color:#f5f2eb;font:16px/1.45 Inter,system-ui,sans-serif}main{width:100%;max-width:380px}h1{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}p{color:#9b9fa7;margin:0 0 20px}label{display:block;font-size:13px;color:#9b9fa7;margin:12px 0 6px}input{width:100%;min-height:48px;border-radius:10px;border:1px solid #272a2f;background:#0e0f11;color:inherit;padding:0 14px;font:inherit}input:focus{outline:2px solid #d6b56d;outline-offset:1px}button,.btn{display:block;width:100%;min-height:48px;margin-top:20px;border:0;border-radius:10px;background:#d6b56d;color:#171208;font:700 16px Inter,system-ui,sans-serif;text-align:center;line-height:48px;padding:0;text-decoration:none;touch-action:manipulation}.pwbox{position:relative}.pwbox input{padding-right:72px}.eye{position:absolute;right:0;top:0;width:64px;margin:0;background:none;color:#d6b56d;font-weight:400;font-size:14px}button:disabled{opacity:.5}.msg{min-height:22px;margin-top:14px;font-size:14px;color:#d6b56d}.msg.err{color:#e6a49c}</style>
 <script src="config.js"></script></head>
 <body><main>
 <form id="pick" novalidate hidden><h1>New password</h1><p>Choose a new password for your account.</p>
-<label for="pw">New password (at least 8 characters)</label><input id="pw" type="password" minlength="8" autocomplete="new-password" required>
+<label for="pw">New password (at least 8 characters)</label><div class="pwbox"><input id="pw" type="password" minlength="8" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button class="eye" id="eye" type="button">Show</button></div>
 <button type="submit">Save password</button><div class="msg" role="status"></div></form>
 <form id="ask" novalidate hidden><h1>Send a new link</h1><p id="why"></p>
 <label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" required>
@@ -32,7 +32,7 @@
   }
   function form(id, go) {
     $(id).addEventListener('submit', async e => {
-      e.preventDefault(); const b = $(id).querySelector('button'); if (b.disabled) return;
+      e.preventDefault(); const b = $(id).querySelector('[type=submit]'); if (b.disabled) return;
       b.disabled = true; say(id, '');
       try { await go(); } catch (x) { say(id, x.text || 'Something went wrong. Try again.', 1); }
       b.disabled = false;
@@ -49,6 +49,7 @@
     history.replaceState(null, '', location.pathname);
     $('pw').value = ''; view('done');
   });
+  $('eye').onclick = () => { const on = $('pw').type === 'password'; $('pw').type = on ? 'text' : 'password'; $('eye').textContent = on ? 'Hide' : 'Show'; };
   form('ask', async () => {
     const em = $('em').value.trim();
     if (!/^\S+@\S+\.\S+$/.test(em)) throw { text: 'Enter your email.' };
