@@ -60,10 +60,34 @@ def pose_arms(arm, k, tall):
         if 'g'+S_[0] in k: g = k['g'+S_[0]]; GRIP[S_+'Hand'] = (fw*g[0]+rt*side*g[1]+up*g[2]).normalized()
         if 'h'+S_[0] in k: q = k['h'+S_[0]]; hd = fw*q[0]+rt*side*q[1]+up*q[2]
         aim(arm, S_+'Hand', hd)
-def bake(src, M, dg):
-    e = src.evaluated_get(dg); me = bpy.data.meshes.new_from_object(e, preserve_all_data_layers=True, depsgraph=dg); o = bpy.data.objects.new('b', me); bpy.context.scene.collection.objects.link(o); o.matrix_basis = M @ src.matrix_world; o.matrix_basis = o.matrix_basis.copy()
+_L = {}
+def levelled(m, l, wpn=0):
+    """The same material in a level's own colours: leather and cloth (dark warm parts) and iron (grey parts) change, skin and hair don't."""
+    if l == 3 or not m or not m.node_tree: return m
+    if (m.name, l) in _L: return _L[m.name, l]
+    q = _L[m.name, l] = m.copy(); n, k = q.node_tree.nodes, q.node_tree.links; b = next(x for x in n if x.type == 'BSDF_PRINCIPLED'); i = b.inputs['Base Color']
+    if not i.links: return q
+    src = i.links[0].from_socket; sep = n.new('ShaderNodeSeparateColor'); sep.mode = 'HSV'; k.new(src, sep.inputs[0])
+    def ramp(sock, a, b_, c, d):          # 1 between b_ and c, fading to 0 at a and d
+        o = []
+        for x, y in ((a, b_), (d, c)): r = n.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value = x; r.inputs['From Max'].default_value = y; k.new(sock, r.inputs['Value']); o.append(r.outputs['Result'])
+        return mul(*o)
+    def mul(x, y): z = n.new('ShaderNodeMath'); z.operation = 'MULTIPLY'; k.new(x, z.inputs[0]); k.new(y, z.inputs[1]); return z.outputs[0]
+    H, S, V = sep.outputs; leather = mul(ramp(V, .012, .022, .13, .2), ramp(S, .25, .4, 1.1, 1.2)); iron = mul(ramp(V, .05, .1, .75, .85), ramp(S, -.2, -.1, .34, .42))
+    if wpn: iron = mul(ramp(V, .02, .05, 1.1, 1.2), ramp(H, .48, .54, .68, .72))      # a weapon's steel is painted blue-grey
+    c = src
+    for mask, col, gain in ((leather, LEATHER[l], 7), (iron, IRON[l], 1.5 if wpn else 2.1)):
+        v = n.new('ShaderNodeMath'); v.operation = 'MULTIPLY'; v.inputs[1].default_value = gain; k.new(V, v.inputs[0]); t = n.new('ShaderNodeMix'); t.data_type = 'RGBA'; t.blend_type = 'MULTIPLY'; t.inputs['Factor'].default_value = 1; t.inputs[6].default_value = (*vk.hx(col), 1); k.new(v.outputs[0], t.inputs[7])
+        x = n.new('ShaderNodeMix'); x.data_type = 'RGBA'; k.new(mask, x.inputs['Factor']); k.new(c, x.inputs[6]); k.new(t.outputs[2], x.inputs[7]); c = x.outputs[2]
+    k.new(c, i); return q
+LEATHER = {1: '#b08a5c', 2: '#8a5530', 4: '#2f4f8f', 5: '#c01f2c'}; IRON = {1: '#8d7a64', 2: '#a9adb4', 4: '#5d6f92', 5: '#ffc232'}
+def bake(src, M, dg, l=3, wpn=0):
+    e = src.evaluated_get(dg); me = bpy.data.meshes.new_from_object(e, preserve_all_data_layers=True, depsgraph=dg)
+    for j, m in enumerate(list(me.materials)): me.materials[j] = levelled(m, l, wpn)
+    o = bpy.data.objects.new('b', me); bpy.context.scene.collection.objects.link(o); o.matrix_basis = M @ src.matrix_world; o.matrix_basis = o.matrix_basis.copy()
     return o
 def model(name):
+    if name.startswith('face.'): return face(name)
     key, rest = name.split('.'); pose, l, i = rest.split('_'); l, i = int(l), int(i); c = CREW[key]; pz, back = pose[:-1], pose[-1] == 'b'
     mv, frames = c['moves'][pz]; arm, ms, act = grab(f'{D}/{key}.{mv}.glb'); f = frames[i % len(frames)]
     GRIP.clear(); arm.animation_data.action = act; bpy.context.scene.frame_set(int(f), subframe=f % 1); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
@@ -72,17 +96,22 @@ def model(name):
     turn = c.get('turn', {}).get(pose, -68 if back else 20); s = c['height']/c['tall']*mc.LS[l]
     hip = bone_m(arm, 'Hips').translation; off = Matrix.Translation((-hip.x, -hip.y, 0)) if c.get('pin', 1) else Matrix.Identity(4)      # stay on the spot
     M = Matrix.Translation((.5, -.5, c.get('lift', 0))) @ Matrix.Rotation(-math.radians(turn), 4, 'Z') @ Matrix.Rotation(math.pi/2, 4, 'Z') @ Matrix.Scale(s, 4) @ off
-    keep = [bake(o, M, dg) for o in ms]
+    keep = [bake(o, M, dg, l) for o in ms]
     for w in c.get('weapons', []):         # held in a fist: the handle runs along what is "forward" when the arm hangs, the blade faces where the knuckles point
         if pz in w.get('hide', []): continue
         _, wm, _ = grab(f'{D}/{w["file"]}.glb'); A = arm.matrix_world.to_3x3().normalized(); rest = A @ arm.data.bones[w['bone']].matrix_local.to_3x3().normalized(); now = bone_m(arm, w['bone']); Q = now.to_3x3().normalized() @ rest.inverted()
         down = (rest @ Vector((0, 1, 0))).normalized(); z = Vector(w.get('along', (0, -1, 0))); z = (z-down*z.dot(down)).normalized(); x = down*w.get('flip', 1); y = z.cross(x); B = Matrix((x, y, z)).transposed()
         if w['bone'] in GRIP:                    # hand-made pose: the weapon points exactly where asked, blade towards the front and down
             z = GRIP[w['bone']]; x = Vector((0, -1, -.8))*w.get('flip', 1); x = (x-z*x.dot(z)).normalized(); y = z.cross(x); B = Q.inverted() @ Matrix((x, y, z)).transposed()
-        W = Matrix.Translation(now.translation+Q @ down*w.get('out', .09)+Q @ Vector(w.get('shift', (0, 0, 0)))) @ (Q @ B).to_4x4() @ Matrix.Scale(w['size'], 4) @ Matrix.Translation((0, 0, -w.get('grip', 0)))
-        for o in wm: bake(o, M @ W, dg)
+        W = Matrix.Translation(now.translation+Q @ down*w.get('out', .09)+Q @ Vector(w.get('shift', (0, 0, 0)))) @ (Q @ B).to_4x4() @ Matrix.Scale(w['size']*(.76+.08*l), 4) @ Matrix.Translation((0, 0, -w.get('grip', 0)))
+        for o in wm: bake(o, M @ W, dg, l, 1)
+def face(name):
+    key, l = name[5:].split('_'); l = int(l); c = CREW[key]; mv, frames = c['moves']['idle']; arm, ms, act = grab(f'{D}/{key}.{mv}.glb'); GRIP.clear(); arm.animation_data.action = act; bpy.context.scene.frame_set(int(frames[0])); bpy.context.view_layer.update()
+    pose_arms(arm, dict(lean=c.get('facelean', -14), head=c.get('facehead', -24), R=[.0, .3, -.4], L=[.0, .3, -.4]), c['tall']); dg = bpy.context.evaluated_depsgraph_get(); h = bone_m(arm, 'Head').translation; s = c.get('face', 2.7)
+    M = Matrix.Translation((.5, -.5, 1.05+c.get('facey', 0))) @ Matrix.Rotation(-math.radians(24), 4, 'Z') @ Matrix.Rotation(math.pi/2, 4, 'Z') @ Matrix.Scale(s, 4) @ Matrix.Translation((-h.x, -h.y, -h.z-.14))
+    for o in ms: bake(o, M, dg, l)
 def shots(ns, tw, out, spp, *a):
-    _C.clear(); r0 = mc.reset
+    _C.clear(); _L.clear(); r0 = mc.reset
     return mc.shots([(n, lambda n=n: model(n)) for n in ns], tw, out, spp, *a)
 if __name__ == '__main__':
     a = sys.argv[1:]; m = a[0]
@@ -90,6 +119,7 @@ if __name__ == '__main__':
     elif m == '--final':
         O = os.environ.get('VK_OUT', '/tmp/vk')
         for q in a[1:]:
+            if q.startswith('face.'): ns = [f'{q}_{l}' for l in range(1, 6)]; [mc.slim(f) for f in shots(ns, 200, O, 16, (-.86, -1.22, .86, .5), 9.5)]; print(q, 'done', flush=True); continue
             k, _, lv = q.partition(':')
             for l in [int(lv)] if lv else range(1, 6):
                 ns = [n for n in mc.names(k) if f'_{l}_' in n and not os.path.exists(f'{O}/{n}.json')]; ns and [mc.slim(f) for f in shots(ns, 200, O, 12)]
