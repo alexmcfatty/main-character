@@ -27,7 +27,7 @@ function cellAt(e){const q=scr(e),g=inv(q.x,q.y);return {x:Math.floor(g.x*2)/2,y
 // top-left cell for a building of type t centred under a finger
 function cellFor(t,e){const q=scr(e),g=inv(q.x,q.y),s=B[t].sz||1,p=myPlot(),c=v=>Math.max(p.a,Math.min(p.b-s,Math.round((v-s/2)*2)/2));return {x:c(g.x),y:c(g.y)}}
 // Tap picking, front-most first (reverse of the draw order in scene()):
-// 1) a painted pixel of the building's sprite (so tall Manors, lamps, banners and statues work where they're drawn, and you can tap
+// 1) a painted pixel of the building's sprite (so tall Halls, lamps, banners and statues work where they're drawn, and you can tap
 //    the visible part of something standing behind), 2) its footprint or its body outline, 3) the nearest item within a finger's
 //    reach (44 px target), so small things like mines and benches are easy to hit. Empty ground returns null.
 const pickH=o=>hOut(o)+tw*.08; // B[t].h is the true height of the art
@@ -54,13 +54,15 @@ function pickTop(x,y){const list=pickList();
  return best}
 function pickAt(e){const q=scr(e);return pickAtXY(q.x,q.y)}
 // '' if a building of type t can stand at x,y, else why not. skip = a building (or an array/Set of them) to ignore
-function fitWhy(t,x,y,skip){const s=B[t].sz||1,p=myPlot();if(!inPlot(x,y,s,p))return 'That\'s outside your land. Upgrade the Manor to claim more.';
+function fitWhy(t,x,y,skip){const s=B[t].sz||1,p=myPlot();if(!inPlot(x,y,s,p))return 'That\'s outside your land. Upgrade the Hall to claim more.';
  const sk=!skip?null:skip instanceof Set?skip:new Set(Array.isArray(skip)?skip:[skip]),x1=x+s,y1=y+s;
- for(const o of G.b){if(sk&&sk.has(o))continue;const q=B[o.t].sz||1;if(o.x<x1&&o.x+q>x&&o.y<y1&&o.y+q>y)return `The ${B[o.t].n} is in the way.`}return ''}
+ for(const o of G.b){if(sk&&sk.has(o))continue;const q=B[o.t].sz||1;if(o.x<x1&&o.x+q>x&&o.y<y1&&o.y+q>y)return `${theB(o.t)} is in the way.`}return ''}
+// "The Ballista", but not "The The Forge" or "The Thor's Stone"
+const theB=t=>/^The |'s /.test(B[t].n)?B[t].n:'The '+B[t].n;
 const fits=(t,x,y,skip)=>!fitWhy(t,x,y,skip);
 const canBuy=t=>B[t].cat!=='life'&&credits()>=buyCost(t)&&count(t)<limOf(t);
-function buyWhy(t){const lim=limOf(t);if(B[t].cat==='life')return 'Landmarks are built by your real life, not bought.';if(!lim)return `${B[t].n} unlocks at Manor ${unlockAt(t)}.`;
- if(count(t)>=lim)return B[t].lim.some(x=>x>lim)?`${lim} is the most you can own at Manor ${thL()}.`:`You own all ${lim}.`;const c=buyCost(t);return credits()<c?`Need ${fmt(c)} credits. You have ${fmt(credits())}.`:''}
+function buyWhy(t){const lim=limOf(t);if(B[t].cat==='life')return 'Landmarks are built by your real life, not bought.';if(!lim)return `${B[t].n} unlocks at Hall ${unlockAt(t)}.`;
+ if(count(t)>=lim)return B[t].lim.some(x=>x>lim)?`${lim} is the most you can own at Hall ${thL()}.`:`You own all ${lim}.`;const c=buyCost(t);return credits()<c?`Need ${fmt(c)} gold. You have ${fmt(credits())}.`:''}
 // ---- undo: each step remembers where everything stood, its level and what had been spent, so undoing gives back exactly that
 let UNDO=[];const UNDO_MAX=30;
 function pushUndo(label){UNDO.push({n:label||'Change',s:G.spent,b:G.b.map(o=>[o,o.x,o.y,o.l])});if(UNDO.length>UNDO_MAX)UNDO.shift()}
@@ -73,7 +75,7 @@ function placeAt(t,x,y){let why=buyWhy(t)||fitWhy(t,x,y);if(why)return {ok:false
 function moveTo(o,x,y){const why=fitWhy(o.t,x,y,o);if(why)return {ok:false,why};if(o.x!==x||o.y!==y){pushUndo(`Move ${B[o.t].n}`);o.x=x;o.y=y;save()}return {ok:true,why:''}}
 // drag to lay a row: paintStart(t), paintWalls(cells,t) on every move, paintEnd(). The whole stroke is one undo step
 let PAINT=null;
-function paintStart(t){pushUndo(`Lay ${B[t||'wall'].n}s`);PAINT={t:t||'wall',n:0,cost:0,mark:UNDO.length}}
+function paintStart(t){pushUndo(`Lay ${plur(B[t||'wall'].n)}`);PAINT={t:t||'wall',n:0,cost:0,mark:UNDO.length}}
 function paintEnd(){const p=PAINT;PAINT=null;if(p){if(!p.n)UNDO.length===p.mark&&UNDO.pop();else save()}return p?{n:p.n,cost:p.cost}:{n:0,cost:0}}
 function paintWalls(cells,t){const solo=!PAINT;t=t||(PAINT&&PAINT.t)||'wall';if(solo)paintStart(t);const pp=PAINT;let n=0,cost=0,why='',stop=0,last='';
  for(const [x,y] of cells){const w=buyWhy(t);if(w){why=w;stop=1;break}const f=fitWhy(t,x,y);if(f){last=f;continue}const q=placeAt(t,x,y);if(q.ok){n++;cost+=q.cost;pp.n++;pp.cost+=q.cost}}
@@ -84,10 +86,10 @@ function wallRow(o){if(!o||o.t!=='wall')return o?[o]:[];const m=new Map();G.b.fo
  const run=(dx,dy)=>{const a=[o];for(const s of [-1,1])for(let i=1;;i++){const w=m.get((o.x*2+dx*i*s)+','+(o.y*2+dy*i*s));if(!w)break;s<0?a.unshift(w):a.push(w)}return a};const h=run(1,0),v=run(0,1);return v.length>h.length?v:h}
 const wallAll=()=>G.b.filter(o=>o.t==='wall');
 function rowCost(list){let up=0,cost=0,can=0,capped=0,maxed=0,lv=99,left=credits();[...list].sort((a,b)=>a.l-b.l).forEach(o=>{lv=Math.min(lv,o.l);const c=upCost(o);if(c==null){maxed++;return}if(o.l>=capL(o.t)){capped++;return}up++;cost+=c;if(left>=c){left-=c;can++}});return {n:list.length,up,cost,can,capped,maxed,lv:lv===99?0:lv}}
-function upgradeMany(list){const q=rowCost(list);if(!q.can)return {ok:false,n:0,cost:0,left:q.up,why:q.up?`Need ${fmt(Math.min(...list.map(o=>o.l<capL(o.t)&&upCost(o)||1e9)))} credits for the next piece. You have ${fmt(credits())}.`:q.capped?`Upgrade your Manor to ${LVCAP.findIndex(x=>x>q.lv)+1} first.`:'All at max level.'};
+function upgradeMany(list){const q=rowCost(list);if(!q.can)return {ok:false,n:0,cost:0,left:q.up,why:q.up?`Need ${fmt(Math.min(...list.map(o=>o.l<capL(o.t)&&upCost(o)||1e9)))} gold for the next piece. You have ${fmt(credits())}.`:q.capped?`Upgrade your Hall to ${LVCAP.findIndex(x=>x>q.lv)+1} first.`:'All at max level.'};
  pushUndo(`Upgrade ${q.can} ${q.can===1?'piece':'pieces'}`);let n=0,cost=0;[...list].sort((a,b)=>a.l-b.l).forEach(o=>{const c=upCost(o);if(c==null||o.l>=capL(o.t)||credits()<c||n>=q.can)return;G.spent+=c;cost+=c;o.l++;n++;if(n<=8)pop1(o,'#f1d999',6)});save();buzz([15,30,15]);return {ok:true,n,cost,left:q.up-n,why:''}}
 function shiftWhy(list,to){const S=new Set(list),occu=new Map();G.b.forEach(o=>{if(!S.has(o))cellsOf(o).forEach(k=>occu.set(k,o))});const p=myPlot();
- for(const [o,x,y] of to){const s=B[o.t].sz||1;if(!inPlot(x,y,s,p))return 'That\'s outside your land.';for(const k of cellsAt(x,y,s)){const w=occu.get(k);if(w)return `The ${B[w.t].n} is in the way.`;occu.set(k,o)}}return ''}
+ for(const [o,x,y] of to){const s=B[o.t].sz||1;if(!inPlot(x,y,s,p))return 'That\'s outside your land.';for(const k of cellsAt(x,y,s)){const w=occu.get(k);if(w)return `${theB(w.t)} is in the way.`;occu.set(k,o)}}return ''}
 const shiftAll=(list,to,label)=>{const why=shiftWhy(list,to);if(why)return {ok:false,why};pushUndo(label);to.forEach(([o,x,y])=>{o.x=x;o.y=y});save();return {ok:true,why:''}};
 const canMoveMany=(list,dx,dy)=>{const why=shiftWhy(list,list.map(o=>[o,o.x+dx,o.y+dy]));return {ok:!why,why}};
 const moveMany=(list,dx,dy)=>shiftAll(list,list.map(o=>[o,o.x+dx,o.y+dy]),`Move ${list.length} pieces`);
@@ -114,9 +116,9 @@ function mindClaim(){const due=mindDue();if(!due.length)return false;let v=0;
  due.forEach(x=>{G.mind[x.d+':'+x.t]=1;v+=x.v});
  const cut=addDays(today(),-21);Object.keys(G.mind).forEach(k=>{if(k.slice(0,10)<cut)delete G.mind[k]}); // prune past the 14-day window
  G.intel+=v;G.iearn+=v;save();buzz([10,30,10]);
- toast('Mind challenge: '+[...new Set(due.map(x=>MIND_LBL[x.t]))].join(', ')+': +'+v+' Intel');return true}
+ toast('Mind challenge: '+[...new Set(due.map(x=>MIND_LBL[x.t]))].join(', ')+': +'+uiN(v,'rune'));return true}
 function buyProject(){if(!projOpen())return false;const c=projCost();if(credits()<c)return false;G.spent+=c;G.proj++;G.intel+=PROJ_INTEL;G.iearn+=PROJ_INTEL;save();buzz([15,30,15]);
- if(typeof CAM!=='undefined')CAM.dirty=true;if(typeof paintBg==='function')try{paintBg()}catch(e){}toast(`District ${G.proj} restored: +${PROJ_INTEL} Intel`);return true}
+ if(typeof CAM!=='undefined')CAM.dirty=true;if(typeof paintBg==='function')try{paintBg()}catch(e){}toast(`Beacon ${G.proj} lit: +${uiN(PROJ_INTEL,'rune')}`);return true}
 
 // ---------- battle ----------
 const solid=list=>list.filter(o=>!B[o.t].walk);
@@ -148,7 +150,7 @@ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const nearest=(u,pool)=>pool.length?pool.reduce((a,o)=>dist(u,ctr(o))<dist(u,ctr(a))?o:a):null;
 const MELEE=.38,WALLREACH=.7; // reach from a building's edge: hand-to-hand can't hit over a barricade, but a second row can help break one
 const d2=(a,x,y)=>(a.x-x)*(a.x-x)+(a.y-y)*(a.y-y);
-const hiddenB=o=>o.up===false; // a Fuse box that hasn't popped up yet
+const hiddenB=o=>o.up===false; // a Thor's Stone that hasn't risen yet
 const LOOTT=['vault','flats',...LIFET];
 // what each raider goes for: closest of its favourite kind, with buildings that are walled in counted as a little further away
 function pickTarget(u,b){const all=b.b.filter(o=>!o.dead&&B[o.t].tgt),seen=all.filter(o=>!hiddenB(o)),alive=seen.length?seen:all,tg=T[u.k].tg;if(!alive.length)return null;
@@ -164,7 +166,7 @@ function damage(b,o,d,k){if(o.dead)return;if(o.up===false)popUp(b,o);b.quiet=0;c
 // every hit on a raider goes through here
 function hurt(b,u,d){if(u.hp<=0)return;u.hp-=d;if(u.hp<=0){u.hp=0;statOf(b,u.k).lost++;sparks(u.x,u.y,'#888',6)}}
 function hurtTroops(x,y,r,d,air){const b=BATTLE;b.tr.forEach(u=>{if(u.hp>0&&!!u.air===!!air&&d2(u,x,y)<=r*r)hurt(b,u,d)});}
-// The Landlord's special (Rent's due; the code still calls it slam)
+// The Jarl's special (Thunder Call; the code still calls it slam)
 function slam(){const b=BATTLE,h=b&&b.hero;if(!h||h.hp<=0||b.slamUsed||b.slamT>0)return false;b.slamUsed=true;const g=Math.pow(GROW,h.lv-1),d=260*g*(1+b.bo.dmg/100)*b.bo.ready;
  b.b.forEach(o=>{if(o.dead||B[o.t].walk)return;const r=dist(h,ctr(o));if(r<=3.2&&B[o.t].rng)o.stun=3;if(r<=2.4)damage(b,o,d*(o.t==='wall'?2:1),h.k)});b.dogs.forEach(q=>{if(q.hp>0&&dist(h,q)<=2.4)q.hp=0});
  h.atk=.3;b.fx.push({k:'ring',x:h.x,y:h.y,t:.55,big:2});if(!b.sim){shake=Math.min(1,shake+.8);buzz([40,30,60])}sparks(h.x,h.y,'#f1d999',16);return true}
@@ -247,7 +249,7 @@ function boom(x,y,big){const b=BATTLE;if(!b||b.sim)return;shake=Math.min(1,shake
  for(let i=0;i<18*big;i++){const a=Math.random()*Math.PI*2,s=.8+Math.random()*2*big;b.fx.push({k:'p',x,y,z:tw*.3,vx:Math.cos(a)*s,vy:Math.sin(a)*s,vz:tw*(1.5+Math.random()*3*big),g:tw*7,t:.6+Math.random()*.6,c:i%3?'#ff9b45':'#ffd27a',r:.05+Math.random()*.05})}
  for(let i=0;i<9*big;i++){const a=Math.random()*Math.PI*2;b.fx.push({k:'p',x,y,z:tw*.4,vx:Math.cos(a)*.35,vy:Math.sin(a)*.35,vz:tw*.8,g:-tw*.3,t:1+Math.random()*.9,c:'smoke',r:.2+Math.random()*.18})}}
 const BURST=[];function burst(px,py,c,n){if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=40+Math.random()*80;BURST.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,t:.6,c})}}
-// loot rules (ECONOMY.md): new stars pay their share of the tier's loot, replays a quarter; x hideout-vs-Manor multiplier x vaults, streak and Vault zone
+// loot rules (ECONOMY.md): new stars pay their share of the tier's loot, replays a quarter; x hideout-vs-Hall multiplier x vaults, streak and Vault zone
 function payout(e,stars,was){const rm=relMult(e.tl),k=lootMult(),L0=LOOT[e.tl-1],I0=INTEL[e.tl-1];
  if(e.rival)return {cr:Math.round(L0*RIVALF*stars/3*rm*k),iv:Math.round((2*stars+(stars?1:0))*rm),rm,gain:0};
  const gain=Math.max(0,stars-was);return {cr:Math.round(L0*STORYF*gain/3*rm*k),iv:gain?Math.round((I0*gain+2*stars)*rm):0,rm,gain}} // story pays once: replays pay nothing

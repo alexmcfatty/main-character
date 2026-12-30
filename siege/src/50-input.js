@@ -57,8 +57,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act
  if(D.wp){WPICK=D.wp;refresh();return}
  if(A==='up'&&SEL){uiUpgrade();return}
  if(D.tup){TSEL=D.tup;TLOOK=0;if(train(D.tup))toast(`${T[D.tup].n} is now level ${tLv(D.tup)}`);refresh();return}
- if(D.claim){const m=MS.find(x=>x[0]===D.claim);if(claim(D.claim))toast(`+${m[3]} Intel`);refresh();return}
- if(A==='debrief'){const v=debriefVal();if(debrief())toast(`+${v} Intel`);refresh();return}
+ if(D.claim){const m=MS.find(x=>x[0]===D.claim);if(claim(D.claim))toast(`+${uiN(m[3],'rune')}`);refresh();return}
+ if(A==='debrief'){const v=debriefVal();if(debrief())toast(`+${uiN(v,'rune')}`);refresh();return}
  if(A==='mind'){mindClaim();refresh();return}
  if(A==='kit'){KIT_ON=!KIT_ON&&intel()>=KIT;refresh();return}
  if(A==='proj'){buyProject();refresh();return}
@@ -70,8 +70,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act
  if(A==='end'&&BATTLE){MODAL='';refresh();finish('quit');return}
  if(A==='back'){RTAB=RESULT&&RESULT.e.rival?'rival':'story';const LAST=RESULT&&!RESULT.stars&&!RESULT.e.rival?RESULT.e.id:null;RESULT=null;MODAL='raid';RIV=null;LSEL=LAST;RSEL=0;SCR={};uiLay(1);refresh();return}
  if(A==='home'){RESULT=null;MODAL='';TAB='base';uiLay(1);refresh();return}});
-let UPBACK=null; // the Armoury, when its upgrade was opened from Raiders: go back there after
-function uiUpgrade(){const o=SEL;if(o.t==='wall'&&WPICK!=='one'){const r=upgradeMany(wallSet(o));if(r.ok)undoToast(`${uiN(r.n,'barricade')} upgraded`);else toast(r.why||'Not enough credits.');buzz([15,30,15]);MODAL='';refresh();return}
+let UPBACK=null; // the War Lodge, when its upgrade was opened from Raiders: go back there after
+function uiUpgrade(){const o=SEL;if(o.t==='wall'&&WPICK!=='one'){const r=upgradeMany(wallSet(o));if(r.ok)undoToast(`${uiN(r.n,'wall')} upgraded`);else toast(r.why||'Not enough gold.');buzz([15,30,15]);MODAL='';refresh();return}
  if(!upgrade(o)){refresh();return}if(o.t==='th'){MODAL='grew';camReset()}else{MODAL=UPBACK===o?'army':'';UPBACK=null;undoToast(`${B[o.t].n} is now level ${o.l}`)}refresh()}
 // ---- the city: tap to select, double-tap to zoom, tap empty ground to put the menus away ----
 let TAPT=0,TAPX=0,TAPY=0;

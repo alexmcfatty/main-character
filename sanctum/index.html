@@ -375,14 +375,14 @@ function put(id,h){const el=$(id);if(el&&el._h!==h){el._h=h;el.innerHTML=h}}
 function render(){const m=M(),d=td(),r=m.d[d],t=r?r.type:todayType(),b=mBest(t),lv=m.lv[t]||1,st=mStreak(),c=m.c[d],w=m.w[d],n=nDone(),ws=wStreak(),cs=cStreak(),p=pzOf(dailyPz(d));
  put('mcbody',`<div class="hd"><h1>Mind games</h1><p class="muted">Three short ones a day. Any one ticks your Mind challenge.</p></div>
  <div class="tri" aria-label="Today's three games">${[['Brain',r],['Word',w],['Chess',c]].map(([x,o])=>`<span class="${o?'on':''}"><i>${o?'✓':''}</i>${x}</span>`).join('')}</div>
- <p class="small trin${n>=3?' on':''}">${n>=3?'All three done. +1 Intel bonus for Siege.':`${n} of 3 today. All three earns bonus Intel in Siege.`}</p>
+ <p class="small trin${n>=3?' on':''}">${n>=3?'All three done. +2 runes for Siege.':`${n} of 3 today. All three earns bonus runes in Siege.`}</p>
  <div class="card hero"><span class="eyebrow">${MT[t].k} · level ${r?r.lvl:lv}</span><h2>${esc(MT[t].n)}</h2><p class="muted">${r?'Done for today. A new one tomorrow.':esc(MT[t].d)}</p>
  <div class="mcs"><div><b>${r?r.score:'–'}</b><small>Today</small></div><div><b>${b||'–'}</b><small>Your best</small></div><div><b>${st}</b><small>Day streak</small></div></div>
  ${r?`<button class="btn g mcplay" type="button" data-mcp="${t}">Practise it, unscored</button>`:'<button class="btn mcplay" type="button" data-mc="play">Play</button>'}</div>
  <div class="card">${row(CXI.word,'Cipher',`Today's five-letter word${ws?` · streak ${ws}`:''}`,w?`<span class="mxd${w[0]?'':' bad'}">${w[0]?'✓ '+w[0]+'/6':'X/6'}</span>`:'<button class="btn" type="button" data-cx="word">Play</button>')}</div>
  <h3 class="sec">Practise any time</h3><p class="small muted">Never scored, as often as you like.</p>
  <div class="card lst">${MK.map(k=>`<button type="button" class="lr" data-mcp="${k}"><span class="mci">${MI[k]}</span><span><b>${MT[k].n}</b><small>${MT[k].k}${mBest(k)?' · best '+mBest(k):''}</small></span><em aria-hidden="true">›</em></button>`).join('')}<button type="button" class="lr" data-cxp="word"><span class="mci">${CXI.word}</span><span><b>Word</b><small>Vocabulary</small></span><em aria-hidden="true">›</em></button></div>${need()}
- <details class="abt"><summary>How this works</summary><p class="help">One scored go a day at each. The brain game rotates through five types and gets harder as you improve. Cipher is the same word for everyone. Finishing any one ticks your Mind challenge once a day, which counts toward your Dojo XP. All three in a day, a personal best (one a week at most) or every seven-day streak also unlocks a small Intel bonus in Siege.<br><br>You will get better at these games. Research is mixed on how far that carries into everyday life, so treat it as a daily rep for focus.</p></details>`);
+ <details class="abt"><summary>How this works</summary><p class="help">One scored go a day at each. The brain game rotates through five types and gets harder as you improve. Cipher is the same word for everyone. Finishing any one ticks your Mind challenge once a day, which counts toward your Dojo XP. All three in a day, a personal best (one a week at most) or every seven-day streak also unlocks a few bonus runes in Siege.<br><br>You will get better at these games. Research is mixed on how far that carries into everyday life, so treat it as a daily rep for focus.</p></details>`);
  const h=chS(),due=chDue().length,sv=coGet(),fo=chFocus();
  put('cxbody',`<div class="hd"><h1>Chess</h1><p class="muted">Play a bot at your level that shows you why.</p></div>
  <div class="card hero"><span class="eyebrow">${h.r?'Your level':'Chess coach'}</span>${h.r?`<h2 class="big">${h.r}</h2><p class="muted">${LVN(h.r)}${h.n?` · ${h.n} game${h.n>1?'s':''} played`:''}</p>`:'<h2>Learn by playing</h2><p class="muted">It stops you before a big mistake, tells you why, and turns your slips into practice.</p>'}
@@ -429,7 +429,7 @@ function showResult(g,ratio,detail,res){const best=mBest(g.type),has=!!mindId(),
  (detail?`<p class="small muted">${esc(detail)}</p>`:'')+
  `<div class="mcs"><div><b>${Math.round(ratio*100)}%</b><small>Rating</small></div><div><b>${res?res.nl:g.lvl}</b><small>${lvTxt}</small></div><div><b>${mStreak()}</b><small>Day streak</small></div></div>`+
  `<div class="mrew">`+(g.scored?(res&&!res.dup?tickRow(res.first)+triRow(res.trio):tickRow(false)):'<div><i>·</i><span>Practice doesn\'t score or tick anything. Play as often as you like.</span></div>')+
- (res&&res.bonus?`<div class="gold"><i>◆</i><span><b>${res.bonus==='streak'?res.st+'-day streak':'Personal best'}.</b> A small Intel bonus is unlocked for Siege.</span></div>`:'')+
+ (res&&res.bonus?`<div class="gold"><i>◆</i><span><b>${res.bonus==='streak'?res.st+'-day streak':'Personal best'}.</b> A few bonus runes are waiting in Siege.</span></div>`:'')+
  `</div><div class="mra"><button class="btn mgbtn" type="button" data-mr="done">Done</button><button class="btn g mgbtn" type="button" data-mr="again">${g.scored?'Practise this one, unscored':'Practise again'}</button></div></div>`;
  const el=$('msc'),to=g.score,t0=performance.now(),dur=Math.min(1200,300+to*4);vib(pb?[20,40,20,40,60]:20);
  const step=t=>{if(!el.isConnected)return;const k=Math.min(1,(t-t0)/dur);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};
@@ -529,14 +529,14 @@ const GM={
 // mind.c = {date:[puzzle no., slips (3 = missed), seconds]}, mind.cr = puzzle rating (starts 1000)
 // mind.w = {date:[guesses 1-6 (0 = missed), hard 0/1]}, mind.wh = 1 when hard mode is on
 // Any of the three scored games ticks the one Mind challenge practice (syncMind), so there's no extra XP channel.
-// All three on one day adds "trio" to mind.bonus[date] (+1 Intel in Siege). Practice never writes anything.
+// All three on one day adds "trio" to mind.bonus[date] (+2 runes in Siege). Practice never writes anything.
 const CXI={chess:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h11M8.5 20c0-3 1.5-4.5 3.5-6.5-2 0-3.5.5-4.5 1.5L6 13.5c1-3 3-6.5 7-7.5l1-2 1.5 2c2.5 1.5 3.5 4.5 3.5 8V20"/><circle cx="13.6" cy="9" r=".6"/></svg>',
  word:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8.5" width="5.5" height="7" rx="1.2"/><rect x="9.25" y="8.5" width="5.5" height="7" rx="1.2"/><rect x="16" y="8.5" width="5.5" height="7" rx="1.2"/></svg>'};
 CXI.bot=CXI.chess;
 const cxStreak=(k,ok)=>{const o=M()[k];let n=0,i=o[td()]?0:1;while(n<400&&o[td(i)]&&ok(o[td(i)])){n++;i++}return n};
 const cStreak=()=>cxStreak('c',x=>x[1]<3),wStreak=()=>cxStreak('w',x=>x[0]>0);
 const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-const triRow=fresh3=>{const n=nDone();return n>=3?`<div class="gold"><i>◆</i><span><b>All three done today.</b> ${fresh3?'A +1 Intel bonus is unlocked for Siege.':'Your +1 Intel bonus for Siege is in.'}</span></div>`:`<div><i>${n}/3</i><span>Brain game, Gambit and Cipher. Finish all three today for a small Intel bonus in Siege.</span></div>`};
+const triRow=fresh3=>{const n=nDone();return n>=3?`<div class="gold"><i>◆</i><span><b>All three done today.</b> ${fresh3?'2 bonus runes are waiting in Siege.':'Your 2 bonus runes for Siege are in.'}</span></div>`:`<div><i>${n}/3</i><span>Brain game, Gambit and Cipher. Finish all three today for bonus runes in Siege.</span></div>`};
 const tickRow=first=>mindId()?`<div><i>✓</i><span><b>Mind challenge ${first?'ticked':'already ticked'}.</b> ${first?'It counts toward your Dojo XP today.':'One tick a day, however many of the three you play.'}</span></div>`:'<div><i>+</i><span>Add Mind challenge to your standards and any of the three daily games ticks it. <button class="lnk" type="button" data-mr="add">Add it and tick today</button></span></div>';
 // save a scored result for chess or word; returns {first, trio}
 function recX(k,val,fn){fresh();const m=M(),d=td();if(m[k][d])return{dup:1};const first=nDone()===0;m[k][d]=val;if(fn)fn(m);const tr=trio();syncMind();save();try{const t=cwGet();delete t[k];localStorage.setItem('mind.cw.v1',JSON.stringify(t))}catch(e){}render();return{first,trio:tr}}

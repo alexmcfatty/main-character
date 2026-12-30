@@ -28,7 +28,7 @@ function ghTurn(gh){const b=ghBox(gh),cx0=gh.x+b.w/2,cy0=gh.y+b.h/2;gh.items.for
 function uiDrop(){if(SEL)delete SEL.moving;PAD=null;PLACE=null;PSTROKE=null}
 function uiPlace(t){uiDrop();SEL=null;ROW=null;MODAL='';TAB='base';uiSeen(t);
  if(uiS(t)===.5&&limOf(t)>3){PLACE=t;PAD={mode:'paint',t,n:0,cost:0};refresh();return true}
- const m=uiOcc(),s=uiSpot(t,m);if(!s){toast('No room left. Move something first, or upgrade your Manor for more land.');refresh();return false}
+ const m=uiOcc(),s=uiSpot(t,m);if(!s){toast('No room left. Move something first, or upgrade your Hall for more land.');refresh();return false}
  PLACE=t;PAD={mode:'place',t,n:0,gh:ghMake([{t,l:1,dx:0,dy:0}],s.x,s.y)};padShow(PAD.gh);refresh();return true}
 function uiMove(list){uiDrop();MODAL='';SEL=list.includes(SEL)?SEL:list[0];SEL.moving=true;PAD={mode:'move',list,gh:ghFrom(list)};refresh()}
 // bring a ghost on screen if it's hidden behind the edge
@@ -44,7 +44,7 @@ function padOk(){const p=PAD;if(!p||!p.gh)return;const g=p.gh;if(!g.ok){toast('N
  const s=uiS(t),q=P(g.x+s/2,g.y+s/2);burst(q[0],q[1],'#d6b56d',12);buzz([10,20,10]);p.n++;tutDid('place',t);
  if(uiMulti(t)&&canBuy(t)){const m=uiOcc(),n=uiSpot(t,m,{x:g.x+s/2,y:g.y+s/2});if(n){p.gh=ghMake([{t,l:1,dx:0,dy:0}],n.x,n.y);padShow(p.gh);refresh();return}}
  uiDrop();SEL=r.o||null;undoToast(`${B[t].n} built`);refresh()}
-function padNo(){const n=PAD&&PAD.n,t=PAD&&PAD.t,mv=PAD&&PAD.mode==='move';const s=SEL;uiDrop();SEL=mv?s:null;if(n&&t)undoToast(t==='wall'?`${uiN(n,'barricade')} laid`:`${n} built`);refresh()}
+function padNo(){const n=PAD&&PAD.n,t=PAD&&PAD.t,mv=PAD&&PAD.mode==='move';const s=SEL;uiDrop();SEL=mv?s:null;if(n&&t)undoToast(t==='wall'?`${uiN(n,'wall')} laid`:`${n} built`);refresh()}
 function undoToast(msg){toast(msg,typeof undo==='function'&&undoLabel()?'undo':'')}
 function doUndo(){if(EDIT){edStep(-1);return}const r=undo();uiSelClear();if(PAD&&PAD.mode==='paint'){PAD.n=0;PAD.cost=0}else uiDrop();toast(r.ok?'Undone':'Nothing to undo');refresh()}
 let NEAR=[]; // what was under the last tap: [picked, others...]
@@ -58,7 +58,7 @@ function strokeTo(s,c){const dx=c[0]-s.a[0],dy=c[1]-s.a[1],ax=Math.abs(dx),ay=Ma
  else s.run=s.axis?line(s.a,on,s.axis):[c];
  const seen=new Set(),out=[],room=EDIT?edTrayN(s.t):limOf(s.t)-count(s.t),each=EDIT?0:buyCost(s.t);let cr=EDIT?1:credits();s.stop='';
  for(const q of s.base.concat(s.run)){const k=q[0]+','+q[1];if(seen.has(k))continue;seen.add(k);if(!uiFree(s.t,q[0]/2,q[1]/2,s.occ))continue;
-  if(out.length>=room){s.stop=EDIT?'':`That's all ${limOf(s.t)} for Manor ${thL()}.`;break}if(cr<each){s.stop='Out of credits.';break}cr-=each;out.push([q[0]/2,q[1]/2])}
+  if(out.length>=room){s.stop=EDIT?'':`That's all ${limOf(s.t)} for Hall ${thL()}.`;break}if(cr<each){s.stop='Out of gold.';break}cr-=each;out.push([q[0]/2,q[1]/2])}
  s.cells=out;s.cost=out.length*each}
 function strokeEnd(s){if(!s.cells.length){const q=s.base.concat(s.run).pop();toast(s.stop||(q&&fitWhy(s.t,q[0]/2,q[1]/2))||'No room there.');buzz([15,30,15]);return}
  if(EDIT){edPut(s.t,s.cells);return}
@@ -125,7 +125,7 @@ function padDraw(){const c=$('pad'),d=Math.min(2,devicePixelRatio||1),w=Math.rou
 const uiScoutRange=o=>B[o.t]&&B[o.t].rng&&!(B[o.t].hid&&!o.up);
 // name and level float over whatever is selected, and follow the camera
 function tagSync(){const t=$('tag'),o=BATTLE?(BATTLE.started?null:USCOUT):SEL;if(!o||MODAL||RESULT||PAD||EDIT){if(!t.hidden)t.hidden=true;return}
- const hid=BATTLE&&B[o.t].hid,multi=(B[o.t].max||6)>1,n=ROW?`${ROW.length} barricades`:hid?'Street box':B[o.t].n,sub=ROW?'':hid?'':multi?`Level ${o.l}`:'',key=n+'|'+sub+'|'+(BATTLE?1:0);
+ const hid=BATTLE&&B[o.t].hid,multi=(B[o.t].max||6)>1,n=ROW?`${ROW.length} walls`:hid?'Mossy mound':B[o.t].n,sub=ROW?'':hid?'':multi?`Level ${o.l}`:'',key=n+'|'+sub+'|'+(BATTLE?1:0);
  if(t.dataset.k!==key){t.dataset.k=key;t.innerHTML=`<b>${esc(n)}</b>${sub?`<span>${sub}</span>`:''}`}
  const was=t.hidden;t.hidden=false;if(was||tagSync.o!==o){t.classList.remove('in');void t.offsetWidth;t.classList.add('in');tagSync.o=o}
  const s=uiS(o.t),p=P(o.x+s/2,o.y+s/2),y=p[1]-pickH(o)-10,w=t.offsetWidth/2,v=[SAFE[3]+8,SAFE[0]+34,innerWidth-SAFE[1]-8];
@@ -159,17 +159,17 @@ function edCancel(){if(!EDIT)return;edLoad(EDIT.orig);G.b=EDIT.all.slice();EDIT=
 const MSPR=new Map(),USCOUTS={};
 // remember a base under a key and return the key for data-pic="s|key"
 function scoutKey(k,b,M,opt){USCOUTS[k]={b,M,opt:opt||{}};return 's|'+k}
-function scoutPaint(d){const o=d.opt,Wd=o.w||300,Hd0=o.h||168,Hd=Hd0-(o.lift||0),q=2,c=document.createElement('canvas');c.width=Wd*q;c.height=Hd0*q;const g=c.getContext('2d'),M=d.M,lt=LT();
+function scoutPaint(d){const o=d.opt,Wd=o.w||300,Hd0=o.h||168,Hd=Hd0-(o.lift||0),q=2,c=document.createElement('canvas');c.width=Wd*q;c.height=Hd0*q;const g=c.getContext('2d'),M=d.M;
  const pl=typeof plotOf==='function'?plotOf(M):{n:N,a:0,b:N};let fr=o.frame?plotOf(Math.min(MAXM,o.frame)):pl;
  // before the plot existed, bases can spread wider: frame everything that's there
  const zoom=o.enemy&&d.b.length,xs=d.b.map(x=>Math.min(x.x,x.y)),xe=d.b.map(x=>Math.max(x.x,x.y)+uiS(x.t)),lo=zoom?Math.min(...xs)-.3:Math.min(fr.a,...xs),hi=zoom?Math.max(...xe)+.3:Math.max(fr.b,...xe),n=hi-lo,T=Math.min((Wd-6)/(n+.4),2*(Hd-6)/(n+2.2));
  const keep={cx,ox,oy,tw,th,TIME,DPR,b:G.b,arb:ARB,busy:CAM.busy},spr=[...SPR];
  try{SPR.clear();MSPR.forEach((v,k)=>SPR.set(k,v));cx=g;DPR=q;tw=T;th=T/2;ox=Wd/2;oy=Hd/2-(lo+hi)*th/2+T*.55;TIME=.6;ARB=1e9;CAM.busy=false;G.b=d.b;if(typeof ARW!=='undefined')ARW.t=-1;
-  g.setTransform(q,0,0,q,0,0);const bg0=g.createLinearGradient(0,0,0,Hd0);bg0.addColorStop(0,lt?'#c4ccd6':'#16213a');bg0.addColorStop(1,lt?'#aab4c0':'#0e1628');g.fillStyle=bg0;g.fillRect(0,0,Wd,Hd0);
+  g.setTransform(q,0,0,q,0,0);const bg0=g.createLinearGradient(0,0,0,Hd0);bg0.addColorStop(0,'#9bd35a');bg0.addColorStop(1,'#5fa332');g.fillStyle=bg0;g.fillRect(0,0,Wd,Hd0);
   const dia=(a,b,f,s,w)=>{g.beginPath();[P(a,a),P(b,a),P(b,b),P(a,b)].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();if(f){g.fillStyle=f;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=w;g.stroke()}};
-  if(o.frame&&o.frame!==M)dia(fr.a,fr.b,lt?'#98a08f':'#1c2738',lt?'#7c8577':'#34435c',1);
-  dia(Math.min(pl.a,lo),Math.max(pl.b,hi),o.land?'#a9874a':lt?'#bdb4a2':M>=7?'#5b5348':M>=3?'#4f4a4c':'#46423f',o.land?'#f1d999':lt?'#8d7c5a':'#8a7448',o.land?2.4:1.4);
-  if(o.land){const p0=plotOf(o.land);g.setLineDash([4,3]);dia(p0.a,p0.b,lt?'#bdb4a2':'#4f4a4c','rgba(241,217,153,.7)',1);g.setLineDash([])}
+  if(o.frame&&o.frame!==M)dia(fr.a,fr.b,'#4f8f2b','#3f7a20',1);
+  dia(Math.min(pl.a,lo),Math.max(pl.b,hi),o.land?'#ffd95a':'#86c544',o.land?'#fff3b0':'#4d8a26',o.land?2.4:1.4);
+  if(o.land){const p0=plotOf(o.land);g.setLineDash([4,3]);dia(p0.a,p0.b,'#86c544','rgba(255,248,220,.9)',1);g.setLineDash([])}
   const L=d.b.filter(x=>!o.enemy||!(B[x.t].trap||x.t==='mine')).sort((a,b)=>a.x+a.y+2*uiS(a.t)-b.x-b.y-2*uiS(b.t));L.forEach(x=>{try{drawB({...x,hp:1,max:1,ang:null,flash:0,hit:0,dead:0})}catch(e){}})}
  finally{MSPR.clear();SPR.forEach((v,k)=>MSPR.set(k,v));SPR.clear();spr.forEach(([k,v])=>SPR.set(k,v));({cx,ox,oy,tw,th,TIME}=keep);DPR=keep.DPR;G.b=keep.b;ARB=keep.arb;CAM.busy=keep.busy;if(typeof ARW!=='undefined')ARW.t=-1}
  return c.toDataURL('image/jpeg',.86)}
@@ -178,12 +178,12 @@ const sPic=(k,b,M,cls,opt)=>`<span class="pic scout ${cls||''}" data-pic="${scou
 // ---------- first-time guide: six short steps, each finished by doing it ----------
 let UCOACH=null;
 const UITUT=[
- {k:'move',t:'This block is yours',s:'Tap your Turret, then Move. Drag it where you like and press the tick.',n:()=>PAD?'Drag it, then press the tick':SEL&&SEL.t==='cannon'?'Now tap Move':'',at:()=>PAD?'#go-ok':SEL&&SEL.t==='cannon'?'[data-act=move]':()=>G.b.find(o=>o.t==='cannon')},
- {k:'paint',t:'Box it in',s:'Open Build, pick Barricade, then drag across the ground to lay a row.',n:()=>PAD&&PAD.mode==='paint'?'Drag across the ground':TAB==='build'?(CAT==='wall'?'Pick the Barricade':'Open the Walls tab'):'',at:()=>PAD&&PAD.mode==='paint'?null:TAB==='build'?(CAT==='wall'?'[data-buy=wall]':'[data-cat=wall]'):'#go-build',skip:()=>!(PAD&&PAD.mode==='paint')&&(!canBuy('wall'))},
+ {k:'move',t:'This village is yours',s:'Tap your Ballista, then Move. Drag it where you like and press the tick.',n:()=>PAD?'Drag it, then press the tick':SEL&&SEL.t==='cannon'?'Now tap Move':'',at:()=>PAD?'#go-ok':SEL&&SEL.t==='cannon'?'[data-act=move]':()=>G.b.find(o=>o.t==='cannon')},
+ {k:'paint',t:'Box it in',s:'Open Build, pick Wall, then drag across the ground to lay a row.',n:()=>PAD&&PAD.mode==='paint'?'Drag across the ground':TAB==='build'?(CAT==='wall'?'Pick the Wall':'Open the Walls tab'):'',at:()=>PAD&&PAD.mode==='paint'?null:TAB==='build'?(CAT==='wall'?'[data-buy=wall]':'[data-cat=wall]'):'#go-build',skip:()=>!(PAD&&PAD.mode==='paint')&&(!canBuy('wall'))},
  {k:'raid',t:'Send a crew out',s:'Tap Raid, then Attack. Have a look around first: the clock waits for you.',n:()=>MODAL==='raid'?'Now press Attack':'',at:()=>MODAL==='raid'?'[data-raid]':'#go-raid',skip:()=>!raidsLeft()&&!BATTLE},
- {k:'drop',t:'Drop them in',s:'Pick a raider below, then tap just outside the base. They do the rest.',at:()=>'.tcard[aria-pressed=true]',skip:()=>!BATTLE},
- {k:'up',t:'Make it stronger',s:'Tap your Manor, then Upgrade, to see what the next level brings.',n:()=>SEL&&SEL.t==='th'?'Now tap Upgrade':'',at:()=>SEL&&SEL.t==='th'?'[data-act=upsheet]':()=>G.b.find(o=>o.t==='th'),wait:()=>!!BATTLE||!!RESULT},
- {k:'life',t:'Real life powers all of it',s:'Finish today\'s directives in the app to earn credits and crews. See you after.',at:()=>null,end:1}];
+ {k:'drop',t:'Drop them in',s:'Pick a warrior below, then tap just outside the village. They do the rest.',at:()=>'.tcard[aria-pressed=true]',skip:()=>!BATTLE},
+ {k:'up',t:'Make it stronger',s:'Tap your Hall, then Upgrade, to see what the next level brings.',n:()=>SEL&&SEL.t==='th'?'Now tap Upgrade':'',at:()=>SEL&&SEL.t==='th'?'[data-act=upsheet]':()=>G.b.find(o=>o.t==='th'),wait:()=>!!BATTLE||!!RESULT},
+ {k:'life',t:'Real life powers all of it',s:'Finish today\'s directives in the app to earn gold and crews. See you after.',at:()=>null,end:1}];
 const tutOn=()=>G.tut!=null&&G.tut<UITUT.length;
 function tutBegin(force){if(VIS)return;if(!force&&(G.tut!=null||G.raids>0||G.spent>0||thL()>1)){return}G.tut=0;save();MODAL='hello';refresh()}
 function tutDid(k){if(!tutOn())return;const i=UITUT.findIndex(s=>s.k===(k==='place'?'move':k));if(i<0||i<G.tut)return;G.tut=i+1;save()}

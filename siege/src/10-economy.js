@@ -1,4 +1,6 @@
 // ---------- rules (Economy) ----------
+// Player-facing names are Viking (siege/VIKING.md); the code keeps its old words: credits = gold, intel = runes, manor / th = the Hall,
+// armoury / barracks = the War Lodge, barricade = wall, slam = the Jarl's Thunder Call, dogs = wolves.
 // Everything is earned by real life. Credits = 1 per 10 real-life XP (+ a little raid loot). Intel ◆ = raid stars,
 // the daily debrief (directives + streak) and goals. Raids need directives. Power comes from your streak, your
 // level, the XP you put into your life zones and whether you showed up this week. No money, ever.
@@ -21,41 +23,41 @@ const lvl=(base,n)=>[...Array(n||10)].map((_,i)=>Math.round(base*Math.pow(GROW,i
 // cat: def, wall, core, life (built by the real-life zones), trap, deco. tgt: counts towards % destroyed. walk: raiders walk over it. air: 1 also hits flyers, 2 only flyers. lim by Manor level
 // sz = footprint in units (a cell is half a unit); asz = the size the art was painted for (drawing scales by sz/asz)
 const B={
- th:{n:'Manor',c:'#d6b56d',cat:'core',tgt:1,sz:2,asz:2,h:1.05,max:10,hp:lvl(1400),cost:[0,120,250,400,600,800,1050,1300,1550,1850],lim:[1,1,1,1,1,1,1,1,1,1],d:'Your headquarters. Its level sets how many of everything you can own and how far you can upgrade.'},
- barracks:{n:'Armoury',c:'#7b66a2',cat:'core',tgt:1,sz:1.5,asz:1,h:.55,max:10,hp:lvl(420),cost:[50,45,80,130,190,260,340,430,520,620],lim:[1,1,1,1,1,1,1,1,1,1],d:'Unlocks new raiders and how far they can train.'},
- yard:{n:'Crew yard',c:'#a98a5b',cat:'core',tgt:1,sz:2,asz:2,h:.25,hp:lvl(300),space:[10,13,16,19,22,25],cost:[45,30,45,65,95,135],lim:[1,1,2,2,3,3,3,4,4,4],d:'Room for your crew. Each yard adds crew space, and they hang around here between raids.'},
- vault:{n:'Vault',c:'#4f9476',cat:'core',tgt:1,sz:1.5,asz:1,h:.5,hp:lvl(520),loot:[.04,.055,.07,.085,.10,.12],cost:[40,30,45,70,100,145],lim:[1,1,1,2,2,2,3,3,3,4],d:'Each vault adds raid loot. All loot bonuses add up, to +40% at most.'},
- flats:{n:'Flats',c:'#a5624c',cat:'core',tgt:1,sz:1,asz:1,h:.8,hp:lvl(220),res:[4,7,11,16,22,30],cost:[10,7,10,15,22,32],lim:[2,3,5,6,8,10,12,14,16,18],d:'Somewhere for people to live. More residents, a busier city.'},
- gym:{n:'The Gym',c:'#b24a4a',cat:'life',z:'forge',tgt:1,sz:1.5,asz:1,h:.55,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by your training. It grows as your Forge power grows.'},
- diner:{n:'The Diner',c:'#4f9476',cat:'life',z:'lab',tgt:1,sz:1.5,asz:1,h:.5,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by eating well. It grows as your Lab power grows.'},
- dojo:{n:'The Dojo',c:'#5580b8',cat:'life',z:'dojo',tgt:1,sz:1.5,asz:1,h:.6,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by your daily standards. It grows as your Dojo power grows.'},
- office:{n:'The Office',c:'#b8995c',cat:'life',z:'vault',tgt:1,sz:1.5,asz:1,h:.9,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by looking after your money. It grows as your Vault power grows.'},
- study:{n:'The Study',c:'#8b6fa8',cat:'life',z:'sanctum',tgt:1,sz:1.5,asz:1,h:.6,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by quiet time, reading and reflection. It grows as your Mind power grows.'},
- cannon:{n:'Turret',c:'#b24a4a',cat:'def',tgt:1,sz:1.5,asz:1,h:.34,hp:lvl(420),dmg:lvl(12),rng:4.2,rate:.8,cost:[30,18,24,35,50,72],lim:[1,2,2,3,3,4,5,5,6,7],d:'Heavy rounds at anything close on the ground.'},
- tower:{n:'Sniper nest',c:'#5580b8',cat:'def',tgt:1,air:1,sz:1.5,asz:1,h:1.15,hp:lvl(360),dmg:lvl(8),rng:5.8,rate:.6,cost:[35,20,28,40,57,82],lim:[0,1,2,3,3,4,4,5,6,7],d:'Nev keeps watch up here. Long range, and he hits flyers too.'},
- mortar:{n:'Mortar pit',c:'#bd8840',cat:'def',tgt:1,sz:1.5,asz:1,h:.3,hp:lvl(450),dmg:lvl(22),rng:6.6,min:2,splash:1.2,rate:3.5,flight:1.1,cost:[50,28,36,52,74,105],lim:[0,0,1,1,2,2,3,3,4,4],d:'Lobs shells that hit every raider nearby. Can\'t hit anything right next to it.'},
- kennel:{n:'Guard kennel',c:'#8a6a45',cat:'def',tgt:1,sz:1,asz:1,h:.3,hp:lvl(320),dogs:3,dmg:lvl(9),rng:5.5,rate:.7,cost:[35,20,28,40,56,80],lim:[0,0,1,1,1,2,2,2,3,3],d:'Lets out three guard dogs when raiders on foot come close.'},
- flak:{n:'Flak gun',c:'#6f8f5a',cat:'def',tgt:1,air:2,sz:1.5,asz:1,h:.45,hp:lvl(380),dmg:lvl(20),rng:5.6,splash:1.1,rate:1.2,cost:[45,26,34,48,68,96],lim:[0,0,0,1,1,2,2,3,3,4],d:'Bursts in the air. Only hits flyers, but hits them hard.'},
- hose:{n:'Water cannon',c:'#4d8fa6',cat:'def',tgt:1,sz:1.5,asz:1,h:.4,hp:lvl(430),dmg:lvl(3),rng:4.2,push:1.1,slow:.5,rate:1.6,cost:[50,30,40,55,78,110],lim:[0,0,0,0,1,1,2,2,3,3],d:'Shoves raiders back and slows them down.'},
- coil:{n:'Fuse box',c:'#7fb0c4',cat:'def',tgt:1,hid:1,sz:1,asz:1,h:.4,hp:lvl(400),dmg:lvl(26),rng:3.4,rate:.7,cost:[60,33,44,60,84,120],lim:[0,0,0,0,0,1,2,2,3,4],d:'Looks harmless. Pops up and zaps raiders who get close.'},
- gat:{n:'Gatling nest',c:'#9a7a4a',cat:'def',tgt:1,air:1,sz:1.5,asz:1,h:.5,hp:lvl(620),dmg:lvl(7),rng:4.6,rate:.15,cost:[95,52,70,95,130,180],lim:[0,0,0,0,0,0,1,1,2,2],d:'A wall of lead. Shreds groups and big targets.'},
- wall:{n:'Barricade',c:'#8b9099',cat:'wall',sz:.5,asz:1,h:.5,hp:[790,990,1240,1550,1930,2160],cost:[1,1,1,2,2,3],lim:[16,40,68,98,128,156,184,210,236,260],d:'Keeps raiders out, or sends them the long way round. Drag to lay a row.'},
- mine:{n:'Proximity mine',c:'#b24a4a',cat:'trap',walk:1,trap:1,sz:.5,asz:1,h:.06,max:1,hp:[1],dmg:[70],splash:1.4,cost:[12],lim:[0,2,3,4,5,6,8,10,12,14],d:'Hidden. Blows when a raider on foot steps close.'},
- spikes:{n:'Spike strip',c:'#c9ced6',cat:'trap',walk:1,sz:.5,asz:1,h:.05,max:1,hp:[1],dps:10,slow:.5,cost:[15],lim:[0,0,2,3,4,5,6,7,8,9],d:'Halves a raider\'s speed and shreds them while they cross.'},
- oil:{n:'Oil slick',c:'#3b3f4a',cat:'trap',walk:1,trap:1,sz:.5,asz:1,h:.02,max:1,hp:[1],slip:2,splash:1,cost:[18],lim:[0,0,0,0,2,2,3,3,4,4],d:'Hidden. Raiders on foot slip over and lose two seconds.'},
- tree:{n:'Tree',c:'#4f8a62',cat:'deco',walk:1,sz:.5,asz:1,h:1,max:1,hp:[1],cost:[4],lim:[4,6,9,12,15,18,22,26,30,36],d:'Shade in summer, leaves in autumn.'},
- lamp:{n:'Street lamp',c:'#ffd994',cat:'deco',walk:1,sz:.5,asz:1,h:1.1,max:1,hp:[1],cost:[5],lim:[2,4,6,8,10,12,14,16,18,20],d:'Light up your block.'},
- bench:{n:'Park bench',c:'#9a7b55',cat:'deco',walk:1,sz:.5,asz:1,h:.18,max:1,hp:[1],cost:[6],lim:[1,2,3,4,5,6,7,8,9,10],d:'Somewhere to sit and watch the world.'},
- flag:{n:'Banner',c:'#8f3a3c',cat:'deco',walk:1,sz:.5,asz:1,h:1.3,max:1,hp:[1],cost:[12],lim:[1,2,2,3,3,4,4,5,6,6],perk:{dmg:1},d:'Fly your colours. +1% raider damage each.'},
- gargoyle:{n:'Gargoyle',c:'#8d939c',cat:'deco',walk:1,sz:.5,asz:1,h:.7,max:1,hp:[1],cost:[30],lim:[0,1,2,2,3,3,4,4,5,5],perk:{hp:1},d:'Stone watcher on a plinth. +1% raider health each.'},
- statue:{n:'Statue',c:'#d6b56d',cat:'deco',walk:1,sz:1,asz:1,h:1.4,max:1,hp:[1],cost:[70],lim:[0,0,1,1,1,2,2,2,3,3],perk:{intel:1},d:'A monument to whoever runs this block. +1 Intel every raid you win.'},
- fountain:{n:'Fountain',c:'#5f97a8',cat:'deco',walk:1,sz:1,asz:1,h:.4,max:1,hp:[1],cost:[55],lim:[0,0,0,1,1,1,2,2,3,3],d:'Running water. Very calming, very expensive.'},
- truck:{n:'Food truck',c:'#c07a3e',cat:'deco',walk:1,sz:1,asz:1,h:.45,max:1,hp:[1],cost:[45],lim:[0,1,1,1,2,2,2,3,3,3],d:'Best snags in the district.'},
- board:{n:'Billboard',c:'#a7583f',cat:'deco',walk:1,sz:1,asz:1,h:1.1,max:1,hp:[1],cost:[40],lim:[0,0,1,1,1,2,2,2,3,3],d:'Your face, ten metres wide.'},
- court:{n:'Basketball court',c:'#b06a3a',cat:'deco',walk:1,sz:2,asz:2,h:.1,max:1,hp:[1],cost:[110],lim:[0,0,0,0,1,1,1,1,1,1],d:'Winner stays on.'},
- garage:{n:'Garage',c:'#5b6270',cat:'deco',walk:1,sz:2,asz:2,h:.55,max:1,hp:[1],cost:[200],lim:[0,0,0,1,1,1,1,1,1,1],perk:{spd:8},d:'Armoured rides drop your crew off faster. +8% raider speed.'},
- helipad:{n:'Helipad',c:'#7aa7ff',cat:'deco',walk:1,sz:2,asz:2,h:.12,max:1,hp:[1],cost:[320],lim:[0,0,0,0,0,1,1,1,1,1],perk:{time:4,hp:3},d:'Air support. +4 seconds on every raid and +3% raider health.'}};
-const CATS=[['def','Defence'],['wall','Walls'],['trap','Traps'],['core','City'],['deco','Decor']];
+ th:{n:'Hall',c:'#d6b56d',cat:'core',tgt:1,sz:2,asz:2,h:1.05,max:10,hp:lvl(1400),cost:[0,120,250,400,600,800,1050,1300,1550,1850],lim:[1,1,1,1,1,1,1,1,1,1],d:'The heart of your village. Its level sets how many of everything you can own and how far you can upgrade.'},
+ barracks:{n:'War Lodge',c:'#8c5a3c',cat:'core',tgt:1,sz:1.5,asz:1,h:.55,max:10,hp:lvl(420),cost:[50,45,80,130,190,260,340,430,520,620],lim:[1,1,1,1,1,1,1,1,1,1],d:'Unlocks new warriors and how far they can train.'},
+ yard:{n:'War Camp',c:'#a98a5b',cat:'core',tgt:1,sz:2,asz:2,h:.25,hp:lvl(300),space:[10,13,16,19,22,25],cost:[45,30,45,65,95,135],lim:[1,1,2,2,3,3,3,4,4,4],d:'Room for your crew. Each camp adds crew space, and they sit round the fire here between raids.'},
+ vault:{n:'Treasure Hoard',c:'#d0a03c',cat:'core',tgt:1,sz:1.5,asz:1,h:.5,hp:lvl(520),loot:[.04,.055,.07,.085,.10,.12],cost:[40,30,45,70,100,145],lim:[1,1,1,2,2,2,3,3,3,4],d:'Each hoard adds raid loot. All loot bonuses add up, to +40% at most.'},
+ flats:{n:'Hut',c:'#b98a4a',cat:'core',tgt:1,sz:1,asz:1,h:.8,hp:lvl(220),res:[4,7,11,16,22,30],cost:[10,7,10,15,22,32],lim:[2,3,5,6,8,10,12,14,16,18],d:'Somewhere cosy to live. More villagers, a busier village.'},
+ gym:{n:'The Forge',c:'#b24a4a',cat:'life',z:'forge',tgt:1,sz:1.5,asz:1,h:.55,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by your training. It grows as your Forge power grows.'},
+ diner:{n:'The Feast Hall',c:'#4f9476',cat:'life',z:'lab',tgt:1,sz:1.5,asz:1,h:.5,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by eating well. It grows as your Lab power grows.'},
+ dojo:{n:'The Shield Ring',c:'#5580b8',cat:'life',z:'dojo',tgt:1,sz:1.5,asz:1,h:.6,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by your daily standards. It grows as your Dojo power grows.'},
+ office:{n:'The Trading Post',c:'#b8995c',cat:'life',z:'vault',tgt:1,sz:1.5,asz:1,h:.9,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by looking after your money. It grows as your Vault power grows.'},
+ study:{n:'The Seer\'s Hut',c:'#8b6fa8',cat:'life',z:'sanctum',tgt:1,sz:1.5,asz:1,h:.6,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by quiet time, reading and reflection. It grows as your Mind power grows.'},
+ cannon:{n:'Ballista',c:'#b07a45',cat:'def',tgt:1,sz:1.5,asz:1,h:.34,hp:lvl(420),dmg:lvl(12),rng:4.2,rate:.8,cost:[30,18,24,35,50,72],lim:[1,2,2,3,3,4,5,5,6,7],d:'Heavy bolts at anything close on the ground.'},
+ tower:{n:'Archer Tower',c:'#5580b8',cat:'def',tgt:1,air:1,sz:1.5,asz:1,h:1.15,hp:lvl(360),dmg:lvl(8),rng:5.8,rate:.6,cost:[35,20,28,40,57,82],lim:[0,1,2,3,3,4,4,5,6,7],d:'A shield-maiden keeps watch up here. Long range, and she hits flyers too.'},
+ mortar:{n:'Stone Thrower',c:'#9a9080',cat:'def',tgt:1,sz:1.5,asz:1,h:.3,hp:lvl(450),dmg:lvl(22),rng:6.6,min:2,splash:1.2,rate:3.5,flight:1.1,cost:[50,28,36,52,74,105],lim:[0,0,1,1,2,2,3,3,4,4],d:'Lobs boulders that hit every raider nearby. Can\'t hit anything right next to it.'},
+ kennel:{n:'Wolf Den',c:'#7d8794',cat:'def',tgt:1,sz:1,asz:1,h:.3,hp:lvl(320),dogs:3,dmg:lvl(9),rng:5.5,rate:.7,cost:[35,20,28,40,56,80],lim:[0,0,1,1,1,2,2,2,3,3],d:'Lets out three wolves when raiders on foot come close.'},
+ flak:{n:'Sky Harpoon',c:'#7fa3b8',cat:'def',tgt:1,air:2,sz:1.5,asz:1,h:.45,hp:lvl(380),dmg:lvl(20),rng:5.6,splash:1.1,rate:1.2,cost:[45,26,34,48,68,96],lim:[0,0,0,1,1,2,2,3,3,4],d:'Harpoons for the sky. Only hits flyers, but hits them hard.'},
+ hose:{n:'Frost Horn',c:'#8fd3ea',cat:'def',tgt:1,sz:1.5,asz:1,h:.4,hp:lvl(430),dmg:lvl(3),rng:4.2,push:1.1,slow:.5,rate:1.6,cost:[50,30,40,55,78,110],lim:[0,0,0,0,1,1,2,2,3,3],d:'An icy gale that shoves raiders back and slows them down.'},
+ coil:{n:'Thor\'s Stone',c:'#7fc4ff',cat:'def',tgt:1,hid:1,sz:1,asz:1,h:.4,hp:lvl(400),dmg:lvl(26),rng:3.4,rate:.7,cost:[60,33,44,60,84,120],lim:[0,0,0,0,0,1,2,2,3,4],d:'Looks like a mossy mound. Rises up and throws lightning at raiders who get close.'},
+ gat:{n:'Dragon\'s Breath',c:'#ff8a3c',cat:'def',tgt:1,air:1,sz:1.5,asz:1,h:.5,hp:lvl(620),dmg:lvl(7),rng:4.6,rate:.15,cost:[95,52,70,95,130,180],lim:[0,0,0,0,0,0,1,1,2,2],d:'A steady stream of fire. Melts groups and big targets.'},
+ wall:{n:'Wall',c:'#8b9099',cat:'wall',sz:.5,asz:1,h:.5,hp:[790,990,1240,1550,1930,2160],cost:[1,1,1,2,2,3],lim:[16,40,68,98,128,156,184,210,236,260],d:'Keeps raiders out, or sends them the long way round. Drag to lay a row.'},
+ mine:{n:'Fire Pot',c:'#d8622e',cat:'trap',walk:1,trap:1,sz:.5,asz:1,h:.06,max:1,hp:[1],dmg:[70],splash:1.4,cost:[12],lim:[0,2,3,4,5,6,8,10,12,14],d:'Hidden. Bursts when a raider on foot steps close.'},
+ spikes:{n:'Spike Pit',c:'#b08d5a',cat:'trap',walk:1,sz:.5,asz:1,h:.05,max:1,hp:[1],dps:10,slow:.5,cost:[15],lim:[0,0,2,3,4,5,6,7,8,9],d:'Halves a raider\'s speed and hurts them while they cross.'},
+ oil:{n:'Black Ice',c:'#4a6478',cat:'trap',walk:1,trap:1,sz:.5,asz:1,h:.02,max:1,hp:[1],slip:2,splash:1,cost:[18],lim:[0,0,0,0,2,2,3,3,4,4],d:'Hidden. Raiders on foot slip over and lose two seconds.'},
+ tree:{n:'Pine',c:'#3f8a5a',cat:'deco',walk:1,sz:.5,asz:1,h:1,max:1,hp:[1],cost:[4],lim:[4,6,9,12,15,18,22,26,30,36],d:'Green all year and smells terrific.'},
+ lamp:{n:'Torch',c:'#ffb454',cat:'deco',walk:1,sz:.5,asz:1,h:1.1,max:1,hp:[1],cost:[5],lim:[2,4,6,8,10,12,14,16,18,20],d:'Light up your village.'},
+ bench:{n:'Log Bench',c:'#9a7b55',cat:'deco',walk:1,sz:.5,asz:1,h:.18,max:1,hp:[1],cost:[6],lim:[1,2,3,4,5,6,7,8,9,10],d:'Somewhere to sit and watch the world.'},
+ flag:{n:'Raven Banner',c:'#8f3a3c',cat:'deco',walk:1,sz:.5,asz:1,h:1.3,max:1,hp:[1],cost:[12],lim:[1,2,2,3,3,4,4,5,6,6],perk:{dmg:1},d:'Fly your colours. +1% warrior damage each.'},
+ gargoyle:{n:'Dragon Post',c:'#a0703c',cat:'deco',walk:1,sz:.5,asz:1,h:.7,max:1,hp:[1],cost:[30],lim:[0,1,2,2,3,3,4,4,5,5],perk:{hp:1},d:'A carved dragon to keep watch. +1% warrior health each.'},
+ statue:{n:'Odin Statue',c:'#d6b56d',cat:'deco',walk:1,sz:1,asz:1,h:1.4,max:1,hp:[1],cost:[70],lim:[0,0,1,1,1,2,2,2,3,3],perk:{intel:1},d:'He sees everything, mostly from up here. +1 rune every raid you win.'},
+ fountain:{n:'Sacred Spring',c:'#5f97a8',cat:'deco',walk:1,sz:1,asz:1,h:.4,max:1,hp:[1],cost:[55],lim:[0,0,0,1,1,1,2,2,3,3],d:'Running water. Very calming, very expensive.'},
+ truck:{n:'Roast Spit',c:'#c07a3e',cat:'deco',walk:1,sz:1,asz:1,h:.45,max:1,hp:[1],cost:[45],lim:[0,1,1,1,2,2,2,3,3,3],d:'Best roast this side of the fjord.'},
+ board:{n:'Rune Stone',c:'#7f8a94',cat:'deco',walk:1,sz:1,asz:1,h:1.1,max:1,hp:[1],cost:[40],lim:[0,0,1,1,1,2,2,2,3,3],d:'Your name, carved nice and big.'},
+ court:{n:'Duelling Ring',c:'#b98a4a',cat:'deco',walk:1,sz:2,asz:2,h:.1,max:1,hp:[1],cost:[110],lim:[0,0,0,0,1,1,1,1,1,1],d:'Winner stays on.'},
+ garage:{n:'Boat Shed',c:'#7a5a3c',cat:'deco',walk:1,sz:2,asz:2,h:.55,max:1,hp:[1],cost:[200],lim:[0,0,0,1,1,1,1,1,1,1],perk:{spd:8},d:'A fast longship gets your crew there sooner. +8% warrior speed.'},
+ helipad:{n:'Stone Circle',c:'#7aa7ff',cat:'deco',walk:1,sz:2,asz:2,h:.12,max:1,hp:[1],cost:[320],lim:[0,0,0,0,0,1,1,1,1,1],perk:{time:4,hp:3},d:'Nobody knows who built it. +4 seconds on every raid and +3% warrior health.'}};
+const CATS=[['def','Defence'],['wall','Walls'],['trap','Traps'],['core','Village'],['deco','Decor']];
 const DEFT=Object.keys(B).filter(t=>B[t].cat==='def'),LIFET=Object.keys(B).filter(t=>B[t].cat==='life');
 const ARMY=[20,28,36,44,52,60,68,76,84,92]; // crew space by Armoury level
 const TMAX=5;                          // raider levels (extend by adding to `up`)
@@ -63,22 +65,22 @@ const TMAX=5;                          // raider levels (extend by adding to `up
 const upC=u=>[u,Math.round(u*2),Math.round(u*3.5),Math.round(u*6)];
 // n = short card name, full = whole name, q = their one line. wallx = damage multiplier against barricades.
 const T={
- brawler:{n:'Davo',full:'Davo on the Door',q:'Not tonight, mate.',c:'#94393f',c2:'#c79a4b',hp:130,dmg:15,rate:.8,rng:.75,spd:1.15,sp:1,unlock:1,up:upC(20),role:'Bouncer. Hits whatever building is closest.',counter:'Mortars, mines and dogs.'},
- archer:{n:'Nev',full:'Spirit-Level Nev',q:'Near enough isn\'t.',c:'#3c66a3',c2:'#d9c39a',hp:50,dmg:11,rate:.8,rng:3,spd:1.25,sp:1,unlock:1,up:upC(20),role:'Surveyor. Shoots over barricades from range.',counter:'Turrets and mortars.'},
- breaker:{n:'Smoko',full:'Smoko',q:'After this one.',c:'#c47a2c',c2:'#3a3f4a',hp:70,dmg:14,rate:1,rng:.75,spd:1.6,sp:2,wallx:32,unlock:2,up:upC(30),tg:'wall',role:'Finds the barricade that opens the way to the nearest closed-in building. Two make a hole. Then it\'s break time.',counter:'Sniper nests.'},
- heavy:{n:'Merv',full:'Big Merv',q:'Lift with your legs.',c:'#65529a',c2:'#b58a56',hp:650,dmg:24,rate:1.3,rng:.8,spd:.7,sp:5,wallx:3,unlock:3,up:upC(40),tg:'def',role:'Removalist. Huge, slow, and only interested in defences.',counter:'Massed Turrets.'},
- blur:{n:'Tina',full:'Two-Minute Tina',q:'Two minutes away.',c:'#c9a227',c2:'#26344d',hp:95,dmg:12,rate:.4,rng:.7,spd:3.1,sp:3,unlock:4,up:upC(50),tg:'back',role:'Courier. Runs past the front line to Sniper nests and Mortars first.',counter:'Spike strips, closed walls and Turrets.'},
- warden:{n:'The Landlord',full:'The Landlord',q:'Rent\'s due.',sp1:'Rent\'s due',c:'#c9a877',c2:'#c79a4b',hp:1100,dmg:42,rate:1,rng:.8,spd:1.1,sp:0,wallx:2,hero:1,unlock:4,up:upC(60),role:'Hero: one per raid, takes no space. Tap Rent\'s due to shake everything nearby and stun defences for 3 s.',counter:'Calling the rent in too early.'},
- glider:{n:'Squeegee',full:'Squeegee',q:'Missed a spot.',c:'#3f84a3',c2:'#d9c39a',hp:230,dmg:32,rate:1.2,rng:1.5,spd:1.4,sp:4,air:1,unlock:5,up:upC(60),tg:'def',role:'Window cleaner on a paramotor. Flies over walls and traps to the nearest defence.',counter:'Flak guns, Sniper nests and Gatling nests.'},
- mender:{n:'Doc',full:'Doc Fetlock',q:'Technically, I do horses.',c:'#38845f',c2:'#e8c7a0',hp:280,dmg:0,heal:26,rate:1,rng:2.6,spd:1.1,sp:6,unlock:5,up:upC(60),tg:'heal',role:'Vet. No attack; patches up every raider close by, each second.',counter:'Mortars. Keep the Doc behind the big ones.'},
- shade:{n:'The Audit',full:'The Audit',q:'Just a few questions.',c:'#4b3f86',c2:'#9c8c70',hp:160,dmg:40,rate:1.1,rng:.75,spd:1.5,sp:3,cloak:4,crit:3,unlock:6,up:upC(70),role:'Goes unnoticed for 4 seconds; the first strike lands for triple damage.',counter:'Splash, once the questions start.'},
- spark:{n:'Tripswitch',full:'Tripswitch',q:'Should\'ve turned that off.',c:'#6a9fb0',c2:'#b06a42',hp:120,dmg:26,rate:1.4,rng:2.6,spd:1.1,sp:4,chain:3,unlock:7,up:upC(80),role:'Electrician. The arc jumps to 3 more buildings.',counter:'Fragile: Turrets and mines.'},
- titan:{n:'Roadworks',full:'Roadworks',q:'Expect delays.',c:'#b35a2a',c2:'#3a3f4a',hp:1800,dmg:48,rate:1.6,rng:.9,spd:.55,sp:12,wallx:8,splash:1.1,unlock:8,up:upC(90),tg:'any',role:'Goes straight through whatever is closest, walls included. Every blow hits nearby buildings too.',counter:'Massed Turrets and Gatling nests.'},
- thief:{n:'Des and Kevin',full:'Des and Kevin',q:'Kevin\'s insured.',c:'#7d7440',c2:'#d9c39a',hp:150,dmg:9,rate:2,rng:4,spd:1.2,sp:4,steal:1,unlock:9,up:upC(80),tg:'loot',role:'Des waits outside. Kevin the ibis flies over the walls to vaults, flats and landmarks and brings back credits.',counter:'Dogs and Mortars. Nobody has ever hit Kevin.'}};
+ brawler:{n:'Bjorn',full:'Bjorn Halfaxe',q:'Which end\'s the front?',c:'#b5482f',c2:'#c79a4b',hp:130,dmg:15,rate:.8,rng:.75,spd:1.15,sp:1,unlock:1,up:upC(20),role:'Berserker. Hits whatever building is closest.',counter:'Stone Throwers, Fire Pots and wolves.'},
+ archer:{n:'Astrid',full:'Astrid Longshot',q:'Near enough isn\'t.',c:'#3c74b0',c2:'#e6c06a',hp:50,dmg:11,rate:.8,rng:3,spd:1.25,sp:1,unlock:1,up:upC(20),role:'Shield-maiden. Shoots over walls from range.',counter:'Ballistas and Stone Throwers.'},
+ breaker:{n:'Olaf',full:'Olaf the Fuse',q:'It\'s only a little keg.',c:'#d07a2a',c2:'#5a4030',hp:70,dmg:14,rate:1,rng:.75,spd:1.6,sp:2,wallx:32,unlock:2,up:upC(30),tg:'wall',role:'Finds the wall that opens the way to the nearest closed-in building. Two make a hole. The keg only goes off once.',counter:'Archer Towers.'},
+ heavy:{n:'Halvar',full:'Halvar the Hill',q:'Lift with your legs.',c:'#7a6a58',c2:'#b58a56',hp:650,dmg:24,rate:1.3,rng:.8,spd:.7,sp:5,wallx:3,unlock:3,up:upC(40),tg:'def',role:'Hammer man. Huge, slow, and only interested in defences.',counter:'Massed Ballistas.'},
+ blur:{n:'Sigrun',full:'Sigrun Wolfrider',q:'Try to keep up.',c:'#8796a6',c2:'#8f3a3c',hp:95,dmg:12,rate:.4,rng:.7,spd:3.1,sp:3,unlock:4,up:upC(50),tg:'back',role:'Wolf rider. Runs past the front line to Archer Towers and Stone Throwers first.',counter:'Spike Pits, closed walls and Ballistas.'},
+ warden:{n:'The Jarl',full:'The Jarl',q:'This village is mine.',sp1:'Thunder Call',c:'#c9a877',c2:'#c79a4b',hp:1100,dmg:42,rate:1,rng:.8,spd:1.1,sp:0,wallx:2,hero:1,unlock:4,up:upC(60),role:'Hero: one per raid, takes no space. Tap Thunder Call to shake everything nearby and stun defences for 3 s.',counter:'Save Thunder Call until the Jarl is in among the defences.'},
+ glider:{n:'Brynhild',full:'Brynhild the Valkyrie',q:'Mind your heads.',c:'#d9b04a',c2:'#f4f1e6',hp:230,dmg:32,rate:1.2,rng:1.5,spd:1.4,sp:4,air:1,unlock:5,up:upC(60),tg:'def',role:'Valkyrie. Flies over walls and traps to the nearest defence.',counter:'Sky Harpoons, Archer Towers and Dragon\'s Breath.'},
+ mender:{n:'Eir',full:'Eir Goodhands',q:'Hold still.',c:'#38845f',c2:'#e8c7a0',hp:280,dmg:0,heal:26,rate:1,rng:2.6,spd:1.1,sp:6,unlock:5,up:upC(60),tg:'heal',role:'Healer. No attack; patches up every warrior close by, each second.',counter:'Stone Throwers. Keep Eir behind the big ones.'},
+ shade:{n:'Skuld',full:'Skuld the Shade',q:'You didn\'t see me.',c:'#4b3f86',c2:'#9c8c70',hp:160,dmg:40,rate:1.1,rng:.75,spd:1.5,sp:3,cloak:4,crit:3,unlock:6,up:upC(70),role:'Goes unseen for 4 seconds; the first strike lands for triple damage.',counter:'Boulders and fire, once the hood is down.'},
+ spark:{n:'Thora',full:'Thora Stormcaller',q:'Stand back. Further.',c:'#7fb8f0',c2:'#d5dbe6',hp:120,dmg:26,rate:1.4,rng:2.6,spd:1.1,sp:4,chain:3,unlock:7,up:upC(80),role:'Stormcaller. The lightning jumps to 3 more buildings.',counter:'Fragile: Ballistas and Fire Pots.'},
+ titan:{n:'Grimnir',full:'Grimnir the Jotunn',q:'Coming through.',c:'#6f93b0',c2:'#dfeaf2',hp:1800,dmg:48,rate:1.6,rng:.9,spd:.55,sp:12,wallx:8,splash:1.1,unlock:8,up:upC(90),tg:'any',role:'Frost giant. Goes straight through whatever is closest, walls included. Every blow hits nearby buildings too.',counter:'Massed Ballistas and Dragon\'s Breath.'},
+ thief:{n:'Ketil',full:'Ketil and Muninn',q:'It was the bird.',c:'#4f7a4a',c2:'#2b2f3a',hp:150,dmg:9,rate:2,rng:4,spd:1.2,sp:4,steal:1,unlock:9,up:upC(80),tg:'loot',role:'Ketil waits outside. Muninn the raven flies over the walls to hoards, huts and landmarks and brings back gold.',counter:'Wolves and Stone Throwers. Nobody has ever hit Muninn.'}};
 const DEFS=['cannon','tower','mortar','kennel','flak','hose','coil','gat'];
-const RANKS=[[0,'New in town'],[150,'Rumour'],[500,'Night watch'],[1100,'Known to police'],[2000,'Landowner'],[3500,'Power broker'],[6000,'Untouchable'],[10000,'Top of the food chain']];
+const RANKS=[[0,'Newcomer'],[150,'Farmhand'],[500,'Night watch'],[1100,'Shipmate'],[2000,'Shieldbearer'],[3500,'Chieftain'],[6000,'Warlord'],[10000,'Legend of the North']];
 // Life zones and what each powers. Zones are optional in the app: a switched-off zone's power runs on the zones you do use.
-const ZONES={forge:{n:'Forge',a:'training',p:'raider health and damage'},lab:{n:'Lab',a:'food',p:'healing and Doc Fetlock'},dojo:{n:'Dojo',a:'discipline',p:'cheaper building'},vault:{n:'Vault',a:'money',p:'raid loot'},sanctum:{n:'Mind',a:'calm, learning, reflection',p:'raid time and the Landlord\'s Rent\'s due'}};
+const ZONES={forge:{n:'Forge',a:'training',p:'warrior health and damage'},lab:{n:'Lab',a:'food',p:'healing and Eir'},dojo:{n:'Dojo',a:'discipline',p:'cheaper building'},vault:{n:'Vault',a:'money',p:'raid loot'},sanctum:{n:'Mind',a:'calm, learning, reflection',p:'raid time and the Jarl\'s Thunder Call'}};
 const ZK2=Object.keys(ZONES);
 
 // ---------- save ----------
@@ -193,15 +195,15 @@ const tStat=(k,lv)=>{const g=Math.pow(GROW,lv-1);return {hp:Math.round(T[k].hp*g
 const rankOf=s=>{let i=0;RANKS.forEach((r,j)=>{if(s>=r[0])i=j});return {i,n:RANKS[i][1],next:RANKS[i+1]}};
 const starsTot=()=>Object.keys(G.best).filter(k=>+k<STORY_N).reduce((a,k)=>a+G.best[k],0);
 function manorUnlocks(m){const out=[];Object.keys(B).forEach(t=>{if(t==='th')return;const a=limOf(t,m),b=limOf(t,m+1);if(b>a)out.push(a?`+${b-a} ${B[t].n}`:`${B[t].n} (new)`)});
- const c0=LVCAP[m-1],c1=LVCAP[m];if(c1>c0)out.unshift(`level ${c1} upgrades`);out.push(`Armoury ${m+1}`);if(PLOT[m]>PLOT[m-1])out.push('more land');return out}
-function nextGoal(){const m=thL();if(m<MAXM)return {n:`Manor ${m+1}`,cost:price(B.th.cost[m]),have:credits(),th:1};
+ const c0=LVCAP[m-1],c1=LVCAP[m];if(c1>c0)out.unshift(`level ${c1} upgrades`);out.push(`War Lodge ${m+1}`);if(PLOT[m]>PLOT[m-1])out.push('more land');return out}
+function nextGoal(){const m=thL();if(m<MAXM)return {n:`Hall ${m+1}`,cost:price(B.th.cost[m]),have:credits(),th:1};
  let best=null;G.b.forEach(o=>{const c=upCost(o);if(c!=null&&o.l<capL(o.t)&&(!best||c<best.cost))best={n:`${B[o.t].n} ${o.l+1}`,cost:c,have:credits(),o}});return best}
 // the real-life action that would help most right now
 function lifePrompt(){const p=power(),L=p.L,on=L.on;
  const nn=nextCrew(),nd=L.next?`Finish '${L.next}'${nn>1?` and ${nn-1} more`:''}`:nn>1?`Finish ${nn} more directives`:'Finish a directive';
  if(!raidsLeft()&&raidsMax()<4)return `${nd} to train another crew.`;
  if(!raidsLeft())return 'All 4 crews used today. Back tomorrow: the real work happens outside Siege.';
- const say={forge:'Train today: +10% raider damage.',lab:'Log your food today: +5% raider health, +10% healing.',vault:'Do a money task today: +10% raid loot.',dojo:'Keep a standard today: 5% off everything you build.',sanctum:'Take time for your mind today: Rent\'s due starts charged.'};
+ const say={forge:'Train today: +10% warrior damage.',lab:'Log your food today: +5% warrior health, +10% healing.',vault:'Do a money task today: +10% raid loot.',dojo:'Keep a standard today: 5% off everything you build.',sanctum:'Take time for your mind today: Thunder Call starts ready.'};
  for(const z of ['forge','lab','vault','dojo','sanctum'])if(on.includes(z)&&!p.td[z])return say[z];
  if(!on.some(z=>p.td[z]))return 'Finish a directive in any zone today to power up your crew.';
  if(raidsMax()<4)return `${nd} to train another crew (${raidsMax()}/4 today).`;
@@ -228,28 +230,28 @@ const projOpen=()=>!nextGoal()&&!(typeof recommend==='function'&&recommend()); /
 // ---------- goals: one-off wins that pay Intel ----------
 const catN=c=>G.b.filter(o=>B[o.t].cat===c).length;
 const MS=[
- ['m2','Upgrade your Manor to level 2',()=>thL()>=2,15],['m3','Manor level 3',()=>thL()>=3,25],['m4','Manor level 4',()=>thL()>=4,35],['m5','Manor level 5',()=>thL()>=5,50],['m6','Manor level 6',()=>thL()>=6,65],['m7','Manor level 7',()=>thL()>=7,80],['m8','Manor level 8',()=>thL()>=8,100],['m9','Manor level 9',()=>thL()>=9,120],['m10','Manor level 10',()=>thL()>=10,150],
+ ['m2','Upgrade your Hall to level 2',()=>thL()>=2,15],['m3','Hall level 3',()=>thL()>=3,25],['m4','Hall level 4',()=>thL()>=4,35],['m5','Hall level 5',()=>thL()>=5,50],['m6','Hall level 6',()=>thL()>=6,65],['m7','Hall level 7',()=>thL()>=7,80],['m8','Hall level 8',()=>thL()>=8,100],['m9','Hall level 9',()=>thL()>=9,120],['m10','Hall level 10',()=>thL()>=10,150],
  ['w1','Win your first raid',()=>G.wins>=1,10],['w5','Win 5 raids',()=>G.wins>=5,15],['w15','Win 15 raids',()=>G.wins>=15,25],['w40','Win 40 raids',()=>G.wins>=40,40],['w100','Win 100 raids',()=>G.wins>=100,80],
- ['s10','Earn 10 stars',()=>starsTot()>=10,15],['s30','Earn 30 stars',()=>starsTot()>=30,30],['s60','Earn 60 stars',()=>starsTot()>=60,45],['s100','Earn 100 stars',()=>starsTot()>=100,70],['s150','Three-star the whole story (150)',()=>starsTot()>=150,150],['c2s','Open chapter 2',()=>chapterOpen(1),20],['c5s','Open chapter 5',()=>chapterOpen(4),80],['rv1','Win a rival raid',()=>G.rv>=1,10],['rv25','Win 25 rival raids',()=>G.rv>=25,40],['tr600','Reach the District league',()=>G.trBest>=600,40],['tr1300','Reach the Skyline league',()=>G.trBest>=1300,80],
- ['c2','Build 2 Turrets',()=>count('cannon')>=2,10],['t1','Build a Sniper nest',()=>count('tower')>=1,10],['o1','Build a Mortar pit',()=>count('mortar')>=1,15],['kn1','Get the dogs: build a Guard kennel',()=>count('kennel')>=1,15],['fk1','Build a Flak gun',()=>count('flak')>=1,15],['hs1','Build a Water cannon',()=>count('hose')>=1,20],['cl1','Hide a Fuse box',()=>count('coil')>=1,25],['gt1','Build a Gatling nest',()=>count('gat')>=1,35],['d30','Run 30 defences at once',()=>catN('def')>=30,80],
- ['b12','Lay 16 Barricades',()=>count('wall')>=16,10],['b24','Lay 60 Barricades',()=>count('wall')>=60,20],['b150','Lay 150 Barricades',()=>count('wall')>=150,40],['b260','Lay all 260 Barricades',()=>count('wall')>=260,80],['wl4','40 Barricades at level 4 or better',()=>G.b.filter(o=>o.t==='wall'&&o.l>=4).length>=40,40],['x2','Plant 2 Proximity mines',()=>count('mine')>=2,10],['oi1','Spill an Oil slick',()=>count('oil')>=1,15],
- ['f5','House 30 residents',()=>residents()>=30,10],['f100','House 100 residents',()=>residents()>=100,30],['f400','House 400 residents',()=>residents()>=400,80],['yd3','Run 3 Crew yards',()=>count('yard')>=3,25],
- ['l6','Light 6 Street lamps',()=>count('lamp')>=6,10],['tr10','Plant 10 Trees',()=>count('tree')>=10,10],['st','Raise a Statue',()=>count('statue')>=1,15],['fn','Turn on a Fountain',()=>count('fountain')>=1,15],['gr','Build the Garage',()=>count('garage')>=1,20],['hp','Build the Helipad',()=>count('helipad')>=1,30],['ct','Build the Basketball court',()=>count('court')>=1,20],
- ['a3','Armoury 3: unlock Big Merv',()=>armL()>=3,20],['a4','Armoury 4: unlock The Landlord',()=>armL()>=4,30],['a6','Armoury 6: unlock The Audit',()=>armL()>=6,50],['a8','Armoury 8: unlock Roadworks',()=>armL()>=8,90],['a10','Armoury 10',()=>armL()>=10,120],
- ['r2','Train any raider to level 2',()=>Object.keys(T).some(k=>tLv(k)>=2),10],['r5','Train any raider to level 5',()=>Object.keys(T).some(k=>tLv(k)>=5),50],
+ ['s10','Earn 10 stars',()=>starsTot()>=10,15],['s30','Earn 30 stars',()=>starsTot()>=30,30],['s60','Earn 60 stars',()=>starsTot()>=60,45],['s100','Earn 100 stars',()=>starsTot()>=100,70],['s150','Three-star the whole story (150)',()=>starsTot()>=150,150],['c2s','Open chapter 2',()=>chapterOpen(1),20],['c5s','Open chapter 5',()=>chapterOpen(4),80],['rv1','Win a rival raid',()=>G.rv>=1,10],['rv25','Win 25 rival raids',()=>G.rv>=25,40],['tr600','Reach the Wolf league',()=>G.trBest>=600,40],['tr1300','Reach the Dragon league',()=>G.trBest>=1300,80],
+ ['c2','Build 2 Ballistas',()=>count('cannon')>=2,10],['t1','Build an Archer Tower',()=>count('tower')>=1,10],['o1','Build a Stone Thrower',()=>count('mortar')>=1,15],['kn1','Get the wolves: build a Wolf Den',()=>count('kennel')>=1,15],['fk1','Build a Sky Harpoon',()=>count('flak')>=1,15],['hs1','Build a Frost Horn',()=>count('hose')>=1,20],['cl1','Hide a Thor\'s Stone',()=>count('coil')>=1,25],['gt1','Build a Dragon\'s Breath',()=>count('gat')>=1,35],['d30','Run 30 defences at once',()=>catN('def')>=30,80],
+ ['b12','Lay 16 walls',()=>count('wall')>=16,10],['b24','Lay 60 walls',()=>count('wall')>=60,20],['b150','Lay 150 walls',()=>count('wall')>=150,40],['b260','Lay all 260 walls',()=>count('wall')>=260,80],['wl4','40 walls at level 4 or better',()=>G.b.filter(o=>o.t==='wall'&&o.l>=4).length>=40,40],['x2','Bury 2 Fire Pots',()=>count('mine')>=2,10],['oi1','Lay some Black Ice',()=>count('oil')>=1,15],
+ ['f5','House 30 villagers',()=>residents()>=30,10],['f100','House 100 villagers',()=>residents()>=100,30],['f400','House 400 villagers',()=>residents()>=400,80],['yd3','Run 3 War Camps',()=>count('yard')>=3,25],
+ ['l6','Light 6 Torches',()=>count('lamp')>=6,10],['tr10','Plant 10 Pines',()=>count('tree')>=10,10],['st','Raise an Odin Statue',()=>count('statue')>=1,15],['fn','Find a Sacred Spring',()=>count('fountain')>=1,15],['gr','Build the Boat Shed',()=>count('garage')>=1,20],['hp','Raise the Stone Circle',()=>count('helipad')>=1,30],['ct','Build the Duelling Ring',()=>count('court')>=1,20],
+ ['a3','War Lodge 3: unlock Halvar',()=>armL()>=3,20],['a4','War Lodge 4: unlock The Jarl',()=>armL()>=4,30],['a6','War Lodge 6: unlock Skuld',()=>armL()>=6,50],['a8','War Lodge 8: unlock Grimnir',()=>armL()>=8,90],['a10','War Lodge 10',()=>armL()>=10,120],
+ ['r2','Train any warrior to level 2',()=>Object.keys(T).some(k=>tLv(k)>=2),10],['r5','Train any warrior to level 5',()=>Object.keys(T).some(k=>tLv(k)>=5),50],
  ['lm3','Grow a landmark to level 3',()=>G.b.some(o=>o.life&&o.l>=3),25],['z5','Power level 5 in any life zone',()=>Object.values(power().z).some(v=>v>=5),20],['z10','Power level 10 in every zone',()=>Object.values(power().z).every(v=>v>=10),100],
- ['k3','Reach the rank of Night watch',()=>G.spent>=500,15],['k5','Reach the rank of Landowner',()=>G.spent>=2000,40],['k8','Get to the Top of the food chain',()=>G.spent>=10000,150]];
+ ['k3','Reach the rank of Night watch',()=>G.spent>=500,15],['k5','Reach the rank of Shieldbearer',()=>G.spent>=2000,40],['k8','Become a Legend of the North',()=>G.spent>=10000,150]];
 const msReady=()=>MS.filter(m=>!G.ms[m[0]]&&m[2]()).length;
 
 // ---------- hideouts and loot ----------
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 // ---- Story mode: 5 chapters of 10 levels. 1 star on a level opens the next; a chapter opens with 18 of the previous chapter's 30 stars.
-const CHAPTERS=['The Docks','The Narrows','Old Town','Uptown','The Spire'];
-const NAMES=['Rookie hideout','Dockside crew','Rail yard','Chem plant','Pier 13','Fish market','Harbour gang','Container maze','Smuggler\'s pier','Dockmaster',
- 'The narrows','Old asylum','Fight club','Neon alley','Sewer works','Night market','Pawn row','Gasworks','Drowned tunnels','The fixer',
- 'Foundry','Clock tower','Black keep','Courthouse','Steel works','Iron bridge','The casino','Cathedral','The reservoir','Syndicate HQ',
- 'Glasshouse','Rooftop ring','Penthouse row','Ferry terminal','Old cinema','Crane yard','The bank','Fog island','Bay fortress',"Kingpin's tower",
- 'Tower 7','Skybridge','The vault','Signal hill','Shadow bank','Storm deck','The observatory','Crown spire','Last light','Top of the food chain'];
+const CHAPTERS=['The Fishing Coast','The Pine March','The Iron Hills','The Frozen Reach','Valhalla\'s Gate'];
+const NAMES=['Beach camp','Net menders','The boatyard','The smokehouse','Crooked jetty','Fish market','Harbour watch','Whalebone cove','Smuggler\'s inlet','Harbourmaster',
+ 'Logging camp','The high perch','Hunters\' rest','Charcoal pits','Wolf hollow','Timber fort','Twin clearings','Bramble gap','The dark path','The Forest Chief',
+ 'The ore works','Lookout hill','Black keep','The miners\' door','Smelting sheds','Cold gully','The slick road','Eagle crag','Broken bridges','The Iron King',
+ 'Scattered farms','Rings of ice','The mossy mound','Wolf pass','Snowbound fort','Frost towers','The open hoard','Cracked ice','Dragon\'s roost','The Ice Queen',
+ 'The empty throne','Gatehouse lane','The gold rooms','Raven roost','Far islands','Howling pass','The blind side','Thunder keep','The last bridge','Valhalla'];
 const STORY_N=NAMES.length,CH=10,CH_GATE=18;
 const TARGETS=STORY_N;
 const tierOf=i=>Math.min(STORY_M,1+Math.floor(i*STORY_M/STORY_N));
@@ -269,10 +271,10 @@ const lootMult=()=>1+lootBonus()/100;
 // what a target would pay for 3 stars now (story: only the stars you don't have yet)
 function lootPreview(e){return payout(e,3,e.rival?0:Math.min(3,G.best[e.id]||0))}
 // ---- Rival raids: other players' latest bases (the hub fills mc.opp), or bot rivals when there are none. Defenders lose nothing.
-const LEAGUES=[[0,'Alley'],[150,'Street'],[350,'Precinct'],[600,'District'],[900,'Borough'],[1300,'Skyline'],[1800,'Legend']];
+const LEAGUES=[[0,'Oar'],[150,'Shield'],[350,'Axe'],[600,'Wolf'],[900,'Raven'],[1300,'Dragon'],[1800,'Valhalla']];
 const leagueOf=tr=>{let i=0;LEAGUES.forEach((l,j)=>{if(tr>=l[0])i=j});return {i,n:LEAGUES[i][1],next:LEAGUES[i+1]}};
 function trophyDelta(stars,me,opp){const d=(opp-me)/25;return stars?Math.max(4,Math.min(30,Math.round(8+5*stars+d))):-Math.max(3,Math.min(20,Math.round(10-d)))}
-const BOTS=['Rook','Mako','Vesper','Crane','Halo','Jinx','Talon','Ash','Riot','Onyx'];
+const BOTS=['Ragnhild','Torsten','Ylva','Sten','Freydis','Ulf','Hilda','Gorm','Runa','Leif'];
 // a rival's published block: items as {t,x,y,l} or, half the size, [t,x,y,l]. Older snapshots (before the half-unit grid) are upgraded the same way old saves are.
 function cleanBase(sb){if(!sb||!Array.isArray(sb.b))return null;const key=sb.v+JSON.stringify(sb.b);if(CLEAN.has(key))return CLEAN.get(key);
  let L=sb.b.slice(0,700).map(o=>Array.isArray(o)?{t:o[0],x:o[1],y:o[2],l:o[3]}:o).filter(o=>o&&B[o.t]).map(o=>({t:o.t,x:o.x==null?NaN:+o.x,y:o.y==null?NaN:+o.y,l:clampL(o.t,o.l)}));let res=null;

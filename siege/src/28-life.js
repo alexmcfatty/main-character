@@ -1,108 +1,124 @@
-// ---------- street life: residents, crew in the yards, animals, deliveries, smoke and leaves ----------
-// Only on your own base (and a quick scatter when a raid starts). Nobody here can be tapped or hurt, nothing is saved. People walk
-// the street tree from grPaint (GR.net). Every figure is a few baked frames in one small sheet, so a full street costs very little.
-const LF={w:[],net:null,keys:[],crew:[],cr:'',puff:[],leaf:[],run:null,seen:null,gate:0};
-const LF_MAX=24,LF_H=.33; // standing height in units. Kept well under the raiders so the street never upstages them
-const lfN=()=>{const r=typeof residents==='function'?residents():20;return Math.round(Math.min(LF_MAX,2+Math.sqrt(r)*1.12))};
-// who turns up, in order, as the place fills. from = Manor level
-const LF_CAST=[['biz0'],['stray'],['biz1'],['biz3'],['ibis'],['biz4'],['biz2'],['biz5'],['ute',2],['biz1'],['ibis'],['biz0'],['biz4'],['ibis',4],['biz3'],['biz2'],['biz5']];
-// Business people: siege/crew/town.webp, six people down and five looks across (broke, getting by, doing well, successful, tycoon).
-// Looks follow the Manor. Half of them step up at each level, so every upgrade shows; all are tycoons from level 9. The early looks are shorter and fatter.
-const LF_TOWN=new Image(),LF_CELL=200,lfBiz=k=>k[0]==='b',lfTier=(n,M)=>Math.min(4,(M-1+n%2)>>1);LF_TOWN.onload=()=>{LF_TOWN.ok=1};LF_TOWN.src='crew/town.webp';
-const LF_SH=new Map();
-const lfPx=()=>Math.max(16,Math.min(120,Math.ceil(tw*DPR*LF_H/12)*12)); // sheet resolution follows the zoom in steps
-// bake n columns x 2 rows (front, back) with an outline; paint(g,col,back) draws a figure 1 unit tall with its feet at 0,0
-function lfSheet(key,n,paint){const S=lfPx(),k=key+S+(LT()?'d':'n');let s=LF_SH.get(k);if(s)return s;if(LF_SH.size>90)LF_SH.clear();const cw=Math.ceil(S*1.3),ch=Math.ceil(S*1.42),c=document.createElement('canvas'),a=document.createElement('canvas');c.width=a.width=cw*n;c.height=a.height=ch*2;const g=a.getContext('2d'),m=c.getContext('2d');
- for(let r=0;r<2;r++)for(let i=0;i<n;i++){g.save();g.beginPath();g.rect(i*cw,r*ch,cw,ch);g.clip();g.translate((i+.5)*cw,(r+1)*ch-S*.2);g.scale(S,S);g.lineCap=g.lineJoin='round';paint(g,i,r===1);g.restore();
-  m.fillStyle=LT()?'rgba(40,34,26,.28)':'rgba(3,5,12,.45)';m.beginPath();m.ellipse((i+.5)*cw,(r+1)*ch-S*.2,S*.25,S*.1,0,0,7);m.fill()}
- const b=document.createElement('canvas');b.width=a.width;b.height=a.height;const h=b.getContext('2d');h.drawImage(a,0,0);h.globalCompositeOperation='source-in';h.fillStyle='#0b0d16';h.fillRect(0,0,b.width,b.height);const o=Math.max(.8,S*.028);for(let i=0;i<8;i++)m.drawImage(b,Math.cos(i*.785)*o,Math.sin(i*.785)*o);m.drawImage(a,0,0);
- s={c,cw,ch,S};LF_SH.set(k,s);return s}
-function lfBlit(s,col,back,x,y,flip,h){const p=P(x,y),k=tw*(h||LF_H)/s.S,w=s.cw*k,hh=s.ch*k;if(p[0]<-w||p[0]>W+w||p[1]<-hh||p[1]>H+hh)return;const Y=p[1]-hh+s.S*.2*k;if(flip){cx.save();cx.translate(p[0],0);cx.scale(-1,1);cx.drawImage(s.c,col*s.cw,back?s.ch:0,s.cw,s.ch,-w/2,Y,w,hh);cx.restore()}else cx.drawImage(s.c,col*s.cw,back?s.ch:0,s.cw,s.ch,p[0]-w/2,Y,w,hh)}
-const lfL=(g,c,w,...q)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)g.lineTo(q[i],q[i+1]);g.stroke()},lfE=(g,c,x,y,a,b)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b||a,0,0,7);g.fill()};
-// one business person. frames 0-5 walk (the legs swing shut and open below the hip), 6 stand. The same picture serves walking away.
-function lfMan(key,M){const n=+key[3],t=lfTier(n,M);return lfSheet(key+'t'+t,7,(g,f,back)=>{if(back)return;const C=LF_CELL,o=f<6?Math.abs(Math.cos(f/6*Math.PI*2)):1,bob=(1-o)*.035,hip=.6,N=16;
- // shrink in halves first so it stays crisp at street size
- let src=LF_TOWN,x=t*C,y=n*C,q=C;const S=lfPx();while(q*.5>S*1.05){const c=document.createElement('canvas');c.width=c.height=q/2;const h=c.getContext('2d');h.imageSmoothingQuality='high';h.drawImage(src,x,y,q,q,0,0,q/2,q/2);src=c;x=y=0;q/=2}
- g.imageSmoothingQuality='high';const u=1.04;g.drawImage(src,x,y,q,q*hip,-u/2,-u-bob,u,u*hip);
- for(let i=0;i<N;i++){const a=i/N,h=(1-hip)/N,w=u*(1-(1-o)*.62*a),y0=hip+a*(1-hip);g.drawImage(src,x,y+q*y0,q,q*h,-w/2,-u*(1-y0)-bob*(1-a),w,u*h+.012)}})}
-// bin chicken: 0-3 stroll, 4-5 rummage
-function lfIbis(){return lfSheet('ibis',8,(g,f)=>{if(f>5)return lfIbisFly(g,f===6);const A=Math.sin(f/4*6.283)*(f<4?1:0),pk=f>3,w='#e9e4d8',d='#c9c1b0',b='#1a1a22';lfL(g,'#3a3038',.04,-.04,-.36,-.04+A*.12,-.18,-.02+A*.1,0);lfL(g,'#4a3c44',.04,.05,-.36,.05-A*.12,-.18,.07-A*.1,0);
- lfE(g,d,0,-.47,.26,.14);lfE(g,w,.01,-.5,.24,.125);lfL(g,b,.07,-.24,-.47,-.33,-.4);lfL(g,d,.03,-.15,-.44,.1,-.42);
- if(pk){const e=f===5?.05:0;lfL(g,b,.07,.2,-.52,.34,-.42,.36,-.26+e);lfE(g,b,.36,-.24+e,.07,.06);lfL(g,b,.04,.38,-.2+e,.4,-.08+e,.34,-.0)}else{lfL(g,b,.07,.18,-.54,.3,-.68,.27,-.84);lfE(g,b,.29,-.87,.075,.065);g.strokeStyle=b;g.lineWidth=.04;g.beginPath();g.moveTo(.34,-.88);g.quadraticCurveTo(.52,-.86,.56,-.68);g.stroke();lfE(g,'#d9a0a0',.31,-.885,.014)}})}
-function lfIbisFly(g,upw){const w='#e9e4d8',d='#c9c1b0',b='#1a1a22';g.translate(0,-.1);lfL(g,'#3a3038',.035,-.2,-.42,-.42,-.34);const W1=(c,dy)=>{g.fillStyle=c;g.beginPath();g.moveTo(-.1,-.5);g.quadraticCurveTo(-.16,upw?-.95:-.3,-.42,upw?-1.0:-.08);g.quadraticCurveTo(-.02,upw?-.9:-.12,.14,-.5+dy);g.closePath();g.fill()};W1(d,0);lfE(g,w,0,-.48,.26,.11);g.save();g.translate(.06,.03);W1(w,0);g.restore();lfL(g,b,.065,.2,-.5,.36,-.55);lfE(g,b,.4,-.56,.07,.06);g.strokeStyle=b;g.lineWidth=.04;g.beginPath();g.moveTo(.44,-.57);g.quadraticCurveTo(.58,-.54,.6,-.4);g.stroke()}
-// dogs: 0-3 trot, 4 sit, 5 lie, 6 lie (ears up), 7 bite. look: stray (sandy), guard (black and tan)
-function lfDog(look){const [c,t]=look==='guard'?['#3a3238','#b5763f']:['#b98d5c','#e6cfa4'];return lfSheet('dog'+look,8,(g,f)=>{const A=Math.sin(f/4*6.283+.4),lie=f===5||f===6,sit=f===4,bite=f===7,y=lie?.2:0,dk=arSh(c,-.25);
- g.translate(0,y*1);const by=lie?-.3:-.4;if(!lie){for(const [x,s,k] of [[-.24,A,dk],[.2,-A,dk],[-.17,-A,c],[.26,A,c]])if(!(sit&&x<0))lfL(g,k,.085,x,by+.05,x+s*(f<4?.1:0),-.16,x+s*(f<4?.13:0)+.02,-.02)}
- if(sit){g.fillStyle=c;g.beginPath();g.moveTo(-.28,0);g.quadraticCurveTo(-.34,-.26,-.02,-.44);g.lineTo(.22,-.56);g.lineTo(.3,-.02);g.closePath();g.fill();lfL(g,c,.09,.22,-.3,.24,-.02);lfE(g,t,.2,-.34,.07,.12)}
- else{g.fillStyle=c;g.beginPath();g.ellipse(-.02,by,.33,.145,-.04,0,7);g.fill();lfE(g,t,.18,by+.06,.1,.07);if(lie){lfL(g,c,.08,.2,-.22,.42,-.2);lfL(g,dk,.08,-.3,-.21,-.12,-.19)}}
- lfL(g,c,.06,sit?-.26:-.3,by-.02,-.42,by-(bite?.02:.14)+A*.03,-.44,by-.22+A*.05);
- const hx=bite?.42:.33,hy=lie?-.42:sit?-.68:-.6;lfL(g,c,.16,sit?.16:.2,by-.04,hx-.03,hy+.04);lfE(g,c,hx,hy,.125,.115);lfL(g,t,.085,hx+.07,hy+.04,hx+.2,hy+.05);lfE(g,'#15121a',hx+.235,hy+.03,.03);lfE(g,'#15121a',hx+.05,hy-.02,.02);if(bite){lfL(g,t,.05,hx+.05,hy+.1,hx+.17,hy+.15);lfL(g,'#fff',.02,hx+.1,hy+.085,hx+.18,hy+.09)}
- const e=f===5?.03:0;g.fillStyle=dk;for(const q of [-.08,.02]){g.beginPath();g.moveTo(hx+q-.035,hy-.06);g.lineTo(hx+q-.02-e,hy-.23+e*2);g.lineTo(hx+q+.05,hy-.08);g.closePath();g.fill()}if(look==='guard')lfL(g,'#c79a4b',.035,hx-.1,hy+.11,hx-.0,hy+.14)})}
-// a ute: cab up front, open tray with a load
-function lfUte(al,dir){return ctSpr('ute'+al+dir,tw*1.9,tw*1.5,tw*.95,tw*.6,()=>{const day=CT.day,c=day?'#d8d2c4':'#a9a491',w=al?.42:.94,d=al?.94:.42,z=th*.1,hb=th*.24;poly([P(-.04,-.04),P(w+.06,-.04),P(w+.06,d+.06),P(-.04,d+.06)],day?'rgba(20,24,32,.28)':'rgba(2,4,10,.45)');const k=arBox(0,0,w,d,z,hb,{t:arSh(c,-.35),l:c,r:arSh(c,-.35),pat:0},{rim:true}),f=dir>0,cab=al?[.03,f?.5:.1,.36,.32]:[f?.5:.1,.03,.32,.36],tray=al?[.05,f?.04:.48,.32,.42]:[f?.04:.48,.05,.42,.32];
- const T=()=>{arInset(tray[0],tray[1],tray[2],tray[3],z+hb+1,0,'#2b2e38');arBox(tray[0]+.06,tray[1]+.07,.16,.16,z+hb,th*.16,{t:'#c79a63',l:'#9a7142',r:'#6d4e2c',pat:0},{rim:false});arBox(tray[0]+(al?.1:.22),tray[1]+(al?.24:.08),.14,.12,z+hb,th*.1,{t:'#5f86b8',l:'#466a96',r:'#2f4a6c',pat:0},{rim:false})},K=()=>{const b=arBox(cab[0],cab[1],cab[2],cab[3],z+hb,th*.26,{t:arSh(c,.12),l:day?'#5a626a':'#1b2130',r:day?'#454c55':'#141926',pat:0},{rim:false});arLn([b.T[3],b.T[2],b.T[1]],'rgba(255,255,255,.3)',1)};if(f){T();K()}else{K();T()}
- for(const [L,u] of al?[[k.rf,.2],[k.rf,.8]]:[[k.lf,.2],[k.lf,.8]]){const q=L(u,0);lfEc('#07090e',q[0],q[1]+th*.02,tw*.055,tw*.062);lfEc('#8a919c',q[0],q[1]+th*.02,tw*.022,tw*.026)}
- const E=al?k.lf:k.rf;for(const u of [.16,.84])arQ(E,u-.1,u+.1,.45,.8,f?'#ffe3a8':'#b8433f')})}
-function lfEc(c,x,y,a,b){cx.fillStyle=c;cx.beginPath();cx.ellipse(x,y,a,b,0,0,7);cx.fill()}
-
-// ---------- who is about ----------
+// ---------- village life: villagers, crew by the camp fire, sheep, goats, hens, a cat and ravens ----------
+// Only in your own village (and a quick scatter when a raid starts). Nobody here can be tapped or hurt, nothing is saved.
+// Pictures: groups 'folk' and 'beast' (siege/render/m_life_people.py, m_beasts.py), modelled bigger than life and drawn at scale k.
+const LF={w:[],net:null,keys:[],grass:[],adj:new Map(),street:new Set(),crew:[],cr:'',birds:[],run:null,seen:null};
+const LF_MAX=20,LF_C=.6; // LF_C: where the feet are in the pictures (footprint units)
+const lfN=()=>{const r=typeof residents==='function'?residents():20;return Math.round(Math.min(LF_MAX,2+Math.sqrt(r)*1.05))};
+// who turns up, in order, as the place fills
+const LF_CAST=['fisher','child','farmer','maid','smith','elder','merchant','bard','child','maid','farmer','fisher','merchant'];
+// spd in units a second, k drawing scale, r shadow size, act frames and how long one round takes
+const LF_FOLK={fisher:{spd:.42,act:3,at:1.6},farmer:{spd:.4,act:4,at:1.1},maid:{spd:.5,act:4,at:.7},smith:{spd:.38,act:4,at:.8},elder:{spd:.24,act:2,at:1.4},child:{spd:.8,act:4,at:.75},merchant:{spd:.36,act:3,at:1.3},bard:{spd:.42,act:4,at:.8}};
+const LF_BEAST={sheep:{spd:.22,k:.62,r:.15,coats:2,rest:'graze',n:M=>1+(M+1>>1)},goat:{spd:.32,k:.62,r:.13,coats:2,rest:'graze',n:M=>M<3?1:M<7?2:3},hen:{spd:.34,k:.6,r:.075,coats:2,rest:'peck',n:M=>2+(M>>2)},cat:{spd:.4,k:.58,r:.09,coats:1,rest:'sit',n:M=>M<2?0:1}};
+// half the village is better dressed one hall level before the rest: poor to hall 3, comfortable to hall 7, then rich
+const lfLook=(w,M)=>{const m=M+w.n%2;return m>=8?3:m>=4?2:1};
 const lfRnd=a=>a[Math.random()*a.length|0];
-function lifeReset(net){LF.net=net;LF.marks=null;LF.keys=[];LF.adj=new Map();
- // nobody walks through a barricade: the street tree is cut there, and tiny leftover ends are ignored
- if(net&&net.cells.size){const ok=k=>{const c=net.cells.get(k);return c&&!c[3]};for(const [k,q] of net.adj)if(ok(k))LF.adj.set(k,q.filter(ok));const seen=new Set();for(const k of LF.adj.keys()){if(seen.has(k))continue;const g=[k];seen.add(k);for(let i=0;i<g.length;i++)for(const e of LF.adj.get(g[i]))if(!seen.has(e)){seen.add(e);g.push(e)}if(g.length>=5)LF.keys.push(...g)}
-  const av=net.av,i=av.map(c=>net.cells.get(LNK(Math.floor(c[0]*2),Math.floor(c[1]*2)))).findLastIndex(c=>c&&c[3]);LF.av=av.slice(i+2)}
- // anyone standing on a street that has just moved finds the nearest one again
- for(const w of LF.w){w.path=null;if(!LF.keys.length)continue;let b=1e9,k0=null;for(const k of LF.keys){const c=net.cells.get(k),d=Math.abs(c[0]-w.x)+Math.abs(c[1]-w.y);if(d<b){b=d;k0=k}}w.at=k0;if(b>1.2){const c=net.cells.get(k0);w.x=c[0];w.y=c[1]}}}
-// places worth walking to: the street cell nearest each bench, truck, statue, fountain, landmark and front door
-function lfMarks(){if(LF.marks)return LF.marks;const n=LF.net,out=[];for(const o of G.b){const s=B[o.t].sz||1,kind=o.t==='bench'?'sit':o.t==='truck'?'buy':B[o.t].cat==='life'||['flats','fountain','statue','court','board'].includes(o.t)?'stop':'';if(!kind)continue;const c=ctr(o);let b=1e9,k0=null;for(const k of LF.keys){const q=n.cells.get(k),d=Math.hypot(q[0]-c.x,q[1]-c.y)-s/2;if(d<b){b=d;k0=k}}if(b<1.6)out.push({k:k0,o,kind})}return LF.marks=out}
-function lfRoute(from,to){const A=LF.adj,pv=new Map([[from,-1]]),q=[from];for(let i=0;i<q.length;i++){const k=q[i];if(k===to)break;for(const e of A.get(k)||[])if(!pv.has(e)){pv.set(e,k);q.push(e)}}if(!pv.has(to))return null;const o=[];for(let k=to;k!==-1;k=pv.get(k))o.push(k);return o.reverse()}
-const LF_SPD={biz0:.58,biz1:.5,biz2:.4,biz3:.36,biz4:.48,biz5:.54,stray:.7,ibis:.28,ute:1.5};
-function lfAdd(kind){const n=LF.net;if(!LF.keys.length)return;const at=lfRnd(LF.keys),c=n.cells.get(at),w={k:kind,x:c[0],y:c[1],at,path:null,i:0,wait:Math.random()*3,pose:6,dx:1,dy:0,ph:Math.random()*6,spd:(LF_SPD[kind]||.45)*(.9+Math.random()*.2),side:.08+Math.random()*.06};if(kind==='ute'){w.wait=2+Math.random()*8;w.off=1;w.leg=0}LF.w.push(w)}
-function lfGoal(w){const n=LF.net,k=w.k;
- let to=null,mk=null;if(k==='ibis'){const q=lfMarks().filter(m=>m.kind!=='stop');to=q.length&&Math.random()<.5?lfRnd(q).k:null;if(to==null){let c=w.at;for(let i=0;i<4;i++)c=lfRnd(LF.adj.get(c)||[c]);to=c}}
- else{const m=lfMarks();if(m.length&&Math.random()<.65){mk=lfRnd(m);if(mk.kind==='sit'&&LF.w.some(q=>q!==w&&q.mk===mk))mk=null}to=mk?mk.k:lfRnd(LF.keys)}
- if(!LF.adj.has(w.at))w.at=lfRnd(LF.keys);
- w.path=lfRoute(w.at,to);w.i=1;w.mk=mk;if(!w.path||w.path.length<2){w.path=null;w.wait=mk?0:1}}
-function lfArrive(w){w.path=null;const m=w.mk,k=w.k;w.wait=1.5+Math.random()*4;w.pose=6;if(k==='ibis'||k==='stray')w.wait=3+Math.random()*5;
- if(m&&lfBiz(k)){const c=ctr(m.o);w.dx=c.x-w.x;w.dy=c.y-w.y;if(m.kind==='buy')w.wait=4+Math.random()*5}}
-function lfWalk(w,dt){const n=LF.net;w.ph+=dt;
- if(w.k==='ute')return lfUteStep(w,dt);
- if(!w.path){w.wait-=dt;if(w.wait<=0){w.mk=null;lfGoal(w)}return}
- const c=n.cells.get(w.path[w.i]);if(!c){w.path=null;return}
- // keep left, the way we do here
- const pr=n.cells.get(w.path[w.i-1])||c,vx=c[0]-pr[0],vy=c[1]-pr[1],vl=Math.hypot(vx,vy)||1,sd=w.side*(c[2]>1?2.6:1),tx=c[0]+vy/vl*sd,ty=c[1]-vx/vl*sd,dx=tx-w.x,dy=ty-w.y,d=Math.hypot(dx,dy),s=w.spd*dt;
- if(d<=s){w.x=tx;w.y=ty;w.at=w.path[w.i];if(++w.i>=w.path.length)lfArrive(w)}else{w.x+=dx/d*s;w.y+=dy/d*s;const t=Math.min(1,dt*9);w.dx+=(dx/d-w.dx)*t;w.dy+=(dy/d-w.dy)*t}}
-// the ute comes up the main avenue, drops something off and leaves again
-function lfUteStep(w,dt){const av=LF.av;if(av.length<5){w.off=1;return}if(w.off){w.wait-=dt;if(w.wait<=0){w.off=0;w.leg=0;w.q=av.length-1;w.x=av[w.q][0];w.y=av[w.q][1]}return}
- if(w.leg===1){w.wait-=dt;if(w.wait<=0)w.leg=2;return}const st=w.leg?1:-1,t=av[w.q+st];if(!t||w.leg===0&&w.q<=2){if(w.leg){w.off=1;w.wait=10+Math.random()*15}else{w.leg=1;w.wait=4+Math.random()*4}return}
- const dx=t[0]-w.x,dy=t[1]-w.y,d=Math.hypot(dx,dy),s=w.spd*dt;if(d<=s){w.x=t[0];w.y=t[1];w.q+=st}else{w.x+=dx/d*s;w.y+=dy/d*s;w.dx=dx/d;w.dy=dy/d}}
-function lfDraw(w){const mv=!!w.path,sx=w.dx-w.dy,back=w.dx+w.dy<-.3,flip=sx<0,k=w.k;
- if(k==='ute'){if(w.off)return;const al=Math.abs(w.dy)>Math.abs(w.dx)?1:0,dir=(al?w.dy:w.dx)>0?1:-1,p=P(w.x-(al?.21:.47),w.y-(al?.47:.21));ctStamp(lfUte(al,dir),p[0],p[1]);return}
- if(k==='ibis'){lfBlit(lfIbis(),mv?(w.ph*5|0)%4:(w.ph*1.6|0)%3?4+((w.ph*4|0)&1):0,0,w.x,w.y,flip,.4);return}
- if(k==='stray'){lfBlit(lfDog('stray'),mv?(w.ph*7|0)%4:w.wait>2?5:4,0,w.x,w.y,flip,.42);return}
- if(LF_TOWN.ok)lfBlit(lfMan(k,thL()),mv?(w.ph*18*w.spd|0)%6:6,0,w.x,w.y,flip)}
+// one figure standing at (x,y), with a soft shadow of radius o.sh. Until its next picture has loaded it keeps the last one, so nobody blinks. hold: any object to remember that on
+function lfPic(hold,base,l,f,x,y,flip,k,o){const p=P(x,y);if(p[0]<-tw||p[0]>W+tw||p[1]<-tw||p[1]>H+tw*2)return false;let n=base+'_'+l+'_'+f;if(!vkHas(n))n=base+'_1_'+f;
+ const q={k,flip,...o};if(q.px==null){q.px=p[0];q.py=p[1]}q.py-=LF_C*k*tw/2;if(vkImg(n))hold._ln=n;else if(!hold._ln)return false;if(q.sh)lfShade(x,y,q.sh);return vkBlit(hold._ln,0,0,q)}
+const lfShade=(x,y,r)=>{const p=P(x,y);fxEll(p[0]+tw*r*.25,p[1],tw*r,tw*r*.5,'rgba(20,50,10,.27)')};
 
-// ---------- crew in the yards, dogs by the kennels ----------
+// ---------- where they can walk ----------
+// Half-tile cells of your land with nothing standing on them. People keep to the paths where they can, animals to the grass.
+const LFK=(x,y)=>y*100+x,lfAt=k=>[(k%100)/2+.25,(k/100|0)/2+.25];
+// called whenever the ground is painted; does nothing when no building has moved
+const lfKey=()=>{const b=BATTLE||fxStage(),p=curPlot();let k=p.a+','+p.b+(b?'b':'g');for(const o of b?b.b:G.b)if(!o.dead)k+='|'+o.t+o.x+','+o.y;return k};
+function lifeReset(net){LF.net=net||null;const key=lfKey();if(key===LF.key)return;LF.key=key;LF.marks=null;LF.pen=null;LF.adj=new Map();LF.keys=[];LF.grass=[];LF.street=new Set();
+ const b=BATTLE||fxStage(),list=b?b.b:G.b,p=curPlot(),A=Math.round(p.a*2),Z=Math.round(p.b*2)-1,no=new Set();
+ for(const o of list){const D=B[o.t];if(!D||D.trap||o.dead)continue;const n=Math.round((D.sz||1)*2),X=Math.round(o.x*2),Y=Math.round(o.y*2);for(let i=0;i<n;i++)for(let j=0;j<n;j++)no.add(LFK(X+i,Y+j))}
+ const ok=(x,y)=>x>=A&&y>=A&&x<=Z&&y<=Z&&!no.has(LFK(x,y));
+ for(let y=A;y<=Z;y++)for(let x=A;x<=Z;x++)if(ok(x,y)){const q=[];for(const [i,j] of [[1,0],[0,1],[-1,0],[0,-1]])if(ok(x+i,y+j))q.push(LFK(x+i,y+j));for(const [i,j] of [[1,1],[-1,1],[-1,-1],[1,-1]])if(ok(x+i,y+j)&&ok(x+i,y)&&ok(x,y+j))q.push(LFK(x+i,y+j));LF.adj.set(LFK(x,y),q)}
+ if(net&&net.cells)for(const c of net.cells.values())LF.street.add(LFK(Math.floor(c[0]*2),Math.floor(c[1]*2)));
+ // pockets closed in by walls and buildings are left empty; everyone lives in the biggest open part
+ const seen=new Set();let big=[];for(const k of LF.adj.keys()){if(seen.has(k))continue;const g=[k];seen.add(k);for(let i=0;i<g.length;i++)for(const e of LF.adj.get(g[i]))if(!seen.has(e)){seen.add(e);g.push(e)}if(g.length>big.length)big=g}
+ LF.keys=big;LF.open=new Set(big);LF.grass=big.filter(k=>!LF.street.has(k));if(LF.grass.length<6)LF.grass=big;
+ // anyone standing where a building now is finds the nearest free spot
+ for(const w of LF.w){w.path=null;w.mk=null;if(w.b)w.home=null;if(!big.length)continue;const k0=LFK(Math.floor(w.x*2),Math.floor(w.y*2));if(LF.open.has(k0)){w.at=k0;continue}w.at=lfNear(w.x,w.y);const c=lfAt(w.at);if(Math.hypot(c[0]-w.x,c[1]-w.y)>.1){w.x=c[0];w.y=c[1]}}}
+function lfNear(x,y,list){let b=1e9,k0=null;for(const k of list||LF.keys){const c=lfAt(k),d=Math.abs(c[0]-x)+Math.abs(c[1]-y);if(d<b){b=d;k0=k}}return k0}
+// cheapest way there: grass costs people double, paths cost animals double
+function lfRoute(from,to,beast){const D=new Map([[from,0]]),pv=new Map(),bk=[[from]];for(let c=0;c<bk.length;c++){const q=bk[c];if(q)for(const k of q){if(D.get(k)<c)continue;if(k===to){const o=[];for(let e=to;e!==undefined;e=pv.get(e))o.push(e);return o.reverse()}
+  for(const e of LF.adj.get(k)||[]){const dg=e%100!==k%100&&(e/100|0)!==(k/100|0),n=c+(LF.street.has(e)===!beast?2:4)*(dg?3:2)/2;if(!(D.get(e)<=n)){D.set(e,n);pv.set(e,k);(bk[n]||(bk[n]=[])).push(e)}}}}return null}
+// places worth walking to: the free cell nearest each door, bench, spit, statue and landmark
+function lfMarks(){if(LF.marks)return LF.marks;const out=[];for(const o of G.b){const D=B[o.t],s=D.sz||1;if(D.cat!=='life'&&!['th','flats','fountain','statue','court','board','bench','truck','vault'].includes(o.t))continue;const c=ctr(o),k=lfNear(c.x+s*.45,c.y+s*.45);if(k==null)continue;const q=lfAt(k);if(Math.hypot(q[0]-c.x,q[1]-c.y)-s/2<1.2)out.push({k,o})}return LF.marks=out}
+// the roomiest patch of grass becomes the pasture
+function lfPen(){if(LF.pen&&LF.open.has(LF.pen))return LF.pen;let b=-1,k0=null;const S=new Set(LF.grass);for(const k of LF.grass){let n=0;for(let i=-3;i<4;i++)for(let j=-3;j<4;j++)if(S.has(k+j*100+i))n++;n+=(k*7%13)*.1;if(n>b){b=n;k0=k}}return LF.pen=k0}
+
+// ---------- what they do ----------
+function lfAdd(kind,beast){if(!LF.keys.length)return;const D=beast?LF_BEAST[kind]:LF_FOLK[kind],near=beast&&kind!=='cat'?lfPen():null,at=near!=null&&kind!=='hen'?lfRound(near,2):lfRnd(beast?LF.grass:LF.keys),c=lfAt(at);
+ const same=LF.w.filter(w=>w.k===kind).length,w={k:kind,b:beast?1:0,n:beast?same:LF.ci=(LF.ci||0)+1,x:c[0],y:c[1],at,path:null,i:0,wait:Math.random()*4,mode:'idle',dx:Math.random()<.5?1:-1,dy:.2,ph:Math.random()*6,spd:D.spd*(.9+Math.random()*.2),ox:(Math.random()-.5)*.2,oy:(Math.random()-.5)*.2};
+ if(beast)w.coat=1+(kind==='sheep'?same%4===3?1:0:same%D.coats);w.x+=w.ox;w.y+=w.oy;LF.w.push(w)}
+// a free grass cell within r tiles of another cell
+function lfRound(k,r){const c=lfAt(k),q=LF.grass.filter(e=>{const d=lfAt(e);return Math.hypot(d[0]-c[0],d[1]-c[1])<=r});return q.length?lfRnd(q):k}
+const lfTaken=(k,w)=>LF.w.some(q=>q!==w&&(q.path?q.path[q.path.length-1]:q.at)===k);
+function lfGoal(w){let to=null,mk=null;if(!LF.open.has(w.at))w.at=lfNear(w.x,w.y);
+ if(w.b){const M=w.k==='hen'?(w.home!=null?w.home:w.home=(()=>{const h=lfMarks().filter(m=>m.o.t==='flats');return h.length?h[w.n%2%h.length].k:lfPen()})()):w.k==='cat'?w.at:lfPen();to=lfRound(M,w.k==='cat'?4:w.k==='hen'?1.4:2.4)}
+ else{const m=lfMarks(),r=Math.random();if(w.k==='smith'&&r<.6)mk=m.find(q=>q.o.t==='gym')||null;else if(w.k==='merchant'&&r<.5)mk=m.find(q=>q.o.t==='office')||null;
+  if(!mk&&r<.3){const f=LF.w.filter(q=>q!==w&&!q.b&&!q.path&&q.wait>1.5);if(f.length){const e=(LF.adj.get(lfRnd(f).at)||[]).filter(k=>!lfTaken(k,w));if(e.length)to=lfRnd(e)}}
+  if(!mk&&to==null&&m.length&&r<.8)mk=lfRnd(m);if(mk)to=mk.k;if(to==null)to=lfRnd(LF.keys)}
+ if(lfTaken(to,w)){const e=(LF.adj.get(to)||[]).filter(k=>!lfTaken(k,w));if(e.length)to=lfRnd(e);else{w.wait=1;return}}
+ w.path=lfRoute(w.at,to,w.b);w.i=1;w.mk=mk;if(!w.path||w.path.length<2){w.path=null;lfArrive(w)}}
+function lfArrive(w){w.path=null;const R=Math.random;w.ph=0;if(w.b){w.wait=3+R()*7;w.mode=w.k==='cat'?(R()<.5?'lie':'sit'):R()<.75?LF_BEAST[w.k].rest:'idle';return}
+ w.wait=4+R()*6;w.mode='idle';const m=w.mk;if(m){const c=ctr(m.o);w.dx=c.x-w.x;w.dy=c.y-w.y}
+ const f=LF.w.find(q=>q!==w&&!q.b&&!q.path&&Math.hypot(q.x-w.x,q.y-w.y)<1);
+ if(f){w.dx=f.x-w.x;w.dy=f.y-w.y;f.dx=-w.dx;f.dy=-w.dy;w.wait=5+R()*4;f.wait=w.wait+.5;w.chat=f;f.chat=w;f.mode=f.mode==='act'?'act':'idle';if(w.k==='bard')w.mode='act';return}
+ if(w.k==='smith'?m&&m.o.t==='gym':R()<.6){w.mode='act';w.wait+=3;w.dx=R()<.5?1:-1;w.dy=w.dx<0?1:0}}
+function lfWalk(w,dt){w.ph+=dt;if(!w.path){w.wait-=dt;if(w.wait<=0){w.mk=null;if(w.chat){w.chat.chat=null;w.chat=null}lfGoal(w)}return}
+ const k=w.path[w.i],c=lfAt(k),tx=c[0]+w.ox,ty=c[1]+w.oy,dx=tx-w.x,dy=ty-w.y,d=Math.hypot(dx,dy),s=w.spd*dt;
+ if(d<=s){w.x=tx;w.y=ty;w.at=k;if(++w.i>=w.path.length)lfArrive(w)}else{w.x+=dx/d*s;w.y+=dy/d*s;const t=Math.min(1,dt*7);w.dx+=(dx/d-w.dx)*t;w.dy+=(dy/d-w.dy)*t}}
+// which way a figure looks on screen: [back view, mirrored]. Small changes don't make it flicker
+function lfFace(w){const s=w.dx-w.dy,b=w.dx+w.dy;if(w._f==null||Math.abs(s)>.25)w._f=s<0;if(w._b==null||Math.abs(b)>.3)w._b=b<0;return [w._b,w._f]}
+function lfDraw(w){const [bk,fl]=lfFace(w),mv=!!w.path,D=w.b?LF_BEAST[w.k]:LF_FOLK[w.k],T=RM?0:w.ph;
+ if(w.b){let m=mv?'walk':w.mode,f=mv?(w.ph*w.spd*[13,20][w.k==='hen'?1:0]|0)%4:0;if(!mv&&!RM)f=m==='peck'?+((w.ph*2.6|0)%7%3===1):(w.ph*.9|0)%2;if(m==='idle'&&(w.k==='hen'))m='peck',f=0;if(m==='idle'&&w.k==='cat')m='sit';
+  lfPic(w,'beast.'+w.k+'.'+m+(bk&&(m==='walk'||m==='idle')?'b':'f'),w.coat,f,w.x,w.y,fl,D.k,{sh:D.r});return}
+ const M=w.M||thL(),k=w.k==='child'?.68:.64,act=w.mode==='act';
+ lfPic(w,'folk.'+w.k+'.'+(mv?bk?'walkb':'walkf':act?'actf':'idlef'),lfLook(w,M),mv?(w.ph*w.spd*[17,13][w.k==='child'?1:0]|0)%6:act?(T/D.at*D.act|0)%D.act:(T*.8|0)%2,w.x,w.y,fl,k,{sh:w.k==='child'?.1:.135});
+ if(w.chat&&!mv&&!RM&&((TIME*.45+(w.x>w.chat.x||w.x===w.chat.x&&w.n>w.chat.n?1:0))%2)<1)lfTalk(w)}
+// a little speech bubble with three dots, taking turns
+function lfTalk(w){const p=P(w.x,w.y),r=tw*.085,x=p[0]+tw*.13,y=p[1]-tw*.42;if(tw<34)return;cx.fillStyle='rgba(60,40,24,.55)';cx.beginPath();cx.ellipse(x,y+1,r*1.5,r*1.05,0,0,7);cx.fill();cx.fillStyle='#fffaf0';cx.beginPath();cx.ellipse(x,y,r*1.4,r*.95,0,0,7);cx.fill();cx.beginPath();cx.moveTo(x-r*.9,y+r*.4);cx.lineTo(x-r*1.3,y+r*1.5);cx.lineTo(x-r*.1,y+r*.85);cx.fill();
+ cx.fillStyle='#6b4a30';const n=(TIME*3|0)%4;for(let i=0;i<3;i++)if(i<n||n===0&&i<3){cx.beginPath();cx.arc(x+(i-1)*r*.7,y,r*.2,0,7);cx.fill()}}
+
+// ---------- ravens: they sit on roofs and in pines, hop off now and then and settle somewhere else ----------
+// A perch is the topmost solid pixel of the building's own picture, so their feet always touch something.
+const LF_TOP=new Map();
+function lfPerch(o){const n=vkOf(o);if(!n)return null;const m=vkMeta(n);let q=LF_TOP.get(n);if(!q){const im=vkImg(n);if(!im)return null;q=[];
+  try{const c=document.createElement('canvas');c.width=m[2];c.height=m[3];const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,m[2],m[3]).data,top=x=>{for(let y=0;y<m[3];y++)if(d[(y*m[2]+x)*4+3]>215)return y;return 1e4};
+   for(let i=4;i<=14;i++){const x=Math.round(m[2]*i/18),y=top(x);if(y<m[3]*.5&&Math.abs(top(Math.max(0,x-3))-y)<7&&Math.abs(top(Math.min(m[2]-1,x+3))-y)<7)q.push([(x-m[4])/VKT,(y+3-m[5])/VKT])}}catch(e){}LF_TOP.set(n,q)}
+ return q.length?lfRnd(q):null}
+function lfSpot(b){for(let i=0;i<4;i++){if(Math.random()<.22&&LF.grass.length){const c=lfAt(lfRnd(LF.grass));return {x:c[0],y:c[1],u:0,v:0,d:c[0]+c[1],o:null}}
+  const l=G.b.filter(o=>['th','flats','barracks','study','diner','office','gym','tree','statue','gargoyle'].includes(o.t)&&!LF.birds.some(q=>q!==b&&q.to&&q.to.o===o));if(!l.length)continue;const o=lfRnd(l),q=lfPerch(o);if(q)return {x:o.x,y:o.y,u:q[0],v:q[1],d:o.x+o.y+(B[o.t].sz||1)+.01,o,n:vkOf(o)}}return null}
+const lfXY=q=>{const p=P(q.x,q.y);return [p[0]+q.u*tw,p[1]+q.v*tw]};
+const lfGone=q=>q.o&&(!G.b.includes(q.o)||q.o.x!==q.x||q.o.y!==q.y||q.o.moving||vkOf(q.o)!==q.n);
+function lfBirds(add,dt){const M=thL(),want=M<3?1:M<7?2:3;while(LF.birds.length<want)LF.birds.push({wait:.5+LF.birds.length*2.5,to:null,ph:Math.random()*9,fl:0});LF.birds.length=want;
+ for(const b of LF.birds){b.ph+=dt;if(b.t!=null){b.t+=dt/b.T;if(b.t>=1){b.t=null;b.wait=6+Math.random()*12}continue}
+  b.wait-=dt;if(b.wait<=0||b.to&&lfGone(b.to)){const s=lfSpot(b);if(!s){b.wait=1;if(b.to&&lfGone(b.to))b.to=null;continue}
+   const p=curPlot(),e=Math.random()<.5?p.b+4:p.a-4;b.fr=b.to&&!lfGone(b.to)?b.to:b.to?{...b.to,o:null}:{x:e,y:N/2,u:0,v:-2,o:null};b.to=s;if(RM){b.wait=1e9;continue}
+   const dx=(s.x-s.y)/2+s.u-(b.fr.x-b.fr.y)/2-b.fr.u,dy=(s.x+s.y)/4+s.v-(b.fr.x+b.fr.y)/4-b.fr.v;b.fl=dx<0;b.bk=dy<-.6;b.t=0;b.T=Math.max(.9,Math.hypot(dx,dy)/2.4);continue}
+  if(b.to)add(b.to.d,b)}}
+// k: the raven is drawn from its feet
+function lfBirdDraw(b){if(!b.to)return;const p=lfXY(b.to),t=b.ph%7,f=RM?0:t<.5?1:!b.to.o&&t>2&&t<4.4?((b.ph*3|0)%2?2:0):0;lfPic(b,'beast.raven.idlef',1,f,b.to.x,b.to.y,b.fl,.56,{px:p[0],py:p[1],sh:b.to.o?0:.07})}
+function lfBirdFly(b){const a=lfXY(b.fr),c=lfXY(b.to),t=b.t,e=t*t*(3-2*t),x=a[0]+(c[0]-a[0])*e,y=a[1]+(c[1]-a[1])*e-Math.sin(t*Math.PI)*tw*.8;lfPic(b,'beast.raven.fly'+(b.bk?'b':'f'),1,t>.35&&t<.6?1:(b.ph*11|0)%4,b.to.x,b.to.y,b.fl,.62,{px:x,py:y+tw*.12*Math.sin(t*Math.PI)})}
+
+// ---------- crew by the camp fire, wolves by their dens ----------
+// where the warriors stand in a War Camp, clear of the fire in the middle
+const LF_CAMP=[[.52,1.5],[1.52,.6],[1.6,1.6]];
 function lfCrew(){const ys=G.b.filter(o=>o.t==='yard'),kn=G.b.filter(o=>o.t==='kennel'),key=ys.concat(kn).map(o=>o.t+o.x+','+o.y+o.l).join('|')+(typeof armL==='function'?armL():0);if(key===LF.cr)return;LF.cr=key;LF.crew=[];
- const ks=Object.keys(T).filter(k=>tOpen(k)&&!T[k].air),r=rng(91);let n=0;ks.sort(()=>r()-.5);ys.forEach((o,yi)=>{let sp=null;try{sp=typeof yardSpots==='function'?yardSpots(o):null}catch(e){}if(!Array.isArray(sp)||!sp.length)sp=[[o.x+.6,o.y+.75],[o.x+1.45,o.y+.7],[o.x+1.0,o.y+1.5]];
-  if(sp.length>6)sp=[sp[5],sp[6]];// spots well apart: these are big units
-  sp.slice(0,sp.length>2&&ys.length<2?3:2).forEach((q,i)=>{if(n>=11||!ks.length)return;const k=ks[n%ks.length];n++;const x=Array.isArray(q)?q[0]:q.x,y=Array.isArray(q)?q[1]:q.y;if(T[k].hero&&LF.crew.some(c=>c.u&&c.u.k===k))return;LF.crew.push({x,y,u:{k,lv:tLv(k),x,y,dx:r()<.5?.7:-.7,dy:.5,hp:1,max:1,cd:0,atk:0,air:0,cloak:0,idle:1,_t0:-9,_sd:r()*9,_fd:-9,_fl:1},n:2+r()*8})})});
- kn.forEach((o,i)=>{[[.22,1.16,5,0],[.86,1.2,4,1],[1.2,.55,6,1]].forEach(([dx,dy,f,fl])=>LF.crew.push({x:o.x+dx,y:o.y+dy,dog:f,fl,n:r()*6}))})}
-function lfCrewDraw(c){if(c.dog){const f=c.dog===4?4:(TIME*.4+c.n)%5<.8?6:5;lfBlit(lfDog('guard'),f,0,c.x,c.y,c.fl,.46);return}const u=c.u;if(!RM&&TIME>c.n){u.atk=.16;c.n=TIME+5+Math.random()*9;if(Math.random()<.5)u.dx=-u.dx}else if(u.atk>0)u.atk-=FX_RDT;u._t0=TIME-9;drawTroop(u)}
+ const ks=Object.keys(T).filter(k=>tOpen(k)&&!T[k].air),r=rng(91);let n=0;ks.sort(()=>r()-.5);ys.forEach(o=>{LF_CAMP.slice(0,ys.length<2?3:2).forEach(q=>{if(n>=11||!ks.length)return;const k=ks[n%ks.length];n++;const x=o.x+q[0],y=o.y+q[1];if(T[k].hero&&LF.crew.some(c=>c.u&&c.u.k===k))return;const d=q[0]-q[1]<0?.7:-.7;
+  LF.crew.push({x,y,z:o.x+o.y+2.01+(q[0]+q[1])*.01,u:{k,lv:tLv(k),x,y,dx:d,dy:d>0?0:.6,hp:1,max:1,cd:0,atk:0,air:0,cloak:0,idle:1,_t0:-9,_sd:r()*9,_fd:-9,_fl:1},n:2+r()*8})})});
+ kn.forEach(o=>{[[.22,1.16,0],[.86,1.2,0],[1.2,.55,1]].forEach(([dx,dy,fl],i)=>LF.crew.push({x:o.x+dx,y:o.y+dy,dog:1,d:{x:o.x+dx,y:o.y+dy,dx:fl?-.3:1,dy:fl?1:0,hp:1,max:1,idle:1,v:i,_sd:r()*9}}))})}
+function lfCrewDraw(c){if(c.dog){drawDog(c.d);return}const u=c.u;if(!RM&&TIME>c.n){u.atk=.16;c.n=TIME+5+Math.random()*9;if(Math.random()<.5)u.dx=-u.dx}else if(u.atk>0)u.atk-=FX_RDT;u._t0=TIME-9;drawTroop(u)}
 
 // ---------- called by the scene ----------
 // add(d, item) puts a figure into the depth-sorted list; the item draws itself with lifeItem
 function lifeAdd(add,b){if(b){lfScatter(b);if(LF.run)for(const w of LF.run)add(w.x+w.y,w);return}
- LF.run=null;LF.seen=null;if(!LF.net||!LF.keys.length)return;if(typeof EDIT!=='undefined'&&EDIT){return}
- const M=thL(),want=RM?6:lfN();if(LF.w.length<want){const i=LF.w.length;let c=null;for(let j=LF.ci|0;j<(LF.ci|0)+LF_CAST.length;j++){const q=LF_CAST[j%LF_CAST.length];if((q[1]||1)<=M&&!((q[0]==='ute'||q[0]==='stray')&&LF.w.some(w=>w.k===q[0]))){c=q[0];LF.ci=j+1;break}}if(c)lfAdd(c);void i}else if(LF.w.length>want)LF.w.length=want;
- const dt=Math.min(.05,FX_RDT);for(const w of LF.w){if(!RM)lfWalk(w,dt);if(!(w.k==='ute'&&w.off))add(w.x+w.y,w)}
- lfCrew();for(const c of LF.crew)add(c.x+c.y+(c.dog?.3:0),c)}
-function lifeItem(w){if(w.u||w.dog)lfCrewDraw(w);else if(w.flee!=null){const z=lfBiz(w.k);if(z&&!LF_TOWN.ok)return;cx.globalAlpha=Math.min(1,w.flee);lfBlit(z?lfMan(w.k,w.M):lfIbis(),z?(w.ph*15|0)%6:(w.ph*12|0)%4,0,w.x,w.y,w.dx-w.dy<0,z?0:.4);cx.globalAlpha=1}else lfDraw(w)}
-// the first raider lands: everyone still on the street bolts for the edge
-function lfScatter(b){if(RM){LF.run=null;return}if(b!==LF.seen){LF.seen=b;LF.run=null;LF.did=0}if(b.started&&!LF.did&&!b.over){LF.did=1;LF.run=[];const M=b.e&&b.e.tl||1,n=Math.min(12,3+M),kk=['biz0','biz1','biz2','biz3','ibis','biz4','biz5'];for(let i=0;i<n&&LF.keys.length;i++){const c=LF.net.cells.get(lfRnd(LF.keys)),a=Math.atan2(c[1]-N/2,c[0]-N/2)+(Math.random()-.5)*.8;LF.run.push({M,k:kk[i%kk.length],x:c[0],y:c[1],dx:Math.cos(a),dy:Math.sin(a),ph:Math.random(),flee:1.6+Math.random()*1.2,s:1.8+Math.random()*.8})}}
+ LF.run=null;LF.seen=null;if(!LF.keys.length||typeof EDIT!=='undefined'&&EDIT)return;
+ const M=thL(),dt=Math.min(.05,FX_RDT),folk=LF.w.filter(w=>!w.b).length,want=RM?6:lfN();
+ if(folk<want)lfAdd(LF_CAST[folk%LF_CAST.length]);else if(folk>want){const i=LF.w.findLastIndex(w=>!w.b);LF.w.splice(i,1)}
+ for(const k in LF_BEAST){const n=LF.w.filter(w=>w.k===k).length,q=LF_BEAST[k].n(M);if(n<q)lfAdd(k,1);else if(n>q)LF.w.splice(LF.w.findLastIndex(w=>w.k===k),1)}
+ for(const w of LF.w){if(!RM)lfWalk(w,dt);add(w.x+w.y,w)}
+ lfCrew();for(const c of LF.crew)add(c.z||c.x+c.y,c);lfBirds(add,dt)}
+function lifeItem(w){if(w.u||w.dog)lfCrewDraw(w);else if(w.to!==undefined)lfBirdDraw(w);else if(w.flee!=null){const a=cx.globalAlpha;cx.globalAlpha=Math.min(1,w.flee);lfDraw(w);cx.globalAlpha=a}else lfDraw(w)}
+// the first raider lands: everyone still outside bolts for the edge
+function lfScatter(b){if(RM){LF.run=null;return}if(b!==LF.seen){LF.seen=b;LF.run=null;LF.did=0}if(b.started&&!LF.did&&!b.over){LF.did=1;LF.run=[];const M=b.e&&b.e.tl||1,n=Math.min(12,3+M),kk=['farmer','sheep','child','hen','fisher','merchant','goat','elder','sheep','bard','hen','cat'];
+  for(let i=0;i<n&&LF.keys.length;i++){const k=kk[i],bs=!!LF_BEAST[k],c=lfAt(lfRnd(LF.keys)),a=Math.atan2(c[1]-N/2,c[0]-N/2)+(Math.random()-.5)*.8,s=1.7+Math.random()*.7;LF.run.push({M,k,b:bs?1:0,n:i,coat:1,mode:'walk',path:[0],x:c[0],y:c[1],dx:Math.cos(a),dy:Math.sin(a),ph:Math.random(),flee:1.6+Math.random()*1.2,spd:s*.6,s})}}
  if(LF.run){const dt=Math.min(.05,FX_RDT);for(let i=LF.run.length-1;i>=0;i--){const w=LF.run[i];w.flee-=dt;w.ph+=dt;w.x+=w.dx*w.s*dt;w.y+=w.dy*w.s*dt;if(w.flee<=0)LF.run.splice(i,1)}if(!LF.run.length)LF.run=null}}
-// chimney smoke, food steam and leaves: drawn over the buildings, only at home
-function lifeAir(){if(RM||typeof BATTLE!=='undefined'&&BATTLE)return;const dt=FX_RDT,lt=LT();LF.pt=(LF.pt||0)-dt;if(LF.pt<=0&&LF.puff.length<34){LF.pt=.16;const q=G.b.filter(o=>o.t==='flats'||o.t==='diner'||o.t==='truck'||o.t==='barracks');if(q.length){const o=q[(TIME*3.7|0)%q.length>>0],s=B[o.t].sz||1;if((o.x*7+o.y*3)%3<2||o.t==='truck'||o.t==='diner')LF.puff.push({x:o.x+s*.35,y:o.y+s*.35,z:hOut(o)/tw+.12,t:0,s:.7+Math.random()*.5})}}
- const sm=fxSmokeSpr(1);for(let i=LF.puff.length-1;i>=0;i--){const p=LF.puff[i];p.t+=dt/2.6;if(p.t>=1){LF.puff.splice(i,1);continue}const q=P(p.x,p.y),r=tw*(.07+p.t*.2)*p.s,x=q[0]+p.t*tw*.35,y=q[1]-p.z*tw-p.t*tw*.75;if(x<-9||y<-9||x>W+9||y>H+9)continue;cx.globalAlpha=(lt?.3:.2)*(1-p.t)*Math.min(1,p.t*7);cx.drawImage(sm,x-r,y-r,r*2,r*2)}
- if(LF.leaf.length<7&&Math.random()<dt*1.4){const tr=G.b.filter(o=>o.t==='tree');if(tr.length){const o=lfRnd(tr);LF.leaf.push({x:o.x+.25,y:o.y+.25,z:.4,t:0,k:Math.random()*9})}}
- for(let i=LF.leaf.length-1;i>=0;i--){const p=LF.leaf[i];p.t+=dt/3.4;if(p.t>=1){LF.leaf.splice(i,1);continue}const q=P(p.x+p.t*.9,p.y-p.t*.3),z=Math.max(0,p.z*(1-p.t*1.15)),a=p.k+p.t*9,x=q[0]+Math.sin(a)*tw*.08,y=q[1]-z*tw;cx.globalAlpha=Math.min(1,(1-p.t)*3)*.9;cx.fillStyle=lt?'#a9763a':['#8a9a4c','#b07a3a','#6f9a58'][p.k*3%3|0];cx.beginPath();cx.ellipse(x,y,Math.max(1,tw*.035),Math.max(.7,tw*.018),a,0,7);cx.fill()}cx.globalAlpha=1}
+// whatever is up in the air is drawn over the buildings, only at home
+function lifeAir(){if(RM||BATTLE||typeof EDIT!=='undefined'&&EDIT)return;for(const b of LF.birds)if(b.t!=null&&b.to)lfBirdFly(b)}

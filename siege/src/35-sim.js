@@ -1,24 +1,24 @@
 // ---------- balance harness (Economy) ----------
 // window.siegeSim({manorLv, troopLvs, army, targetId | tier+frac, deploy:'spread'|'focused', seed, profile}) runs one raid
-// with no rendering and returns {stars,pct}. window.siegeSimGrid({profile,seeds}) runs every Manor level against every tier.
+// with no rendering and returns {stars,pct}. window.siegeSimGrid({profile,seeds}) runs every Hall level against every tier.
 // Results are written into ECONOMY.md. Nothing here touches the save.
-const SIM_TL=[1,2,2,3,3,4,4,5,5,5];   // a typical player's raider level at each Manor level (Intel pace, ECONOMY.md)
+const SIM_TL=[1,2,2,3,3,4,4,5,5,5];   // a typical player's raider level at each Hall level (runes pace, ECONOMY.md)
 // effort profiles: zero real life, a typical week, everything done (power() caps: 45% hp/dmg, readiness 70-100%)
 const SIM_PW={
  none:{hp:0,dmg:0,ready:.7,spd:0,time:0,heal:0,slam:false,slamCd:10},
  typ:{hp:20,dmg:18,ready:1,spd:0,time:2,heal:10,slam:false,slamCd:7},
  new:{hp:0,dmg:0,ready:1,spd:0,time:0,heal:0,slam:false,slamCd:10},
  max:{hp:45,dmg:45,ready:1,spd:8,time:8,heal:40,slam:true,slamCd:3}};
-// crew space of a base that keeps up with its Manor: 10 + every yard, at the level cap (one behind just after the cap goes up)
+// crew space of a base that keeps up with its Hall: 10 + every yard, at the level cap (one behind just after the cap goes up)
 const simSpace=M=>10+B.yard.lim[M-1]*B.yard.space[Math.max(1,LVCAP[M-1]-M%2)-1];
-// the army a sensible player brings at each Armoury level (fills the crew space)
+// the army a sensible player brings at each War Lodge level (fills the crew space)
 function armyFor(M){const sp=simSpace(M),out={},add=(k,n)=>{if(n>0&&T[k].unlock<=M)out[k]=(out[k]||0)+n};let left=sp;
  const take=(k,n)=>{if(T[k].unlock>M)return;n=Math.min(n,Math.floor(left/T[k].sp));add(k,n);left-=n*T[k].sp};
  if(M>=4)add('warden',1);
  take('titan',M>=8?1:0);take('heavy',M>=3?Math.max(1,Math.round(sp*.2/5)):0);take('breaker',M>=2?Math.min(6,Math.floor(M/2)+(M>=4?2:1)):0);
  take('mender',M>=5?1:0);take('glider',M>=5?Math.round(sp*.1/4):0);take('blur',M>=4?Math.round(sp*.06/3):0);take('shade',M>=6?2:0);take('spark',M>=7?2:0);take('thief',M>=9?1:0);
  const half=Math.floor(left/2);take('brawler',half);take('archer',left);return out}
-// Where they land. A sensible player looks first: of three sides they take the one with the shortest way in for Davo ('focused'),
+// Where they land. A sensible player looks first: of three sides they take the one with the shortest way in for Bjorn ('focused'),
 // tanks in front, breachers behind them, then the crowd, the fragile ones last. 'spread' = all the way round, no plan.
 function simPlan(e,army,mode,r){const b=BATTLE,plan=[],C=N/2,order=[['heavy',0],['titan',0],['warden',.5],['breaker',2.5],['brawler',3],['archer',4],['glider',5],['blur',5],['shade',5],['spark',5],['mender',5],['thief',6]];
  const spot=a=>{let last=null;for(let R=N*.8;R>1;R-=.25){const x=C+Math.cos(a)*R,y=C+Math.sin(a)*R;if(canDeploy(b,x,y))last=[x,y];else if(last)break}return last||[C+Math.cos(a)*(b.plot.n/2+1),C+Math.sin(a)*(b.plot.n/2+1)]};

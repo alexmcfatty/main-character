@@ -1,0 +1,3 @@
+/* warrior portraits fill their card, whatever its shape */
+[data-pic^="t|"]>img{object-fit:cover;object-position:50% 35%}
+.tcard .pic[data-pic^="t|"]>img,.hc .pic[data-pic^="t|"]>img{object-fit:cover}

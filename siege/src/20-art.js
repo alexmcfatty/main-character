@@ -145,9 +145,9 @@ function arKey(o){const t=B[o.t]||{},s=arS(o),l=Math.max(1,o.l|0||1);
  if(typeof ARP!=='undefined'&&ARP[o.t]){const v=ARV[o.t]?ARV[o.t](o,l):0;return [o.t+'|'+l+(v?'|'+v:''),()=>ARP[o.t](l,o,v)]}
  return ['gen|'+o.t+'|'+l+'|'+s,()=>arGeneric(l,o,s)]}
 // is screen point (sx,sy) on a painted pixel of this building's cached sprite? null = no sprite cached yet
-function arSpriteHit(o,sx,sy){const sp=SPR.get(arKey(o)[0]);if(!sp)return null;const p=P(o.x,o.y),k=tw*arK(o)/sp.tw,lx=(sx-(p[0]-sp.ax*k))/k,ly=(sy-(p[1]-sp.ay*k))/k;
+function arSpriteHit(o,sx,sy){const vn=vkOf(o),sp=vn?vkSp(vn):SPR.get(arKey(o)[0]);if(!sp)return null;const p=P(o.x,o.y),k=tw*arK(o)/sp.tw,lx=(sx-(p[0]-sp.ax*k))/k,ly=(sy-(p[1]-sp.ay*k))/k;
  if(lx<0||ly<0||lx>=sp.w||ly>=sp.h)return false;const r=sp.c.width/sp.w;
- try{const g=sp.c.getContext('2d'),d=g.getImageData(Math.floor(lx*r),Math.floor(ly*r),1,1).data;return d[3]>70}catch(e){return null}}
+ try{const g=sp.c.getContext('2d'),d=g.getImageData(Math.floor(lx*r),Math.floor(ly*r),1,1).data;return d[3]>205}catch(e){return null}}
 // Art is painted for a footprint of B.asz units and drawn at B.sz: inside arScaled the tile size and the position are scaled
 // together, so painters and live parts never need to know.
 const arK=o=>{const t=B[o.t]||{};return (t.sz||1)/(t.asz||t.sz||1)};
@@ -156,7 +156,12 @@ const hOut=o=>hOf(o)*arK(o); // height on screen, for code outside the painters
 function arScaled(o,fn){const k=arK(o);if(k===1)return fn(o);const a=tw,b=th;tw*=k;th*=k;try{const q=Object.create(o);q.x=o.x/k;q.y=o.y/k;return fn(q)}finally{tw=a;th=b}}
 // room a building's picture needs above its middle, from its height (B[t].h)
 const arUp=(t,l)=>{const h=(B[t]||{}).h,f=Array.isArray(h)?h[Math.max(0,Math.min(h.length,l)-1)]:h||.5;return t==='wall'?1.2:f*.62+(typeof SGP!=='undefined'&&SGP[t]?1.35:.75)};
-function drawB(o0,opt={}){if(o0.dead){ruin(o0);return}const K=arKey(o0);arScaled(o0,o=>drawB1(o,opt,K))}
+function drawB(o0,opt={}){if(o0.dead){ruin(o0);return}const vn=vkOf(o0);if(vn){vkB(o0,opt,vn);return}const K=arKey(o0);arScaled(o0,o=>drawB1(o,opt,K))}
+// a building from its rendered picture, plus its live parts (VKLIVE: turning heads, fire, smoke, flags; 21-vk-live.js)
+function vkB(o,opt,n){const s=(B[o.t]||{}).sz||1,l=Math.max(1,o.l|0||1),a=opt.alpha==null?1:opt.alpha;cx.save();cx.globalAlpha=a;vkBlit(n,o.x,o.y);
+ if(o.hit>0){cx.globalCompositeOperation='lighter';vkBlit(n,o.x,o.y,{a:Math.min(1,o.hit/.15)*.22});cx.globalCompositeOperation='source-over'}
+ if(typeof VKLIVE!=='undefined'&&VKLIVE[o.t])try{VKLIVE[o.t](o,l,s)}catch(e){}
+ if(o.stun>0)arStun(o,s);if(opt.sel)arSel(o,s,l);cx.restore()}
 function drawB1(o,opt,K){const t=B[o.t]||{},s=arS(o),a=opt.alpha==null?1:opt.alpha,l=Math.max(1,o.l|0||1);
  cx.save();cx.globalAlpha=a;const [key,paint]=K;
  const sp=arSprite(key,s,paint,arUp(o.t,l),o.t==='lamp'?.95:0);arBlit(sp,o.x,o.y);
@@ -168,7 +173,11 @@ function arSel(o,s,l){const f=foot(o.x,o.y,s,0),pulse=RM?.5:.5+.5*Math.sin(TIME*
  cx.strokeStyle='#f1d999';cx.lineWidth=2;cx.setLineDash([6,4]);cx.lineDashOffset=RM?0:-TIME*16;poly(f);cx.stroke();cx.setLineDash([]);
  const p=P(o.x+s,o.y+s),txt='LV '+l;cx.font=`800 ${Math.max(9,Math.min(12,tw*.26))|0}px "Archivo","Arial Black",Arial,sans-serif`;const w=cx.measureText(txt).width+12,hh=Math.max(14,Math.min(18,tw*.38));
  cx.fillStyle='rgba(10,11,15,.88)';arRR(p[0]-w/2,p[1]+3,w,hh,hh/2);cx.fill();cx.strokeStyle='rgba(214,181,109,.7)';cx.lineWidth=1;cx.stroke();cx.fillStyle='#f1d999';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(txt,p[0],p[1]+3+hh/2+.5);cx.textAlign='start';cx.textBaseline='alphabetic'}
-function ruin(o0){arScaled(o0,ruin1)}
+function ruin(o0){const vn=vkRuin(o0);if(vn){const s=(B[o0.t]||{}).sz||1;vkBlit(vn,o0.x,o0.y);if(o0.t!=='wall')vkEmbers(o0,s);return}arScaled(o0,ruin1)}
+// ruins: ruin.<size>_<level> where size is a (.5), b (1), c (1.5), d (2); walls ruin.wall_<level>; the hall ruin.th_<level>
+function vkRuin(o){const s=(B[o.t]||{}).sz||1,l=Math.max(1,o.l|0||1);return o.t==='wall'?vkName('ruin.wall',l):o.t==='th'&&vkName('ruin.th',l)||vkName('ruin.'+(s<=.5?'a':s<=1?'b':s<=1.5?'c':'d'),Math.min(6,l))}
+function vkEmbers(o,s){const c=P(o.x+s/2,o.y+s/2),r=rng(o.x*7+o.y*13);for(let i=0;i<3*s;i++){const ex=c[0]+(r()-.5)*tw*s*.6,ey=c[1]+(r()-.5)*th*s*.5,f=RM?.6:.5+.5*Math.sin(TIME*(5+r()*4)+i*2);bzGlow(ex,ey,tw*.16,'#ff7a2a',.35*f)}
+ if(!RM)bzSmoke([c[0],c[1]-tw*.15],.12*Math.sqrt(s),o.x*.13+o.y*.29,4,.24,.42)}
 function ruin1(o){const t=B[o.t]||{},s=arS(o),l=Math.max(1,o.l|0||1),wall=o.t==='wall',sp=arSprite('ruin|'+o.t+'|'+(o.t==='th'?l:Math.min(l,6)),s,()=>arRuin(s,l,wall,o.t),1.6+s*.5);cx.save();arBlit(sp,o.x,o.y);
  if(!wall){const c=P(o.x+s/2,o.y+s/2),r=rng(o.x*7+o.y*13);
   for(let i=0;i<3*s;i++){const ex=c[0]+(r()-.5)*tw*s*.6,ey=c[1]+(r()-.5)*th*s*.5,f=RM?.6:.5+.5*Math.sin(TIME*(5+r()*4)+i*2);cx.fillStyle=`rgba(255,${140+r()*60|0},60,${.7*f})`;cx.fillRect(ex-1,ey-1,2,2);bzGlow(ex,ey,tw*.16,'#ff7a2a',.3*f)}

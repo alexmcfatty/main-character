@@ -4,9 +4,9 @@
 // styles: 'boxes' (compartments that share walls), 'ring', 'fort' for players; also 'street', 'funnel', 'islands', 'spread' for enemies.
 // opts (all optional): turn 0..7 (turn/mirror the wall plan), gap {side,n} (an opening), clear (types kept out of the walls),
 //   inside (types let in first), want {t:0..1} (how far out), side {t:'n|s|e|w'} (keep a type on that half; on screen s is bottom left,
-//   e bottom right, n top right, w top left), shut (no gaps left in a ring), ward (tiny bases: wall this building in, not the Manor), shape 'line'|'corner', trials, noAve. The result also carries .info {plot, used, spur, spill, lost}.
+//   e bottom right, n top right, w top left), shut (no gaps left in a ring), ward (tiny bases: wall this building in, not the Hall), shape 'line'|'corner', trials, noAve. The result also carries .info {plot, used, spur, spill, lost}.
 // How it works: 1) draw a wall plan with a pen on its own sheet, many tries, keep the best; 2) flood-fill to find the rooms; 3) put the
-// Manor, vaults and defences in rooms by role; 4) lay the neighbourhood round it on lanes; 5) traps, trees and lamps last.
+// Hall, vaults and defences in rooms by role; 4) lay the neighbourhood round it on lanes; 5) traps, trees and lamps last.
 // Everything here is a plain function (no top-level consts): old saves are laid out while 10-economy.js is still loading.
 function laStyleFor(seed){return ['boxes','ring','fort','street','funnel','islands','spread'][Math.floor(rng((seed|0)*31+17)()*7)]}
 function laD(x,y){return Math.sqrt(x*x+y*y)}
@@ -32,7 +32,7 @@ function laPen(lim){const S=96,g=new Uint8Array(S*S),H=S/2,p={S,H,g,n:0,lim,room
  p.line=(x0,y0,x1,y1)=>{const dx=Math.sign(x1-x0),dy=Math.sign(y1-y0);for(let x=x0,y=y0;;x+=dx,y+=dy){p.set(x,y);if(x===x1&&y===y1)break}};
  return p}
 
-// rows of rooms that share walls. o.lane: rows stand apart with a street of that width instead. Rooms grow outward from the Manor's
+// rows of rooms that share walls. o.lane: rows stand apart with a street of that width instead. Rooms grow outward from the Hall's
 function laRows(p,W,S,r,o){const H=p.H,lane=o.lane||0,up=[],dn=[],mid={y0:H-Math.ceil(S/2)-1,h:S,v:[]},wx=o.wx||1,wy=o.wy||1;const hs=o.hs||[3,3,4,4],ws=o.ws||[3,4,4,7,7,8];
  const th0=H-Math.ceil(S/2)-1;mid.y1=mid.y0+S+1;if(p.cost(th0,mid.y0,th0+S+1,mid.y1)>W)return false;p.room(th0,mid.y0,th0+S+1,mid.y1);p.th=[th0+1,mid.y0+1];mid.v=[th0,th0+S+1];
  let y=mid.y0,z=mid.y1;for(let k=0;k<7;k++){let h=hs[Math.floor(r()*hs.length)];y-=lane?lane+1:0;up.push({y1:y,y0:y-h-1,h,v:[]});y=y-h-1;h=hs[Math.floor(r()*hs.length)];z+=lane?lane+1:0;dn.push({y0:z,y1:z+h+1,h,v:[]});z=z+h+1}
@@ -48,7 +48,7 @@ function laRows(p,W,S,r,o){const H=p.H,lane=o.lane||0,up=[],dn=[],mid={y0:H-Math
 function laGates(p,W,lane){const R=p.rowsUsed||[];for(let k=0;k+1<R.length;k++){const a=R[k],b=R[k+1],y0=a.y1+1,y1=b.y0-1;for(const side of [0,1]){const n=y1-y0;if(n<1||p.n+n>W)return;const xa=side?a.v[a.v.length-1]:a.v[0],xb=side?b.v[b.v.length-1]:b.v[0];
   const low=(k+side)%2,x=low?xb:xa;let ok=1;for(let y=y0;y<=y1;y++)if(p.g[y*p.S+x])ok=0;if(!ok)continue;for(let y=y0;y<=y1;y++){const gap=low?y===y0:y===y1;if(gap){p.g[y*p.S+x]=2;p.gaps.push([x,y])}else p.set(x,y)}}}}
 
-// a middle block with the Manor (and vaults beside it), then loops round it with cross walls
+// a middle block with the Hall (and vaults beside it), then loops round it with cross walls
 function laCore(p,W,S,r,fat){const H=p.H,o=[[[S],[S]],[[S,3],[S]],[[3,S,3],[S]],[[S,3],[S,3]],[[3,S,3],[S,3]],[[3,S,3],[3,S,3]]],size=([c,q])=>{const w=c.reduce((a,b)=>a+b+1,1),h=q.reduce((a,b)=>a+b+1,1);return w*(q.length+1)+h*(c.length+1)-(q.length+1)*(c.length+1)};
  const fit=o.filter(q=>size(q)<=W*fat);let c=fit.length?fit[Math.max(0,fit.length-1-Math.floor(r()*Math.min(3,fit.length)))]:o[0];if(size(c)>W)return null;
  let [cw,rh]=c;if(r()<.5)cw=cw.slice().reverse();if(r()<.5)rh=rh.slice().reverse();const tw_=cw.reduce((a,b)=>a+b+1,0),tl_=rh.reduce((a,b)=>a+b+1,0),X=H-Math.ceil(tw_/2),Y=H-Math.ceil(tl_/2);
@@ -105,7 +105,7 @@ function laPlan(style,W,S,plot,need,r,o){const half=(plot.b-plot.a)/2,keep=style
  const ringMin=4*S+4,tries=o.trials||(W>120?style==='funnel'?6:style==='islands'||style==='spread'?8:12:W<60?70:26);
  if(!o.ward&&!o.shape)for(let k=0;k<tries;k++){const p=laPen(Math.ceil(lim));let ok=true;const small=W<ringMin;
   if(small)ok=false;
-  else if(W<46&&k%2){ // very few pieces: one roomy yard round the Manor, then whatever small room still fits
+  else if(W<46&&k%2){ // very few pieces: one roomy yard round the Hall, then whatever small room still fits
    const e=(W-ringMin)>>1,a=Math.min(e,[0,4,4,5,3][Math.floor(r()*5)]),b=Math.min(e-a,W<32?1:4*(r()<.3)),x=p.H-Math.ceil((S+a)/2)-1,y=p.H-Math.ceil((S+b)/2)-1;p.room(x,y,x+S+a+1,y+S+b+1);p.th=r()<.5?[x+1,y+1]:[x+1+a,y+1]}
   else if(style==='ring')ok=laLoops(p,W,S,r,{core:W<60?1:.4,wide:W>180?.75:.2,gaps:W<150?need.traps:0});
   else if(style==='fort')ok=laLoops(p,W,S,r,{core:W<60?1:W<120?.6:.4,thick:W>=48,wide:.3,gaps:0});
@@ -119,13 +119,13 @@ function laPlan(style,W,S,plot,need,r,o){const half=(plot.b-plot.a)/2,keep=style
   const bw=p.x1-p.x0,bh=p.y1-p.y0,s=(W-p.n)*2+p.spur*(W<60?12:2.2)+(p.annex||0)*(style==='ring'||style==='fort'?2.2:W>60&&(style==='islands'||style==='spread')?3:0)-Math.min(area/need.area,1.2)*14+Math.max(0,area/need.area-1.45)*22-Math.min(slots/need.slots,1.2)*12+Math.abs(bw-bh)*(style==='street'?.15:.5)+(style==='fort'&&!p.thick?10:0)+(p.gaps.length&&style==='ring'&&p.rooms.length<2?9:0)+(style==='spread'?-p.rooms.length*.7:0)+(style==='funnel'?(p.arms>4?0:8):0)+r();
   if(!best||s<best.s)best={s,p}}
  const cells=[],gaps=[];let th=null,spur=0;const T=o.turn|0,C=(plot.a+plot.b)/2;
- if(!best){ // too few pieces to close even the Manor in: a wall round its back and sides, open at the front
+ if(!best){ // too few pieces to close even the Hall in: a wall round its back and sides, open at the front
   return laSmall(W,S,C,T,o)}
  const p=best.p,w=p.x1-p.x0+1,h=p.y1-p.y0+1,flip=T%2,W2=flip?h:w,H2=flip?w:h;let X=Math.round(C-W2/2),Y=Math.round(C-H2/2);
  for(let y=p.y0;y<=p.y1;y++)for(let x=p.x0;x<=p.x1;x++){const v=p.g[y*p.S+x];if(v===1){const q=laTurn(x-p.x0,y-p.y0,1,w,h,T);cells.push([q[0]+X,q[1]+Y])}}
  p.gaps.forEach(([x,y])=>{const q=laTurn(x-p.x0,y-p.y0,1,w,h,T);gaps.push([q[0]+X,q[1]+Y])});const q=laTurn(p.th[0]-p.x0,p.th[1]-p.y0,S,w,h,T);th=[q[0]+X,q[1]+Y];
  return {cells,gaps,th,spur:p.spur}}
-// very small bases, by hand: three sides round one building (the Manor, or o.ward), a straight barricade ('line') or two sides ('corner')
+// very small bases, by hand: three sides round one building (the Hall, or o.ward), a straight barricade ('line') or two sides ('corner')
 function laSmall(W,S,C,T,o){const s=o.ward?laSz(o.ward):S,e=s+1,n=e+1,use=[],open=[];
  if(o.shape==='line')for(let i=0;i<W;i++)use.push([i-Math.floor((W-n)/2),e+1]);
  else if(o.shape==='corner'){use.push([e+1,e+1]);for(let i=1;use.length<W;i++){use.push([e+1-i,e+1]);if(use.length<W)use.push([e+1,e+1-i])}}
@@ -158,7 +158,7 @@ function laRooms(g,gaps){const {G,occ}=g,wall=new Uint8Array(G*G);for(let i=0;i<
  const lv=new Array(n).fill(99),ed=[];lv[0]=0;for(let y=0;y<G;y++)for(let x=0;x<G;x++){const k=y*G+x;if(!wall[k])continue;for(const [lim,at,d] of [[x,G-x,1],[y,G-y,G]]){if(lim<1||wall[k-d])continue;let w=1;while(w<4&&w<at&&wall[k+w*d])w++;if(w<4&&w<at&&room[k-d]!==room[k+w*d])ed.push([room[k-d],room[k+w*d],w])}}
  for(let ch=1;ch;){ch=0;for(const [p,q,w] of ed){if(lv[p]+w<lv[q]){lv[q]=lv[p]+w;ch=1}if(lv[q]+w<lv[p]){lv[p]=lv[q]+w;ch=1}}}for(let k=0;k<G*G;k++)if(!wall[k])deep[k]=lv[room[k]];
  return {room,deep,n}}
-// how far from the Manor each defence likes to stand (0 beside it, 1 at the outer wall) and how much it hates its own kind nearby
+// how far from the Hall each defence likes to stand (0 beside it, 1 at the outer wall) and how much it hates its own kind nearby
 function laRole(t){return {vault:[.1,2],mortar:[.25,3],gat:[.4,3],coil:[.4,2.5],flak:[.4,3],tower:[.6,2.5],hose:[.75,3],cannon:[.9,2.5],kennel:[.95,3]}[t]||[.8,1.5]}
 
 function arrange(list,M,style,seed,opts){const o=opts||{};style=style||'boxes';M=Math.max(1,M|0||1);const r=rng((seed|0)*7919+M*131+3),G=Math.round(N*2),plot=laPlot(M),by={},out=[],lost=[];
@@ -175,7 +175,7 @@ function arrange(list,M,style,seed,opts){const o=opts||{};style=style||'boxes';M
  const tc=[plan.th[0]+S/2,plan.th[1]+S/2];plan.cells.sort((a,b)=>laD(a[0]+.5-tc[0],a[1]+.5-tc[1])-laD(b[0]+.5-tc[0],b[1]+.5-tc[1]));
  let bx=[99,99,-1,-1];plan.cells.forEach(([x,y])=>{const w=walls.shift();if(w){put(w,x,y);bx=[Math.min(bx[0],x),Math.min(bx[1],y),Math.max(bx[2],x),Math.max(bx[3],y)]}});const used=plan.cells.length;
  const RM_=laRooms(g,plan.gaps),{room,deep}=RM_,shut=plan.gaps.length?laRooms(g,[]).room:room,Rw=Math.max(4,(Math.max(bx[2]-bx[0],bx[3]-bx[1])+1)/2),bc=[(bx[0]+bx[2]+1)/2,(bx[1]+bx[3]+1)/2];
- // 2. the Manor, then vaults and defences by role
+ // 2. the Hall, then vaults and defences by role
  const th=pull('th');if(th.length)put(th.shift(),plan.th[0],plan.th[1]);
  const halves=(o.side||{}),wrong=(t,X,Y)=>{const d=halves[t],c=(plot.a+plot.b)/2;return d?d==='s'?Y<=c+1:d==='n'?Y>=c-1:d==='e'?X<=c+1:X>=c-1:false};const pos={};if(plan.ward&&(by[o.ward]||[]).length)put(by[o.ward].shift(),plan.ward[0],plan.ward[1]);const note=(t,x,y)=>(pos[t]=pos[t]||[]).push([x,y]);
  const inside=(q,loose,tight)=>{const t=q.t,s=laSz(t),[w0,hate]=laRole(t),want=o.want&&o.want[t]!=null?o.want[t]:w0;let best=null;for(let y=Math.max(0,bx[1]);y<=bx[3];y++)for(let x=Math.max(0,bx[0]);x<=bx[2];x++){const k=y*G+x;if(room[k]<1||occ[k]||g.taken(x,y,s,s))continue;
@@ -188,7 +188,7 @@ function arrange(list,M,style,seed,opts){const o=opts||{};style=style||'boxes';M
  mix(['vault']);mix(['mortar','gat','flak','tower']);mix(['coil']);mix(['cannon','hose']);mix(['kennel']);prot.forEach(t=>later.push(...pull(t)));
  // rooms with space left take the Armoury, landmarks and some homes; a fortress leaves those outside as bait
  if(style!=='fort'&&style!=='spread')for(const t of ['barracks','study','office','dojo','diner','gym','yard','flats']){if(no.has(t))continue;const a=pull(t),keep=t==='flats'?Math.ceil(a.length*.5):0;a.forEach((q,i)=>{if(i<a.length-keep&&inside(q,1))return;(by[t]=by[t]||[]).push(q)})}
- // 3. the avenue: from the Manor's front door (the +y side) to the edge of the block, with a small square at the wall
+ // 3. the avenue: from the Hall's front door (the +y side) to the edge of the block, with a small square at the wall
  const ac=Math.round(tc[0]);let ay=plan.th[1]+S-1;for(let y=ay;y<G;y++)for(let x=ac-2;x<ac+2;x++)if(occ[y*G+x]===1)ay=y;ay++;const len=plot.b-ay;
  const pairs=[];if(len>1&&!o.noAve){for(let y=ay;y<plot.b;y++)for(let x=ac-2;x<ac+2;x++)if(!occ[y*G+x])res[y*G+x]=x===ac-2||x===ac+1?1:2;
   const fo=by.fountain||[],st=by.statue||[];let y0=ay+1;
@@ -257,7 +257,7 @@ function laLay(g,room,gaps,r,ac,ay,court){const {G,occ,res,plot}=g,wd=new Uint8A
 // ---- for the shop, landmarks and streets: read a base that already stands
 function laRead(b,M){const plot=laPlot(M),g=laGround(plot),G=g.G;let th=null;b.forEach(o=>{if(!B[o.t]||o.dead)return;const s=laSz(o.t),x=Math.round(o.x*2),y=Math.round(o.y*2);if(o.t==='th')th=[x,y,s];const c=B[o.t].cat,v=c==='wall'?1:c==='trap'?4:c==='deco'&&s===1?3:2;for(let j=y;j<y+s;j++)for(let i=x;i<x+s;i++)if(i>=0&&j>=0&&i<G&&j<G)g.occ[j*G+i]=v});
  if(!th){const c=Math.round((plot.a+plot.b)/2);th=[c-2,c-2,4]}const ac=Math.round(th[0]+th[2]/2);let ay=th[1]+th[2]-1;for(let y=ay;y<plot.b;y++)for(let x=ac-2;x<ac+2;x++)if(g.occ[y*G+x]===1)ay=y;return {g,plot,G,th,ac,ay:ay+1}}
-// the next single barricade worth laying: finish a box round the Manor, then round each vault and defence that still stands in the open
+// the next single barricade worth laying: finish a box round the Hall, then round each vault and defence that still stands in the open
 function laNextWall(b,g,room){const G=g.G,rank=['th','vault','mortar','gat','tower','flak','coil','cannon','hose','kennel'],q=b.filter(o=>rank.includes(o.t)).sort((p,o)=>rank.indexOf(p.t)-rank.indexOf(o.t));
  for(const o of q){const s=laSz(o.t),x=Math.round(o.x*2)-1,y=Math.round(o.y*2)-1,e=s+1,c=[];if(room[(y+1)*G+x+1]>0)continue;for(let i=0;i<e;i++)c.push([x+i,y+e]);for(let i=0;i<e;i++)c.push([x+e,y+e-i]);for(let i=0;i<e;i++)c.push([x+e-i,y]);for(let i=0;i<e;i++)c.push([x,y+i]);
   const v=c.map(([i,j])=>i<g.plot.a||j<g.plot.a||i>=g.plot.b||j>=g.plot.b?9:g.occ[j*G+i]);if(v.some(k=>k>1))continue;const n=c.length;for(let i=0;i<n;i++)if(!v[i]&&v[(i+n-1)%n]===1)return c[i];return c[0]}
@@ -276,7 +276,7 @@ function spotFor(t,base,M){const b=base||G.b;if(!B[t])return null;const m=M||((b
   if(best)return u([best.x,best.y])}
  return null}
 // lane cells for paths and walkers, as cell keys 'cx,cy' (the same keys cellsAt gives): the main avenue first, then every lane between
-// and around buildings. Also .avenue: just the avenue, in order from the Manor's front door to the edge of the plot (cells under a
+// and around buildings. Also .avenue: just the avenue, in order from the Hall's front door to the edge of the plot (cells under a
 // barricade are left out). Works on any base, takes about a millisecond; keep the answer until the base changes.
 function streets(b,M){const m=M||((b.find(o=>o.t==='th')||{l:1}).l),{g,plot,G:K,th,ac}=laRead(b,m),occ=g.occ,out=[],ave=[],on=new Uint8Array(K*K);
  for(let y=th[1]+th[2];y<plot.b;y++)for(let x=ac-1;x<ac+1;x++){const v=occ[y*K+x];if(v===0){on[y*K+x]=2;ave.push(x+','+y)}}

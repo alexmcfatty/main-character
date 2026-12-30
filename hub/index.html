@@ -1323,7 +1323,7 @@ function suSummary(z){const L=[];try{
 const TUT=[
  ['#tiles','Today','What to do today','Do it in real life, tick it here, earn XP. Clear most of it and the day counts toward your streak.'],
  ['.plus','Log anything','Two taps, done','Tap + to log a workout, food, spending, weight, water or sleep.'],
- ['#tabs a[href="#zones"]','Zones','Everything lives here','Training, food, discipline, money and your Siege base. Set each one up when you want it.']];
+ ['#tabs a[href="#zones"]','Zones','Everything lives here','Training, food, discipline, money and Siege. Set each one up when you want it.']];
 // Section guides: the first time someone opens a section, two or three short steps point at what matters there. Once each (G.tr), skippable,
 // and Settings can bring them back. Siege has its own playable guide (siege/src/34-pad.js). Selectors are looked up inside the zone's frame;
 // a step whose target isn't on screen is left out.
@@ -1537,8 +1537,8 @@ const ACH=[
  ['l20','hq','Commander','Reach level 20',s=>[s.lv,20]],
  ['l30','hq','Main character','Reach level 30',s=>[s.lv,30]],
  ['st100','hq','Hundred club','100-day streak',s=>[s.bestStreak,100]],
- ['m5','hq','Landlord','Reach Manor level 5 in Siege',()=>[sgM(),5]],
- ['m10','hq','Owns the city','Reach Manor level 10 in Siege',()=>[sgM(),10]]];
+ ['m5','hq','Hall raiser','Reach Hall level 5 in Siege',()=>[sgM(),5]],
+ ['m10','hq','Valhalla','Reach Hall level 10 in Siege',()=>[sgM(),10]]];
 const sgM=()=>{const g=!DEMO&&get('sg.v1');return Math.max(0,...(g&&Array.isArray(g.b)?g.b.filter(o=>o&&o.t==='th').map(o=>+o.l||1):[0]))};
 // hardest first: what a profile puts at the front
 const ACHR=['l30','m10','st100','l20','sn30','fifty','tick100','st30','m5','perf7','l10','pr10','act10','sleep7','st7','boss','all4','pstd','iron','perf','ten','sn1','pr1','lab','tick','first'];
@@ -2634,7 +2634,7 @@ function shotGet(u,p){const k=shotK(u,p);if(SHOT[k])return;SHOT[k]='…';SHQ=SHQ
  document.querySelectorAll('[data-shot]').forEach(el=>{if(el.dataset.shot===k)el.innerHTML=SHOT[k]?`<img src="${SHOT[k]}" alt="">`:''})})}
 let VISF=null;
 async function siegeVisit(u){const p=PLAYERS[u];if(!sbOk(p)||VISF)return;buzz();const h=document.createElement('div');h.className='sgvisit';h.innerHTML='<div class="ld"><i></i>Opening the gates…</div>';document.body.append(h);VISF={h,back:document.activeElement};
- try{const f=await sgFrame(h,p);if(!VISF||VISF.h!==h){return}h.querySelector('.ld').remove();f.focus()}catch(e){siegeVisitEnd();toast("<b>Couldn't open their block</b>check your connection",'hq')}}
+ try{const f=await sgFrame(h,p);if(!VISF||VISF.h!==h){return}h.querySelector('.ld').remove();f.focus()}catch(e){siegeVisitEnd();toast("<b>Couldn't open their village</b>check your connection",'hq')}}
 // a friend's show stall: Haven in its own frame, showing only what they chose to share
 // food labels members add from a scan: barcode and panel only, never who added it (supabase/foods.sql)
 window.foodFind=async code=>{try{const{data}=await sb.rpc('find_food',{c:String(code)});return Array.isArray(data)?data[0]||null:data||null}catch(e){return null}};
@@ -2667,7 +2667,7 @@ function showOff(u,p,me,pv){const wk=pWk(p),B=board0(),pos=B.findIndex(x=>x.uid=
  return `<section class="so">${T.length?`<div class="sot">${T.map(([n,l])=>`<span><b>${n}</b>${l}</span>`).join('')}</div>`:''}
  ${vs?`<div class="sov"><p>${vs}</p>${G.rival===u?'<span class="small muted">Race is on</span>':`<button type="button" class="linkb" data-rival="${esc(u)}" data-h2h="1">Race them</button>`}</div>`:''}
  ${!me&&hvOk(p)?`<button type="button" class="sob" data-stall="${esc(u)}" aria-label="Visit ${esc(p.tag)}'s show stall"><span class="sop"><img src="haven/start${themeNow()==='dark'?'n':''}.jpg" alt=""></span><span class="sobt"><span><b>${esc(p.tag)}'s stall</b><small>${['Village','District','State','Royal'][Math.max(0,Math.min(3,p.hv.t|0))]} Show · ${(Array.isArray(p.hv.r)?p.hv.r:[]).slice(0,5).reduce((a,x)=>a+(x|0),0)} ribbons</small></span><em>Visit</em></span></button>`:''}
- ${sb&&!(me&&HER)?`<button type="button" class="sob" ${me?'data-go="siege"':`data-visit="${esc(u)}"`} aria-label="${me?'Open your block in Siege':`Look around ${esc(p.tag)}'s block`}"><span class="sop" data-shot="${esc(k)}">${im}</span><span class="sobt"><span><b>Manor ${esc(sb.m||1)}</b><small>${lg} league${+sb.st?` · ${esc(sb.st)} raid stars`:''}</small></span><em>${me?'Open Siege':'Look around'}</em></span></button>`:''}
+ ${sb&&!(me&&HER)?`<button type="button" class="sob" ${me?'data-go="siege"':`data-visit="${esc(u)}"`} aria-label="${me?'Open your village in Siege':`Look around ${esc(p.tag)}'s village`}"><span class="sop" data-shot="${esc(k)}">${im}</span><span class="sobt"><span><b>Hall ${esc(sb.m||1)}</b><small>${lg} league${+sb.st?` · ${esc(sb.st)} raid stars`:''}</small></span><em>${me?'Open Siege':'Look around'}</em></span></button>`:''}
  ${A.length?`<button type="button" class="soa" data-achs="${esc(u)}"><span class="soh"><b>Achievements</b><small>${A.length} earned</small></span><span class="sog">${A.slice(0,4).map(x=>`<span>${icon(x.a[1],1)}<b>${esc(x.a[2])}</b></span>`).join('')}</span></button>${me&&pv?'<p class="small muted">Hidden from others while your account is private.</p>':''}`:''}
  ${Zs.length?`<div class="soz" aria-label="Zone levels">${Zs.map(([z,l])=>`<span style="--c:var(--${z})"><b>${l}</b>${esc(Z[z].n.replace('The ',''))}</span>`).join('')}</div>`:''}</section>`}
 const board0=()=>Object.values(PLAYERS).filter(q=>q&&q.tag&&!fBl(q.uid)).sort((a,b)=>pWk(b)-pWk(a));
@@ -2940,7 +2940,7 @@ const METAL=[['Steel','linear-gradient(135deg,#565b63,#8f959e 45%,#4a4f57)','#f4
 // ---------- badges next to names ----------
 // Rank shield: the same metal as the rank card (Steel up to Obsidian), level inside; top ranks get a star and a glow.
 // Siege league trophy: from the player's base snapshot (sb.tr). Each league looks grander than the last.
-const LEAGUES=[[0,'Alley'],[150,'Street'],[350,'Precinct'],[600,'District'],[900,'Borough'],[1300,'Skyline'],[1800,'Legend']];
+const LEAGUES=[[0,'Oar'],[150,'Shield'],[350,'Axe'],[600,'Wolf'],[900,'Raven'],[1300,'Dragon'],[1800,'Valhalla']];
 const LCOL=['#6b707a','#b07a4a','#d4d8de','#e9c86b','#bfe6f2','#7fd3ff','#ff6a5c'];
 const leagueI=tr=>{let i=0;LEAGUES.forEach((l,k)=>{if(tr>=l[0])i=k});return i};
 function rankBadge(lv){lv=+lv||1;const i=RANKS.filter(r=>lv>=r[0]).length-1,m=METAL[Math.min(i,METAL.length-1)];return `<span class="rb${i>=5?' rb-hi':''}${i>=8?' rb-top':''}" style="background:${m[1]};color:${m[2]}" title="${esc(rankOf(lv))} · level ${lv}">${i>=5?'★':''}${lv}</span>`}
@@ -2971,7 +2971,7 @@ function renderCard(){const el=$('mcard');if(!el)return;const L=S.lv,i=RANKS.fil
  same(el,`<div class="mc" style="--cm:${m[1]};--ci:${m[2]}"><div class="r1"><b>Stay Delusional</b><b>${m[0]}</b></div><div class="lv2">${L}<small>${rankOf(L)}</small></div>${(sb=>sb&&sb.tr>=0?`<div class="mcl">${trophy(sb.tr,1)}</div>`:'')(DEMO||HER?null:sgSnap())}<div class="r3"><span class="mcid">${avr(tg,L,'','',DEMO?'':'me')}<span class="nm">${esc(tg)}</span></span>${bn?`<small>Member since<br>${bn}</small>`:''}</div></div><div class="mcs" aria-hidden="true">${METAL.map((x,k)=>`<i class="${k<=i?'h':''}" style="background:${x[1]}"></i>`).join('')}</div><p class="mcn">${nx?`${METAL[i+1][0]} card at level ${nx[0]}. ${(cum(nx[0])-S.tot).toLocaleString()} XP to go.`:'The top card. There is nothing above this.'}</p>${DEMO?'':avSetHTML()}`)}
 // the Siege button, on Today and under the zones
 function siegeBtn(){if(window.HERBTN)return HERBTN();const sg=get('sg.v1')||{},sn=get('hub.today.v1')||{},mx=(()=>{const fr=sn.date===today(),d=fr?(sn.cd!=null?sn.cd:sn.done||0):0,tt=fr?(sn.ct||sn.total||1):1,sh=d/tt;return d>0?1+(sh>=.25)+(sh>=.5)+(sh>=.8):1})(),used=sg.used&&sg.used.d===today()?sg.used.n:0,left=Math.max(0,mx-used),cr=Math.floor((S.tot||0)/10)+(sg.loot||0)-(sg.spent||0);
-return `<button class="sgcta" data-go="siege">${head('siege',44)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l4-3 4 3 4-3 4 3v12z"/><path d="M9 21v-5h6v5M4 9h16"/></svg><span><b>Siege</b><span>${left?`${left} raid${left===1?'':'s'} ready`:'Finish a directive for another raid'} · ${cr.toLocaleString()} credits</span></span><em>Play →</em></button>`}
+return `<button class="sgcta" data-go="siege">${head('siege',44)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l4-3 4 3 4-3 4 3v12z"/><path d="M9 21v-5h6v5M4 9h16"/></svg><span><b>Siege</b><span>${left?`${left} raid${left===1?'':'s'} ready`:'Finish a directive for another raid'} · ${cr.toLocaleString()} gold</span></span><em>Play →</em></button>`}
 // everything due in the Dojo today, both halves
 const djDue=t=>[['dojo',S.R.ds],['sanctum',S.R.sn]].flatMap(([z,src])=>on(z,t)&&src?dueOn(src,t).map(h=>({z,n:h.n,ok:((src.done||{})[t]||[]).includes(h.id)})):[]);
 function renderDay(Q,n,needN){
@@ -3429,7 +3429,7 @@ My goals:
 const BACKUP_KEYS=k=>/^(tb\.|ds\.|sn\.|ml\.|hub\.|wfplan|lg\.)/.test(k)&&k!=='hub.proof.v1';
 function settingsHTML(){
  return `<div class="ph"><h2>Settings</h2><button class="x" data-close aria-label="Close">×</button></div>
- <h3 style="border:0;padding:0;margin-top:14px">Version</h3><div class="seg" role="group" aria-label="Version"><button data-ver="him" aria-pressed="${!HER}">Men's</button><button data-ver="her" aria-pressed="${HER}">Women's</button></div><p class="small muted" data-nw>${HER?'You have Haven. Your Siege base is saved.':'The women\'s version swaps Siege for Haven, a home that grows with you.'} XP, streak, food, training and friends are the same in both, and all your XP counts as credits in each.</p>
+ <h3 style="border:0;padding:0;margin-top:14px">Version</h3><div class="seg" role="group" aria-label="Version"><button data-ver="him" aria-pressed="${!HER}">Men's</button><button data-ver="her" aria-pressed="${HER}">Women's</button></div><p class="small muted" data-nw>${HER?'You have Haven. Your Siege village is saved.':'The women\'s version swaps Siege for Haven, a home that grows with you.'} XP, streak, food, training and friends are the same in both, and all your XP counts in each.</p>
  <h3>Your zones</h3><p class="small muted">Run only what you care about. Switched-off zones leave your directives, weekly target and commendations. Their saved data stays put.</p>
  ${ZV.map(z=>`<div class="tg" style="--c:var(--${z})"><div><b>${Z[z].n}</b><span>${Z[z].d}</span></div><button class="sw" role="switch" aria-checked="${von(z)}" data-zone="${z}" aria-label="${Z[z].n}"></button></div>${z==='dojo'&&von(z)?[['dojo','Daily standards','The things you do every day'],['sanctum','Mind practices',Z.sanctum.d]].map(([k,n,d])=>`<div class="tg sub" style="--c:var(--dojo)"><div><b>${n}</b><span>${d}</span></div><button class="sw" role="switch" aria-checked="${!!G.zones[k]}" data-part="${k}" aria-label="${n}"></button></div>`).join(''):''}`).join('')}
  <details style="margin-top:12px"><summary class="small" style="cursor:pointer;min-height:36px;color:var(--ink)">How points work, and why fewer zones can still win</summary>${pointsHTML()}</details>

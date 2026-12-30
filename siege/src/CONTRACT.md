@@ -3,8 +3,37 @@
 Siege is one page built from `siege/src/` by `python3 siege/build.py` → `siege/index.html`.
 All `.js` files are joined in name order into **one script block with one shared scope**, so a name defined in one file is visible in the others. Never edit `siege/index.html` directly.
 
-Theme: a dark, gritty night city (Gotham-style mood: rain, searchlights, gothic stone, brass and gold on black). Serious and premium, never campy. **Don't use DC names, logos or the bat symbol** (trademark).
-Rules that never change: no AI or API calls; nothing bought with real money; credits only come from real-life XP and raids; works offline; save key `sg.v1` (synced; old saves must keep loading); A$/metric/Australian English in text.
+Theme: a bright, chunky Viking village in permanent daytime (`siege/VIKING.md`). All artwork and names are our own: never copy a game character, logo or name.
+Rules that never change: no AI or API calls; nothing bought with real money; gold (`credits()` in code) only comes from real-life XP and raids; works offline; save key `sg.v1` (synced; old saves must keep loading); A$/metric/Australian English in text.
+
+## Viking names (30 Dec 2026)
+Siege is a Viking village now (`siege/VIKING.md` has the design). Only names, words and looks changed: every key, number, size and save field is as before.
+Older sections below still use the old names. What a player reads today:
+
+| Key or old word | Name now | | Key or old word | Name now |
+|---|---|---|---|---|
+| credits | gold | | Intel | runes (1 rune, 2 runes) |
+| `th` Manor | Hall | | `barracks` Armoury | War Lodge |
+| `yard` Crew yard | War Camp | | `vault` Vault | Treasure Hoard |
+| `flats` Flats | Hut | | `gym` / `diner` / `dojo` | The Forge / The Feast Hall / The Shield Ring |
+| `office` / `study` | The Trading Post / The Seer's Hut | | `cannon` Turret | Ballista |
+| `tower` Sniper nest | Archer Tower | | `mortar` Mortar pit | Stone Thrower |
+| `kennel` Guard kennel, dogs | Wolf Den, wolves | | `flak` Flak gun | Sky Harpoon |
+| `hose` Water cannon | Frost Horn | | `coil` Fuse box | Thor's Stone (hidden: Mossy mound) |
+| `gat` Gatling nest | Dragon's Breath | | `wall` Barricade | Wall |
+| `mine` / `spikes` / `oil` | Fire Pot / Spike Pit / Black Ice | | `tree` / `lamp` / `bench` | Pine / Torch / Log Bench |
+| `flag` / `gargoyle` / `statue` | Raven Banner / Dragon Post / Odin Statue | | `fountain` / `truck` / `board` | Sacred Spring / Roast Spit / Rune Stone |
+| `court` / `garage` / `helipad` | Duelling Ring / Boat Shed / Stone Circle | | field kit | war paint |
+| `brawler` Davo | Bjorn | | `archer` Nev | Astrid |
+| `breaker` Smoko | Olaf | | `heavy` Merv | Halvar |
+| `blur` Tina | Sigrun | | `warden` The Landlord, Rent's due (`slam`) | The Jarl, Thunder Call |
+| `glider` Squeegee | Brynhild | | `mender` Doc Fetlock | Eir |
+| `shade` The Audit | Skuld | | `spark` Tripswitch | Thora |
+| `titan` Roadworks | Grimnir | | `thief` Des and Kevin | Ketil (and Muninn the raven) |
+| city, block, base | village | | restored district (`G.proj`) | beacon |
+
+Your own troops are "warriors" or "crew"; "raiders" is anyone attacking a village. Leagues: Oar, Shield, Axe, Wolf, Raven, Dragon, Valhalla (same list in `hub/index.html`).
+Chapters: The Fishing Coast, The Pine March, The Iron Hills, The Frozen Reach, Valhalla's Gate. Plurals go through `plur()` and `uiN()`.
 
 ## Who owns what (updated 24 Dec 2026)
 | File | What's in it |

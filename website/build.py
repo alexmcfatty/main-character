@@ -73,7 +73,7 @@ for tag, f in (('__ENGINE__', 'engine.js'), ('__KIT__', 'kit.js'), ('__GROW__', 
 lang = re.sub(r'<link href="(https://fonts\.googleapis\.com/css2[^"]+)" rel="stylesheet">', r'''<link href="\1" rel="stylesheet" media="print" onload="this.media='all'">''', lang)
 (OUT / 'lang.html').write_text(lang)
 shutil.copytree(ROOT / 'lang' / 'packs', OUT / 'lang', dirs_exist_ok=True, ignore=shutil.ignore_patterns('.*'))
-shutil.copytree(ROOT / 'siege' / 'crew', OUT / 'crew', dirs_exist_ok=True)   # Siege's raider pictures
+shutil.copytree(ROOT / 'siege' / 'vk', OUT / 'vk', dirs_exist_ok=True)   # the Viking village's pictures
 # Haven, the women's version of Siege's spot: one page plus its pictures, downloaded only when opened. The look and words go inside the hub
 import runpy
 runpy.run_path(str(ROOT / 'haven' / 'build.py'))
@@ -100,7 +100,7 @@ for f in (WEB / 'pwa').iterdir():
 # the offline worker gets a list of every file and its fingerprint, so phones only download what changed
 CORE = [*PAGES, *EXTRAS, 'manifest.webmanifest', 'icon-192.png'] + sorted('masters/' + f.name for f in (WEB / 'masters').glob('*.jpg'))
 def print_of(f): return hashlib.sha256((OUT / f).read_bytes()).hexdigest()[:16]
-LAZY = ['haven.html'] + sorted('haven/' + f.name for f in (OUT / 'haven').iterdir() if f.suffix in ('.webp', '.jpg')) + ['foods-au.json', 'foods-extra.json', 'foods-brands.json', 'food-voice.js', 'bible-kw.json', 'lang.html'] + sorted('him/' + f.name for f in (OUT / 'him').iterdir() if not f.name.startswith('.')) + sorted('lang/' + f.name for f in (OUT / 'lang').glob('*.json')) + sorted('crew/' + f.name for f in (OUT / 'crew').iterdir() if f.is_file() and not f.name.startswith('.'))
+LAZY = ['haven.html'] + sorted('haven/' + f.name for f in (OUT / 'haven').iterdir() if f.suffix in ('.webp', '.jpg')) + ['foods-au.json', 'foods-extra.json', 'foods-brands.json', 'food-voice.js', 'bible-kw.json', 'lang.html'] + sorted('him/' + f.name for f in (OUT / 'him').iterdir() if not f.name.startswith('.')) + sorted('lang/' + f.name for f in (OUT / 'lang').glob('*.json')) + sorted('vk/' + f.name for f in (OUT / 'vk').glob('*.pack'))
 sw = (WEB / 'pwa' / 'sw.js').read_text()
 for tag, L in (('__CORE__', CORE), ('__LAZY__', LAZY)):
     assert sw.count(tag) == 1

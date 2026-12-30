@@ -1,9 +1,9 @@
 // ---------- night raid (Economy): gives defences a purpose, offline, no server ----------
-// Once a day, on the first open after at least one core directive is done, a typical crew raids YOUR saved block in the
-// headless sim (35-sim.js). Defenders never lose anything; holding pays a reward (credits = XP + raids, per the contract).
-// 0 stars "Held": +25% of your Manor tier's 3-star loot and +4 Intel. 1 star "Held, barely": +15% and +2. 2-3 stars: nothing.
+// Once a day, on the first open after at least one core directive is done, a typical crew raids YOUR saved village in the
+// headless sim (35-sim.js). Defenders never lose anything; holding pays a reward (gold = XP + raids, per the contract).
+// 0 stars "Held": +25% of your Hall tier's 3-star loot and +4 runes. 1 star "Held, barely": +15% and +2. 2-3 stars: nothing.
 const NIGHT_PAY=[[.25,4],[.15,2]];
-const plur=n=>/(x|ch|sh)$/.test(n)?n+'es':n+'s';
+const plur=n=>/( ice|'s breath)$/i.test(n)?n:/(x|ch|sh)$/.test(n)?n+'es':n+'s';
 function nightRaid(){if(BATTLE||RESULT||EDIT)return false;if(G.def&&G.def.d===today())return false;if(!(life().cd>0))return false;
  const M=thL();let h=7;for(const c of today())h=(h*31+c.charCodeAt(0))|0;
  let r=null;try{r=simRun({manorLv:M,base:{id:300,tl:M,name:'Night raid',b:G.b},profile:'typ',seed:Math.abs(h)%100000+1,deploy:Math.abs(h)%2?'spread':'focused'})}catch(e){console.warn('night raid',e);return false}

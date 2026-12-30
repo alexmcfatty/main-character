@@ -1,4 +1,4 @@
-// ---------- Raiders on the map: which pose, when, and where (figures: 46-heroes.js and 47-*.js) ----------
+// ---------- Raiders on the map: which pose, when, and where (pictures: 48-vk-crew.js) ----------
 // Unknown troop kinds borrow a figure by archetype, so nothing is ever invisible.
 const FX_ARCHC={};
 function fxArch(k){if(FX_ARCHC[k])return FX_ARCHC[k];const t=T[k]||{};return FX_ARCHC[k]=t.hero?'hero':t.air||t.fly?'fly':t.tg==='heal'||t.heal?'medic':t.chain?'spark':t.cloak?'shade':t.spd>2.4?'speed':t.sp>9?'titan':'generic'}
@@ -7,7 +7,7 @@ const fxKScale=k=>HERO.h(k);
 // attack timing: seconds of wind-up before the hit, seconds after it, and where in the animation the hit lands
 const CR_AT={brawler:[.3,.42,.58],archer:[.28,.46,.46],breaker:[.2,.5,.4],heavy:[.55,.6,.58],blur:[.13,.24,.6],warden:[.42,.52,.6],glider:[.4,.55,.56],mender:[.34,.5,.56],shade:[.36,.5,.56],spark:[.42,.55,.54],titan:[.72,.7,.6],thief:[.2,.5,.34]};
 // how far one full run cycle carries each of them, in units
-const CR_ST={brawler:.8,archer:.92,breaker:.62,heavy:.72,blur:1.45,warden:.95,mender:.66,shade:.95,spark:.86,titan:.92,thief:.66,glider:1.6};
+const CR_ST={brawler:.74,archer:.7,breaker:.58,heavy:.62,blur:1.4,warden:.85,mender:.52,shade:.8,spark:.58,titan:.74,thief:.62,glider:1.6};
 // Draws a raider at feet X,Y (already lifted for flyers); s = standing height in tile widths. Also draws the knocked-out exit:
 // the battle scene hands over each fallen raider once a frame, tipping `tilt` from 0 as it fades.
 function fxCrewAny(u,X,Y,s,fxs,back,ph,mv,aq,tilt){
@@ -18,15 +18,15 @@ function fxCrewAny(u,X,Y,s,fxs,back,ph,mv,aq,tilt){
 const CR_KO=2.1;
 function crewKO(u,tilt){let e;const c=FX_CORPSE.find(c=>c.u===u);if(c){if(!c._k){c._k=1;c.t=CR_KO;crewSay(u,'ko')}e=1-c.t/CR_KO}else e=Math.min(1,Math.abs(tilt)/1.4);e=fxClamp(e,0,1);
  const [X,Y]=P(u.x,u.y),fxs=u.dx-u.dy>=0?1:-1,q=Math.min(1,e*1.25),fall=fxAir(u)?tw*.75*Math.max(0,1-(e/.22)*(e/.22)):0,H=HERO.h(u.k)*HERO.sz(u.lv)*CR_MAP;
- cx.globalAlpha=e<.8?1:Math.max(0,(1-e)/.2);fxEll(X,Y,tw*H*.3,tw*H*.13,'rgba(10,12,28,.42)');HERO.draw(u.k,u.lv||1,X,Y-fall,H,fxs,false,'ko',RM?.6:q);cx.globalAlpha=1}
+ cx.globalAlpha=e<.8?1:Math.max(0,(1-e)/.2);fxEll(X,Y,tw*H*.3,tw*H*.13,'rgba(20,50,10,.32)');HERO.draw(u.k,u.lv||1,X,Y-fall,H,fxs,false,'ko',RM?.6:q);cx.globalAlpha=1}
 // the raid is won: from the last blow until the result card is closed (worked out once a frame)
 let crewWT=-1,crewWV=false;
 function crewWon(){if(crewWT===TIME)return crewWV;crewWT=TIME;const b=BATTLE;return crewWV=b?!!(b.over&&fxStars(b).some(Boolean)):!!(RESULT&&RESULT.stars>0)}
 // u is a live raider. Only underscore fields are written here: gameplay values are never touched.
 // u.idle=1 crew standing about at home, u.win=1 victory, u.slip>0 flat on their back in the oil
-// people on the map, sized against doors and windows rather than towering over roofs (menu pictures keep full size)
-const CR_MAP=.62;
-function drawTroop(u){const [X,Y0]=P(u.x,u.y),k=u.k,D=HERO.D(k),H=HERO.h(k)*HERO.sz(u.lv)*(cx.canvas&&cx.canvas.id!=='cv'?1:CR_MAP)*(u.idle?.9:1),big=HERO.h(k)>1.07,cv0=cx.canvas;
+// how big people are on the map: their pictures are one tile tall, so this is a person's height in tiles
+const CR_MAP=.56;
+function drawTroop(u){const [X,Y0]=P(u.x,u.y),k=u.k,H=HERO.h(k)*HERO.sz(u.lv)*(cx.canvas&&cx.canvas.id!=='cv'?1:CR_MAP)*(u.idle?.82:1),big=k==='heavy'||k==='titan'||k==='warden',cv0=cx.canvas;
  if(cv0&&cv0.id!=='cv'){crewPic(u,X,Y0,H);return} // small menu pictures
  const home=!!u.idle,air=fxAir(u)&&!home;
  if(u._t0==null){u._t0=TIME;u._sd=Math.random()*9;if(!home){crewSay(u,'deploy');if(!RM)for(let i=0;i<5;i++){const an=Math.random()*FX_TAU;fxP('smk',u.x,u.y,.05,Math.cos(an)*.6,Math.sin(an)*.6,.1,.6,'',.16)}}}
@@ -42,15 +42,15 @@ function drawTroop(u){const [X,Y0]=P(u.x,u.y),k=u.k,D=HERO.D(k),H=HERO.h(k)*HERO
  if(u._hp!=null&&u.hp<u._hp-.01){if(!u._h1){u._h1=1;crewSay(u,'hit')}if(!(TIME-u._hf<.55))u._hf=TIME}u._hp=u.hp;
  const sxd=u.dx-u.dy;if(Math.abs(sxd)>.12||u._fx==null)u._fx=sxd>=0?1:-1;const fxs=u._fx,syd=u.dx+u.dy;if(u._bk==null||Math.abs(syd+.25)>.12)u._bk=syd<-.25;let back=u._bk&&!home;
  const win=u.win||crewWon(),lift=air?tw*(.75+(RM?0:.05*Math.sin(TIME*2.2+sd))):0,r=tw*H*(k==='glider'?.2:big?.33:.25),Y=Y0-lift;
- fxEll(X,Y0,r,r*.42,air?'rgba(10,12,28,.3)':'rgba(10,12,28,.45)');
+ fxEll(X,Y0,r,r*.42,air?'rgba(20,50,10,.26)':'rgba(20,50,10,.34)');
  let pose,q,tilt=0,sx=pop,sy=pop;
  if(u.slip>0&&!air){if(u._sl==null)u._sl=TIME;const t=TIME-u._sl;pose='slip';q=RM?.5:u.slip<.4?.82+.18*(1-u.slip/.4):t<.32?t/.32*.2:.2+(t*.55%1)*.6;back=false;if(!RM)for(let i=0;i<3;i++){const a=TIME*4+i*2.1;fxEll(X-fxs*tw*.42+Math.cos(a)*tw*.13,Y0-tw*.42+Math.sin(a)*tw*.05,1.5,1.5,'#ffe3a8')}}
  else{u._sl=null;if(win){pose='win';q=RM?.2:(TIME*.55+sd)%1;back=false;if(u.win||!crewSay.w){crewSay.w=1;crewSay(u,'win')}}
   else if(aq>=0){pose='atk';q=aq}
-  else if(mv){pose=k==='thief'&&TIME<u._kv?'runk':home&&D.grun?'grun':'run';q=u._ph%1}
+  else if(mv){pose=k==='thief'&&TIME<u._kv?'runk':'run';q=u._ph%1}
   else if(busy&&k!=='thief'){pose='atk';q=0}
   else if(air){pose='idle';q=RM?.1:(TIME*.5+sd)%1}
-  else{const per=home?8+sd*.6:6.5+sd*.5,t=RM?9:(TIME+sd*7)%per,g=home&&D.gidle;if(k==='thief'&&TIME<u._kv){pose='wait';q=(TIME*.5+sd)%1}else if(t<2.9){pose=g?'gfid':'fid';q=t/2.9;if(home&&t<.1)crewSay(u,'home')}else{pose=g?'gidle':'idle';q=RM?.1:(TIME*.5+sd)%1}}
+  else{const per=home?8+sd*.6:6.5+sd*.5,t=RM?9:(TIME+sd*7)%per;if(k==='thief'&&TIME<u._kv){pose='wait';q=(TIME*.5+sd)%1}else if(t<2.9){pose='fid';q=t/2.9;if(home&&t<.1)crewSay(u,'home')}else{pose='idle';q=RM?.1:(TIME*.5+sd)%1}}
   if(!RM&&u._hf!=null&&TIME-u._hf<.2&&pose!=='win'){const f=Math.sin((TIME-u._hf)/.2*Math.PI);tilt=-fxs*.13*f*(big?.5:1);sx=1+.05*f;sy=1-.07*f}}
  const hid=u.cloak>0;if(hid)cx.globalAlpha=RM?.4:.36+.12*Math.sin(TIME*7+sd);
  HERO.draw(k,u.lv||1,X,Y,H,fxs,back,pose,q,tilt,sx===1?0:sx,sy);cx.globalAlpha=1;
@@ -58,7 +58,7 @@ function drawTroop(u){const [X,Y0]=P(u.x,u.y),k=u.k,D=HERO.D(k),H=HERO.h(k)*HERO
  crewMark(u,X,Y-tw*H*pop);
  if(!home&&u.hp<u.max&&!win){const f=u.hp/u.max;fxBar(X,Y-tw*H*(pose==='slip'?.5:1.06)-4,f,tw*(big?.5:.38),f>.5?'#6fbf8f':f>.25?'#e0a94a':'#e0565b')}}
 // the whole figure on a small canvas, however it was set up
-function crewPic(u,X,Y,H){const z=Math.min(H*tw,Y*.9)/H/100,M=cx.canvas.width,s=HERO.render(u.k,u.lv||1,false,'idle',.1,z,z>1.1),wide=u.k==='glider'?Math.min(1,M*.96/(124*z)):1;fxEll(X,Y,24*z,9*z,'rgba(10,12,28,.45)');cx.drawImage(s.c,X-s.ax*wide,Y-s.ay*wide,s.w*wide,s.h*wide)}
+function crewPic(u,X,Y,H){const h=Math.min(H,Y*.9/tw);fxEll(X,Y,tw*h*.26,tw*h*.11,'rgba(20,50,10,.34)');HERO.draw(u.k,u.lv||1,X,Y,h,1,false,'idle',.1)}
 // effects the battle scene hands over: chains of lightning, healing rings, shockwaves, beams
 function fxZig(x1,y1,x2,y2,seg,amp){cx.moveTo(x1,y1);for(let i=1;i<seg;i++){const q=i/seg;cx.lineTo(fxLerp(x1,x2,q)+(Math.random()-.5)*amp,fxLerp(y1,y2,q)+(Math.random()-.5)*amp)}cx.lineTo(x2,y2)}
 function fxExtra(f){const k=f.k;
