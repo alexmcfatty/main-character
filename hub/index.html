@@ -1973,7 +1973,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(b.dataset.deb){const v=($('debin').value||'').trim();if(!v){toast('<b>One line</b>what will you change?','hq');return}G.deb={...G.deb,[b.dataset.deb]:{r:v.slice(0,240),at:today()}};const rp=weekReport(b.dataset.deb);G.ci={w:b.dataset.deb,hit:`${rp.days} of 7 days counted, ${rp.won?'weekly target hit':'weekly target missed'}${rp.best?', best at '+Z[rp.best].a.toLowerCase():''}`,next:v.slice(0,140),at:Date.now()};saveG();render();if(DB&&ME&&mutuals().length){putMsgs();toast(`<b>Check-in shared</b>with ${mutuals().length} ${FON()?'friend':'connection'}${mutuals().length>1?'s':''}`,'hq')}}
 });
 // ---------- the feed: proof posts, vouches and caps ----------
-let WIREPEND=0,AS=null,FEED={},FEEDOK=0,REACTS={},MYR={},MYC={},OPENC=new Set(),SNAP=null,SNAPQ=[],PREVOK=null,myrDirty=0,WF='foryou',QUIETOPEN=0,PWHAT='',COMPO=0,PIMG=null,PTH=null,PVIS=null,lastFeed='';
+let WIREPEND=0,AS=null,FEED={},FEEDOK=0,REACTS={},MYR={},MYC={},OPENC=new Set(),SNAP=null,SNAPQ=[],STHOLD=0,PREVOK=null,myrDirty=0,WF='foryou',QUIETOPEN=0,PWHAT='',COMPO=0,PIMG=null,PTH=null,PVIS=null,lastFeed='';
 const PK='hub.proof.v1';
 const myProofs=()=>{const a=get(PK);return Array.isArray(a)?a:[]};
 const saveProofs=a=>{try{localStorage.setItem(PK,JSON.stringify(a.slice(-60)))}catch(e){toast('<b>Storage full</b>delete some private posts','hq')}};
@@ -2039,7 +2039,7 @@ function checkSnaps(){if(DEMO||!S)return;const items=snapItems(),keys=new Set(it
  if(PREVOK===null){PREVOK=keys;return}
  const posted=postedKeys(),skipped=new Set((G.snapSkip||{})[today()]||[]);
  const rest=items.some(i=>i.k==='q:train'||i.k==='q:recover');if(G.snapOn!==false)items.forEach(i=>{if(gKey(i.k)&&!(rest&&i.k.startsWith('a:'))&&!PREVOK.has(i.k)&&!posted.has(i.k)&&!skipped.has(i.k)&&!SNAPQ.some(x=>x.k===i.k))SNAPQ.push(i)});PREVOK=keys;nextSnap()}
-function nextSnap(){if(!$('snap').hidden||!$('settings').hidden||!$('onb').hidden||!$('lvup').hidden||!$('dwin').hidden)return;const pk=postedKeys();let i;do i=SNAPQ.shift();while(i&&pk.has(i.k));if(i)openSnap(i)}
+function nextSnap(){if(STHOLD||!$('strc').hidden||!$('snap').hidden||!$('settings').hidden||!$('onb').hidden||!$('lvup').hidden||!$('dwin').hidden)return;const pk=postedKeys();let i;do i=SNAPQ.shift();while(i&&pk.has(i.k));if(i)openSnap(i)}
 function openSnapKey(k){const i=snapItems().find(x=>x.k===k);if(i)openSnap(i)}
 // Camera only: photos come from a live camera, never the gallery. Where the browser won't give the page a camera
 // (some embedded views), phones fall back to the system camera via capture; desktops without one can't post photos.
@@ -2133,7 +2133,7 @@ function drawSnap(){const x=SNAP;if(x.img&&x.ft===undefined)x.ft=factLines(x)[0]
  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap">${x.need?`<span class="small muted">${pubN()==='Public'?'Posts publicly':'Posts to your followers'}</span>`:`<div class="seg" role="group" aria-label="Who sees it"><button data-sv="public" aria-pressed="${x.vis==='public'}">${pubN()}</button><button data-sv="private" aria-pressed="${x.vis==='private'}">${VL()}</button></div>`}<button class="btn" id="snap-post" ${x.img||x.words?'':'disabled style="opacity:.45"'}>${x.img?'Post · +'+XPR.proof+' XP':'Post'}</button></div>
  <p class="small muted" style="margin:10px 0 0">${x.need?'Food, training and rest days count once the photo is on your feed. Keep it up: delete the post and the XP goes with it.':x.words?'Friends can like and comment on it. A photo adds +'+XPR.proof+' XP if you have one.':'A photo earns +'+XPR.proof+' XP and friends can like it, which earns more.'}</p>
  <p style="margin:6px 0 0;text-align:center"><button class="skip" id="snap-skip">${x.need?'Later (no XP until it has a photo)':x.words?'Not now':x.sure?'Skip anyway? No proof, no likes.':'Skip this one'}</button></p>`}
-function closeSnap(){$('snap').hidden=true;SNAP=null;setTimeout(nextSnap,400)}
+function closeSnap(){$('snap').hidden=true;SNAP=null;setTimeout(()=>{strNext();nextSnap()},400)}
 async function makePost({k,z,label,xp,cap,vis,img,th,ml,ft}){const gp=gKey(k)&&!!img;if(gp)vis='public';const p={id:Date.now().toString(36),qk:k,d:today(),at:Date.now(),z,label,xp,cap,img:'',vis,...(img&&ft?{ft}:{})};
  if(gp){G.pl=G.pl||{};G.pl[p.d]={...(G.pl[p.d]||{}),[k]:p.id};if(k==='q:protein'||k==='q:fuel'||k==='q:recover'){const a=G.q[p.d]=G.q[p.d]||[];if(!a.includes(k.slice(2)))a.push(k.slice(2))}saveG()}if(img&&ml==null&&/^(q:fuel|q:protein|x:meal)$/.test(k)){const m=mealsLeft(p.d)[0];if(m)ml=m.ml}if(img&&ml!=null){G.mp=G.mp||{};G.mp[p.d]={...(G.mp[p.d]||{}),[ml]:p.id};saveG()}if(img&&labOn('drop')&&dropState().open)p.drop=1;
  if(img){try{if(AS&&(vis==='public'||FOK())){const up=await DB.upload(dataToBlob(img),upVis(vis));p.img=up.id}else p.th=th}catch(x){p.th=th;toast('<b>Photo kept on this device</b>the upload failed','hq')}p.proofAt=Date.now()}
@@ -3065,8 +3065,8 @@ function dayPlan(){const P=G.dp||DPDEF,def=!G.dp;if(DEMO||!S||!S.R)return null;c
  I.sort((a,b)=>(a.at==null?1e5:a.at)-(b.at==null?1e5:b.at));
  return{I,now,up,bed,wf,wt,def}}
 // what to do now: something due in the last 2 hours or the next 15 minutes, otherwise the next thing coming up
-// nothing left on the clock: whatever is still open, training first
-function dpNext(D){const L=D.I.filter(i=>!i.ok&&i.at!=null),n=L.filter(i=>i.at<=D.now+15&&i.at>D.now-120).pop();if(n)return{i:n,now:1};const x=L.find(i=>i.at>D.now);if(x)return{i:x};const o=L.find(i=>i.z==='forge')||L[0]||(D.floor?D.I.find(i=>!i.ok):null);return o?{i:o,late:1}:null}
+// nothing left on the clock: whatever is still open, training first. A photo that's due has its own card just above, so it's skipped here
+function dpNext(D){const ph=photoDue().length,L=D.I.filter(i=>!i.ok&&i.at!=null&&!(ph&&/^data-pdue/.test(i.act||''))),n=L.filter(i=>i.at<=D.now+15&&i.at>D.now-120).pop();if(n)return{i:n,now:1};const x=L.find(i=>i.at>D.now);if(x)return{i:x};const o=L.find(i=>i.z==='forge')||L[0]||(D.floor?D.I.find(i=>!i.ok):null);return o?{i:o,late:1}:null}
 // the button beside it does the thing itself. Anything with its own page or sheet just opens that
 function dpBtn(i){if(i.pk)return`<button class="btn dpb" data-dpa="ate" data-pk="${esc(i.pk)}">${i.b}</button>`;if(i.go)return`<button class="btn dpb" data-dpa="${i.go}"${i.sn?` data-sn="${esc(i.sn)}"`:''}>${i.b}</button>`;
  const a=i.act||'';if(a.startsWith('data-dpx'))return`<button class="btn dpb" ${a}>Done</button>`;if(a.startsWith('data-pdue'))return`<button class="btn dpb" ${a}>Photo</button>`;
@@ -3742,19 +3742,26 @@ function stDecide(a){const k=stKind(a.sport_type||a.type),tb=get('tb.v2')||{},t=
  const T2=stPlan();if(k==='gym'&&mine&&!(T2&&T2.two&&stPlanKind(T2)==='gym')){tbWrite(tb=>{const L=tb.logs.find(l=>l.id===mine.id);if(L){L.sid=a.id;if(!L.dur)L.dur=Math.round((+a.moving_time||0)/60);if(a.average_heartrate)L.hr=Math.round(a.average_heartrate);L.notes=(L.notes?L.notes+' · ':'')+'Strava '+stLabel(a)}});return {v:'attached',name:stName(mine.name)}}
  const T=stPlan();if(!T)return {v:'extra',L:stLogExtra(a),k,rest:!trainDay(S.R.wk,t)};
  const pk=stPlanKind(T),pn=stName(T.name);
- if(k==='gym'&&pk==='gym')return {v:'gymlog',T,pn,k};
+ // sets already ticked in the Forge: they're mid-session there, so don't ask for the weights a second time. Looked at again on the next sync, once it's finished
+ if(k==='gym'&&pk==='gym'){const D=(tb.drafts||{})[[T.pid,T.week,T.day].join('|')];if(D&&(D.ex||[]).some(x=>(x.sets||[]).some(z=>z[2])))return {v:'wait'};return {v:'gymlog',T,pn,k}}
  // the same kind of session as planned always counts as it (a 9 km run on a 5 km day is today's run); the recap notes the difference
  if(k===pk){const g=stGoal(T),km=(+a.distance||0)/1000,mins=(+a.moving_time||0)/60,r=g.km?km/g.km:g.min?mins/g.min:1;
-  return {v:'done',L:stLogPlan(a,T),pn,k,r,goal:g.km?g.km+' km':g.min?g.min+' min':'',got:g.km?(Math.round(km*10)/10)+' km':Math.round(mins)+' min'}}
+  return {v:'done',easy:stEasy(a,T.items),L:stLogPlan(a,T),pn,k,r,goal:g.km?g.km+' km':g.min?g.min+' min':'',got:g.km?(Math.round(km*10)/10)+' km':Math.round(mins)+' min'}}
  return {v:'other',T,pn,pk,k,L:stLogExtra(a,{xt:pn})}}
 function stStats(a){const km=(+a.distance||0)/1000,mv=+a.moving_time||0,mm=x=>Math.floor(x/60)+':'+String(Math.round(x%60)).padStart(2,'0'),k=stKind(a.sport_type||a.type);
  return [km>=.1?(Math.round(km*100)/100)+' km':'',mv?mm(mv):'',km>=.5&&mv&&(k==='run'||k==='walk')?mm(mv/km)+' /km':'',a.average_heartrate?Math.round(a.average_heartrate)+' bpm':''].filter(Boolean).join(' · ')}
+// an easy run that wasn't easy is the most common mistake there is, so say it while it's fresh. Same reading of the plan as easyRule in the Forge
+function stEasy(a,items){const n=String(((items||[]).find(e=>/\/km/.test(e.note||''))||{}).note||''),m=n.match(/^\s*(\d{1,2}):(\d\d)\s*[-–]\s*(\d{1,2}:\d\d)\s*\/km/),h=(n.match(/HR (?:under|below) (\d{2,3})/i)||[])[1],km=(+a.distance||0)/1000,mv=+a.moving_time||0,hr=Math.round(+a.average_heartrate||0);
+ if(!m||!/\beasy\b/i.test(n)||/\bat \d{1,2}:\d\d|\blast \d/i.test(n)||km<.5||!mv||stKind(a.sport_type||a.type)!=='run')return '';const lo=+m[1]*60+ +m[2],pc=mv/km,rg=`${m[1]}:${m[2]} to ${m[3]}`;
+ if(pc<lo-3)return `<p style="margin-top:8px"><b>${Math.round(lo-pc)} s/km too fast.</b> The plan says ${rg}. Easy runs are what let the hard ones work, so hold back next time.</p>`;
+ if(h&&hr>=+h+2)return `<p style="margin-top:8px"><b>Good pace, but your heart rate ran high:</b> ${hr} against a limit of ${h}. Go slower next time, whatever the pace says.</p>`;
+ return `<p style="margin-top:8px"><b>That's how easy should look.</b> ${hr&&h?`Heart rate ${hr}, under ${h}.`:`The plan says ${rg}.`}</p>`}
 function stShow(a,res){const t=today(),need=gateOn(G,t)&&!hasPic(G,t,'train'),kn=STKN[res.k||stKind(a.sport_type||a.type)]||'session',P=$('strcp');if(!P)return;
  const head=`<div class="small" style="color:var(--forge)">From Strava${a.name?' · '+esc(String(a.name).slice(0,40)):''}</div><h2 style="font-size:25px;margin-top:4px">${esc(stStats(a)||stLabel(a))}</h2>`;
- const photo=need?`<button class="btn wide" data-stc="photo">Post your photo to bank it</button>`:`<button class="btn wide" data-stc="close">Done</button>`;
+ const photo=need?`<div style="display:grid;gap:8px"><button class="btn wide" data-stc="photo">Post your photo to bank it</button><button class="btn g wide" data-stc="close">Later</button></div>`:`<button class="btn wide" data-stc="close">Done</button>`;
  let body='',acts=photo;
  if(res.v==='attached')body=`<p>✓ Matched to the session you already logged: <b>${esc(res.name)}</b>. Strava's time and heart rate were added to it, so nothing doubles up.</p>`;
- else if(res.v==='done')body=`<p>✓ <b>Forge session done: ${esc(res.pn)}.</b>${res.goal&&(res.r>1.15||res.r<.85)?` ${res.r>1?'Longer':'Shorter'} than planned: ${esc(res.got)} against ${esc(res.goal)}, so it's logged as you did it.`:''} Your plan moves on to the next session.</p>`;
+ else if(res.v==='done')body=`<p>✓ <b>Forge session done: ${esc(res.pn)}.</b>${res.goal&&(res.r>1.15||res.r<.85)?` ${res.r>1?'Longer':'Shorter'} than planned: ${esc(res.got)} against ${esc(res.goal)}, so it's logged as you did it.`:''} Your plan moves on to the next session.</p>${res.easy||''}`;
  else if(res.v==='extra')body=`<p>Logged in the Forge as an extra ${kn}. It earns XP like any session.${res.rest?' Today was planned as a rest day, so keep the next one easy.':''}</p>`;
  else if(res.v==='other'){body=`<p>Not today's planned session. Today's plan was <b>${esc(res.pn)}</b>. This ${kn} is logged in the Forge as an extra.</p><p class="small muted" style="margin-top:8px">Did it replace ${esc(res.pn)}? If not, the Forge stays open until you do ${esc(res.pn)}.</p>`;
   acts=`<div style="display:grid;gap:8px"><button class="btn wide" data-stc="replaced">Yes, it replaced it</button><button class="btn g wide" data-stc="still">No, I'll still do it</button></div>`}
@@ -3764,14 +3771,16 @@ function stShow(a,res){const t=today(),need=gateOn(G,t)&&!hasPic(G,t,'train'),kn
   body=`<p>Today's plan is <b>${esc(res.pn)}</b>. Fill in what you lifted and it's logged in the Forge.</p><p class="small muted" style="margin-top:6px">Did something different? Rename an exercise to what you did, or add one. New names get their own history in the Forge.</p><div class="stlog">${ex.map((x,i)=>`<div class="stex"><input class="stn" maxlength="60" value="${esc(x.n)}" aria-label="Exercise name">${(x.sets||[]).map((z,j)=>`<div class="strow"><span class="small muted">Set ${j+1}</span><input inputmode="decimal" data-sw="${i}.${j}" value="${esc(z[0]||'')}" placeholder="kg" aria-label="${esc(x.n)} set ${j+1} weight"><span class="small muted">×</span><input inputmode="numeric" data-sr="${i}.${j}" value="${esc(String(z[1]||'').replace(/[^0-9]/g,''))}" placeholder="reps" aria-label="${esc(x.n)} set ${j+1} reps"></div>`).join('')}</div>`).join('')}</div>`;
   acts=`<div style="display:grid;gap:8px"><button class="btn g wide" data-stc="addex">+ Add an exercise</button><button class="btn wide" data-stc="savegym">Save session</button><button class="btn g wide" data-stc="asextra">Log it as an extra workout</button></div>`}
  P.innerHTML=head+body+`<div style="margin-top:14px">${acts}</div>`;P._a=a;P._r=res;P._h=head;$('strc').hidden=false}
-function stNext(){if(typeof modalUp==='function'&&modalUp())return;const x=STQ.shift();if(x)stShow(x.a,x.res)}
+// comes before the plain photo prompt (nextSnap waits for it), because it asks for the photo itself
+function strNext(){if(typeof modalUp==='function'&&modalUp())return;const x=STQ.shift();if(x)stShow(x.a,x.res)}
 function stAfterSync(cur){const t=today(),seen=get(STR_SEEN)||{},fresh=(cur.acts||[]).filter(a=>a.start_date_local.slice(0,10)===t&&!a.back&&!a.late&&!seen[a.id]);if(!fresh.length)return;
- fresh.forEach(a=>{seen[a.id]=Date.now();const res=stDecide(a);if(res)STQ.push({a,res})});put(STR_SEEN,seen);SYNC.scan();render();stNext()}
+ STHOLD=1;try{fresh.forEach(a=>{const res=stDecide(a);if(res&&res.v==='wait')return;seen[a.id]=Date.now();if(res)STQ.push({a,res})});put(STR_SEEN,seen);SYNC.scan();strNext()}finally{STHOLD=0}render()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-stc]');if(!b)return;const P=$('strcp'),a=P._a,res=P._r,act=b.dataset.stc,t=today();
  const finish=label=>{const need=act!=='still'&&act!=='asextra'&&gateOn(G,t)&&!hasPic(G,t,'train');SYNC.scan();render();
   if(need){P.innerHTML=(P._h||'')+`<p>✓ ${esc(label||'Logged in the Forge.')}</p><div style="margin-top:14px;display:grid;gap:8px"><button class="btn wide" data-stc="photo">Post your photo to bank it</button><button class="btn g wide" data-stc="close">Later</button></div>`}
-  else{$('strc').hidden=true;toast('<b>Logged in the Forge</b>'+esc(label||''),'forge');stNext()}};
- if(act==='close'){$('strc').hidden=true;stNext();return}
+  else{$('strc').hidden=true;toast('<b>Logged in the Forge</b>'+esc(label||''),'forge');strNext()}};
+ if(act==='close'||act==='photo')SNAPQ=SNAPQ.filter(i=>i.k!=='q:train'); // asked here already
+ if(act==='close'){$('strc').hidden=true;strNext();nextSnap();return}
  if(act==='photo'){$('strc').hidden=true;const L=(get('tb.v2')||{}).logs||[],lg=L.filter(l=>String(l.sid)===String(a.id)).pop();openSnap({k:'q:train',z:'forge',label:lg&&lg.pid!=='other'?stName(lg.name):devPub(a.sport_type||a.type),xp:100});return}
  if(act==='replaced'){stReplaced(res.T,res.L);finish(`Plan moved on: ${res.pn} counted as replaced.`);return}
  if(act==='still'){finish(`${res.pn} is still on for today.`);return}
@@ -3787,7 +3796,7 @@ async function stSync(force){if(!stravaOn()||STBUSY||DEMO||!window.MC_SB||!SYNC.
  try{const after=s.last&&s.acts.length?Math.floor(s.last/1000)-7*86400:0,j=await stCall('activities',after?{after}:{});
   const cur=getSt();if(!cur.athlete){STBUSY=0;renderStrava();return}
   const n=stAdd(cur,j.activities);if(j.athlete&&j.athlete.name)cur.athlete=j.athlete;cur.last=Date.now();put(SK,cur);SYNC.scan();STBUSY=0;
-  if(n.now)stAfterSync(cur);render()}
+  stAfterSync(cur);render()}
  catch(e){STBUSY=0;STERR=e.message||'Sync failed';if(e.code==='not_connected'||e.code==='strava_auth'){const cur=getSt();cur.athlete=null;put(SK,cur);SYNC.scan()}renderStrava()}}
 async function stBoot(){try{pushCheck()}catch(e){}if(!stravaOn()||DEMO)return;let p=null;try{p=JSON.parse(sessionStorage.getItem(ST_CODE)||'null');sessionStorage.removeItem(ST_CODE)}catch(e){}
  if(p&&p.code){STBUSY=1;renderStrava();try{const j=await stCall('exchange',{code:p.code,scope:p.scope}),cur=getSt();cur.athlete=j.athlete;cur.last=0;put(SK,cur);SYNC.scan();STBUSY=0;toast('<b>Strava connected</b>'+esc(j.athlete&&j.athlete.name||''),'forge');await stSync(true)}

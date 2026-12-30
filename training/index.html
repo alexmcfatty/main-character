@@ -297,6 +297,8 @@ footer{border-top:1px solid var(--line);padding-block:18px}
 .grow>i{width:11px;height:11px;border-radius:50%;border:2px solid var(--line)}.grow>i.nw{border-color:var(--gold)}.grow>i.ok{background:var(--good);border-color:var(--good)}.grow>i.no{background:var(--soft);border-color:var(--soft)}.gadd{color:var(--goldl)}
 .gbar p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;font-size:14px;color:var(--soft)}.gbar p b{color:var(--ink)}.gbar>div{height:8px;border-radius:8px;background:var(--s2);overflow:hidden;margin:7px 0 10px}.gbar i{display:block;height:100%;background:var(--gold);border-radius:8px}
 .ghms{display:flex;gap:10px;margin-top:12px}.ghms label{flex:1;min-width:0}.ghms input{width:100%;min-height:50px;font-size:20px;text-align:center}.gask{border-color:var(--gold);margin-top:14px}
+.rbox{margin-top:16px}.rbox small{display:block;font-size:13px;color:var(--soft);font-weight:500}.rbox .gnx{align-items:flex-start}.rbox .dim2{color:var(--soft);font-weight:600}.rbox .gr>b{font-size:18px}.rbox h4{font-size:16px;margin:18px 0 6px}
+.kb{height:120px;margin-top:34px}.kb em{position:absolute;top:-20px;left:-8px;right:-8px;text-align:center;font-style:normal;font-size:12px;font-weight:600;color:var(--ink)}.kb .pl{background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}.kb .pl i{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(var(--goldl),var(--gold));border-radius:4px 4px 0 0}
 </style>
 </head>
 <body>
@@ -1133,6 +1135,24 @@ function goalsBox(){const p=prog(),G=planGoals();if(!G.length)return '';const T=
  ${nx?`<small style="margin-top:10px">Next test · ${esc(nice(nx.date))}, ${inD(nx.date)}</small><div class="gnx"><div><h3>${nx.k==='run'?esc(kmLbl(nx.km)):esc(nx.n)}</h3></div><div class="gr"><span class="big">${tgt(nx)||'All out'}</span>${nx.k==='run'&&nx.t?`<small>${perKm(nx.t,nx.km)}</small>`:''}</div></div>`:''}
  ${say&&ahead?`<div class="rule"><b>${esc(kmLbl(lr.km))}: ${HMS(lr.res.t)}</b><span>${esc(say)}</span></div>`:''}
  <div class="gcols">${runs.length?`<div><h4>Running</h4>${runs.map(row).join('')}</div>`:''}${lifts.map(x=>`<div><h4>${esc(x.n)}</h4><div class="gbar"><p><span>${x.b?`Best set so far <b>${x.b.w} kg × ${x.b.r}</b>`:'No sets logged yet'}</span><span>Goal <b>${x.top.kg} kg × ${x.top.r}</b></span></p><div><i style="width:${x.pc}%"></i></div></div>${x.L.map(row).join('')}</div>`).join('')}</div></div>`}
+// ---------- running: weekly distance, and whether the easy runs were easy ----------
+// Runs come from the watch (Strava or Garmin, as the hub saved them) plus anything logged by hand here on a day the watch has nothing for.
+function runList(from){const jp=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')||{}}catch(e){return{}}},out=[],add=(id,d,km,sec,hr)=>{if(d>=from&&km>=.3&&!out.some(x=>x.date===d&&Math.abs(x.km-km)<Math.max(.3,km*.06)))out.push({id:String(id),date:d,km,sec:sec||0,hr:Math.round(hr||0)})};
+ (jp('hub.strava.v1').acts||[]).forEach(a=>{if(a&&/run/i.test(a.sport_type||a.type||''))add(a.id,String(a.start_date_local||'').slice(0,10),(+a.distance||0)/1000,+a.moving_time,+a.average_heartrate)});
+ (jp('hub.garmin.v1').acts||[]).forEach(a=>{if(a&&/run/i.test(a.type||''))add(a.id,String(a.start||'').slice(0,10),(+a.dist||0)/1000,+a.dur,+a.hr)});
+ const dev=new Set(out.map(x=>x.date));S.logs.forEach(l=>{if(l.sample||l.date<from||dev.has(l.date))return;(l.ex||[]).forEach(x=>{if(!/\brun\b|time trial|marathon|parkrun|interval|threshold|hill repeats/i.test(x.n))return;const km=x.sets.reduce((t,q)=>{const m=q[2]&&String(q[1]).match(/^(\d+(?:\.\d+)?)\s*km/i);return t+(m?+m[1]:0)},0);if(km)out.push({id:'l'+l.id,date:l.date,km,sec:0,hr:0,log:l})})});
+ return out.sort((a,b)=>a.date<b.date?-1:1)}
+// "5:20-6:00/km, easy, HR under 157", but only when the whole run is meant to be easy
+function easyRule(n){n=String(n||'');const m=n.match(/^\s*(\d{1,2}:\d\d)\s*[-–]\s*(\d{1,2}:\d\d)\s*\/km/),h=n.match(/HR (?:under|below) (\d{2,3})/i);return m&&/\beasy\b/i.test(n)&&!/\bat \d{1,2}:\d\d|\blast \d/i.test(n)?{lo:secs(m[1]),hi:secs(m[2]),hr:h?+h[1]:0}:null}
+function runRule(x){const p=prog(),l=x.log||S.logs.find(l=>String(l.sid||'')===x.id&&l.pid===p.id)||S.logs.find(l=>l.date===x.date&&l.pid===p.id&&!l.sid);if(!l||l.pid!==p.id||!l.week||!inRun(l))return null;const d=(daysFor(p,l.week)||[])[l.day];return d?{name:sName(d[0]),rule:d[1].map(e=>easyRule(e[4])).find(Boolean)||null}:null}
+// 3 s/km of slack: a watch isn't more exact than that
+function easyCheck(x,R){if(!R||!x.sec)return null;const pc=x.sec/x.km,fast=pc<R.lo-3,hot=R.hr&&x.hr>=R.hr+2;return fast||hot?{ok:0,t:fast?Math.round(R.lo-pc)+' s/km too fast':'heart rate over '+R.hr}:{ok:1,t:'easy enough'}}
+function runBox(){const p=prog(),T=logDay(),tw=monday(T),from=addDay(tw,-49),R=runList(from<ago(30)?from:ago(30));let plan=0;if(p.custom||p.goal==='endurance'){const X=fpWeeks(p),w=X.W.find(x=>x.mon===tw);plan=w&&w.km?parseFloat(w.km)||0:0}
+ if(!R.length&&!(plan>=8))return '';const wk=[...Array(8)].map((_,i)=>{const m=addDay(tw,(i-7)*7),e=addDay(m,6);return{m,km:R.filter(x=>x.date>=m&&x.date<=e).reduce((t,x)=>t+x.km,0)}}),now=wk[7].km,mx=Math.max(plan,1,...wk.map(x=>x.km)),k1=v=>String(Math.round(v*10)/10);
+ const long=R.filter(x=>x.date>=ago(30)).reduce((a,x)=>x.km>a.km?x:a,{km:0}),cap=(p.rules||[]).some(x=>/10% past/i.test(x)&&/longest/i.test(x)),E=R.map(x=>[x,runRule(x)]).filter(([x,q])=>q&&q.rule&&x.sec).slice(-5).reverse().map(([x,q])=>[x,q,easyCheck(x,q.rule)]);
+ return `<div class="box rbox"><div class="gnx"><div><small>Running this week</small><h3>${k1(now)}${plan?` <span class="dim2">of ${k1(plan)}</span>`:''} km</h3></div>${long.km?`<div class="gr"><small>Longest in 30 days</small><b>${k1(long.km)} km</b>${cap?`<small>keep any run under ${k1(Math.floor(long.km*11)/10)} km</small>`:''}</div>`:''}</div>
+ <div class="vbars kb">${wk.map((x,i)=>`<div class="${i===7&&plan>now?'pl':''}" style="height:${(i===7?Math.max(plan,now):x.km)/mx*100}%">${i===7&&plan>now?`<i style="height:${now/plan*100}%"></i>`:''}<em>${x.km>=.5||i===7?Math.round(x.km):''}</em><span>${i===7?'Now':i%2?esc(short(x.m)):''}</span></div>`).join('')}</div>
+ ${E.length?`<h4>Were your easy runs easy?</h4>${E.map(([x,q,v])=>`<div class="grow"><i class="${v.ok?'ok':'no'}"></i><span><b>${esc(q.name)}</b><small>${esc(nice(x.date))}</small></span><span class="gr"><b class="${v.ok?'up':''}">${HMS(x.sec/x.km)}/km${x.hr?' · '+x.hr:''}</b><small>${esc(v.t)}</small></span></div>`).join('')}`:''}</div>`}
 function progress(){
  const p=prog(),B=bests(),tw=monday(td());
  const wkN=s=>S.logs.filter(l=>monday(l.date)===s).length;
@@ -1151,7 +1171,7 @@ function progress(){
  const rel=bwL?['Back squat','Bench press','Deadlift','Overhead press'].filter(n=>B[n]).map(n=>[n,B[n].v/(unit()==='lb'?bwL.kg*2.2046:bwL.kg)]):[];
  const logs=S.logs.map((L,k)=>[L,k]).reverse(),shown=ALL?logs:logs.slice(0,10);
  $('v-progress').innerHTML=`<div class="dh" style="flex-wrap:wrap;margin-bottom:0"><h2>Your progress</h2><button class="btn ghost" data-act="lp">+ Log a past session</button></div>${S.logs.some(l=>l.sample)?'<p class="small dim" style="margin-top:6px">Sample data: it clears when you finish your first real session.</p>':''}
- ${goalsBox()}
+ ${goalsBox()}${runBox()}
  <div class="kpis"><div class="box kpi"><b>${streak}</b><span>week streak (2+ sessions)</span></div><div class="box kpi"><b>${wkN(tw)}/${p.days}</b><span>sessions this week</span></div><div class="box kpi"><b>${(total/1000).toFixed(1)}</b><span>tonnes lifted${unit()==='lb'?' (thousand lb)':''}</span></div><div class="box kpi"><b>${recent}</b><span>new bests in 30 days</span></div></div>
  ${allNotes().length?`<div class="box" id="notesbox" style="margin:14px 0"><h3>Your notes</h3><input id="nq" type="search" placeholder="Search an exercise or word" aria-label="Search your notes"><div class="nl" id="nlist"></div><button class="link" id="nmore" data-act="nall"></button></div>`:''}
  <div class="cols2"><div class="box"><div class="dh" style="flex-wrap:wrap"><h3>Strength trend</h3>${exs.length?`<select id="trsel" style="width:auto;margin:0" aria-label="Exercise">${exs.map(n=>`<option ${n===TR?'selected':''}>${esc(n)}</option>`).join('')}</select>`:''}</div>
