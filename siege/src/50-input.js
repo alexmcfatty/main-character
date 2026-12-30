@@ -105,6 +105,8 @@ window.siegeRender=()=>{uiLay();if(!BATTLE&&!RESULT&&!EDIT){logDay();refresh()}}
 window.siegeFast=secs=>{let n=Math.round(secs*60);while(BATTLE&&!BATTLE.over&&n-->0)step(1/60);return BATTLE&&BATTLE.over?{over:1}:BATTLE&&{t:BATTLE.t,pct:pctOf(BATTLE)}};
 // a picture of the block for a profile card
 window.siegeShot=(w,h)=>scoutPaint({b:G.b,M:thL(),opt:{w,h}});
+// the same picture once every building in it has loaded (used by the hub's profiles)
+window.siegeShotReady=async(w,h)=>{let u='';for(let i=0;i<40;i++){const m=VKMISS;u=siegeShot(w,h);if(VKMISS===m)break;await new Promise(r=>setTimeout(r,300))}return u};
 window.siegeState=()=>({RESULT,MODAL,BATTLE:!!BATTLE,EDIT:!!EDIT});
 window.siegeDeploy=(k,x,y)=>{if(!BATTLE)return false;if(k)BATTLE.pick=k;return deployAt(x,y)};
 window.siegeEcon=()=>{const g=nextGoal(),p=power();return {credits:credits(),intel:intel(),manor:thL(),armoury:armL(),army:armySize(),troops:{...G.tl},raidsLeft:raidsLeft(),stars:starsTot(),trophies:G.tr,league:leagueOf(G.tr).n,spent:G.spent,rank:rankOf(G.spent).n,goal:g&&{n:g.n,cost:g.cost},power:{pct:powPct(p),hp:p.hp,dmg:p.dmg,ready:p.ready,zones:p.z,today:p.td,disc:p.disc,loot:p.loot}}};

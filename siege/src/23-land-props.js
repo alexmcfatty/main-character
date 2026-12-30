@@ -15,9 +15,11 @@ function ctLive(dt){const T=LD.T,wt=T.kind!=='cloud';cx.save();cx.lineCap='round
  if(LD.falls&&vkHas('land.falls_1')){const F=[-4.75,4.1],k=1.12,at=(u,v,z)=>{const p=P(F[0]+(u-1.5)*k,F[1]+(v-1.5)*k);return [p[0],p[1]-z*k*tw*.6124]},c=at(1.5,1.4,.8);if(!ldOff(c[0],c[1],tw*3)){
    if(!RM){cx.strokeStyle='#ffffff';cx.lineWidth=Math.max(1,tw*.045);for(let i=0;i<9;i++){const u=1.03+i*.115,q=(TIME*.85+i*.377)%1,z=1.6*(1-q*q),a=at(u,1.3+.1*q,z),b=at(u,1.3+.1*q,Math.max(0,z-.34));cx.globalAlpha=.75*Math.min(1,q*5,(1-q)*4+.1);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}}
    for(let i=0;i<5;i++){const q=RM?.5:(TIME*.3+i*.2)%1,p=at(.9+i*.3,1.6+q*.25,.1+q*.4),R=tw*(.2+.25*q);cx.globalAlpha=.42*(1-q)*Math.min(1,q*5);cx.drawImage(ldPuff(),p[0]-R,p[1]-R,2*R,2*R)}cx.globalAlpha=1}}
- ldShips();
+ ldShips();ldBeacons();
  if(!RM){const c=ldCloud();for(let i=0;i<3;i++){const u=(TIME*.006+i*.34)%1,p=P(-22+u*78+i*9,34-u*40-i*11),w=tw*(11+i*2);if(p[0]+w<0||p[0]-w>W||p[1]+w/2<0||p[1]-w/2>H)continue;cx.globalAlpha=.30*Math.min(1,u*6,(1-u)*6);cx.drawImage(c,p[0]-w,p[1]-w/2,w*2,w)}}
  cx.restore()}
+// the endless late-game project: every beacon you've lit stands on the grass round your village (the first 24 are drawn)
+function ldBeacons(){if(LD.k!=='home'||BATTLE||!G.proj||!vkHas('lamp_1'))return;for(let i=0;i<Math.min(24,G.proj);i++){const e=i%4,t=1.5+((i>>2)*3.7+e*1.3)%19,x=e===0?-1.1:e===1?t:e===2?N+.7:t,y=e===0?t:e===1?-1.1:e===2?t:N+.7,p=P(x,y);if(ldOff(p[0],p[1],tw*3))continue;cx.globalAlpha=1;vkBlit('lamp_1',x,y,{k:1.5});const z=.98*1.5;bzGlow(p[0],p[1]+tw*.19-z*tw*.62,tw*.55,'#ffb040',RM?.4:.36+.1*Math.sin(TIME*7+i))}}
 let LDF=null;function ldPuff(){if(LDF)return LDF;const c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=64;const z=g.createRadialGradient(32,32,0,32,32,32);z.addColorStop(0,'rgba(255,255,255,1)');z.addColorStop(.5,'rgba(255,255,255,.55)');z.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=z;g.fillRect(0,0,64,64);return LDF=c}
 
 // ---------- over everything ----------

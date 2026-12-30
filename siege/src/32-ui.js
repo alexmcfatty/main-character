@@ -57,9 +57,12 @@ function troopPic(k,lv){const key=k+'|'+(lv||1);if(PICS[key])return PICS[key];
 const PICU={},PICQ=[];let PICT=0;
 const tPic=(k,cls)=>`<span class="pic ${cls||''}" data-pic="t|${k}|${tOpen(k)?tLv(k):1}"><i style="color:${T[k].c}">${TI[k]||'●'}</i></span>`;
 const bPic=(t,l,cls)=>`<span class="pic ${cls||''}" data-pic="b|${t}|${l||1}"><i style="color:${B[t].c}">${BI[t]||'■'}</i></span>`;
-function picUrl(key){if(PICU[key]!=null)return PICU[key];const [w,k,l]=key.split('|');let u='';
+function picUrl(key){if(PICU[key]!=null)return PICU[key];const [w,k,l]=key.split('|'),miss=VKMISS;let u='';
  try{u=w==='s'?(USCOUTS[k]?scoutPaint(USCOUTS[k]):''):w==='t'?(typeof heroPortrait==='function'?heroPortrait(k,+l,256):troopPic(k,+l)):(typeof buildPic==='function'?buildPic(k,+l,192):'')}catch(e){u=''}
+ if(w==='s'&&VKMISS!==miss)picRetry(key);
  return PICU[key]=u||''}
+// a little village picture was drawn before all its buildings had loaded: draw it again shortly
+const PICR={};function picRetry(key){if((PICR[key]=(PICR[key]||0)+1)>25)return;setTimeout(()=>{delete PICU[key];const e=[...document.querySelectorAll('[data-pic]')].filter(x=>x.dataset.pic===key);if(e.length){picUrl(key);e.forEach(picSet)}},350)}
 function picSet(el){const u=PICU[el.dataset.pic];if(!u){el.classList.add('no');return}
  let im=el.querySelector('img');if(!im){im=document.createElement('img');im.alt='';im.draggable=false;el.appendChild(im)}im.src=u;el.classList.add('has')}
 function fillPics(root){root.querySelectorAll('[data-pic]').forEach(el=>{if(PICU[el.dataset.pic]!=null)picSet(el);else PICQ.push(el)});if(PICQ.length&&!PICT)PICT=setTimeout(picStep,16)}
