@@ -11,6 +11,18 @@ Ten 4-week add-ons (feet, ankles, knees, hips and groin, hamstrings, lower back,
 - Up to 3 blocks at once. After 12 sessions: keep it once a week, run it again, or stop.
 - The scheduling rules, the doses and the weekly progression are coaching judgement, not studied as a package.
 
+## The ancestral version (30 December 2026, Alex's ask)
+The moves were rebuilt around how each joint was used before shoes, chairs and soft food. Exercises with trial evidence were kept (short foot, balance, step-down, Copenhagen, Nordic, external rotation, slow wrist lowering, direct neck work). "It is old" is a reason to like a move, not proof it prevents injury, and the app says so.
+- **Feet:** Holowka 2018, 75 Tarahumara and 26 US men: arch 27% stiffer standing, low arches 1 of 75 against 8 of 26. https://pmc.ncbi.nlm.nih.gov/articles/PMC5829167 . Curtis 2021, minimal shoes for 6 months, toe strength up 57%, told not to run in them. https://pmc.ncbi.nlm.nih.gov/articles/PMC8452613/
+- **Ankles:** Twa tree climbers, over 45 degrees, longer calf fibres. https://pubmed.ncbi.nlm.nih.gov/23277565/
+- **Knees and hips:** Raichlen 2020, Hadza rest 9.9 h a day, about 18% of it squatting (the paper says roughly 2 h), more leg muscle activity than a chair. Sitting on the ground was not more active than a chair. https://pmc.ncbi.nlm.nih.gov/articles/PMC7132251
+- **Hamstrings, glutes, neck band:** the endurance running idea (Bramble and Lieberman 2004). https://news.harvard.edu/gazette/story/2004/11/running-paced-human-evolution/
+- **Back:** Bybon's stone, 143.5 kg. https://en.wikipedia.org/wiki/Bybon
+- **Shoulders:** Roach 2013, throwing anatomy together by about 2 million years ago. https://pmc.ncbi.nlm.nih.gov/articles/PMC3785139
+- **Forearms:** Neolithic women's arm bones 11-16% stronger than Cambridge rowers'; the exact cause is not known. https://www.cam.ac.uk/research/news/prehistoric-womens-manual-work-was-tougher-than-rowing-in-todays-elite-boat-crews
+- **Neck:** Beni Hasan wrestling scenes, about 2000 BC. https://egypt-museum.com/wrestling/
+- **Jaw:** 5,700-year-old chewed birch pitch, https://pmc.ncbi.nlm.nih.gov/articles/PMC6917805 . Hunter-gatherer jaws longer and narrower, cause unproven, https://pmc.ncbi.nlm.nih.gov/articles/PMC3241821
+
 ## Evidence
 - **Feet:** Taddei 2020, 118 recreational runners; controls were 2.42 times more likely to get a running injury over 12 months; effect seen from 4 to 8 months. https://pubmed.ncbi.nlm.nih.gov/33156692/
 - **Ankles:** 2015 meta-analysis, 7 trials, 3,726 people, RR 0.65. https://pubmed.ncbi.nlm.nih.gov/24831756/ . 2023 review, RR 0.59. https://pubmed.ncbi.nlm.nih.gov/36630892/

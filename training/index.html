@@ -99,6 +99,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--soft)}
 .bph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:10px 4px 0}.bph small,.bph span{display:block;font-size:14px;color:var(--soft)}.bph b{font:700 24px/1.15 "Saira Condensed",sans-serif}.bph .link{flex:none}
 .bpr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 4px;font-size:15px}.bpr b{font-weight:600}.bpr small{display:block;font-size:14px;color:var(--soft)}.bpr .link{flex:none}
 .bpg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.bpg button{flex:1 1 42%;text-align:left;border:1px solid var(--line);background:var(--s2);border-radius:12px;padding:10px 14px;min-height:60px}.bpg b{display:block;font-weight:600;line-height:1.3}.bpg small{display:block;font-size:13px;line-height:1.35;color:var(--soft)}
+.bpo{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--s2)}.bpo b{display:block;color:var(--goldl);font-size:15px}.bpo p{font-size:15px;line-height:1.5;margin-top:2px}.bpo p+b{margin-top:12px}
 .fp-m .bpt{color:var(--goldl)}
 .endrow{display:flex;justify-content:center;margin-top:6px}
 .side h3{margin-bottom:10px}
@@ -582,7 +583,7 @@ function restScreen(t){const p=prog(),a=S.active,u=upNext(t),ds=t.ds,nm=u.next>=
  const row=(i,lab)=>`<button class="nx" data-act="day" data-day="${i}"><span><small>${esc(lab)}</small>${esc(sName(ds[i][0]))}</span><b>Do it today</b></button>`;
  $('v-today').innerHTML=`${dayNav()}${spaceCard(p)}<section class="restd"><div class="rmid"><div class="kick">Week ${t.early?a.week-1:a.week} of ${p.weeks}</div>
  <h2>${done?'Done for today':'Rest day'}</h2><p>${done?(t.did.length?t.did.map(l=>esc(sName(l.name))).join(' and ')+' logged. Eat, sleep, go again.':'Nothing left on the plan today.'):'Nothing on the plan today. Recovery is where the work pays off.'}</p>${didToday(t.T)}
- ${t.mode==='rest'?'<ul class="rl"><li>Sleep 8 hours</li><li>Hit your protein</li><li>An easy walk or stretch if you\'re stiff</li></ul>'+(window.parent!==window?'<button class="btn" data-act="showrest" style="margin-top:14px">Show your rest day for XP</button>':''):''}</div>
+ ${t.mode==='rest'?'<ul class="rl"><li>Sleep 8 hours</li><li>Hit your protein</li><li>An easy walk or stretch if you\'re stiff</li>'+bpList().filter(b=>!bpOver(b)).map(b=>'<li>'+esc(BPX[b.id].day)+'</li>').join('')+'</ul>'+(window.parent!==window?'<button class="btn" data-act="showrest" style="margin-top:14px">Show your rest day for XP</button>':''):''}</div>
  <div class="rbot">${u.missed.map(i=>row(i,'Missed '+WDN[WDI(ds[i][0])])).join('')}${nm?(u.next>=0?row(u.next,u.when?'Next up · '+u.when:'Next up'):`<div class="nx"><span><small>Next up · ${esc(u.when)}</small>${esc(sName(nm))}</span></div>`):''}
  ${moreRow()}</div></section>`}
 // ---------- day by day: arrows to look back at what you did and ahead at what's coming ----------
@@ -1523,6 +1524,22 @@ function logPlanned(note,when){const p=prog(),a=S.active;const wd=whenDate(when|
 const BPLIB=`Short foot hold | Feet | Stand barefoot. Pull the ball of your foot towards your heel so the arch lifts, without curling your toes. | | 1
 Towel toe curl | Feet | Foot flat on a towel. Scrunch it towards you with your toes, then spread your toes wide. | house | 1
 Toe yoga | Feet | Foot flat. Lift only your big toe, then only the other four. Slow and clumsy is normal at first. | | 1
+Barefoot edge walk | Feet | Shoes off. Walk on your toes, then your heels, then the outside edges of your feet. Slow and tall. | | 1
+Toe pick-up | Feet | Pick up socks or small stones with your toes and drop them to the side. | | 1
+Deep squat ankle rock | Ankles | Sit in a deep squat with your heels down. Shift your weight over one foot, knee past your toes, then the other. | | 1
+Straight-leg bound | Hamstrings | Run on nearly straight legs, toes up, pulling the ground back under you. Springy, not fast. | | 1
+Rock hop | Ankles | Hop sideways from one foot to the other, as if crossing a creek on rocks. Freeze each landing. | | 1
+Heel walk | Ankles | Walk on your heels with your toes pulled up as high as they go. | | 1
+Deep squat hold | Quads | Feet flat, sit all the way down and relax there, chest up. Raise your heels on a plate or book if they lift. | | 1
+Ground get-up | Quads | From standing, get down to the floor and back up, leading with one leg. Use as few hands as you can. | | 1
+Cossack squat | Adductors | Wide stance. Sit over one leg while the other stays straight, then swap sides. | | 1
+Horse stance hold | Adductors | Feet wide, toes slightly out, sit down between your knees with a tall back. Hold and breathe. | | 1
+Odd-object lift | Back | Straddle it, hug it tight with a flat back, stand up tall, then lower it under control. | house |
+Bear hug carry | Core | Hug something heavy to your chest and walk tall with short steps. | house |
+Crab walk | Shoulders | Sit, hands behind you, lift your hips. Walk on hands and feet, forwards then backwards. | | 1
+Shield cast | Shoulders | Hold one end of a very light dumbbell in both hands. Circle it around behind your head and back to your chest, then the other way. | db |
+Stone pinch hold | Forearms | Pinch something flat and heavy between your thumb and fingers. Hold it by your side. | house | 1
+Wrestler's neck hold | Neck | Push your head into your hand without letting it move: forehead, back of the head, then each side. | | 1
 Toe walk | Feet | Walk tall on the balls of your feet with your heels as high as they go. | | 1
 Single-leg balance | Ankles | Stand on one foot with a soft knee. Stand next to a wall so you can catch yourself. | | 1
 Knee-to-wall rock | Ankles | Foot a few centimetres from a wall. Drive your knee over your toes to touch it, heel down. | | 1
@@ -1572,76 +1589,97 @@ Neck hold test | Neck | Lie on your back, chin tucked, head 2 cm off the floor. 
 BPLIB.split('\n').forEach(l=>{const [n,m,c,k,w]=l.split('|').map(s=>s.trim());if(!EX[n])EX[n]={m,c,alt:[]};if(w)EX[n].nw=1;EVX[n]=k?[k]:[]});
 // One item: [when: 's' before the main work, 'e' after it, [choices, best first; ['name', reps for weeks 1-4] when it needs its own], sets for weeks 1-4, reps for weeks 1-4, rest, note]
 // legs:1 = tiring for the legs, so it stays off the day before hard legs or a hard or long run. test = [exercise, unit]
+// The moves come from how people used the joint before shoes, chairs and soft food. Every block keeps at least one exercise with trial evidence behind it where
+// there is one. old = what we know about the ancestors, day = a small everyday habit. Sources: training/bulletproof-research.md
 const BP=[
-{id:'feet',name:'Feet',tag:'Arches, toes, landing',sum:'Strong arches and toes, so every step, jump and squat starts from a solid base.',test:['Single-leg calf raise test','reps'],
- ex:[['s',['Short foot hold'],[2,2,2,2],['15 s/side','25 s/side','30 s/side','40 s/side'],15,'barefoot'],
-  ['e',['Towel toe curl','Toe yoga'],[1,1,2,2],['10/side','15/side','20/side','20/side'],20,'barefoot'],
-  ['e',['Single-leg calf raise'],[2,2,2,2],['8-12/side','10-15/side','10-15/side','12-20/side'],45,'finish over your big toe; lower for 3 seconds'],
-  ['e',['Toe walk'],[1,1,1,1],['30 s','30 s','40 s','45 s'],30,'']],
- why:['In a trial of 118 recreational runners, 8 weeks of foot training led to about 2.4 times fewer running injuries over a year. The benefit showed after 4 to 8 months, so keep it going once a week after the block (Taddei et al. 2020).'],
- care:'Cramp in the arch is normal in week 1. Stop for sharp heel pain.'},
-{id:'ankles',name:'Ankles',tag:'Fewer rolls, stronger calves',sum:'Balance, calves and shins, so you are less likely to roll an ankle and quicker to catch it when you do.',test:['Eyes-closed balance test','seconds'],
- ex:[['s',['Knee-to-wall rock'],[1,1,1,1],['10/side','12/side','12/side','15/side'],0,'heel stays down'],
-  ['s',['Single-leg balance'],[1,2,2,2],['30 s/side','30 s/side','30 s/side','40 s/side'],15,['eyes open','turn your head side to side','eyes closed','eyes closed, or on a folded towel']],
-  ['s',['Hop and stick'],[0,2,2,2],['5/side','4/side','6/side','6/side'],30,'soft, quiet landings'],
-  ['e',[['Standing calf raise','10-15','10-15','8-12','8-12'],'Single-leg calf raise'],[2,2,2,2],['8-12/side','10-15/side','12-15/side','15-20/side'],45,'full stretch at the bottom, 1 second pause at the top'],
-  ['e',['Tibialis raise'],[1,1,2,2],['12-15','15-20','20-25','20-25'],30,'']],
+{id:'feet',name:'Feet',tag:'Barefoot, wide, gripping',sum:'Feet that grip the ground, hold their own arch and don\'t need a shoe to do the work.',test:['Single-leg calf raise test','reps'],
+ old:'The Tarahumara of Mexico grow up in thin sandals. In one study their arches were 27% stiffer than American men in normal shoes, and only 1 in 75 had low arches, against 8 in 26.',
+ day:'10 minutes barefoot at home or on grass. Add 5 minutes a week, and check the ground for glass.',
+ ex:[['s',['Barefoot edge walk'],[1,2,2,2],['30 s','30 s','40 s','45 s'],10,'10 steps each: toes, heels, outside edges'],
+  ['s',['Short foot hold'],[2,2,2,2],['15 s/side','25 s/side','30 s/side','40 s/side'],15,'barefoot, grip the ground'],
+  ['e',['Toe pick-up'],[1,1,2,2],['8/side','12/side','10/side','15/side'],20,'barefoot'],
+  ['e',['Single-leg calf raise'],[2,2,2,2],['8-12/side','10-15/side','10-15/side','12-20/side'],45,'barefoot if you can; finish over your big toe']],
+ why:['Six months of everyday life in minimal shoes raised toe strength by 57% (Curtis et al. 2021). They walked in them and were told not to run in them.','In a trial of 118 recreational runners, 8 weeks of foot training led to about 2.4 times fewer running injuries over a year (Taddei et al. 2020).'],
+ care:'Don\'t switch to barefoot running. Feet need months, not weeks. Skip barefoot work if you have diabetes or numb feet, and stop for sharp heel or top-of-foot pain.'},
+{id:'ankles',name:'Ankles',tag:'Rock hopping, tree climbing',sum:'Ankles that bend deep, balance on anything and catch themselves on rough ground.',test:['Eyes-closed balance test','seconds'],
+ old:'Twa hunter-gatherers walk straight up tree trunks to get honey, bending their ankles past 45 degrees. Their calf fibres are longer than those of neighbours who don\'t climb.',
+ day:'Take the rough line: walk on grass, sand, kerbs and trails instead of the footpath when you can.',
+ ex:[['s',['Deep squat ankle rock'],[1,1,1,1],['8/side','10/side','12/side','15/side'],0,'heels down; hold a post if you need to'],
+  ['s',['Single-leg balance'],[1,2,2,2],['30 s/side','30 s/side','30 s/side','40 s/side'],15,['barefoot, eyes open','barefoot, turn your head side to side','barefoot, eyes closed','barefoot, eyes closed, or on a folded towel']],
+  ['s',['Rock hop'],[0,2,2,2],['4/side','4/side','5/side','6/side'],30,'land quiet, freeze for 2 seconds'],
+  ['e',[['Standing calf raise','10-15','10-15','8-12','8-12'],'Single-leg calf raise'],[2,2,2,2],['8-12/side','10-15/side','12-15/side','15-20/side'],45,'deep stretch at the bottom'],
+  ['e',['Heel walk'],[1,1,2,2],['30 s','40 s','30 s','40 s'],20,'toes pulled up high']],
  why:['Balance training cut ankle sprains by about 35% across 7 trials and 3,726 people (2015 meta-analysis). A 2023 review found about 40%.','It helps most if you have sprained that ankle before.'],
  care:'Rolled it in the last few weeks? Get it checked and skip the hops until you can hop without pain.'},
-{id:'knees',name:'Knees',tag:'Quads, tendons, control',legs:1,sum:'Stronger quads and tendons, and better control on one leg, for squats, stairs, running and landing.',test:['Wall sit test','seconds'],
- ex:[['s',['Spanish squat hold','Wall sit'],[2,2,2,3],['30 s','40 s','40 s','45 s'],45,'hard but pain-free'],
+{id:'knees',name:'Knees',tag:'Deep squat, ground to standing',legs:1,sum:'Knees that are strong all the way down, the way they were before chairs.',test:['Wall sit test','seconds'],
+ old:'The Hadza of Tanzania rest for almost 10 hours a day, about as much as we sit. But around 2 of those hours are in a deep squat, which keeps the leg muscles switched on. A chair doesn\'t.',
+ day:'Spend 2 to 5 minutes of your phone time in a deep squat. Hold a door frame or raise your heels if you need to.',
+ ex:[['s',['Deep squat hold'],[2,2,2,2],['30 s','40 s','50 s','60 s'],20,'heels down; hold a post if you need to'],
+  ['e',['Ground get-up'],[1,2,2,2],['4/side','4/side','5/side','6/side'],45,'no hands if you can'],
   ['e',['Step-down','Split squat'],[2,2,2,2],['6-8/side','8-10/side','8-10/side','10-12/side'],45,'lower for 3 seconds'],
-  ['e',['Reverse Nordic'],[1,2,2,2],['5','6','8','8'],60,'only as far as you control'],
-  ['e',[['Lying leg curl','10-12','10-12','8-12','8-12'],'Sliding leg curl','Single-leg glute bridge'],[1,2,2,2],['8','10','10-12','12'],45,'']],
- why:['Weak quads were a risk factor for pain around the kneecap in military recruits (2019 review).','Training programs that mix strength, landing and control cut knee injuries by about 27% and ACL injuries by about half (2015 meta-analysis). This block borrows from them but is not one of the exact programs tested.'],
- care:'An ache up to 3 out of 10 that is gone by the next morning is fine. Swelling, locking or giving way needs a physio.'},
-{id:'hips',name:'Hips and groin',tag:'Adductors, glutes',legs:1,sum:'Inner thighs and glutes that hold up to sprinting, changing direction and heavy squats.',test:['Side plank test','seconds'],
+  ['e',['Reverse Nordic'],[1,2,2,2],['5','6','8','8'],60,'only as far as you control']],
+ why:['Weak quads were a risk factor for pain around the kneecap in military recruits (2019 review), which is why step-downs and reverse Nordics are in here.','Training programs that mix strength, landing and control cut knee injuries by about 27% (2015 meta-analysis). This block is not one of the exact programs tested, and deep squatting itself hasn\'t been tested for preventing knee injuries.'],
+ care:'Only squat as deep as feels fine. An ache up to 3 out of 10 that is gone by the next morning is OK. Swelling, locking or giving way needs a physio.'},
+{id:'hips',name:'Hips and groin',tag:'Ground sitting, horse stance',legs:1,sum:'Hips that open wide and stay strong there.',test:['Side plank test','seconds'],
+ old:'Before chairs, people rested on the ground: squatting, kneeling and sitting with their legs folded, so their hips moved through big angles all day. Running shaped us too: our big glutes stop us tipping forward when we run.',
+ day:'Sit on the floor for 15 minutes a day, say in front of the TV, and change position whenever you get stiff.',
  ex:[['s',['90/90 hip switch'],[1,1,1,1],['6/side','8/side','8/side','10/side'],0,'slow'],
-  ['e',['Copenhagen plank',['Side-lying adductor raise','10-12/side','12-15/side','15/side','20/side']],[2,2,2,3],['10 s/side','15 s/side','20 s/side','25 s/side'],45,'bend the top knee to make it easier'],
-  ['e',['Banded lateral walk','Side-lying hip raise'],[1,2,2,2],['10/side','12/side','15/side','15/side'],30,''],
-  ['e',['Standing knee drive hold'],[1,1,2,2],['15 s/side','20 s/side','25 s/side','30 s/side'],15,'']],
- why:['Footballers who did one adductor exercise, the Copenhagen, had 41% lower risk of groin problems over a season (652 players, Harøy et al. 2019).'],
- care:'Copenhagens make you very sore at first, so week 1 is short on purpose.'},
-{id:'hams',name:'Hamstrings',tag:'Sprint-proof',legs:1,sum:'Hamstrings that are strong when they are stretched, which is when they tear.',test:['Single-leg bridge test','reps'],
- ex:[['e',['Nordic hamstring curl','Bridge walkout'],[2,2,3,3],['3','4','5','6'],90,'lower as slowly as you can, push back up with your hands'],
-  ['e',[['Romanian deadlift','8-10','8-10','8','6-8'],['Dumbbell Romanian deadlift','10-12','10-12','8-12','8-12'],'Single-leg Romanian deadlift'],[2,2,2,2],['8/side','10/side','10/side','12/side'],75,'2-3 reps in reserve'],
-  ['e',['Long-lever bridge hold'],[1,2,2,2],['20 s','20 s','30 s','40 s'],30,'']],
- why:['Programs that include the Nordic curl roughly halved hamstring injuries across 8,459 athletes (van Dyk et al. 2019).'],
+  ['s',['Cossack squat'],[1,2,2,2],['5/side','5/side','6/side','8/side'],30,'only as deep as you control'],
+  ['e',['Horse stance hold'],[2,2,2,2],['20 s','30 s','40 s','50 s'],45,'thighs towards level, back tall'],
+  ['e',['Copenhagen plank',['Side-lying adductor raise','10-12/side','12-15/side','15/side','20/side']],[1,2,2,2],['10 s/side','10 s/side','15 s/side','20 s/side'],45,'bend the top knee to make it easier']],
+ why:['Footballers who did one adductor exercise, the Copenhagen, had 41% lower risk of groin problems over a season (652 players, Harøy et al. 2019). It isn\'t ancient, but it is the best-proven groin exercise, so it stays.'],
+ care:'Copenhagens make you very sore at first, so they start short. Pinching at the front of the hip means go less deep.'},
+{id:'hams',name:'Hamstrings',tag:'Built to run down dinner',legs:1,sum:'Hamstrings that can sprint, bound and pick heavy things up off the ground.',test:['Single-leg bridge test','reps'],
+ old:'Around 2 million years ago our ancestors\' bodies changed for running: springy Achilles tendons, big glutes and a steadier head. One leading idea is that they ran animals down in the heat.',
+ day:'Take hills and stairs whenever there\'s a choice.',
+ ex:[['s',['Straight-leg bound'],[1,2,2,2],['15 s','15 s','20 s','20 s'],40,'light and springy, half effort in week 1'],
+  ['e',['Nordic hamstring curl','Bridge walkout'],[2,2,3,3],['3','4','5','6'],90,'lower as slowly as you can, push back up with your hands'],
+  ['e',[['Romanian deadlift','8-10','8-10','8','6-8'],'Odd-object lift',['Single-leg Romanian deadlift','8/side','10/side','10/side','12/side']],[2,2,2,2],['8','10','10','12'],75,'2-3 reps in reserve']],
+ why:['Programs that include the Nordic curl roughly halved hamstring injuries across 8,459 athletes (van Dyk et al. 2019). It is a modern exercise, but nothing older has proof like it.'],
  care:'Expect real soreness after the first two sessions. Do not start this in race week.'},
-{id:'back',name:'Lower back',tag:'A trunk that does not give',sum:'A trunk that stays solid under a bar, in a chair and picking things up.',test:['Side plank test','seconds'],
- ex:[['s',['Bird dog'],[2,2,2,2],['5/side','6/side','8/side','8/side'],15,'5 second holds'],
-  ['e',['McGill curl-up'],[2,2,2,2],['4/side','5/side','6/side','6/side'],20,'8 second holds'],
-  ['e',['Side plank'],[2,2,2,2],['15 s/side','25 s/side','30 s/side','40 s/side'],20,''],
-  ['e',[['Back extension','10','12','12-15','15'],'Superman hold'],[1,2,2,2],['20 s','25 s','30 s','30 s'],45,'squeeze your glutes, no jerking'],
-  ['e',['Suitcase carry','Backpack carry'],[0,1,1,2],['30 s/side','30 s/side','40 s/side','40 s/side'],45,'walk tall']],
- why:['Exercise, with or without education, cut episodes of low back pain across 21 trials and 30,850 people (JAMA Internal Medicine 2016). No single exercise was the magic one: doing it regularly was.'],
- care:'Pain down a leg, numbness or weakness: see a doctor before you train it.'},
-{id:'shoulders',name:'Shoulders',tag:'Rotator cuff, upper back',sum:'Balance out all the pressing: rotator cuff and shoulder blades that keep the joint happy.',test:['Shoulder tap test','taps'],
- ex:[['s',['Band pull-apart','Wall slide'],[2,2,2,2],['12','15','15','20'],15,''],
-  ['e',['Cable external rotation','Band external rotation','Side-lying dumbbell external rotation','Prone Y-T-W raise'],[2,2,3,3],['12','12-15','12-15','15'],30,'light and strict'],
-  ['e',['Face pull','Band face pull','Prone swimmer'],[2,2,2,2],['12-15','12-15','15','15'],45,''],
-  ['e',['Scapular push-up'],[1,2,2,2],['8','10','12','15'],30,'']],
- why:['Elite handball players who did a shoulder program in their warm-up had 28% lower risk of shoulder problems over a season (660 players, Andersson et al. 2017). It covered the same areas: rotation strength, shoulder blades and range.'],
- care:'Keep it light. If you have to swing the weight, it is too heavy.'},
-{id:'elbows',name:'Elbows and wrists',tag:'Grip, forearms',sum:'Forearms and grip that keep up with your pulls, and tendons that cope with the load.',test:['Dead hang test','seconds'],
- ex:[['e',['Reverse wrist curl','Self-resisted wrist extension'],[2,2,3,3],['12','15','12-15','15'],45,'lower for 3 seconds'],
-  ['e',['Wrist curl','Self-resisted wrist curl'],[1,2,2,2],['12','15','15','15-20'],30,''],
-  ['e',['Dumbbell forearm rotation','Self-resisted forearm rotation'],[1,1,1,1],['10/side','10/side','12/side','15/side'],30,'light'],
-  ['e',['Dead hang','Towel wring hold'],[1,2,2,2],['20 s','25 s','30 s','40 s'],60,'']],
+{id:'back',name:'Lower back',tag:'Lift stones, carry, crawl',sum:'A back built by picking up awkward things and walking off with them.',test:['Side plank test','seconds'],
+ old:'A 143 kg stone from ancient Olympia is carved with a boast: Bybon lifted it over his head with one hand. Nobody can check that, but lifting stones is one of the oldest strength tests there is.',
+ day:'Carry your shopping instead of pushing it. Swap hands often.',
+ ex:[['s',['Bear crawl'],[1,2,2,2],['20 s','20 s','30 s','40 s'],30,'knees just off the ground, back flat'],
+  ['e',['Odd-object lift',['Single-leg Romanian deadlift','8/side','8/side','10/side','10/side']],[2,2,2,2],['6','8','8','10'],60,'sandbag, plate or loaded backpack; 3 in reserve'],
+  ['e',['Bear hug carry','Superman hold'],[1,2,2,2],['30 s','30 s','40 s','45 s'],45,'walk tall, breathe behind the brace'],
+  ['e',['Side plank'],[1,2,2,2],['20 s/side','20 s/side','30 s/side','40 s/side'],20,'']],
+ why:['Exercise, with or without education, cut episodes of low back pain across 21 trials and 30,850 people (JAMA Internal Medicine 2016). Doing it regularly mattered more than which exercise.'],
+ care:'Start light: the awkward shape makes it harder than a bar. Pain down a leg, numbness or weakness: see a doctor before you train it.'},
+{id:'shoulders',name:'Shoulders',tag:'Hang, crawl, throw',sum:'Shoulders that can hang, crawl and throw, not just press.',test:['Shoulder tap test','taps'],
+ old:'By about 2 million years ago our shoulders were built to throw hard, which no other ape can do. It is still the fastest movement the human body makes.',
+ day:'Hang from a bar or a branch for a total of 1 minute a day. Keep your feet down if you need to.',
+ ex:[['s',['Dead hang','Wall slide'],[1,2,2,2],['20 s','20 s','30 s','40 s'],30,'feet can help'],
+  ['s',['Crab walk'],[1,1,2,2],['20 s','30 s','30 s','40 s'],30,'hips up, chest open'],
+  ['e',['Cable external rotation','Band external rotation','Side-lying dumbbell external rotation','Prone Y-T-W raise'],[2,2,3,3],['12','12-15','12-15','15'],30,'light and strict: these are the brakes for a throw'],
+  ['e',['Shield cast','Scapular push-up'],[1,2,2,2],['5/side','6/side','8/side','10/side'],45,'very light, smooth circles']],
+ why:['Elite handball players, who throw for a living, had 28% lower risk of shoulder problems over a season when they did a shoulder program in their warm-up (660 players, Andersson et al. 2017). The rotation work here comes from the same idea.','Hanging, crawling and club-style swings are old and sensible, but nobody has tested whether they prevent injuries.'],
+ care:'Skip hanging and shield casts if your shoulder has ever popped out. Keep your feet on the floor if a full hang hurts.'},
+{id:'elbows',name:'Elbows and wrists',tag:'Grip, stone hands',sum:'Hands and forearms made for climbing, digging and carrying.',test:['Dead hang test','seconds'],
+ old:'Farming women 7,000 years ago had arm bones 11 to 16% stronger for their size than today\'s elite rowers. The likely cause was years of work by hand, such as grinding grain and tilling soil.',
+ day:'Carry bags in your fingers, and wring, dig, chop or climb when you get the chance.',
+ ex:[['e',['Towel hang','Towel wring hold'],[1,2,2,2],['10 s','15 s','20 s','25 s'],60,'feet can help'],
+  ['e',['Stone pinch hold',['Self-resisted wrist curl','12','12','15','15']],[1,2,2,2],['15 s/side','15 s/side','20 s/side','30 s/side'],30,'a plate, brick or thick book, fingertips only'],
+  ['e',['Reverse wrist curl','Self-resisted wrist extension'],[2,2,3,3],['12','15','12-15','15'],45,'lower for 3 seconds'],
+  ['e',['Dumbbell forearm rotation','Self-resisted forearm rotation'],[1,1,1,1],['10/side','10/side','12/side','15/side'],30,'light, like turning a club']],
  why:['Adding slow lowering work eased pain and improved strength in people with tennis elbow (6 studies, 429 people, Yoon et al. 2021). That is treatment evidence: using it to prevent elbow pain is a sensible guess, not proven.'],
  care:'A mild ache is fine. Pain that lingers into the next day means halve the weight.'},
-{id:'neck',name:'Neck',tag:'Thicker, stronger',sum:'A stronger, thicker neck. It frames your face and helps your head resist a knock.',test:['Neck hold test','seconds'],
+{id:'neck',name:'Neck',tag:'Wrestler\'s neck',sum:'A thick, steady wrestler\'s neck. It frames your face and helps your head resist a knock.',test:['Neck hold test','seconds'],
+ old:'Wrestling is one of the oldest sports we have pictures of: a 4,000-year-old Egyptian tomb shows over 400 wrestling scenes. We also have an elastic band down the back of the neck that keeps the head steady when we run.',
+ day:'Hold your phone at eye height, and turn your head slowly each way 10 times when you\'ve been staring at it.',
  ex:[['s',['Chin tuck'],[1,1,1,1],['8','10','10','12'],0,'5 second holds'],
+  ['e',['Wrestler\'s neck hold'],[1,1,2,2],['10 s/side','15 s/side','15 s/side','20 s/side'],30,'front, back and both sides, about half effort'],
   ['e',[['Plate neck curl','15-20','15-20','15-20','15-20'],'Neck curl'],[1,2,2,2],['10','12','15','20'],45,'always 3 or more in reserve'],
-  ['e',[['Plate neck extension','15-20','15-20','15-20','15-20'],'Prone neck extension'],[1,2,2,2],['10','12','15','20'],45,'always 3 or more in reserve'],
-  ['e',['Side neck raise'],[1,1,1,1],['8/side','10/side','12/side','15/side'],30,'']],
+  ['e',[['Plate neck extension','15-20','15-20','15-20','15-20'],'Prone neck extension'],[1,2,2,2],['10','12','15','20'],45,'always 3 or more in reserve']],
  why:['Squats, deadlifts, rows and shrugs did not grow the neck in a 12-week study. Direct neck work, 3 times a week, did (Conley et al. 1997).','Young athletes who got concussed tended to have weaker, thinner necks. That is a link, not proof that training prevents it.'],
- care:'Start lighter than feels useful: 1.25 kg is plenty at first. No jerking, no neck bridges. Stop for dizziness, tingling or headaches.'},
-{id:'jaw',name:'Jaw',tag:'Chewing muscles, jawline',sum:'Work your chewing muscles for a stronger jaw, plus the neck that frames it.',test:null,
+ care:'Start lighter than feels useful: 1.25 kg is plenty at first. No jerking and no wrestler\'s bridges. Stop for dizziness, tingling or headaches.'},
+{id:'jaw',name:'Jaw',tag:'Tough food, tree gum',sum:'Chew like food fights back: a stronger bite, plus the neck that frames your jaw.',test:null,
+ old:'People were chewing birch tar 5,700 years ago, and we still have the lumps with tooth marks in them. Hunter-gatherers also had longer jaws than farmers, and softer food is one likely reason.',
+ day:'Eat something that takes real chewing: steak, raw carrots, apples or nuts. Chew slowly, on both sides.',
  ex:[['e',['Neck curl'],[1,2,2,2],['10','12','15','20'],30,'3 or more in reserve'],
   ['e',['Resisted jaw open'],[1,1,2,2],['8','10','10','12'],20,'light pressure, 5 second holds'],
-  ['e',['Firm gum chew','Chin tuck'],[1,1,1,1],['5 min','6 min','8 min','10 min'],0,'after training, never while you lift or run']],
- why:['Two months of daily gum chewing raised bite force in a trial of older adults (Kashiwazaki et al. 2023). Strength is the solid part.','Whether it visibly changes your jaw is not proven. Bigger chewing muscles widen the lower face, so be sure that is the look you want.','For most people the jawline comes mainly from body fat and neck, which is why neck work is in here.'],
+  ['e',['Firm gum chew','Chin tuck'],[1,1,1,1],['5 min','6 min','8 min','10 min'],0,'mastic gum is the ancient option; after training, never while you lift or run']],
+ why:['Two months of daily gum chewing raised bite force in a trial of older adults (Kashiwazaki et al. 2023). Strength is the solid part.','The old jaw shapes most likely came from chewing while growing up. Chewing as an adult won\'t reshape the bone, and whether it visibly changes your jaw is not proven.','For most people the jawline comes mainly from body fat and neck, which is why neck work is in here.'],
  care:'Skip this one if your jaw clicks, locks or hurts, if you grind your teeth, or with recent dental work. Stop if you get jaw pain or headaches. More is not better here.'}];
 const BPX=Object.assign(Object.create(null),Object.fromEntries(BP.map(b=>[b.id,b]))),BPN=12,BPMAX=3;
 // link the choices, so Swap offers them
@@ -1680,14 +1718,14 @@ function bpLog(D){const E=exsNow(),ok=x=>x&&x.sets.some(s=>s[2]),ids=[...new Set
 function bpTest(b){const t=BPX[b.id].test;if(!t)return null;const v=S.logs.filter(l=>!l.planned&&(l.at||l.date)>=b.at).map(l=>{const x=(l.ex||[]).find(e=>e.n===t[0]);return x?parseFloat((x.sets.find(s=>s[2])||[])[1]):NaN}).filter(n=>n>0);return v.length>1?[v[0],v.at(-1),t[1]]:null}
 const bpWk=b=>b.keep?'Once a week':`Week ${bpStage(b)+1} of 4 · ${bpDone(b)} of ${BPN} sessions done`;
 const bpHead=(id,E,when)=>{const b=bpGet(id),L=E.filter(e=>e.bp===id&&!!e.bs===(when==='s')),both=E.some(e=>e.bp===id&&e.bs)&&E.some(e=>e.bp===id&&!e.bs);
- return `<div class="bph"><div><small>${when==='s'?'Before you start':'To finish'} · ~${bpMins(L)} min</small><b>Bulletproof: ${esc(BPX[id].name)}</b>${when==='e'&&both?'':`<span>${bpWk(b)}</span>`}</div>${when==='e'&&both?'':`<button class="link small" data-act="bpskip" data-id="${id}">Not today</button>`}</div>`};
+ return `<div class="bph"><div><small>${when==='s'?'Before you start':'To finish'} · ~${bpMins(L)} min</small><b>Bulletproof: ${esc(BPX[id].name)}</b>${when==='e'&&both?'':`<span>${bpWk(b)}</span>`}${when==='s'&&both?'':`<span>Every day: ${esc(BPX[id].day)}</span>`}</div>${when==='e'&&both?'':`<button class="link small" data-act="bpskip" data-id="${id}">Not today</button>`}</div>`};
 const bpGroup=(E,D,when)=>[...new Set(E.filter(e=>e.bp&&!!e.bs===(when==='s')).map(e=>e.bp))].map(id=>bpHead(id,E,when)+E.map((e,i)=>e.bp===id&&!!e.bs===(when==='s')?exCard(e,i,D):'').join('')).join('');
 // the blocks that aren't in today's session, a finished one, or the way in when there are none
 function bpRow(E){const L=bpList();if(!L.length)return '<button class="btn ghost wide" data-act="bpgo" style="margin-top:10px">Bulletproof a body part</button>';const p=prog(),a=S.active,Wk=bpWeek(p,a.week),ds=daysFor(p,a.week);
  return L.map(b=>{const n=esc(BPX[b.id].name);if(bpOver(b))return `<div class="bpr"><span><b>${n} block done</b>${(t=>t?`<small>${t[0]} to ${t[1]} ${t[2]}</small>`:'')(bpTest(b))}</span><button class="link small" data-act="bp" data-id="${b.id}">What next?</button></div>`;
   if(E.some(e=>e.bp===b.id))return '';const nx=ds.map((d,i)=>i).filter(i=>i!==a.day&&(Wk[i]||[]).includes(b.id)&&!doneIn(p,a.week,i))[0];
   return `<div class="bpr"><span><b>${n} is not in this session</b>${nx!=null?`<small>Next: ${esc(sName(ds[nx][0]))}</small>`:''}</span><button class="link small" data-act="bpadd" data-id="${b.id}">Add it</button></div>`}).join('')}
-function bpBox(){const el=$('bps');if(!el)return;const L=bpList();el.innerHTML=`<h2>Bulletproof</h2><p class="muted" style="margin-top:6px">Pick a body part. A 4-week block of short extra work joins the sessions you already do, 3 times a week.</p>
+function bpBox(){const el=$('bps');if(!el)return;const L=bpList();el.innerHTML=`<h2>Bulletproof</h2><p class="muted" style="margin-top:6px">Pick a body part. Each 4-week block is built on how people moved before shoes, chairs and soft food. It joins the sessions you already do, 3 times a week.</p>
  ${L.map(b=>`<button class="nx" data-act="bp" data-id="${b.id}" style="margin:12px 0 0"><span>${esc(BPX[b.id].name)}<small>${bpOver(b)?'Block done':bpWk(b)}</small></span><b>${bpOver(b)?'What next?':'Open'}</b></button>`).join('')}
  <div class="bpg">${BP.filter(b=>!bpGet(b.id)).map(b=>`<button data-act="bp" data-id="${b.id}"><b>${esc(b.name)}</b><small>${esc(b.tag)}</small></button>`).join('')}</div>`}
 let BPV='';
@@ -1699,7 +1737,8 @@ function bpOpen(id,v){const a=BPX[id];if(!a)return;const b=bpGet(id),over=b&&bpO
  const t=b&&bpTest(b),full=!b&&bpList().filter(x=>!bpOver(x)).length>=BPMAX;
  dlg(`<div class="dh"><h3>Bulletproof: ${esc(a.name)}</h3>${X_('close')}</div>${b?`<p><span class="tag g">${over?'Block done':bpWk(b)}</span></p>`:''}
  ${over?`<p style="margin-top:12px">${t?`Your test went from <b>${t[0]}</b> to <b>${t[1]} ${t[2]}</b>. `:''}Once a week is a good way to hold on to it.</p><div class="acts" style="margin-top:14px;display:grid;gap:8px"><button class="btn" data-act="bpkeep" data-id="${id}">Keep it going once a week</button><button class="btn ghost" data-act="bpstart" data-id="${id}">Run the 4 weeks again</button><button class="btn ghost" data-act="bpstop" data-id="${id}">I'm finished with it</button></div>`
- :`<p style="margin-top:${b?12:0}px">${esc(a.sum)}</p>${where?`<p class="small" style="margin-top:10px">${where}</p>`:''}
+ :`<p style="margin-top:${b?12:0}px">${esc(a.sum)}</p>
+ <div class="bpo"><b>The old way</b><p>${esc(a.old)}</p><b>Every day</b><p>${esc(a.day)}</p></div>${where?`<p class="small" style="margin-top:10px">${where}</p>`:''}
  <div class="seg" role="group" aria-label="Where you train" style="margin:16px 0 4px"><button data-act="bpv" data-id="${id}" data-v="gym" aria-pressed="${BPV==='gym'}">At the gym</button><button data-act="bpv" data-id="${id}" data-v="home" aria-pressed="${BPV==='home'}">Anywhere else</button></div>
  <ul class="fp-x">${Object.entries(by).map(([n,L])=>{const f=L.find(Boolean),z=L[3]||f,s=e=>`${e.sets>1||!/min|s\b/.test(e.reps)?e.sets+' × ':''}${esc(e.reps.replace(/(\d)-(\d)/g,'$1–$2').replace('/side',' a side'))}`;return `<li><div><b>${esc(n)}</b><strong>${s(L[st]||z)}</strong></div><div class="fp-l"><span>${f.bs?'Before you start':'To finish'}${L[st]?'':' · from week 2'}</span>${st<3&&s(z)!==s(L[st]||z)?`<span>week 4: ${s(z)}</span>`:''}</div><p>${esc(EX[n]?.c||'')}</p></li>`}).join('')}</ul>
  <div class="rule" style="margin-top:6px"><b>Go easy</b><span>${esc(a.care)}</span></div>
