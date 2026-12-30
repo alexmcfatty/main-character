@@ -3123,6 +3123,20 @@ function logPlanned(di,j){
   const r=addEntry({name:m.title,kcal:m.tot.k,p:m.tot.p,c:m.tot.c,f:m.tot.f,m:planMicros(m),src:'plan',pk:pkOf(m),ml:mlOf(m.t),u:'As planned: '+m.items.map(i=>`${i.g} ${F[i.id].ml?'ml':'g'} ${SN[i.id]||F[i.id].n}`).join(', ')},k);
   refreshPlanCards();if(r)toast(`Logged ${m.title}`,()=>{removeEntry(r.day,r.t);refreshPlanCards()});
 }
+/* the Home Screen widget: the next 7 days of planned meals for the hub to send, and its "Ate it" taps coming back.
+   A tap keeps the time it was made, so two devices picking up the same tap write the same entry */
+window.labWidget=()=>{if(!profileSet()||!WEEK.length)return null;const T=todayK(),out={};
+  for(let i=0;i<7;i++){const k=addDays(T,i),di=dowOf(k),D=LOG.days[k],done=pkSet(D),t=WT[di];
+    out[k]={g:[Math.round(t.kcal),Math.round(t.p)],e:D?[Math.round(D.kcal),Math.round(D.p)]:[0,0],m:(WEEK[di]||[]).slice(0,8).map(m=>({i:pkOf(m).slice(0,90),t:m.t,s:m.name,n:m.title,k:Math.round(m.tot.k),p:Math.round(m.tot.p),...(done.has(pkOf(m).slice(0,90))?{z:1}:{})}))}}
+  return out};
+window.labWidgetTaps=L=>{let n=0;LOG=loadLog();for(const x of L){const day=x.day,at=Date.parse(x.at);if(!/^\d{4}-\d\d-\d\d$/.test(day)||!(at>0)||day<addDays(todayK(),-14))continue;
+    const have=((LOG.days[day]||{}).entries||[]).filter(e=>e.pk===x.pk);
+    if(!x.eaten){for(const e of have){LOG.days[day].entries=LOG.days[day].entries.filter(y=>y!==e);n++}continue}
+    if(have.length)continue;const m=(WEEK[dowOf(day)]||[]).find(y=>pkOf(y).slice(0,90)===x.pk),w=x.meal||{};
+    const e=cleanEntry(m?{t:at,name:m.title,kcal:m.tot.k,p:m.tot.p,c:m.tot.c,f:m.tot.f,m:planMicros(m),src:'plan',pk:x.pk,ml:mlOf(m.t),u:('As planned: '+m.items.map(i=>`${i.g} ${F[i.id].ml?'ml':'g'} ${SN[i.id]||F[i.id].n}`).join(', '))}
+      :{t:at,name:w.n,kcal:w.k,p:w.p,src:'plan',pk:x.pk,ml:mlOf(+w.t||0)});
+    if(!e)continue;const D=LOG.days[day]=LOG.days[day]||{entries:[]};while(D.entries.some(y=>y.t===e.t))e.t++;D.entries.push(e);D.entries.sort((a,b)=>a.t-b.t);n++}
+  if(n){saveLog();renderTrack();refreshPlanCards()}return n};
 function unlogPlanned(j){const m=WEEK[SEL][j],D=LOG.days[todayK()];if(!m||!D)return;const e=D.entries.find(x=>x.pk===pkOf(m));if(e){removeEntry(todayK(),e.t);refreshPlanCards();toast('Removed from today',()=>{restoreEntry(todayK(),e);refreshPlanCards()})}}
 function mealsHTML(){
   const day=WEEK[SEL]||[],dt=WT[SEL],today=SEL===dowOf(todayK()),done=pkSet(LOG.days[todayK()]);
