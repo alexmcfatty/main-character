@@ -290,6 +290,13 @@ footer{border-top:1px solid var(--line);padding-block:18px}
 #live .stp.sm{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:8px 8px 8px 14px;margin-top:16px}#live .stp.sm>div{grid-template-columns:44px 52px 44px;margin:0}#live .stp.sm button{width:44px;height:44px}#live .stp.sm input{font-size:30px;height:44px}#live .stp.sm label b{color:var(--ink);display:block;font-size:16px}
 .livego{margin-top:16px}
 @media(max-width:350px),(max-height:600px){.lvr{width:min(46vw,28vh)}.lvr b{font-size:46px}.lvb{margin-top:10px}.stp>div{grid-template-columns:36px minmax(0,1fr) 36px}.stp button{width:36px;height:48px}.stp input{font-size:32px;height:48px}.stp input.lng{font-size:24px}.lvf .btn{min-height:54px}.lvm h2{font-size:30px}#live .stp.sm>div{grid-template-columns:38px 38px 38px}#live .stp.sm button{width:38px}#live .stp.sm label b{font-size:15px}.lvnx{margin-top:12px;padding-top:10px}}
+/* goals */
+.gbox{margin-top:16px}.gnx{display:flex;justify-content:space-between;align-items:flex-end;gap:14px}.gnx h3{font-size:26px}.gbox small{display:block;font-size:13px;color:var(--soft);font-weight:500}.gr{text-align:right;flex:none}.gnx .big{white-space:nowrap}
+.gcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 28px;margin-top:14px}.gcols h4{font-size:16px;margin:12px 0 4px}
+.grow{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 0;min-height:52px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit}.grow b{font-size:16px;font-weight:600}.grow .dim2{color:var(--soft)}
+.grow>i{width:11px;height:11px;border-radius:50%;border:2px solid var(--line)}.grow>i.nw{border-color:var(--gold)}.grow>i.ok{background:var(--good);border-color:var(--good)}.grow>i.no{background:var(--soft);border-color:var(--soft)}.gadd{color:var(--goldl)}
+.gbar p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;font-size:14px;color:var(--soft)}.gbar p b{color:var(--ink)}.gbar>div{height:8px;border-radius:8px;background:var(--s2);overflow:hidden;margin:7px 0 10px}.gbar i{display:block;height:100%;background:var(--gold);border-radius:8px}
+.ghms{display:flex;gap:10px;margin-top:12px}.ghms label{flex:1;min-width:0}.ghms input{width:100%;min-height:50px;font-size:20px;text-align:center}.gask{border-color:var(--gold);margin-top:14px}
 </style>
 </head>
 <body>
@@ -410,7 +417,7 @@ function daysFor(p,w){let d=p.phases[0][4];for(const f of p.phases){if(f[4])d=f[
 const range=r=>{const m=String(r).trim().match(/^(\d+)(?:\s*[-–]\s*(\d+))?$/);return m?{lo:+m[1],hi:+(m[2]||m[1])}:null};
 const fmtRest=s=>!s?'':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s+'s';
 const unit=()=>S.unit||'kg';
-const NOW=/jump|sprint|hop|skip|\brun\b|running|walk|plank|hold|burpee|climber|bike|rower|row erg|bound|stride|interval|tempo|jog|swim|cycle|zone 2|cool-down|warm-up|hang\b|l-sit|support|skill|mobility|stretch|bear crawl|jacks/i;
+const NOW=/jump|sprint|hop|skip|\brun\b|running|walk|plank|hold|burpee|climber|bike|rower|row erg|bound|stride|interval|tempo|jog|swim|cycle|zone 2|cool-down|warm-up|hang\b|l-sit|support|skill|mobility|stretch|bear crawl|jacks|time trial|marathon|feet and ankles|\breset\b/i;
 const BW=/push-up|pull-up|chin-up|\bdip|pistol|muscle-up|inverted row|nordic|bodyweight|australian row|pike|handstand|dragon flag|leg raise|knee raise|sit-up|crunch|dead bug|bird dog|glute bridge|copenhagen|superman|hollow/i;
 const noW=n=>EX[n]?.m==='Cardio'||!!EX[n]?.nw||(NOW.test(n)&&!/carry|sled|kettlebell|med ball|throw|weighted|chest-supported|hang (power )?(clean|snatch)|tempo (back|front) squat|dumbbell|barbell/i.test(n)&&!/^walking lunges?$/i.test(n));
 const isBW=n=>BW.test(n)&&!/weighted|dumbbell|barbell|cable|machine/i.test(n);
@@ -421,7 +428,7 @@ const inc=n=>isDB(n)?step(n):isLower(n)?step(n)*2:step(n);
 const rnd=(n,x)=>Math.round(x/step(n))*step(n);
 const e1=(w,r)=>r===1?w:w*(1+r/30);
 const muscle=n=>EX[n]?.m||guessM(n);
-function guessM(n){const t=[[/bench|chest|fly|push-up|dip/i,'Chest'],[/row|pull|chin|\blat(?!eral)|face pull/i,'Back'],[/press|raise|delt/i,'Shoulders'],[/curl|extension|pushdown|tricep|bicep/i,'Arms'],[/squat|lunge|leg press|leg extension|step-up/i,'Quads'],[/deadlift|rdl|leg curl|nordic|good morning|hinge/i,'Hamstrings'],[/hip thrust|glute|bridge/i,'Glutes'],[/calf/i,'Calves'],[/plank|core|ab|crunch|raise|hollow|dead bug|carry/i,'Core'],[/run|walk|bike|row|interval|jog/i,'Cardio'],[/jump|sprint|throw|hop|bound/i,'Power']];for(const [r,m] of t)if(r.test(n))return m;return 'Full body'}
+function guessM(n){const t=[[/time trial|marathon|parkrun|\bswim|\bcycling/i,'Cardio'],[/leg press/i,'Quads'],[/calf|tib raise|\bankle/i,'Calves'],[/\brotation|shoulder/i,'Shoulders'],[/bench|chest|fly|push-up|dip/i,'Chest'],[/row|pull|chin|\blat(?!eral)|face pull/i,'Back'],[/press|raise|delt/i,'Shoulders'],[/curl|extension|pushdown|tricep|bicep/i,'Arms'],[/squat|lunge|leg press|leg extension|step-up/i,'Quads'],[/deadlift|rdl|leg curl|nordic|good morning|hinge/i,'Hamstrings'],[/hip thrust|glute|bridge/i,'Glutes'],[/calf/i,'Calves'],[/plank|core|\babs?\b|crunch|raise|hollow|dead bug|carry/i,'Core'],[/run|walk|bike|row|interval|jog/i,'Cardio'],[/jump|sprint|throw|hop|bound/i,'Power']];for(const [r,m] of t)if(r.test(n))return m;return 'Full body'}
 // ---------- state ----------
 const K='tb.v2';
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
@@ -614,7 +621,7 @@ function pickDay(){const p=prog(),a=S.active,ds=daysFor(p,a.week);dlg(`<div clas
 function restScreen(t){const p=prog(),a=S.active,u=upNext(t),ds=t.ds,nm=u.next>=0?ds[u.next][0]:u.name,done=t.mode==='done'||t.mode==='off';
  const row=(i,lab)=>`<button class="nx" data-act="day" data-day="${i}"><span><small>${esc(lab)}</small>${esc(sName(ds[i][0]))}</span><b>Do it today</b></button>`;
  $('v-today').innerHTML=`${dayNav()}${spaceCard(p)}<section class="restd"><div class="rmid"><div class="kick">Week ${t.early?a.week-1:a.week} of ${p.weeks}</div>
- <h2>${done?'Done for today':'Rest day'}</h2><p>${done?(t.did.length?t.did.map(l=>esc(sName(l.name))).join(' and ')+' logged. Eat, sleep, go again.':'Nothing left on the plan today.'):'Nothing on the plan today. Recovery is where the work pays off.'}</p>${t.mode==='rest'?restSore():''}${didToday(t.T)}
+ <h2>${done?'Done for today':'Rest day'}</h2><p>${done?(t.did.length?t.did.map(l=>esc(sName(l.name))).join(' and ')+' logged. Eat, sleep, go again.':'Nothing left on the plan today.'):'Nothing on the plan today. Recovery is where the work pays off.'}</p>${t.mode==='rest'?restSore():''}${testAsk()}${didToday(t.T)}
  ${t.mode==='rest'?'<ul class="rl"><li>Sleep 8 hours</li><li>Hit your protein</li><li>An easy walk or stretch if you\'re stiff</li></ul>'+(window.parent!==window?'<button class="btn" data-act="showrest" style="margin-top:14px">Show your rest day for XP</button>':''):''}${bpDaily()}</div>
  <div class="rbot">${u.missed.map(i=>row(i,'Missed '+WDN[WDI(ds[i][0])])).join('')}${nm?(u.next>=0?row(u.next,u.when?'Next up · '+u.when:'Next up'):`<div class="nx"><span><small>Next up · ${esc(u.when)}</small>${esc(sName(nm))}</span></div>`):''}
  ${moreRow()}</div></section>`}
@@ -641,12 +648,12 @@ function today(){exList();if(TDV&&TDV!==logDay()){dayView();return}TDV=null;
  const ph=phaseOf(p,a.week),D=draft(),E=exsNow(),[d,n]=counts();
  const mins=Math.max(15,Math.round(E.reduce((t,e)=>{const r=String(e.reps),h=r.match(/(\d+(?:\.\d+)?)\s*h/),m=r.match(/(\d+)\s*min/),s=r.match(/^(\d+)\s*s\b/),km=r.match(/(\d+(?:\.\d+)?)\s*km/),me=r.match(/^(\d+)\s*m\b/);return t+e.sets*(Math.min(e.rest,240)+(h||m?(h?h[1]*3600:0)+(m?m[1]*60:0):s?+s[1]:km?km[1]*360:me?me[1]*1.5:40))},0)/300)*5);
  const wkn=splitNote(ph[3]),sets=E.reduce((t,e)=>t+e.sets,0),own1=E.filter(e=>!e.bp).length===1,iv=own1?itemView([E[0].n,E[0].sets,E[0].reps,E[0].rest,E[0].note]):null,solo=iv&&iv.kind!=='lift'&&E[0].sets===1?iv:null;
- $('v-today').innerHTML=`<div class="today"><div class="col">${dayNav()}${spaceCard(p)}${didToday(t.T)}${t.list.length>1?`<div class="two" role="group" aria-label="Today's sessions">${t.list.map(i=>`<button data-act="dayin" data-day="${i}" aria-current="${i===a.day}"><small>${partLab(ds,i)||'Session '+(t.list.indexOf(i)+1)}${doneIn(p,a.week,i)?' · ✓ done':''}</small>${esc(sName(ds[i][0]))}</button>`).join('')}</div>`:''}
+ $('v-today').innerHTML=`<div class="today"><div class="col">${dayNav()}${spaceCard(p)}${testAsk()}${didToday(t.T)}${t.list.length>1?`<div class="two" role="group" aria-label="Today's sessions">${t.list.map(i=>`<button data-act="dayin" data-day="${i}" aria-current="${i===a.day}"><small>${partLab(ds,i)||'Session '+(t.list.indexOf(i)+1)}${doneIn(p,a.week,i)?' · ✓ done':''}</small>${esc(sName(ds[i][0]))}</button>`).join('')}</div>`:''}
  <section class="box hero"><div class="hero-top"><div><div class="kick">${(t.mode==='go')&&WDI(ds[a.day][0])>=0&&WDI(ds[a.day][0])!==t.wd?WDN[WDI(ds[a.day][0])]+"'s session · ":''}Week ${a.week} of ${p.weeks}${a.raceDate&&a.raceDate>=td()?` · <span style="color:var(--ink)">race in ${Math.round((pd(a.raceDate)-pd(td()))/864e5)} days</span>`:''}</div><h2>${esc(sName(ds[a.day][0]))}</h2>
  <div class="stats">${solo?`<span><b>${esc(solo.big)}</b>${esc(solo.load.split(' · ')[0].toLowerCase())}</span>`:`<span><b>${E.length}</b>exercise${E.length===1?'':'s'}</span><span><b>${sets}</b>set${sets===1?'':'s'}</span>`}<span><b>~${mins}</b>min</span></div></div>
  ${n>1?`<div class="ring" id="ring">${ring(d,n)}</div>`:''}</div>
  ${wkn.rest||wkn.km?`<div class="rule"><b>This week: ${esc(fpBase(ph[0]))}</b>${wkn.rest?`<span>${esc(wkn.rest)}</span>`:''}${wkn.km?`<span class="rkm">${esc(wkn.km)} of running in total this week</span>`:''}</div>`:''}
- ${paceRow(E)}
+ ${testToday()||paceRow(E)}
  ${E.length>1?`<button class="btn wide livego" data-act="live">${!d?'Start session':d<n?'Carry on':'Finish up'}</button>`:''}
  ${S.logs.some(l=>l.sample)?'<p class="small dim" style="margin-top:12px">You are seeing five weeks of sample history so the app opens mid-use. It clears when you finish your first real session, and you start from week 1.</p>':''}
  </section>
@@ -1080,6 +1087,52 @@ function lineChart(el,pts,lab){
 function trendPts(n){const o=[];S.logs.forEach(L=>{const x=L.ex.find(e=>e.n===n);if(!x)return;let b=0;x.sets.forEach(s=>{const w=parseFloat(s[0]),r=parseInt(s[1]);if(s[2]&&w>0&&r>0&&r<=12)b=Math.max(b,e1(w,r))});if(b)o.push([L.date,b])});return o.sort((a,b)=>a[0]<b[0]?-1:1)}
 function drawCharts(){const t=$('trend');if(t)lineChart(t,trendPts(TR),TR+' estimated max');const b=$('bwc');if(b)lineChart(b,[...S.bw].sort((a,c)=>a.date<c.date?-1:1).map(x=>[x.date,x.kg]),'Bodyweight')}
 const RO=new ResizeObserver(()=>{if(VIEW==='progress')drawCharts()});
+// ---------- goals: the tests written into a plan, their targets and how they went ----------
+// Everything here is read from the plan itself, so it works for any imported plan that names a test ("5 km test", "target 20:20", "Bench 110 x 10").
+// Only times someone types in are saved: S.tests = [{id, km, t (seconds), date}]. Lifts are read from the logged sets.
+const HMS=t=>{t=Math.round(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60,z=n=>String(n).padStart(2,'0');return h?h+':'+z(m)+':'+z(x):m+':'+z(x)};
+const kmLbl=k=>k===42.2?'Marathon':k===21.1?'Half marathon':k+' km',perKm=(t,k)=>HMS(t/k)+'/km';
+const secs=x=>{const a=x.split(':').map(Number);return a.length===3?a[0]*3600+a[1]*60+a[2]:a[0]*60+a[1]};
+const kmOf=x=>{x=String(x||'');if(/\bhalf[\s-]?marathon|\bhalf\b/i.test(x))return 21.1;if(/\bmarathon\b/i.test(x))return 42.2;const m=x.match(/(\d+(?:\.\d+)?)\s*km\b/i);return m?+m[1]:0};
+const gapTxt=d=>{d=Math.round(Math.abs(d));return d<60?d+' s':d%60?Math.floor(d/60)+' min '+d%60+' s':d/60+' min'};
+function planGoals(){const p=prog();if(!p||!p.custom)return[];const X=fpWeeks(p),cw=X.W.find(x=>x.w===X.aw),out=[];if(!X.cur||!cw||!cw.mon)return[];
+ for(const x of X.W){const mon=x.mon||addDay(cw.mon,(x.w-X.aw)*7),foc=String(phaseOf(p,x.w)[3]||'');
+  x.ds.forEach((q,i)=>{const nm=sName(q[0]),wd=WDI(q[0]);if(wd<0&&!fpRace(q))return;const race=/^\s*race day/i.test(nm),date=race&&p.raceDate||addDay(mon,Math.max(wd,0));
+   const run=q[1].find(e=>/time trial|\brace\b|marathon|parkrun/i.test(e[0]))||(race||/\btest\b|parkrun|time trial/i.test(nm)?q[1].find(e=>muscle(e[0])==='Cardio'):null);
+   if(run&&(race||/\btest\b|parkrun|time trial|\brace\b/i.test(nm+' '+run[0]))){const km=kmOf(nm)||kmOf((String(run[4]||'').match(/[\d.]+\s*km (?:time trial|race)|half time trial/i)||[''])[0]);if(km){let t=0,m;
+     if(race){m=(p.name+' '+(p.sum||'')).match(/\b(\d):([0-5]\d)\b(?!:|\s*\/km)/);t=m&&km>=21?(+m[1]*60+ +m[2])*60:0;if(!t&&(m=String(run[4]||'').match(/=\s*(\d:\d\d:\d\d|\d{1,2}:\d\d)/)))t=secs(m[1])}
+     else if(m=foc.match(/target[^0-9]{0,12}(\d:\d\d:\d\d|\d{1,2}:\d\d)/i))t=secs(m[1]);
+     if(!(t/km>=140&&t/km<=900))t=0;out.push({k:'run',w:x.w,i,date,race,km,t,res:testRes(km,date)})}}
+   q[1].forEach(e=>{const n=e[0],m=String(e[4]||'').match(/^\s*(\d+(?:\.\d+)?)\s*kg\b/i),R=+e[2];if(!m||!R||e[1]!==1||noW(n))return;
+     if(!/\b(check|test|max|pb)\b/i.test(e[4])&&!/\d\s*x\s*\d/i.test(nm))return;const W=+m[1],L=S.logs.filter(l=>l.pid===p.id&&!l.sample&&l.week===x.w&&inRun(l)),B=bestSet(L,n,W);
+     out.push({k:'lift',w:x.w,i,date,n,kg:W,r:R,res:B&&{...B,ok:B.w>=W&&B.r>=R}})})})}
+ return out.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)}
+// the set that says the most: one at the target weight or above first, most reps, otherwise the strongest one
+function bestSet(L,n,W){let b=null;L.forEach(l=>(l.ex||[]).forEach(x=>{if(x.n===n)x.sets.forEach(q=>{const w=parseFloat(q[0]),r=parseInt(q[1]);if(!q[2]||!(w>0)||!(r>0))return;const c={w,r,date:l.date},hi=w>=W;if(!b||hi&&b.w<W||hi===(b.w>=W)&&(hi?r>b.r||r===b.r&&w>b.w:e1(w,r)>e1(b.w,b.r)))b=c})}));return b}
+const testRes=(km,date)=>(S.tests||[]).filter(x=>x.km===km&&Math.abs(pd(x.date)-pd(date))<=10*864e5).sort((a,b)=>a.id-b.id).at(-1)||null;
+// what the plan says to do about a missed or beaten target, with the sum done where the rule gives one ("Each 30 s over on 5 km ... adds 6 s/km")
+function testSay(g){const p=prog(),d=g.res.t-g.t,R=(p.rules||[]).map(String);if(!g.t)return '';if(d<=0){const b=R.find(x=>/^beat a target/i.test(x));return b&&!g.race?b.replace(/^beat a target\?\s*/i,''):''}
+ const u=R.find(x=>/^missed a target/i.test(x));if(!u||g.race)return '';const add=u.match(/adds (\d+) s\/km/i);let per=0;for(const m of u.matchAll(/(\d+)\s*(s|min) over on (\d+(?:\.\d+)?) km/gi))if(+m[3]===g.km)per=+m[1]*(m[2]==='s'?1:60);
+ if(!add||!per)return '';const n=Math.round(d/per*+add[1]);return n>0?`From your plan's rule: run threshold, interval and marathon pace ${n} s/km slower than written until the next test.`:'Close enough. Keep the written paces.'}
+function testDue(){const T=logDay();return planGoals().filter(g=>g.k==='run'&&!g.res&&g.date<=T&&g.date>=addDay(T,-10)&&(g.date<T||S.logs.some(l=>l.date===T&&!l.sample))).at(-1)}
+const testAsk=()=>{const g=testDue();return g?`<button class="nx gask" data-act="tadd" data-km="${g.km}" data-d="${g.date}"><span><small>${g.date===logDay()?'Today':esc(nice(g.date))}${g.t?' · target '+HMS(g.t):''}</small>How did your ${g.km===21.1?'half':g.km===42.2?'marathon':g.km+' km'} go?</span><b>Add your time</b></button>`:''};
+function testToday(){const T=logDay(),a=S.active,g=planGoals().find(g=>g.k==='run'&&g.w===a.week&&g.i===a.day&&!g.res);return g&&g.t?`<div class="rule"><b>${g.race?'Goal':'Target'}: ${g.race?'under ':''}${HMS(g.t)}</b><span>${perKm(g.t,g.km)} for the ${g.km===21.1?'half':g.km===42.2?'marathon':g.km+' km'}</span></div>`:''}
+function testDlg(km,date){const g=testRes(km,date),t=g?g.t:0,h=km>15,f=(id,l,mx,v)=>`<label>${l}<input id="${id}" inputmode="numeric" maxlength="${mx}" value="${v}"></label>`;
+ dlg(`<div class="dh"><h3>Your ${esc(kmLbl(km).toLowerCase())} time</h3><button class="x" data-act="close" aria-label="Close">×</button></div><p class="small muted">${esc(nice(date))}. Just the timed part, not the warm-up.</p><div class="ghms">${h?f('gth','Hours',1,t?Math.floor(t/3600):''):''}${f('gtm','Minutes',h?2:3,t?h?Math.floor(t%3600/60):Math.floor(t/60):'')}${f('gts','Seconds',2,t?String(t%60).padStart(2,'0'):'')}</div><button class="btn wide" style="margin-top:16px" data-act="tsave" data-km="${km}" data-d="${date}">Save</button>${g?`<button class="link" style="margin-top:10px" data-act="tdel" data-id="${g.id}">Remove this time</button>`:''}`)}
+function testSave(km,date){const n=i=>{const e=$(i);return e?parseInt(e.value)||0:0},x=n('gts'),m=n('gtm'),t=n('gth')*3600+m*60+x;if(x>59||km>15&&m>59||t/km<140||t/km>900){toast('Check that time');return}
+ S.tests=(S.tests||[]).filter(y=>!(y.km===km&&Math.abs(pd(y.date)-pd(date))<=10*864e5));S.tests.push({id:Date.now(),km,t,date});if(km===5)S.k5=t;save();dclose();show(VIEW);if(km===5)try{publishToday()}catch(e){}
+ const g=planGoals().find(g=>g.k==='run'&&g.km===km&&g.date===date);toast(g&&g.t?g.res.t<=g.t?'Target hit: '+HMS(t):HMS(t)+' saved':HMS(t)+' saved')}
+function goalsBox(){const p=prog(),G=planGoals();if(!G.length)return '';const T=logDay(),last=G.at(-1),days=d=>Math.round((pd(d)-pd(T))/864e5),inD=d=>{const n=days(d);return n<0?'':n===0?'today':n===1?'tomorrow':n<15?'in '+n+' days':'in '+Math.round(n/7)+' weeks'};
+ const race=G.find(g=>g.race),end=race||last,nx=G.find(g=>g.date>=T&&!g.res),tgt=g=>g.k==='run'?g.t?(g.race?'under ':'')+HMS(g.t):'':g.kg+' kg × '+g.r;
+ const row=g=>{const past=g.date<T,R=g.res,ok=R&&(g.k==='run'?!g.t||R.t<=g.t:R.ok),can=g.k==='run'&&g.date<=T,lab=g.k==='run'?kmLbl(g.km):g.kg+' kg × '+g.r;
+  const right=R?`<b class="${ok?'up':''}">${g.k==='run'?HMS(R.t):R.w+' × '+R.r}</b><small>${g.k==='run'?g.t?R.t<=g.t?R.t===g.t?'on target':gapTxt(g.t-R.t)+' inside':gapTxt(R.t-g.t)+' over':'':ok?'done':'target '+g.kg+' × '+g.r}</small>`:can?'<b class="gadd">Add time</b>':past?'<small>not logged</small>':`<b class="dim2">${g.k==='run'?tgt(g):''}</b><small>${inD(g.date)}</small>`;
+  const body=`<i class="${ok?'ok':R?'no':g===nx?'nw':''}"></i><span><b>${esc(lab)}</b><small>${esc(nice(g.date))}</small></span><span class="gr">${right}</span>`;return can?`<button class="grow" data-act="tadd" data-km="${g.km}" data-d="${g.date}">${body}</button>`:`<div class="grow">${body}</div>`};
+ const runs=G.filter(g=>g.k==='run'),lifts=[...new Set(G.filter(g=>g.k==='lift').map(g=>g.n))].map(n=>{const L=G.filter(g=>g.k==='lift'&&g.n===n),top=L.reduce((a,g)=>e1(g.kg,g.r)>=e1(a.kg,a.r)?g:a),b=bestSet(S.logs.filter(l=>l.pid===p.id&&!l.sample&&inRun(l)),n,top.kg);return{n,L,top,b,pc:b?Math.min(100,Math.round(e1(b.w,b.r)/e1(top.kg,top.r)*100)):0}});
+ const lr=runs.filter(g=>g.res&&g.t).at(-1),say=lr?testSay(lr):'',ahead=runs.some(g=>!g.res&&!g.race&&g.date>=T);
+ return `<div class="box gbox"><div class="kick">${esc(p.name)}${days(end.date)>0?' · '+days(end.date)+' days to go':''}</div>
+ ${nx?`<small style="margin-top:10px">Next test · ${esc(nice(nx.date))}, ${inD(nx.date)}</small><div class="gnx"><div><h3>${nx.k==='run'?esc(kmLbl(nx.km)):esc(nx.n)}</h3></div><div class="gr"><span class="big">${tgt(nx)||'All out'}</span>${nx.k==='run'&&nx.t?`<small>${perKm(nx.t,nx.km)}</small>`:''}</div></div>`:''}
+ ${say&&ahead?`<div class="rule"><b>${esc(kmLbl(lr.km))}: ${HMS(lr.res.t)}</b><span>${esc(say)}</span></div>`:''}
+ <div class="gcols">${runs.length?`<div><h4>Running</h4>${runs.map(row).join('')}</div>`:''}${lifts.map(x=>`<div><h4>${esc(x.n)}</h4><div class="gbar"><p><span>${x.b?`Best set so far <b>${x.b.w} kg × ${x.b.r}</b>`:'No sets logged yet'}</span><span>Goal <b>${x.top.kg} kg × ${x.top.r}</b></span></p><div><i style="width:${x.pc}%"></i></div></div>${x.L.map(row).join('')}</div>`).join('')}</div></div>`}
 function progress(){
  const p=prog(),B=bests(),tw=monday(td());
  const wkN=s=>S.logs.filter(l=>monday(l.date)===s).length;
@@ -1098,6 +1151,7 @@ function progress(){
  const rel=bwL?['Back squat','Bench press','Deadlift','Overhead press'].filter(n=>B[n]).map(n=>[n,B[n].v/(unit()==='lb'?bwL.kg*2.2046:bwL.kg)]):[];
  const logs=S.logs.map((L,k)=>[L,k]).reverse(),shown=ALL?logs:logs.slice(0,10);
  $('v-progress').innerHTML=`<div class="dh" style="flex-wrap:wrap;margin-bottom:0"><h2>Your progress</h2><button class="btn ghost" data-act="lp">+ Log a past session</button></div>${S.logs.some(l=>l.sample)?'<p class="small dim" style="margin-top:6px">Sample data: it clears when you finish your first real session.</p>':''}
+ ${goalsBox()}
  <div class="kpis"><div class="box kpi"><b>${streak}</b><span>week streak (2+ sessions)</span></div><div class="box kpi"><b>${wkN(tw)}/${p.days}</b><span>sessions this week</span></div><div class="box kpi"><b>${(total/1000).toFixed(1)}</b><span>tonnes lifted${unit()==='lb'?' (thousand lb)':''}</span></div><div class="box kpi"><b>${recent}</b><span>new bests in 30 days</span></div></div>
  ${allNotes().length?`<div class="box" id="notesbox" style="margin:14px 0"><h3>Your notes</h3><input id="nq" type="search" placeholder="Search an exercise or word" aria-label="Search your notes"><div class="nl" id="nlist"></div><button class="link" id="nmore" data-act="nall"></button></div>`:''}
  <div class="cols2"><div class="box"><div class="dh" style="flex-wrap:wrap"><h3>Strength trend</h3>${exs.length?`<select id="trsel" style="width:auto;margin:0" aria-label="Exercise">${exs.map(n=>`<option ${n===TR?'selected':''}>${esc(n)}</option>`).join('')}</select>`:''}</div>
@@ -2593,6 +2647,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case 'delc':if(t.dataset.sure){S.custom=S.custom.filter(x=>x.id!==t.dataset.id);syncCustom();if(!byId(S.active.pid))S.active={pid:P[0].id,week:1,day:0};save();programs();toast('Program deleted. Your logged sessions are kept.')}else{t.dataset.sure=1;t.textContent='Tap again to delete'}break;
  case 'close':dclose();break;
  case 'k5':k5Dlg();break;
+ case 'tadd':testDlg(+t.dataset.km,t.dataset.d);break;
+ case 'tsave':testSave(+t.dataset.km,t.dataset.d);break;
+ case 'tdel':S.tests=(S.tests||[]).filter(x=>x.id!==+t.dataset.id);save();dclose();show(VIEW);break;
  case 'k5save':{const m=parseInt($('k5m').value)||0,x=parseInt($('k5s').value)||0,k=m*60+x;if(x>59||k<720||k>3600){toast('Enter a time between 12:00 and 60:00');break}S.k5=k;save();dclose();show(VIEW);try{publishToday()}catch(e){}toast('Paces set from '+mmss(k));break}
  case 'unit':S.unit=t.dataset.u;save();settings();show(VIEW);break;
  case 'export':exportB();break;

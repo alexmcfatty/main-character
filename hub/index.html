@@ -1126,7 +1126,7 @@ const byDay=(o,n,mix)=>{const x={...(o||{})};Object.entries(n||{}).forEach(([k,v
  rowsMix=(o,n,key)=>{const N=Array.isArray(n)?n:[],h=new Set(N.map(key));return[...N,...(Array.isArray(o)?o:[]).filter(x=>x&&!x.sample&&!h.has(key(x)))]},
  onlyClash=(ok,mix)=>({c:1,ok,sig:canon,mix:(l,r,rNew)=>rNew?mix(l,r):mix(r,l)});
 MERGE['tb.v2']=onlyClash(v=>!!v&&Array.isArray(v.logs),(o,n)=>{const real=[...o.logs,...n.logs].some(l=>l&&!l.sample),nl=real?n.logs.filter(l=>l&&!l.sample):n.logs;
- return{...o,...n,logs:rowsMix(o.logs,nl,l=>String(l.id||l.date+l.name)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(+a.id||0)-(+b.id||0)),bw:rowsMix(o.bw,n.bw,b=>b.date).sort((a,b)=>a.date<b.date?-1:1)}});
+ return{...o,...n,logs:rowsMix(o.logs,nl,l=>String(l.id||l.date+l.name)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(+a.id||0)-(+b.id||0)),bw:rowsMix(o.bw,n.bw,b=>b.date).sort((a,b)=>a.date<b.date?-1:1),...(o.tests||n.tests?{tests:rowsMix(o.tests,n.tests,x=>String(x.id))}:{})}});
 MERGE['ds.v1']=onlyClash(v=>!!v&&!v.sample&&Array.isArray(v.h),(o,n)=>({...o,...n,done:byDay(o.done,n.done,idsMix),...(o.px||n.px?{px:byDay(o.px,n.px,idsMix)}:{})}));
 MERGE['sn.v1']=onlyClash(v=>!!v&&!v.sample&&Array.isArray(v.p),(o,n)=>{const x={...o,...n,done:byDay(o.done,n.done,idsMix)},txt=(a,b)=>String(Array.isArray(b)?b.join(''):b||'').trim()?b:a;
  if(o.j||n.j)x.j=byDay(o.j,n.j,txt);if(o.g||n.g)x.g=byDay(o.g,n.g,txt);if(o.nt||n.nt)x.nt=byDay(o.nt,n.nt,(a,b)=>({...a,...b}));
