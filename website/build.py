@@ -89,6 +89,8 @@ shutil.copytree(WEB / 'him', OUT / 'him', dirs_exist_ok=True, ignore=shutil.igno
 hp = (OUT / 'index.html').read_text(); assert hp.count('/*__HIM__*/') == 1
 (OUT / 'index.html').write_text(hp.replace('/*__HIM__*/', (ROOT / 'hub' / 'him.js').read_text()))
 shutil.copytree(WEB / 'masters', OUT / 'masters', dirs_exist_ok=True, ignore=shutil.ignore_patterns('.*'))   # the head for each zone, in the app and on notifications
+# Alex's video editor, a separate app with its own offline copy at /editor/ (built from its own source, not here)
+shutil.copytree(WEB / 'editor', OUT / 'editor', dirs_exist_ok=True, ignore=shutil.ignore_patterns('.*'))
 # install files (icon, manifest, offline worker), privacy page and hosting headers
 for f in (WEB / 'pwa').iterdir():
     if f.name == 'icon.svg':
@@ -116,7 +118,7 @@ print('Built', len(PAGES), 'pages and', len(EXTRAS), 'scripts into', OUT.relativ
 if '--ios' in sys.argv:
     IOS = ROOT / 'ios' / 'www'
     if IOS.exists(): shutil.rmtree(IOS)
-    shutil.copytree(OUT, IOS, ignore=shutil.ignore_patterns('sw.js', 'manifest.webmanifest', '_headers', 'strava-app.html', 'watch', '.*'))
+    shutil.copytree(OUT, IOS, ignore=shutil.ignore_patterns('sw.js', 'manifest.webmanifest', '_headers', 'strava-app.html', 'watch', 'editor', '.*'))
     shutil.copy(WEB / 'native.js', IOS / 'native.js')
     lib = ROOT / 'ios' / 'vendor' / 'supabase.min.js'   # the sign-in library, kept inside the app
     page = (IOS / 'index.html').read_text()
