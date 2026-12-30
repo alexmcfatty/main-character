@@ -9,7 +9,7 @@
     g.innerHTML = '<p>Can\'t reach the server right now.<br>Check your connection, then <a href="" style="color:#d6b56d">try again</a>.</p>';
     document.body.appendChild(g); document.documentElement.classList.add('mc-gate'); const l = document.getElementById('mcload'); if (l) l.remove(); return;
   }
-  const SYNC_RX = /^(tb\.|ds\.|sn\.|ml\.|hub\.|wfplan|sg\.)/;
+  const SYNC_RX = /^(tb\.|ds\.|sn\.|ml\.|hub\.|wfplan|sg\.|lg\.)/;   // keep the same as the hub's
   const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   window.MC_SB = sb;
   const here = location.origin + location.pathname;
@@ -136,8 +136,19 @@
   }
 
   async function signOut() {
-    try { await window.MainCharacterSync.push(); } catch (e) {}
-    await sb.auth.signOut();
+    // signing out clears this device, so make sure the account has everything first
+    const Y = window.MainCharacterSync, waiting = () => Object.values((Y && Y.meta) || {}).some(m => m && m.dirty), until = Date.now() + 8000;
+    try {
+      Y.scan();
+      while (waiting() && Date.now() < until && navigator.onLine !== false) {
+        await Promise.race([Y.push(), new Promise(r => setTimeout(r, 4000))]);
+        if (waiting()) await new Promise(r => setTimeout(r, 400));
+      }
+    } catch (e) {}
+    if (waiting() && !confirm("Some of what you've logged hasn't reached your account yet, most likely because you're offline. If you sign out now, it's gone from this device for good. Sign out anyway?")) return;
+    let bad = null;
+    try { bad = (await sb.auth.signOut({ scope: 'local' })).error; } catch (e) { bad = e; }   // this device only: your other phone stays signed in
+    if (bad) Object.keys(localStorage).filter(k => /^sb-.*-auth-token/.test(k)).forEach(k => localStorage.removeItem(k));
     appKeys().forEach(k => localStorage.removeItem(k));
     localStorage.removeItem('mc.owner');
     location.replace(here);

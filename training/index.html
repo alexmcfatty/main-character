@@ -88,7 +88,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--soft)}
 .tool .alts button:hover{border-color:var(--gold)}
 .wu{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:6px}.wu b{font-family:"Saira Condensed",sans-serif;font-size:19px}
 .sr{display:grid;grid-template-columns:28px minmax(0,1fr) 80px 70px 48px;gap:8px;align-items:center;padding:5px 6px;border-radius:12px}
-.sr.head{font-size:12px;color:var(--dim);font-weight:600;padding-block:12px 0}
+.sr.head span{white-space:nowrap}.sr.head{font-size:12px;color:var(--dim);font-weight:600;padding-block:12px 0}
 .sr .n{font-weight:700;text-align:center;color:var(--soft)}
 .sr .prev{font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sr input{width:100%;font-size:17px;font-weight:600;padding:9px 4px;text-align:center}
@@ -265,6 +265,7 @@ dialog textarea.mono{height:40vh;font:13px/1.45 ui-monospace,Menlo,monospace}
 @media(max-width:600px){.bk{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--line);padding-block:18px}
 @media(max-width:560px){.brand span{display:none}.ring{width:80px;height:80px}.sr{grid-template-columns:22px minmax(0,1fr) 72px 60px 44px;gap:6px}.box{padding:16px}}
+@media(max-width:350px){.sr{grid-template-columns:20px minmax(0,1fr) 58px 52px 42px;gap:5px;padding-inline:2px}.box{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .swapany{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.swapany input{margin-top:4px}
 </style>
@@ -440,6 +441,9 @@ function hint(e){
  if(miss(l)&&miss(pv)){const x=rnd(e.n,w*.9);return {w:x,t:`↓ Reset to ${x} ${unit()}: reps missed two sessions running. Build back up.`,cls:'down'}}
  return {w,t:`Stay at ${w} ${unit()} until you hit ${rr.hi} reps on every set`,cls:''};
 }
+// ticking a set without typing the reps: assume what you got last time at this weight, else the bottom of the range. Assuming the top
+// told the app you'd hit every rep, so it put the weight up when you hadn't
+function autoReps(E,j,w){const rr=range(E.reps);if(!rr)return E.reps;if(rr.lo===rr.hi)return String(rr.hi);const l=lastFor(E.n),p=l&&(l[j]||l.at(-1)),n=p?parseInt(p[1]):0;return String(n>0&&(parseFloat(p[0])||0)===(parseFloat(w)||0)?n:rr.lo)}
 const dkey=()=>{const a=S.active;return a.pid+'|'+a.week+'|'+a.day};
 function mkEx(e){const h=hint(e),l=lastFor(e.n),rr=range(e.reps);return {n:e.n,sets:Array.from({length:e.sets},(_,j)=>[noW(e.n)?'':h&&h.w!=null?h.w:(l&&l[j]?l[j][0]:''),rr&&rr.lo===rr.hi?String(rr.hi):'',0])}}
 // today's session as you'll actually do it: the plan (with program swaps), your today-only swaps, and exercises you added
@@ -2122,7 +2126,7 @@ document.addEventListener('change',e=>{const t=e.target;
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const A=t.dataset.act,p=prog();
  switch(A){
  case 'tick':{const D=draft(),x=D.ex[t.dataset.i],s=x.sets[t.dataset.j],E=exsNow()[t.dataset.i];s[2]=s[2]?0:1;
-  if(s[2]&&s[1]===''){const rr=range(E.reps);s[1]=rr?String(rr.hi):E.reps;$('r'+t.dataset.i+'-'+t.dataset.j).value=s[1]}
+  if(s[2]&&s[1]===''){s[1]=autoReps(E,+t.dataset.j,s[0]);$('r'+t.dataset.i+'-'+t.dataset.j).value=s[1]}
   if(s[2]&&!D.t0)D.t0=Date.now();
   if(s[2]&&+t.dataset.j===0)x.sets.forEach((z,j)=>{if(j&&!z[2]&&z[0]===''&&s[0]!==''){z[0]=s[0];const el=$('w'+t.dataset.i+'-'+j);if(el)el.value=s[0]}});
   t.setAttribute('aria-pressed',!!s[2]);t.closest('.sr').classList.toggle('done',!!s[2]);const [d,n]=counts();if($('ring'))$('ring').innerHTML=ring(d,n);save();

@@ -1976,7 +1976,7 @@ $('copy').addEventListener('click',async()=>{
   setTimeout(()=>$('copied').textContent='',2500);
 });
 /* another tab (or, once merged, another tool) changed the shared profile or week */
-addEventListener('storage',e=>{if(e.key===PK){const keep=P.avoid;P={...PDEF,...load(PK)};P.avoid=cleanAvoid(P.avoid)||keep;POOL={};renderAvoid();renderPreset();renderGuide()}else if(e.key===WK)W=normW(load(WK));else if(e.key===LOGK){LOG=loadLog();renderTrack();return}else if(e.key===TSK){TS=loadTS();renderTrack();renderShop();return}else if(e.key==='hub.log.v1'||e.key==='tb.v2'){if(!followWeight())return}else return;sync();render()});
+addEventListener('storage',e=>{if(e.key===PK){const keep=P.avoid;P={...PDEF,...load(PK)};if(!GOALN[P.goal])P.goal=PDEF.goal;P.avoid=cleanAvoid(P.avoid)||keep;POOL={};renderAvoid();renderPreset();renderGuide()}else if(e.key===WK)W=normW(load(WK));else if(e.key===LOGK){LOG=loadLog();renderTrack();return}else if(e.key===TSK){TS=loadTS();renderTrack();renderShop();return}else if(e.key==='hub.log.v1'||e.key==='tb.v2'){if(!followWeight())return}else return;sync();render()});
 
 /* ---------- Import from Claude (see import-lab.md) ---------- */
 const BASE_T=JSON.parse(JSON.stringify(T)),BASE_F=new Set(Object.keys(F));
@@ -3522,7 +3522,8 @@ function start(d){
   const draft=profileSet()?null:load('lab.profdraft');
   if(isObj(draft))BODY.forEach(k=>{if(draft[k]!=null&&draft.typed&&draft.typed.includes(k))ENTERED.add(k)});
   if(old.kg)BODY.forEach(k=>ENTERED.add(k));
-  P={...PDEF,...(isObj(draft)?draft:{}),...(old.kg?{sex:old.sex,age:old.age,cm:old.cm,kg:old.kg,activity:old.act||PDEF.activity,burnMode:old.mode||'est',burn:old.burn||PDEF.burn,goal:old.goal||'lose'}:{}),...load(PK),...(d&&d.P||{})};
+  P={...PDEF,...(isObj(draft)?draft:{}),...(old.kg?{sex:old.sex,age:old.age,cm:old.cm,kg:old.kg,activity:old.act||PDEF.activity,burnMode:old.mode||'est',burn:old.burn||PDEF.burn,goal:old.goal||'lose'}:{}),...load(PK),...(d&&d.P||{})};if(!GOALN[P.goal])P.goal=({gain:'build',maintain:'maint',cut:'lose'})[P.goal]||PDEF.goal; // one goal it doesn't know used to blank the whole page
+
   LOG=loadLog();TS=loadTS();PAN=loadPan();if(LOGFIX)saveLog();
   W=normW((d&&d.W)||load(WK));
   A={...ADEF,...load(AK),...(d&&d.A||{})};
