@@ -1190,10 +1190,18 @@ function camReset(noPaint){camFit();camSet(camDefZ());let gx=N/2,gy=N/2,lift=.4;
 function camPan(dx,dy){ox+=dx;oy+=dy;camClamp();camMoved()}
 function camZoom(z,fx,fy){const g=inv(fx,fy);camSet(z);ox=fx-(g.x-g.y)*tw/2;oy=fy-(g.x+g.y)*th/2;camClamp();camMoved()}
 let camT=0;
+// slide the view so a building sits in the middle, or as close as the edge of the land allows. Any other camera move (drag, pinch, reset) takes over
+let CGL=null;
+function camGlide(o){const s=B[o.t].sz||1,v=CAM.view,c=P(o.x+s/2,o.y+s/2),x0=ox,y0=oy;
+ ox+=(v.l+v.r)/2-c[0];oy+=(v.t+v.b)/2-(c[1]-(pickH(o)-s*th/2)/2);camClamp();const x1=ox,y1=oy;CGL=null;
+ if(Math.hypot(x1-x0,y1-y0)<2){ox=x0;oy=y0;return}if(RM){camMoved();return}
+ ox=x0;oy=y0;CGL={x0,y0,x1,y1,x:x0,y:y0,tw,t:0,d:Math.min(.55,.3+Math.hypot(x1-x0,y1-y0)/2200)}}
+function camGlideStep(dt){const g=CGL;if(!g)return;if(ox!==g.x||oy!==g.y||tw!==g.tw||BATTLE||RESULT){CGL=null;return}
+ g.t+=dt;const k=Math.min(1,g.t/g.d),e=1-Math.pow(1-k,3);ox=g.x=g.x0+(g.x1-g.x0)*e;oy=g.y=g.y0+(g.y1-g.y0)*e;if(k>=1)CGL=null;camMoved()}
 function camMoved(){CAM.busy=true;bgBlit();clearTimeout(camT);camT=setTimeout(()=>{CAM.busy=false;if(CAM.dirty)paintBg()},170)}
 {const GP=new Map();let GD=null;
  const pair=()=>{const [a,b]=[...GP.values()];return {d:Math.hypot(a.x-b.x,a.y-b.y)||1,mx:(a.x+b.x)/2,my:(a.y+b.y)/2}};
- addEventListener('pointerdown',e=>{const c=$('cv');if(e.target!==c||!e.isTrusted)return;e.stopPropagation();
+ addEventListener('pointerdown',e=>{const c=$('cv');if(e.target!==c||!e.isTrusted)return;e.stopPropagation();CGL=null;
   GP.set(e.pointerId,{x:e.clientX,y:e.clientY});try{c.setPointerCapture(e.pointerId)}catch(x){}
   if(GP.size===1)GD={id:e.pointerId,sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,moved:false,pinch:false,type:e.pointerType};
   else if(GD&&GP.size===2){const p=pair();GD.moved=true;GD.pinch=true;GD.d0=p.d;GD.z0=CAM.z;GD.mx=p.mx;GD.my=p.my}},true);
@@ -2262,7 +2270,7 @@ function picSet(el){const u=PICU[el.dataset.pic];if(!u){el.classList.add('no');r
 function fillPics(root){root.querySelectorAll('[data-pic]').forEach(el=>{if(PICU[el.dataset.pic]!=null)picSet(el);else PICQ.push(el)});if(PICQ.length&&!PICT)PICT=setTimeout(picStep,16)}
 function picStep(){PICT=0;const t0=performance.now();while(PICQ.length&&performance.now()-t0<10){const el=PICQ.shift();if(!el.isConnected)continue;picUrl(el.dataset.pic);picSet(el)}if(PICQ.length)PICT=setTimeout(picStep,16)}
 
-function lookAt(o){if(!o||typeof camCenter!=='function')return;const s=B[o.t].sz||1;camCenter(o.x+s/2,o.y+s/2);if(typeof camMoved==='function')camMoved()}
+function lookAt(o){if(!o||typeof camCenter!=='function')return;camGlide(o)}
 function goRecommend(){const r=recommend();MODAL='';uiDrop();uiSelClear();TAB='base';if(!r)return;
  if(r.act.k==='buy'){CAT=B[r.act.t].cat;uiPlace(r.act.t);return}
  SEL=r.act.k==='up'?r.act.o:G.b.find(o=>o.t==='th')||null;WPICK=r.act.all?'all':'one';if(SEL){lookAt(SEL);MODAL='up'}}
@@ -3163,7 +3171,7 @@ function scene(dt){cx.setTransform(DPR,0,0,DPR,0,0);cx.globalAlpha=1;cx.globalCo
 function fxAdvance(b,dt){for(const f of b.fx){f.t-=dt;if(f.k==='p'){f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;f.vz-=f.g*dt;if(f.z<0){f.z=0;f.vz*=-.3;f.vx*=.6;f.vy*=.6}}}
  for(let i=b.fx.length-1;i>=0;i--)if(b.fx[i].t<=0)b.fx.splice(i,1)}
 let last=0,acc=0,raf=0;
-function loop(now){raf=requestAnimationFrame(loop);const rdt=Math.max(0,Math.min(.05,(now-last)/1000||0));last=now;TIME+=rdt;FX_RDT=rdt;
+function loop(now){raf=requestAnimationFrame(loop);const rdt=Math.max(0,Math.min(.05,(now-last)/1000||0));last=now;TIME+=rdt;FX_RDT=rdt;camGlideStep(rdt);
  let dt=rdt;if(FX_SLOW>0){FX_SLOW=Math.max(0,FX_SLOW-rdt);if(!RM)dt=rdt*.3}
  if(BATTLE&&!BATTLE.over){let k=dt;try{while(k>0){const s=Math.min(k,1/60);step(s);k-=s;if(!BATTLE||BATTLE.over)break}}catch(e){if(!FX_K.err){FX_K.err=1;console.error(e)}}acc+=rdt;if(acc>.2){acc=0;barUpd()}}
  else if(BATTLE||fxStage())fxAdvance(BATTLE||FX_LASTB,dt);
@@ -3653,8 +3661,9 @@ function nearTap(e,sel){const q=scr(e),R=10,L=[];let w=null,wd=R;
   if(wall){if(d<wd){wd=d;w=o}}else{const c=P(o.x+s/2,o.y+s/2);L.push({o,d:d+Math.hypot(q.x-c[0],q.y-c[1]+pickH(o)*.4)*.35})}}
  L.sort((a,b)=>a.d-b.d);const out=L.map(k=>k.o).slice(0,w&&sel.t!=='wall'?1:2);if(w&&sel.t!=='wall')out.push(w);return [sel,...out]}
 function uiTap(e){const now=Date.now(),dbl=now-TAPT<320&&Math.hypot(e.clientX-TAPX,e.clientY-TAPY)<28;TAPT=dbl?0:now;TAPX=e.clientX;TAPY=e.clientY;
- if(dbl){const q=scr(e),z0=CAM.z;if(CAM.z>camDefZ()*1.35)camReset();else{camZoom(CAM.z*1.7,q.x,q.y);if(CAM.z<=z0*1.02)camReset()}tagSync();return}
- const o=pickAt(e),had=SEL||TAB==='build';ROW=null;TAB='base';SEL=o||null;NEAR=o?nearTap(e,o):[];if(SEL)buzz(6);if(SEL||had)refresh()}
+ if(dbl){let q=scr(e);const z0=CAM.z;if(SEL){const s=uiS(SEL.t),c=P(SEL.x+s/2,SEL.y+s/2);q={x:c[0],y:c[1]}} // the first tap has already slid the view: zoom on the building, not the finger
+  if(CAM.z>camDefZ()*1.35)camReset();else{camZoom(CAM.z*1.7,q.x,q.y);if(CAM.z<=z0*1.02)camReset();else if(SEL)camGlide(SEL)}tagSync();return}
+ const o=pickAt(e),had=SEL||TAB==='build';ROW=null;TAB='base';SEL=o||null;NEAR=o?nearTap(e,o):[];if(SEL)buzz(6);if(SEL||had)refresh();if(SEL)camGlide(SEL)}
 // before the first raider lands: tap a building to see what it is and how far it reaches
 function uiScout(e){const q=scr(e),g=inv(q.x,q.y),L=BATTLE.b.filter(o=>!o.dead&&o.t!=='wall').sort((a,b)=>b.x+b.y+uiS(b.t)-a.x-a.y-uiS(a.t));
  const hit=L.find(o=>inPoly(pickShape(o),q.x,q.y));if(!hit)return false;USCOUT=USCOUT===hit?null:hit;buzz(6);barUpd();padSync();return true}

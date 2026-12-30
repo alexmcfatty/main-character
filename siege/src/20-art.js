@@ -46,10 +46,18 @@ function camReset(noPaint){camFit();camSet(camDefZ());let gx=N/2,gy=N/2,lift=.4;
 function camPan(dx,dy){ox+=dx;oy+=dy;camClamp();camMoved()}
 function camZoom(z,fx,fy){const g=inv(fx,fy);camSet(z);ox=fx-(g.x-g.y)*tw/2;oy=fy-(g.x+g.y)*th/2;camClamp();camMoved()}
 let camT=0;
+// slide the view so a building sits in the middle, or as close as the edge of the land allows. Any other camera move (drag, pinch, reset) takes over
+let CGL=null;
+function camGlide(o){const s=B[o.t].sz||1,v=CAM.view,c=P(o.x+s/2,o.y+s/2),x0=ox,y0=oy;
+ ox+=(v.l+v.r)/2-c[0];oy+=(v.t+v.b)/2-(c[1]-(pickH(o)-s*th/2)/2);camClamp();const x1=ox,y1=oy;CGL=null;
+ if(Math.hypot(x1-x0,y1-y0)<2){ox=x0;oy=y0;return}if(RM){camMoved();return}
+ ox=x0;oy=y0;CGL={x0,y0,x1,y1,x:x0,y:y0,tw,t:0,d:Math.min(.55,.3+Math.hypot(x1-x0,y1-y0)/2200)}}
+function camGlideStep(dt){const g=CGL;if(!g)return;if(ox!==g.x||oy!==g.y||tw!==g.tw||BATTLE||RESULT){CGL=null;return}
+ g.t+=dt;const k=Math.min(1,g.t/g.d),e=1-Math.pow(1-k,3);ox=g.x=g.x0+(g.x1-g.x0)*e;oy=g.y=g.y0+(g.y1-g.y0)*e;if(k>=1)CGL=null;camMoved()}
 function camMoved(){CAM.busy=true;bgBlit();clearTimeout(camT);camT=setTimeout(()=>{CAM.busy=false;if(CAM.dirty)paintBg()},170)}
 {const GP=new Map();let GD=null;
  const pair=()=>{const [a,b]=[...GP.values()];return {d:Math.hypot(a.x-b.x,a.y-b.y)||1,mx:(a.x+b.x)/2,my:(a.y+b.y)/2}};
- addEventListener('pointerdown',e=>{const c=$('cv');if(e.target!==c||!e.isTrusted)return;e.stopPropagation();
+ addEventListener('pointerdown',e=>{const c=$('cv');if(e.target!==c||!e.isTrusted)return;e.stopPropagation();CGL=null;
   GP.set(e.pointerId,{x:e.clientX,y:e.clientY});try{c.setPointerCapture(e.pointerId)}catch(x){}
   if(GP.size===1)GD={id:e.pointerId,sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,moved:false,pinch:false,type:e.pointerType};
   else if(GD&&GP.size===2){const p=pair();GD.moved=true;GD.pinch=true;GD.d0=p.d;GD.z0=CAM.z;GD.mx=p.mx;GD.my=p.my}},true);

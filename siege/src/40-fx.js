@@ -171,7 +171,7 @@ function scene(dt){cx.setTransform(DPR,0,0,DPR,0,0);cx.globalAlpha=1;cx.globalCo
 function fxAdvance(b,dt){for(const f of b.fx){f.t-=dt;if(f.k==='p'){f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;f.vz-=f.g*dt;if(f.z<0){f.z=0;f.vz*=-.3;f.vx*=.6;f.vy*=.6}}}
  for(let i=b.fx.length-1;i>=0;i--)if(b.fx[i].t<=0)b.fx.splice(i,1)}
 let last=0,acc=0,raf=0;
-function loop(now){raf=requestAnimationFrame(loop);const rdt=Math.max(0,Math.min(.05,(now-last)/1000||0));last=now;TIME+=rdt;FX_RDT=rdt;
+function loop(now){raf=requestAnimationFrame(loop);const rdt=Math.max(0,Math.min(.05,(now-last)/1000||0));last=now;TIME+=rdt;FX_RDT=rdt;camGlideStep(rdt);
  let dt=rdt;if(FX_SLOW>0){FX_SLOW=Math.max(0,FX_SLOW-rdt);if(!RM)dt=rdt*.3}
  if(BATTLE&&!BATTLE.over){let k=dt;try{while(k>0){const s=Math.min(k,1/60);step(s);k-=s;if(!BATTLE||BATTLE.over)break}}catch(e){if(!FX_K.err){FX_K.err=1;console.error(e)}}acc+=rdt;if(acc>.2){acc=0;barUpd()}}
  else if(BATTLE||fxStage())fxAdvance(BATTLE||FX_LASTB,dt);

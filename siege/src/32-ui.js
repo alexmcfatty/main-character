@@ -68,7 +68,7 @@ function picSet(el){const u=PICU[el.dataset.pic];if(!u){el.classList.add('no');r
 function fillPics(root){root.querySelectorAll('[data-pic]').forEach(el=>{if(PICU[el.dataset.pic]!=null)picSet(el);else PICQ.push(el)});if(PICQ.length&&!PICT)PICT=setTimeout(picStep,16)}
 function picStep(){PICT=0;const t0=performance.now();while(PICQ.length&&performance.now()-t0<10){const el=PICQ.shift();if(!el.isConnected)continue;picUrl(el.dataset.pic);picSet(el)}if(PICQ.length)PICT=setTimeout(picStep,16)}
 
-function lookAt(o){if(!o||typeof camCenter!=='function')return;const s=B[o.t].sz||1;camCenter(o.x+s/2,o.y+s/2);if(typeof camMoved==='function')camMoved()}
+function lookAt(o){if(!o||typeof camCenter!=='function')return;camGlide(o)}
 function goRecommend(){const r=recommend();MODAL='';uiDrop();uiSelClear();TAB='base';if(!r)return;
  if(r.act.k==='buy'){CAT=B[r.act.t].cat;uiPlace(r.act.t);return}
  SEL=r.act.k==='up'?r.act.o:G.b.find(o=>o.t==='th')||null;WPICK=r.act.all?'all':'one';if(SEL){lookAt(SEL);MODAL='up'}}

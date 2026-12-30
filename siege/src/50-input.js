@@ -81,8 +81,9 @@ function nearTap(e,sel){const q=scr(e),R=10,L=[];let w=null,wd=R;
   if(wall){if(d<wd){wd=d;w=o}}else{const c=P(o.x+s/2,o.y+s/2);L.push({o,d:d+Math.hypot(q.x-c[0],q.y-c[1]+pickH(o)*.4)*.35})}}
  L.sort((a,b)=>a.d-b.d);const out=L.map(k=>k.o).slice(0,w&&sel.t!=='wall'?1:2);if(w&&sel.t!=='wall')out.push(w);return [sel,...out]}
 function uiTap(e){const now=Date.now(),dbl=now-TAPT<320&&Math.hypot(e.clientX-TAPX,e.clientY-TAPY)<28;TAPT=dbl?0:now;TAPX=e.clientX;TAPY=e.clientY;
- if(dbl){const q=scr(e),z0=CAM.z;if(CAM.z>camDefZ()*1.35)camReset();else{camZoom(CAM.z*1.7,q.x,q.y);if(CAM.z<=z0*1.02)camReset()}tagSync();return}
- const o=pickAt(e),had=SEL||TAB==='build';ROW=null;TAB='base';SEL=o||null;NEAR=o?nearTap(e,o):[];if(SEL)buzz(6);if(SEL||had)refresh()}
+ if(dbl){let q=scr(e);const z0=CAM.z;if(SEL){const s=uiS(SEL.t),c=P(SEL.x+s/2,SEL.y+s/2);q={x:c[0],y:c[1]}} // the first tap has already slid the view: zoom on the building, not the finger
+  if(CAM.z>camDefZ()*1.35)camReset();else{camZoom(CAM.z*1.7,q.x,q.y);if(CAM.z<=z0*1.02)camReset();else if(SEL)camGlide(SEL)}tagSync();return}
+ const o=pickAt(e),had=SEL||TAB==='build';ROW=null;TAB='base';SEL=o||null;NEAR=o?nearTap(e,o):[];if(SEL)buzz(6);if(SEL||had)refresh();if(SEL)camGlide(SEL)}
 // before the first raider lands: tap a building to see what it is and how far it reaches
 function uiScout(e){const q=scr(e),g=inv(q.x,q.y),L=BATTLE.b.filter(o=>!o.dead&&o.t!=='wall').sort((a,b)=>b.x+b.y+uiS(b.t)-a.x-a.y-uiS(a.t));
  const hit=L.find(o=>inPoly(pickShape(o),q.x,q.y));if(!hit)return false;USCOUT=USCOUT===hit?null:hit;buzz(6);barUpd();padSync();return true}
