@@ -11,9 +11,11 @@ def over(R=.16, two=False, lean=30):       # one heavy thing from behind the hea
 def fill(g):
     std = dict(run=['run', [1, 3, 5, 7, 9, 11, 13, 15]], atk=['idle', [1]], idle=['idle', [1, 20]], win=['win', [20, 40]], fall=['fall', [60]]); C = g.CREW
     fist = lambda b, fn, size, **k: dict(bone=b, fn=fn, size=size, **k)
-    C['brawler'] = dict(height=1.75, tall=1.4, face=2.45, moves=std, weapons=[dict(file='axe', bone=b, size=.85, grip=-.28, out=.10) for b in ('RightHand', 'LeftHand')], keys=dict(atk=[
+    C['brawler'] = dict(height=1.95, tall=1.4, face=2.3, facelean=-20, facehead=-14, facey=0, moves=std, weapons=[dict(file='axe', bone=b, size=.85, grip=-.28) for b in ('RightHand', 'LeftHand')], keys=dict(atk=[
         dict(lean=-6, R=[.02, .30, .18], L=[.02, .30, .18], gR=[-.3, .3, 1], gL=[-.3, .3, 1]), dict(lean=-16, head=-8, R=[-.05, .22, .42], L=[-.05, .22, .42], gR=[-1, .15, .7], gL=[-1, .15, .7]),
-        dict(lean=26, head=-14, R=[.42, .16, -.05], L=[.42, .16, -.05], gR=[1, 0, .15], gL=[1, 0, .15]), dict(lean=34, head=-18, R=[.36, .10, -.24], L=[.36, .10, -.24], gR=[.8, -.3, -.5], gL=[.8, -.3, -.5]), dict(lean=8, R=[.22, .30, -.14], L=[.22, .30, -.14], gR=[.6, .3, .8], gL=[.6, .3, .8])]))
+        dict(lean=26, head=-14, R=[.42, .16, -.05], L=[.42, .16, -.05], gR=[1, 0, .15], gL=[1, 0, .15]), dict(lean=34, head=-18, R=[.36, .10, -.24], L=[.36, .10, -.24], gR=[.8, -.3, -.5], gL=[.8, -.3, -.5]), dict(lean=8, R=[.22, .30, -.14], L=[.22, .30, -.14], gR=[.6, .3, .8], gL=[.6, .3, .8])],
+        idle=[dict(square=0, R=[.14, .34, -.22], gR=[.8, .55, .35], L=[.14, .34, -.22], gL=[.8, .55, .35]), dict(square=0, lean=2, R=[.15, .35, -.20], gR=[.8, .55, .42], L=[.15, .35, -.20], gL=[.8, .55, .42])],
+        win=[dict(lean=-8, head=8, R=[.04, .30, .30], gR=[0, .35, 1], L=[.04, .30, .30], gL=[0, .35, 1]), dict(lean=-12, head=10, R=[.02, .24, .40], gR=[0, .2, 1], L=[.02, .24, .40], gL=[0, .2, 1])]))
     # Astrid: stilts under the boots, a bow that bends
     ST = [0, .34, .40, .46, .52, .58]
     def stilt(l, p, i): H = ST[l]/1.0; c = pick(l, '#d9c7a0', '#e8c78a', '#e0b06c', '#b9c4d2', 'gold'); m = pick(l, 'rope', 'leather', 'red', 'steel', 'cream'); rod((-.04, 0, 0), (H+.05, 0, 0), .040, c, .034); [rod((x, 0, 0), (x+.05, 0, 0), .052, m) for x in (.02, H*.55, H-.01)]

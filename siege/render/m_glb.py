@@ -8,7 +8,7 @@ import m_crew as mc, vk
 from vk import *
 from mathutils import Matrix, Vector
 D = os.environ.get('GLB_DIR', '/tmp/meshy/crew')
-_C = {}
+_C = {}; FISTS = 1
 def grab(path):
     """Import a glb into its own hidden collection. -> (armature or None, meshes, action)"""
     if path in _C: return _C[path]
@@ -19,7 +19,9 @@ def grab(path):
         o.hide_render = True; o['src'] = 1
     for o in ms:
         for m in o.data.materials: soften(m)
-    a = [x for x in bpy.data.actions if x not in acts]; _C[path] = r = (arm, ms, a[0] if a else None); return r
+    a = [x for x in bpy.data.actions if x not in acts]; _C[path] = r = (arm, ms, a[0] if a else None)
+    if arm and FISTS and '/lib.' not in path: fists(arm, ms)
+    return r
 def soften(m):
     """Matte toy finish: no hard shine, colours a touch richer so they hold up at 100 px."""
     if not m or not m.use_nodes: return
@@ -43,7 +45,7 @@ def rot(arm, name, ax, deg):
 GRIP = {}; GRIPX = {}
 def pose_arms(arm, k, tall):
     """A hand-made moment on top of a library move. k: lean (deg forward), twist, head, R / L = where the fist goes, from between the shoulders, in body heights (forward, to its own side, up); gR / gL = which way the weapon points, same axes."""
-    act = arm.animation_data.action; keep = {p.name: p.matrix_basis.copy() for p in arm.pose.bones}; arm.animation_data.action = None
+    keep = {p.name: p.matrix_basis.copy() for p in arm.pose.bones}; arm.animation_data.action = None
     for p in arm.pose.bones: p.matrix_basis = keep[p.name]
     bpy.context.view_layer.update(); GRIP.clear(); GRIPX.clear(); fw, rt, up = Vector((0, -1, 0)), Vector((-1, 0, 0)), Vector((0, 0, 1))
     if k.get('square', 1):                      # face the front first
@@ -62,6 +64,32 @@ def pose_arms(arm, k, tall):
     if 'FR' in k:                               # feet, from the hips: for riding
         hp = bone_m(arm, 'Hips').translation
         for S_, side in (('Right', 1), ('Left', -1)): f, o, u = k['F'+S_[0]]; limb(arm, S_+'UpLeg', S_+'Leg', S_+'Foot', hp+(fw*f+rt*side*o+up*u)*tall, fw*1.0+rt*side*.6+up*.4); aim(arm, S_+'Foot', fw-up*.5)
+def borrow(arm, src, act, f):
+    """Put someone else's move on this skeleton (same bone names): each bone turns as far from its rest as theirs did, so one library move serves everybody."""
+    src.animation_data.action = act; bpy.context.scene.frame_set(int(f), subframe=f % 1); arm.animation_data.action = None
+    for p in arm.pose.bones: p.matrix_basis = Matrix.Identity(4)
+    bpy.context.view_layer.update(); A, B = arm.matrix_world.to_3x3().normalized(), src.matrix_world.to_3x3().normalized(); h = src.pose.bones['Hips']; d = src.matrix_world @ h.matrix.translation-src.matrix_world @ h.bone.matrix_local.translation
+    for p in sorted(arm.pose.bones, key=lambda q: len(q.parent_recursive)):
+        if p.name not in src.pose.bones: continue
+        q = src.pose.bones[p.name]; W = (B @ q.matrix.to_3x3().normalized()) @ (B @ q.bone.matrix_local.to_3x3().normalized()).inverted() @ (A @ p.bone.matrix_local.to_3x3().normalized())
+        t = p.matrix.translation.copy()
+        if p.name == 'Hips': t = arm.matrix_world.inverted() @ (arm.matrix_world @ p.bone.matrix_local.translation+d)
+        p.matrix = Matrix.LocRotScale(t, (A.inverted() @ W).to_quaternion(), p.matrix.to_scale()); bpy.context.view_layer.update()
+FIST = {}
+def fists(arm, ms, sides=('Right', 'Left'), palm=.46, turn=205):
+    """The models come with open hands and no finger bones: roll everything past the knuckles into a fist, round a handle that runs forwards. FIST keeps where the handle goes."""
+    W = arm.matrix_world
+    for S_ in sides:
+        b = arm.data.bones[S_+'Hand']; h = W @ b.head_local; d = (W.to_3x3().normalized() @ b.matrix_local.to_3x3().normalized() @ Vector((0, 1, 0))).normalized(); a = Vector((0, -1, 0)); a = (a-d*a.dot(d)).normalized(); n = a.cross(d)
+        if n.x*h.x > 0: n = -n                       # towards the thigh
+        vs = [(o, v, o.matrix_world @ v.co) for o in ms if S_+'Hand' in o.vertex_groups for g in [o.vertex_groups[S_+'Hand'].index] for v in o.data.vertices if any(q.group == g and q.weight > .5 for q in v.groups)]
+        ss = sorted((c-h).dot(d) for _, _, c in vs); L = ss[int(len(ss)*.995)]; p = L*palm; tip = [(c-h).dot(n) for _, _, c in vs if p < (c-h).dot(d) < L*.8]; w0 = sum(tip)/len(tip); R = max((L-p)/math.radians(turn), .02)
+        inv = {o: o.matrix_world.inverted() for o in ms}
+        for o, v, c in vs:
+            r = c-h; s_, w, z = r.dot(d), r.dot(n)-w0, r.dot(a)
+            if s_ <= p: continue
+            t = min((s_-p)/R, math.radians(turn+20)); v.co = inv[o] @ (h+d*(p+(R-w)*math.sin(t))+n*(w0+R-(R-w)*math.cos(t))+a*z*.92)
+        FIST[arm.name, S_+'Hand'] = (p+R*.1, w0+R, d, n)
 _L = {}
 def levelled(m, l, wpn=0):
     """The same material in a level's own colours: leather and cloth (dark warm parts) and iron (grey parts) change, skin and hair don't."""
@@ -92,13 +120,20 @@ def bake(src, M, dg, l=3, wpn=0):
     for j, m in enumerate(list(me.materials)): me.materials[j] = levelled(m, l, wpn)
     o = bpy.data.objects.new('b', me); bpy.context.scene.collection.objects.link(o); o.matrix_basis = M @ src.matrix_world; o.matrix_basis = o.matrix_basis.copy()
     return o
+def stand(key, mv, frames, i=0):
+    own = os.path.exists(f'{D}/{key}.{mv}.glb'); arm, ms, act = grab(f'{D}/{key}.{mv}.glb' if own else f'{D}/{key}.run.glb'); GRIP.clear()
+    if not own: sa, _, act = grab(f'{D}/lib.{mv}.glb')
+    frames = frames or [act.frame_range[0]+(act.frame_range[1]-act.frame_range[0])*q/8 for q in range(8)]; f = frames[i % len(frames)]
+    if own: arm.animation_data.action = act; bpy.context.scene.frame_set(int(f), subframe=f % 1); bpy.context.view_layer.update()
+    else: borrow(arm, sa, act, f)
+    return arm, ms
 def model(name):
     if name.startswith('face.'): return face(name)
     key, rest = name.split('.'); pose, l, i = rest.split('_'); l, i = int(l), int(i); c = CREW[key]; pz, back = pose[:-1], pose[-1] == 'b'
     mv, frames = c['moves'][pz]
     if c.get('special') and pz in c['special']: return c['special'][pz](sys.modules[__name__], c, l, pose, i)
-    arm, ms, act = grab(f'{D}/{key}.{mv}.glb'); frames = frames or [act.frame_range[0]+(act.frame_range[1]-act.frame_range[0])*q/8 for q in range(8)]; f = frames[i % len(frames)]
-    GRIP.clear(); arm.animation_data.action = act; bpy.context.scene.frame_set(int(f), subframe=f % 1); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    arm, ms = stand(key, mv, frames, i)
+    dg = bpy.context.evaluated_depsgraph_get()
     key_ = c.get('keys', {}).get(pz)
     if key_: pose_arms(arm, key_[i % len(key_)], c['tall']); dg = bpy.context.evaluated_depsgraph_get()
     turn = c.get('turn', {}).get(pose, -68 if back else 20); s = c['height']/c['tall']*mc.LS[l]
@@ -119,21 +154,22 @@ def hold(w, arm, M, dg, l, pz, i, back):
         down = (rest @ Vector((0, 1, 0))).normalized(); z = Vector(w.get('along', (0, -1, 0))); z = (z-down*z.dot(down)).normalized(); x = down*w.get('flip', 1); y = z.cross(x); B = Matrix((x, y, z)).transposed()
         if w['bone'] in GRIP:                    # hand-made pose: the weapon points exactly where asked, blade towards the front and down
             z = GRIP[w['bone']]; x = Vector(GRIPX.get(w['bone'], Vector((0, -1, -.8))*w.get('flip', 1))); x = (x-z*x.dot(z)).normalized(); y = z.cross(x); B = Q.inverted() @ Matrix((x, y, z)).transposed()
-        R_ = Q @ B; pos += Q @ down*w.get('out', .09)+Q @ Vector(w.get('shift', (0, 0, 0)))
+        R_ = Q @ B; F = FIST.get((arm.name, w['bone'])); pos += (Q @ (F[2]*F[0]+F[3]*F[1]) if F else Q @ down*w.get('out', .09))+Q @ Vector(w.get('shift', (0, 0, 0)))
     grow = (.76+.08*l) if 'file' in w else 1; W = M @ Matrix.Translation(pos) @ R_.to_4x4() @ Matrix.Scale(w['size']*grow, 4) @ Matrix.Translation((0, 0, -w.get('grip', 0)))
     if 'file' in w:
-        for o in grab(f'{D}/{w["file"]}.glb')[1]: bake(o, W, dg, l, 1)
+        os_ = grab(f'{D}/{w["file"]}.glb')[1]; vs = [q for q in (o.matrix_world @ v.co for o in os_ for v in o.data.vertices) if abs(q.z-w.get('grip', 0)) < .08]; W = W @ Matrix.Translation((-(min(q.x for q in vs)+max(q.x for q in vs))/2, -(min(q.y for q in vs)+max(q.y for q in vs))/2, 0))      # the handle, not the middle of the axe, sits in the fist
+        for o in os_: bake(o, W, dg, l, 1)
     else:
         with vk.group() as g: w['fn'](l, pz, i)
         bpy.context.view_layer.update()
         for o in g.objs: o.matrix_basis = W @ o.matrix_basis
 def face(name):
-    key, l = name[5:].split('_'); l = int(l); c = CREW[key]; mv, frames = c['moves']['idle']; arm, ms, act = grab(f'{D}/{key}.{mv}.glb'); GRIP.clear(); arm.animation_data.action = act; bpy.context.scene.frame_set(int(frames[0])); bpy.context.view_layer.update()
+    key, l = name[5:].split('_'); l = int(l); c = CREW[key]; mv, frames = c['moves']['idle']; arm, ms = stand(key, mv, frames)
     pose_arms(arm, dict(lean=c.get('facelean', -14), head=c.get('facehead', -24), R=[.0, .3, -.4], L=[.0, .3, -.4]), c['tall']); dg = bpy.context.evaluated_depsgraph_get(); h = bone_m(arm, 'Head').translation; s = c.get('face', 2.7)
     M = Matrix.Translation((.5, -.5, 1.05+c.get('facey', 0))) @ Matrix.Rotation(-math.radians(24), 4, 'Z') @ Matrix.Rotation(math.pi/2, 4, 'Z') @ Matrix.Scale(s, 4) @ Matrix.Translation((-h.x, -h.y, -h.z-.14))
     for o in ms: bake(o, M, dg, l)
 def shots(ns, tw, out, spp, *a):
-    _C.clear(); _L.clear(); r0 = mc.reset
+    _C.clear(); _L.clear(); FIST.clear(); r0 = mc.reset
     return mc.shots([(n, lambda n=n: model(n)) for n in ns], tw, out, spp, *a)
 import crew
 crew.fill(sys.modules[__name__])
