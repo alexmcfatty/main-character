@@ -10,6 +10,6 @@ function nightRaid(){if(BATTLE||RESULT||EDIT)return false;if(G.def&&G.def.d===to
  if(!r)return false;const pay=NIGHT_PAY[r.stars]||[0,0],cr=Math.round(LOOT[M-1]*pay[0]),iv=pay[1];
  const nm=a=>{const c={};a.forEach(t=>c[t]=(c[t]||0)+1);return Object.keys(c).map(t=>c[t]>1?`${c[t]} ${plur(B[t].n)}`:B[t].n)};
  G.def={d:today(),stars:r.stars,pct:r.pct,cr,iv,fell:nm((r.fell||[]).slice(0,3)),stood:nm(r.stood||[]),seen:0};
- G.loot+=cr;G.intel+=iv;G.iearn+=iv;save();return true}
+ payDay({n:iv,c:cr});G.loot+=cr;G.intel+=iv;G.iearn+=iv;save();return true}
 // show the report once, when nothing else is open
 function nightCheck(){if(VIS)return;if(nightRaid()||(G.def&&G.def.d===today()&&!G.def.seen)){if(!MODAL&&!RESULT&&!BATTLE&&!EDIT&&!SEL&&!PLACE){MODAL='night';G.def.seen=1;save();refresh()}}}

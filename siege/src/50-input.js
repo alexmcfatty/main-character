@@ -68,8 +68,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act
  if(A==='slam'&&BATTLE){slam();barUpd();return}
  if(A==='endq'&&BATTLE&&!BATTLE.over){MODAL='end';refresh();return}
  if(A==='end'&&BATTLE){MODAL='';refresh();finish('quit');return}
- if(A==='back'){RTAB=RESULT&&RESULT.e.rival?'rival':'story';const LAST=RESULT&&!RESULT.stars&&!RESULT.e.rival?RESULT.e.id:null;RESULT=null;MODAL='raid';RIV=null;LSEL=LAST;RSEL=0;SCR={};uiLay(1);refresh();return}
- if(A==='home'){RESULT=null;MODAL='';TAB='base';uiLay(1);refresh();return}});
+ if(A==='back'){RTAB=RESULT&&RESULT.e.rival?'rival':'story';const LAST=RESULT&&!RESULT.stars&&!RESULT.e.rival?RESULT.e.id:null;RESULT=null;freshG();MODAL='raid';RIV=null;LSEL=LAST;RSEL=0;SCR={};uiLay(1);refresh();return}
+ if(A==='home'){RESULT=null;freshG();MODAL='';TAB='base';uiLay(1);refresh();return}});
 let UPBACK=null; // the War Lodge, when its upgrade was opened from Raiders: go back there after
 function uiUpgrade(){const o=SEL;if(o.t==='wall'&&WPICK!=='one'){const r=upgradeMany(wallSet(o));if(r.ok)undoToast(`${uiN(r.n,'wall')} upgraded`);else toast(r.why||'Not enough gold.');buzz([15,30,15]);MODAL='';refresh();return}
  if(!upgrade(o)){refresh();return}if(o.t==='th'){MODAL='grew';camReset()}else{MODAL=UPBACK===o?'army':'';UPBACK=null;undoToast(`${B[o.t].n} is now level ${o.l}`)}refresh()}
@@ -95,9 +95,9 @@ addEventListener('resize',()=>{uiLay();padSync()});
 addEventListener('orientationchange',()=>{[200,600].forEach(t=>setTimeout(()=>{safeAreas();uiLay();padSync()},t))});
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(Math.abs(innerWidth-W)>1||Math.abs(innerHeight-H)>1){safeAreas();uiLay()}});
 // another tab or the hub changed saved data: reload only what Siege reads, keep the current selection, and never yank a panel mid-tap
-addEventListener('storage',e=>{const k=e&&e.key;if(k&&!['sg.v1','hub.today.v1','hub.game.v1','mc.opp','sn.v1'].includes(k))return;if(!k||k==='hub.game.v1')applyTheme();if(BATTLE||RESULT)return;
- if(EDIT)return;if(!k||k==='sg.v1'){const raw=localStorage.getItem('sg.v1');let mine='';try{mine=JSON.stringify(G)}catch(x){}
-  if(raw!==mine){const s=SEL&&{t:SEL.t,x:SEL.x,y:SEL.y},mv=SEL&&SEL.moving;G=migrate(get('sg.v1'));ROW=null;if(PAD&&PAD.mode==='move')uiDrop();SEL=s?G.b.find(o=>o.t===s.t&&o.x===s.x&&o.y===s.y)||null:null;if(SEL&&mv&&PAD)SEL.moving=true}}
+addEventListener('storage',e=>{const k=e&&e.key;if(k&&!['sg.v1','hub.today.v1','hub.game.v1','mc.opp','sn.v1'].includes(k))return;if(!k||k==='hub.game.v1')applyTheme();if(BATTLE||RESULT||EDIT){if((!k||k==='sg.v1')&&localStorage.getItem('sg.v1')!==JSON.stringify(G))LATE=true;return}
+ if(!k||k==='sg.v1'){const raw=localStorage.getItem('sg.v1');let mine='';try{mine=JSON.stringify(G)}catch(x){}
+  if(raw!==mine){const s=SEL&&{t:SEL.t,x:SEL.x,y:SEL.y},mv=SEL&&SEL.moving;G=migrate(get('sg.v1'));UNDO=[];ROW=null;if(PAD&&PAD.mode==='move')uiDrop();SEL=s?G.b.find(o=>o.t===s.t&&o.x===s.x&&o.y===s.y)||null:null;if(SEL&&mv&&PAD)SEL.moving=true}}
  logDay();softRefresh();if(k==='hub.today.v1')setTimeout(nightCheck,600)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else{last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);if(!BATTLE&&!RESULT&&!EDIT){logDay();refresh();setTimeout(nightCheck,600)}}});
 logDay();layout();refresh();raf=requestAnimationFrame(loop);tutBegin();setTimeout(nightCheck,900);

@@ -152,8 +152,10 @@ function edPut(t,cells){const tr=edTray().filter(o=>o.t===t).sort((a,b)=>b.l-a.l
 function edToTray(list){const s=new Set(list);G.b=G.b.filter(o=>!s.has(o));EDIT.sel=new Set();edMark();refresh()}
 function edAuto(){const left=edTray().sort((a,b)=>uiS(b.t)-uiS(a.t));let m=uiOcc(),miss=0;const p=uiPlot(),mid={x:(p.a+p.b)/2,y:(p.a+p.b)/2};left.forEach(o=>{const s=uiSpot(o.t,m,mid);if(!s){miss++;return}o.x=s.x;o.y=s.y;G.b.push(o);cellsOf(o).forEach(k=>m.add(k))});EDIT.arm='';edMark();if(miss)toast(`${uiN(miss,'building')} wouldn't fit.`);refresh()}
 function edSave(){const n=edTray().length;if(n){toast(`${uiN(n,'building')} still in the tray. Place ${n===1?'it':'them'}, or tap Place the rest.`);return}
- const E=EDIT,end=edSnap();edLoad(E.orig);EDIT=null;if(typeof pushUndo==='function')pushUndo('your layout changes');E.all.forEach((o,i)=>{o.x=end[i][0];o.y=end[i][1]});save();undoToast('Layout saved');refresh()}
-function edCancel(){if(!EDIT)return;edLoad(EDIT.orig);G.b=EDIT.all.slice();EDIT=null;toast('Nothing changed');refresh()}
+ const E=EDIT,end=edSnap();edLoad(E.orig);EDIT=null;
+ if(LATE){const b=E.all.map((o,i)=>[o.t,end[i][0],end[i][1],o.l]).sort((p,q)=>q[3]-p[3]);freshG();const lay=G.lay;G.lay=[{n:'your layout changes',b}];loadLayout(0);G.lay=lay;save();toast('Layout saved');refresh();return}
+ if(typeof pushUndo==='function')pushUndo('your layout changes');E.all.forEach((o,i)=>{o.x=end[i][0];o.y=end[i][1]});save();undoToast('Layout saved');refresh()}
+function edCancel(){if(!EDIT)return;edLoad(EDIT.orig);G.b=EDIT.all.slice();EDIT=null;freshG();toast('Nothing changed');refresh()}
 
 // ---------- scout pictures: a whole base painted small, with the game's own building art ----------
 const MSPR=new Map(),USCOUTS={};

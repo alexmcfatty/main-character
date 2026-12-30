@@ -1135,6 +1135,23 @@ MERGE['sn.v1']=onlyClash(v=>!!v&&!v.sample&&Array.isArray(v.p),(o,n)=>{const x={
 // so an old copy can't bring them back
 const itemMix=(l,r)=>{const o={...l,...r};new Set([...Object.keys(l),...Object.keys(r)]).forEach(k=>{if(!Array.isArray(l[k])&&!Array.isArray(r[k]))return;const m={};[...(l[k]||[]),...(r[k]||[])].forEach(x=>{if(!x||!x.id)return;const y=m[x.id],d=y?(+x.u||0)-(+y.u||0):1;if(d>0||!d&&canon(x)>canon(y))m[x.id]=x});o[k]=Object.values(m).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)});return o};
 ['ml.subs','ml.work','ml.score','ml.goal','ml.mod'].forEach(k=>{MERGE[k]={ok:v=>!!v&&!Array.isArray(v),sig:canon,mix:itemMix}});
+// Siege on two devices. Every device keeps its own running totals in dv (siege/src/10-economy.js, "saving"), so earnings from both add up and merging
+// the same copies again changes nothing. Goals (ms) and daily rewards (dc) are lists, so one collected on both devices pays once.
+// The village (buildings, gold spent) and training (levels, runes spent) come whole from the copy with more changes; what the other one spent comes back.
+const sgOb=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},sgN=x=>+x||0,SGTOT=['loot','iearn','raids','wins','rv','tr'],
+ sgPaid=g=>{let iearn=0,loot=0;Object.values(sgOb(g.ms)).forEach(v=>{if(v>1)iearn+=v});Object.values(sgOb(g.dc)).forEach(x=>{x=sgOb(x);iearn+=sgN(x.e)+sgN(x.f)+sgN(x.n);loot+=sgN(x.h)+sgN(x.c)});return{iearn,loot}},
+ sgSum=(g,dv)=>{const p=sgPaid(g),t={};SGTOT.forEach(k=>t[k]=Object.values(dv).reduce((a,x)=>a+sgN(sgOb(x)[k]),0)+(p[k]||0));return t},
+ // a save from before this, or one an older copy of the app has added to: whatever isn't in anyone's totals goes under '0'
+ sgDv=g=>{const dv={...sgOb(g.dv)},t=sgSum(g,dv),z=sgOb(dv['0']),x={...z};let ch=!dv['0'];SGTOT.forEach(k=>{const d=k==='tr'&&g.dv?0:sgN(g[k])-t[k];if(d)ch=true;x[k]=sgN(z[k])+d});if(ch){x.s=sgN(x.loot)+sgN(x.iearn)+sgN(x.raids);dv['0']=x}return dv};
+const sgMix=(a,b)=>{const rs=v=>sgN(v.iearn)-sgN(v.intel),pick=(k,f)=>{const x=a[k]==null?f(a):sgN(a[k]),y=b[k]==null?f(b):sgN(b[k]);return x!==y?x>y?a:b:f(a)!==f(b)?f(a)>f(b)?a:b:null},big=(x,y)=>canon(x)>=canon(y)?x:y;
+ const vs=v=>[v.b,sgN(v.spent),sgN(v.proj),v.lay],V=pick('vn',v=>sgN(v.spent))||(canon(vs(a))>=canon(vs(b))?a:b),W=pick('tn',rs)||(canon(sgOb(a.tl))>=canon(sgOb(b.tl))?a:b),o=V===a?b:a,
+  hi=k=>{const m={...sgOb(a[k])};Object.entries(sgOb(b[k])).forEach(([i,x])=>m[i]=Math.max(sgN(m[i]),sgN(x)));return m},late=k=>String(a[k]||'')>String(b[k]||'')?a[k]:b[k]||a[k]||'',day=(x,y)=>{x=sgOb(x);y=sgOb(y);return(x.d||'')===(y.d||'')?null:(x.d||'')>(y.d||'')};
+ const dc={...sgOb(a.dc)};Object.entries(sgOb(b.dc)).forEach(([d,x])=>{const y={...sgOb(dc[d])};Object.entries(sgOb(x)).forEach(([k,v])=>y[k]=Math.max(sgN(y[k]),sgN(v)));dc[d]=y});
+ const dv=sgDv(a);Object.entries(sgDv(b)).forEach(([k,x])=>{const y=dv[k];if(!y||sgN(x.s)>sgN(y.s)||sgN(x.s)===sgN(y.s)&&canon(x)>canon(y))dv[k]=x});
+ const u=day(a.used,b.used),f=day(a.def,b.def),out={...o,...V,tl:W.tl,vn:V.vn==null?sgN(V.spent):V.vn,tn:W.tn==null?rs(W):W.tn,dv,dc,ms:hi('ms'),mind:hi('mind'),best:hi('best'),log:hi('log'),
+  used:u==null?big(a.used,b.used):u?a.used:b.used,def:f==null?big(a.def||null,b.def||null):f?a.def:b.def,fw:late('fw'),deb:late('deb'),born:[a.born,b.born].filter(Boolean).sort()[0]||''};
+ Object.assign(out,sgSum(out,dv));out.tr=Math.max(0,out.tr);out.trBest=Math.max(sgN(a.trBest),sgN(b.trBest),out.tr);out.intel=Math.max(0,out.iearn-rs(W));return out};
+MERGE['sg.v1']={ok:v=>!!v&&v.v>=4&&Array.isArray(v.b)&&v.b.some(o=>o&&o.t==='th'),sig:canon,mix:(l,r)=>sgMix(l,r)};
 const HASHD=new Map(); // key -> [text, fingerprint]
 const SYNC={adapter:null,pulled:0,meta:get('hub.sync.v1')||{},pushing:false,
  hash(v){let h=2166136261;for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+':'+v.length},
@@ -1144,7 +1161,9 @@ const SYNC={adapter:null,pulled:0,meta:get('hub.sync.v1')||{},pushing:false,
  scan(){let ch=0;const seen=new Set();const disk=jp(localStorage.getItem('hub.sync.v1'))||{};this.keys().forEach(k=>{seen.add(k);let v=null;try{v=localStorage.getItem(k)}catch(e){}const hc=HASHD.get(k),h=hc&&hc[0]===v?hc[1]:this.hash(v||''),m=this.meta[k];if(!hc||hc[0]!==v)HASHD.set(k,[v,h]);if(!m||m.h!==h){const o=disk[k];if(o&&o.h===h){this.meta[k]=o;return}/* another tab already recorded this change */this.meta[k]={h,at:Date.now(),dirty:1,...this.base(m)};ch++}});
   Object.keys(this.meta).forEach(k=>{if(!seen.has(k)&&!this.meta[k].del){this.meta[k]={h:null,at:Date.now(),dirty:1,del:1};ch++}});
   if(ch){put('hub.sync.v1',this.meta);this.push()}return ch},
- async push(){if(!this.adapter||this.pushing||(!this.pulled&&!(await this.pull())))return;if(this.pushing)return;const d=Object.entries(this.meta).filter(([,m])=>m.dirty);if(!d.length)return;let ok=0;this.pushing=true;d.forEach(([,m])=>{m.p=m.at});put('hub.sync.v1',this.meta);
+ async push(){if(!this.adapter||this.pushing)return;
+  // read the account first if that was a while ago, so a device that was asleep never uploads an old copy over newer work
+  if(Date.now()-this.pulled>60000&&!(await this.pull()))return;if(this.pushing)return;const d=Object.entries(this.meta).filter(([,m])=>m.dirty);if(!d.length)return;let ok=0;this.pushing=true;d.forEach(([,m])=>{m.p=m.at});put('hub.sync.v1',this.meta);
   try{await this.adapter.push(d.map(([k,m])=>({key:k,value:m.del?null:localStorage.getItem(k),at:m.at,del:!!m.del})));d.forEach(([k,m])=>{const c=this.meta[k];if(c===m){delete m.dirty;delete m.b;delete m.p}else if(c&&c.dirty)c.b=m.at});put('hub.sync.v1',this.meta);ok=1}catch(e){}this.pushing=false;if(ok&&Object.values(this.meta).some(m=>m.dirty))this.push()},
  apply(rows){let n=0,mine=0;(rows||[]).forEach(r=>{if(!r||!SYNC_RX.test(r.key)||SYNC_SKIP.has(r.key))return;const m=this.meta[r.key],M=MERGE[r.key];
   if(M&&r.value!=null&&(!M.c||m&&m.dirty&&m.b&&+r.at!==+m.b&&+r.at!==+m.p)){let cur=null;try{cur=localStorage.getItem(r.key)}catch(e){}const L=jp(cur),R=jp(r.value);

@@ -235,6 +235,13 @@ Closed rooms cost the raider 0.4 stars on average, and the Manor falls 41% of th
 v1 to v3 upgrade in `migrate()` / `toV4()`: every building and level kept, each old barricade becomes four pieces of the same level, free Crew yards and half the Flats added, everything laid out again inside the plot. spent, loot, Intel, stars, goals, trophies untouched. The old save is copied to `sg.v1.old` once. Every load also repairs a base (off the grid, overlapping, outside the land, no Manor or two): bad items move to the nearest free spot, nothing is dropped. New field: `lay` (3 layout slots). Landmarks carry `life:1`.
 
 # History
+## Two devices, 31 Dec 2026
+The newest copy used to replace the other whole, so opening Siege on a stale device could wipe a newer village. Now `sg.v1` is merged on every sync (`sgMix` in `hub/index.html`).
+- `dv`: each device's own totals of loot, iearn, raids, wins, rv, tr (`stamp()` in `10-economy.js`, run by every `save()`); `'0'` is what the save held before this. `ms` holds what each goal paid and `dc` what each day's rewards paid, so the same reward claimed twice counts once. loot = all `dv` + `dc`; iearn = all `dv` + `ms` + `dc`.
+- `vn` / `tn` count changes to the village / training. If both devices changed it, the copy with more changes is kept whole and the other's gold or runes come back.
+- Anything new that pays gold or runes: just add to `G.loot` / `G.intel` + `G.iearn` and `save()`. If it must only pay once, put it in `dc` with `payDay()` and add the field to `paidOnce()` and to `sgPaid` in the hub.
+- Known: raids used today takes the higher of the two devices, so two offline devices can get a few extra raids.
+
 ## Runes worth saving, 31 Dec 2026 (Alex: "we get too many of the rune tokens")
 The day-by-day player below runs the live code (`recommend()`, `simRun()`, `payout()`, goals) for 300 days: 710 XP and 2 raids a day.
 Before: 8,250 runes trained everyone by day 122 of a 245-day village, 246 of 300 days had nothing to train, and 10,800 runes sat unused at day 300.

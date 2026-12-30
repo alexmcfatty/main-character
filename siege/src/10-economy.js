@@ -118,9 +118,25 @@ function migrate(g){if(!isObj(g))g=JSON.parse(JSON.stringify(START));else if(!Ar
  g.spent=num(g.spent);g.loot=num(g.loot);g.used=isObj(g.used)&&g.used.d!=null?{d:g.used.d,n:num(g.used.n)}:{d:'',n:0};g.best=ob(g.best);g.raids=g.raids|0;g.wins=g.wins|0;
  g.intel=num(g.intel);g.iearn=num(g.iearn)||g.intel;g.tl=ob(g.tl);g.ms=ob(g.ms);g.fw=g.fw||'';g.deb=g.deb||'';g.log=ob(g.log);g.born=g.born||today();g.tr=Math.max(0,g.tr|0);g.trBest=Math.max(g.tr,g.trBest|0);g.rv=g.rv|0;g.mind=ob(g.mind);g.proj=Math.max(0,g.proj|0);g.def=isObj(g.def)?g.def:null;
  g.lay=[0,1,2].map(i=>{const s=Array.isArray(g.lay)&&g.lay[i];return isObj(s)&&Array.isArray(s.b)?{n:String(s.n||'').slice(0,24),b:s.b.filter(q=>Array.isArray(q)&&B[q[0]]&&isFinite(q[1])&&isFinite(q[2]))}:null});
- delete g.bty;return g}
+ if(g.dc!=null&&!isObj(g.dc))delete g.dc;g.dc=ob(g.dc);if(g.dv!=null&&!isObj(g.dv))delete g.dv;delete g.bty;return g}
 let G=migrate(get('sg.v1'));
-const save=()=>put('sg.v1',G);
+// ---- saving. Two devices can both change the village before they sync, so each keeps its own totals (dv: device -> what it earned) and the hub
+// adds them up (sgMix in hub/index.html, keep the two in step). ms (goals) and dc (each day's rewards) hold what they paid, so nothing pays twice.
+// vn / tn count changes to the village / to training: the copy with more of them is the one that's kept.
+const DEV=VIS?'v':(()=>{let d=get('mc.dev');if(typeof d!=='string'||!d){d='d'+Math.random().toString(36).slice(2,10);put('mc.dev',d)}return d})();
+const DVK=['loot','iearn','raids','wins','rv','tr'],dvNum=x=>+x||0;
+const paidOnce=()=>{let iearn=0,loot=0;Object.values(G.ms).forEach(v=>{if(v>1)iearn+=v});Object.values(G.dc).forEach(x=>{iearn+=dvNum(x.e)+dvNum(x.f)+dvNum(x.n);loot+=dvNum(x.h)+dvNum(x.c)});return {iearn,loot}};
+const payDay=o=>{const d=today(),x=G.dc[d]=G.dc[d]||{};Object.keys(o).forEach(k=>{if(o[k])x[k]=o[k]})}; // e: yesterday's effort, f: first win, h: its hoard gold, n and c: night raid runes and gold
+const vSig=g=>JSON.stringify([g.b,g.spent,g.proj,g.lay]),tSig=g=>JSON.stringify([g.tl,dvNum(g.iearn)-dvNum(g.intel)]);
+function stamp(){if(VIS)return;if(!isObj(G.dc))G.dc={};const old=get('sg.v1'),p=paidOnce();
+ if(!isObj(G.dv)){const q=paidOnceOf(old),z={};DVK.forEach(k=>z[k]=dvNum((old||G)[k])-(q[k]||0));z.s=z.loot+z.iearn+z.raids;G.dv={0:z}}
+ const me=G.dv[DEV]||{},nx={};let ch=false;DVK.forEach(k=>{nx[k]=dvNum(G[k])-(p[k]||0)-Object.keys(G.dv).reduce((a,d)=>a+(d===DEV?0:dvNum(G.dv[d][k])),0);if(nx[k]!==dvNum(me[k]))ch=true});
+ if(ch)G.dv[DEV]={...nx,s:dvNum(me.s)+1};
+ if(G.vn==null)G.vn=dvNum((old||G).spent);if(G.tn==null)G.tn=old?dvNum(old.iearn)-dvNum(old.intel):0;
+ if(old){if(vSig(old)!==vSig(G))G.vn=Math.max(G.vn,dvNum(old.vn))+1;if(tSig(old)!==tSig(G))G.tn=Math.max(G.tn,dvNum(old.tn))+1}}
+// the first save after this arrives: what the copy on disk had already counted as list rewards (nothing, unless the hub got there first)
+const paidOnceOf=g=>{let iearn=0;Object.values(isObj(g)&&isObj(g.ms)?g.ms:{}).forEach(v=>{if(v>1)iearn+=v});return {iearn,loot:0}};
+const save=()=>{stamp();put('sg.v1',G)};
 if(((get('sg.v1')||{}).v|0)<4&&get('sg.v1')){put('sg.v1.old',get('sg.v1'));save()} // keep the old copy, then write the new layout straight away, so the hub publishes it
 
 // ---------- real life ----------

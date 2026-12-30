@@ -466,9 +466,25 @@ function migrate(g){if(!isObj(g))g=JSON.parse(JSON.stringify(START));else if(!Ar
  g.spent=num(g.spent);g.loot=num(g.loot);g.used=isObj(g.used)&&g.used.d!=null?{d:g.used.d,n:num(g.used.n)}:{d:'',n:0};g.best=ob(g.best);g.raids=g.raids|0;g.wins=g.wins|0;
  g.intel=num(g.intel);g.iearn=num(g.iearn)||g.intel;g.tl=ob(g.tl);g.ms=ob(g.ms);g.fw=g.fw||'';g.deb=g.deb||'';g.log=ob(g.log);g.born=g.born||today();g.tr=Math.max(0,g.tr|0);g.trBest=Math.max(g.tr,g.trBest|0);g.rv=g.rv|0;g.mind=ob(g.mind);g.proj=Math.max(0,g.proj|0);g.def=isObj(g.def)?g.def:null;
  g.lay=[0,1,2].map(i=>{const s=Array.isArray(g.lay)&&g.lay[i];return isObj(s)&&Array.isArray(s.b)?{n:String(s.n||'').slice(0,24),b:s.b.filter(q=>Array.isArray(q)&&B[q[0]]&&isFinite(q[1])&&isFinite(q[2]))}:null});
- delete g.bty;return g}
+ if(g.dc!=null&&!isObj(g.dc))delete g.dc;g.dc=ob(g.dc);if(g.dv!=null&&!isObj(g.dv))delete g.dv;delete g.bty;return g}
 let G=migrate(get('sg.v1'));
-const save=()=>put('sg.v1',G);
+// ---- saving. Two devices can both change the village before they sync, so each keeps its own totals (dv: device -> what it earned) and the hub
+// adds them up (sgMix in hub/index.html, keep the two in step). ms (goals) and dc (each day's rewards) hold what they paid, so nothing pays twice.
+// vn / tn count changes to the village / to training: the copy with more of them is the one that's kept.
+const DEV=VIS?'v':(()=>{let d=get('mc.dev');if(typeof d!=='string'||!d){d='d'+Math.random().toString(36).slice(2,10);put('mc.dev',d)}return d})();
+const DVK=['loot','iearn','raids','wins','rv','tr'],dvNum=x=>+x||0;
+const paidOnce=()=>{let iearn=0,loot=0;Object.values(G.ms).forEach(v=>{if(v>1)iearn+=v});Object.values(G.dc).forEach(x=>{iearn+=dvNum(x.e)+dvNum(x.f)+dvNum(x.n);loot+=dvNum(x.h)+dvNum(x.c)});return {iearn,loot}};
+const payDay=o=>{const d=today(),x=G.dc[d]=G.dc[d]||{};Object.keys(o).forEach(k=>{if(o[k])x[k]=o[k]})}; // e: yesterday's effort, f: first win, h: its hoard gold, n and c: night raid runes and gold
+const vSig=g=>JSON.stringify([g.b,g.spent,g.proj,g.lay]),tSig=g=>JSON.stringify([g.tl,dvNum(g.iearn)-dvNum(g.intel)]);
+function stamp(){if(VIS)return;if(!isObj(G.dc))G.dc={};const old=get('sg.v1'),p=paidOnce();
+ if(!isObj(G.dv)){const q=paidOnceOf(old),z={};DVK.forEach(k=>z[k]=dvNum((old||G)[k])-(q[k]||0));z.s=z.loot+z.iearn+z.raids;G.dv={0:z}}
+ const me=G.dv[DEV]||{},nx={};let ch=false;DVK.forEach(k=>{nx[k]=dvNum(G[k])-(p[k]||0)-Object.keys(G.dv).reduce((a,d)=>a+(d===DEV?0:dvNum(G.dv[d][k])),0);if(nx[k]!==dvNum(me[k]))ch=true});
+ if(ch)G.dv[DEV]={...nx,s:dvNum(me.s)+1};
+ if(G.vn==null)G.vn=dvNum((old||G).spent);if(G.tn==null)G.tn=old?dvNum(old.iearn)-dvNum(old.intel):0;
+ if(old){if(vSig(old)!==vSig(G))G.vn=Math.max(G.vn,dvNum(old.vn))+1;if(tSig(old)!==tSig(G))G.tn=Math.max(G.tn,dvNum(old.tn))+1}}
+// the first save after this arrives: what the copy on disk had already counted as list rewards (nothing, unless the hub got there first)
+const paidOnceOf=g=>{let iearn=0;Object.values(isObj(g)&&isObj(g.ms)?g.ms:{}).forEach(v=>{if(v>1)iearn+=v});return {iearn,loot:0}};
+const save=()=>{stamp();put('sg.v1',G)};
 if(((get('sg.v1')||{}).v|0)<4&&get('sg.v1')){put('sg.v1.old',get('sg.v1'));save()} // keep the old copy, then write the new layout straight away, so the hub publishes it
 
 // ---------- real life ----------
@@ -2036,8 +2052,8 @@ function baseTap(e){const tt=SEL&&SEL.moving?SEL.t:PLACE,{x,y}=tt?cellFor(tt,e):
  SEL=pickAt(e);TAB='base';refresh()}
 function upgrade(o){const nx=upCost(o);if(nx==null||credits()<nx||o.l>=capL(o.t))return false;pushUndo(`Upgrade ${B[o.t].n}`);G.spent+=nx;o.l++;save();buzz([15,30,15]);pop1(o,'#f1d999',22);if(o.t==='th'&&typeof camRefit==='function')camRefit();return true}
 function train(k){const lv=tLv(k);if(!tOpen(k)||lv>=TMAX||lv>=tCap())return false;const c=T[k].up[lv-1];if(intel()<c)return false;UNDO=[];G.intel-=c;G.tl[k]=lv+1;save();buzz([15,30,15]);return true}
-function claim(id){const m=MS.find(x=>x[0]===id);if(!m||G.ms[id]||!m[2]())return false;UNDO=[];G.ms[id]=1;G.intel+=m[3];G.iearn+=m[3];save();buzz([10,30,10]);return true}
-function debrief(){const v=debriefVal();if(G.deb===today()||!v)return false;G.deb=today();G.intel+=v;G.iearn+=v;save();buzz([10,30,10]);return true}
+function claim(id){const m=MS.find(x=>x[0]===id);if(!m||G.ms[id]||!m[2]())return false;UNDO=[];G.ms[id]=m[3];/* what it paid */G.intel+=m[3];G.iearn+=m[3];save();buzz([10,30,10]);return true}
+function debrief(){const v=debriefVal();if(G.deb===today()||!v)return false;G.deb=today();payDay({e:v});G.intel+=v;G.iearn+=v;save();buzz([10,30,10]);return true}
 function mindClaim(){const due=mindDue();if(!due.length)return false;let v=0;
  due.forEach(x=>{G.mind[x.d+':'+x.t]=1;v+=x.v});
  const cut=addDays(today(),-21);Object.keys(G.mind).forEach(k=>{if(k.slice(0,10)<cut)delete G.mind[k]}); // prune past the 14-day window
@@ -2179,13 +2195,15 @@ const BURST=[];function burst(px,py,c,n){if(RM)return;for(let i=0;i<n;i++){const
 function payout(e,stars,was){const rm=relMult(e.tl),k=lootMult(),L0=LOOT[e.tl-1],I0=INTEL[e.tl-1];
  if(e.rival)return {cr:Math.round(L0*RIVALF*stars/3*rm*k),iv:Math.round((2*stars+(stars?1:0))*rm),rm,gain:0};
  const gain=Math.max(0,stars-was);return {cr:Math.round(L0*STORYF*gain/3*rm*k),iv:gain?Math.round((I0*gain+2*stars)*rm):0,rm,gain}} // story pays once: replays pay nothing
+// the hub brought in news from another device during a raid, its result or a layout edit: read it before saving anything over it
+let LATE=false;function freshG(){if(!LATE)return false;LATE=false;G=migrate(get('sg.v1'));UNDO=[];SEL=null;return true}
 function finish(why){const b=BATTLE;if(!b||b.over)return;b.over=true;b.end=typeof why==='string'?why:'quit';const stars=starsOf(b),pct=pctOf(b);
  if(b.sim){const df=b.b.filter(o=>DEFS.includes(o.t));b.res={stars,pct,end:b.end,time:b.T-b.t,manor:!b.b.some(o=>o.t==='th'&&!o.dead),stats:b.stats,left:Math.max(0,Math.round(b.t)),fell:df.filter(o=>o.dead).sort((x,y)=>x.dk-y.dk).map(o=>o.t),stood:df.filter(o=>!o.dead).map(o=>o.t)};return}
- const e=b.e,was=e.rival?0:(G.best[e.id]||0),p=payout(e,stars,was),paid=stars>0&&(!!e.rival||p.gain>0),fw=paid&&G.fw!==today(),hoard=fw?hoardDay():0;let dtr=0;const stolen=Math.round(b.stolen*p.rm);p.cr+=stolen;
+ freshG();const e=b.e,was=e.rival?0:(G.best[e.id]||0),p=payout(e,stars,was),paid=stars>0&&(!!e.rival||p.gain>0),fw=paid&&G.fw!==today(),hoard=fw?hoardDay():0;let dtr=0;const stolen=Math.round(b.stolen*p.rm);p.cr+=stolen;
  const crew=Object.keys(b.stats).map(k=>({k,n:T[k].n,used:b.stats[k].n,lost:b.stats[k].lost,dmg:Math.round(b.stats[k].dmg),kills:b.stats[k].kills})).sort((x,y)=>y.dmg-x.dmg||y.kills-x.kills),best=crew.length&&crew[0].dmg>0?crew[0]:null;
  if(e.rival){dtr=trophyDelta(stars,G.tr,e.rival.tr);G.tr=Math.max(0,G.tr+dtr);G.trBest=Math.max(G.trBest,G.tr);if(stars)G.rv++;RIV=null}
  p.cr+=hoard;const iv=p.iv+(paid?perk('intel'):0)+(fw?FIRST_WIN:0);
- if(p.gain)G.best[e.id]=stars;if(paid)G.wins++;if(fw)G.fw=today();G.loot+=p.cr;G.intel+=iv;G.iearn+=iv;save();
+ if(p.gain)G.best[e.id]=stars;if(paid)G.wins++;if(fw){G.fw=today();payDay({f:FIRST_WIN,h:hoard})}G.loot+=p.cr;G.intel+=iv;G.iearn+=iv;save();
  setTimeout(()=>{RESULT={e,stars,pct,loot:p.cr,intel:iv,fw,hoard,rm:p.rm,better:p.gain>0,dtr,time:Math.max(0,Math.round(b.T-b.t)),T:Math.round(b.T),end:b.end,manor:!b.b.some(o=>o.t==='th'&&!o.dead),best,crew,stolen};BATTLE=null;refresh();if(stars)buzz([20,40,20])},stars?1400:1100)}
 
 // ---------- turn your phone ----------
@@ -2853,8 +2871,10 @@ function edPut(t,cells){const tr=edTray().filter(o=>o.t===t).sort((a,b)=>b.l-a.l
 function edToTray(list){const s=new Set(list);G.b=G.b.filter(o=>!s.has(o));EDIT.sel=new Set();edMark();refresh()}
 function edAuto(){const left=edTray().sort((a,b)=>uiS(b.t)-uiS(a.t));let m=uiOcc(),miss=0;const p=uiPlot(),mid={x:(p.a+p.b)/2,y:(p.a+p.b)/2};left.forEach(o=>{const s=uiSpot(o.t,m,mid);if(!s){miss++;return}o.x=s.x;o.y=s.y;G.b.push(o);cellsOf(o).forEach(k=>m.add(k))});EDIT.arm='';edMark();if(miss)toast(`${uiN(miss,'building')} wouldn't fit.`);refresh()}
 function edSave(){const n=edTray().length;if(n){toast(`${uiN(n,'building')} still in the tray. Place ${n===1?'it':'them'}, or tap Place the rest.`);return}
- const E=EDIT,end=edSnap();edLoad(E.orig);EDIT=null;if(typeof pushUndo==='function')pushUndo('your layout changes');E.all.forEach((o,i)=>{o.x=end[i][0];o.y=end[i][1]});save();undoToast('Layout saved');refresh()}
-function edCancel(){if(!EDIT)return;edLoad(EDIT.orig);G.b=EDIT.all.slice();EDIT=null;toast('Nothing changed');refresh()}
+ const E=EDIT,end=edSnap();edLoad(E.orig);EDIT=null;
+ if(LATE){const b=E.all.map((o,i)=>[o.t,end[i][0],end[i][1],o.l]).sort((p,q)=>q[3]-p[3]);freshG();const lay=G.lay;G.lay=[{n:'your layout changes',b}];loadLayout(0);G.lay=lay;save();toast('Layout saved');refresh();return}
+ if(typeof pushUndo==='function')pushUndo('your layout changes');E.all.forEach((o,i)=>{o.x=end[i][0];o.y=end[i][1]});save();undoToast('Layout saved');refresh()}
+function edCancel(){if(!EDIT)return;edLoad(EDIT.orig);G.b=EDIT.all.slice();EDIT=null;freshG();toast('Nothing changed');refresh()}
 
 // ---------- scout pictures: a whole base painted small, with the game's own building art ----------
 const MSPR=new Map(),USCOUTS={};
@@ -2960,7 +2980,7 @@ function nightRaid(){if(BATTLE||RESULT||EDIT)return false;if(G.def&&G.def.d===to
  if(!r)return false;const pay=NIGHT_PAY[r.stars]||[0,0],cr=Math.round(LOOT[M-1]*pay[0]),iv=pay[1];
  const nm=a=>{const c={};a.forEach(t=>c[t]=(c[t]||0)+1);return Object.keys(c).map(t=>c[t]>1?`${c[t]} ${plur(B[t].n)}`:B[t].n)};
  G.def={d:today(),stars:r.stars,pct:r.pct,cr,iv,fell:nm((r.fell||[]).slice(0,3)),stood:nm(r.stood||[]),seen:0};
- G.loot+=cr;G.intel+=iv;G.iearn+=iv;save();return true}
+ payDay({n:iv,c:cr});G.loot+=cr;G.intel+=iv;G.iearn+=iv;save();return true}
 // show the report once, when nothing else is open
 function nightCheck(){if(VIS)return;if(nightRaid()||(G.def&&G.def.d===today()&&!G.def.seen)){if(!MODAL&&!RESULT&&!BATTLE&&!EDIT&&!SEL&&!PLACE){MODAL='night';G.def.seen=1;save();refresh()}}}
 
@@ -3661,8 +3681,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-act
  if(A==='slam'&&BATTLE){slam();barUpd();return}
  if(A==='endq'&&BATTLE&&!BATTLE.over){MODAL='end';refresh();return}
  if(A==='end'&&BATTLE){MODAL='';refresh();finish('quit');return}
- if(A==='back'){RTAB=RESULT&&RESULT.e.rival?'rival':'story';const LAST=RESULT&&!RESULT.stars&&!RESULT.e.rival?RESULT.e.id:null;RESULT=null;MODAL='raid';RIV=null;LSEL=LAST;RSEL=0;SCR={};uiLay(1);refresh();return}
- if(A==='home'){RESULT=null;MODAL='';TAB='base';uiLay(1);refresh();return}});
+ if(A==='back'){RTAB=RESULT&&RESULT.e.rival?'rival':'story';const LAST=RESULT&&!RESULT.stars&&!RESULT.e.rival?RESULT.e.id:null;RESULT=null;freshG();MODAL='raid';RIV=null;LSEL=LAST;RSEL=0;SCR={};uiLay(1);refresh();return}
+ if(A==='home'){RESULT=null;freshG();MODAL='';TAB='base';uiLay(1);refresh();return}});
 let UPBACK=null; // the War Lodge, when its upgrade was opened from Raiders: go back there after
 function uiUpgrade(){const o=SEL;if(o.t==='wall'&&WPICK!=='one'){const r=upgradeMany(wallSet(o));if(r.ok)undoToast(`${uiN(r.n,'wall')} upgraded`);else toast(r.why||'Not enough gold.');buzz([15,30,15]);MODAL='';refresh();return}
  if(!upgrade(o)){refresh();return}if(o.t==='th'){MODAL='grew';camReset()}else{MODAL=UPBACK===o?'army':'';UPBACK=null;undoToast(`${B[o.t].n} is now level ${o.l}`)}refresh()}
@@ -3688,9 +3708,9 @@ addEventListener('resize',()=>{uiLay();padSync()});
 addEventListener('orientationchange',()=>{[200,600].forEach(t=>setTimeout(()=>{safeAreas();uiLay();padSync()},t))});
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(Math.abs(innerWidth-W)>1||Math.abs(innerHeight-H)>1){safeAreas();uiLay()}});
 // another tab or the hub changed saved data: reload only what Siege reads, keep the current selection, and never yank a panel mid-tap
-addEventListener('storage',e=>{const k=e&&e.key;if(k&&!['sg.v1','hub.today.v1','hub.game.v1','mc.opp','sn.v1'].includes(k))return;if(!k||k==='hub.game.v1')applyTheme();if(BATTLE||RESULT)return;
- if(EDIT)return;if(!k||k==='sg.v1'){const raw=localStorage.getItem('sg.v1');let mine='';try{mine=JSON.stringify(G)}catch(x){}
-  if(raw!==mine){const s=SEL&&{t:SEL.t,x:SEL.x,y:SEL.y},mv=SEL&&SEL.moving;G=migrate(get('sg.v1'));ROW=null;if(PAD&&PAD.mode==='move')uiDrop();SEL=s?G.b.find(o=>o.t===s.t&&o.x===s.x&&o.y===s.y)||null:null;if(SEL&&mv&&PAD)SEL.moving=true}}
+addEventListener('storage',e=>{const k=e&&e.key;if(k&&!['sg.v1','hub.today.v1','hub.game.v1','mc.opp','sn.v1'].includes(k))return;if(!k||k==='hub.game.v1')applyTheme();if(BATTLE||RESULT||EDIT){if((!k||k==='sg.v1')&&localStorage.getItem('sg.v1')!==JSON.stringify(G))LATE=true;return}
+ if(!k||k==='sg.v1'){const raw=localStorage.getItem('sg.v1');let mine='';try{mine=JSON.stringify(G)}catch(x){}
+  if(raw!==mine){const s=SEL&&{t:SEL.t,x:SEL.x,y:SEL.y},mv=SEL&&SEL.moving;G=migrate(get('sg.v1'));UNDO=[];ROW=null;if(PAD&&PAD.mode==='move')uiDrop();SEL=s?G.b.find(o=>o.t===s.t&&o.x===s.x&&o.y===s.y)||null:null;if(SEL&&mv&&PAD)SEL.moving=true}}
  logDay();softRefresh();if(k==='hub.today.v1')setTimeout(nightCheck,600)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else{last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);if(!BATTLE&&!RESULT&&!EDIT){logDay();refresh();setTimeout(nightCheck,600)}}});
 logDay();layout();refresh();raf=requestAnimationFrame(loop);tutBegin();setTimeout(nightCheck,900);
