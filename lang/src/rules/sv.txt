@@ -1,0 +1,207 @@
+R questions | Asking a question | 1
+say: There's no do or does in Swedish. To ask, put the verb first. [Du pratar svenska] means you speak Swedish. [Pratar du svenska?] means do you speak Swedish. Just flip the first two words.
+tag: Verb first, then the person.
+use: ^(?:är|har|kan|vill|pratar|kommer|bor|gillar|jobbar|ska|behöver|förstår|stannar)(?= (?:du|ni|det|vi|jag|den|han|hon)(?!\p{L}))
+slip: +gör
+q: Are you tired? = är du trött
+q: You're tired = du är trött
+q: Do you speak English? = pratar du engelska / talar du engelska
+q: You speak English = du pratar engelska / du talar engelska
+q: Do you live here? = bor du här
+q: Do you have a table? To a waiter = har ni ett bord / har ni något bord
+q: Do you understand? = förstår du
+
+R enett | en or ett | 2
+say: Every thing takes either [en] or [ett], and both mean a. About three out of four are [en]. So [en kaffe], but [ett glas]. There's no trick, so learn the little word with the thing. If you're stuck, go with [en].
+tag: Is it an en thing or an ett thing?
+use: (?<!\p{L})(?:en|ett)(?= \p{L})(?!\p{L})
+slip: en>ett ett>en
+q: a coffee = en kaffe
+q: a glass = ett glas
+q: a beer = en öl
+q: a table = ett bord
+q: a room = ett rum
+q: a cinnamon bun = en kanelbulle
+q: a glass of water = ett glas vatten
+q: a cup of tea = en kopp te
+
+R inte | Saying not | 3
+say: To say not, put [inte] straight after the verb. [Jag vet] is I know. [Jag vet inte] is I don't know. There's no word for don't, so never look for one. Verb first, then [inte].
+tag: Put inte straight after the verb.
+use: (?<!\p{L})inte(?!\p{L})
+slip: -inte nej>inte ingen>inte
+q: I understand = jag förstår
+q: I don't understand = jag förstår inte
+q: I don't know = jag vet inte
+q: I'm not tired = jag är inte trött
+q: It isn't far = det är inte långt
+q: I don't speak French = jag pratar inte franska / jag talar inte franska
+q: I can't come = jag kan inte komma
+
+R jo | Two words for yes | 3
+say: The normal yes is [ja]. But when someone says you don't, and you do, say [jo]. [Är du inte trött?] [Jo.] It's a quick way of saying oh yes I am.
+tag: Did they say not? Then yes is jo.
+use: ^(?:jo|ja)(?!\p{L})
+slip: ja>jo jo>ja
+q: Do you speak Swedish? Yes, a little = ja lite
+q: Don't you speak Swedish? Yes, a little = jo lite
+q: Are you tired? Yes, I'm tired = ja jag är trött
+q: Aren't you tired? Yes, I'm tired = jo jag är trött
+q: Yes, please = ja tack
+q: Don't you understand? Yes, I understand = jo jag förstår
+
+R theend | The goes on the end | 6
+say: There's no separate word for the. It sticks to the end of the thing. For [en] things it sounds like en. [En buss], [bussen]. For [ett] things it sounds like et. [Ett museum], [museet]. The bus, the museum.
+tag: The sticks to the end of the word.
+use: (?<!\p{L})(?:stationen|stranden|museet|sjukhuset|busshållplatsen|mataffären|apoteket|toaletten|notan|menyn|bussen|tåget|hotellet|frukosten|kvittot|laxen|soppan|salladen|helgen|resan|filmen|jobbet|bordet|gatan)(?!\p{L})
+slip: station>stationen strand>stranden museum>museet sjukhus>sjukhuset apotek>apoteket toalett>toaletten nota>notan buss>bussen tåg>tåget hotell>hotellet frukost>frukosten kvitto>kvittot lax>laxen soppa>soppan sallad>salladen helg>helgen resa>resan film>filmen gata>gatan
+q: a station = en station
+q: the station = stationen
+q: the beach = stranden
+q: the museum = museet
+q: a bill = en nota
+q: the bill = notan
+q: Where's the toilet? = var är toaletten / var ligger toaletten / var finns toaletten
+q: Where's the bus? = var är bussen
+
+R second | The verb sits second | 4
+say: In a normal sentence the verb is always the second thing. Start with [jag] and it's [jag bor här]. Start with now, and it's [nu bor jag här]. The verb keeps its spot, and [jag] hops behind it.
+tag: The verb holds second place, whatever comes first.
+use: ^(?:nu|i dag|i morgon|i kväll|i går|sen|först|på \p{L}+|efter \p{L}+|ibland|plötsligt|klockan \p{L}+) (?:bor|är|ska|åkte|jobbar|tränar|äter|såg|kom|var|missade|träffade|regnar|sover|började)(?= (?:jag|vi|du|det|han|hon)(?!\p{L}))
+slip: är>jag
+q: I live here = jag bor här
+q: Now I live here = nu bor jag här
+q: I'm tired = jag är trött
+q: Now I'm tired = nu är jag trött
+q: It's raining = det regnar
+q: Today it's raining = i dag regnar det
+q: Tomorrow I'm working. Start with tomorrow = i morgon jobbar jag / i morgon ska jag jobba
+
+R clock | Half past means half to | 7
+say: [Halv] points at the next hour. [Halv fem] is half past four, because you're halfway to five. So when you say half past, use the next number up. Get this one wrong and you miss the train.
+tag: Halv means halfway to the next hour.
+use: (?<!\p{L})halv(?= \p{L})
+slip: +kvart hälften>halv
+q: at four = klockan fyra
+q: at half past four = klockan halv fem / halv fem
+q: at half past five = klockan halv sex / halv sex
+q: at half past ten = klockan halv elva / halv elva
+q: at eleven = klockan elva
+q: at half past eight = klockan halv nio / halv nio
+q: at quarter past seven = klockan kvart över sju / kvart över sju
+
+R skulle | I would like | 7
+say: To be polite, use [jag skulle vilja]. It means I would like to. Then comes a plain verb. [Jag skulle vilja ha], I'd like to have. [Jag skulle vilja boka], I'd like to book. Say it as one lump.
+tag: Say skulle vilja, then a plain verb.
+use: (?<!\p{L})skulle vilja(?!\p{L})
+slip: -vilja -skulle vill>vilja ska>skulle bokar>boka
+q: I'd like a coffee = jag skulle vilja ha en kaffe
+q: I'd like to book a table = jag skulle vilja boka ett bord
+q: I want a coffee = jag vill ha en kaffe
+q: I'd like to pay = jag skulle vilja betala
+q: I want to pay = jag vill betala
+q: I'd like a room = jag skulle vilja ha ett rum
+
+R match | Good things have to match | 8
+say: A describing word changes with the thing. It's [en god soppa], but [ett gott bröd], with a sharp t. And for more than one, add an ah. [Goda bullar]. After [det är], it's usually the sharp t one.
+tag: Match the thing: plain, sharp t, or an ah on the end.
+use: (?<!\p{L})(?:god|gott|goda|stor|stort|stora|fin|fint|fina|kall|kallt|kalla|varm|varmt|varma|dyr|dyrt|dyra|röd|rött|röda|snäll|snälla|rolig|roligt|roliga)(?!\p{L})
+slip: god>gott gott>god god>goda gott>goda stor>stort stort>stor stor>stora fin>fint fint>fin fin>fina kall>kallt kallt>kall varm>varmt varmt>varm dyr>dyrt dyrt>dyr röd>rött rött>röd röd>röda snäll>snälla rolig>roliga
+q: It's tasty = det är gott
+q: a big table = ett stort bord
+q: a big beer = en stor öl
+q: a cold beer = en kall öl
+q: It's cold = det är kallt
+q: It's too expensive = det är för dyrt
+q: a warm room = ett varmt rum
+q: The soup is good = soppan är god
+
+R helper | Want, can, must | 10
+say: After want, can, must and going to, the next verb is plain, and you never put a to in between. [Jag vill sova], I want to sleep. [Jag måste gå], I have to go. [Jag ska jobba], I'm going to work.
+tag: Plain verb next, and no att in between.
+use: (?<!\p{L})(?:vill|kan|måste|ska)(?: (?:jag|du|vi|ni|inte))* (?!ha(?!\p{L}))\p{L}+a(?!\p{L})
+slip: jobbar>jobba går>gå äter>äta sover>sova betalar>betala kommer>komma pratar>prata tar>ta tränar>träna
+q: I'm working = jag jobbar
+q: I want to work = jag vill jobba
+q: I have to go = jag måste gå
+q: Can I pay? = kan jag betala / får jag betala
+q: I'm going to train tomorrow = jag ska träna i morgon
+q: Do you want to eat out? = vill du äta ute
+q: I can't sleep = jag kan inte sova
+
+R past | Yesterday | 11
+say: Lots of verbs make the past with [ade] on the end. [Jag jobbade], I worked. [Jag tittade], I watched. It's the same for everyone. A few go their own way, so learn them whole. [Var], was. [Åt], ate. [Gick], went.
+tag: It already happened, so use the past form.
+use: (?<!\p{L})(?:\p{L}{2,}ade|var(?= (?:det|du|jag|vi|jätte|i |kul|bra|så|helt|på))|åkte|åt|gick|såg|hade|gjorde|läste|kom|fick)(?!\p{L})
+slip: jobbar>jobbade tittar>tittade spelar>spelade träffar>träffade lagar>lagade stannar>stannade är>var äter>åt går>gick ser>såg har>hade gör>gjorde åker>åkte läser>läste
+q: I'm working = jag jobbar
+q: I worked yesterday = jag jobbade i går / i går jobbade jag
+q: I ate out = jag åt ute
+q: It was fun = det var kul / det var roligt
+q: It's fun = det är kul / det är roligt
+q: I met a mate = jag träffade en kompis
+q: I went to the beach = jag åkte till stranden / jag gick till stranden
+q: I stayed home = jag stannade hemma / jag var hemma
+
+R lastnext | Last Saturday, this Saturday | 11
+say: [På lördag] is this coming Saturday. [I lördags] is last Saturday. For the past you change the little word and add an s at the end. Listen for that s, because it always points back in time.
+tag: Coming up is på. Already gone is i, with an s.
+use: (?<!\p{L})(?:på (?:mån|tis|ons|tors|fre|lör|sön)dag|i (?:mån|tis|ons|tors|fre|lör|sön)dags)(?!\p{L})
+slip: måndag>måndags tisdag>tisdags onsdag>onsdags torsdag>torsdags fredag>fredags lördag>lördags söndag>söndags måndags>måndag tisdags>tisdag onsdags>onsdag torsdags>torsdag fredags>fredag lördags>lördag söndags>söndag
+q: on Saturday, coming up = på lördag
+q: on Saturday, just gone = i lördags
+q: on Monday, coming up = på måndag
+q: on Sunday, just gone = i söndags
+q: I'm working on Friday = jag jobbar på fredag / jag ska jobba på fredag / på fredag jobbar jag
+q: I worked on Friday = jag jobbade i fredags / i fredags jobbade jag
+
+R min | My has three shapes | 12
+say: My is [min] for [en] things, as in [min mobil]. It's [mitt] for [ett] things, as in [mitt pass]. And it's [mina] for more than one, as in [mina nycklar]. Your works the same way. [Din], [ditt], [dina].
+tag: En thing, ett thing, or more than one?
+use: (?<!\p{L})(?:min|mitt|mina|din|ditt|dina)(?!\p{L})
+slip: min>mitt mitt>min min>mina mina>min mitt>mina mina>mitt din>ditt ditt>din din>dina dina>din ditt>dina dina>ditt
+q: my phone = min mobil / min telefon
+q: my passport = mitt pass
+q: my keys = mina nycklar
+q: my bag = min väska
+q: my card = mitt kort
+q: my sister = min syster
+q: my room = mitt rum
+q: your keys = dina nycklar
+
+R havedone | Have done | 15
+say: To say what you've done up to now, use [har] and then the done form, which ends in a t. [Jag har bokat], I've booked. [Jag har varit sjuk], I've been sick. It's [har] for everyone.
+tag: Use har, then the form that ends in t.
+use: (?<!\p{L})har (?:du |ni |jag |vi |inte |redan |aldrig )*(?:varit|haft|bokat|tappat|ätit|gått|skrattat|gjort|bestämt|känt|stulit|sett|jobbat)(?!\p{L})
+slip: var>varit hade>haft bokade>bokat tappade>tappat åt>ätit gick>gått gjorde>gjort såg>sett jobbade>jobbat är>har
+q: I've booked a table = jag har bokat ett bord
+q: I've lost my phone = jag har tappat bort min mobil / jag har tappat min mobil / jag har tappat bort min telefon / jag har tappat min telefon
+q: Have you been in Sweden? = har du varit i Sverige
+q: I was tired = jag var trött
+q: I've been sick = jag har varit sjuk
+q: I've already eaten = jag har redan ätit
+q: I've never been here = jag har aldrig varit här
+
+R att | To run, to swim | 9
+say: [Att] is the to in to run. You need it after like. [Jag gillar att springa], I like to run. In speech it often sounds like aw. But after want, can and must, there's no [att] at all. [Jag vill springa].
+tag: After gillar, say att and a plain verb.
+use: (?<!\p{L})(?:gillar|älskar|hoppas|roligt|kul|lätt) att(?!\p{L})
+slip: -att och>att +att
+q: I like to run = jag gillar att springa / jag tycker om att springa
+q: I want to run = jag vill springa
+q: I like to swim = jag gillar att simma / jag tycker om att simma / jag gillar att bada
+q: I can swim = jag kan simma
+q: Do you like to cook? = gillar du att laga mat / tycker du om att laga mat
+q: Do you want to cook? = vill du laga mat
+
+R think | Three ways to think | 19
+say: For your opinion, use [tycker]. [Jag tycker att det är gott]. For a guess, use [tror]. [Jag tror att det regnar]. And [tänker] is what goes on in your head. Ask yourself, is it my view, or am I guessing?
+tag: Opinion is tycker. A guess is tror.
+use: (?<!\p{L})(?:tycker|tror|tänker)(?!\p{L})
+slip: tror>tycker tycker>tror tänker>tycker tänker>tror tycker>tänker
+q: I think it's tasty. You've tried it = jag tycker att det är gott / jag tycker det är gott
+q: I think it's raining. You're guessing = jag tror att det regnar / jag tror det regnar
+q: What do you think? You want their opinion = vad tycker du
+q: I think so. You're guessing = jag tror det
+q: I think it's too expensive. You've seen the price = jag tycker att det är för dyrt / jag tycker det är för dyrt
+q: I think it's closed. You're guessing = jag tror att det är stängt / jag tror det är stängt

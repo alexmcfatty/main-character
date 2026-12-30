@@ -68,7 +68,7 @@ shutil.copy(ROOT / 'sanctum' / 'bible-kw.json', OUT / 'bible-kw.json')   # Bible
 shutil.copy(ROOT / 'garmin-watch' / 'test-run.fit', OUT / 'watch' / 'test-run.fit')   # one test run for the Garmin watch app
 # Languages: its own page and one file per language, downloaded only when opened
 lang = (ROOT / 'lang' / 'index.html').read_text()
-for tag, f in (('__ENGINE__', 'engine.js'), ('__KIT__', 'kit.js'), ('__GROW__', 'grow.js'), ('__APP__', 'app.js'), ('__WRITE__', 'write.js'), ('__EAR__', 'ear.js'), ('__DRILLS__', 'drills.js'), ('__RULES__', 'rules.js')):   # rules, places and people, screens
+for tag, f in (('__ENGINE__', 'engine.js'), ('__KIT__', 'kit.js'), ('__GROW__', 'grow.js'), ('__APP__', 'app.js'), ('__LX__', 'lx.js'), ('__WRITE__', 'write.js'), ('__EAR__', 'ear.js'), ('__DRILLS__', 'drills.js'), ('__RULES__', 'rules.js')):   # rules, places and people, screens
     assert lang.count(tag) == 1; lang = lang.replace(tag, (ROOT / 'lang' / f).read_text().replace('</script', '<\\/script'))
 lang = re.sub(r'<link href="(https://fonts\.googleapis\.com/css2[^"]+)" rel="stylesheet">', r'''<link href="\1" rel="stylesheet" media="print" onload="this.media='all'">''', lang)
 (OUT / 'lang.html').write_text(lang)

@@ -1,6 +1,6 @@
 // ---------- the rules: taught when they first apply, brought up again when they matter, fixed on the spot when someone keeps slipping ----------
 // packs/<code>-rules.json: [{k,n,u,say,tag,use,slip,q:[[english,[answers]]]}]. ST.a['='+key] = [slips lately, lessons done, day of the last lesson, last day, times]
-const RULEP={},RULEL=['fr'];let RUS=null;
+const RULEP={},RULEL=EARL;let RUS=null;
 async function getRules(){const c=P&&P.code;if(!RULEL.includes(c)||RULEP[c])return RULEP[c];try{const r=await fetch('lang/'+c+'-rules.json');if(r.ok){const x=await r.json();x.forEach(z=>{z.re=new RegExp(z.use,'iu');z.at=P.units.findIndex(u=>u.id===z.u)+1;z.sl=new Set(z.slip)});RULEP[c]=x}}catch(e){}return RULEP[c]}
 const rules_=()=>P&&RULEP[P.code]||[],ruleSt=r=>ST.a['='+r.k]||[0,0,0,0,0],ruleSet=(r,f)=>{const a=ruleSt(r).slice();f(a);a[3]=day();a[4]++;ST.a['='+r.k]=a;return a};
 // which rule did that slip break?

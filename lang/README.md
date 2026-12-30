@@ -53,9 +53,11 @@ Saved on the phone and synced as `lg.v1` (settings) and `lg.<code>` (progress).
 - Missing accents, apostrophes and gaps always count as right, and the app shows where they go (`ACCENT` in `engine.js`, `accHTML` and `accFix` in `write.js`).
 - Recap rounds (`recap` in `write.js`): after every second lot of words, 8 from the place so far; a final one at the end of Build covers what no recap has asked yet, plus three from earlier places; and one at the end of Phrases. They pick just-missed words first, mix choosing, listening and writing, give no hints, and repeat misses another way. Also in Practise, across the last eight places.
 
-## Hands-free French (`ear.js`)
+## Hands-free French and Swedish (`ear.js`)
 
-French only for now: it switches on for a language that has `packs/<code>-ear.json`. Write the script in `src/ear/<code>.txt` (format in `src/ear/FORMAT.md`), then run `python3 lang/tools/ear.py <code>`.
+French and Swedish for now (`EARL` in `lx.js`). It needs `packs/<code>-ear.json` and `packs/<code>-rules.json`.
+
+`ear.js`, `drills.js` and `rules.js` hold the French tables; `lx.js` holds the same tables for every other language (numbers, clock, sound coaching, words people mix up, praise, greetings), picked with `lx(key, frenchOne)`. To add a language: fill in `LX.<code>`, add the code to `EARL`, write the lessons, rules, word hooks, scenes and questions, then run the checker. Write the script in `src/ear/<code>.txt` (format in `src/ear/FORMAT.md`), then run `python3 lang/tools/ear.py <code>`.
 
 - A place goes through five stages out loud, like the steps on screen: Listen, Phrases, Build, Recap, Talk (`EST`, `eStage`, `stageUp`). Finished stages are saved as `ST.a[place+'stg'+0-4]` and never undone. A step already done on screen counts.
 - Phrases and Build finish when every line has been taught and said right alone once, or had a good few goes (`got`). Recap is one go at each of up to 13, misses once more. Talk needs half of it alone the first time, and gets easier to pass on later goes, so nobody is stuck on one place.

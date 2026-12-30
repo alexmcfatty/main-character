@@ -1,0 +1,418 @@
+#1
+i: You're in a hostel kitchen in Stockholm, and Elsa is making coffee next to you. By the end you'll swap names, ask how she's going and say see you later.
+p: Jag heter = I'm called ; Alex = Alex | Literally, I'm called. In everyday speech the g at the end of [jag] drops off, so it sounds like yah. | Elsa has just told you her name. Now give her yours.
+p: Trevligt = nice ; att träffas = to meet | [Trevligt] is nice, and [att träffas] is to meet each other. The g in [trevligt] sounds like a k. | You've both said your names. Be polite about meeting her.
+p: Vad = what ; heter du = are you called | Literally, what are you called. People drop the d in [vad], so it comes out as va. | You've been chatting to Elsa for ages without knowing who she is. Ask her.
+p: Hur = how ; är det = is it | Literally, how is it. Said fast it runs together, and [är det] sounds a lot like air day. | You bump into a mate on the street. Check how they're doing.
+p: Bara bra = just fine ; tack = thanks ; Och du = and you | [Bara bra] is only good, two easy beats that nearly match. Always throw the question back. | A mate asks how you're going. You're good. Answer, then ask them back.
+p: Jag är = I am ; på semester = on holiday | Think of a uni semester. In Sweden, [semester] is the time off. | Elsa asks if you're in Stockholm for work. You're not, you've got time off.
+p: Vi ses = we'll see each other | Literally, we see each other. Two short beats, and it works for any goodbye when you'll meet again. | You're off to bed, and you'll run into Elsa again tomorrow. Say bye.
+h: Good news. The verb never changes with the person. [Jag är], I am. [Du är], you are. [Vi är], we are. Learn one form and you can talk about anyone.
+h: To ask a question, put the verb first. [Du är trött] means you're tired. [Är du trött?] means are you tired. No extra words, just flip the first two.
+w who: [Min] is my, for one person. When it's more than one friend, you'll hear [några], which means some.
+w trip: Two of these start with [här], which means here. [Här för jobbet] is here for work, and [här en vecka] is here for a week.
+
+#2
+i: You're at the counter of a cafe in Gothenburg, and it smells of cinnamon. You'll order your fika, which is coffee, something sweet and a proper break, and then you'll pay.
+p: Jag skulle vilja ha = I would like to have ; en kaffe = a coffee ; tack = please | Learn [jag skulle vilja ha] as one lump. In real life it squashes down into three or four quick beats. | It's your turn at the counter and you need caffeine. Order one.
+p: Har ni = do you have ; kanelbullar = cinnamon buns | [Kanel] is cinnamon and [bullar] is buns. [Ni] is you when you mean the whole cafe. | You can smell something sweet, rolled up with spice and sugar. Check if they've got any.
+p: Det är bra så = it's good like that ; tack = thanks | Literally, it's good like that. It's how you say you don't need anything more. | The barista asks if you want anything else. You don't.
+p: Kan jag få = can I get ; notan = the bill ; tack = please | [Kan jag få] is can I get, and you can put anything after it. [Få] sounds like the start of four. | You've finished and you want to pay. Ask for it.
+p: En till = one more ; tack = please | [Till] sounds like our word till, and here it means more. Two beats and you've got another round. | That bun was so good that you want a second. Ask.
+p: Ta med = take with ; tack = please | Literally, take with. In everyday speech the d in [med] fades away, so you'll often hear [ta me]. | They ask if you're having it here. You've got a tram to catch.
+p: Samma = the same ; för mig = for me ; tack = please | [Mig] is said like may. [Samma] is a cousin of our word same. | Your mate orders something that sounds perfect. You want one too.
+h: Every thing is either an [en] word or an [ett] word. About three out of four are [en]. There's no trick, so learn the little word with the thing. [En bulle]. [Ett glas].
+h: In Swedish, the word the sticks to the end of the thing. [En bulle] is a bun, and [bullen] is the bun. [Ett glas] is a glass, and [glaset] is the glass.
+w drink: [Ett glas] is a glass of something, and [en kopp] is a cup of something. Just say the drink straight after. There's no word for of.
+w snack: Swedish glues words together. [Kanel] plus [bulle] is one word, and so is [räkmacka], a prawn sandwich.
+
+#3
+i: You're at a bus stop in Uppsala, and Gunilla is chatting away, fast. You'll learn to slow her down, ask what a word means and stop her switching to English.
+p: Jag förstår = I understand ; inte = not | [Förstår] is a cousin of understand. The r and the s melt into a sh sound, so the end is just like our word shore. | She says something and it goes straight over your head. Tell her.
+p: Kan du = can you ; säga det = say that ; igen = again | [Säga] often sounds like [säja]. [Igen] is again, with a y sound in the middle. | A truck drowned out her last sentence. Ask to hear it again.
+p: Kan du = can you ; prata = talk ; långsammare = slower | [Prata] is to chat, a bit like prattle. [Långsam] is slow, and [långsammare] is slower. | She's talking at a hundred miles an hour. Ask her to ease off.
+p: Vad = what ; betyder det = does that mean | [Betyder] is means. Say [vad betyder], then the mystery word, and anyone can help you. | She uses a word you've never heard. Ask her to explain it.
+p: Hur säger man = how do people say ; "beach" = beach ; på svenska = in Swedish | [Man] here is people in general, the way we use you. Swap in any English word you're missing. | You're missing the Swedish word for the sandy place by the sea. Ask her.
+p: Jag pratar = I speak ; lite = a little ; svenska = Swedish | [Lite] is like our word little without the end. Say it modestly and people will love you for it. | She asks if you speak her language. Be modest, you know a bit.
+p: Jag lär mig = I'm learning ; svenska = Swedish | Literally, I teach myself. Swedes switch to English quickly, and this is the line that stops them. | She switches to English to be kind. Explain why you'd like to practise.
+p: Jag vet = I know ; inte = not | [Jag vet] is I know. Put [inte] after it and you don't. | She asks when the next bus comes. You've got no idea.
+h: To say not, put [inte] straight after the verb. [Jag förstår inte], I don't understand. [Jag vet inte], I don't know. There's no word for don't. Verb first, then [inte].
+h: Swedish has two words for yes. The normal one is [ja]. But if someone says you don't, and you do, say [jo]. [Pratar du inte svenska?] [Jo, lite.]
+w lang: Nearly all of these end in [ska]. [Svenska], [engelska], [franska]. Learn the start and the end is free.
+w verb: After [kan du], can you, the verb stays in its basic form, and most of those end in an ah sound. [Vänta], [skriva], [hjälpa].
+
+#21
+i: It's a warm morning on a little square in Stockholm, and Sara is on the bench next to you. You'll ask for a toilet, say what you need and be very polite about it.
+p: Var är = where is ; toaletten = the toilet | [Var] is where. The [en] sound on the end of [toaletten] is the word the, stuck on the back. | You've had three coffees and you're desperate. Ask Sara.
+p: Jag behöver = I need ; hjälp = help | [Hjälp] starts with a y sound, so it's like yelp, which is handy, because that's what you'd do. | Your bag strap has snapped and everything's on the ground. Tell someone you can't manage alone.
+p: Jag är = I am ; hungrig = hungry | It's nearly our own word, and you say I am, just like in English. | You skipped breakfast and your stomach is growling. Tell Sara.
+p: Ja = yes ; tack = please | Literally, yes thanks. There's no word for please in Swedish, so [tack] does the work. | Sara offers you half her sandwich. You want it.
+p: Nej = no ; tack = thank you | [Nej] rhymes with hey. Add [tack] and it's never rude. | Someone offers you more coffee. You've had plenty.
+p: Har ni = do you have ; öppet = open | Literally, do you have open. For the first sound in [öppet], round your lips and say eh. | There's a light on in the shop, but nobody's inside. Call out to check.
+p: Tack = thanks ; så mycket = so much | The k in [mycket] is there, but the t at the end usually isn't. It sounds like [mycke]. | A stranger runs after you with the wallet you dropped. Be properly grateful.
+p: Varsågod = you're welcome | The r and s melt into a sh sound. You'll also hear it when someone hands you something. It means here you go. | Someone thanks you for holding the door. Answer them.
+h: You are hungry in Swedish, just like in English. [Jag är hungrig], [jag är törstig]. But cold is different. [Jag fryser], literally I freeze, is how you say you're cold.
+h: [Tack] does nearly everything. [Ja tack] is yes please. [Nej tack] is no thanks. [En kaffe, tack] is a coffee, please. If you're not sure, add [tack].
+w sense: Put [jag är] in front of any of these. Three of them end in an ig sound, and people often drop the g.
+w must: [Jag behöver], I need, works with things and with actions. [Jag behöver vatten]. [Jag behöver sova].
+w shop: To ask if there's one nearby, start with [finns det], is there. Two of these take [ett] instead of [en], [ett bageri] and [ett apotek].
+w state: They all end in a t sound except [gratis]. It's the form you use after [det är], it is.
+
+#4
+i: You're sitting on a jetty by a lake, feet in the water, and Oskar sits down next to you. You'll say where you're from, how long you're staying and what you think of the place.
+p: Var = where ; kommer du = do you come ; ifrån = from | [Kommer] is come. The from goes right at the end, just like in English. | Oskar has an unusual way of talking, and he might be a traveller too. Ask him.
+p: Jag kommer = I come ; från = from ; Australien = Australia | [Från] is a cousin of from. [Australien] has the weight in the middle, on the strah. | Oskar asks which country you call home. Tell him.
+p: Jag bor = I live ; nära = near ; stranden = the beach | [Stranden] is the beach. Think of being stranded on one. [Bor] sounds a bit like boor. | He asks what your place back home is like. You can hear the waves from bed.
+p: Jag stannar = I'm staying ; i två veckor = for two weeks | [Stanna] is to stay, or to stop. [Vecka] is week, and [veckor] is weeks. | He asks when you fly home. You've got a fortnight.
+p: Jag gillar = I like ; det = it | [Gillar] starts with a y sound, so it's a bit like yell. It's the easiest way to say you like anything. | He asks what you think of Sweden. You're having a good time.
+p: Det är = it's ; första gången = the first time | [Gång] is a time, as in once or twice. The r and s in [första] melt into a sh sound. | He asks if you've ever been to Sweden before. You haven't.
+p: Är du = are you ; härifrån = from here | [Här] is here and [ifrån] is from, glued together. The local habit of gluing words saves you a beat. | You want to know if Oskar grew up around this lake. Ask.
+h: The verb always sits in second place. [Jag bor i stan], I live in town. Start with now, [nu], and it's [nu bor jag i stan]. The verb holds its spot and [jag] hops behind it.
+h: Stick [jätte] on the front to make anything bigger. [Jättebra], really good. [Jättekallt], really cold. It means giant, and you'll hear it all day long.
+w live: [I] is in, for towns and cities. The country is [på landet], on the land, and the sea is [vid havet], by the sea.
+w stay: More than one usually changes the end. [En dag], [tre dagar]. [En vecka], [två veckor]. [En månad], [några månader].
+w like: These come after [det är], it is, so nearly all of them end in a t sound.
+
+#22
+i: Oskar rents out kayaks, and you want a lesson. You'll ask the day and the time, sort out a booking and leave your number.
+p: Vad är = what is ; klockan = the clock | Literally, what is the clock. [Klockan] is the clock, and it's the word for the time as well. | Your phone's dead and you've got a train to catch. Ask someone.
+p: Vad är det för = what is it for ; dag = day ; i dag = today | [Vad är det för] means what kind of, or which. [I dag] is today, and the g is soft and quick. | You've been on holiday so long that you've lost track of the week. Ask.
+p: Hur dags = at what time | It's a fixed little phrase, just two beats. Use it for when something happens, not for the time right now. | He says the lesson's on Thursday. You need the hour as well.
+p: När är det = when is it | [När] is when. It sounds a bit like nair. | Someone invites you to a midsummer party. Find out the date.
+p: Jag är ledig = I'm free ; i morgon = tomorrow | [Ledig] is free, as in not working. [I morgon] is tomorrow, and people often squash it to [imorron]. | Oskar asks if you could do the day after today. You've got nothing on.
+p: Inte = not ; i dag = today | Two little pieces, just like the English. Put any day after [inte] and you've turned it down. | Oskar wants to go paddling right now, and you're wrecked. Turn him down.
+p: Vad har du = what do you have ; för nummer = for number | [Nummer] is number. The question is literally what have you for number. | You need to be able to text Oskar later. Ask him.
+p: Vi ses = we'll see each other ; i morgon = tomorrow | You know [vi ses]. Now add the day on the end. | The lesson's booked for the day after today. Say bye to Oskar.
+h: One tiny word makes the difference. [Klockan är tre] means it's three o'clock. [Klockan tre] means at three o'clock. Leave out [är] when you're saying when something happens.
+h: [På måndag] is this coming Monday. [I måndags] is last Monday. Listen for the little s at the end. That's what puts it in the past.
+w wday: [På] is on. In everyday speech the end of the day gets clipped, so [måndag] sounds like mon-da.
+w clock: Careful. [Halv fem] is half past four, not half past five. It means halfway to five.
+w digit: Teens end in [ton], and tens end in [tio]. [Sexton] is sixteen, and [sextio] is sixty.
+
+#5
+i: You're in a second-hand shop in Malmö, and there's a jacket with your name on it. You'll ask what it costs, understand the answer and pay for it.
+p: Vad = what ; kostar det = does it cost | [Kostar] is costs. Shops, markets, taxis, it works everywhere. | There's no price on the jacket. Ask.
+p: Kan jag = can I ; betala = pay ; med kort = by card | [Betala] is pay. [Kort] is card. Hardly anyone in Sweden uses cash. | You're at the till with no cash at all. Check it's all right.
+p: Jag tar = I'll take ; den = it | [Tar] is take, and it sounds just like the sticky stuff on roads. [Den] is it, for an en word. | The jacket fits and the price is good. Tell them you want it.
+p: Det är = it's ; för dyrt = too expensive | [För] is too. [Dyrt] is dear, so think of your nan saying something's a bit dear. | They want a fortune for an old jumper. Give your verdict.
+p: Jag tittar = I'm looking ; bara = just ; tack = thanks | [Titta] is to look, and [bara] is only. It keeps the staff happy and leaves you alone. | Someone asks if you need help. You're only browsing.
+p: Kan jag få = can I get ; kvittot = the receipt | [Kvitto] is receipt, a cousin of quits. You've paid, so now you're quits. | You've paid, but you might want to bring it back. Ask for proof.
+p: Finns den = does it exist ; i en större = in a bigger ; storlek = size | [Stor] is big, and [större] is bigger. [Storlek] is size. | You try on a jumper and your arms get stuck. Ask for another one.
+h: This one here is [den här] for an en word, and [det här] for an ett word. The thing keeps its ending too. [Den här boken], this book. Literally, this here book the.
+h: Numbers just click together. [Tjugo] is twenty and [fem] is five, so [tjugofem] is twenty five. No and, no gap. [Femtiosex] is fifty six.
+w num: [Kronor] is the money. For [sju], seven, and [sjuttio], seventy, the start is a soft breath through round lips, a bit like who.
+w thing: [Den här] is this one, and nearly all of these use it. Only the postcard takes [det här]. Every thing keeps its the on the end.
+
+#6
+i: You're on a street corner in Stockholm with no battery left, and Lars looks like he knows the way. You'll ask where things are, follow the answer and check you've got it.
+p: Ursäkta = excuse me ; var ligger = where lies ; stationen = the station | Buildings lie somewhere in Swedish, so it's [ligger]. [Ursäkta] is excuse me, like asking to be excused. | Your train goes in twenty minutes and you're lost. Stop Lars and ask.
+p: Jag letar efter = I'm looking for ; mitt hotell = my hotel | [Leta efter] is to look for, to hunt around. Hotel is an ett word, so my is [mitt]. | You've walked past the same church three times with your suitcase. Tell Lars what you're after.
+p: Är det = is it ; långt = far | [Långt] is long, or far. It ends in a quick t. | Lars points up the road, and your bag's heavy. Ask about the distance.
+p: Rakt = straight ; fram = ahead | [Rakt] is straight, and [fram] is forward. Roll the r lightly on the tip of your tongue. | A tourist asks you for the harbour. It's right in front of them, no turns.
+p: Andra gatan = the second street ; till höger = to the right | [Andra] is second, and [gatan] is the street, a cousin of gate. [Till höger] is to the right. | Explain the way. They skip one road, then take the next, on the side of your right hand.
+p: Kan man = can people ; gå dit = walk there | [Gå] looks like go, but it means walk. [Dit] is to there. | You don't want to pay for a bus. Check if your legs will do.
+p: Jag har gått = I have walked ; vilse = astray | Literally, I have walked astray. [Vilse] is like the start of wilderness. | You've got no idea where you are. Admit it.
+h: The word the lives on the end. For en words it's an en sound, as in [stationen] and [stranden]. For ett words it's et, as in [museet] and [apoteket].
+h: Say back what you heard, with your voice going up. [Till höger?] They'll confirm it or fix it, and you've bought yourself some time to think.
+w place: Every one of these already has the on the end. The one that sounds different is [centrum], the city centre, which stays as it is.
+w pos: [Till vänster] is on the left, and [till höger] is on the right. [Höger] has a longer, rounder sound at the start.
+
+#7
+i: You're heading across the country, then checking in at a small hotel in Gothenburg. You'll buy a ticket, pick up your key and find out what's included.
+p: En biljett = a ticket ; till Göteborg = to Gothenburg ; tack = please | [Göteborg] starts with a y sound, and it ends with one too. | You're at the counter in Stockholm, off to the big city on the west coast. Buy what you need.
+p: Tur = trip ; och retur = and return ; tack = please | [Tur] is the trip out, and [retur] is the return. They nearly rhyme. | They ask if you're coming back the same way. You are.
+p: När går = when goes ; nästa tåg = the next train | Trains walk in Swedish. [Går] is goes, or walks. [Nästa] is next. | You've just missed one. Find out how long you'll wait.
+p: Jag har bokat = I have booked ; ett rum = a room | [Bokat] is booked. [Rum] is a room, not a drink, and it rhymes more with broom. | You're at the front desk with your suitcase. Say why you're here.
+p: Ingår = is included ; frukosten = the breakfast | [Ingår] is literally goes in. Does the breakfast go in, with the price. | You love a morning buffet. Check if you have to pay extra.
+p: Vad är = what is ; lösenordet = the password ; till wifit = for the wifi | [Lösenord] is password. [Ord] is a cousin of word. Wifi rhymes with leafy here. | You want to get online in your room. Ask the front desk.
+p: Har ni = do you have ; ett rum = a room ; för i natt = for tonight | [I natt] is tonight, the sleeping part. The evening part is a different word, [i kväll]. | It's late, you've got no booking and you need a bed. Ask.
+h: This one makes people miss trains. [Halv elva] is half past ten, not half past eleven. Swedes count towards the next hour, so it's halfway to eleven.
+h: [Jag skulle vilja] is I would like to, and the next verb stays in its basic form. [Jag skulle vilja ha], I'd like to have. [Jag skulle vilja boka], I'd like to book.
+w town: [Göteborg] is the odd one, with a y sound at both ends. [Malmö] ends with your lips rounded, like the start of urn.
+w leave: [Klockan] in front makes it at. [Om] in front makes it in, as in [om tio minuter], in ten minutes.
+w room: Put [kan jag få] in front of any of these. [Till] after a thing means another one, as in [en nyckel till].
+w night: One night is [en natt]. More than one is [nätter], and the sound in the middle changes from ah to eh.
+
+#8
+i: You've found a cosy restaurant in Malmö, and you're starving. You'll get a table, order a proper meal, say what you don't eat and thank them for it.
+p: Ett bord = a table ; för två = for two ; tack = please | [Bord] is table, like a board to eat off, and the d fades away. [Två] starts with a quick tv. | You and a mate walk in and the waiter looks up. Ask for a place to sit.
+p: Vad = what ; rekommenderar du = do you recommend | It's our word recommend with a Swedish ending. The weight falls near the end, on dare. | Everything on the menu looks good. Ask the waiter to help.
+p: Jag tar = I'll take ; köttbullarna = the meatballs ; tack = please | [Kött] is meat, and it starts with a soft sh sound. [Bullarna] is the balls, the same word as the buns. | You're in Sweden, so you want the famous dish, little round ones with gravy. Order.
+p: Jag är allergisk = I'm allergic ; mot nötter = to nuts | [Mot] is against. The g in [allergisk] is hard, as in get. | One cashew and you're off to hospital. Warn the waiter.
+p: Jag äter = I eat ; inte = not ; kött = meat | [Äter] is eat. For [kött], the start is like the sh in sheep, then round your lips. | They recommend the steak, but you only have vegetables. Explain.
+p: Det var = it was ; jättegott = really tasty | [Gott] is tasty, and [jätte] makes it giant. The start of [jätte] is a y sound. | The waiter takes your empty plate and asks how it was. Rave about it.
+p: Smaklig = tasty ; måltid = mealtime | Literally, tasty mealtime. [Smak] is taste, like smacking your lips. | The food has just landed on the table. Say the polite thing before everyone starts.
+p: Tack = thanks ; för maten = for the food | [Maten] is the food. Swedes say this to whoever cooked, every single time. | You've eaten well and you're getting up from the table. Be polite to the cook.
+h: Describing words match the thing. Good food words are the best example. [God soppa], for an en word. [Gott bröd], for an ett word. [Goda bullar], for more than one.
+h: [Det finns] means there is, and also there are. Flip it to ask. [Finns det fisk?] means is there fish. You'll use it in shops and restaurants every day.
+w meal: Every one of these has the on the end, because you're picking one off the menu. [Dagens rätt] is literally the day's dish.
+w avoid: Put these after [jag äter inte], I don't eat. No little word is needed in front of them.
+w taste: [För] is too, [lite] is a bit, and [väldigt] is really. Stick them in front and you can review any meal.
+
+#25
+i: You're on a terrace in Örebro with Samir and a couple of his mates, and nobody talks like a textbook. You'll pick up the little lines that friends really use.
+p: Läget = the situation | Short for [hur är läget], how's the situation. The start rhymes with hair, and your voice goes up. | Samir walks up with a grin. Greet him the short, matey way.
+p: Vad = what ; kul = fun | [Kul] sounds close to cool, and it means fun. Put [vad] before it and you've got how fun. | Samir says he's just won tickets to a festival. Be happy for him.
+p: Är det = is it ; sant = true | [Sant] is true. Sounds a bit like the start of Santa. Say it with wide eyes. | Samir says he once shared a lift with the king. You can't believe it.
+p: Varför = why ; inte = not | [Var] and [för], where and for, make why. Just like wherefore in old plays. | Someone suggests a midnight swim. You've got no good reason to say no.
+p: Det är = it's ; lugnt = calm | Literally, it's calm. The middle is an ng sound, and then a quick n. | Samir's ten minutes late and says sorry. Let him off.
+p: Det spelar = it plays ; ingen roll = no role | Literally, it plays no role. If it plays no role, then you don't mind either way. | They ask if you'd like to sit inside or outside. Both are fine.
+p: Ingen = no ; aning = idea | [Aning] is a hunch, or a clue. So you haven't got a clue. | Samir asks who's playing on the speakers. You've never heard this song.
+p: Jaha = oh right ; okej = okay | [Jaha] has its weight on the second part. It shows that something just clicked for you. | Samir explains why the shop was shut. Now it makes sense.
+h: Tiny words carry the feeling. [Ju] means as you know. [Väl] means I suppose. And [eller?] on the end turns anything into a question, like [ska vi gå, eller?]
+h: Everyday words get squashed. [Jag] sounds like yah, [och] sounds like aw, and [det] sounds like day. So [jag och du] comes out as three quick beats, with no hard ends.
+w vibe: Two of these start with [på]. [På bra humör] is in a good mood, and [på väg] is on my way. The rest are one word or two.
+w how: Every one has the on the end, because you mean that weekend, that trip, that film. Put [hur var] in front.
+w react: They all come after [det var], it was. [Vad synd] is what a shame, and [vad skönt] is how nice.
+w keen: [Sugen på] is feeling like something, and these all start with that [på]. Food, a film or a swim, it works for all of them.
+
+#10
+i: You want to see Elsa again, first by text and then on the phone. You'll ask her out for a beer, agree a time and a place, and get out of something politely.
+p: Vad gör du = what are you doing ; i kväll = tonight | [Gör] starts with a y sound, so it's a bit like yer. [I kväll] is this evening. | It's Friday afternoon and you're bored. Find out if Elsa's free.
+p: Vill du = do you want ; ta = to take ; en öl = a beer | [Öl] is beer. Say it like the start of early, with round lips. | It's knock-off time and there's a sunny bar nearby. Invite her.
+p: Var = where ; ska vi = shall we ; ses = see each other | [Ses] is see each other, the same word as in [vi ses]. | She said yes. Now you need a place.
+p: Vi ses = we'll see each other ; klockan åtta = at eight | [Åtta] is eight. It starts with a short aw sound. | The place is sorted. Set the time, two hours after six.
+p: Det blir = it'll be ; bra = good | [Blir] is becomes, or will be. So it's literally it becomes good. | Elsa suggests Thursday outside the cinema. You're happy with that.
+p: Jag kan = I can ; tyvärr = unfortunately ; inte = not | [Tyvärr] is unfortunately. Say it with a sigh and nobody will be hurt. | A mate wants help moving house on Saturday. You're busy. Turn him down nicely.
+p: En annan gång = another time ; kanske = maybe | [Kanske] is maybe. The middle is a soft sh sound. | You can't make it this week, but you'd like to. Keep the door open.
+p: Jag är = I am ; sen = late | [Sen] is late, and it sounds like the sane in sane person. | You're meant to be there already and the bus hasn't come. Text her the truth.
+h: For a plan, use [ska] and a basic verb. [Jag ska jobba], I'm going to work. [Vi ska äta ute], we're going to eat out. Three little sounds and you've got a future.
+h: Want, can and must are [vill], [kan] and [måste]. The next verb comes straight after, with no to in between. [Jag vill sova]. [Jag måste gå].
+w when: [I] goes with tonight and tomorrow. [På] goes with the days of the week. Next week, [nästa vecka], needs nothing at all.
+w do: Every one starts with a basic verb, so [vill du] or [ska vi] can go straight in front.
+w spot: Three little words for where. [På] for stations and bars, [i] for the park, and [hemma hos mig] for your own place.
+w time: [Över] is past, and [i] is to. So [kvart över sex] is quarter past six, and [kvart i sju] is quarter to seven.
+
+#23
+i: It's breakfast time in a student kitchen in Lund, and Amir is already on his second coffee. You'll swap daily routines, from getting up to going to bed.
+p: När = when ; går du upp = do you get up | Literally, when do you go up. The weight falls on [upp]. | Amir looks far too fresh for this hour. Ask what time his alarm goes off.
+p: Jag går upp = I get up ; tidigt = early | [Tidigt] comes from [tid], time. Think of the tide coming in on time. | You're at the gym before the sun's out, every day. Explain your mornings.
+p: Vad brukar du = what do you usually ; göra = do | [Brukar] is a verb that means usually do. English has nothing like it. | It's Sunday, and you're curious about Amir's habits. Ask.
+p: Jag äter = I eat ; aldrig = never ; frukost = breakfast | [Aldrig] is never, and it goes straight after the verb. The g at the end usually disappears. | Amir offers you toast. You only ever have coffee in the morning.
+p: Inte = not ; än = yet | [Än] is yet, and it sounds a bit like en. Two quick beats. | Your mum rings and asks if you've done the washing. You will, you just haven't.
+p: Jag har = I have ; redan = already ; ätit = eaten | [Redan] is already. [Ätit] is eaten, with the first sound long, like air. | Amir offers you his leftovers, but you had dinner an hour ago. Tell him.
+p: Jag går = I go ; och lägger mig = and lay myself down | Literally, I go and lay myself down. [Mig] sounds like may. | It's eleven and you can't keep your eyes open. Tell the others.
+p: Sov = sleep ; gott = well | [Sov] is sleep, with a long aw sound. [Gott] is the same word as tasty. | Amir's heading to his room for the night. Be nice.
+h: Start with a time and the verb still comes second, so [jag] hops behind it. [Efter jobbet tränar jag], after work I train. [Klockan tio sover jag], at ten I sleep.
+h: How often goes straight after the verb. [Alltid] is always, [ofta] is often, [ibland] is sometimes and [aldrig] is never. [Jag äter alltid frukost].
+w rout: These are all in the now form, ready to go after [jag]. Most of them end in an r sound.
+w hour: [Tidigt] is early, and [sent] is late. For the rest, remember that [halv nio] is half past eight.
+w after: In these, the verb comes before [jag], because something else started the sentence. [Efter jobbet tränar jag].
+w habit: After [brukar], the verb is in its basic form, so it ends in an ah sound. [Jag brukar springa].
+
+#11
+i: It's Monday morning at the gym, and Oskar wants to know everything. You'll tell him what you got up to on the weekend, and ask about his.
+p: Hur var = how was ; helgen = the weekend | [Helg] is weekend, a cousin of holy, so the holy days. The g ends up as a y sound. | It's Monday and you see Oskar at the gym. Start the usual chat.
+p: Vad = what ; gjorde du = did you do | [Gjorde] is did. The g at the start isn't said at all, so it starts with a y sound. | Oskar says his Saturday was wild. Ask for details.
+p: Jag träffade = I met ; några vänner = some friends | You know [träffas], to meet. [Träffade] is met. [Vän] is a friend, and [vänner] is friends. | You caught up with your old crew on Saturday. Tell Oskar.
+p: Jag åkte = I went ; till stranden = to the beach | [Åkte] is went, by car, bus or boat. If you walked, it's [gick]. | It was thirty degrees, so you drove to the sand and the waves. Tell him.
+p: Det var = it was ; jättekul = great fun | [Kul] is fun, and [jätte] makes it huge. | Oskar asks if the party was any good. You danced till three.
+p: Jag gjorde = I did ; ingenting = nothing | [Ingen] is no, and [ting] is thing. So it's no thing. | You spent all of Sunday on the couch. Confess.
+p: Har du varit = have you been ; i Australien = in Australia | [Varit] is been. Swedish says been in a place, not been to it. | Oskar knows a lot about kangaroos. Ask if he's seen your country.
+p: Vad = what a ; synd = shame | [Synd] is a shame, and it's also the word for sin. | Oskar's football match was rained off. Show you care.
+h: Lots of verbs make the past with [ade]. [Jobbade], [spelade], [tittade]. A few are their own thing, so learn them whole. [Var] is was, [hade] is had, [gick] is walked, [åt] is ate.
+h: [I lördags] is last Saturday. [På lördag] is this coming Saturday. Listen for the s at the end. It always points back in time.
+w did: Most of these end in [ade], the past. [Åkte], went, [läste], from [läsa], and [åt], ate, go their own way.
+w past: [I går] is yesterday. For last Saturday or last Sunday, it's [i], then the day, with an s on the end.
+
+#12
+i: You're at a police station in Stockholm, because your day has gone badly wrong. You'll say what you lost, where it hurts and what's broken.
+p: Jag behöver = I need ; hjälp = help | [Hjälp] starts with a y sound, like yelp. In an emergency in Sweden, call one one two. | Things have gone wrong and you can't fix it alone. Tell the officer.
+p: Jag har tappat bort = I have lost ; mitt pass = my passport | [Tappa] is to drop. [Tappa bort] is to drop it away, so it's gone. | You're flying home tomorrow and your pocket's empty. Tell the officer what's missing.
+p: Någon = someone ; har stulit = has stolen ; min mobil = my mobile | [Någon] is someone, and it's often squashed to [nån]. [Stulit] is stolen. | You felt a hand in your pocket on the tram. Now you can't ring anyone. Report it.
+p: Jag har ont = I have pain ; i huvudet = in the head | [Ont] is pain, and you have it in a place. [Huvudet] is the head. | There's a hammer going behind your eyes. Tell the officer.
+p: Jag behöver = I need ; en läkare = a doctor | [Läkare] is a doctor. Long ago, English had the word leech for a healer. | You've cut your hand and it won't stop bleeding. Say who you need.
+p: Det fungerar = it works ; inte = not | [Fungerar] is works, a cousin of function. The g is hard. | You push the button on the ticket machine and nothing happens. Tell someone.
+p: Notan = the bill ; stämmer inte = isn't right | [Stämmer] is adds up, or is in tune. So the bill is out of tune. | You had one coffee and they've charged you for four. Point it out.
+p: Det gör = it does ; inget = nothing | Literally, it does nothing. So there's no harm done. | Someone steps on your foot and says sorry. You're fine.
+h: My has three shapes. [Min] for en words, as in [min mobil]. [Mitt] for ett words, as in [mitt pass]. [Mina] for more than one, as in [mina nycklar].
+h: Ago wraps around the time. [För en timme sedan] is an hour ago. [För två dagar sedan] is two days ago. [För] goes in front, and [sedan] goes behind.
+w lost: Listen for my. It's [min] with most of them, [mitt] with the passport and the card, and [mina] with the keys, because there's more than one.
+w body: Swedish says the head and the stomach, not my head. So they all have the on the end.
+w where: [På] is on, and you use it for trains, buses, beaches and streets. Only the taxi gets [i], because you sit inside it.
+w broke: All of these have the on the end. Put [fungerar inte] after any of them, and you've made a complaint.
+
+#15
+i: You're in a chemist inside the old town wall in Visby, and your nose won't stop running. You'll explain what's wrong to Farid and understand how to take what he gives you.
+p: Jag är = I am ; förkyld = having a cold | Literally, chilled through. You are a cold in Swedish, you don't have one. | You're sneezing every ten seconds and your nose is blocked. Tell Farid.
+p: Jag har = I have ; feber = a fever | [Feber] is fever, with a b in the middle. There's no little word in front. | Your forehead's burning and you've got the shivers. Tell Farid.
+p: Har ni = do you have ; något mot = something against ; hosta = coughing | [Mot] is against. [Hosta] is a cough, and it sounds a bit like one too. | You've been barking like a seal all night. Ask Farid for a remedy.
+p: Hur ofta = how often ; ska jag = shall I ; ta den = take it | [Ofta] is often. [Den] is it, the tablet, because tablet is an en word. | Farid hands you the medicine. Check how many times a day.
+p: Behöver jag = do I need ; ett recept = a prescription | [Recept] is a prescription, and also a recipe. There's an s sound in the middle. | You want something strong. Check if you have to see a doctor first.
+p: Jag är allergisk = I'm allergic ; mot penicillin = to penicillin | [Mot] is against, so your body is against it. The end of [penicillin] gets the weight. | The doctor wants to give you the most common antibiotic, and it brings you out in spots. Warn them.
+p: Jag mår = I feel ; mycket bättre = much better | [Mår] is how you're feeling, in your health. [Bättre] is nearly better. | Three days later you walk past the chemist, all smiles. Tell Farid.
+p: Krya = recover ; på dig = on you | A fixed little phrase, only for sick people. [Dig] sounds like day. | Your mate's in bed with the flu. Wish them well.
+h: When something started before and is still going, use [har] and the been form. [Jag har haft feber i tre dagar], I've had a fever for three days. [Jag har varit sjuk], I've been sick.
+h: Per day is [om dagen], and per week is [i veckan]. So three times a day is [tre gånger om dagen], and twice a week is [två gånger i veckan].
+w ill: Put [jag har] in front of these. The sore ones start with [ont i], pain in, and then the body part.
+w from: [Sen] is since, for when it started. [I] is for, for how long it's lasted.
+w dose: [Gång] is one time, and [gånger] is times. [Om dagen] on the end is per day.
+w med: Swedish glues these together. [Värk] is ache, so [värktabletter] are ache tablets.
+
+#9
+i: You're at a cabin party in the archipelago, and Sara has just handed you a sausage. You'll talk about your jobs and your hobbies, and find something you share.
+p: Vad = what ; jobbar du med = do you work with | Literally, what do you work with. [Jobbar] comes from our word job. | You've just met Sara at the party. Ask the classic question about how she earns her money.
+p: Jag jobbar = I work ; på ett kontor = in an office | [Kontor] is an office, where someone counts things. Swedish says on an office. | Sara asks about your job. You've got a desk, a chair and too many emails.
+p: Vad gör du = what do you do ; på fritiden = in your free time | [Fri] is free, and [tid] is time. Glue them together and you've got it. | You know what Sara's job is. Now ask what she does for fun.
+p: Jag gillar = I like ; att springa = to run | [Springa] is to run. Picture a runner with springs in their shoes. | Sara asks what you do for fun. You're out in your joggers every morning.
+p: Jag tränar = I train ; tre gånger = three times ; i veckan = a week | [Tränar] is train, as in work out. [Gånger] is times. | Sara asks how often you go to the gym. It's Monday, Wednesday and Friday.
+p: Jag = me ; med = too | Literally, I with. Quick and very common, and the d usually disappears. | Sara says she loves swimming in cold water. So do you.
+p: Vill du = do you want ; hänga med = to hang along | [Hänga med] is to hang along, just like hanging out with someone. | You're off for a run on Saturday, and Sara looks keen. Invite her.
+p: Gärna = gladly | It starts with a y sound, like yarn with an a on the end. It's a warm, happy yes. | Sara invites you to her cabin next summer. You can't think of anything better.
+h: No little word before a job. [Jag är kock] is I'm a chef. Not [en kock], just [kock]. And it's the same word for men and women.
+h: [Att] is the to in to run. [Jag gillar att springa], I like to run. But after want, can and must, leave it out. [Jag vill springa]. In speech, [att] often sounds like aw.
+w job: Say [jag är] and then the job, with nothing in between. [Jag är lärare].
+w hobby: These are all basic verbs, so they end in an ah sound. Put [jag gillar att] in front.
+w often: [Varje] is every, and [på] is on or in. [På helgerna] is on weekends, all of them.
+
+#24
+i: Elsa has invited you for dinner at her flat in Stockholm, and something smells amazing. You'll bring a present, offer to help and be the guest who gets invited back.
+p: Tack för = thanks for ; att jag fick = that I got to ; komma = come | Literally, thanks that I got to come. [Fick] is got, the past of [få]. | Elsa opens the door with an apron on. Say something nice as you step in.
+p: Kan jag = can I ; hjälpa till = help out | [Hjälpa] starts with a y sound. [Till] on the end makes it help out. | Elsa's chopping, stirring and setting the table all at once. Offer.
+p: Vad gott = how good ; det luktar = it smells | [Luktar] is smells. In a sentence with [vad], the good bit comes first. | You step into the kitchen and take a deep breath. Say something about the oven.
+p: Det är = it's ; jättegott = really tasty | You know [gott], tasty. This is it at full power. | You take your first bite, and everyone looks at you. Give your verdict.
+p: Lite till = a little more ; tack = please | [Lite] is a little, and [till] is more. Hold out your plate as you say it. | Elsa's holding the pot over your plate. You've got a bit of room left.
+p: Jag är = I am ; mätt = full ; tack = thanks | English has no nice word like this. [Mätt] is full, in a happy way. | Elsa offers you a third helping, but you can't fit in another bite. Tell her.
+p: Skål = cheers | It sounds like skoal. Look at everyone, sip, then look at them again. | Everyone's lifted their glass, and they're waiting for you.
+p: Tack = thanks ; för maten = for the food | You say this when you get up from the table. If you forget, Swedes notice. | Dinner's over and you're about to leave the table. Say the thing you always say.
+h: Shoes off at the door, everywhere, always. And if dinner's at six, be there at six. Not ten to, and not twenty past. Swedes will wait around the corner to get it right.
+h: For food in general, it's [gott]. [Det är gott]. For one named thing, match it. [Soppan är god], because soup is an en word. [Brödet är gott], because bread is an ett word.
+w bring: Put [jag har med mig] in front, I have with me. [En flaska vin] is a bottle of wine, with no word for of.
+w table: The salt, the bread, the water and the salad have the on the end. A plate, a glass, a fork and a knife have [en] or [ett] in front.
+w lend: After [kan jag], can I, all of these are basic verbs. [Duka] is set the table, and [diska] is do the dishes.
+w offer: [Till] after something means another one, or a bit more. [Mer] goes in front, as in [mer bröd].
+
+#26
+i: You're on a walking track on the High Coast with Linnea, with a backpack full of sandwiches. You'll talk about the weather, take a break and enjoy the view.
+p: Hur är = how is ; vädret = the weather | [Väder] is weather with a d in the middle. The [et] sound on the end is the. | You're still in bed, and Linnea's already at the window. Ask her what it's like out there.
+p: Jag = I ; fryser = am freezing | It's I freeze, but it only means you're cold. You don't have to be an icicle. | The wind's picked up and your teeth are chattering. Tell Linnea.
+p: Det = it ; regnar = is raining | [Regnar] is rains. The middle is an ng sound, and then an n. | You feel drops on your head. Tell Linnea what's happening.
+p: Är det = is it ; långt = far | You know this one from asking the way. [Långt] is long, or far. | You've been walking for hours, and the top's not in sight. Ask Linnea.
+p: Kan vi = can we ; stanna = stop ; en stund = for a while | [Stanna] is stop, or stay. [En stund] is a little while. | Your legs are jelly and there's a nice log. Suggest a rest.
+p: Vilken = what a ; utsikt = view | [Ut] is out and [sikt] is sight. So it's an out sight, the view. | You reach the top, and there's sea and forest for miles. React.
+p: Kan du = can you ; ta en bild = take a picture ; på mig = of me | [Bild] is a picture. Swedish says a picture on me. | You're standing on the edge with the sea behind you, and you hand over your phone. Ask.
+p: Nu = now ; kör vi = we drive | Literally, now we drive. [Kör] starts with a soft sh sound. It gets everyone moving. | Everyone's laced up and ready at the start of the track. Get them going.
+h: For the most of something, put [aste] on the end. [Fin] is beautiful, and [den finaste platsen] is the most beautiful place. Best, biggest and worst are their own words, [bäst], [störst] and [sämst].
+h: In Sweden, everyone can walk, swim and camp for a night nearly anywhere in nature. The deal is simple. Don't disturb, and don't destroy. And keep well away from people's houses.
+w sky: The verb comes before [det], because [i dag], today, starts the sentence. [I dag regnar det].
+w fore: [Det ska] is it's going to. After it comes the basic verb, [regna], or [bli], become, and then what kind of weather.
+w gear: They all have the on the end, because you mean the jacket and the water you packed. Put [glöm inte] in front, don't forget.
+w sight: One lake is [sjön]. The start is a soft breath through round lips, a bit like who. The rest have the on the end as well.
+
+#13
+i: Elsa has brought you to her grandma Birgit's red cottage by a lake in Dalarna. There's coffee and seven kinds of biscuits, and Birgit wants to hear about your family.
+p: Har du = do you have ; syskon = siblings | [Syskon] covers brothers and sisters in one go. Everyday Swedish uses it all the time. | You're looking at Birgit's old family photos. Ask if she grew up with others in the house.
+p: Jag har = I have ; en bror = a brother ; och en syster = and a sister | [Bror] and [syster] are close to our own words. [Och] is just a quick aw. | Birgit asks who you grew up with. There was one boy and one girl.
+p: Vi är = we are ; tre syskon = three siblings | You count yourself as well, so there are three kids in all. | Birgit asks how many kids your mum had. It's you and two others.
+p: Hon är = she is ; äldre = older ; än jag = than I | [Äldre] is older, a cousin of elder. [Än] is than. | Birgit asks if your sister's the baby of the family. No, she was born first.
+p: Hur = how ; träffades ni = did you two meet | [Träffades] is met each other. [Ni] is you, for two or more people. | Birgit and her husband have been married for sixty years. Ask for the love story.
+p: Vi har känt = we have known ; varandra = each other ; länge = for a long time | [Känt] is known, and it starts with a soft sh sound. [Varandra] is each other. | Birgit asks about your best mate. You two started school on the same day.
+p: Vi står = we stand ; varandra = each other ; nära = near | Literally, we stand near each other. It's about hearts, not feet. | Birgit asks if you get on with your brother. You ring each other every day.
+p: Jag saknar = I miss ; min familj = my family | [Saknar] is miss, for people you wish were here. | You've been away for months, and everyone's together back home. Tell Birgit how you feel.
+h: Swedish tells you which grandma. [Mor] is mother and [far] is father. So [mormor] is mum's mum, and [farmor] is dad's mum. [Morfar] and [farfar] are the grandads.
+h: Describing words get an ah sound when there's more than one person. [Hon är snäll], she's kind. [De är snälla], they're kind.
+w kin: One person is [min], my. [Sambo] is a partner you live with, short for living together.
+w trait: These go after [är], is, for one person. For more than one, add an ah sound. [Rolig], [roliga].
+w sib: [Stor] is big and [lilla] is little. So an older brother is a big brother, [en storebror].
+w since: [Sen] is since, for when it started. [I tio år] is for ten years, with [i] for how long.
+
+#18
+i: You're walking along the river in Umeå with Linnea, and it's going well. You'll pay a kind compliment, be yourself and be honest about what's next.
+p: Vad fin = how nice ; du är = you are | [Fin] is nice, or lovely, and it sounds like feen. A kind thing to say to anyone. | Linnea turns up in her best jacket, and she's clearly made an effort. Say something kind.
+p: Du är = you are ; lätt = easy ; att prata med = to talk with | [Lätt] is easy, or light. The with goes at the end, as in English. | You've been chatting for two hours and it felt like ten minutes. Tell her.
+p: Jag är = I am ; lite = a bit ; nervös = nervous | [Nervös] has its weight at the end, with round lips. | Your hands are sweaty, and you'd rather be honest. Tell her.
+p: Ska vi = shall we ; dela på = share ; notan = the bill | [Dela] is to share, like dealing out cards. Splitting is normal here, on a date too. | The waiter puts one receipt between you. Suggest half each.
+p: Det här = this ; var = was ; jättetrevligt = really nice | You know [trevligt] from meeting people. This is the giant size. | You're saying goodbye at her tram stop after a lovely evening. Sum it up.
+p: Vill du = do you want ; ses = to see each other ; igen = again | [Ses] is see each other, and [igen] is again. | You'd love a second date. Ask her.
+p: Jag gillar dig = I like you ; men bara = but only ; som vän = as a friend | [Som] is as, and [vän] is friend. Kind and clear, which Swedes appreciate. | Someone's keen on you, and you don't feel the same. Be honest and gentle.
+p: Skriv = write ; när du är = when you are ; hemma = home | [Skriv] is a cousin of scribe. [Hemma] is at home. | It's late, and Linnea's cycling back alone. Ask her to let you know she's safe.
+h: Your works just like my. [Din stil], your style, for an en word. [Ditt leende], your smile, for an ett word. [Dina ögon], your eyes, for more than one.
+h: Three steps, so choose carefully. [Jag gillar dig] is I like you. [Jag är kär i dig] is I'm in love with you. [Jag älskar dig] is I love you, and it's a big one.
+h: When a sentence starts with if, the next part starts with the verb. [Om du vill kan vi ta en fika]. If you want, can we have a coffee. It isn't a question, that's just the order.
+w praise: Listen for your. It's [din], [ditt] or [dina], and it follows the thing, not the person.
+w mood: Say [jag är] and then one of these. [Mig själv] is myself, so [jag är mig själv] is I'm myself.
+w seek: [Någon att skratta med] is someone to laugh with. The with goes at the end, just like in English.
+w do: These are basic verbs, so [vill du] can go straight in front. [Åka] is go, for anything with a motor or a sail.
+
+#14
+i: You're in an outdoor shop in Kiruna, and it's minus twenty outside. Maja will help you find something warm, and you'll try it on, check the size and decide.
+p: Kan jag = can I ; prova = try ; den här = this one | [Prova] is to try on, a cousin of prove. [Den här] is this one here. | You've found a jacket you like. Ask Maja before you put it on.
+p: Var är = where is ; provrummet = the fitting room | [Prov] is try, and [rum] is room. It's the trying room. | You've got an armful of clothes and nowhere to change. Ask Maja.
+p: Jag har = I have ; storlek medium = size medium | You have a size in Swedish, you aren't one. [Stor] is big, and [storlek] is size. | Maja asks what to look for. You're not a small, and you're not a large.
+p: Den = it ; passar inte = doesn't fit | [Passar] is fits, or suits. It works for times as well as trousers. | You can't get the zip up. Tell Maja through the curtain.
+p: Den är = it's ; lite för = a bit too ; stor = big | [Lite för] is a bit too, and you can put any describing word after it. | The sleeves cover your hands. Tell Maja what's wrong.
+p: Har ni = do you have ; den = it ; i blått = in blue | [Blått] is blue after [i]. The end is a short, sharp t. | You love the jacket, but not in orange. Ask for the colour of the sky.
+p: Jag ska = I'm going to ; tänka på det = think about it | [Tänka] is think. It's also the polite way out of any shop. | It costs a fortune, and Maja's waiting for an answer. Buy yourself some time.
+p: Kan jag = can I ; byta den = exchange it ; om den = if it ; inte passar = doesn't fit | [Byta] is swap. After [om], if, the [inte] comes before the verb. | You're buying a jumper for your brother and guessing the size. Check with Maja.
+h: Colours change with the thing. [En röd tröja], [ett rött hus], [röda skor]. But after [i], in, it's always the short, sharp one. [Har ni den i rött?]
+h: [Lagom] is the most Swedish word there is. Not too much, not too little, just right. Coffee, music, jackets, even the weather can be [lagom].
+w wear: [Ett par] is a pair of. The rest are all en words, [en jacka], [en tröja], [en mössa].
+w colour: They all end in a sharp t sound, except [svart], which has it anyway. That's the form after [i].
+w fit: [För] is too, so [för stor] is too big, and [för liten] is too small.
+
+#16
+i: You need a haircut, so you're ringing Samir's place in Örebro, and the line's terrible. You'll book a time, deal with the noise and change your plans.
+p: Jag ringer = I'm ringing ; för att = in order to ; boka en tid = book a time | [En tid] is a time slot, for a barber, a dentist, anything. [För att] is in order to. | Samir picks up. You need a haircut this week. Tell him why you're calling.
+p: Kan jag få = can I get to ; prata med = talk with ; Elsa = Elsa | [Få] here is be allowed to. It makes the question softer. | A stranger answers Elsa's phone. Ask for her.
+p: Kan du = can you ; ringa = ring ; tillbaka = back | [Tillbaka] is back. The tail end is a cousin of our word back. | You're on the bus and it's too loud. Ask Samir to try you later.
+p: Jag hör dig = I hear you ; dåligt = badly | [Dåligt] is badly. [Hör dig] sounds like her day. | Samir sounds like he's talking from under the sea. Tell him.
+p: Du = you ; bryts = are being broken | [Bryts] is gets broken, a cousin of brittle. | You only get every third word because the signal keeps dropping. Tell Samir.
+p: Ett = one ; ögonblick = blink of an eye | [Öga] is eye, and [blick] is a glance. So it's one blink of an eye. | Samir asks for your number, and you need to find it. Ask him to hang on.
+p: Jag måste = I must ; avboka = cancel ; min tid = my time | [Boka] is book, and [av] is off. So you're booking it off. | You're sick on the day of your haircut. Ring Samir and tell him.
+p: Jag skickar = I'll send ; ett sms = a text | [Skickar] is send. The last word is three quick sounds. | The line's hopeless, and Samir needs your address. Tell him how he'll get it.
+h: [För att] and a basic verb tells people why. [Jag ringer för att boka], I'm calling to book. [Jag är här för att surfa], I'm here to surf.
+h: Three words for time. [Tid] is time, or a time slot. [Gång] is how many times, as in [tre gånger]. [Timme] is an hour, as in [en timme].
+w call: After [för att], these are all basic verbs. [Boka] is book, and [avboka] is cancel.
+w day: [I eftermiddag] is this afternoon, and [i övermorgon] is the day after tomorrow, literally over tomorrow.
+w busy: Say [jag är] and then one of these. [På] is at, for lunch and for work.
+
+#17
+i: You're warming up in a mountain hut near Abisko, and Lena, who runs it, wants to hear about your day. You'll say where you went, what went wrong and why it was worth it.
+p: Vi missade = we missed ; bussen = the bus | [Missade] is missed, with the past sound [ade] on the end. | You ran down the road waving, and the driver didn't see you. Tell Lena.
+p: Först = first ; åkte vi = went we ; till Kiruna = to Kiruna | [Först] starts the sentence, so the verb comes next, and then [vi]. The rs sounds like sh. | Lena asks where your trip started. It was the town in the far north.
+p: Sen = then ; började det = it started ; regna = to rain | [Började] is started. It starts with ber, and ends in [ade], like other past words. | It was sunny when you set off, and then you got soaked. Tell Lena what changed.
+p: Plötsligt = suddenly ; såg vi = we saw ; en älg = a moose | [Älg] ends in a y sound, not a g. | You came round a corner, and there stood a giant with antlers. Tell Lena.
+p: Till slut = in the end ; kom vi = we came ; fram = there | [Till slut] is in the end, and [slut] is simply the Swedish word for end. [Komma fram] is to arrive. | It took nine hours, but you made it to the hut. Finish the story.
+p: Vad = what ; hände = happened ; sen = then | [Hände] is happened. [Sen] is then, or after that. | Lena stops her own story at the best part. Beg her to go on.
+p: Jag har aldrig = I have never ; skrattat = laughed ; så mycket = so much | [Skratta] is to laugh, and it sounds a bit scratchy. | Your mate fell into a lake with his hat on. Tell Lena how funny it was.
+p: Det var = it was ; det bästa = the best ; jag har gjort = I have done | [Bästa] is best, and [gjort] is done. It starts with a y sound. | Lena asks if you'd do the whole crazy trip again. Tell her how good it was.
+h: Story words go first, and the verb jumps in right behind them. [Först åkte vi]. [Sen missade vi bussen]. [Plötsligt såg vi en älg]. Never [sen vi missade].
+h: Both can mean then. [Sen] is what came next. [Sen åt vi], then we ate. [Då] is at that moment, or in that case. [Vad gjorde du då?], what did you do then?
+w route: [Till] is to, and [längs] is along. The bridge to Denmark is [över bron], over the bridge.
+w oops: All in the past. Some end in [ade], as in [missade], and some are short and odd, as in [gick] and [fick].
+w high: [Såg] is saw, [sov] is slept and [åkte] is went. Learn each one with its picture.
+w feel: [Helt] is totally, [otroligt] is incredibly and [lite] is a bit. Swap them around as you like.
+
+#19
+i: It's late in the student kitchen in Lund, and Amir has strong opinions on everything. You'll say what you think, agree, disagree and still be friends at the end.
+p: Vad = what ; tycker du = do you think | [Tycker] is for opinions, what you think of something. Round your lips for the first sound. | You've just given your view on pineapple pizza. Hand the question to Amir.
+p: Jag tycker att = I think that ; det är = it is ; en bra idé = a good idea | [Idé] is idea, and it ends in a clear, long ay. | Amir suggests a kitchen party on Friday, and you're all for it. Tell him.
+p: Jag håller = I hold ; med = with | Literally, I hold with. You're holding the same end of the rope. | Amir says that mornings are awful. You feel exactly the same.
+p: Jag håller = I hold ; inte = not ; med = with | Same as before, with [inte] squeezed into the middle. | Amir says that dogs are boring. You couldn't see it more differently.
+p: Du har = you have ; rätt = right | You have right in Swedish. [Rätt] is also the word for a dish of food. | Amir checks the facts on his phone, and he was correct all along. Admit it.
+p: Det beror = it depends ; på = on | [Beror på] is depends on. Swedes say it a lot, because they like to think first. | Amir asks if it's better to live alone or share. Sometimes one, sometimes the other.
+p: Jag tror = I believe ; det = it | [Tror] is believe, or guess. It's a cousin of trust. | Amir asks if the shop's still open. You're not certain, but probably.
+p: Det spelar = it plays ; ingen roll = no role | Literally, it plays no role. You know it from the terrace in Örebro. | Amir's sorry that he only has the cheap coffee. You really don't care.
+h: Three words for think. [Tycker] is your opinion. [Tror] is your guess. [Tänker] is what your brain is busy with. So [jag tycker att det är gott], but [jag tror att det regnar].
+h: After [att], [om] and [eftersom], [inte] jumps in front of the verb. [Jag äter inte kött]. But [eftersom jag inte äter kött], because I don't eat meat.
+w topic: They all start with [att] and a basic verb. That's how you turn an action into a thing you can talk about.
+w verdict: [Över] is over and [under] is under. [Skattat] is rated. So you get overrated and underrated for the price of one.
+w why: Each one is a whole little sentence. Put [jag tycker att] in front, or [för], because.
+w opener: These start the sentence, so the verb comes straight after. [Ärligt talat är det överskattat].
+
+#20
+i: It's your last evening, on the warm rocks in Smögen, and Elsa is watching the sun go down with you. You'll talk about plans and dreams, and then say a proper goodbye.
+p: Jag kommer att = I'm going to ; sakna dig = miss you | [Kommer att] is what will happen, whether you plan it or not. [Sakna] is to miss someone. | You're leaving in the morning, and Elsa has become a real friend. Tell her how it'll feel.
+p: Jag hoppas att = I hope that ; vi ses = we see each other ; snart = soon | [Hoppas] is hope, and [snart] is soon. The r is just a light touch. | You don't want this to be goodbye for good. Say what you wish for.
+p: Jag ser = I'm looking ; fram emot = forward to ; det = it | [Fram] is forward, as in [rakt fram], straight ahead. | Elsa has booked a flight to visit you in March. Tell her how you feel about it.
+p: Om jag hade = if I had ; mer tid = more time ; skulle jag stanna = I would stay | [Hade] is had, and [skulle] is would. The verb comes first in the second half. | Elsa asks you not to go, but your flight's tomorrow. Explain what you wish.
+p: Jag har inte = I haven't ; bestämt mig = decided ; än = yet | Literally, I haven't decided myself yet. [Än] is yet. | Elsa asks what you'll do next year. You're still thinking.
+p: Du är alltid = you are always ; välkommen = welcome ; hos mig = at my place | [Hos mig] is at my place. [Alltid] is always, and it's all time in one word. | You want Elsa to know that your door is open, any day of the year. Tell her.
+p: Vi håller = we'll hold ; kontakten = the contact | We hold the contact. [Håller] is the same verb as in I agree. | You've swapped numbers, and you don't want to lose each other. Promise.
+p: Tack = thanks ; för allt = for everything | [Allt] is everything. Small words that say a lot. | It's the last hug, and Elsa has been wonderful all summer. Say it all in one go.
+h: Three ways to talk about the future. [Jag ska] is your plan. [Jag kommer att] is what will happen. And with a time word, the plain now form is enough. [Jag åker på måndag].
+h: [Skulle] and a basic verb is would. The if part uses the past form. [Om jag hade mer tid skulle jag stanna]. If I had more time, I would stay.
+w plan: Put [jag ska] in front of any of these. They're basic verbs, and big dreams.
+w if: These come after [om jag hade], if I had. [Mer] is more, and it goes with time and with money.
+w soon: [I sommar] is this summer. [Om ett år] is in a year, with [om] for how long from now.
+w hope: Each one is a little sentence, ready to go after [jag hoppas att], I hope that.

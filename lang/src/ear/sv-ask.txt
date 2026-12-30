@@ -1,0 +1,166 @@
+// Talk back in Swedish. See FORMAT-listen.md
+#1
+A Hur är det? = How are you? | Bara bra, tack. Och du? = Just fine, thanks. And you? | bra / bara / okej / trött / fint
+A Är du här för jobbet? = Are you here for work? | Nej, jag är på semester. = No, I'm on holiday. | ja / nej / semester / jobbet
+A Vad heter du? = What's your name? | Jag heter Alex. = My name's Alex. | heter / jag
+A Är du här med din familj? = Are you here with your family? | Nej, jag är här med en kompis. = No, I'm here with a mate. | ja / nej / familj / kompis / vänner
+T ask | Du är på semester. = You're on holiday. | Är du på semester? = Are you on holiday?
+T ask | Du är här en vecka. = You're here for a week. | Är du här en vecka? = Are you here for a week?
+#2
+A Hej! Vad vill du ha? = Hi! What would you like? | En kaffe, tack. = A coffee, please. | kaffe / te / öl / vatten / choklad / läsk / tack / vin
+A Vill du ha en kanelbulle? = Would you like a cinnamon bun? | Ja tack, gärna. = Yes please, gladly. | ja / nej / tack / gärna
+A Något mer? = Anything else? | Nej tack, det är bra så. = No thanks, that's all. | nej / ja / bra / tack / till
+T ask | Du vill ha en kaffe. = You want a coffee. | Vill du ha en kaffe? = Do you want a coffee?
+T ask | Ni har kanelbullar. = You have cinnamon buns. | Har ni kanelbullar? = Do you have cinnamon buns?
+#3
+A Pratar du svenska? = Do you speak Swedish? | Ja, lite. = Yes, a little. | ja / nej / lite / jo / lär
+A Förstår du mig? = Do you understand me? | Nej, jag förstår inte. = No, I don't understand. | ja / nej / förstår / lite
+A Pratar du spanska? = Do you speak Spanish? | Nej, jag pratar engelska. = No, I speak English. | ja / nej / lite / engelska / spanska
+T not | Jag förstår. = I understand. | Jag förstår inte. = I don't understand.
+T not | Jag pratar tyska. = I speak German. | Jag pratar inte tyska. = I don't speak German.
+T ask | Du pratar engelska. = You speak English. | Pratar du engelska? = Do you speak English?
+#21
+A Är du hungrig? = Are you hungry? | Ja, jag är jättehungrig. = Yes, I'm really hungry. | ja / nej / hungrig / mätt / jättehungrig
+A Vill du ha vatten? = Do you want some water? | Ja tack, jag är törstig. = Yes please, I'm thirsty. | ja / nej / tack / törstig
+A Behöver du hjälp? = Do you need help? | Nej tack, det är bra. = No thanks, I'm fine. | ja / nej / tack / bra / hjälp
+T not | Jag är trött. = I'm tired. | Jag är inte trött. = I'm not tired.
+T ask | Du behöver en paus. = You need a break. | Behöver du en paus? = Do you need a break?
+#4
+A Var kommer du ifrån? = Where are you from? | Jag kommer från Australien. = I'm from Australia. | kommer / från / australien / sydney
+A Var bor du? = Where do you live? | Jag bor i Sydney, nära stranden. = I live in Sydney, near the beach. | bor / stan / landet / sydney / nära / havet
+A Hur länge stannar du? = How long are you staying? | Jag stannar i två veckor. = I'm staying for two weeks. | stannar / vecka / veckor / dagar / månad / månader
+A Vad tycker du om Sverige? = What do you think of Sweden? | Det är jättefint. = It's really beautiful. | jättefint / fint / bra / gillar / dyrt / mysigt / fantastiskt / kallt / lugnt
+T not | Jag bor i stan. = I live in the city. | Jag bor inte i stan. = I don't live in the city.
+T ask | Du kommer från Sverige. = You come from Sweden. | Kommer du från Sverige? / Kommer du ifrån Sverige? = Do you come from Sweden?
+#22
+A Vad är klockan? = What time is it? | Klockan är halv fem. = It's half past four. | klockan / halv / kvart / ett / två / tre / fyra / fem / sex / sju / åtta / nio / tio / elva / tolv
+A Är du ledig på lördag? = Are you free on Saturday? | Ja, jag är ledig på lördag. = Yes, I'm free on Saturday. | ja / nej / ledig / söndag / jobbar
+A Vad är det för dag i dag? = What day is it today? | I dag är det onsdag. = Today it's Wednesday. | måndag / tisdag / onsdag / torsdag / fredag / lördag / söndag
+T not | Jag är ledig på måndag. = I'm free on Monday. | Jag är inte ledig på måndag. = I'm not free on Monday.
+T ask | Du är ledig i morgon. = You're free tomorrow. | Är du ledig i morgon? = Are you free tomorrow?
+#5
+A Vill du betala med kort? = Do you want to pay by card? | Ja tack, med kort. = Yes please, by card. | ja / nej / kort / tack / kontant
+A Kan jag hjälpa dig? = Can I help you? | Nej tack, jag tittar bara. = No thanks, I'm just looking. | ja / nej / tittar / bara / letar / tack
+A Vill du ha kvittot? = Do you want the receipt? | Ja tack, gärna. = Yes please. | ja / nej / tack / gärna / kvittot
+T not | Jag tar den här jackan. = I'll take this jacket. | Jag tar inte den här jackan. = I won't take this jacket.
+T he | Jag betalar med kort. = I pay by card. | Han betalar med kort. = He pays by card.
+#6
+A Är det långt till stranden? = Is it far to the beach? | Nej, det är här i närheten. = No, it's near here. | ja / nej / långt / närheten / nära / minuter
+A Letar du efter något? = Are you looking for something? | Ja, jag letar efter stationen. = Yes, I'm looking for the station. | ja / nej / letar / stationen / hotell / hotellet / museet / stranden
+A Var ligger museet? = Where's the museum? | Det ligger mitt emot parken. = It's opposite the park. | ligger / vänster / höger / rakt / parken / centrum / banken / bredvid
+T not | Det är långt bort. = It's far away. | Det är inte långt bort. = It's not far away.
+T ask | Stationen ligger till höger. = The station's on the right. | Ligger stationen till höger? = Is the station on the right?
+#7
+A Vart vill du åka? = Where do you want to go? | Jag vill åka till Göteborg. = I want to go to Gothenburg. | till / göteborg / stockholm / malmö / uppsala / kiruna
+A Har du bokat ett rum? = Have you booked a room? | Ja, jag har bokat två nätter. = Yes, I've booked two nights. | ja / nej / bokat / natt / nätter
+A Vill du ha tur och retur? = Would you like a return? | Ja, tur och retur, tack. = Yes, a return, please. | ja / nej / tur / retur / tack / bara
+T ask | Frukosten ingår. = Breakfast is included. | Ingår frukosten? = Is breakfast included?
+T we | Jag har bokat ett rum. = I've booked a room. | Vi har bokat ett rum. = We've booked a room.
+#8
+A Vad vill ni äta? = What would you like to eat? | Jag tar laxen, tack. = I'll have the salmon, please. | tar / laxen / köttbullarna / kycklingen / salladen / soppan / vill / tack / rätt
+A Är du allergisk mot något? = Are you allergic to anything? | Ja, jag är allergisk mot nötter. = Yes, I'm allergic to nuts. | ja / nej / allergisk / nötter / skaldjur / gluten / inte
+A Äter du kött? = Do you eat meat? | Nej, jag äter inte kött. = No, I don't eat meat. | ja / nej / kött / fisk / äter
+A Hur smakar det? = How does it taste? | Det är jättegott, tack. = It's delicious, thanks. | gott / jättegott / bra / salt / starkt / kallt / perfekt
+T not | Jag äter fisk. = I eat fish. | Jag äter inte fisk. = I don't eat fish.
+T she | Jag tar köttbullarna. = I'll have the meatballs. | Hon tar köttbullarna. = She'll have the meatballs.
+#25
+A Läget? = How's it going? | Det är lugnt. Själv? = All good. You? | bra / lugnt / okej / trött / slut / stressad / själv / du
+A Är du stressad? = Are you stressed? | Nej, det är lugnt. = No, it's all good. | ja / nej / lugnt / lite / stressad
+A Är du sugen på pizza? = Do you feel like pizza? | Ja, varför inte? = Yes, why not? | ja / nej / varför / sugen / gärna / hungrig / mätt
+T not | Jag är sugen på en fika. = I feel like a coffee and a bun. | Jag är inte sugen på en fika. = I don't feel like a coffee and a bun.
+T he | Jag är helt slut. = I'm completely wrecked. | Han är helt slut. = He's completely wrecked.
+#10
+A Vad gör du i kväll? = What are you doing tonight? | Jag ska äta ute med en vän. = I'm going to eat out with a friend. | ska / inget / inte / jobbar / hemma / äta / bio / ingenting / vet
+A Vill du bada bastu? = Do you want to have a sauna? | Ja, gärna! = Yes, I'd love to! | ja / nej / gärna / tyvärr / inte / kanske
+A Var ska vi ses? = Where shall we meet? | Vi ses på stationen. = Let's meet at the station. | stationen / hemma / baren / bion / parken / ses
+A Kan du på fredag? = Can you do Friday? | Nej, jag kan tyvärr inte. = No, unfortunately I can't. | ja / nej / tyvärr / kan / kanske
+T soon | Jag jobbar i kväll. = I'm working tonight. | Jag ska jobba i kväll. = I'm going to work tonight.
+T not | Jag kan komma på lördag. = I can come on Saturday. | Jag kan inte komma på lördag. = I can't come on Saturday.
+T soon | Vi äter ute. = We're eating out. | Vi ska äta ute. = We're going to eat out.
+#23
+A När går du upp? = When do you get up? | Jag går upp klockan sju. = I get up at seven. | klockan / tidigt / sent / halv / upp / sju / sex / åtta
+A Vad brukar du göra på kvällen? = What do you usually do in the evening? | Jag brukar titta på en serie. = I usually watch a series. | brukar / tittar / titta / tränar / träna / laga / lagar / springa / springer / ingenting / vilar
+A Äter du frukost? = Do you eat breakfast? | Ja, jag äter alltid frukost. = Yes, I always eat breakfast. | ja / nej / alltid / aldrig / ibland / ofta
+T not | Jag går upp tidigt. = I get up early. | Jag går inte upp tidigt. = I don't get up early.
+T she | Jag tränar efter jobbet. = I train after work. | Hon tränar efter jobbet. = She trains after work.
+T soon | Jag lagar mat. = I'm cooking. | Jag ska laga mat. = I'm going to cook.
+#11
+A Hur var helgen? = How was your weekend? | Den var jättekul! Jag träffade vänner. = It was great fun! I met friends. | bra / kul / jättekul / lugn / tråkig / träffade / jobbade / hemma / skön
+A Vad gjorde du i går? = What did you do yesterday? | Jag tittade på en film. = I watched a film. | jobbade / tittade / spelade / läste / lagade / träffade / åkte / åt / stannade / ingenting
+A Jobbade du i lördags? = Did you work on Saturday? | Nej, jag stannade hemma. = No, I stayed home. | ja / nej / hemma / jobbade
+T past | Jag jobbar. = I'm working. | Jag jobbade i går. / I går jobbade jag. = I worked yesterday.
+T past | Vi spelar fotboll. = We play football. | Vi spelade fotboll i går. / I går spelade vi fotboll. = We played football yesterday.
+T not | Jag stannade hemma. = I stayed home. | Jag stannade inte hemma. = I didn't stay home.
+#12
+A Vad har hänt? = What's happened? | Jag har tappat bort min plånbok. = I've lost my wallet. | tappat / stulit / ont / borta / plånbok / mobil / pass / nycklar / fungerar
+A Var har du ont? = Where does it hurt? | Jag har ont i ryggen. = My back hurts. | ont / huvudet / magen / ryggen / halsen / knät / foten / armen / benet / handen
+A Behöver du en läkare? = Do you need a doctor? | Nej, det är inte så farligt. = No, it's not that bad. | ja / nej / inte / bra / läkare
+T not | Lampan fungerar. = The lamp works. | Lampan fungerar inte. = The lamp doesn't work.
+T he | Jag har tappat bort mitt pass. = I've lost my passport. | Han har tappat bort sitt pass. = He's lost his passport.
+#15
+A Hur mår du? = How are you feeling? | Jag är förkyld och trött. = I've got a cold and I'm tired. | bra / dåligt / förkyld / sjuk / feber / bättre / trött / ont
+A Har du feber? = Do you have a fever? | Nej, men jag har ont i halsen. = No, but I've got a sore throat. | ja / nej / feber / ont / lite
+A Hur länge har du varit sjuk? = How long have you been sick? | Sen i måndags. = Since Monday. | sen / dagar / vecka / går / måndags / morse
+T not | Jag har feber. = I have a fever. | Jag har inte feber. / Jag har ingen feber. = I don't have a fever.
+T ask | Du är allergisk mot penicillin. = You're allergic to penicillin. | Är du allergisk mot penicillin? = Are you allergic to penicillin?
+#9
+A Vad jobbar du med? = What do you do for work? | Jag är lärare. = I'm a teacher. | är / jobbar / student / lärare / kock / ingenjör / kontor / eget
+A Vad gör du på fritiden? = What do you do in your free time? | Jag gillar att springa och läsa. = I like running and reading. | gillar / springa / springer / simma / simmar / läsa / läser / laga / träna / tränar / spela / spelar / fiska / åka
+A Hur ofta tränar du? = How often do you train? | Två gånger i veckan. = Twice a week. | gånger / gång / dag / aldrig / ibland / ofta / helgerna / morgnarna / kvällarna
+T not | Jag gillar att simma. = I like swimming. | Jag gillar inte att simma. = I don't like swimming.
+T he | Jag jobbar på ett kontor. = I work in an office. | Han jobbar på ett kontor. = He works in an office.
+T past | Jag tränar. = I train. | Jag tränade i går. / I går tränade jag. = I trained yesterday.
+#24
+A Kan du duka? = Can you set the table? | Ja, självklart. = Yes, of course. | ja / nej / absolut / självklart / gärna / okej / duka
+A Vill du ha lite till? = Would you like some more? | Nej tack, jag är mätt. = No thanks, I'm full. | ja / nej / tack / mätt / gärna / lite / jättegott
+A Vad har du med dig? = What have you brought? | Jag har med mig en flaska vin. = I've brought a bottle of wine. | vin / efterrätt / bröd / blommor / öl / choklad / med
+T ask | Du vill ha mer bröd. = You want more bread. | Vill du ha mer bröd? = Do you want more bread?
+T we | Jag kan diska. = I can do the dishes. | Vi kan diska. = We can do the dishes.
+#26
+A Hur är vädret i dag? = What's the weather like today? | Det är soligt och varmt. = It's sunny and warm. | soligt / varmt / kallt / blåser / molnigt / regnar / snöar / fint / dåligt
+A Fryser du? = Are you cold? | Ja, jag fryser lite. = Yes, I'm a bit cold. | ja / nej / fryser / lite / varm
+A Vad ska vi ta med oss? = What shall we bring? | Vi ska ta med solkrämen och vattnet. = Let's bring the sunscreen and the water. | solkrämen / vattnet / jackan / mössan / kängorna / paraplyet / vatten / mat / fika
+T soon | Det regnar. = It's raining. | Det ska regna. / Det kommer att regna. = It's going to rain.
+T not | Det är långt till sjön. = It's a long way to the lake. | Det är inte långt till sjön. = It's not a long way to the lake.
+#13
+A Har du syskon? = Do you have brothers or sisters? | Ja, jag har en storebror. = Yes, I have an older brother. | ja / nej / bror / syster / storebror / lillasyster / inga / syskon / bröder / systrar
+A Hur är din bästa kompis? = What's your best mate like? | Rolig och lite galen. = Funny and a bit crazy. | rolig / snäll / blyg / envis / lugn / smart / galen
+A Saknar du din familj? = Do you miss your family? | Ja, jag saknar min mamma. = Yes, I miss my mum. | ja / nej / saknar / lite / mycket
+T he | Jag är blyg. = I'm shy. | Han är blyg. = He's shy.
+T not | Min mamma är envis. = My mum's stubborn. | Min mamma är inte envis. = My mum isn't stubborn.
+#18
+A Är du nervös? = Are you nervous? | Ja, lite nervös. = Yes, a bit nervous. | ja / nej / lite / nervös / lugn / inte
+A Ska vi dela på notan? = Shall we split the bill? | Ja, det gör vi. = Yes, let's. | ja / nej / dela / betalar / okej / gärna
+A Vill du ses igen? = Do you want to meet again? | Ja, jättegärna. = Yes, I'd love to. | ja / nej / gärna / jättegärna / vän / tyvärr / kanske
+T ask | Du vill titta på solnedgången. = You want to watch the sunset. | Vill du titta på solnedgången? = Do you want to watch the sunset?
+T soon | Vi går på museum. = We're going to a museum. | Vi ska gå på museum. = We're going to go to a museum.
+#14
+A Vad har du för storlek? = What size are you? | Jag har storlek medium. = I'm a medium. | medium / small / large / storlek / liten / stor
+A Passar den? = Does it fit? | Nej, den är lite för stor. = No, it's a bit too big. | ja / nej / stor / liten / lång / kort / lagom / perfekt / passar
+A Vilken färg vill du ha? = Which colour would you like? | Har ni den i blått? = Do you have it in blue? | blå / blått / svart / grön / grönt / vit / vitt / röd / rött / grå / grått
+T not | Den passar. = It fits. | Den passar inte. = It doesn't fit.
+T ask | Ni har den i svart. = You have it in black. | Har ni den i svart? = Do you have it in black?
+#16
+A Hej, vad kan jag hjälpa dig med? = Hi, what can I help you with? | Jag vill boka en tid, tack. = I'd like to book an appointment, please. | boka / avboka / ändra / fråga / prata / tid / bord / ringer
+A Passar det på torsdag? = Does Thursday suit? | Ja, det passar bra. = Yes, that suits me. | ja / nej / passar / bra / tyvärr / fredag / onsdag / jobbar
+A Kan du prata nu? = Can you talk now? | Nej, jag är i ett möte. = No, I'm in a meeting. | ja / nej / möte / lunch / jobbet / upptagen / väg / sen
+T soon | Jag ringer tillbaka. = I'm calling back. | Jag ska ringa tillbaka. = I'm going to call back.
+T not | Jag hör dig. = I can hear you. | Jag hör dig inte. / Jag hör inte dig. = I can't hear you.
+#17
+A Vad gjorde ni på semestern? = What did you do on your holiday? | Vi åkte till fjällen och sov i tält. = We went to the mountains and slept in a tent. | åkte / såg / sov / badade / träffade / fjällen / tält / vi
+A Gick något fel? = Did anything go wrong? | Ja, vi missade bussen. = Yes, we missed the bus. | ja / nej / missade / vilse / glömde / tappade / punktering / regnade
+A Hur var det? = How was it? | Det var otroligt kul. = It was incredibly fun. | kul / magiskt / läskigt / värt / sjukt / bra / bästa / kallt / fantastiskt
+T past | Vi missar bussen. = We miss the bus. | Vi missade bussen i går. / I går missade vi bussen. = We missed the bus yesterday.
+T we | Jag gick vilse. = I got lost. | Vi gick vilse. = We got lost.
+#19
+A Vad tycker du om att bada på vintern? = What do you think of swimming in winter? | Jag tycker att det är underskattat. = I think it's underrated. | tycker / kul / jättekul / överskattat / underskattat / kallt / konstigt / bra / galet
+A Är det bättre att bo i stan? = Is it better to live in the city? | Det beror på. Det är dyrt. = It depends. It's expensive. | ja / nej / beror / dyrt / tycker / bättre / håller
+A Håller du med? = Do you agree? | Nej, jag håller inte med. = No, I don't agree. | ja / nej / håller / rätt / beror
+T not | Jag håller med. = I agree. | Jag håller inte med. = I don't agree.
+T he | Jag tror det. = I think so. | Han tror det. = He thinks so.
+#20
+A Vad ska du göra i sommar? = What are you going to do this summer? | Jag ska resa jorden runt. = I'm going to travel around the world. | ska / resa / jobba / vet / bestämt / åka / plugga
+A Vad skulle du göra om du hade mer tid? = What would you do if you had more time? | Jag skulle lära mig dansa. = I'd learn to dance. | skulle / resa / dansa / sova / plugga / vet
+A Kommer du tillbaka till Sverige? = Are you coming back to Sweden? | Ja, jag hoppas det. = Yes, I hope so. | ja / nej / hoppas / kanske / snart / år
+T soon | Jag byter jobb. = I'm changing jobs. | Jag ska byta jobb. = I'm going to change jobs.
+T we | Jag kommer att sakna dig. = I'm going to miss you. | Vi kommer att sakna dig. = We're going to miss you.

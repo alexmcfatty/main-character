@@ -1,0 +1,313 @@
+// Short scenes for the ear, in Swedish. See FORMAT-listen.md
+#1
+F Hej! Jag heter Sara. / M Hej, jag heter Erik. Jag är här med min bror. / F Och jag är här med min syster.
+? Who's Erik here with? = His brother. = brother/bro
+? And who is she here with? = Her sister. = sister/sis
+M Hur är det? / F Bara bra, tack. Jag är här för jobbet. / M Jag är på semester med några vänner.
+? Why is she here? = For work. = work/job/business
+? Who is he on holiday with? = Some friends. = friend/mate
+@2
+F Är du här med din familj? / M Nej, med min flickvän. Vi är här en vecka. / F Vad kul! Är ni på semester? / M Jag är på semester. Hon är här för jobbet.
+? Who is he here with? = His girlfriend. = girlfriend/partner
+? How long are they staying? = A week. = a week/1 week/one week/7 days
+? Which of them has to work? = His girlfriend. = girlfriend/she/her
+#2
+M Hej! / F Hej. Jag skulle vilja ha en kopp te och en smörgås, tack. / M Något mer? / F Nej tack, det är bra så.
+? What does she want to drink? = A tea. = tea
+? And to eat? = A sandwich. = sandwich/sanga
+F Hej, har ni kanelbullar? / M Nej, tyvärr. Men vi har tårta. / F Okej. En bit tårta, tack.
+? What have they run out of? = Cinnamon buns. = bun/cinnamon/scroll
+? What does she have instead? = A piece of cake. = cake
+@2
+M En öl, tack. / F Vi har tyvärr ingen öl. Vi har kaffe, te och läsk. / M Då tar jag en kaffe. Ta med, tack. / F Vill du ha en bulle till kaffet? / M Ja, två, tack. En till min flickvän.
+? What did he want at first? = A beer. = beer
+? How many buns does he buy? = Two. = 2/two/couple
+? Is he drinking the coffee there? = No, he's taking it away. = no/away/take/go
+#3
+F Pratar du engelska? / M Nej, tyvärr. Jag pratar svenska och tyska. / F Okej. Jag lär mig svenska.
+? Which language does he speak apart from Swedish? = German. = german
+? What is she learning? = Swedish. = swedish
+M Museet är stängt. / F Förlåt, jag förstår inte. Kan du säga det igen? / M Museet är stängt i dag.
+? What did she ask him to do? = Say it again. = again/repeat
+? What's the news about the museum? = It's closed. = clos/shut/not open
+@2
+F Vad betyder det? / M Det betyder att bussen är sen. / F Kan du skriva ner det? / M Ja. Du pratar bra svenska! / F Tack. Jag pratar lite, men jag förstår inte allt.
+? What does he explain about the bus? = It's late. = late/delay
+? What does she ask him to do? = Write it down. = write/wrote/note/down
+? What does he say about her Swedish? = It's good. = good/well/great
+#21
+M Jag är jättehungrig. / F Och jag är törstig. / M Det finns en mataffär här.
+? What's up with him? = He's hungry. = hungry/hunger/starving
+? What's close by? = A supermarket. = supermarket/shop/grocery/store
+F Ursäkta, var är toaletten? / M Där, men den är upptagen.
+? What is she looking for? = The toilet. = toilet/loo/bathroom/dunny
+? What's the bad news? = Someone's in there. = taken/occupied/someone/engaged/busy/use/not free
+@2
+M Är du redo? / F Nej, jag är trött. Jag behöver en paus. / M Vill du ha vatten? / F Ja tack. Och har du en laddare? / M Nej, tyvärr. Men det finns ett kafé här. Det är öppet.
+? What does she need first? = A break. = break/rest/pause
+? What else does she ask him for? = A charger. = charge
+? Why does he bring up the cafe? = It's open, and they might have a charger. = open/charge
+#4
+F Var kommer du ifrån? / M Jag kommer från Australien. Jag bor i Sydney. / F Hur länge stannar du? / M Tre dagar.
+? Which city does he live in? = Sydney. = sydney
+? How long is he staying? = Three days. = 3 day/three day
+M Bor du i stan? / F Nej, på landet. Det är väldigt lugnt. / M Vad mysigt!
+? Where does she live? = In the country. = country/farm/rural
+? What's it like there? = Quiet. = quiet/calm/peace
+@2
+M Är du härifrån? / F Nej, jag kommer från Kiruna. Men jag bor här nu. / M Gillar du det? / F Ja, det är fint, men det är väldigt dyrt. / M Hur länge stannar du? / F Några månader till.
+? Is she a local? = No, she's from Kiruna. = no/kiruna/north
+? What doesn't she like about it? = It's expensive. = expensive/dear/pric/cost
+? How much longer is she staying? = A few months. = month
+#22
+F Vad är klockan? / M Klockan är halv sju. / F Oj! Bussen går klockan sju.
+? What time is it now? = Half past six. = 6 30/half 6/half past 6/six thirty/half past six/half six
+? When does the bus go? = At seven. = 7/seven
+M Är du ledig på torsdag? / F Nej, jag jobbar. Men jag är ledig på fredag. / M Bra! Vi ses på fredag.
+? Why can't she do Thursday? = She's working. = work/job
+? When are they meeting? = On Friday. = friday
+@2
+F När är festen? / M På lördag, klockan åtta. / F På lördag? Inte på söndag? / M Nej, på lördag. Har du mitt nummer? / F Nej, vad har du för nummer? / M Jag skickar det i morgon.
+? Which day did she think the party was? = Sunday. = sunday
+? What time does it start? = Eight. = 8/eight
+? What is he going to send her? = His number. = number/phone
+#5
+F Vad kostar den här jackan? / M Femhundra kronor. / F Okej, jag tar den.
+? How much is the jacket? = Five hundred kronor. = 500/five hundred
+? Does she buy it? = Yes. = yes/yeah/yep/does/buys/takes
+M Kan jag hjälpa dig? / F Nej tack, jag tittar bara. / M Okej. Mössorna kostar femtio kronor i dag.
+? What is she doing? = Just looking. = look/brows
+? What's cheap today? = The beanies. = beanie/hat
+@2
+F Hej, vad kostar den här väskan? / M Tvåhundra kronor. / F Det är för dyrt. Och den här boken? / M Tjugo kronor. / F Bra. Kan jag betala med kort? / M Ja, det går bra.
+? What does she think about the bag? = It's too expensive. = expensive/dear/pric/much
+? What does she buy? = The book. = book
+? How does she pay? = By card. = card
+#6
+M Ursäkta, var ligger stationen? / F Rakt fram och sen till vänster. / M Tack så mycket!
+? What is he looking for? = The station. = station/train
+? After going straight ahead, which way does he turn? = Left. = left
+F Är det långt till museet? / M Nej, det ligger mitt emot parken.
+? Where does she want to go? = The museum. = museum
+? What's it opposite? = The park. = park
+@2
+F Ursäkta, jag har gått vilse. Jag letar efter mitt hotell. / M Vad heter det? / F Hotell Björken. / M Jaha! Det ligger bredvid banken, i slutet av gatan. / F Kan man gå dit? / M Ja, det tar fem minuter.
+? What is she looking for? = Her hotel. = hotel
+? What's it next to? = The bank. = bank
+? How long does it take to walk? = Five minutes. = 5/five
+#7
+M En biljett till Malmö, tack. / F Tur och retur? / M Nej, bara tur. När går tåget? / F Om tio minuter.
+? Where is he going? = Malmö. = malmo/malmö
+? When does the train go? = In ten minutes. = 10/ten
+F Jag har bokat ett rum. / M Välkommen! Två nätter? / F Nej, tre nätter.
+? What has she booked? = A room. = room
+? How many nights? = Three. = 3/three
+@2
+F Hej, kan jag få ett tystare rum? / M Är det något fel? / F Ja, baren är öppen hela natten. / M Oj, förlåt. Du kan få ett rum till höger, här. / F Tack! Och när är frukosten? / M Från klockan sju till halv tio.
+? What does she want? = A quieter room. = quiet/room/change
+? What's keeping her up? = The bar. = bar/pub
+? When does breakfast end? = Half past nine. = 9 30/half 9/nine thirty/half past nine/half nine
+#8
+M Hej, ett bord för två, tack. / F Ja, här. Dagens rätt är lax. / M Jag äter inte fisk. Jag tar köttbullarna.
+? What's the dish of the day? = Salmon. = salmon/fish
+? What does he order? = The meatballs. = meatball
+F Hur smakar soppan? / M Den är god, men lite kall.
+? What is he eating? = Soup. = soup
+? What's wrong with it? = It's a bit cold. = cold/not hot/cool
+@2
+F Vad rekommenderar du? / M Kycklingen är jättegod. / F Är det nötter i den? Jag är allergisk. / M Ja, tyvärr. Men det finns inga nötter i soppan. / F Då tar jag soppan. Och ett glas vin, tack.
+? What does the waiter recommend? = The chicken. = chicken/chook
+? Why can't she have it? = It's got nuts in it. = nut/allerg
+? What does she end up eating? = Soup. = soup
+#25
+M Läget? / F Jag är helt slut. Jag har jobbat hela natten. / M Oj, vad synd!
+? How is she feeling? = Wrecked. = tired/wreck/exhaust/knacker/buggered/finished/dead/shattered
+? What was she doing all night? = Working. = work
+F Är du sugen på bio i kväll? / M Nej, jag är pank. / F Det är lugnt. Vi tittar på en film hemma.
+? Why can't he go to the cinema? = He's broke. = broke/money/afford/skint
+? What do they do instead? = Watch a film at home. = home/house
+@2
+M Hur var konserten? / F Jättebra! Men jag är lite bakis. / M Jaha, okej. Är du sugen på en fika? / F Ja, varför inte? När? / M Nu. Jag är på väg. / F Är det sant? Jag är inte redo!
+? Where was she last night? = At a gig. = gig/concert/show/band
+? How's she feeling now? = A bit hungover. = hung/hangover/seedy/dusty
+? Why is she caught out at the end? = He's already on his way. = way/coming/now/not ready
+#10
+F Vad gör du i kväll? / M Inget. Varför? / F Vill du ta en öl? / M Ja, gärna!
+? What are his plans tonight? = None. = nothing/none/no plan/not doing/no
+? What do they decide to do? = Have a beer. = beer/drink
+M Ska vi gå på bio på fredag? / F Jag kan tyvärr inte. Jag ska jobba. / M En annan gång, kanske.
+? What did he suggest? = The cinema. = cinema/movie/film
+? Why can't she? = She's working. = work/job
+@2
+F Hej! Ska vi bada bastu i morgon? / M Kul! Hur dags? / F Klockan sex, hemma hos mig. / M Jag jobbar till sex. Kvart i sju? / F Det blir bra. Ta med en handduk! / M Okej. Vi ses!
+? What are they going to do? = Have a sauna. = sauna
+? What time are they meeting now? = Quarter to seven. = 6 45/quarter 7/quarter seven/six forty
+? What does he have to bring? = A towel. = towel
+#23
+M När går du upp? / F Klockan sex. Jag springer på morgonen. / M Oj, jag sover till nio!
+? What does she do in the morning? = She runs. = run/jog
+? When does he wake up? = At nine. = 9/nine
+F Vad brukar du göra på kvällen? / M Jag lagar mat och tittar på en serie. / F Jag går ut med hunden.
+? What does he watch? = A series. = series/show/tv/telly
+? Who does she go out with? = The dog. = dog
+@3
+M Jag är student och jag jobbar på ett kafé. Jag går upp klockan fem, för vi öppnar halv sju. Jag äter aldrig frukost hemma, för det finns bullar på jobbet. Efter jobbet pluggar jag. Klockan nio lägger jag mig. Mina vänner tycker att jag är gammal!
+? Why does he get up at five? = The cafe opens at half past six. = open/cafe/work/job
+? Why doesn't he have breakfast at home? = There are buns at work. = bun/work/cafe
+? What do his friends think of him? = That he's old. = old
+#11
+F Hur var helgen? / M Bra! Jag spelade fotboll i lördags. Och du? / F Jag läste en bok.
+? What did he do on Saturday? = Played football. = football/soccer/footy
+? What did she do? = Read a book. = read/book
+M Vad gjorde du i går kväll? / F Ingenting. Jag stannade hemma. / M Jag åt ute med min syster.
+? Where was she last night? = At home. = home
+? Who did he eat with? = His sister. = sister/sis
+@2
+F Åkte du till stranden i söndags? / M Nej, det regnade. / F Vad synd! Vad gjorde du? / M Jag hälsade på en kompis. Vi lagade mat och tittade på en film. / F Var filmen bra? / M Nej, den var jättetråkig. Men maten var god!
+? Why didn't he go to the beach? = It rained. = rain/wet/weather
+? Who did he visit? = A mate. = mate/friend
+? What was good about the evening? = The food. = food/dinner/cook/meal
+#12
+M Jag behöver hjälp. Jag har tappat bort min mobil. / F Var då? / M På bussen, tror jag.
+? What has he lost? = His phone. = phone/mobile
+? Where does he think it is? = On the bus. = bus
+F Vad har hänt? / M Jag har ont i foten. / F Behöver du en läkare? / M Ja, tack.
+? What hurts? = His foot. = foot/feet
+? Does he want a doctor? = Yes. = yes/yeah/yep/does/doctor
+@2
+F Ursäkta, hissen fungerar inte. / M Jag vet, tyvärr. Den är trasig sen i går. / F Men jag har en stor väska och ont i ryggen. / M Jag kan ta din väska. / F Tack! Och duschen? / M Fungerar inte den heller? / F Nej, det finns inget varmt vatten.
+? What's broken, apart from the shower? = The lift. = lift/elevator
+? What does he offer to do? = Carry her bag. = bag/carry/case/luggage
+? What's wrong with the shower? = There's no hot water. = hot/cold/warm
+#15
+F Hej, jag är förkyld. Har ni nässpray? / M Ja, här. Har du feber? / F Nej, bara ont i halsen.
+? What does she ask for? = Nasal spray. = spray/nas/nose
+? What hurts? = Her throat. = throat
+M Hur ofta ska jag ta den? / F Två gånger om dagen, efter maten.
+? How many times a day? = Twice. = 2/two/twice
+? When should he take it? = After food. = after/food/meal/eat
+@2
+M Hej, jag har haft hosta i en vecka. / F Har du feber också? / M Ja, sen i går. / F Då behöver du en läkare. / M Kan jag få hostmedicin i dag? / F Ja, men inte före frukosten. Och drick mycket vatten. / M Tack!
+? How long has he been coughing? = A week. = a week/1 week/one week/7 days
+? Who does she tell him to see? = A doctor. = doctor/gp
+? What does she tell him to do, apart from the medicine? = Drink lots of water. = water/drink
+#9
+M Vad jobbar du med? / F Jag är sjuksköterska. Och du? / M Jag är snickare.
+? What's her job? = She's a nurse. = nurse/nursing
+? And his? = He's a carpenter. = carpent/chippy/builder
+F Vad gör du på fritiden? / M Jag fiskar varje helg. / F Jag gillar att åka skidor.
+? What does he do every weekend? = He goes fishing. = fish
+? What does she like? = Skiing. = ski
+@3
+F Jag var lärare i tio år, men nu är jag kock. Jag jobbar på en liten restaurang vid havet. Jag börjar klockan två och jobbar till elva på kvällen. På morgnarna simmar jag, även på vintern. Mina vänner är aldrig lediga när jag är ledig. Men jag gillar mitt jobb mycket mer nu.
+? What did she use to be? = A teacher. = teach
+? What does she do in the mornings? = She swims. = swim
+? What's the downside? = Her friends are never free when she is. = friend/mate/free
+#24
+F Välkommen! / M Tack! Jag har med mig blommor. / F Vad fina! Kom in.
+? What has he brought? = Flowers. = flower
+? How does she feel about it? = She likes them. = like/happy/nice/lovely/beautiful/pleased/love
+M Kan jag hjälpa till? / F Ja, kan du duka? / M Javisst. Var är glasen?
+? What does she ask him to do? = Set the table. = table/set/lay
+? What is he looking for? = The glasses. = glass
+@2
+F Vill du ha lite till? / M Nej tack, jag är mätt. Det var jättegott! / F Men det finns efterrätt också. / M Vad är det? / F Tårta med choklad. / M Okej, en liten bit då. / F Och sen kan du diska!
+? Why does he say no at first? = He's full. = full/ate/enough
+? What's for dessert? = Chocolate cake. = cake/chocolate
+? What does he have to do afterwards? = The dishes. = dish/wash
+#26
+M Hur är vädret? / F Det regnar. / M Igen? Glöm inte paraplyet!
+? What's the weather like? = It's raining. = rain/wet
+? What should she take? = The umbrella. = umbrella/brolly
+F Jag fryser. / M Vill du ha min mössa? / F Ja tack!
+? What's wrong with her? = She's cold. = cold/freez
+? What does he lend her? = His beanie. = beanie/hat
+@2
+F Är det långt till vattenfallet? / M Nej, en timme, kanske. / F Du sa en timme för två timmar sedan! / M Förlåt. Ska vi ta en paus? / F Ja, här vid sjön. Har vi något att äta? / M Nej, jag glömde maten. Men jag har kaffe!
+? Where are they walking to? = The waterfall. = waterfall/falls
+? Why is she annoyed? = He said an hour two hours ago. = hour/2 hour/long/same
+? What did he forget? = The food. = food/lunch/sandwich/eat
+#13
+F Har du syskon? / M Ja, två bröder. Och du? / F Nej, inga syskon.
+? How many brothers does he have? = Two. = 2/two
+? And does she have any? = No. = no/none/only
+M Hur är din pappa? / F Han är rolig men väldigt envis. / M Som du!
+? What are the two sides to her dad? = Funny, but stubborn. = funny/stubborn
+? Who does he compare him to? = Her. = her/you/daughter/she
+@3
+M Min bästa kompis heter Nils. Vi har känt varandra sen skoltiden. Han är lugn och lite blyg, och jag är helt galen. Vi bodde i samma hus i tre år. Nu bor han i Kiruna, så vi ses bara på sommaren. Men vi ringer varandra varje söndag.
+? How long have they known each other? = Since school. = school
+? What's Nils like? = Calm and a bit shy. = calm/shy/quiet
+? What do they do every Sunday? = Ring each other. = ring/call/phone/talk
+#18
+M Du har ett fint leende. / F Tack! Du är lätt att prata med. / M Jag är faktiskt lite nervös.
+? What does he like about her? = Her smile. = smile
+? How is he feeling? = A bit nervous. = nervous
+F Ska vi dela på notan? / M Nej, jag betalar. / F Okej, men då betalar jag nästa gång!
+? What did she want to do? = Split the bill. = split/half/share/halves
+? Who pays next time? = She does. = she/her/woman/girl
+@2
+F Det här var jättetrevligt. / M Ja, verkligen. Vill du ses igen? / F Gärna, men jag åker till Malmö i morgon. / M Hur länge? / F Tre veckor. Men skriv till mig! / M Det ska jag. Och när du är hemma igen lagar jag middag.
+? Why can't they meet soon? = She's going to Malmö. = malmo/malmö/away/leav/going/trip
+? How long is she away? = Three weeks. = 3 week/three week
+? What does he promise to do when she's back? = Make dinner. = dinner/cook/meal
+#14
+F Kan jag prova den här klänningen? / M Ja, provrummet är till vänster. / F Tack!
+? What does she want to try on? = A dress. = dress
+? Where's the fitting room? = On the left. = left
+M Den här jackan är för liten. / F Vi har den i large, men bara i rött. / M Det är okej.
+? What's wrong with the jacket? = It's too small. = small/tight/little
+? What colour is the big one? = Red. = red
+@2
+M Hej, jag köpte de här skorna i går, men de passar inte. / F Är de för små? / M Nej, för stora. Kan jag byta dem? / F Ja, har du kvittot? / M Nej, jag glömde det på bussen. / F Tyvärr. Utan kvitto går det inte.
+? What's wrong with the shoes? = They're too big. = big/large
+? Where's the receipt? = On the bus. = bus
+? Can he swap them? = No. = no/can't/cannot/receipt
+#16
+F Hej, jag ringer för att boka en tid. / M Passar det på tisdag? / F Ja, på tisdag klockan tre.
+? Why is she calling? = To book an appointment. = book/appointment
+? What time on Tuesday? = Three. = 3/three
+M Kan jag få prata med Sara? / F Hon är på lunch. / M Kan hon ringa tillbaka?
+? Where's Sara? = At lunch. = lunch/eating
+? What does he want Sara to do? = Call back. = call/ring/phone
+@2
+M Hej, jag måste avboka min tid i dag. / F Vad synd. Är du sjuk? / M Nej, jag har punktering. / F Oj! Vill du ha en ny tid? / M Ja, i övermorgon, tack. / F Ursäkta, du bryts. Skicka ett sms i stället.
+? Why can't he come today? = He's got a flat tyre. = tyre/tire/flat/puncture/car
+? When does he want to come instead? = The day after tomorrow. = after tomorrow/2 day/two day
+? Why does she want a text? = The line keeps cutting out. = line/break/cut/hear/reception/signal
+#17
+F Hur var resan? / M Magisk! Vi såg norrsken. / F Var? / M I Lappland.
+? What did they see? = The northern lights. = light/aurora
+? Where? = In Lapland. = lapland/lappland
+M Vi missade bussen, och sen gick vi vilse. / F Oj! Vad hände sen? / M Vi träffade en ren!
+? What went wrong first? = They missed the bus. = bus
+? What did they meet? = A reindeer. = reindeer/deer
+@3
+F Först åkte vi till fjällen. Vi hade tält, men vi glömde maten hemma. Plötsligt började det snöa, i juni! Vi sov i alla våra kläder. På morgonen stod det en ren utanför tältet. Den åt min mössa. Det var lite läskigt, men också det roligaste jag har varit med om.
+? What did they forget? = The food. = food
+? What was odd about the weather? = It snowed in June. = snow
+? What did the reindeer do? = It ate her beanie. = beanie/hat
+#19
+M Jag tycker att det är för dyrt att bo i stan. / F Jag håller med. Jag bor på landet. / M Vad skönt!
+? What does he think about living in the city? = It's too expensive. = expensive/dear/pric/cost/much
+? Where does she live? = In the country. = country/farm/rural
+F Är affären öppen? / M Jag tror det. / F Du har rätt. Den är öppen till tio.
+? How sure was he? = Not sure, he was guessing. = not sure/guess/think/thought/believe/fairly/not very/not certain
+? When does it close? = At ten. = 10/ten
+@3
+F Jag jobbar hemifrån tre dagar i veckan. Många tycker att det är fantastiskt, men jag tycker att det är lite överskattat. Det är skönt att sova länge. Men ibland pratar jag inte med någon på hela dagen, bara med min katt. Och katten håller aldrig med mig. Så på torsdag åker jag till kontoret, bara för att fika.
+? How often does she work from home? = Three days a week. = 3/three
+? What's good about it? = Sleeping in. = sleep/lie in
+? Why does she go in on Thursday? = To have a coffee with people. = coffee/fika/people/talk/company/chat
+#20
+M Vad ska du göra i sommar? / F Jag ska lära mig dansa. Och du? / M Jag ska byta jobb.
+? What is she going to learn? = To dance. = danc
+? What is he changing? = His job. = job/work
+F Om jag hade mer pengar skulle jag köpa ett hus. / M Var? / F Vid havet.
+? What would she buy? = A house. = house/home
+? Where? = By the sea. = sea/beach/ocean/coast/water
+@3
+M I morgon åker jag hem till Australien. Jag kommer att sakna allt här, till och med regnet. Elsa hoppas att jag kommer tillbaka nästa sommar. Jag har inte bestämt mig än, men jag har redan tittat på biljetter. Om jag hade modet skulle jag flytta hit. Kanske en dag.
+? When is he leaving? = Tomorrow. = tomorrow
+? What has he already looked at? = Tickets. = ticket/flight
+? What would he do if he were braver? = Move there. = move/live/sweden/stay
