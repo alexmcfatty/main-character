@@ -204,7 +204,7 @@ button,a,[role=button],summary,label.btn,input[type=checkbox],input[type=radio]{
 @keyframes prin{from{transform:translate(-50%,-30px) scale(.9);opacity:0}}
 @keyframes prout{to{transform:translate(-50%,-30px);opacity:0}}
 @keyframes fade{0%{opacity:0}15%{opacity:1}85%{opacity:1}100%{opacity:0}}
-.dpc{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c,var(--brass));border-radius:14px;padding:12px 14px;margin:0 0 10px;color:var(--ink);min-height:64px}.dpc>span{min-width:0}.dpc b{display:block;font:600 17px/1.2 var(--hser)}.dpc small{display:block;font-size:13px;line-height:1.35;color:var(--soft);margin-top:3px}.dpc .dpk{margin:0 0 3px;color:var(--ink);font-weight:600}.dpc em{flex:none;font-style:normal;font-size:13px;color:var(--soft)}.dpc i{font-style:normal;font-size:22px;color:var(--soft)}
+.dpc{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c,var(--brass));border-radius:14px;margin:0 0 10px;color:var(--ink);min-height:64px;padding-right:14px}.dpc .dpm{flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:12px 0 12px 14px;min-height:62px;cursor:pointer}.dpc .dpb{flex:none;margin:0;min-height:44px;padding:0 18px;white-space:nowrap}.dpc .dpm small,.dpc .dpm b{overflow-wrap:anywhere}.dpc b{display:block;font:600 17px/1.2 var(--hser)}.dpc small{display:block;font-size:13px;line-height:1.35;color:var(--soft);margin-top:3px}.dpc .dpk{margin:0 0 3px;color:var(--ink);font-weight:600}.dpc em{flex:none;font-style:normal;font-size:13px;color:var(--soft)}.dpc i{font-style:normal;font-size:22px;color:var(--soft)}
 .dpr{display:grid;grid-template-columns:62px 20px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;min-height:50px;color:var(--ink)}.dpl .dpr:last-child{border:0}.dpr time{font-size:14px;line-height:20px;color:var(--soft);white-space:nowrap}.dpr i{width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--c);display:grid;place-items:center;font-style:normal;font-size:11px;color:#0a0b0d}.dpr b{display:block;font:600 16px/20px var(--hser)}.dpr small{display:block;font-size:13.5px;line-height:1.35;color:var(--soft);margin-top:2px}.dpr.ok i{background:var(--c)}.dpr.ok b{color:var(--soft);font-weight:500}.dpr.nx i{background:var(--c)}.dpr.nx time{color:var(--ink);font-weight:600}
 .dpw{margin:0;padding:10px 0 10px 102px;font-size:13.5px;color:var(--soft);border-bottom:1px solid var(--line)}.dpl .dpw:last-child{border:0}.dph{font:600 15px var(--hser);margin:16px 0 8px}
 .dpt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dpt label{min-width:0}.dpt span{display:block;font-size:14px;margin-bottom:5px}.dpt input{width:100%;min-width:0;min-height:50px;font-size:17px;-webkit-appearance:none;appearance:none}.dpd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.dpd button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font-weight:600}.dpd button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#171208}
@@ -453,7 +453,7 @@ footer{margin-top:24px;font-size:12px;color:var(--dim)}
 .zp[aria-pressed=false] b{color:var(--dim)}
 .steps{display:flex;gap:6px;margin:14px 0 18px}
 .steps i{flex:1;height:2px;background:var(--s3)}.steps i.on{background:var(--brass)}
-#toast{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:40;pointer-events:none}
+#toast{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:40;pointer-events:none}#toast .linkb{pointer-events:auto;margin-left:6px}
 .tst{background:var(--toast);border:1px solid var(--line);border-left:2px solid var(--c);padding:10px 14px;box-shadow:0 12px 30px #000c;animation:in .3s ease-out;font-size:14px;max-width:min(420px,90vw)}
 .tst b{font:600 16px var(--hser);color:var(--c);margin-right:8px}
 @keyframes in{from{transform:translateX(18px);opacity:0}}
@@ -1126,7 +1126,7 @@ const byDay=(o,n,mix)=>{const x={...(o||{})};Object.entries(n||{}).forEach(([k,v
  rowsMix=(o,n,key)=>{const N=Array.isArray(n)?n:[],h=new Set(N.map(key));return[...N,...(Array.isArray(o)?o:[]).filter(x=>x&&!x.sample&&!h.has(key(x)))]},
  onlyClash=(ok,mix)=>({c:1,ok,sig:canon,mix:(l,r,rNew)=>rNew?mix(l,r):mix(r,l)});
 MERGE['tb.v2']=onlyClash(v=>!!v&&Array.isArray(v.logs),(o,n)=>{const real=[...o.logs,...n.logs].some(l=>l&&!l.sample),nl=real?n.logs.filter(l=>l&&!l.sample):n.logs;
- return{...o,...n,logs:rowsMix(o.logs,nl,l=>String(l.id||l.date+l.name)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(+a.id||0)-(+b.id||0)),bw:rowsMix(o.bw,n.bw,b=>b.date).sort((a,b)=>a.date<b.date?-1:1)}});
+ return{...o,...n,logs:rowsMix(o.logs,nl,l=>String(l.id||l.date+l.name)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(+a.id||0)-(+b.id||0)),bw:rowsMix(o.bw,n.bw,b=>b.date).sort((a,b)=>a.date<b.date?-1:1),...(o.tests||n.tests?{tests:rowsMix(o.tests,n.tests,x=>String(x.id))}:{})}});
 MERGE['ds.v1']=onlyClash(v=>!!v&&!v.sample&&Array.isArray(v.h),(o,n)=>({...o,...n,done:byDay(o.done,n.done,idsMix),...(o.px||n.px?{px:byDay(o.px,n.px,idsMix)}:{})}));
 MERGE['sn.v1']=onlyClash(v=>!!v&&!v.sample&&Array.isArray(v.p),(o,n)=>{const x={...o,...n,done:byDay(o.done,n.done,idsMix)},txt=(a,b)=>String(Array.isArray(b)?b.join(''):b||'').trim()?b:a;
  if(o.j||n.j)x.j=byDay(o.j,n.j,txt);if(o.g||n.g)x.g=byDay(o.g,n.g,txt);if(o.nt||n.nt)x.nt=byDay(o.nt,n.nt,(a,b)=>({...a,...b}));
@@ -1564,7 +1564,7 @@ function sfx(kind){if(G.mute)return;try{AC=AC||new (window.AudioContext||window.
 // each zone has a master, and one leads them all (website/masters). Where the pictures aren't served, the page looks as it did without them
 const HDS={forge:'forge',lab:'lab',dojo:'dojo',sanctum:'dojo',vault:'vault',engine:'engine',siege:'siege'};
 const head=(z,s)=>window.HERHEAD?HERHEAD(z,s):`<img class="mhd" src="masters/${HDS[z]||'master'}.jpg" alt="" width="${s}" height="${s}" style="--s:${s}px" decoding="sync" onerror="this.remove()">`;
-function toast(html,z){const t=document.createElement('div');t.className='tst';t.style.setProperty('--c',`var(--${z||'hq'})`);t.innerHTML=head(z,34)+'<div>'+html+'</div>';while($('toast').children.length>(innerWidth<700?0:2))$('toast').firstChild.remove();$('toast').append(t);setTimeout(()=>t.remove(),2600)}
+function toast(html,z,ms){const t=document.createElement('div');t.className='tst';t.style.setProperty('--c',`var(--${z||'hq'})`);t.innerHTML=head(z,34)+'<div>'+html+'</div>';while($('toast').children.length>(innerWidth<700?0:2))$('toast').firstChild.remove();$('toast').append(t);setTimeout(()=>t.remove(),ms||2600)}
 let S=null,PREV=new Set();
 const hoursLeft=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return Math.max(0,Math.round((m-n)/36e5))};
 const TABI={hq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>',zones:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',wire:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c2.4-.3 4.4 1.2 5 4.3"/></svg>',me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg>'};
@@ -1973,7 +1973,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(b.dataset.deb){const v=($('debin').value||'').trim();if(!v){toast('<b>One line</b>what will you change?','hq');return}G.deb={...G.deb,[b.dataset.deb]:{r:v.slice(0,240),at:today()}};const rp=weekReport(b.dataset.deb);G.ci={w:b.dataset.deb,hit:`${rp.days} of 7 days counted, ${rp.won?'weekly target hit':'weekly target missed'}${rp.best?', best at '+Z[rp.best].a.toLowerCase():''}`,next:v.slice(0,140),at:Date.now()};saveG();render();if(DB&&ME&&mutuals().length){putMsgs();toast(`<b>Check-in shared</b>with ${mutuals().length} ${FON()?'friend':'connection'}${mutuals().length>1?'s':''}`,'hq')}}
 });
 // ---------- the feed: proof posts, vouches and caps ----------
-let WIREPEND=0,AS=null,FEED={},FEEDOK=0,REACTS={},MYR={},MYC={},OPENC=new Set(),SNAP=null,SNAPQ=[],PREVOK=null,myrDirty=0,WF='foryou',QUIETOPEN=0,PWHAT='',COMPO=0,PIMG=null,PTH=null,PVIS=null,lastFeed='';
+let WIREPEND=0,AS=null,FEED={},FEEDOK=0,REACTS={},MYR={},MYC={},OPENC=new Set(),SNAP=null,SNAPQ=[],STHOLD=0,PREVOK=null,myrDirty=0,WF='foryou',QUIETOPEN=0,PWHAT='',COMPO=0,PIMG=null,PTH=null,PVIS=null,lastFeed='';
 const PK='hub.proof.v1';
 const myProofs=()=>{const a=get(PK);return Array.isArray(a)?a:[]};
 const saveProofs=a=>{try{localStorage.setItem(PK,JSON.stringify(a.slice(-60)))}catch(e){toast('<b>Storage full</b>delete some private posts','hq')}};
@@ -2039,7 +2039,7 @@ function checkSnaps(){if(DEMO||!S)return;const items=snapItems(),keys=new Set(it
  if(PREVOK===null){PREVOK=keys;return}
  const posted=postedKeys(),skipped=new Set((G.snapSkip||{})[today()]||[]);
  const rest=items.some(i=>i.k==='q:train'||i.k==='q:recover');if(G.snapOn!==false)items.forEach(i=>{if(gKey(i.k)&&!(rest&&i.k.startsWith('a:'))&&!PREVOK.has(i.k)&&!posted.has(i.k)&&!skipped.has(i.k)&&!SNAPQ.some(x=>x.k===i.k))SNAPQ.push(i)});PREVOK=keys;nextSnap()}
-function nextSnap(){if(!$('snap').hidden||!$('settings').hidden||!$('onb').hidden||!$('lvup').hidden||!$('dwin').hidden)return;const pk=postedKeys();let i;do i=SNAPQ.shift();while(i&&pk.has(i.k));if(i)openSnap(i)}
+function nextSnap(){if(STHOLD||!$('strc').hidden||!$('snap').hidden||!$('settings').hidden||!$('onb').hidden||!$('lvup').hidden||!$('dwin').hidden)return;const pk=postedKeys();let i;do i=SNAPQ.shift();while(i&&pk.has(i.k));if(i)openSnap(i)}
 function openSnapKey(k){const i=snapItems().find(x=>x.k===k);if(i)openSnap(i)}
 // Camera only: photos come from a live camera, never the gallery. Where the browser won't give the page a camera
 // (some embedded views), phones fall back to the system camera via capture; desktops without one can't post photos.
@@ -2133,7 +2133,7 @@ function drawSnap(){const x=SNAP;if(x.img&&x.ft===undefined)x.ft=factLines(x)[0]
  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap">${x.need?`<span class="small muted">${pubN()==='Public'?'Posts publicly':'Posts to your followers'}</span>`:`<div class="seg" role="group" aria-label="Who sees it"><button data-sv="public" aria-pressed="${x.vis==='public'}">${pubN()}</button><button data-sv="private" aria-pressed="${x.vis==='private'}">${VL()}</button></div>`}<button class="btn" id="snap-post" ${x.img||x.words?'':'disabled style="opacity:.45"'}>${x.img?'Post · +'+XPR.proof+' XP':'Post'}</button></div>
  <p class="small muted" style="margin:10px 0 0">${x.need?'Food, training and rest days count once the photo is on your feed. Keep it up: delete the post and the XP goes with it.':x.words?'Friends can like and comment on it. A photo adds +'+XPR.proof+' XP if you have one.':'A photo earns +'+XPR.proof+' XP and friends can like it, which earns more.'}</p>
  <p style="margin:6px 0 0;text-align:center"><button class="skip" id="snap-skip">${x.need?'Later (no XP until it has a photo)':x.words?'Not now':x.sure?'Skip anyway? No proof, no likes.':'Skip this one'}</button></p>`}
-function closeSnap(){$('snap').hidden=true;SNAP=null;setTimeout(nextSnap,400)}
+function closeSnap(){$('snap').hidden=true;SNAP=null;setTimeout(()=>{strNext();nextSnap()},400)}
 async function makePost({k,z,label,xp,cap,vis,img,th,ml,ft}){const gp=gKey(k)&&!!img;if(gp)vis='public';const p={id:Date.now().toString(36),qk:k,d:today(),at:Date.now(),z,label,xp,cap,img:'',vis,...(img&&ft?{ft}:{})};
  if(gp){G.pl=G.pl||{};G.pl[p.d]={...(G.pl[p.d]||{}),[k]:p.id};if(k==='q:protein'||k==='q:fuel'||k==='q:recover'){const a=G.q[p.d]=G.q[p.d]||[];if(!a.includes(k.slice(2)))a.push(k.slice(2))}saveG()}if(img&&ml==null&&/^(q:fuel|q:protein|x:meal)$/.test(k)){const m=mealsLeft(p.d)[0];if(m)ml=m.ml}if(img&&ml!=null){G.mp=G.mp||{};G.mp[p.d]={...(G.mp[p.d]||{}),[ml]:p.id};saveG()}if(img&&labOn('drop')&&dropState().open)p.drop=1;
  if(img){try{if(AS&&(vis==='public'||FOK())){const up=await DB.upload(dataToBlob(img),upVis(vis));p.img=up.id}else p.th=th}catch(x){p.th=th;toast('<b>Photo kept on this device</b>the upload failed','hq')}p.proofAt=Date.now()}
@@ -3014,9 +3014,14 @@ function renderDay(Q,n,needN){
 // beyond the goals they set: habits come from their lists, meals from their protein target, money from their weekly goals.
 const DM=s=>{const m=/^(\d{1,2}):(\d\d)$/.exec(s||'');return m?+m[1]*60+ +m[2]:null},DT=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60);return (h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?'am':'pm')},R5=m=>Math.round(m/5)*5,R15=m=>Math.round(m/15)*15;
 const DPSLOT=n=>/tomorrow|\bin bed|\bbed by|before bed|asleep|evening|night|reflect|grat|journal|examen|screens? off|stretch|\bread\b/i.test(n)&&!/morning/i.test(n)?'pm':/morning|wake|make (your|my|the) bed|cold shower|sunlight|daylight|first (hour|\d+)|before (\d+ ?am|noon|work)|hard(est)?\b|supplement|creatine|vitamin|pray|stillness|meditat/i.test(n)?'am':'any';
-function dayPlan(){const P=G.dp;if(DEMO||!P||!S||!S.R)return null;const t=today(),Q=quests(S.R,t,G.q,G),I=[],up=DM(P.up),dow=pd(t).getDay();let bed=DM(P.bed);if(up==null||bed==null)return null;if(bed<=up)bed+=1440;
- const nw=new Date(),now=nw.getHours()*60+nw.getMinutes(),zon=ZON(),add=(at,z,n,s,ok,act)=>zon.includes(z)&&I.push({at,z,n,s:s||'',ok:!!ok,act});
- if(Q.some(q=>q.floor)){Q.filter(q=>q.floor).forEach(q=>add(null,q.z,q.t,'',q.ok,`data-dpx="${esc(q.id)}"`));return{I,now,up,bed,floor:1}}
+// Nobody has to fill anything in first: without their own times the order still works from a usual day, and no made-up times are shown (D.def).
+const DPDEF={up:'07:00',bed:'22:30',wf:'',wt:'',wd:[],tr:''};
+// today's meals from the Lab's plan. Its page usually loads in the background a few seconds after opening, so the last copy is kept on this phone
+const MPK='mc.mealplan',mpOwn=()=>{try{return localStorage.getItem('mc.owner')||''}catch(e){return ''}};
+function planMeals(t){if(DEMO||!on('lab'))return[];try{const w=FR.lab&&FR.lab.contentWindow;if(w&&w.labWidget){const a=w.labWidget(),m=a&&a[t]&&a[t].m||[],v={d:t,o:mpOwn(),m:m.map(({z,...x})=>x)};if(JSON.stringify(v)!==localStorage.getItem(MPK))put(MPK,v);return v.m}}catch(e){}const c=get(MPK);return c&&c.d===t&&c.o===mpOwn()&&Array.isArray(c.m)?c.m:[]}
+function dayPlan(){const P=G.dp||DPDEF,def=!G.dp;if(DEMO||!S||!S.R)return null;const t=today(),Q=quests(S.R,t,G.q,G),I=[],up=DM(P.up),dow=pd(t).getDay();let bed=DM(P.bed);if(up==null||bed==null)return null;if(bed<=up)bed+=1440;
+ const nw=new Date(),now=nw.getHours()*60+nw.getMinutes(),zon=ZON(),add=(at,z,n,s,ok,act,x)=>zon.includes(z)&&I.push({at,z,n,s:s||'',ok:!!ok,act,...(x||{})});
+ if(Q.some(q=>q.floor)){Q.filter(q=>q.floor).forEach(q=>add(null,q.z,q.t,'',q.ok,`data-dpx="${esc(q.id)}"`));return{I,now,up,bed,floor:1,def}}
  let wf=null,wt=null;if(P.wf&&P.wt&&(P.wd||[]).includes(dow)){wf=DM(P.wf);wt=DM(P.wt);if(wt<=wf)wt+=1440}
  const pa=z=>{const p=planOf(z);return p?DM(p.at):null};
  // training
@@ -3031,12 +3036,16 @@ function dayPlan(){const P=G.dp;if(DEMO||!P||!S||!S.R)return null;const t=today(
    if(names.length===1&&at+60<now){let a2=R15(Math.max(now+30,off?0:pm));if(wt!=null&&a2<wt+45&&a2+len>wf)a2=R15(wt+45);if(a2+len<=bed-45){why='Moved from '+DT(at);at=a2}}
    // two sessions never land on top of each other
    if(tr.length&&at<tr[tr.length-1].e+180)at=Math.min(tr[tr.length-1].e+180,bed-60-len);
-   tr.push({s:at,e:at+len});add(at,'forge',nm(x),`About ${len} min${why?' · '+why:''}`,0,'data-qs="work"')})}
+   tr.push({s:at,e:at+len});add(at,'forge',nm(x),`About ${len} min${why&&!def?' · '+why:''}`,0,'data-qs="work"',{b:own&&nm(T.name)===nm(x)?(T.items||[]).length>1?'Start':'Open':/\brun\b|\bkm\b|ride|swim/i.test(x)?'Open':'Start',go:'start',sn:nm(x)})})}
  // meals: what's left of the protein target, shared across the meals still to come
  if(on('lab',t)){const v=get('hub.foodlog.v1'),E=v&&v.days&&v.days[t]&&Array.isArray(v.days[t].entries)?v.days[t].entries:[],had=new Set(E.map(mealSlot)),A=tr.find(x=>x.s<up+240),B=tr.find(x=>x.s>=up+240);
   let br=A?A.e+15:up+45;if(wf!=null&&br>wf-10&&up<wf)br=Math.max(up+15,A?A.e+5:wf-20);let lu=R15(Math.max(up+(bed-up)*.39,br+150));const nn=tr.find(x=>x.s<lu+30&&x.e>lu-30&&x.s>=up+180);if(nn)lu=R5(nn.e+10);const di=Math.min(R15(Math.max(bed-180,B?B.e+30:0)),bed-45);let sn=B&&B.s-75>lu+60?B.s-75:R15((lu+di)/2);
   const M=[[0,R5(br),A?'Refuel after training':''],[1,lu,nn?'Refuel after training':B&&B.s-lu<150&&B.s>lu?'Carbs for the session coming up':''],[2,R5(sn),B&&sn<B.s?'Fuel before training':''],[3,di,B&&di>=B.e&&di-B.e<180?'Refuel after training':'']],known=!!(G.ptgt||+((get('hub.profile.v1')||{}).kg)>30),left=Math.max(0,pTgt()-sumP(t)),open=M.filter(m=>!had.has(m[0])&&m[1]>now-60),W=m=>m[0]===2?.6:1,tw=open.reduce((a,m)=>a+W(m),0)||1;
-  M.forEach(m=>{const h=had.has(m[0]),o=open.includes(m),g=Math.min(60,R5(left*W(m)/tw));add(m[1],'lab',MEALN[m[0]],h?'Logged':o?[known&&g>=5?`About ${g} g protein`:known?'Protein target hit':'Get some protein in',m[2]].filter(Boolean).join(' · '):'Not logged',h,'data-qlab="log"')})}
+  const PM=planMeals(t);
+  // a meal plan in the Lab: its own meals by name. Eaten something else at that sitting? It's crossed off all the same
+  if(PM.length){const pk=new Set(E.map(e=>e.pk).filter(Boolean)),oth=[0,0,0,0],sl=m=>m<630?0:m<870?1:m<1050?2:3;let lt=0;E.filter(e=>!e.pk).sort((a,b)=>a.t-b.t).forEach(e=>{if(e.t-lt>27e5)oth[mealSlot(e)]++;lt=e.t});
+   PM.forEach(m=>{const eat=pk.has(m.i),o=!eat&&oth[sl(m.t)]>0;if(o)oth[sl(m.t)]--;add(Math.max(m.t,up+10),'lab',m.n,`${m.s} · ${m.k} kcal, ${m.p} g protein`,eat||o,'data-qlab="log"',{b:'Ate it',pk:m.i,t:1})})}
+  else M.forEach(m=>{const h=had.has(m[0]),o=open.includes(m),g=Math.min(60,R5(left*W(m)/tw));add(m[1],'lab',MEALN[m[0]],h?'Logged':o?[known&&g>=5?`About ${g} g protein`:known?'Protein target hit':'Get some protein in',m[2]].filter(Boolean).join(' · '):'Not logged',h,'data-qlab="log"',{b:'Log it',go:'log'})})}
  {const q=Q.find(x=>x.id==='walk');if(q&&(q.auto||!(f&&f.id==='recover')))add(null,'engine',q.t,q.sub,q.ok,q.auto?'data-qgo="engine"':'data-dpx="walk"')}
  // the Forge's bulletproofing blocks: one small thing a day each, ticked over there
  if(T&&T.date===t&&Array.isArray(T.bp))T.bp.forEach(b=>add(null,'forge','Bulletproof: '+b.n,b.day,b.ok,'data-qgo="forge"'));
@@ -3054,19 +3063,29 @@ function dayPlan(){const P=G.dp;if(DEMO||!P||!S||!S.R)return null;const t=today(
   const si=(+g.side||0)-mv('side'),last=Math.max(...I.filter(i=>i.at!=null&&(i.z==='forge'||i.n==='Dinner')).map(i=>i.at),wt||0,up)+60;if(si>0&&last+60<=bed-60)add(R15(last),'vault','An hour on your side income',money(Math.ceil(si))+' to go this week',0,'data-qgo="vault"')}
  Q.filter(q=>q.extra&&!(q.id.startsWith('f:vault')&&I.some(i=>/side income/.test(i.n)))).forEach(q=>{const s=DPSLOT(q.t);add(s==='am'?up+20:s==='pm'?bed-50:null,q.z,q.t,'Bonus · +'+q.xp+' XP',q.ok,`data-dpx="${esc(q.id)}"`)});
  I.sort((a,b)=>(a.at==null?1e5:a.at)-(b.at==null?1e5:b.at));
- return{I,now,up,bed,wf,wt}}
+ return{I,now,up,bed,wf,wt,def}}
 // what to do now: something due in the last 2 hours or the next 15 minutes, otherwise the next thing coming up
-function dpNext(D){const L=D.I.filter(i=>!i.ok&&i.at!=null),n=L.filter(i=>i.at<=D.now+15&&i.at>D.now-120).pop();return n?{i:n,now:1}:(x=>x?{i:x}:null)(L.find(i=>i.at>D.now))}
+// nothing left on the clock: whatever is still open, training first. A photo that's due has its own card just above, so it's skipped here
+function dpNext(D){const ph=photoDue().length,L=D.I.filter(i=>!i.ok&&i.at!=null&&!(ph&&/^data-pdue/.test(i.act||''))),n=L.filter(i=>i.at<=D.now+15&&i.at>D.now-120).pop();if(n)return{i:n,now:1};const x=L.find(i=>i.at>D.now);if(x)return{i:x};const o=L.find(i=>i.z==='forge')||L[0]||(D.floor?D.I.find(i=>!i.ok):null);return o?{i:o,late:1}:null}
+// the button beside it does the thing itself. Anything with its own page or sheet just opens that
+function dpBtn(i){if(i.pk)return`<button class="btn dpb" data-dpa="ate" data-pk="${esc(i.pk)}">${i.b}</button>`;if(i.go)return`<button class="btn dpb" data-dpa="${i.go}"${i.sn?` data-sn="${esc(i.sn)}"`:''}>${i.b}</button>`;
+ const a=i.act||'';if(a.startsWith('data-dpx'))return`<button class="btn dpb" ${a}>Done</button>`;if(a.startsWith('data-pdue'))return`<button class="btn dpb" ${a}>Photo</button>`;
+ const g=/^data-qgo="(\w+)"/.exec(a);return`<button class="btn dpb" ${g?`data-go="${g[1]}"`:a}>Open</button>`}
+async function dpEat(pk,eaten){if(DPB)return;DPB=1;try{const t=today(),f=await mount('lab',$('v-lab')),w=f&&f.contentWindow;if(!w||!w.labWidgetTaps)throw 0;const m=planMeals(t).find(x=>x.i===pk);if(!m)throw 0;
+  w.labWidgetTaps([{day:t,pk,eaten,at:new Date().toISOString(),meal:{n:m.n,k:m.k,p:m.p,t:m.t}}]);SYNC.scan();buzz();render();if(!$('qs').hidden)drawQ();
+  if(eaten)toast(`<b>Logged</b>${esc(m.n)} · ${m.p} g protein <button class="linkb" data-dpa="un" data-pk="${esc(pk)}">Undo</button>`,'lab',6000)}
+ catch(e){toast("<b>That didn't save</b>open the Lab and log it there",'lab')}DPB=0}
+let DPB=0;
+async function dpStart(n){show('forge');const f=await mount('forge',$('v-forge'));try{if(f&&f.contentWindow.forgeLive)f.contentWindow.forgeLive(n)}catch(e){console.warn('start session',e)}}
 function renderPlan(){const el=$('dplan');if(!el)return;if(DEMO||!S||!S.R||!inPlay(quests(S.R,today(),G.q,G)).length){same(el,'');return}
- if(!G.dp){same(el,'<button class="dpc" data-qs="dayset"><span><b>Plan my day</b><small>Your training, meals, habits and money in order</small></span><i aria-hidden="true">›</i></button>');return}
- const D=dayPlan();if(!D){same(el,'');return}const x=dpNext(D),left=D.I.filter(i=>!i.ok).length;
- same(el,`<button class="dpc" data-qs="day"${x?` style="--c:var(--${x.i.z})"`:''}><span><small class="dpk">${x?x.now?'Now':'Next · '+DT(x.i.at):'Your day'}</small><b>${x?esc(x.i.n):left?left+' still to do':'All done. Rest up'}</b>${x&&x.i.s?`<small>${esc(x.i.s)}</small>`:''}</span><em aria-hidden="true">›</em></button>`)}
-function dpSheet(){const D=dayPlan();if(!D)return '';const x=dpNext(D),hrs=(1440-(D.bed-D.up))/60,row=i=>`<button class="dpr${i.ok?' ok':''}${x&&x.i===i?' nx':''}" ${i.act} style="--c:var(--${i.z})"><time>${i.at==null?'':DT(i.at)}</time><i>${i.ok?'✓':''}</i><span><b>${esc(i.n)}</b>${i.s&&!i.ok?`<small>${esc(i.s)}</small>`:''}</span></button>`,A=D.I.filter(i=>i.at!=null),B=D.I.filter(i=>i.at==null);
+ const D=dayPlan();if(!D||!D.I.length){same(el,'');return}const x=dpNext(D),left=D.I.filter(i=>!i.ok).length,tm=x&&(!D.def||x.i.t);
+ same(el,`<div class="dpc"${x?` style="--c:var(--${x.i.z})"`:''}><button class="dpm" data-qs="day"><small class="dpk">${x?x.now&&tm?'Now':x.late?'Still to do':tm?'Next · '+DT(x.i.at):'Next':'Your day'}</small><b>${x?esc(x.i.n):left?left+' still to do':'All done. Rest up'}</b>${x&&x.i.s?`<small>${esc(x.i.s)}</small>`:''}</button>${x?dpBtn(x.i):'<em aria-hidden="true">›</em>'}</div>`)}
+function dpSheet(){const D=dayPlan();if(!D)return '';const x=dpNext(D),hrs=(1440-(D.bed-D.up))/60,row=i=>`<button class="dpr${i.ok?' ok':''}${x&&x.i===i?' nx':''}" ${i.act} style="--c:var(--${i.z})"><time>${i.at==null||D.def&&!i.t?'':DT(i.at)}</time><i>${i.ok?'✓':''}</i><span><b>${esc(i.n)}</b>${i.s&&!i.ok?`<small>${esc(i.s)}</small>`:''}</span></button>`,A=D.I.filter(i=>i.at!=null),B=D.I.filter(i=>i.at==null);
  let h=qH('Your day');if(D.floor)return h+'<p class="small muted" style="margin:0 0 8px">Floor day: just the 2-minute versions.</p>'+B.map(row).join('');
- let w=D.wf==null;h+='<div class="dpl">';A.forEach(i=>{if(!w&&i.at>=D.wf){w=true;h+=`<p class="dpw">Work or uni, ${DT(D.wf)} to ${DT(D.wt)}</p>`}h+=row(i)});if(!w)h+=`<p class="dpw">Work or uni, ${DT(D.wf)} to ${DT(D.wt)}</p>`;
- h+=`<p class="dpw">Lights out ${DT(D.bed)} · ${Math.round(hrs*10)/10} hours in bed${hrs<7?'. Aim for at least 7':''}</p></div>`;
+ if(D.def)h+='<button class="btn g wide" style="margin:0 0 12px" data-qs="dayset">Add my wake-up, work and training times</button>';let w=D.wf==null;h+='<div class="dpl">';A.forEach(i=>{if(!w&&i.at>=D.wf){w=true;h+=`<p class="dpw">Work or uni, ${DT(D.wf)} to ${DT(D.wt)}</p>`}h+=row(i)});if(!w)h+=`<p class="dpw">Work or uni, ${DT(D.wf)} to ${DT(D.wt)}</p>`;
+ if(D.def)h+='</div>';else h+=`<p class="dpw">Lights out ${DT(D.bed)} · ${Math.round(hrs*10)/10} hours in bed${hrs<7?'. Aim for at least 7':''}</p></div>`;
  if(B.length)h+=`<p class="dph">Any time today</p><div class="dpl">${B.map(row).join('')}</div>`;
- return h+'<button class="btn g wide" data-qs="dayset">Change my times</button>'}
+ return D.def?h:h+'<button class="btn g wide" data-qs="dayset">Change my times</button>'}
 let DPF=null;
 const dpRead=()=>{if(!DPF)return;['up','bed','wf','wt'].forEach(k=>{const e=$('dp-'+k);if(e)DPF[k]=e.value})};
 function dpForm(){if(!DPF)DPF=G.dp?{...G.dp,wd:[...(G.dp.wd||[])],work:G.dp.wf?1:0}:{up:'',bed:'',wf:'',wt:'',wd:[1,2,3,4,5],work:null,tr:''};const F=DPF,c=(a,k,l)=>`<button data-dps="${a}" aria-pressed="${!!k}">${l}</button>`,ti=(k,l)=>`<label><span>${l}</span><input type="time" id="dp-${k}" value="${esc(F[k]||'')}"></label>`;
@@ -3074,7 +3093,8 @@ function dpForm(){if(!DPF)DPF=G.dp?{...G.dp,wd:[...(G.dp.wd||[])],work:G.dp.wf?1
  <p class="dph">Work or uni on set days?</p><div class="chips2">${c('w1',F.work===1,'Yes')}${c('w0',F.work===0,'No')}</div>${F.work?`<div class="dpt" style="margin-top:10px">${ti('wf','Starts')}${ti('wt','Finishes')}</div><div class="dpd" role="group" aria-label="Which days">${[1,2,3,4,5,6,0].map(d=>c('d'+d,F.wd.includes(d),'SMTWTFS'[d]).replace('<button',`<button aria-label="${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d]}"`)).join('')}</div>`:''}
  ${on('forge')?`<p class="dph">Best time to train</p><div class="chips2">${c('tam',F.tr==='am','Morning')}${c('tmid',F.tr==='mid','Lunch')}${c('tpm',F.tr==='pm','Afternoon or evening')}</div>`:''}
  <button class="btn wide" data-dps="save">${G.dp?'Save':'Build my day'}</button>`}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dps],[data-dpx]');if(!b||DEMO)return;e.stopPropagation();
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dps],[data-dpx],[data-dpa]');if(!b||DEMO)return;e.stopPropagation();
+ if(b.dataset.dpa){const a=b.dataset.dpa;if(a==='start')dpStart(b.dataset.sn||'');else if(a==='log')openLab();else{b.disabled=true;const T=b.closest('.tst');if(T)T.remove();dpEat(b.dataset.pk,a==='ate').finally(()=>{b.disabled=false})}return}
  if(b.dataset.dpx){const id=b.dataset.dpx,q=quests(S.R,today(),G.q,G).find(x=>x.id===id);if(!q)return;qSet(id,!q.ok);if(!q.ok)sfx('q');buzz();render();drawQ();return}
  dpRead();const a=b.dataset.dps,F=DPF;if(!F)return;
  if(a==='w1'||a==='w0')F.work=+a[1];else if(a[0]==='d'){const d=+a[1];F.wd=F.wd.includes(d)?F.wd.filter(x=>x!==d):[...F.wd,d]}else if(a[0]==='t')F.tr=a.slice(1);
@@ -3194,7 +3214,7 @@ function drawQ(){const t=today(),L=dayL(t),p=$('qsp'),z=(QI[QK]||[])[1]||'hq';p.
   <p class="small muted" style="margin:10px 0 0">Rough is fine. A palm of meat is about 30 g, two eggs 12 g, a glass of milk 9 g.</p>
   ${on('lab')&&gateOn(G,t)?pic&&!(mealOn(t)&&mealsLeft(t).length)?`<p class="small" style="margin:12px 0 0;color:var(--lab)">✓ ${mealOn(t)&&mealsN(G,t)>1?mealsN(G,t)+' meal photos':'Meal photo'} posted today</p>`:'<button class="btn wide" data-qsnap="1">Snap a meal</button><p class="small muted" style="margin:6px 0 0">'+(mealOn(t)?'Every meal you log with a photo earns +'+MEALXP+' XP, up to 4 a day.':'One photo a day banks your food.')+'</p>':''}
   ${fu&&!(gateOn(G,t)&&mealOn(t))?`<button class="btn g wide" data-qfuel="1">${fu.ok?'✓ Ate to plan':'I ate to plan today'}</button>`:''}${lastQP()?`<p class="small muted" style="margin:10px 0 0">Each tap shows in the Lab's Today as a quick add.</p><p style="margin:6px 0 0"><button class="linkb" data-qundo="p">Undo +${lastQP().p} g</button> · <button class="linkb" data-qtgt="1">Change target</button></p>`:'<p style="margin:10px 0 0"><button class="linkb" data-qtgt="1">Change target</button></p>'}`}
- if(QK==='day')h=G.dp?dpSheet():dpForm();if(QK==='dayset')h=dpForm();
+ if(QK==='day')h=dpSheet();if(QK==='dayset')h=dpForm();
  if(QK==='rest')h=qH('Rest day','forge')+`<p style="margin:0 0 12px">Resting is part of the plan, so it pays the same as training. Pick what you did, then take a photo.</p><div class="qc">${['Walk','Stretch','Easy swim','Foam roll','Sauna or ice','Nap or feet up'].map(x=>`<button data-qrest="${x}" style="flex-basis:44%">${x}</button>`).join('')}</div><p class="small muted" style="margin:12px 0 0">The path, the mat, the pool, the couch. You don't have to be in it.</p>`;
  if(QK==='tgt')h=qH('Protein target','lab')+`<div class="qst"><button data-qn="-5" aria-label="Less">−</button><input id="qv" inputmode="numeric" value="${pTgt()}" aria-label="Grams a day"><button data-qn="5" aria-label="More">+</button></div><button class="btn wide" data-qsave="tgt">Save</button>`;
  if(QK==='water'){const m=L.w||0;h=qH('Water','dojo')+`<div class="qbig">${(m/1000).toFixed(m%1000?2:1)}<small> L today</small></div><div class="qc" style="margin-top:14px">${[250,500,750,1000].map(x=>`<button data-qw="${x}">+${x<1000?x+' ml':'1 L'}</button>`).join('')}</div>${m?'<p style="margin:10px 0 0"><button class="linkb" data-qundo="w">Reset today</button></p>':''}`}
@@ -3379,7 +3399,7 @@ function mount(z,el){if(z==='engine')return Promise.resolve(null); // part of th
    const d=f.contentDocument;d.open();d.write(html);d.close();
    await new Promise(res=>{if(d.readyState==='complete')res();else{f.contentWindow.addEventListener('load',res);setTimeout(res,1500)}});
    if(!f.isConnected)return FR[z]||null; // a sync cleared this page while it was loading: a newer copy takes its place
-   skin(z,f);FR[z]=f;try{f.contentDocument.addEventListener('focusin',kbIn,true);f.contentDocument.addEventListener('focusout',kbOut,true);f.contentDocument.addEventListener('focusout',()=>vpSoon(300),true)}catch(e){}return f;
+   skin(z,f);FR[z]=f;if(z==='lab')setTimeout(()=>{try{if(S)renderPlan()}catch(e){}},300);try{f.contentDocument.addEventListener('focusin',kbIn,true);f.contentDocument.addEventListener('focusout',kbOut,true);f.contentDocument.addEventListener('focusout',()=>vpSoon(300),true)}catch(e){}return f;
   }catch(e){READY[z]=null;el.innerHTML='<p style="padding:24px">'+esc(Z[z].n)+" couldn't load. Check your connection, then try again. <button class=\"btn g\" data-retry=\""+z+'">Try again</button></p>';return null}
  })();
 }
@@ -3722,19 +3742,26 @@ function stDecide(a){const k=stKind(a.sport_type||a.type),tb=get('tb.v2')||{},t=
  const T2=stPlan();if(k==='gym'&&mine&&!(T2&&T2.two&&stPlanKind(T2)==='gym')){tbWrite(tb=>{const L=tb.logs.find(l=>l.id===mine.id);if(L){L.sid=a.id;if(!L.dur)L.dur=Math.round((+a.moving_time||0)/60);if(a.average_heartrate)L.hr=Math.round(a.average_heartrate);L.notes=(L.notes?L.notes+' · ':'')+'Strava '+stLabel(a)}});return {v:'attached',name:stName(mine.name)}}
  const T=stPlan();if(!T)return {v:'extra',L:stLogExtra(a),k,rest:!trainDay(S.R.wk,t)};
  const pk=stPlanKind(T),pn=stName(T.name);
- if(k==='gym'&&pk==='gym')return {v:'gymlog',T,pn,k};
+ // sets already ticked in the Forge: they're mid-session there, so don't ask for the weights a second time. Looked at again on the next sync, once it's finished
+ if(k==='gym'&&pk==='gym'){const D=(tb.drafts||{})[[T.pid,T.week,T.day].join('|')];if(D&&(D.ex||[]).some(x=>(x.sets||[]).some(z=>z[2])))return {v:'wait'};return {v:'gymlog',T,pn,k}}
  // the same kind of session as planned always counts as it (a 9 km run on a 5 km day is today's run); the recap notes the difference
  if(k===pk){const g=stGoal(T),km=(+a.distance||0)/1000,mins=(+a.moving_time||0)/60,r=g.km?km/g.km:g.min?mins/g.min:1;
-  return {v:'done',L:stLogPlan(a,T),pn,k,r,goal:g.km?g.km+' km':g.min?g.min+' min':'',got:g.km?(Math.round(km*10)/10)+' km':Math.round(mins)+' min'}}
+  return {v:'done',easy:stEasy(a,T.items),L:stLogPlan(a,T),pn,k,r,goal:g.km?g.km+' km':g.min?g.min+' min':'',got:g.km?(Math.round(km*10)/10)+' km':Math.round(mins)+' min'}}
  return {v:'other',T,pn,pk,k,L:stLogExtra(a,{xt:pn})}}
 function stStats(a){const km=(+a.distance||0)/1000,mv=+a.moving_time||0,mm=x=>Math.floor(x/60)+':'+String(Math.round(x%60)).padStart(2,'0'),k=stKind(a.sport_type||a.type);
  return [km>=.1?(Math.round(km*100)/100)+' km':'',mv?mm(mv):'',km>=.5&&mv&&(k==='run'||k==='walk')?mm(mv/km)+' /km':'',a.average_heartrate?Math.round(a.average_heartrate)+' bpm':''].filter(Boolean).join(' · ')}
+// an easy run that wasn't easy is the most common mistake there is, so say it while it's fresh. Same reading of the plan as easyRule in the Forge
+function stEasy(a,items){const n=String(((items||[]).find(e=>/\/km/.test(e.note||''))||{}).note||''),m=n.match(/^\s*(\d{1,2}):(\d\d)\s*[-–]\s*(\d{1,2}:\d\d)\s*\/km/),h=(n.match(/HR (?:under|below) (\d{2,3})/i)||[])[1],km=(+a.distance||0)/1000,mv=+a.moving_time||0,hr=Math.round(+a.average_heartrate||0);
+ if(!m||!/\beasy\b/i.test(n)||/\bat \d{1,2}:\d\d|\blast \d/i.test(n)||km<.5||!mv||stKind(a.sport_type||a.type)!=='run')return '';const lo=+m[1]*60+ +m[2],pc=mv/km,rg=`${m[1]}:${m[2]} to ${m[3]}`;
+ if(pc<lo-3)return `<p style="margin-top:8px"><b>${Math.round(lo-pc)} s/km too fast.</b> The plan says ${rg}. Easy runs are what let the hard ones work, so hold back next time.</p>`;
+ if(h&&hr>=+h+2)return `<p style="margin-top:8px"><b>Good pace, but your heart rate ran high:</b> ${hr} against a limit of ${h}. Go slower next time, whatever the pace says.</p>`;
+ return `<p style="margin-top:8px"><b>That's how easy should look.</b> ${hr&&h?`Heart rate ${hr}, under ${h}.`:`The plan says ${rg}.`}</p>`}
 function stShow(a,res){const t=today(),need=gateOn(G,t)&&!hasPic(G,t,'train'),kn=STKN[res.k||stKind(a.sport_type||a.type)]||'session',P=$('strcp');if(!P)return;
  const head=`<div class="small" style="color:var(--forge)">From Strava${a.name?' · '+esc(String(a.name).slice(0,40)):''}</div><h2 style="font-size:25px;margin-top:4px">${esc(stStats(a)||stLabel(a))}</h2>`;
- const photo=need?`<button class="btn wide" data-stc="photo">Post your photo to bank it</button>`:`<button class="btn wide" data-stc="close">Done</button>`;
+ const photo=need?`<div style="display:grid;gap:8px"><button class="btn wide" data-stc="photo">Post your photo to bank it</button><button class="btn g wide" data-stc="close">Later</button></div>`:`<button class="btn wide" data-stc="close">Done</button>`;
  let body='',acts=photo;
  if(res.v==='attached')body=`<p>✓ Matched to the session you already logged: <b>${esc(res.name)}</b>. Strava's time and heart rate were added to it, so nothing doubles up.</p>`;
- else if(res.v==='done')body=`<p>✓ <b>Forge session done: ${esc(res.pn)}.</b>${res.goal&&(res.r>1.15||res.r<.85)?` ${res.r>1?'Longer':'Shorter'} than planned: ${esc(res.got)} against ${esc(res.goal)}, so it's logged as you did it.`:''} Your plan moves on to the next session.</p>`;
+ else if(res.v==='done')body=`<p>✓ <b>Forge session done: ${esc(res.pn)}.</b>${res.goal&&(res.r>1.15||res.r<.85)?` ${res.r>1?'Longer':'Shorter'} than planned: ${esc(res.got)} against ${esc(res.goal)}, so it's logged as you did it.`:''} Your plan moves on to the next session.</p>${res.easy||''}`;
  else if(res.v==='extra')body=`<p>Logged in the Forge as an extra ${kn}. It earns XP like any session.${res.rest?' Today was planned as a rest day, so keep the next one easy.':''}</p>`;
  else if(res.v==='other'){body=`<p>Not today's planned session. Today's plan was <b>${esc(res.pn)}</b>. This ${kn} is logged in the Forge as an extra.</p><p class="small muted" style="margin-top:8px">Did it replace ${esc(res.pn)}? If not, the Forge stays open until you do ${esc(res.pn)}.</p>`;
   acts=`<div style="display:grid;gap:8px"><button class="btn wide" data-stc="replaced">Yes, it replaced it</button><button class="btn g wide" data-stc="still">No, I'll still do it</button></div>`}
@@ -3744,14 +3771,16 @@ function stShow(a,res){const t=today(),need=gateOn(G,t)&&!hasPic(G,t,'train'),kn
   body=`<p>Today's plan is <b>${esc(res.pn)}</b>. Fill in what you lifted and it's logged in the Forge.</p><p class="small muted" style="margin-top:6px">Did something different? Rename an exercise to what you did, or add one. New names get their own history in the Forge.</p><div class="stlog">${ex.map((x,i)=>`<div class="stex"><input class="stn" maxlength="60" value="${esc(x.n)}" aria-label="Exercise name">${(x.sets||[]).map((z,j)=>`<div class="strow"><span class="small muted">Set ${j+1}</span><input inputmode="decimal" data-sw="${i}.${j}" value="${esc(z[0]||'')}" placeholder="kg" aria-label="${esc(x.n)} set ${j+1} weight"><span class="small muted">×</span><input inputmode="numeric" data-sr="${i}.${j}" value="${esc(String(z[1]||'').replace(/[^0-9]/g,''))}" placeholder="reps" aria-label="${esc(x.n)} set ${j+1} reps"></div>`).join('')}</div>`).join('')}</div>`;
   acts=`<div style="display:grid;gap:8px"><button class="btn g wide" data-stc="addex">+ Add an exercise</button><button class="btn wide" data-stc="savegym">Save session</button><button class="btn g wide" data-stc="asextra">Log it as an extra workout</button></div>`}
  P.innerHTML=head+body+`<div style="margin-top:14px">${acts}</div>`;P._a=a;P._r=res;P._h=head;$('strc').hidden=false}
-function stNext(){if(typeof modalUp==='function'&&modalUp())return;const x=STQ.shift();if(x)stShow(x.a,x.res)}
+// comes before the plain photo prompt (nextSnap waits for it), because it asks for the photo itself
+function strNext(){if(typeof modalUp==='function'&&modalUp())return;const x=STQ.shift();if(x)stShow(x.a,x.res)}
 function stAfterSync(cur){const t=today(),seen=get(STR_SEEN)||{},fresh=(cur.acts||[]).filter(a=>a.start_date_local.slice(0,10)===t&&!a.back&&!a.late&&!seen[a.id]);if(!fresh.length)return;
- fresh.forEach(a=>{seen[a.id]=Date.now();const res=stDecide(a);if(res)STQ.push({a,res})});put(STR_SEEN,seen);SYNC.scan();render();stNext()}
+ STHOLD=1;try{fresh.forEach(a=>{const res=stDecide(a);if(res&&res.v==='wait')return;seen[a.id]=Date.now();if(res)STQ.push({a,res})});put(STR_SEEN,seen);SYNC.scan();strNext()}finally{STHOLD=0}render()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-stc]');if(!b)return;const P=$('strcp'),a=P._a,res=P._r,act=b.dataset.stc,t=today();
  const finish=label=>{const need=act!=='still'&&act!=='asextra'&&gateOn(G,t)&&!hasPic(G,t,'train');SYNC.scan();render();
   if(need){P.innerHTML=(P._h||'')+`<p>✓ ${esc(label||'Logged in the Forge.')}</p><div style="margin-top:14px;display:grid;gap:8px"><button class="btn wide" data-stc="photo">Post your photo to bank it</button><button class="btn g wide" data-stc="close">Later</button></div>`}
-  else{$('strc').hidden=true;toast('<b>Logged in the Forge</b>'+esc(label||''),'forge');stNext()}};
- if(act==='close'){$('strc').hidden=true;stNext();return}
+  else{$('strc').hidden=true;toast('<b>Logged in the Forge</b>'+esc(label||''),'forge');strNext()}};
+ if(act==='close'||act==='photo')SNAPQ=SNAPQ.filter(i=>i.k!=='q:train'); // asked here already
+ if(act==='close'){$('strc').hidden=true;strNext();nextSnap();return}
  if(act==='photo'){$('strc').hidden=true;const L=(get('tb.v2')||{}).logs||[],lg=L.filter(l=>String(l.sid)===String(a.id)).pop();openSnap({k:'q:train',z:'forge',label:lg&&lg.pid!=='other'?stName(lg.name):devPub(a.sport_type||a.type),xp:100});return}
  if(act==='replaced'){stReplaced(res.T,res.L);finish(`Plan moved on: ${res.pn} counted as replaced.`);return}
  if(act==='still'){finish(`${res.pn} is still on for today.`);return}
@@ -3767,7 +3796,7 @@ async function stSync(force){if(!stravaOn()||STBUSY||DEMO||!window.MC_SB||!SYNC.
  try{const after=s.last&&s.acts.length?Math.floor(s.last/1000)-7*86400:0,j=await stCall('activities',after?{after}:{});
   const cur=getSt();if(!cur.athlete){STBUSY=0;renderStrava();return}
   const n=stAdd(cur,j.activities);if(j.athlete&&j.athlete.name)cur.athlete=j.athlete;cur.last=Date.now();put(SK,cur);SYNC.scan();STBUSY=0;
-  if(n.now)stAfterSync(cur);render()}
+  stAfterSync(cur);render()}
  catch(e){STBUSY=0;STERR=e.message||'Sync failed';if(e.code==='not_connected'||e.code==='strava_auth'){const cur=getSt();cur.athlete=null;put(SK,cur);SYNC.scan()}renderStrava()}}
 async function stBoot(){try{pushCheck()}catch(e){}if(!stravaOn()||DEMO)return;let p=null;try{p=JSON.parse(sessionStorage.getItem(ST_CODE)||'null');sessionStorage.removeItem(ST_CODE)}catch(e){}
  if(p&&p.code){STBUSY=1;renderStrava();try{const j=await stCall('exchange',{code:p.code,scope:p.scope}),cur=getSt();cur.athlete=j.athlete;cur.last=0;put(SK,cur);SYNC.scan();STBUSY=0;toast('<b>Strava connected</b>'+esc(j.athlete&&j.athlete.name||''),'forge');await stSync(true)}
@@ -3974,14 +4003,14 @@ function rmPlan(){
  let tz='Australia/Sydney';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}
  return{tz,prefs:rmPrefs(),days,food:{[t]:m},lab:on('lab',t),t:{d:t,q,streak:S.streak||0,left:Q.filter(x=>!x.extra&&!x.setup&&!x.ok).length,ph:photoDue(t).length,z,ck:(q=>q?{k:q.k,n:STK[q.k].n,m:q.m}:null)(stDue())}}}
 let RMT=0,RMLAST='',RMOPEN=0;
-function rmQueue(now){wtQueue();clearTimeout(RMT);RMT=setTimeout(rmPub,now?300:4000)}
+function rmQueue(now){wtQueue();hwQueue();clearTimeout(RMT);RMT=setTimeout(rmPub,now?300:4000)}
 async function rmPub(){if(NAT()){try{if(!PUSHON||DEMO)return;const p=rmPlan();if(!p)return;const j=JSON.stringify(p)+Math.floor(Date.now()/6e5);if(j===RMLAST)return;RMLAST=j;await NAT().plan(NAT().nudges(p))}catch(e){}return}try{if(!PUSHON||!window.MC_SB||DEMO)return;const p=rmPlan();if(!p)return;const j=JSON.stringify(p),vis=document.visibilityState==='visible',stale=vis&&Date.now()-RMOPEN>10*60000;
  if(j===RMLAST&&!stale)return;const row={...p,updated_at:new Date().toISOString()};if(vis){row.opened_at=row.updated_at;RMOPEN=Date.now()}
  const{error}=await window.MC_SB.from('push_plan').upsert(row,{onConflict:'user_id'});if(!error)RMLAST=j}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')rmPub();else rmQueue(1)});
 setInterval(()=>{if(document.visibilityState==='visible')rmQueue()},5*60000);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-push]');if(!b)return;if(b.dataset.push==='on')pushOn();else if(b.dataset.push==='test')pushTest();else pushOff()});
-function stSetHTML(){if(!SCFG())return '';return `<h3>Connections</h3><p class="small muted">Link your training apps so sessions log themselves.</p><div id="stset">${stravaOn()?stPanelHTML():'<div class="tg"><div><b style="color:var(--ink)">Strava</b><span>Coming soon. Garmin and most watches will connect through it.</span></div></div>'}</div><div id="gmset">${gmPanelHTML()}</div><div id="wtset">${wtPanelHTML()}</div><div id="pushset">${pushHTML()}</div>`}
+function stSetHTML(){if(!SCFG())return '';return `<h3>Connections</h3><p class="small muted">Link your training apps so sessions log themselves.</p><div id="stset">${stravaOn()?stPanelHTML():'<div class="tg"><div><b style="color:var(--ink)">Strava</b><span>Coming soon. Garmin and most watches will connect through it.</span></div></div>'}</div><div id="gmset">${gmPanelHTML()}</div><div id="wtset">${wtPanelHTML()}</div><div id="hwset">${hwPanelHTML()}</div><div id="pushset">${pushHTML()}</div>`}
 function renderStrava(){try{const on=stravaOn()&&!DEMO,c=$('stravacard');if(c){c.hidden=!on;if(on)c.innerHTML=stCardHTML()}const p=$('stset');if(p&&stravaOn())p.innerHTML=stPanelHTML()}catch(e){}}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-strava]');if(!b||DEMO)return;const k=b.dataset.strava;
  if(k==='connect'){if(STBUSY){e.preventDefault();return}try{const st=new URL(b.href).searchParams.get('state');sessionStorage.setItem(ST_STATE,st);localStorage.setItem(ST_STATE,JSON.stringify({st,at:Date.now()}))}catch(x){}return}
@@ -4017,6 +4046,47 @@ document.addEventListener('submit',async e=>{if(!e.target||e.target.id!=='wtform
  WTBUSY=1;WTERR='';renderWatch();try{const j=await wtCall('link',{code});wtLinked(j.u);toast('<b>Watch linked</b>your sessions are on their way','forge')}catch(x){WTERR=x.message}WTBUSY=0;renderWatch()});
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-watch]');if(!b||DEMO||WTBUSY)return;if(!confirm('Unlink your watch? It stops getting your sessions until you link it again.'))return;
  WTBUSY=1;WTERR='';renderWatch();try{await wtCall('unlink');wtClear();toast('<b>Watch unlinked</b>','forge')}catch(x){WTERR=x.message}WTBUSY=0;renderWatch()});
+// ---------- Home Screen widget: the next meal with "Ate it", what's left to eat, and the day's session (supabase/functions/widget) ----------
+// Linked with a code, like the watch. The app sends the next 7 days to widget_plan. A tap on the widget waits in widget_taps until the app
+// opens, and the Lab writes it into the food log here, so the server never touches anyone's saved data.
+let HWBUSY=0,HWERR='',HWT=0,HWRUN=0,HWTAPS=0;
+const hwGet=k=>{try{return localStorage.getItem('mc.widget.'+k)||''}catch(e){return ''}},hwPut=(k,v)=>{try{v?localStorage.setItem('mc.widget.'+k,v):localStorage.removeItem('mc.widget.'+k)}catch(e){}};
+const hwOn=()=>hwGet('on')==='1'&&!DEMO&&hwGet('u')===(GMUID||hwGet('u'));
+async function hwCall(action,extra){const c=SCFG(),se=await gmSession();if(!se)throw new Error('Sign in first');
+ let r;try{r=await fetch(c.SUPABASE_URL+'/functions/v1/widget',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+se.access_token,apikey:c.SUPABASE_KEY},body:JSON.stringify({action,...(extra||{})})})}catch(e){throw new Error("Can't reach the server. Check your connection.")}
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||(r.status===404?'The widget server isn\'t set up yet':'Server error'));return{...j,u:se.user.id}}
+function hwPlan(lab){const days=lab||{},T=today();
+ if(on('forge')){let W=[];try{W=JSON.parse(localStorage.getItem('mc.watch.v1')||'[]')}catch(e){}
+  for(const x of W){if(!x.d||x.d<T||x.d>addD(T,6))continue;const D=days[x.d]=days[x.d]||{};(D.r=D.r||[]).length<3&&D.r.push({k:String(x.k||'gym'),n:String(x.n||'').slice(0,40),h:String(x.h||'').slice(0,40),...(x.z?{z:1}:{})})}}
+ return{v:1,days}}
+// taps first, then the plan, then clear the taps: the widget never shows a meal as open again in between
+async function hwSync(taps){if(!hwOn()||HWRUN||!window.MC_SB||document.hidden||!SYNC.pulled)return;HWRUN=1;
+ try{const se=await gmSession();if(!se||se.user.id!==hwGet('u'))return;const sb=window.MC_SB;let L=[];
+  if(taps||Date.now()-HWTAPS>60000){const r=await sb.from('widget_taps').select('day,pk,eaten,at,meal').order('at');if(r.error)throw r.error;L=r.data||[];HWTAPS=Date.now()}
+  let lab=null,n=0;if(on('lab')){const f=await mount('lab',$('v-lab')),w=f&&f.contentWindow;if(!w||!w.labWidget)throw new Error('the Lab is still loading');if(L.length)n=w.labWidgetTaps(L);lab=w.labWidget()}else L=[];
+  if(on('forge')){const f=await mount('forge',$('v-forge')),w=f&&f.contentWindow;if(!w||!w.forgeToday)throw new Error('the Forge is still loading');w.forgeToday()}
+  if(n){SYNC.scan();render();toast(`<b>From your widget</b>${n===1?'1 meal':n+' meals'} updated`,'lab')}
+  const v=JSON.stringify(hwPlan(lab)),k=today()+v;
+  if(k!==hwGet('sent')||L.length){const{error}=await sb.from('widget_plan').upsert({user_id:se.user.id,data:JSON.parse(v),updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;hwPut('sent',k);hwPut('at',String(Date.now()))}
+  for(const x of L)await sb.from('widget_taps').delete().eq('day',x.day).eq('pk',x.pk).eq('at',x.at);
+  HWERR='';
+ }catch(e){HWERR='Couldn\'t update your widget. Trying again next time you open the app'}finally{HWRUN=0;renderWidget()}}
+function hwQueue(){if(!hwOn())return;clearTimeout(HWT);HWT=setTimeout(hwSync,2500)}
+addEventListener('mc:synced',()=>setTimeout(()=>hwSync(1),1500));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>hwSync(1),1200)});
+function hwLinked(u){hwPut('on','1');hwPut('u',u);hwPut('sent','');hwSync(1)}
+// a new phone doesn't know yet whether a widget is linked: asked when the settings row is first drawn
+let HWCHK=0;async function hwCheck(){if(HWCHK||DEMO||!GMUID||hwOn())return;HWCHK=1;try{const j=await hwCall('status');if(j.linked)hwLinked(j.u)}catch(e){}}
+function hwPanelHTML(){if((!GMUID||DEMO)&&!hwOn())return '';setTimeout(hwCheck,0);const err=HWERR?`<p class="small err" style="margin:8px 0 0">${esc(HWERR)}</p>`:'';
+ if(hwOn())return `<div class="tg"><div><b style="color:var(--ink)">Home Screen widget${gmPill('Linked','var(--lab)')}</b><span>Your next meal and today's session${+hwGet('at')?` · sent ${esc(stAgo(+hwGet('at')))}`:''}</span></div><button class="btn g s" data-widget="off"${HWBUSY?' disabled':''}>Unlink</button></div>${err}`;
+ return `<div class="tg"><div><b style="color:var(--ink)">Home Screen widget</b><span>Got the Stay Delusional widget? Tap Get code on it and type the code here.</span></div></div>
+ <form id="hwform" style="display:flex;gap:8px;margin:10px 0 0"><input id="hwcode" maxlength="7" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Code" aria-label="Code on your widget" style="flex:1;min-width:0;max-width:170px;font-size:16px;letter-spacing:.14em;text-transform:uppercase"><button class="btn s"${HWBUSY?' disabled':''}>${HWBUSY?'Linking…':'Link widget'}</button></form>${err}`}
+function renderWidget(){const p=$('hwset');if(!p)return;const i=$('hwcode'),v=i&&i.value,f=i&&document.activeElement===i;p.innerHTML=hwPanelHTML();const n=$('hwcode');if(n&&v)n.value=v;if(n&&f)n.focus()}
+document.addEventListener('submit',async e=>{if(!e.target||e.target.id!=='hwform')return;e.preventDefault();if(HWBUSY||DEMO)return;const code=$('hwcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(code.length!==6){HWERR='The code is 6 letters and numbers';renderWidget();return}
+ HWBUSY=1;HWERR='';renderWidget();try{const j=await hwCall('link',{code});hwLinked(j.u);toast('<b>Widget linked</b>now tap Done on the widget','lab')}catch(x){HWERR=x.message}HWBUSY=0;renderWidget()});
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-widget]');if(!b||DEMO||HWBUSY)return;if(!confirm('Unlink your widget? It stops working until you link it again.'))return;
+ HWBUSY=1;HWERR='';renderWidget();try{await hwCall('unlink');['on','u','sent','at'].forEach(k=>hwPut(k,''));HWCHK=1;toast('<b>Widget unlinked</b>','lab')}catch(x){HWERR=x.message}HWBUSY=0;renderWidget()});
 // ---------- Garmin: the owner's personal Garmin Connect, through the "garmin" Edge Function ----------
 // Garmin's Personal API key is for one person's own data, so only the app's owner is live. The key never reaches the
 // browser (it's a Supabase secret), and the owner's id isn't in any public file: the function answers 403 not_owner to

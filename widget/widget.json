@@ -1,0 +1,33 @@
+{
+ "skill": "97be1c24.054057fb",
+ "harness": "1.1",
+ "name": "Stay Delusional",
+ "prompt": "Make a widget for my Stay Delusional app that is genuinely good to use, not a waste of space: the next planned meal with one tap to log it, what is left to eat today, and today's training session",
+ "look": {
+  "level": 3,
+  "style": "Day bar",
+  "idea": "What I eat next, and log it",
+  "hero": "The next meal over a bar with a block per meal, solid once eaten",
+  "archetype": "headline",
+  "palette": "black, off-white, gold",
+  "type": "default"
+ },
+ "hosts": [
+  "dfqnzshyxxysrmofgsfq.supabase.co"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 30
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

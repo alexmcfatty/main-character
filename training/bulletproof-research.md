@@ -4,8 +4,10 @@ Ten 4-week add-ons (feet, ankles, knees, hips and groin, hamstrings, lower back,
 
 ## How a block joins a program
 - 12 sessions, 3 a week. Progress is counted from logged sessions, not the calendar, so a missed week costs nothing.
-- `bpWeek()` picks the sessions: lifting days first, days spread out, at most 2 blocks in one session. Leg-tiring blocks avoid the day before hard legs or a hard or long run. Nothing is added in race, taper or test weeks. Lighter weeks get half the sets.
-- Balance, mobility and holds go before the main work. Anything tiring goes after, so it never weakens the main lifts.
+- `bpWeek()` picks the sessions: lifting days first, days spread out, at most 2 blocks in one session. Nothing is added in race, taper or test weeks. Lighter weeks get half the sets.
+- **The main program comes first (Alex, 30 December 2026: "wall sits on the same day as a long run would be cooked").** `bpDays()` marks the days that have to stay fresh: a long or hard run, ride, row or hike and the day before it, the two days before a race, and the day before heavy legs. Knees, hips and hamstrings never land there, or on two days running, or before a later leg session the same day. Feet, ankles and back can, but lose their tiring moves (`BPT`), with "Do it all" to bring them back.
+- When the plan puts a hard run and leg lifting on one day, a leg block can join the lifting at half the sets. Plans with something hard nearly every day get one half-size go a week, after a hard session with an easy day next.
+- Balance, mobility and light holds go before the main work. Anything tiring for that session goes after it, max tests such as the wall sit included, so it never weakens the main lifts. Test scores are therefore taken a bit tired, both times.
 - A session that needs a gym gets the gym version. Any other session gets the version for the kit the person has at home.
 - An exercise already in that day's session is not added twice.
 - Up to 3 blocks at once. After 12 sessions: keep it once a week, run it again, or stop.
@@ -56,3 +58,10 @@ Only listed where it does something the block can't. Links are Amazon Australia 
 - **Barefoot shoes:** Ridge 2019 above. Whitin was the budget pick and Vivobarefoot Primus Lite IV the men's top pick, both with wide toe boxes, at https://www.outdoorgearlab.com/topics/shoes-and-boots/best-barefoot-shoes . Prices from https://adventureco.com.au/blogs/barefoot-hub/best-minimalist-shoes-australia-2026-barefoot-buyers-guide (a shop). Fast switching caused more bone stress in 36 runners: https://news.byu.edu/news/whoa-there-quick-switch-barefoot-shoes-can-be-bad-bone
 - **Balance board:** 522 athletes after a sprain, 22% against 33% re-sprained in a year. https://pmc.ncbi.nlm.nih.gov/articles/PMC2714677
 - **Left out:** neck harness, jaw trainers, FlexBar, Nordic strap: not needed, or not enough evidence.
+
+## Drawings, hold timer, "Something feels off" and the body map (30 December 2026)
+- **Drawings:** `MV` and `moveArt()`. Every move in a block has one. Drawn in code from joint angles, checked by eye against the written cue, not traced from photos. A new block move needs its own `MV` line.
+- **Hold timer:** any set written in seconds (up to 5 minutes). Does both sides, then ticks the set.
+- **Something feels off:** `S.sore`. A bit stiff changes nothing, "some moves" swaps, "most things" leaves out. Which moves load which part (`SORE`) is coaching judgement. Alex's rule: not soft, and never sends anyone to a physio unless it's absolutely necessary. So that only comes up for real warning signs the person picks themselves, or after 3 weeks at the worst level without improving.
+- **Training with some pain is fine:** 5 out of 10 or less, back to normal by next morning (https://pmc.ncbi.nlm.nih.gov/articles/PMC7905015). In long-term pain, exercise that hurt a bit did slightly better in the short term than pain-free exercise and no worse later (Smith 2017, https://nottingham-repository.worktribe.com/OutputFile/898375).
+- **Four steps or bone pain:** the Ottawa rules for an X-ray, https://www.aafp.org/pubs/afp/issues/2004/1015/p1535.html . The other warning signs are standard first-aid knowledge, not looked up one by one.
