@@ -100,7 +100,7 @@ def spin(objs, cx, cy, deg):
 class group:
     """with group() as g: ...build... ; then g.objs holds everything made inside (for spin / transform)."""
     def __enter__(s): s.b = set(bpy.data.objects); s.objs = []; return s
-    def __exit__(s, *a): s.objs = [o for o in bpy.data.objects if o not in s.b]
+    def __exit__(s, *a): s.objs = [o for o in bpy.data.objects if o not in s.b and not o.get('src')]
 def xform(objs, x=0, y=0, z=0, scale=1., rot=0, tilt=0, tiltaxis='x', about=(0, 0, 0)):
     """Scale and tilt/turn about a point, then shift by x,y,z."""
     bpy.context.view_layer.update(); c = G(*about); ax = Vector((1, 0, 0)) if tiltaxis == 'x' else Vector((0, -1, 0))
