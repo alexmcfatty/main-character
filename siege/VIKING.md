@@ -72,18 +72,28 @@ hall's age. pack.py also draws a thin dark edge round every building and warrior
 ## The warriors (keys stay). Levels 1 to 5 go from rags and wood to gold and runes, bigger each time
 | key | Name | Look | Power that fits it |
 |---|---|---|---|
-| brawler | Bjorn | short and wide, enormous orange beard and hair, two axes | the angrier (more hurt) the faster the swing |
+| brawler | Bjorn | massive berserker, wild orange mane and beard, fur on one shoulder, two axes | the angrier (more hurt) the faster the swing |
 | archer | Astrid Longshanks | shield-maiden on stilts, big bow | long range; steps over spike pits and black ice |
 | breaker | Olaf the Fuse | wearing the powder barrel, lit fuse on the head | runs at a wall and goes off |
 | heavy | Halvar the Hill | giant hiding behind somebody's front door, swinging a leg of ham | the door takes a good part of bolts and arrows |
 | blur | Sigrun Ramrider | wild red hair, riding the ram Gruff, hits with a frying pan | jumps straight over walls |
 | warden | The Jarl | inside a whole bear skin, sword and great horn | hero: **Thunder Call** stops everything |
-| glider | Brynhild | opera singer with small wings and a horned helmet | flies; defences hit by the song slow down |
+| glider | Brynhild | opera singer with big white wings, a winged gold helmet, spear and shield | flies; defences hit by the song slow down |
 | mender | Eir | granny with a cauldron of glowing stew and a ladle | heals |
 | shade | Skuld | disguised as a berry bush until the daggers come out | hidden until the first hit |
 | spark | Thora | hair standing on end, forked staff, lightning | chain lightning; Thor's Stone barely tickles |
 | titan | Grimnir the Empty | walking suit of armour with a furnace inside and nobody in it, swings an anchor | shrugs off fire; Frost Horn hurts far more |
 | thief | Ketil and Muninn | tall, thin, big nose, ochre hood, sack; the raven does the stealing | robs stores |
+**The look (Alex, 30 December):** heroic cartoon builds, not toys. Small heads, real muscle, sharp faces, big hands, layered leather and steel, everything clean, smooth and bright.
+Big-headed, stumpy, vinyl-toy versions were turned down. Weapons have to be used: bows draw and let go, axes and clubs swing from behind the head to the ground.
+
+**How they are made:** `render/m_glb.py` and `render/crew.py`. A picture of each warrior (drawn from a written description, empty hands, arms held out) was turned into a 3D model with a skeleton in Meshy.
+The run and walk belong to each model; the idle, win and fall come from one shared set (`lib.*.glb`) put on every skeleton. `fists()` curls the open hands round a handle.
+`crew.py` says who carries what and holds the attack poses. Weapons, stilts, wings, the raven, the bush and the furnace glow are made in code, so they change with the level; the leather and iron
+in the model's own colours are repainted per level (`LEATHER`, `IRON`). Level 1 raw hide, 2 brown, 3 as drawn, 4 blue, 5 red and gold; the Jarl's bear goes black, then white.
+The models are too big for the repo. They sit in the project files (`viking-village/models/final/warriors-glb.tar`); unpack them into a folder and set `GLB_DIR` to it.
+Render with `VK_OUT=/tmp/crew python render/m_glb.py --final archer:3`, pictures and portrait of one warrior at one level, about a minute.
+
 Friendly dry Australian humour stays; the jokes just live in a Viking village now. No Marvel looks for Thor, Odin or Loki.
 
 ## Words

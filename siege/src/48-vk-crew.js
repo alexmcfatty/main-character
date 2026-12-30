@@ -3,7 +3,7 @@
 // (f = towards the viewer, b = away; mirrored for left). 'face.<key>_<level>' is the portrait. All twelve share one scale, so
 // HERO.draw's h (standing height in tiles) over HERO.h(k)*HERO.sz(level) is simply how much to shrink the picture.
 const HERO=(()=>{
-const HT={brawler:1.06,archer:1.5,breaker:1.24,heavy:1.3,blur:1.3,warden:1.3,glider:1.14,mender:1.1,shade:.98,spark:1.25,titan:1.72,thief:1.25};
+const HT={brawler:1.18,archer:1.3,breaker:.95,heavy:1.3,blur:1.22,warden:1.28,glider:1.2,mender:.95,shade:1.02,spark:1.1,titan:1.6,thief:1.36};
 const SZ=[1,.86,.93,1,1.08,1.17],NF={run:8,atk:5,idle:2,win:2,fall:1},cl=(v,a,b)=>v<a?a:v>b?b:v,sin=Math.sin,PI=Math.PI;
 // the pictures are packed at nine tenths (SHR in m_crew.py)
 const TP=VKT*.9;

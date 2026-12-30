@@ -176,6 +176,8 @@ def face(name):
     pose_arms(arm, dict(lean=c.get('facelean', -14), head=c.get('facehead', -24), R=[.0, .3, -.4], L=[.0, .3, -.4]), c['tall']); dg = bpy.context.evaluated_depsgraph_get(); h = bone_m(arm, 'Head').translation; s = c.get('face', 2.7)
     M = Matrix.Translation((.5, -.5, 1.05+c.get('facey', 0))) @ Matrix.Rotation(-math.radians(24), 4, 'Z') @ Matrix.Rotation(math.pi/2, 4, 'Z') @ Matrix.Scale(s, 4) @ Matrix.Translation((-h.x, -h.y, -h.z-.14))
     for o in ms: bake(o, M, dg, l)
+    for w in c.get('weapons', []):
+        if w.get('face'): hold(w, arm, M, dg, l, 'idle', 0, 0)
 def shots(ns, tw, out, spp, *a):
     _C.clear(); _L.clear(); FIST.clear(); r0 = mc.reset
     return mc.shots([(n, lambda n=n: model(n)) for n in ns], tw, out, spp, *a)

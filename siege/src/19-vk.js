@@ -3,10 +3,12 @@
 // pictures is wanted; single pictures are decoded only when drawn. vkHas(name): does it exist. vkImg(name): the image, or null while it loads.
 const VKF={},VKI=new Map(),VKC=new Map();let VKMISS=0,VKQ=0,vkPx=0;
 const vkSplit=n=>{const i=n.search(/[._]/);return i<0?[n,'']:[n.slice(0,i),n.slice(i)]};
+// a warrior's moves come in one file per level (about 300 KB), so a phone only fetches the level it shows
+const vkFile=n=>{const [g,r]=vkSplit(n),m=/^\.(?:run|atk|idle|win|fall)[fb]_(\d)/.exec(r);return m?g+'_'+m[1]:g};
 const vkMeta=n=>{const [g,r]=vkSplit(n);return VKD[g]&&VKD[g][r]||null},vkHas=n=>!!vkMeta(n);
 function vkPack(g){return VKF[g]||(VKF[g]=fetch('vk/'+g+'.pack').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{setTimeout(()=>{delete VKF[g]},5000);return null}))}
 function vkImg(n){const s=VKI.get(n);if(s){s.u=TIME;if(s.ok)return s.i;VKMISS++;return null}const m=vkMeta(n);if(!m)return null;VKMISS++;
- const q={ok:0,i:null,u:TIME};VKI.set(n,q);vkPack(vkSplit(n)[0]).then(b=>{if(!b){VKI.delete(n);return}const u=URL.createObjectURL(new Blob([new Uint8Array(b,m[0],m[1])],{type:'image/webp'})),i=new Image();
+ const q={ok:0,i:null,u:TIME};VKI.set(n,q);vkPack(vkFile(n)).then(b=>{if(!b){VKI.delete(n);return}const u=URL.createObjectURL(new Blob([new Uint8Array(b,m[0],m[1])],{type:'image/webp'})),i=new Image();
   i.onload=()=>{q.ok=1;q.i=i;URL.revokeObjectURL(u);vkArrived(n)};i.onerror=()=>{URL.revokeObjectURL(u);VKI.delete(n)};i.src=u});return null}
 // a picture arrived: anything already cached without it is drawn again (at most a few times a second)
 const VKNEW=new Set();function vkArrived(n){VKNEW.add(vkSplit(n)[0]);if(VKQ)return;VKQ=setTimeout(()=>{VKQ=0;const G2=new Set(VKNEW);VKNEW.clear();
