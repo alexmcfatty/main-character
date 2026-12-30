@@ -42,7 +42,7 @@ if __name__ == '__main__':
         q = re.fullmatch(r'([a-z]+)_(\d+)(?:_0)?', n)
         if q: H.setdefault(q[1], {})[int(q[2])] = z
     for f in (ROOT/'vk').glob('*.pack'):
-        if f.stem not in G: f.unlink()
+        if f.stem not in G and f.stem+'_1' in G: f.unlink()      # a warrior's old single file
     for g, a in G.items(): (ROOT/'vk'/(g+'.pack')).write_bytes(a)
     hs = {g: [h.get(l, max(h.values())) for l in range(1, max(h)+1)] for g, h in H.items()}
     (ROOT/'src'/'19-vk-data.js').write_text('// Made by siege/render/pack.py. VKD: group -> picture -> [start, bytes, w, h, ax, ay] in siege/vk/<group>.pack; VKH: height of each building by level.\nconst VKT='+str(T)+',VKD='+json.dumps(idx, separators=(',', ':'))+',VKH='+json.dumps(hs, separators=(',', ':'))+';\n')
