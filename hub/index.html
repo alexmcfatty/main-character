@@ -2993,6 +2993,8 @@ function dayPlan(){const P=G.dp;if(DEMO||!P||!S||!S.R)return null;const t=today(
   const M=[[0,R5(br),A?'Refuel after training':''],[1,lu,nn?'Refuel after training':B&&B.s-lu<150&&B.s>lu?'Carbs for the session coming up':''],[2,R5(sn),B&&sn<B.s?'Fuel before training':''],[3,di,B&&di>=B.e&&di-B.e<180?'Refuel after training':'']],known=!!(G.ptgt||+((get('hub.profile.v1')||{}).kg)>30),left=Math.max(0,pTgt()-sumP(t)),open=M.filter(m=>!had.has(m[0])&&m[1]>now-60),W=m=>m[0]===2?.6:1,tw=open.reduce((a,m)=>a+W(m),0)||1;
   M.forEach(m=>{const h=had.has(m[0]),o=open.includes(m),g=Math.min(60,R5(left*W(m)/tw));add(m[1],'lab',MEALN[m[0]],h?'Logged':o?[known&&g>=5?`About ${g} g protein`:known?'Protein target hit':'Get some protein in',m[2]].filter(Boolean).join(' · '):'Not logged',h,'data-qlab="log"')})}
  {const q=Q.find(x=>x.id==='walk');if(q&&(q.auto||!(f&&f.id==='recover')))add(null,'engine',q.t,q.sub,q.ok,q.auto?'data-qgo="engine"':'data-dpx="walk"')}
+ // the Forge's bulletproofing blocks: one small thing a day each, ticked over there
+ if(T&&T.date===t&&Array.isArray(T.bp))T.bp.forEach(b=>add(null,'forge','Bulletproof: '+b.n,b.day,b.ok,'data-qgo="forge"'));
  // habits, split by when they make sense. "Any time" ones sit in one row at the bottom
  [['dojo','ds','standards'],['sanctum','sn','practices']].forEach(([z,k,w])=>{const src=S.R[k];if(!on(z,t)||!src)return;const dn=new Set((src.done||{})[t]||[]),G3={am:[],pm:[],any:[]},fx=pa(z);dueOn(src,t).forEach(h=>G3[DPSLOT(h.n||'')].push(h));
   const at={am:up+(z==='dojo'?0:15),pm:bed-(z==='dojo'?45:30),any:null},lb={am:'Morning ',pm:'Evening ',any:'All-day '};

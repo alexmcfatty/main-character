@@ -12,7 +12,7 @@ Ten 4-week add-ons (feet, ankles, knees, hips and groin, hamstrings, lower back,
 - The scheduling rules, the doses and the weekly progression are coaching judgement, not studied as a package.
 
 ## The ancestral version (30 December 2026, Alex's ask)
-The moves were rebuilt around how each joint was used before shoes, chairs and soft food. Exercises with trial evidence were kept (short foot, balance, step-down, Copenhagen, Nordic, external rotation, slow wrist lowering, direct neck work). "It is old" is a reason to like a move, not proof it prevents injury, and the app says so.
+The moves were rebuilt around how each joint was used before shoes, chairs and soft food. Exercises with trial evidence were kept. "It is old" is a reason to like a move, not proof it prevents injury, and the app says so.
 - **Feet:** Holowka 2018, 75 Tarahumara and 26 US men: arch 27% stiffer standing, low arches 1 of 75 against 8 of 26. https://pmc.ncbi.nlm.nih.gov/articles/PMC5829167 . Curtis 2021, minimal shoes for 6 months, toe strength up 57%, told not to run in them. https://pmc.ncbi.nlm.nih.gov/articles/PMC8452613/
 - **Ankles:** Twa tree climbers, over 45 degrees, longer calf fibres. https://pubmed.ncbi.nlm.nih.gov/23277565/
 - **Knees and hips:** Raichlen 2020, Hadza rest 9.9 h a day, about 18% of it squatting (the paper says roughly 2 h), more leg muscle activity than a chair. Sitting on the ground was not more active than a chair. https://pmc.ncbi.nlm.nih.gov/articles/PMC7132251
@@ -34,3 +34,25 @@ The moves were rebuilt around how each joint was used before shoes, chairs and s
 - **Elbows:** Yoon 2021, 6 studies, 429 people. Treatment evidence, not prevention. https://pmc.ncbi.nlm.nih.gov/articles/PMC8432114/
 - **Neck:** Conley 1997 and the concussion link, read through https://www.strongerbyscience.com/neck-strength-training/ (the paper itself was not opened).
 - **Jaw:** Kashiwazaki 2023, 2 months of daily gum raised bite force in older adults; size was not measured. https://pmc.ncbi.nlm.nih.gov/articles/PMC10607538/ . No good evidence that it changes a jawline. The 10-minute ceiling and the "skip it if" list are caution, not trial doses.
+
+## Second pass: which exercise is best (30 December 2026)
+Each block's exercises were checked against studies that compare exercises, and these changed:
+- **Feet:** toe pick-ups became a swap option; the heel raise now has the toes propped on a towel (Rathleff 2014, 48 people with plantar fasciitis: 29 points better than stretching at 3 months, no difference at 1, 6 or 12 months. https://www.painscience.com/biblio/strengthening-helps-plantar-fasciitis.html). Heavy toe flexor work nearly doubled toe strength in 7 weeks (Goldmann, 15 men, no control group. https://pubmed.ncbi.nlm.nih.gov/23106289). Walking in minimal shoes matched foot exercises for size and strength (Ridge 2019, 57 runners. https://pubmed.ncbi.nlm.nih.gov/30113521/).
+- **Ankles:** band push-outs added, because balance plus strength ranked best (9 trials, 366 people, outcome was inversion strength only. https://www.frontiersin.org/articles/10.3389/fbioe.2025.1691203/full). Bottom-half calf reps: medial gastrocnemius +15.2% against +6.7% full range (Kassiano 2023, 42 women; the lateral difference was not significant). Standing beat seated raises for the gastrocnemius (https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835).
+- **Knees:** reverse Nordic kept (26 people, no separate control group. https://read.qxmd.com/read/30293403/changes-in-rectus-femoris-architecture-induced-by-the-reverse-nordic-hamstring-exercises).
+- **Hips:** Copenhagen changed from holds to reps, as in the trials (review: https://pmc.ncbi.nlm.nih.gov/articles/PMC8486394).
+- **Hamstrings:** fewer Nordics (Presland 2018: 8 a week matched up to 100, 10 people a group). Loaded stretch: biceps femoris long head +19% against +5% for Nordics (42 men. https://pubmed.ncbi.nlm.nih.gov/38857522/). That trial used a machine, not the Romanian deadlift.
+- **Back:** no change. For existing pain Pilates and McKenzie ranked best (https://pubmed.ncbi.nlm.nih.gov/34538747/); deadlift programs did not beat gentler exercise (https://pubmed.ncbi.nlm.nih.gov/33626500/).
+- **Shoulders:** side-lying external rotation first: infraspinatus 43% against 26% standing (https://pmc.ncbi.nlm.nih.gov/articles/PMC3655748).
+- **Elbows:** wrist curls ahead of the pinch hold (https://www.strongerbyscience.com/grip/). The FlexBar twist looked very good for tennis elbow, but the trial was small and written by an employee of the maker, so it is not recommended as gear.
+- **Neck:** extensions build to 3 sets (Conley 1997: 19.5 to 22.0 cm2. https://scispace.com/papers/specificity-of-resistance-training-responses-in-neck-muscle-1f8n2zapdq). 10-second holds: Geary 2014, in https://pmc.ncbi.nlm.nih.gov/articles/PMC7838928
+- **Jaw:** gum moved from the session to an everyday habit, 5 minutes twice a day: bite force +22.6% in 4 weeks, 19 adults, no control group (https://pmc.ncbi.nlm.nih.gov/articles/PMC5893462/).
+
+The ancient moves (squat holds, crawls, carries, hangs, get-ups) have no head-to-head trials. They stay because Alex wants them and they are sensible, not because they are proven best.
+
+## Gear
+Only listed where it does something the block can't. Links are Amazon Australia searches with no affiliate code; Amazon product pages could not be read, so no single product there was checked.
+- **Toe spacers:** review of 10 small, mostly low-quality studies, https://pmc.ncbi.nlm.nih.gov/articles/PMC11727658/ : in 90 people, bunion angle 3.3 degrees better over 12 months against 1.9 worse without. No evidence found for people without bunions. No sleeping in them: a surgeon's advice in https://www.nbcnews.com/select/shopping/toe-separators-rcna341678 , although that trial did use them at night. Prices: Rogue $37, Correct Toes $75.99.
+- **Barefoot shoes:** Ridge 2019 above. Whitin was the budget pick and Vivobarefoot Primus Lite IV the men's top pick, both with wide toe boxes, at https://www.outdoorgearlab.com/topics/shoes-and-boots/best-barefoot-shoes . Prices from https://adventureco.com.au/blogs/barefoot-hub/best-minimalist-shoes-australia-2026-barefoot-buyers-guide (a shop). Fast switching caused more bone stress in 36 runners: https://news.byu.edu/news/whoa-there-quick-switch-barefoot-shoes-can-be-bad-bone
+- **Balance board:** 522 athletes after a sprain, 22% against 33% re-sprained in a year. https://pmc.ncbi.nlm.nih.gov/articles/PMC2714677
+- **Left out:** neck harness, jaw trainers, FlexBar, Nordic strap: not needed, or not enough evidence.
