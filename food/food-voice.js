@@ -1,5 +1,5 @@
 /* The Lab's voice logger. Say what you ate, it works out the foods and amounts on the phone (no AI service), then asks only what's missing.
-   Loaded after the Lab's own script and uses its foods, log and saved meals. Tests: food/tools/voice-tests.js */
+   Loaded after the Lab's own script and uses its foods, log and saved meals. Tests: food/tools/voice-tests.js, and voice-other-tests.js for the "Other" box and guesses */
 const VL=(()=>{
 /* ---------- what people call things. names ; food ; grams per unit ; usual serve in g ; flags
    units: e=one of them, then any unit word. flags: o organic is worth asking, a ask the amount if they didn't say, s small stuff, never ask,
@@ -18,7 +18,8 @@ prosciutto;a:18602006;e17 slice17;35;s
 chicken breast|chicken breasts|chicken tenderloins|breast fillet;a:18301010;e190 breast190 fillet190 palm120 tenderloin41;190;o a f r=a:18301009
 chicken thigh|chicken thighs|thigh fillet;a:18301023;e111 thigh111 fillet111 palm120;160;o a f r=a:18301022
 chicken|chook;?chicken;;170;o
-roast chicken|bbq chicken|rotisserie chicken|roast chook|chicken with skin;a:18301015;e200 palm120 quarter220 half440;200;o a
+roast chicken|charcoal chicken|nandos|nando|peri peri chicken|portuguese chicken|red rooster|bbq chicken|rotisserie chicken|roast chook|chicken with skin;a:18301015;e200 palm120 quarter220 half440;200;o a
+chicken maryland|maryland|chicken leg;a:18301015;e240;240;o a
 drumstick|chicken drumstick|drummie;a:18301017;e78;156;o a
 chicken wing|wing;a:18301033;e54;216;a
 chicken schnitzel|schnitzel|schnitty|snitty|chicken schnitty;a:18905005;e170;170;
@@ -57,7 +58,7 @@ kfc|kfc chicken|fried chicken|original recipe|popcorn chicken;a:18906006;e100 pi
 fish and chips;+battered fish,hot chips;;0;
 tuna|tinned tuna|canned tuna|tin of tuna;a:15401015;e95 can95 packet95;95;a
 sardines|sardine;a:15401010;e15 can90;90;a
-prawn|prawns;a:15201013;e13;100;a
+prawn|prawns|chilli prawns|garlic prawns;a:15201013;e13;100;a
 oyster;a:15202007;e12;72;a
 calamari|squid|salt and pepper squid|calamari ring;a:15504007;e22;150;a
 tofu;a:u172475;palm120 piece80 cup250;130;a
@@ -75,7 +76,7 @@ two minute noodles|2 minute noodles|instant noodles|mi goreng|maggi noodles;a:12
 pad thai;a:d12;serve413 plate413 bowl413;413;
 ramen;a:d13;serve840 bowl840;840;
 gnocchi;a:13512012;bowl350 plate350;350;a
-risotto;a:13510011;bowl350 plate350;350;a
+risotto|mushroom risotto|chicken risotto|pumpkin risotto|seafood risotto;a:13510011;bowl350 plate350;350;a
 quinoa;a:12101021;cup60 handful20;50;a
 couscous;a:12101012;cup158;158;a
 oats|porridge|rolled oats|oatmeal|overnight oats;a:12101016;cup82 bowl50 packet37 handful25 scoop40 tbsp7;50;a mk
@@ -127,7 +128,7 @@ kefir;p:kefir;cup250 glass200 shot50;200;o dr a
 cheese|cheddar|tasty cheese|cheddar cheese;a:19401003;e20 slice20 cup120 handful30 tbsp8;20;o s
 mozzarella;a:19401017;slice20 handful30 tbsp10 cup120 ball125;30;o s
 feta|fetta;a:19401007;cube5 tbsp13 handful30;30;o s
-parmesan;a:19401020;tbsp10 handful20;10;s
+parmesan|pecorino|grana padano|parmigiano;a:19401020;tbsp10 handful20;10;s
 haloumi|halloumi;a:19401012;e30 slice30;60;a
 swiss cheese|jarlsberg;a:19401024;slice18;18;s
 brie|camembert;a:19405001;slice25 piece30;30;s
@@ -254,7 +255,7 @@ cheesecake;a:19702004;e155 slice155;155;
 brownie;a:13304001;e60 piece60;60;
 donut|doughnut;a:13603003;e52;52;
 lolly|lollies|snakes;a:28401014;e7 handful50 packet180;50;a
-potato chips|crisps|chippies packet;a:26101001;packet45 handful20 bowl60;45;a
+potato chips|crisps|salt and vinegar chips|packet of chips|bag of chips|chicken chips|smiths chips|chippies packet;a:26101001;packet45 handful20 bowl60;45;a
 corn chips|doritos;a:26201001;packet50 handful25 bowl60;50;a
 popcorn;a:26202001;cup8 packet25 handful5 bowl30;25;a
 rice cake;a:13203001;e12;24;a
@@ -267,7 +268,7 @@ hot chocolate;a:u171277;e255 cup255 mug300 small204 large380;255;dr
 chai|chai latte;a:11102001;e255 cup255 small204 large380;255;dr
 tea|cup of tea|black tea|cuppa;a:11101001;e250 cup250 mug300;250;dr
 green tea|peppermint tea|herbal tea;a:11101003;e250 cup250 mug300;250;dr
-cinnamon|pepper|salt|salt and pepper|herbs|mixed herbs|spices|paprika|chilli flakes|parsley|basil|coriander|oregano|lemon juice|vinegar|stevia;0;;0;
+cinnamon|pepper|salt|salt and pepper|herbs|mixed herbs|spices|paprika|chilli flakes|parsley|basil|coriander|oregano|rosemary|thyme|mint|dill|turmeric|cumin|lemon juice|vinegar|stevia;0;;0;
 water|sparkling water|soda water|mineral water;0;;0;
 orange juice|oj;a:11301018;cup262 glass210 bottle350;210;dr a
 apple juice|juice|fruit juice;a:11301002;cup262 glass210 bottle350;210;dr a
@@ -305,7 +306,7 @@ meat pizza|pepperoni pizza|meatlovers|meat lovers pizza|supreme pizza;=pizza, me
 ham pizza|hawaiian pizza|ham and pineapple pizza;a:13502008;e75 slice75 half320 whole640;225;a
 chicken pizza;a:13502004;e70 slice70 half320 whole640;210;a
 vegetable pizza|veggie pizza;a:13502018;e70 slice70 half320 whole640;210;a
-kebab|souvlaki|gyros|hsp|snack pack;a:13504009;e300;300;
+kebab|souvlaki|gyros|yiros|hsp|snack pack;a:13504009;e300;300;
 chicken kebab;a:13504011;e300;300;
 burrito|burrito bowl|guzman|gyg bowl;a:d6;e560 bowl560;560;
 taco|beef taco;a:13507017;e120;240;a
@@ -317,7 +318,7 @@ curry|chicken curry|butter chicken|green curry|red curry|massaman curry;a:189010
 dahl|dal|lentil curry;a:25202005;cup240 bowl300;250;a
 beef stew|stew|casserole|beef casserole|slow cooked beef|pulled beef;a:u171203;cup240 bowl350 palm120;250;o a
 chilli con carne|chilli;a:18701012;cup250 bowl350;300;a
-soup|pumpkin soup|vegetable soup;a:21102005;cup250 bowl400;400;a
+soup|pumpkin soup|vegetable soup|lentil soup|tomato soup|minestrone|pea and ham soup|potato soup|mushroom soup;a:21102005;cup250 bowl400;400;a
 chicken soup|chicken noodle soup;a:21101005;cup250 bowl400;400;a
 dumpling|gyoza|potsticker;a:13406004;e30;180;a
 spring roll;a:13406010;e50;100;a
@@ -336,6 +337,77 @@ schnitzel burger|chicken burger|chicken schnitzel burger;a:d14;e280;280;
 banh mi|vietnamese pork roll|vietnamese roll|pork roll;a:13503022;e230;230;
 ham and cheese toastie|ham and cheese toasted sandwich|ham cheese toastie|toastie;a:13503013;e130;130;
 ham and cheese sandwich|ham and cheese roll|ham cheese sandwich;a:13503012;e125;125;
+steak tartare|beef tartare|beef tartar|steak tartar;a:d1;e200 serve200 plate200;200;a
+eye fillet tartare|raw eye fillet|raw beef;a:u171812;e170 palm120 serve150;150;a
+salmon tartare|salmon tartar|raw salmon;a:15101036;palm120 serve120;120;a
+tuna tartare|tuna tartar|raw tuna;=tuna, raw;palm120 serve120;120;a
+tartare sauce|tartar sauce;a:23301006;tbsp20 tsp7 packet12 dollop20;20;s
+mustard|dijon mustard|dijon|wholegrain mustard|hot english mustard;a:23102001;tbsp21 tsp7;7;s
+capers|caper;a:23201003;e0.5 tbsp9 tsp3;5;s
+shallot|eschalot|spring onion;a:24802014;e5.5 tbsp10;11;s
+worcestershire sauce|worcestershire|fish sauce|oyster sauce;a:23102028;tbsp18 tsp6 splash5;5;s
+relish|chutney|tomato relish;a:23201001;tbsp20 tsp7;20;s
+tahini;a:u168604;tbsp15 tsp5;15;s
+tzatziki;b:4e7d1ee59;tbsp20 dollop30;30;s
+lard|duck fat|goose fat|chicken fat|bacon fat|bacon grease|pork fat|dripping|beef dripping;a:u171401;tsp4.3 tbsp12.8;8;s
+avocado oil|vegetable oil|canola oil|sunflower oil|sesame oil;a:14402002;tsp4.6 tbsp18 splash8 drizzle8;9;s
+quesadilla|chicken quesadilla|cheese quesadilla|beef quesadilla|enchilada|chicken enchilada;a:13507017;e180 serve360;180;a
+chicken katsu|katsu|katsu chicken;a:18905005;e170;170;a
+katsu curry|chicken katsu curry;+chicken schnitzel,rice,curry;;0;
+kransky|kransky sausage;a:18603008;e100;100;a
+chorizo;a:18603008;e147 slice12;70;a
+quiche|quiche lorraine|egg and bacon pie;a:13404003;e185 slice150 piece150;150;a
+frittata;a:17201014;slice120 piece120;120;a
+pappardelle|papardelle|tagliatelle|rigatoni|orecchiette|farfalle;a:12401004;cup150 bowl260 plate300;220;a r=a:12401003
+carbonara|pasta carbonara|spaghetti carbonara;a:13508012;bowl400 plate450 cup250;400;a
+ragu|beef ragu|lamb ragu|pasta ragu;a:13508010;bowl400 plate450 cup250;400;a pm
+cottage pie|shepherds pie|shepherd pie;a:18707007;cup240 bowl350 serve300;300;a
+moussaka;a:18707007;serve300 slice300 bowl350;300;a
+paella;a:13510001;bowl350 plate350 cup200;350;a
+laksa|chicken laksa|prawn laksa;a:21601008;bowl550 cup250;550;a
+miso soup;a:21602005;bowl250 cup250;250;a
+congee;a:12602007;bowl400 cup250;400;a
+tabouli|tabbouleh|tabouleh|tabouli salad;a:24905025;cup160 tbsp15 scoop60;80;a
+edamame|edamame beans;a:u168411;cup155 handful50 bowl155;80;a
+broccolini;a:24202011;e28 bunch173;85;o
+bok choy|pak choy|asian greens;a:24201003;e115 cup120;100;o
+leek;a:24802004;e138;60;o
+bean sprouts|bean sprout|sprouts|bean shoots|bean shoot;=sprout, bean;cup90 handful40;40;s
+tempeh;a:u172467;slice25 cup166 palm120;100;a
+duck|roast duck|duck breast;a:18302006;e103 palm120;150;a
+venison;a:18202017;slice21 palm120;150;a
+veal|veal schnitzel;a:18705006;e117;117;a
+pork crackling|crackling|pork crackle;=pork crackling;handful15 piece10;20;a
+pulled pork|slow cooked pork;a:18103016;palm120 cup140;150;a
+scallop;a:15202011;e12;60;a
+mussel;a:15202001;e12;120;a
+trout;a:15101052;e102 fillet102 palm120;102;a r=a:15101051
+kingfish;a:15101025;e110 fillet110 palm120;110;a r=a:15101024
+anchovy|anchovies;a:15401001;e4;12;s
+corned beef|silverside;a:18603001;slice52 palm120;120;a
+fig;a:16501003;e50;50;o
+lime|lemon;a:16302004;e71 slice8;15;s
+grapefruit;a:16303002;e258;258;o
+apricot;a:16403001;e40;80;o
+prune;a:16802019;e8;24;a
+pecan|pecans;a:22204017;e2.2 handful30;30;s
+hazelnut|hazelnuts;a:22204013;e0.8 handful36;30;s
+bocconcini;a:19403001;e32;32;s
+goat cheese|goats cheese;a:19401010;slice7 tbsp13;25;s
+turkish bread|turkish toast|pide;a:12201028;e106 slice27;106;sp
+focaccia;a:12201009;e106 slice26;106;sp
+scone;a:13305007;e65;65;a
+lamington;a:13302020;e125;125;
+potato gem|tater tot;a:24102012;e7.5 cup130 handful50;100;a
+rice paper roll|cold roll|summer roll;a:13405022;e120;240;a
+eggs benedict|eggs benny|eggs bene;a:17201011;serve249 e125;249;
+shakshuka;a:17201014;bowl350 serve300;300;a
+french toast;a:12306004;e65 slice65;130;a
+bircher|bircher muesli;a:d7;serve370 bowl370;370;
+macadamia milk;a:20105009;cup262 glass210 splash30 dash30;210;dr a
+fish taco|chicken taco|prawn taco;a:13507017;e120;240;a
+chicken caesar wrap|chicken wrap|caesar wrap;+wrap,chicken breast,mayo,lettuce;;0;
+zinger|zinger burger|zinger box;a:d14;e280;280;
 `;
 /* when a word could mean different foods */
 const WHICH={
@@ -358,7 +430,7 @@ const UG={cup:200,tbsp:18,tsp:6,spoon:20,slice:30,piece:50,scoop:40,handful:35,b
 const NUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
 const HOW='fried scrambled boiled poached grilled roasted roast baked steamed raw cooked toasted uncooked hard soft pan air deep dry bbq barbecued sauteed'.split(' ');
 const SIZE={small:1,little:1,medium:2,regular:2,large:3,big:3,huge:3,mini:0,double:4};
-const FILL=new Set('um uh er ah hello hi hey there testing test mate alright right yes nope nah no hmm oh done thats sorry thanks cheers like just i id had have having ive eaten ate eat drank drink got get so well basically maybe probably about around roughly approximately approx think thinking pretty really nice was were is it its that thats this the my some of a an to for me we us there which they them then today morning everything all both breakfasty at from out up kind sort sized size worth bit lot lots bunch few little plain fresh hot cold leftover leftovers homemade home made whole extra yeah yep ok okay please log add put down in as well too cooked ones one lovely good delicious freshly cut chopped diced sliced mashed crushed melted tasty quick quickly also followed by after before went grabbed made started finished finish day another more full by inside side can you could would'.split(' '));
+const FILL=new Set('um uh er ah hello hi hey there testing test mate alright right yes nope nah no hmm oh done thats sorry thanks cheers like just i id had have having ive eaten ate eat drank drink got get so well basically maybe probably about around roughly approximately approx think thinking pretty really nice was were is it its that thats this the my some of a an to for me we us there which they them then today morning everything all both breakfasty at from out up kind sort sized size worth bit lot lots bunch few little plain fresh hot cold leftover leftovers homemade home made whole extra yeah yep ok okay please log add put down in as well too cooked ones one lovely good delicious freshly cut chopped diced sliced mashed crushed melted tasty quick quickly also followed by after before went grabbed made started finished finish day another more full by inside side can you could would other others ingredient ingredients are contains containing contained consisted consisting included includes something else stuff thing things thingo shop shops place cafe restaurant work amazing awesome yummy cheeky bought ordered using used use every bits pieces such am be been'.split(' '));
 const SEP=new Set(['and','with','plus','then','on','in','&','also','alongside','topped','followed','after','over','into','under','inside','including']);
 const MEALW={breakfast:0,brekky:0,brekkie:0,brecky:0,breaky:0,brunch:0,lunch:1,lunchtime:1,smoko:2,snack:2,snacks:2,dessert:3,desert:3,dinner:3,supper:3,tonight:3};
 const st1=w=>w.length>4&&w.endsWith('ies')?w.slice(0,-3)+'y':w.length>4&&/(ch|sh|x|to)es$/.test(w)?w.slice(0,-2):w.length>3&&/[^su]s$/.test(w)?w.slice(0,-1):w;
@@ -379,6 +451,26 @@ const DBX=new Map();
 function foodOf(key){if(!key||key[0]==='?'||key==='0')return null;if(key[0]==='='){if(DBX.has(key))return DBX.get(key);const q=key.slice(1),f=DB&&(DB.list.find(x=>x.n.toLowerCase().startsWith(q))||DB.list.find(x=>x.n.toLowerCase().includes(q))||search(q)[0])||null;if(DB)DBX.set(key,f);return f}
  if(DB&&key.startsWith('a:')){if(!DBX.has(key))DBX.set(key,DB.list.find(x=>x.key===key)||null);return DBX.get(key)}return resolveFood(key)}
 /* ---------- words to numbers: "a hundred and fifty", "one and a half", "half an", "a couple of" */
+/* how a word sounds, so "avacado", "brocolini" and "stake" land on the food they meant */
+const snd=w=>norm(w).replace(/[^a-z]/g,'').replace(/^wr/,'r').replace(/^kn/,'n').replace(/ph/g,'f').replace(/ch/g,'C').replace(/sh/g,'S').replace(/gh/g,'').replace(/c(?=[eiy]|ae)/g,'s').replace(/[cq]/g,'k').replace(/ck/g,'k').replace(/z/g,'s').replace(/[aeiouy]+$/,'').replace(/[aeiouy]+/g,'a').replace(/(.)\1+/g,'$1');
+const lev=(a,b)=>{const m=a.length,n=b.length;if(!m||!n)return m+n;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+/* 0 to 1: spelling and sound together */
+const near=(a,b)=>{a=a.replace(/ /g,'');b=b.replace(/ /g,'');if(a===b)return 1;const L=Math.max(a.length,b.length),A=snd(a),B=snd(b),e=1-lev(a,b)/L,h=1-lev(A,B)/Math.max(A.length,B.length,1);return e*.6+h*.4};
+let VOC=null,VOCL=null,HEARX=new Map();
+function vocab(){const L=lex();if(VOCL===L&&VOC&&VOC.db===!!DB)return VOC;VOCL=L;HEARX=new Map();const food=new Set(),all=new Set([...FILL,...SEP,...HOW,...U2,...Object.keys(U1),...Object.keys(NUM),...Object.keys(SIZE),...Object.keys(MEALW),'usual','same','yesterday','organic','sandwich','sandwiches','nothing','without']);
+ for(const k of L.keys())for(const w of k.split(' '))if(w.length>3&&!all.has(w))food.add(w);for(const w of food)all.add(w);if(DB)for(const f of DB.list)for(const w of f.w)all.add(w);if(BR)for(const f of BR.list)for(const w of f.bw)all.add(w);
+ const by=new Map();for(const w of food){const c=snd(w);by.set(c,by.has(c)?by.get(c).add(w):new Set([w]))}return VOC={food:[...food],all,by,db:!!DB}}
+/* one word nobody knows, one food word that sounds the same: that's what they said */
+function heard(w){const V=vocab(),k=st1(w);if(w.length<5||/\d/.test(w)||V.all.has(w)||V.all.has(k)||V.all.has(stem(w)))return w;if(HEARX.has(w))return HEARX.get(w);let r=w;const c=V.by.get(snd(k));
+ const c2=c?[...c].filter(x=>x.length>4&&x[0]===k[0]&&near(x,k)>=.72):[],c3=c2.length>1&&c2.every(x=>lev(x,c2[0])<2)?[c2.sort((x,y)=>near(y,k)-near(x,k))[0]]:c2.length?c2:k.length>5?V.food.filter(x=>x[0]===k[0]&&Math.abs(x.length-k.length)<2&&lev(x,k)===1):[];if(c3.length===1)r=c3[0];HEARX.set(w,r);return r}
+const SAME=[[/\bstakes?\b/g,'steak'],[/\b(chicken|caesar|caeser|salad|beef|lamb|tuna) rap\b/g,'$1 wrap'],[/\bsour (doe|though|do)\b/g,'sourdough'],[/\bpenny pasta\b/g,'penne'],[/\b(a|of|some) bred\b/g,'$1 bread'],[/\bfetter\b/g,'feta'],[/\bquinine\b|\bkeen wah?\b/g,'quinoa'],[/\bbrock ?o ?lee?ni\b/g,'broccolini'],[/\ba sigh\b/g,'acai'],[/\bmin(ts|ce) meat\b/g,'mince'],[/\bpro ?teen\b/g,'protein'],[/\bflap ?jacks?\b/g,'pancake'],[/\bmusli\b/g,'muesli'],[/\bbig mack?s?\b/g,'big mac'],[/\bsoop\b/g,'soup'],[/\bparm[aeio]+[jg][a-z]*na\b/g,'parmigiana'],[/\bshak ?sh?[aou]+ ?ka\b/g,'shakshuka'],
+ /* the milk said before the coffee */[/\b(full cream|skim|skinny|light|lite|almond|oat|soy|macadamia|coconut|lactose free)(?: milk)? (latte|flat white|cappuccino|cap|coffee|piccolo)s?\b/g,(m,k,c)=>`${c} with ${k==='skinny'?'skim':k==='lite'?'light':k==='coconut'?'macadamia':k} milk`]];
+/* "eye fillet, tartar" is raw beef, not the sauce and not cream of tartar */
+const CUT='(?:beef )?(?:eye fillet|fillet steak|filet mignon|tenderloin|rump(?: steak)?|sirloin|scotch fillet|porterhouse)';
+function clean(t){t=norm(t);t=t.replace(/\btar ?tar[ei]?\b|\btartar[ei]?\b/g,'tartare').replace(/\bcream of tartare\b/g,'cream-of-tartar');
+ t=t.replace(new RegExp(`\\b${CUT}[\\s,]+(?:as |for |in |into |a |made into )*(?:steak |beef )?tartare\\b(?! sauce)`,'g'),'eye fillet tartare').replace(/\b(steak|beef|salmon|tuna)[\s,]+(?:as |for |made into |a )*tartare\b(?! sauce)/g,'$1 tartare');
+ t=t.replace(/(^|[^a-z ] *|\b(?!fillet|steak|beef|salmon|tuna)[a-z]+ )tartare\b(?! sauce)/g,(m,a,i,all)=>a+(/fish|calamari|squid|prawn|chips|flathead|snapper|barra/.test(all)?'tartare sauce':'steak tartare')).replace(/cream-of-tartar/g,'');
+ for(const[a,b]of SAME)t=t.replace(a,b);return t.replace(/[a-z]{5,}/g,heard)}
 function nums(t){
  t=' '+norm(t).replace(/½/g,' 1/2 ').replace(/¼/g,' 1/4 ').replace(/¾/g,' 3/4 ').replace(/['’]/g,'').replace(/(\d),(\d{3})\b/g,'$1$2').replace(/(\d)([a-z])/g,'$1 $2').replace(/([a-z])(\d)/g,'$1 $2').replace(/(\d+)\s*\/\s*(\d+)/g,(m,a,b)=>String(+(a/b).toFixed(2))).replace(/-/g,' ').replace(/[;:!?]/g,' . ').replace(/,/g,' , ').replace(/\.(?!\d)/g,' . ')+' ';
  t=t.replace(/\b(a|one|1|two|2|three|3) (cups?|tablespoons?|scoops?|slices?|glass(?:es)?|cans?|kilos?|serves?) and a half\b/g,(m,n,u)=>(({a:1,one:1,two:2,three:3})[n]||+n)+.5+' '+u).replace(/((?:\w+ )?[a-z]+)(?: ,)? (one|two|three|four|five|six|\d+) of (?:them|those|em)\b/g,'$2 $1');
@@ -417,7 +509,7 @@ function once(I,t){if(APART.test(norm(t)))return I;const out=[];
  return out}
 let IDN=0;const blank=()=>({id:++IDN,l:null,un:[],q:null,u:'',size:0,org:null,how:[],ml:null,day:0,link:0});
 function parse(text,o={}){
- text=eggs(text);const L=lex(),W=nums(text),out=[],no=new Set();let cur=blank(),meal=null,day=0,lead=null,trail=null,orgAll=null,sep=true,same=null,usual=null;
+ text=eggs(clean(text));const L=lex(),W=nums(text),out=[],no=new Set();let cur=blank(),meal=null,day=0,lead=null,trail=null,orgAll=null,sep=true,same=null,usual=null;
  const has=c=>!!(c.l||c.un.length),close=()=>{if(has(cur)){cur.ml=meal;cur.day=day;out.push(cur);cur=blank()}else if(cur.q!=null||cur.u||cur.org!=null||cur.size||cur.how.length){const k=blank();Object.assign(k,{q:cur.q,u:cur.u,org:cur.org,size:cur.size,how:cur.how});cur=k}};
  const tagMeal=(m,i)=>{/* "eggs for breakfast": said straight after the food, so it's about what came before */
   const adj=!sep&&(has(cur)||out.length)&&!lead;if(adj){close();for(let j=out.length-1;j>=0&&out[j].ml==null;j--)out[j].ml=m;trail=1;meal=null}else{close();meal=m;lead=1}};
@@ -482,14 +574,37 @@ function boxes(I){const out=[];for(let i=0;i<I.length;i++){const x=I[i];if(!x.bo
  return out}
 /* work out grams, or what's still missing */
 const LASTQ=l=>{const r=TS.rec.find(x=>x.food.key===l.key);return r&&r.q>0?r:null};
+const strict=n=>{if(!DB&&!BR)return null;const ws=words(n);return search(n).find(fd=>{const tw=new Set([...words(tidy(fd.n,fd.key).t),...(fd.bw||[]),...(fd.w1||[])]);return ws.every(w=>tw.has(w))&&(fd.w1||fd.w).length<=ws.length+2})||null};
+/* what they told it a word meant. Told once it's the first guess, told the same thing twice it stops asking */
+const alias=n=>{const a=(VP.al||{})[key1(n)];if(!a)return null;const l=a.w?byName(a.w):a.fd?wrapFd(a.fd,tidy(a.fd.n,a.fd.key).t):null;return l?{l,n:a.n}:null},aliasOf=n=>{const a=alias(n);return a&&a.n>1?a.l:null};
+function teach(n,l){const k=key1(n);if(k.length<3||!l||l.id==='my:')return;const o=VP.al=VP.al||{},was=o[k],e=byName(l.as||l.n)&&!l.fd?{w:l.as||l.n}:l.fd?{fd:snap(l.fd)}:null;if(!e)return;const same=was&&(e.w?was.w===e.w:was.fd&&was.fd.key===e.fd.key);delete o[k];o[k]={...e,n:same?was.n+1:1};const K=Object.keys(o);if(K.length>150)delete o[K[0]];saveVP()}
+/* foods they log a lot, this meal first */
+function oftens(ml,skip){const c={},from=addDays(todayK(),-45);for(const d in LOG.days){if(d<from)continue;for(const e of LOG.days[d].entries||[])for(const i of e.items||[e]){if(!i.key||/^(x:|r:x)/.test(i.key))continue;const o=c[i.key]=c[i.key]||{key:i.key,n:i.n||e.name,c:0};o.c+=(e.ml??-1)===ml?2:1}}
+ return Object.values(c).filter(o=>o.c>=3&&!skip.has(o.key)).sort((a,b)=>b.c-a.c).map(o=>({fd:foodOf(o.key),n:o.n,d:'You have this a lot'})).filter(o=>o.fd)}
+/* best guesses at words it didn't get: what they've told it before, what it sounds like, foods with that word in them, then what they usually eat */
+function guesses(n,ml,o={}){n=clean(n).replace(/[^a-z0-9 ]/g,' ').trim();const out=[],seen=new Set(),skip=new Set((S?S.items:[]).filter(y=>y.l).map(y=>keyOf(y)));
+ const add=(l,d,nme)=>{const t=nme||(l.fd?tidy(l.fd.n,l.fd.key).t:cap(l.as||l.n)),k=key1(t);if(seen.has(k)||seen.has(l.key)||out.length>=(o.max||5))return;seen.add(k);seen.add(l.key);out.push({l:t,d:d||'',food:l})};
+ const a=alias(n);if(a)add(a.l,'What you picked last time');const ws=n.split(' ').filter(w=>w.length>2&&!FILL.has(w)&&!SIZE[w]),cn=ws.join(' ');
+ if(cn){const R=[];for(const[k,l]of lex()){if(l.key==='0')continue;const kw=k.split(' ');let sc=near(st1(cn),k);
+    if(ws.length>1||kw.length>1){/* each word they said against each word of the name */let hit=0;for(const w of ws){const b=Math.max(...kw.map(z=>{const v=near(st1(w),z);return z.length>3||v===1?v:0}));if(b>=.74)hit+=b*(w.length>4?1:.8)}sc=Math.max(sc,hit?hit/Math.max(ws.length,kw.length)*.9+.08:0)}
+    if(l.key[0]==='?')sc-=.03;if(sc>=(kw.length>1||ws.length>1?.52:.62))R.push([sc,l])}
+  R.sort((x,y)=>y[0]-x[0]);const top=R.length?R[0][0]:0;
+  for(const[sc,l]of R)if(sc>=top-.2)add(l,'');
+  if(DB||BR){const F=[],V=vocab(),cw=w=>{if(w.length<5||V.all.has(st1(w))||V.all.has(stem(w)))return w;let b=w,m=.76;for(const z of V.all)if(z[0]===w[0]&&Math.abs(z.length-w.length)<3){const v=near(w,z);if(v>m){m=v;b=z}}return b},cc=ws.map(cw).join(' ');for(const q of[cn,...(cc!==cn?[cc]:[]),...(ws.length>1?ws.filter(w=>w.length>3):[])])for(const fd of search(q).slice(0,8)){const T=tidy(fd.n,fd.key),tw=words(T.t+' '+(fd.b||'')),v=ws.reduce((s,w)=>s+(Math.max(0,...tw.map(z=>near(st1(w),z)))>=.74?1:0),0)/ws.length;if(v>=.5)F.push([v,fd,T])}
+   F.sort((x,y)=>y[0]-x[0]);for(const[,fd,T]of F.slice(0,o.type?8:3))add(wrapFd(fd,T.t),fd.b||T.d)}}
+ if(!o.type)for(const u of oftens(ml??-1,skip)){if(out.length>=4)break;add(wrapFd(u.fd,u.n),u.d,u.n)}
+ return out}
 function settle(x){
  if(x.l&&x.l.key==='0')return null;/* water */
  if(x.l&&x.l.key[0]==='+'){return{...x,multi:x.l.key.slice(1).split(',')}}
- if(!x.l){const n=x.un.join(' ');if(!n||x.un.every(w=>w.length<3))return null;x.guess=1;const c=DB||BR?search(n):[];const ws=words(n);const hit=c.find(fd=>{const tw=new Set([...words(tidy(fd.n,fd.key).t),...(fd.bw||[]),...(fd.w1||[])]);return ws.every(w=>tw.has(w))&&(fd.w1||fd.w).length<=ws.length+2});
-  x.cands=c.slice(0,4);x.name=n;if(hit){x.fd=hit;x.l=wrapFd(hit,n)}else return x}
+ if(!x.l){const n=x.un.join(' ');if(!n||x.un.every(w=>w.length<3))return null;x.guess=1;x.name=n;const al=aliasOf(n);if(al){x.l=al;x.usual=1;weigh(x);return x}const hit=strict(n);
+  if(hit){x.fd=hit;x.l=wrapFd(hit,n)}else return x}
  else if(x.pre&&BR){/* a brand in front: "chobani yoghurt" */const ws=words(x.pre.join(' ')),bb=BR.list.filter(fd=>ws.some(w=>w.length>2&&fd.bw.includes(w)));if(bb.length){const c=search(x.pre.join(' ')+' '+x.l.as).filter(fd=>fd.key.startsWith('b:')&&ws.some(w=>fd.bw.includes(w)));if(c[0]){x.fd=c[0];const l=x.l;x.l={...wrapFd(c[0],tidy(c[0].n,c[0].key).t),u:{...l.u,...wrapFd(c[0],'').u},typ:l.typ,f:new Set([...l.f].filter(z=>z!=='o'&&z[0]!=='r'))};x.org=c[0].org?1:0}}}
+ /* "spinach pie", "satay chicken": the words around it can name something more exact */
+ if(x.l&&!x.fd&&DB&&!x.l.fd&&x.l.key[0]!=='0'&&((x.pre||[]).length||x.un.length)){const n=[...(x.pre||[]),x.said||x.l.as,...x.un].join(' '),fd=x.l.f.has('dr')||x.l.key==='?coffeemilk'?null:strict(n);if(fd&&fd.key[0]!=='b'){x.fd=fd;x.l=wrapFd(fd,n);x.name=n}}
  weigh(x);return x}
-const wrapFd=(fd,n)=>{const u={};for(const[l,g]of fd.ms||[]){const m=/^1 ([a-z]+)/i.exec(l);if(!m)continue;const k=unitOf(m[1].toLowerCase());if(k&&!u[k])u[k]=+g;if(!u.e)u.e=+g}return{id:'fd:'+fd.key,n:cap(n||tidy(fd.n,fd.key).t),as:n,key:fd.key,u,typ:u.serve||u.e||100,f:new Set(['a']),fd}};
+const wrapFd=(fd,n)=>{const u={};for(const[l,g]of fd.ms||[]){const m=/^1 ([a-z]+)/i.exec(l);if(!m)continue;const k=unitOf(m[1].toLowerCase());if(k&&!u[k])u[k]=+g;if(!u.e)u.e=+g}/* a whole family quiche isn't a serve */const one=(fd.ms||[]).map(m=>+m[1]).filter(g=>g>=60&&g<=400);if(u.e>450&&one.length)u.e=one[0];
+ return{id:'fd:'+fd.key,n:cap(n||tidy(fd.n,fd.key).t),as:n,key:fd.key,u,typ:u.serve||u.slice||(u.e>=15&&u.e<=450?u.e:u.e>450?200:u.tbsp||(u.e?Math.max(10,u.e*3):100)),f:new Set(['a']),fd}};
 const RAWW=x=>x.how.includes('raw')||x.how.includes('uncooked')||x.how.includes('dry');
 function weigh(x){const l=x.l;if(!l)return;const u=l.u||{},q=x.q;x.g=0;x.est=0;x.need=0;
  if(l.fd&&l.key[0]==='r'){const s=(l.fd.ms[0]||[])[1]||100;x.g=(q||1)*s;x.lab=q&&q!==1?`${q} serves`:'1 serve';return}
@@ -498,6 +613,7 @@ function weigh(x){const l=x.l;if(!l)return;const u=l.u||{},q=x.q;x.g=0;x.est=0;x
  const big=x.size,sz=big===1?'small':big===3?'large':big===2?'regular':'';
  if(x.u){const w=x.u==='serve'?(u.serve||l.typ):u[x.u]||(x.u==='spoon'?u.tbsp:0)||(x.u==='breast'||x.u==='thigh'?u.e:0)||UG[x.u]||l.typ;x.g=(q||1)*w*(sz&&!u[sz]?(big===1?.75:big===3?1.35:1):1);if(sz&&u[sz]&&/^(cup|mug|glass|bowl|serve)$/.test(x.u))x.g=(q||1)*u[sz];return}
  if(sz&&u[sz]){x.g=(q||1)*u[sz];return}
+ if(q>=20&&!x.u&&u.e*q>2500){x.g=q;x.u='g';x.byg=1;return}/* "250" steak is grams */
  if((q!=null||x.q1)&&u.e){x.g=(q??1)*u.e*(big===1?.75:big===3?1.3:1);if(x.q==null)x.q=1;return}
  if(q!=null&&q>=20&&!u.e){x.g=q;x.u='g';x.byg=1;return}/* "150 rice" */
  if(q!=null&&u.cup&&q<5){x.g=q*(l.typ||u.cup);x.est=1;return}
@@ -523,11 +639,11 @@ const keyOf=x=>{if(!x.l)return'';if(x.key)return x.key;if(x.l.raw&&x.byg&&x.raw)
 const fdOf=x=>x.l&&x.l.fd||x.fd&&x.l&&x.l.key===x.fd.key&&x.fd||foodOf(keyOf(x));
 const setL=(x,name)=>{const l=byName(name);if(!l)return;const was=x.l;x.l=l;x.as=name;x.n=name;if(x.q1===undefined&&x.q==null&&was&&was.id==='bread'&&!x.sand)x.need=1;weigh(x);
  if(l.f.has('sp')&&(was&&was.id==='bread'))x.n=name.replace(/ bread$/,'')+(x.toast||/toast/.test(x.said||'')?' toast':/bread|dough/.test(name)&&!/bread$/.test(name)?'':' bread')};
-const MILKY=/^(full cream milk|light milk|skim milk|lactose free milk|raw milk|almond milk|oat milk|soy milk|milk)$/,COFM={'light milk':'a:11202002','skim milk':'a:11202003','almond milk':'a:11202009','oat milk':'a:11202009','soy milk':'a:11202009'};
+const MILKY=/^(full cream milk|light milk|skim milk|lactose free milk|raw milk|almond milk|oat milk|soy milk|macadamia milk|milk)$/,COFM={'macadamia milk':'a:11202009','light milk':'a:11202002','skim milk':'a:11202003','almond milk':'a:11202009','oat milk':'a:11202009','soy milk':'a:11202009'};
 const POUR=/^(oats|muesli|weetbix|corn flakes|nutrigrain|cereal|protein powder)$/;
 /* tidy a batch before it joins the list */
 function join(p){for(const n of p.no)S.no.add(n);let add=[];
- for(const x of p.items){if(x.multi){for(const n of x.multi){const y=blank();y.l=byName(n);y.ml=x.ml;y.day=x.day;weigh(y);add.push(y)}continue}add.push(x)}
+ for(const x of p.items){if(x.multi){for(const n of x.multi){const y=blank();y.l=byName(n);y.ml=x.ml;y.day=x.day;if(x.multi[0]==='wrap')y.inb=n!=='wrap';weigh(y);if(n==='wrap'){y.q=1;weigh(y)}add.push(y)}continue}add.push(x)}
  for(let i=0;i<add.length;i++){const x=add[i],y=add[i-1];/* milk that belongs to the drink before it */
   if(y&&isId(x,MILKY)&&x.q==null&&mlOK(x,y)){if(isId(y,/^(coffee|flat white)$/)){if(y.l.id==='coffee')y.l=byName('flat white');if(x.l.id!=='milk')y.key=COFM[x.l.id]||'a:11202001';weigh(y);add.splice(i--,1);continue}
    if(isId(y,/^(tea|long black)$/)){x.g=30;x.pour=30;x.need=0;x.est=1}}
@@ -545,25 +661,29 @@ const usualMeals=ml=>{const R=TS.recipes.filter(r=>r.items.length),w=ml!=null?ML
  return[...a,...Object.values(cnt).sort((x,y)=>y.c-x.c)].slice(0,5)};
 /* ---------- the questions. Only what's missing, most important first ---------- */
 const andList=a=>listAnd(a);
-function amtOpts(x){const l=x.l,u=l.u,o=[],add=(t,g,q,un)=>{if(!o.some(z=>Math.abs(z.g-g)<g*.08))o.push({l:t,g,q,u:un})},last=LASTQ({key:keyOf(x)});
+function amtOpts(x){const l=x.l,u=l.u,o=[];const add=(t,g,q,un)=>{if(!o.some(z=>Math.abs(z.g-g)<g*.08))o.push({l:t,g,q,u:un})},last=LASTQ({key:keyOf(x)});
  const seen=(LOG.days[todayK()]||{}).entries;if(last){const g=last.ul==='g'?last.q:(unitsOf(last.food).find(z=>z.l===last.ul)||{g:0}).g*last.q;if(g>0&&g<2000)o.push({l:`Same as last time, ${Math.round(g)} g`,g,q:g,u:'g',last:1})}
- if(u.e&&(u.e<100||l.f.has('sp')||u.slice===u.e)){for(const n of u.e<10?[5,10,20,30]:l.typ/u.e>4?[3,5,8,10]:[1,2,3,4])add(String(n),n*u.e,n,'')}
+ if(l.fd&&l.key[0]!=='r'&&(l.fd.ms||[]).length>1){for(const[t,g]of l.fd.ms.filter(m=>m[1]>=5&&m[1]<=700).slice(0,4)){const c=cap(String(t).replace(/^1 /,'').replace(/ \(.*\)$/,''));add(`${c}, ${Math.round(g)} g`,+g,+g,'g')}add('100 g',100,100,'g');add('200 g',200,200,'g')}
+ else if(u.e&&(u.e<100||l.f.has('sp')||u.slice===u.e)){for(const n of u.e<10?[5,10,20,30]:l.typ/u.e>4?[3,5,8,10]:[1,2,3,4])add(String(n),n*u.e,n,'')}
  else if(l.f.has('dsh')||l.f.has('pm')){add('Small bowl, 300 g',300,300,'g');add('Normal bowl, 400 g',400,400,'g');add('Big bowl, 550 g',550,550,'g')}
  else if(u.schooner){add('Can or bottle',u.can||332,1,'can');add('Schooner',425,1,'schooner');add('Pint',570,1,'pint');if(u.can)add('Two',2*u.can,2,'can');add('Three',3*(u.can||332),3,'can')}
  else if(u.palm){add('Palm size, 120 g',120,1,'palm');if(u.e)add(`1 whole, ${u.e} g`,u.e,1,'');add('200 g',200,200,'g');add('300 g',300,300,'g')}
  else if(u.small&&u.large){add('Small',u.small,1,'');add('Medium',u.medium||u.regular||l.typ,1,'');add('Large',u.large,1,'')}
- else if(l.f.has('dr')){if(u.glass)add('A glass',u.glass,1,'glass');if(u.can)add('A can',u.can,1,'can');if(u.bottle)add('A bottle',u.bottle,1,'bottle');if(u.shot){add('One',30,1,'shot');add('Two',60,2,'shot');add('Three',90,3,'shot')}if(u.cup&&!u.glass)add('A cup',u.cup,1,'cup')}
+ else if(l.f.has('dr')){if(u.glass){if(l.f.has('a')&&!u.can&&!u.shot)add('Half a glass',u.glass/2,.5,'glass');add('A glass',u.glass,1,'glass')}if(u.can)add('A can',u.can,1,'can');if(u.bottle)add('A bottle',u.bottle,1,'bottle');if(u.shot){add('One',30,1,'shot');add('Two',60,2,'shot');add('Three',90,3,'shot')}if(u.cup&&!u.glass)add('A cup',u.cup,1,'cup')}
  else if(u.cup){add('Half a cup',u.cup/2,.5,'cup');add('1 cup',u.cup,1,'cup');add('1½ cups',u.cup*1.5,1.5,'cup');if(u.bowl)add('A bowl',u.bowl,1,'bowl')}
  else if(u.tbsp){add('1 tablespoon',u.tbsp,1,'tbsp');add('2 tablespoons',u.tbsp*2,2,'tbsp')}
- else if(u.e){add('Half',u.e/2,.5,'');add('1',u.e,1,'');add('2',u.e*2,2,'')}
+ else if(u.e){const g=n=>', '+Math.round(u.e*n)+' g';add('Half'+g(.5),u.e/2,.5,'');add('One'+g(1),u.e,1,'');add('Two'+g(2),u.e*2,2,'')}
  else for(const[k,n]of Object.entries(u).slice(0,3))add('A '+k,n,1,k);
  if(l.id==='avocado'){o.length=0;add('Quarter',40,.25,'');add('Half',80,.5,'');add('A whole one',159,1,'')}
+ if(!u.e&&o.length<3&&!l.f.has('dr'))for(const k of l.typ<60?[.5,1,2]:[0,0,0].map((z,i)=>(i+1)*100/l.typ)){const g=Math.max(5,Math.round(l.typ*k/5)*5);add(g+' g',g,g,'g')}
  return o.slice(0,5)}
-const unitQ=x=>{const u=x.l.u,n=many(x);if(x.l.f.has('dsh')||x.l.f.has('pm'))return`How much ${nm(x)} all up?`;if(u.e&&(u.e<100||u.slice===u.e)&&x.l.id!=='avocado')return x.l.id==='bacon'?'How many rashers of bacon?':x.l.f.has('sp')||u.slice===u.e?`How many slices of ${nm(x)}?`:`How many ${/s$/.test(n)?n:plural(n)}?`;return/[^s]s$/.test(nm(x))||/chips|wedges|noodles/.test(nm(x))?`How big a serve of ${nm(x)}?`:`How much ${nm(x)}?`};
+const unitQ=x=>{const u=x.l.u,n=many(x);if(x.l.f.has('dsh')||x.l.f.has('pm'))return`How much ${nm(x)} all up?`;if(u.e&&!x.l.fd&&(u.e<100||u.slice===u.e)&&x.l.id!=='avocado')return x.l.id==='bacon'?'How many rashers of bacon?':x.l.f.has('sp')||u.slice===u.e?`How many slices of ${nm(x)}?`:`How many ${/s$/.test(n)?n:plural(n)}?`;return/[^s]s$/.test(nm(x))||/chips|wedges|noodles/.test(nm(x))?`How big a serve of ${nm(x)}?`:`How much ${nm(x)}?`};
 function applyAmt(x,o){x.q=o.q;x.u=o.u;x.size=0;if(o.u==='g'){x.byg=o.last?0:1;x.g=o.q;x.est=0;if(o.last&&x.l.raw&&TS.rec.find(r=>r.food.key===x.l.raw))x.byg=0}else{weigh(x);x.g=o.g||x.g;x.est=0}x.need=0}
 /* understand an amount on its own: "two", "about 200 grams", "a cup and a half" */
-function amtFrom(t,x){const W=nums(t.replace(/\b(a|one) cup and a half\b/,'1.5 cups'));let q=null,u='',size=0;for(let i=0;i<W.length;i++){if(typeof W[i]==='number'&&q==null){q=W[i];u=unitOf(W[i+1])}else if(q==null&&unitOf(W[i])){q=1;u=unitOf(W[i])}else if(W[i]in SIZE&&!size)size=SIZE[W[i]]}
- if(q==null&&/\b(whole|one|a)\b/.test(W.join(' '))&&x.l.u.e&&!size)q=1;if(q==null&&/palm|hand/.test(t)){q=1;u='palm'}if(q==null&&!size)return false;x.q=q;x.u=u;x.size=size;x.need=0;x.est=0;x.q1=1;weigh(x);x.est=0;x.need=0;return x.g>0}
+function amtFrom(t,x){t=norm(t).replace(/(\d+(?:\.\d+)?) ?(?:oz|ounces?)\b/g,(m,a)=>Math.round(a*28.35)+' g').replace(/(\d+(?:\.\d+)?) ?(?:lbs?|pounds?)\b/g,(m,a)=>Math.round(a*454)+' g');
+ const cal=/(\d+) ?(k?cals?|calories|kj|kilojoules)\b/.exec(t);if(cal){const f=fdOf(x),k=cal[1]/(/^k(j|ilo)/.test(cal[2])?4.184:1);if(!f||!(f.k>0))return false;x.g=Math.round(k/f.k*100);x.q=x.g;x.u='g';x.byg=0;x.size=0;x.need=0;x.est=0;return x.g>0}
+ t=t.replace(/\b(heaps|lots|loads|plenty|massive|a lot|giant|full)\b/g,'large').replace(/\b(tiny|a bit|not much|not a lot|a touch)\b/g,'small').replace(/\b(normal|average|standard|usual)\b/g,'medium');const W=nums(t.replace(/\b(a|one) cup and a half\b/,'1.5 cups'));let q=null,u='',size=0;for(let i=0;i<W.length;i++){if(typeof W[i]==='number'&&q==null){q=W[i];u=unitOf(W[i+1])}else if(q==null&&unitOf(W[i])){q=1;u=unitOf(W[i])}else if(W[i]in SIZE&&!size)size=SIZE[W[i]]}
+ if(q==null&&/\b(whole|one|a)\b/.test(W.join(' '))&&x.l.u.e&&!size)q=1;if(q==null&&/palm|hand/.test(t)){q=1;u='palm'}if(q==null&&!size)return false;x.q=q;x.u=u;x.size=size;x.need=0;x.est=0;x.q1=1;if(q==null&&!(x.l.u||{})[['','small','regular','large'][size]])x.g=(x.l.typ||x.l.u.e||100)*(size===1?.65:size===3?1.4:1);else weigh(x);x.est=q==null?1:0;x.need=0;return x.g>0}
 /* "spaghetti and meatballs": one amount for the lot, then each part on its own line. Meatballs they counted stay counted */
 const DISH=[['spaghetti',.45],['pasta sauce',.27],['meatball',.28]];
 function split(x){const n=/^meatball/.test(x.said||'')&&x.q>0&&!x.u?x.q:0,i=S.items.indexOf(x),mb=n*25,tot=n?mb/.28:x.g,rest=n?Math.min(tot,550)-Math.min(mb,150):0,P=[];
@@ -572,16 +692,28 @@ function split(x){const n=/^meatball/.test(x.said||'')&&x.q>0&&!x.u?x.q:0,i=S.it
 const resize=(L,g)=>{const t=L.reduce((a,x)=>a+x.g,0);for(const x of L){x.g=Math.round(x.g*g/t/5)*5;x.q=null;x.u='';x.est=1;x.need=0}};
 const adds=(x,n,g)=>{const y=blank();y.l=byName(n);if(!y.l)return null;y.n=n;y.ml=x.ml;y.day=x.day;weigh(y);if(g)y.g=g;y.est=1;y.need=0;y.of=x.id;S.items.push(y);return y};
 const Yn=/^(no|nope|nah|none|nothing|neither|not really|plain|dry|without|no thanks|didnt|nothing else)\b/,Ys=/^(yes|yeah|yep|yup|correct|all|both|everything|all of (them|it))\b/;
+const uOpts=(q,x,t)=>[...guesses(t,mlx(x)).map(g=>({l:g.l,d:g.d,go(){q.put(g.food)}})),{l:'Leave it out',go(){drop(x)}}];
+/* the kind they have most goes first */
+const usedAt=n=>{const l=n.startsWith('a:')?{key:n}:byName(n),i=l?TS.rec.findIndex(r=>r.food.key===l.key||(l.raw&&r.food.key===l.raw)):-1;return i<0?999:i},byUse=(L,k)=>{const p=VP.p['w:'+k],f=n=>p&&p.v===n?-1:usedAt(n);return L.map((z,i)=>[f(z[1]),i,z]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(z=>z[2])};
+/* any food at all, for a question whose own answers didn't cover it */
+const anyFood=t=>{const y=parse(t).items.find(y=>y.l&&!y.multi&&y.l.key[0]!=='?');if(y)return y;const g=guesses(t,null,{type:1,max:1})[0];if(!g||g.food.key[0]==='?'||near(key1(clean(t)),key1(g.l))<.72)return null;const z=blank();z.l=g.food;weigh(z);return z};
+/* put a food in beside another: a spread, a filling, what it was cooked in */
+const beside=(x,l,g)=>{const y=blank();y.l=l;y.n='';y.ml=x.ml;y.day=x.day;y.inb=x.sand;weigh(y);if(g)y.g=g;y.est=1;y.need=0;y.of=x.id;S.items.push(y);return y};
 function nextQ(){const A=S.asked,Q=(id,o)=>A.has(id)?null:{id,...o};let q;
- for(const x of S.items)if(!x.l){q=Q('u'+x.id,{x,t:`What was “${x.name}”?`,s:`I didn't catch ${x.name}. What was it?`,h:'Say it another way, or pick one.',o:x.cands.map(fd=>({l:tidy(fd.n,fd.key).t+(fd.b?` (${fd.b})`:''),d:fd.b?'':tidy(fd.n,fd.key).d,go(){x.l=wrapFd(fd,tidy(fd.n,fd.key).t);x.n='';weigh(x)}})).concat({l:'Leave it out',go(){drop(x)}}),free(t){const p=parse(t).items.filter(y=>y.l);if(!p.length)return false;const i=S.items.indexOf(x);p.forEach(y=>{y.ml=y.ml??x.ml;y.day=x.day;if(y.q==null&&x.q!=null){y.q=x.q;y.u=x.u;weigh(y)}});S.items.splice(i,1,...p);return true},skip(){drop(x);(S.out=S.out||[]).push(x.name)}});if(q)return q}
+ for(const x of S.items)if(!x.l){q=Q('u'+x.id,{x,t:`What was “${x.name}”?`,s:`I didn't catch ${x.name}. What was it?`,h:'Say it another way, or pick one.',food:1,put(l){teach(x.name,l);x.l=l;x.n='';weigh(x)},re(t){this.o=uOpts(this,x,t)},free(t){const p=parse(t).items.filter(y=>y.l&&!y.multi);if(!p.length)return false;const i=S.items.indexOf(x);p.forEach(y=>{y.ml=y.ml??x.ml;y.day=x.day;if(y.q==null&&x.q!=null){y.q=x.q;y.u=x.u;weigh(y)}});if(p.length===1)teach(x.name,p[0].l);S.items.splice(i,1,...p);return true},skip(){drop(x);(S.out=S.out||[]).push(x.name)}});if(q){q.o=uOpts(q,x,x.name);if(q.o.length>1)q.h='Is it one of these? Or say it another way.';return q}}
  for(const x of S.items){if(known(x)||!x.l||x.done)continue;const k=x.l.key.slice(1);
   if(k==='chicken'&&x.inb){setL(x,'chicken breast');x.g=80;x.q=null;x.need=0;x.est=1;continue}
   if(k==='milk'&&x.pour===undefined&&x.q==null&&mates(x).some(y=>isId(y,/^(tea)$/)))x.pour=30;
   const pick=n=>{if(n.startsWith('a:')){x.key=n;weigh(x)}else if(n==='_dash'){setL(x,'long black');adds(x,'full cream milk',30)}else{const p=x.pour;setL(x,n);if(p){x.g=p;x.need=0;x.est=1}else if(k==='milk'&&x.q==null)x.need=1}if(k==='coffee'&&n==='flat white'&&x.q==null){x.q=1}};
   const us=usualOf('w:'+k);if(us&&WHICH[k][1].some(z=>z[1]===us)){pick(us);x.usual=1;continue}
-  const W=WHICH[k][1].filter(z=>!(z[1]==='soy milk'&&soyOff()));q=Q('w'+x.id+k,{x,t:WHICH[k][0],o:W.map(([l,n])=>({l,go(){pick(n);learn('w:'+k,n)}})),free(t){const lw=norm(t).split(/[^a-z]+/),op=W.find(z=>norm(z[0]).split(/[^a-z]+/).some(w=>w.length>2&&!/^(with|like|flat|dash|milk|cream|and)$/.test(w)&&lw.includes(w)&&!W.some(y=>y!==z&&norm(y[0]).split(/[^a-z]+/).includes(w))));if(op){pick(op[1]);learn('w:'+k,op[1]);const am=nums(t);if(x.need&&am.some(z=>typeof z==='number'))amtFrom(t,x);return true}
-    const p=parse(t).items.find(y=>y.l&&y.l.id!==x.l.id&&(y.l.key[0]!=='?'||y.l.id==='flat white'));if(k==='coffeemilk'){const m=p&&MILKY.test(p.l.id)&&(COFM[p.l.id]||'a:11202001')||(/\b(soy|macadamia|coconut)\b/.test(t)?'a:11202009':/\b(full|normal|regular|whole)\b/.test(t)?'a:11202001':/\b(light|lite|low)\b/.test(t)?'a:11202002':'');if(!m)return false;pick(m);learn('w:'+k,m);return true}
-    if(!p){const f=parse(t+' '+k).items.find(y=>y.l&&y.l.key[0]!=='?');if(!f||f.l.id==='bread')return false;pick(f.l.id==='chicken'?'':f.l.as);return true}pick(p.l.as);if(p.q!=null&&x.q==null){x.q=p.q;x.u=p.u;x.need=0;weigh(x)}return true},skip(){pick(WHICH[k][1][0][1]);x.est=1}});if(q)return q}
+  const W=byUse(WHICH[k][1].filter(z=>!(z[1]==='soy milk'&&soyOff())),k),swap=l=>{const p=x.pour;x.l=l;x.key='';x.n='';if(x.q==null&&!p)x.need=1;weigh(x);if(p){x.g=p;x.need=0;x.est=1}};q=Q('w'+x.id+k,{x,...(k==='coffeemilk'?{}:{food:1,put:swap}),t:WHICH[k][0],o:W.map(([l,n])=>({l,go(){pick(n);learn('w:'+k,n)}})),free(t){const lw=norm(t).split(/[^a-z]+/),op=W.find(z=>norm(z[0]).split(/[^a-z]+/).some(w=>w.length>2&&!/^(with|like|flat|dash|milk|cream|and)$/.test(w)&&lw.includes(w)&&!W.some(y=>y!==z&&norm(y[0]).split(/[^a-z]+/).includes(w))));if(op){pick(op[1]);learn('w:'+k,op[1]);const am=nums(t);if(x.need&&am.some(z=>typeof z==='number'))amtFrom(t,x);return true}
+    const lk=norm(t).replace(/[^a-z0-9 ]/g,' ').replace(/\b(it|was|were|its|just|a|an|the|some|with|and|on|one|kind|of|ones|had)\b/g,' ').trim();
+    if(k==='fish'){const g=/\b(raw|sashimi)\b/.test(lk)?'sashimi':/\b(pan|steam\w*|poach\w*|bak\w*|oven|air|smoked)\b/.test(lk)?'grilled fish':'';if(g){pick(g);return true}}
+    if(k==='mince'){const g=/wagyu|fat|chuck|cheap|butcher/.test(lk)?'regular mince':/star|premium|heart|extra|5|10/.test(lk)?'lean mince':'';if(g){pick(g);return true}}
+    if(k!=='coffeemilk'&&k!=='coffee'&&lk&&!byName(lk+' '+k)&&!/\d/.test(lk)){/* "gluten free" bread, "prawn" pizza */const fd=strict(lk.includes(k)?lk:lk+' '+k);if(fd){swap(wrapFd(fd,lk.includes(k)?lk:lk+' '+k));return true}}
+    if(k==='pizza'&&lk){pick(/meat|beef|lamb|sausage|salami|prawn|seafood|bacon|pepperoni|chorizo|bbq/.test(lk)?'meat pizza':/ham|pineapple/.test(lk)?'ham pizza':/chicken/.test(lk)?'chicken pizza':/cheese|garlic|marg/.test(lk)?'cheese pizza':'vegetable pizza');return true}
+    const p=parse(t).items.find(y=>y.l&&y.l.id!==x.l.id&&(y.l.key[0]!=='?'||y.l.id==='flat white'));if(k==='coffeemilk'){const m=p&&MILKY.test(p.l.id)&&(COFM[p.l.id]||'a:11202001')||(/\b(soy|macadamia|coconut|almond|oat|rice|nut|plant)\b/.test(t)?'a:11202009':/\b(full|normal|regular|whole|cream|raw|a2|jersey|lactose|zymil|goats?)\b/.test(t)?'a:11202001':/\b(light|lite|low)\b/.test(t)?'a:11202002':'');if(!m)return false;pick(m);learn('w:'+k,m);return true}
+    if(!p){const f=parse(t+' '+k).items.find(y=>y.l&&y.l.key[0]!=='?');if(!f||f.l.id===x.l.id||f.l.id==='bread'){const y=anyFood(t);if(!y)return false;swap(y.l);return true}if(f.l.fd){swap(f.l);return true}pick(f.l.id==='chicken'?'':f.l.as);return true}if(p.l.fd)swap(p.l);else pick(p.l.as);if(p.q!=null&&x.q==null){x.q=p.q;x.u=p.u;x.need=0;weigh(x)}return true},skip(){pick(W[0][1]);x.est=1}});if(q)return q}
  for(const x of S.items)if(x.l&&x.l.id==='pasta'&&!x.done&&!x.dish&&!x.saucd){const M=mates(x);if(M.some(y=>isId(y,/^meatball$/))){x.saucd=1;if(!S.no.has('*')&&!S.no.has('pasta sauce')&&!M.some(y=>isId(y,/sauce|pesto|^gravy$/)))adds(x,'pasta sauce',110)}}
  for(const x of S.items.slice())if(x.l&&x.l.f.has('dsh')&&!x.done&&/^meatball/.test(x.said||'')&&x.q>0&&!x.u)split(x);
  const need=S.items.filter(x=>x.need&&!x.done&&known(x));
@@ -592,27 +724,27 @@ function nextQ(){const A=S.asked,Q=(id,o)=>A.has(id)?null:{id,...o};let q;
   q=Q('p'+x.id,{x,t:'Any parmesan on top?',o:[['A sprinkle, 5 g',5],['A tablespoon, 10 g',10],['A handful, 20 g',20],['None',0]].map(([l,g])=>({l,go(){put(g);learn('parm',g)}})),
    free(t){const n=norm(t),p=parse(t).items.find(y=>y.l&&/cheese|parmesan|mozzarella|cheddar/.test(y.l.id));if(p&&p.l.id!=='parmesan'&&p.l.key[0]!=='?'&&p.l.id!=='cheese'){adds(x,p.l.as,p.est?0:p.g);return true}
     const g=/\b(sprinkle|little|bit|pinch|dash)\b/.test(n)?5:/\b(handful|heaps|lots|lot|loads|heap)\b/.test(n)?20:0;if(g){put(g);learn('parm',g);return true}
-    const y=blank();y.l=byName('parmesan');if(/\d|spoon|gram|\b(one|two|three|four|five|ten|twenty|thirty|cup)\b/.test(n)&&amtFrom(t,y)){put(y.g);return true}if(p||Ys.test(n)){put(10);learn('parm',10);return true}return false},none(){learn('parm',0)},skip(){}});if(q)return q}
+    const y=blank();y.l=byName('parmesan');if(/\d|spoon|gram|\b(one|two|three|four|five|ten|twenty|thirty|cup)\b/.test(n)&&amtFrom(t,y)){put(y.g);return true}if((p&&/parmesan|cheese/.test(p.l.id))||Ys.test(n)){put(10);learn('parm',10);return true}const z=anyFood(t);if(!z)return false;beside(x,z.l,z.q!=null?z.g:z.l.f.has('s')?0:20);return true},food:1,put(l){beside(x,l,l.f.has('s')?0:20)},none(){learn('parm',0)},skip(){}});if(q)return q}
  const bg=S.items.filter(x=>x.byg&&x.l&&x.l.raw&&x.raw==null&&!x.done&&x.g>=60);for(const x of bg){if(RAWW(x))x.raw=1;else if(x.how.some(h=>/cook|grill|roast|bak|fried|boil|steam|bbq/.test(h)))x.raw=0}
- const rw=bg.filter(x=>x.raw==null);if(rw.length){const us=usualOf('raw');if(us!=null)rw.forEach(x=>{x.raw=us;x.usual=1});else{const set=v=>{rw.forEach(x=>x.raw=v);learn('raw',v)};q=Q('raw'+rw.map(x=>x.id),{t:`Did you weigh the ${andList(rw.map(nm))} raw or cooked?`,h:'It changes the numbers a fair bit.',o:[{l:'Raw',go(){set(1)}},{l:'Cooked',go(){set(0)}}],free(t){if(/\b(raw|uncooked|before|dry)\b/.test(t))set(1);else if(/\b(cooked|after)\b/.test(t))set(0);else return false;return true},skip(){rw.forEach(x=>x.raw=0)}});if(q)return q}}
- for(const x of S.items)if(x.sand&&!x.done){const inn=mates(x).filter(y=>y.inb||SPREADY.test(y.l&&y.l.id||''));if(!inn.some(y=>y.inb)){q=Q('s'+x.id,{x,multi:1,t:'What was in the sandwich?',o:[['Ham','ham'],['Cheese','cheese'],['Chicken','chicken breast'],['Tuna','tuna'],['Egg','egg'],['Salad','salad'],['Butter','butter'],['Mayo','mayo']].map(([l,n])=>({l,go(){const y=adds(x,n,{'chicken breast':80,tuna:80,egg:51,salad:50,cheese:20}[n]);if(y)y.inb=1}})),free(t){const p=parse(t).items.filter(y=>y.l);if(!p.length)return false;p.forEach(y=>{y.inb=1;y.ml=x.ml;y.day=x.day;weigh(y);y.need=0});join({items:p,no:new Set()});return true},none(){}});if(q)return q}
-  else if(!inn.some(y=>isId(y,/^(butter|mayo|avocado|margarine|pesto|hummus|cream cheese)$/))&&!S.no.has('*')&&!S.no.has('butter')){const us=usualOf('sand');if(us&&!A.has('sb'+x.id)){A.add('sb'+x.id);if(us!=='none')adds(x,us).usual=1;continue}q=Q('sb'+x.id,{x,t:'Butter or mayo on the sandwich?',o:[['Butter','butter'],['Mayo','mayo'],['Avocado','avocado'],['Neither','none']].map(([l,n])=>({l,go(){learn('sand',n);if(n!=='none')adds(x,n,n==='avocado'?40:0)}})),free:spoke(x),none(){learn('sand','none')}});if(q)return q}}
+ const rw=bg.filter(x=>x.raw==null);if(rw.length){const us=usualOf('raw');if(us!=null)rw.forEach(x=>{x.raw=us;x.usual=1});else{const set=v=>{rw.forEach(x=>x.raw=v);learn('raw',v)};q=Q('raw'+rw.map(x=>x.id),{t:`Did you weigh the ${andList(rw.map(nm))} raw or cooked?`,h:'It changes the numbers a fair bit.',o:[{l:'Raw',go(){set(1)}},{l:'Cooked',go(){set(0)}}],free(t){t=norm(t);if(/\b(raw|uncooked|before|dry|frozen|thawed|defrosted|packet|pack|package|label|butcher|not cooked)\b/.test(t))set(1);else if(/\b(cooked|after|plate|grilled|fried|roasted|baked|boiled|leftovers?|ready made|restaurant|cafe|takeaway)\b/.test(t))set(0);else return false;return true},skip(){rw.forEach(x=>x.raw=0)}});if(q)return q}}
+ for(const x of S.items)if(x.sand&&!x.done){const inn=mates(x).filter(y=>y.inb||SPREADY.test(y.l&&y.l.id||''));if(!inn.some(y=>y.inb)){q=Q('s'+x.id,{x,multi:1,t:'What was in the sandwich?',o:[['Ham','ham'],['Cheese','cheese'],['Chicken','chicken breast'],['Tuna','tuna'],['Egg','egg'],['Salad','salad'],['Butter','butter'],['Mayo','mayo']].map(([l,n])=>({l,go(){const y=adds(x,n,{'chicken breast':80,tuna:80,egg:51,salad:50,cheese:20}[n]);if(y)y.inb=1}})),free(t){const p=parse(t).items.filter(y=>y.l);if(!p.length)return false;p.forEach(y=>{y.inb=1;y.ml=x.ml;y.day=x.day;weigh(y);y.need=0});join({items:p,no:new Set()});return true},food:1,put(l){beside(x,l)},none(){}});if(q)return q}
+  else if(!inn.some(y=>isId(y,/^(butter|mayo|avocado|margarine|pesto|hummus|cream cheese)$/))&&!S.no.has('*')&&!S.no.has('butter')){const us=usualOf('sand');if(us&&!A.has('sb'+x.id)){A.add('sb'+x.id);if(us!=='none')adds(x,us).usual=1;continue}q=Q('sb'+x.id,{x,t:'Butter or mayo on the sandwich?',o:[['Butter','butter'],['Mayo','mayo'],['Avocado','avocado'],['Neither','none']].map(([l,n])=>({l,go(){learn('sand',n);if(n!=='none')adds(x,n,n==='avocado'?40:0)}})),free:spoke(x),food:1,put(l){beside(x,l)},none(){learn('sand','none')}});if(q)return q}}
  for(const x of S.items)if(x.l&&x.l.f.has('mk')&&!x.done&&!x.of){const M=mates(x),k=x.l.id;if(S.no.has('water')||S.no.has('milk')||M.some(y=>isId(y,MILKY)||isId(y,/yoghurt|kefir|smoothie|coconut milk/))||(k==='protein powder'&&M.some(y=>isId(y,/^(oats|muesli|smoothie|pancake)$/)))||(k!=='protein powder'&&M.some(y=>y.l&&y.l.f.has('mk')&&S.items.indexOf(y)<S.items.indexOf(x))))continue;
   const g=k==='protein powder'?250:150,us=usualOf('mk:'+k),put=n=>{if(n==='none')return;const y=adds(x,n,g);return y};if(us&&!A.has('m'+x.id)){A.add('m'+x.id);const y=put(us);if(y)y.usual=1;continue}
-  q=Q('m'+x.id,{x,t:k==='protein powder'?'Did you mix the protein with milk or water?':`What did you have with the ${nm(x)}?`,o:[['Full cream milk','full cream milk'],['Light milk','light milk'],...(A_milk()?[]:[['Almond milk','almond milk']]),['Yoghurt','greek yoghurt'],['Water','none']].filter(z=>!(k==='protein powder'&&z[0]==='Yoghurt')).map(([l,n])=>({l,go(){put(n);learn('mk:'+k,n)}})),free(t){if(/\bwater\b/.test(t)){learn('mk:'+k,'none');return true}const p=parse(t).items.find(y=>y.l);if(!p)return false;let n=p.l.id==='milk'?'full cream milk':p.l.as;const y=adds(x,n,p.q!=null&&!p.est?p.g:g);learn('mk:'+k,n);return true},none(){learn('mk:'+k,'none')}});if(q)return q}
+  q=Q('m'+x.id,{x,t:k==='protein powder'?'Did you mix the protein with milk or water?':`What did you have with the ${nm(x)}?`,o:[['Full cream milk','full cream milk'],['Light milk','light milk'],...(A_milk()?[]:[['Almond milk','almond milk']]),['Yoghurt','greek yoghurt'],['Water','none']].filter(z=>!(k==='protein powder'&&z[0]==='Yoghurt')).map(([l,n])=>({l,go(){put(n);learn('mk:'+k,n)}})),free(t){if(/\bwater\b/.test(t)){learn('mk:'+k,'none');return true}const p=parse(t).items.find(y=>y.l);if(!p||p.multi)return false;if(p.l.fd){this.put(p.l);return true}let n=p.l.id==='milk'?'full cream milk':p.l.as;const y=adds(x,n,p.q!=null&&!p.est?p.g:g);learn('mk:'+k,n);return true},food:1,put(l){beside(x,l,l.f.has('dr')||l.fd&&/milk|beverage|yogh?urt/i.test(l.fd.n)?g:0)},none(){learn('mk:'+k,'none')}});if(q)return q}
  {const X=S.items.filter(x=>x.l&&x.l.f.has('f')&&!x.done&&(x.l.id==='omelette'||x.how.some(h=>/fried|scrambled|pan|saut/.test(h)))&&!x.how.some(h=>/deep|air/.test(h))&&!mates(x).some(y=>y.l&&FAT.has(y.l.id)&&!y.of)&&!S.no.has('*')&&!S.no.has('butter')&&!S.no.has('olive oil'));
   if(X.length){const x=X[0],id='f'+X.map(y=>y.id),us=usualOf('fat'),put=n=>n!=='none'?adds(x,n,10):null;if(us&&!A.has(id)){A.add(id);const y=put(us);if(y)y.usual=1}
-   q=Q(id,{x,t:`What did you cook the ${andList(X.map(many))} in?`,o:[['Butter','butter'],['Olive oil','olive oil'],['Ghee','ghee'],['Tallow','tallow'],['Nothing','none']].map(([l,n])=>({l,go(){put(n);learn('fat',n)}})),free(t){const p=parse(t).items.find(y=>y.l&&FAT.has(y.l.id));if(!p)return false;const y=adds(x,p.l.id,p.est?10:p.g);learn('fat',p.l.id);return true},none(){learn('fat','none')}});if(q)return q}}
- for(const x of S.items)if(x.l&&x.l.f.has('sp')&&!x.sand&&!x.done&&!mates(x).some(y=>isId(y,SPREADY))&&!S.no.has('*')&&!S.no.has('butter')){const n=/toast/.test(x.n||x.said||'')?'toast':nm(x);q=Q('t'+x.id,{x,multi:1,t:`Anything on the ${n}?`,o:[['Butter','butter'],['Avocado','avocado'],['Vegemite','vegemite'],['Peanut butter','peanut butter'],['Honey','honey'],['Jam','jam']].map(([l,n])=>({l,go(){adds(x,n,n==='avocado'?50:0)}})),nl:'Nothing',free:spoke(x),none(){}});if(q)return q}
+   q=Q(id,{x,t:`What did you cook the ${andList(X.map(many))} in?`,o:[['Butter','butter'],['Olive oil','olive oil'],['Ghee','ghee'],['Tallow','tallow'],['Nothing','none']].map(([l,n])=>({l,go(){put(n);learn('fat',n)}})),free(t){if(/\b(air ?fryer|air fried|oven|grill|bbq|water|microwave|non ?stick|dry pan|spray)\b/.test(norm(t)))return true;const p=parse(t).items.find(y=>y.l&&FAT.has(y.l.id));if(!p){const z=anyFood(t.replace(/\b(in|with|some|the|a)\b/g,' ')),f=z&&fdOf(z);if(!f||z.l.key[0]==='?')return false;beside(x,z.l,z.q!=null?z.g:f.f>=50?10:0);return true}const y=adds(x,p.l.id,p.est?10:p.g);learn('fat',p.l.id);return true},food:1,put(l){const f=foodOf(l.key)||l.fd;beside(x,l,f&&f.f>=50?10:0)},none(){learn('fat','none')}});if(q)return q}}
+ for(const x of S.items)if(x.l&&x.l.f.has('sp')&&!x.sand&&!x.done&&!mates(x).some(y=>isId(y,SPREADY))&&!S.no.has('*')&&!S.no.has('butter')){const n=/toast/.test(x.n||x.said||'')?'toast':nm(x);q=Q('t'+x.id,{x,multi:1,t:`Anything on the ${n}?`,o:[['Butter','butter'],['Avocado','avocado'],['Vegemite','vegemite'],['Peanut butter','peanut butter'],['Honey','honey'],['Jam','jam']].map(([l,n])=>({l,go(){adds(x,n,n==='avocado'?50:0)}})),nl:'Nothing',free:spoke(x),food:1,put(l){beside(x,l)},none(){}});if(q)return q}
  /* organic: once per food. After that it remembers, and the leaf on the row changes it */
  const O=S.items.filter(x=>x.l&&x.l.f.has('o')&&!x.done&&x.org==null&&fdOf(x)&&!(x.l.f.has('s')||x.g<50));for(const x of O){const v=TS.org[fdOf(x).key];if(v!=null){x.org=v?1:0;x.orgk=1}}
  const oq=O.filter(x=>x.org==null);if(oq.length){const one=oq.length===1,set=(f)=>{for(const x of oq){x.org=f(x)?1:0;const k=fdOf(x).key;if(orgKey(k))TS.org[k]=!!x.org}saveTS()};
-  q=Q('o'+oq.map(x=>x.id),one?{org:1,t:`${/[^s]s$/.test(title(oq[0]))?'Were':'Was'} the ${low(title(oq[0]))} organic?`,o:[{l:'Organic',go(){set(()=>1)}},{l:'Regular',go(){set(()=>0)}}],free(t){if(/\b(not|non|regular|normal|no|nope|nah)\b/.test(t))set(()=>0);else if(/\b(yes|yeah|yep|yup|organic|they were|it was|the)\b/.test(t))set(()=>1);else return false;return true},skip(){set(()=>0)}}
+  q=Q('o'+oq.map(x=>x.id),one?{org:1,t:`${/[^s]s$/.test(title(oq[0]))?'Were':'Was'} the ${low(title(oq[0]))} organic?`,o:[{l:'Organic',go(){set(()=>1)}},{l:'Regular',go(){set(()=>0)}}],free(t){if(/\b(not|non|regular|normal|no|nope|nah)\b/.test(t))set(()=>0);else if(/\b(yes|yeah|yep|yup|organic|biodynamic|home ?grown|garden|they were|it was)\b/.test(norm(t)))set(()=>1);else if(/\b(free range|grass ?fed|conventional|supermarket|woolies|coles|aldi|cage|barn|grain ?fed|spray ?free)\b/.test(norm(t)))set(()=>0);else return false;return true},skip(){set(()=>0)}}
    :{org:1,multi:1,all:1,t:'Which of these were organic?',s:`Were any of these organic? ${andList(oq.map(many))}.`,pre:A_org(),o:oq.map(x=>({l:cap(many(x)),x})),done(sel){set(x=>sel.some(o=>o.x===x))},nl:'None of them',free(t){t=norm(t);if(Yn.test(t)||/\bnone\b|^(not|non) organic|^regular|^normal/.test(t)){set(()=>0);return true}const but=/\b(except|but not|apart from|not the)\b/.test(t),ids=parse(t.replace(/\b(except|but not|apart from|not the|all|just|only|the|were|was|organic)\b/g,' ')).items.filter(y=>y.l).map(y=>y.l.id),hit=x=>ids.some(i=>i===x.l.id||x.l.id.includes(i)||(i==='bread'&&x.l.f.has('sp'))||(i==='milk'&&MILKY.test(x.l.id)));
      if(but){set(x=>!hit(x));return true}if(ids.length&&oq.some(hit)){set(hit);return true}if(Ys.test(t)||/\b(all|everything|both)\b/.test(t)){set(()=>1);return true}return false},none(){set(()=>0)},skip(){set(()=>0)}});if(q)return q}
  return null}
 const A_org=()=>!!A.organic,A_milk=()=>avOn()&&av().g.includes('nuts');
-const spoke=x=>t=>{const p=parse(t).items.filter(y=>y.l&&y.l.id!==x.l.id&&!mates(x).some(z=>z.l&&z.l.id===y.l.id));if(!p.length)return false;p.forEach(y=>{y.ml=x.ml;y.day=x.day;if(y.l.id==='avocado'&&y.est)y.g=50;y.need=0;y.of=x.id;S.items.push(y)});return true};
+const spoke=x=>t=>{const p=parse(t).items.filter(y=>y.l&&y.l.id!==x.l.id&&!mates(x).some(z=>z.l&&z.l.id===y.l.id));if(!p.length){const z=anyFood(t);if(!z||mates(x).some(y=>y.l&&y.l.key===z.l.key))return false;beside(x,z.l);return true}p.forEach(y=>{y.ml=x.ml;y.day=x.day;y.inb=x.sand;if(y.inb)weigh(y);if(y.l.id==='avocado'&&y.est)y.g=50;y.need=0;y.of=x.id;S.items.push(y)});return true};
 const drop=x=>{S.items=S.items.filter(y=>y!==x&&y.of!==x.id)};
 const kc=x=>{const f=fdOf(x);return f?f.k*x.g/100:0};
 /* ---------- "actually make that three", "take off the toast", "the eggs were organic" ---------- */
@@ -637,7 +769,7 @@ function take(t){const parts=(' '+t+' ').split(/\b(no wait|no sorry|oh wait|wait
   if(s)one(s)}}
 function one(s){const p=parse(s);join(p);
  if(p.same){const L=recall({p:p.same,day:p.same.day||-1});if(L.length)S.items.push(...L);else S.msg='Nothing was logged then, so tell me what you had.'}
- if(p.usual){const L=usualMeals(p.usual.ml??p.ml);const put=m=>m.its.forEach((i,j)=>{const x=fromEntry(i,j);x.ml=p.usual.ml??null;S.items.push(x)});if(L.length===1)put(L[0]);else if(L.length)S.pick={id:'usual',t:'Which one?',s:'Which usual one?',o:L.map(m=>({l:m.n.slice(0,60),go(){put(m)}})),free(t){const w=words(t),b=L.map(m=>[w.filter(z=>words(m.n).includes(z)).length,m]).sort((a,b)=>b[0]-a[0])[0];if(!b[0])return false;put(b[1]);return true},skip(){}};else S.msg='I don\'t know your usual yet. Tell me what you had this time.'}}
+ if(p.usual){const L=usualMeals(p.usual.ml??p.ml);const put=m=>m.its.forEach((i,j)=>{const x=fromEntry(i,j);x.ml=p.usual.ml??null;S.items.push(x)});if(L.length===1)put(L[0]);else if(L.length)S.pick={id:'usual',t:'Which one?',s:'Which usual one?',o:L.map(m=>({l:m.n.slice(0,60),go(){put(m)}})),free(t){const w=words(t),b=L.map(m=>[w.filter(z=>words(m.n).includes(z)).length,m]).sort((a,b)=>b[0]-a[0])[0];if(!b[0]){const p=parse(t);if(!p.items.some(y=>y.l))return false;join(p);return true}put(b[1]);return true},skip(){}};else S.msg='I don\'t know your usual yet. Tell me what you had this time.'}}
 /* ---------- amounts, in words ---------- */
 function amt(x){const g=Math.round(x.g),q=x.q,l=x.l;if(x.done||(!x.u&&q==null)||x.est&&q==null)return`${x.done?'':'about '}${g} ${l&&l.f.has('dr')?'ml':'g'}`;if(x.u&&U1[x.u])return x.g>=1000?`${r1(g/1000)} kg`:`${g} ${/^(ml|mil|l|lit|mill)/.test(x.u)||l.f.has('dr')&&x.u!=='g'?'ml':'g'}`;
  const N={tbsp:'tbsp',tsp:'tsp'};if(x.u)return`${qtyS(q)} ${N[x.u]||(l.id==='bacon'&&x.u==='slice'?(q>1?'rashers':'rasher'):'')||(q>1?plural(x.u):x.u)}`;if(x.inb&&x.g<l.u.e*.9)return`about ${g} g`;if(l.id==='bacon')return`${qtyS(q)} ${q>1?'rashers':'rasher'}`;if(l.f.has('sp')||l.u.slice===l.u.e&&l.u.e)return`${qtyS(q)} ${q>1?'slices':'slice'}`.replace(/^(\S+) slices?$/,(m)=>/roll|bagel|muffin|crumpet/.test(l.id)?qtyS(q):m);return x.size===3?`${qtyS(q||1)} large`:x.size===1?`${qtyS(q||1)} small`:qtyS(q)}
@@ -709,8 +841,8 @@ const CSS=`.vox{position:fixed;inset:0;z-index:60;background:var(--bg);color:var
 @media(prefers-reduced-motion:reduce){.vxm.on::before,.vxm.on::after,.vxf span{animation:none}.vxm.on{box-shadow:0 0 0 6px var(--tint)}}`;
 let EL=null,OPENX=0,NOTE='',LIVE=0;const $v=q=>EL.querySelector(q);
 function shell(){if(EL)return;const st=document.createElement('style');st.textContent=CSS;document.head.append(st);EL=document.createElement('div');EL.className='vox';EL.id='vox';EL.hidden=true;EL.setAttribute('role','dialog');EL.setAttribute('aria-modal','true');EL.setAttribute('aria-label','Say what you ate');document.body.append(EL);EL.addEventListener('click',tap);
- EL.addEventListener('input',e=>{if(e.target.id==='vxT'){const b=$v('[data-v=tdone]');if(b)b.disabled=!e.target.value.trim()}});
- EL.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.id==='vxA'){e.preventDefault();sendA()}});
+ EL.addEventListener('input',e=>{if(e.target.id==='vxA'&&OTH){S.tap=1;ignore();micUI(0);othIn(e.target.value)}if(e.target.id==='vxT'){const b=$v('[data-v=tdone]');if(b)b.disabled=!e.target.value.trim()}});
+ EL.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.id==='vxA'){e.preventDefault();sendO($v('#vxA').value)}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&EL&&!EL.hidden){hushV();micOff()}})}
 const frame=(b,d,top,end)=>{EL.innerHTML=`<div class="vxh"><button type="button" class="vxi" data-v="x" aria-label="Close">&times;</button><span>${esc(top||'')}</span><button type="button" class="vxi" data-v="spk" aria-pressed="${!!VP.say}" aria-label="Read questions out loud">${SPK(VP.say)}</button></div><div class="vxb${end?' end':''}" aria-live="polite">${b}</div><div class="vxd">${d}</div>`};
 const micBtn=(on,s)=>`<button type="button" class="vxm${s?' s':''}${on?' on':''}" data-v="mic" aria-label="${on?'Listening':'Tap to talk'}">${MICI}</button><p class="vxst" id="vxS" role="status">${on?'Listening':'Tap to talk'}</p>`;
@@ -740,8 +872,17 @@ let ASKN=0,TRY=0,SEL=new Set();
 const left=()=>{/* count what's still to ask, without asking it */return 0};
 function next(){if(!S||EL.hidden)return;let q;for(let i=0;i<30;i++){q=S.pick||nextQ();S.pick=null;if(!q||ASKN<9||q.x&&!known(q.x))break;S.asked.add(q.id);(q.skip||q.none||(()=>{}))();q=null}
  if(!q)return review();S.asked.add(q.id);S.phase='ask';S.q=q;ASKN++;TRY=0;SEL=new Set();if(q.pre)q.o.forEach((o,i)=>SEL.add(i));drawQ();askLoud()}
-function drawQ(){const q=S.q,o=q.o.map((o,i)=>`<button type="button" data-o="${i}"${q.multi?` aria-pressed="${SEL.has(i)}"`:''}${o.last||(o.d&&o.d.length>26)?' class="w"':''}>${esc(o.l)}${o.d?`<small>${esc(o.d)}</small>`:''}</button>`).join('');
- frame(`<h2>${esc(q.t)}</h2>${q.h?`<p class="sub">${esc(q.h)}</p>`:''}<div class="vxo">${o}${q.all?`<button type="button" class="w" data-v="all">All of them</button>`:''}</div><p class="vxt sm" id="vxA0"></p>`,`${q.multi?`<button type="button" class="btn" data-v="sel">${selT()}</button>`:''}${SR()||VL_T?micBtn(0,1):''}<div class="vxr">${SR()?'':'<input id="vxA" placeholder="Or type it" aria-label="Your answer" enterkeyhint="done">'}<button type="button" class="lnk" data-v="skip">Skip the questions</button></div>`,S.items.filter(x=>x.l&&known(x)).slice(0,3).map(x=>title(x)).join(', ')+(S.items.length>3?' and more':''),1)}
+function drawQ(){const q=S.q,o=q.o.map((o,i)=>`<button type="button" data-o="${i}"${q.multi?` aria-pressed="${SEL.has(i)}"`:''}${o.last||(o.d&&o.d.length>26)?' class="w"':''}>${esc(o.l)}${o.d?`<small>${esc(o.d)}</small>`:''}</button>`).join('')+`<button type="button" data-v="oth" aria-label="Other, tell me in your own words">Other</button>`;OTH=0;
+ frame(`<h2>${esc(q.t)}</h2>${q.h?`<p class="sub">${esc(q.h)}</p>`:''}<div class="vxo">${o}${q.all?`<button type="button" class="w" data-v="all">All of them</button>`:''}</div><p class="vxt sm" id="vxA0"></p>`,`${q.multi?`<button type="button" class="btn" data-v="sel">${selT()}</button>`:''}${SR()||VL_T?micBtn(0,1):''}<div class="vxr"><button type="button" class="lnk" data-v="skip">Skip the questions</button></div>`,S.items.filter(x=>x.l&&known(x)).slice(0,3).map(x=>title(x)).join(', ')+(S.items.length>3?' and more':''),1)}
+/* ---- "Other": their own words, typed or said. Foods show matches as they type, everything else is read when they press Done */
+let OTH=0,OL=[];
+const othH=q=>q.amt?'An amount, any way you like: 250 g, two, half a cup, a big one, 300 calories.':q.food?'Type it, or tap the microphone and say it.':'Tell me in your own words.';
+function drawO(say){const q=S.q;OTH=1;OL=[];hushV();frame(`<h2>${esc(q.t)}</h2><p class="sub" id="vxOh" role="status">${esc(othH(q))}</p><input id="vxA" aria-label="Your answer" placeholder="${q.amt?'250 g':q.food?'Type a food':'Your answer'}" autocomplete="off" autocapitalize="off" enterkeyhint="done"><div class="vxo" id="vxOl" style="margin-top:12px"></div><p class="vxt sm" id="vxA0"></p>`,`<button type="button" class="btn" data-v="osend" disabled>Done</button>${SR()||VL_T?micBtn(0,1):''}<div class="vxr"><button type="button" class="lnk" data-v="oback">Back to the choices</button></div>`,'');if(!say)$v('#vxA').focus()}
+function othIn(v){const b=$v('[data-v=osend]'),q=S&&S.q,l=$v('#vxOl');if(b)b.disabled=!v.trim();if(!q||!q.food||!l)return;OL=v.trim().length>1?guesses(v,null,{type:1,max:6}):[];l.innerHTML=OL.map((g,i)=>`<button type="button" data-g="${i}">${esc(g.l)}${g.d?`<small>${esc(g.d)}</small>`:''}</button>`).join('')}
+/* the choices they had already ticked still count */
+const ticked=(q,t)=>{if(!q.multi||!SEL.size||Yn.test(norm(t)))return;const L=q.o.filter((o,i)=>SEL.has(i));L.forEach(o=>{if(o.go)o.go();else if(o.x)o.x.org=1})};
+function sendO(t){t=String(t||'').trim();const q=S.q;if(!t||!q)return;let ok='';try{ok=hearAns(t,q)}catch(e){}if(ok==='log')return skipAll();if(ok==='ok'){ticked(q,t);return next()}
+ const i=$v('#vxA');if(i&&i.value.trim()!==t)i.value=t;othIn(t);const m=q.amt?'I need an amount for that one. Try 200 g, two, or half a cup.':q.food?(OL.length?`I don't have “${t}”. Is it one of these?`:`I can't find “${t}”. Try a simpler name for it, like pork, soup or curry.`):q.org?'Was that organic, or regular?':/raw or cooked/.test(q.t)?'Was that weighed before cooking, or after?':'I didn\'t get that. Try it another way.';const h=$v('#vxOh');if(h)h.textContent=m;micUI(0)}
 const selT=()=>SEL.size?'Next':S.q.nl||'None of these';
 async function askLoud(){const q=S.q,me=S;if(S.tap||(!SR()&&!VL_T))return;await say(q.s||q.t);if(S!==me||S.q!==q||S.phase!=='ask'||S.tap)return;hearA()}
 function hearA(){const q=S.q,me=S;let quietN=0;const go=()=>{micUI(1);listen({text(t){if(S===me&&S.q===q&&S.phase==='ask'){const e=$v('#vxA0');if(e)e.textContent='“'+t+'”'}},end(t,err){if(S!==me||S.q!==q||S.phase!=='ask')return;if(/not-allowed|service|none/.test(err||''))return micUI(0,'Tap an answer');if(!t){if(++quietN<2&&err!=='stuck')return setTimeout(go,150);return micUI(0)}answer(t)}})};go()}
@@ -752,14 +893,13 @@ function hearAns(t,q){const z=t.replace(ENDW,'').trim();if(!z&&t.trim()){(q.none
  if(/^(skip|next|pass|not sure|dont know|i dont know|no idea|im not sure|unsure|cant remember|whatever)\b/.test(n)){(q.skip||q.none||(()=>{}))();return'ok'}
  if(/^(change|make (the|that|it)|swap|switch|remove|delete|take (off|out)|get rid|scrap|actually|no wait|also|add|i also|i forgot|and i had|i mean the)\b/.test(n)){const f=fix(t);if(f){NOTE=f;S.asked.delete(q.id);return'ok'}}
  if(!q.org&&Yn.test(n)&&q.none&&!/\b(but|just|only)\b/.test(n)){q.none();return'ok'}
- if(!q.org&&!q.amt&&!q.multi){const o=optHit(n,q);if(o&&o.go){o.go();return'ok'}}
+ if(!q.org&&!q.amt&&!q.multi){const o=optHit(n,q),lw=o?norm(o.l).split(/[^a-z0-9]+/):[],more=q.food&&o&&n.split(/\s+/).some(w=>!lw.includes(w)&&vocab().food.includes(st1(w)));/* "coconut yoghurt" isn't just yoghurt */if(o&&o.go&&!more){o.go();return'ok'}}
  if(q.amt&&/\bsame\b/.test(n)&&q.o[0].last){q.o[0].go();return'ok'}
  if(q.free&&q.free(t))return'ok';const o=q.org?null:optHit(n,q);if(o&&o.go){o.go();return'ok'}
  const f=fix(t);if(f){NOTE=f;S.asked.delete(q.id);return'ok'}return''}
-function answer(t){const q=S.q,r=hearAns(t,q);if(r==='log')return skipAll();if(r==='again'){return askLoud()}if(r==='ok'){try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}return next()}
- if(++TRY<3){const m=TRY===1?'Sorry, say that another way.':'I still didn\'t get that. You can tap one, or say skip.';const e=$v('#vxS');micUI(0,m);say(m).then(()=>{if(S&&S.q===q&&S.phase==='ask'&&!S.tap)hearA()})}else{(q.skip||q.none||(()=>{}))();say('No worries, I\'ll move on. You can fix it at the end.').then(()=>S&&S.q===q&&S.phase==='ask'&&next())}}
+function answer(t){if(OTH)return sendO(t);const q=S.q,n=norm(t).replace(/[^a-z ]/g,'').trim();if(/^(its |it was |they were )?(other|something else|something different|another one|none of (these|those|them)|not (one of )?(these|those))$/.test(n)&&!(q.multi&&/none|not/.test(n))){S.tap=0;drawO(1);return hearA()}const r=hearAns(t,q);if(r==='log')return skipAll();if(r==='again'){return askLoud()}if(r==='ok'){try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}return next()}
+ if(++TRY<3){if(q.re&&TRY===1){/* new words, new guesses */q.re(t);if(q.o.length>1){drawQ();say('Is it one of these?').then(()=>{if(S&&S.q===q&&S.phase==='ask'&&!S.tap)hearA()});return}}const m=TRY===1?'Sorry, say that another way.':'I still didn\'t get that. You can tap one, or say skip.';const e=$v('#vxS');micUI(0,m);say(m).then(()=>{if(S&&S.q===q&&S.phase==='ask'&&!S.tap)hearA()})}else{(q.skip||q.none||(()=>{}))();say('No worries, I\'ll move on. You can fix it at the end.').then(()=>S&&S.q===q&&S.phase==='ask'&&next())}}
 function skipAll(){micOff();hushV();if(S.phase==='ask'&&S.q)(S.q.skip||S.q.none||(()=>{}))();for(let i=0;i<40;i++){const q=S.pick||nextQ();S.pick=null;if(!q)break;S.asked.add(q.id);(q.skip||q.none||(()=>{}))()}review()}
-const sendA=()=>{const i=$v('#vxA');if(i&&i.value.trim())answer(i.value.trim())};
 /* ---- 3. have a look, change anything, log it */
 function review(quiet){S.phase='review';S.q=null;ASKN=0;for(const x of S.items.slice())if(!x.l||!known(x)||!toItem(x)){/* never leave a food out without saying so */x.bad=1;(S.out=S.out||[]).push(x.name||nm(x))}
  S.items=S.items.filter(x=>!x.bad);if(S.out){NOTE=(NOTE?NOTE+'. ':'')+`Left out “${S.out.join('”, “')}”, I couldn't work out what it was`;S.out=null}if(!S.items.length){const m=NOTE;NOTE='';talk();if(m)micUI(1,m);return}drawR();if(quiet||S.tap)return;const t=sums();say(`${Math.round(t.k)} calories, ${Math.round(t.p)} grams of protein. Say log it, or tell me what to change.`).then(()=>{if(S&&S.phase==='review'&&!S.tap)hearR()})}
@@ -780,6 +920,7 @@ function tap(e){const t=e.target.closest('button');if(!t||!S)return;const d=t.da
  if(v==='x')return close();if(v==='spk'){VP.say=VP.say?0:1;saveVP();t.innerHTML=SPK(VP.say);t.setAttribute('aria-pressed',!!VP.say);if(!VP.say)hushV();return}
  if(v==='mic'){hushV();if(LIVE){if(S.phase==='listen'){if(sayIt())return doneTalk();return micOff()}return micOff()}S.tap=0;if(S.phase==='listen'){QUIET=0;return goTalk()}if(S.phase==='ask'){TRY=0;return hearA()}if(S.phase==='review')return hearR();return}
  if(v==='done')return doneTalk();if(v==='type')return type();if(v==='talk')return talk();if(v==='tdone'){HEARD=$v('#vxT').value.trim();PART='';if(S.items.length){const h=HEARD;HEARD='';S.phase='ask';S.tap=1;const r=fix(h);if(r)NOTE=r;else take(h);return next()}S.tap=1;return doneTalk()}
+ if(v==='oth'){quiet();return drawO()}if(v==='oback'){quiet();return drawQ()}if(v==='osend'){quiet();return sendO($v('#vxA').value)}if(d.g!=null){const q=S.q,g=OL[+d.g];quiet();if(!g)return;q.put(g.food);ticked(q,'');return next()}
  if(v==='skip'){S.tap=1;return skipAll()}if(d.o!=null){const q=S.q,i=+d.o;quiet();if(q.multi){SEL.has(i)?SEL.delete(i):SEL.add(i);t.setAttribute('aria-pressed',SEL.has(i));$v('[data-v=sel]').textContent=selT();return}q.o[i].go();return next()}
  if(v==='all'){const q=S.q;quiet();q.done?q.done(q.o):q.o.forEach(o=>o.go());return next()}
  if(v==='sel'){const q=S.q,L=q.o.filter((o,i)=>SEL.has(i));quiet();if(q.done)q.done(L);else if(L.length)L.forEach(o=>o.go());else(q.none||(()=>{}))();return next()}
@@ -796,4 +937,4 @@ function open(o={}){shell();S=fresh();NOTE='';OPENX=0;ASKN=0;S.slot=o.slot??null
  loadFoods().then(()=>{LEX=null;loadBrands()}).catch(()=>{});if(o.type||(!SR()&&!VL_T))type();else talk()}
 function close(done){if(!EL||EL.hidden)return;if(!done&&S&&S.items.length&&S.phase!=='done'&&!S.sure){S.sure=1;const n=S.items.length;toast('Nothing was logged',()=>{const k=S0;open();S=k;S.sure=0;micOff();S.tap=1;review(1)})}S0=S;hushV();clearTimeout(QT_);ignore();EL.hidden=true;S.phase='done';tellHub(0);lockScroll();if(done)setTimeout(snapFlush,0)}
 let S0=null;
-return{T,WHICH,lex,byName,foodOf,nums,parse,settle,weigh,blank,unitOf,U1,U2,UG,NUM,FAT,VP,usualOf,learn,saveVP,key1,phraseAt,RAWW,LASTQ,SIZE,MEALW,SPREADY,wrapFd,HOW,FILL,take,nextQ,fix,sums,groups,commit,title,amt,toItem,saveMeal,open,close,hearAns,css:CSS,fake(f){VL_T=f},get S(){return S},set S(v){S=v},fresh,log:()=>LOG.days,test(){TS.org={};TS.rec=[];A.organic=false;VP.p={};S=fresh()}}})();
+return{T,WHICH,lex,byName,foodOf,nums,parse,settle,weigh,blank,unitOf,U1,U2,UG,NUM,FAT,VP,usualOf,learn,saveVP,key1,phraseAt,RAWW,LASTQ,SIZE,MEALW,SPREADY,wrapFd,HOW,FILL,take,nextQ,fix,sums,groups,commit,title,amt,toItem,saveMeal,open,close,hearAns,css:CSS,guesses,near,clean,sendO,fake(f){VL_T=f},get S(){return S},set S(v){S=v},fresh,log:()=>LOG.days,test(){TS.org={};TS.rec=[];A.organic=false;VP.p={};VP.al={};S=fresh()}}})();
