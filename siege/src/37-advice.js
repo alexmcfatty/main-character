@@ -14,8 +14,8 @@ const advFull=m=>DEFS.reduce((a,t)=>a+limOf(t,m)*advV(t),0)*Math.pow(GROW,LVCAP[
 function advGain(t,l,m){const D=advFull(m),A=D*.8,d=B[t],c=d.cost[Math.min(l,d.cost.length-1)];
  if(d.cat==='def')return advV(t)*(l?Math.pow(GROW,l)-Math.pow(GROW,l-1):1);
  if(t==='yard')return A*.7*(d.space[l]-(l?d.space[l-1]:0))/armySize();
- if(t==='barracks')return A*((l<TMAX?.125:0)+.1*Object.keys(T).filter(k=>T[k].unlock===l+1).length);
- if(t==='vault')return (d.loot[l]-(l?d.loot[l-1]:0))*ADV.raid[m-1]*21*ADV.eff;       // three weeks of extra loot
+ if(t==='barracks')return A*((l<TMAX?.125:0)+.1*Object.keys(T).filter(k=>T[k].unlock===l+1).length+(l===9?.7*LODGE10/armySize():0));
+ if(t==='vault')return (d.loot[l]-(l?d.loot[l-1]:0))*ADV.raid[m-1]*21*ADV.eff+21*ADV.eff;       // three weeks of extra loot and daily gold
  if(d.cat==='trap')return .008*c;
  const p=d.perk||{};if(d.perk)return Math.max(.0002*c,p.intel?.002*c:A*(.001*((p.dmg||0)+(p.hp||0))+.001*(p.spd||0)+.004*(p.time||0)));
  return (t==='flats'?.0015:.0002)*c}
@@ -40,5 +40,5 @@ function recommend(){const m=thL(),cr=credits(),off=1-power().disc/100,inc=ADV.d
  if(x.t==='th'){const nu=manorUnlocks(m).slice(0,3);n=`Upgrade your Hall to level ${m+1}`;act={k:'th'};why=`Opens up ${nu.slice(0,-1).join(', ')} and ${nu[nu.length-1]}. Worth more than anything left at this level.`}
  else if(x.t==='wall'){act=up?{k:'up',o:x.o,all:1}:{k:'buy',t:'wall'};n=up?`Upgrade ${uiN(x.n,'wall')} to level ${x.l+1}`:`Lay ${x.n} more ${x.n>1?'walls':'wall'}`;why=up?'Your defences are ahead of your walls now. This buys them more time to shoot.':'Closed rooms around your defences are cheap and slow every raid down.'}
  else{act=up?{k:'up',o:x.o}:{k:'buy',t:x.t};n=up?`Upgrade ${d.n} to level ${x.l+1}`:x.t==='flats'?'Build more huts':mk||`Build ${an} ${d.n}`;
-  why=d.cat==='def'?(up?'25% more damage and health. The most strength for your gold right now.':'A whole extra defence beats any upgrade at this price.'):x.t==='barracks'?(()=>{const k=Object.keys(T).find(q=>T[q].unlock===x.l+1);return k?`Unlocks ${T[k].n}${x.l<TMAX?` and level ${x.l+1} warriors`:''}.`:'Lets your warriors train further.'})():x.t==='yard'?`Room for ${d.space[x.l]-(up?d.space[x.l-1]:0)} more crew on every raid.`:x.t==='vault'?'More gold from every raid, so everything after it comes sooner.':d.cat==='trap'?'A cheap surprise for anyone who gets in.':d.perk?'A small boost to every raid.':'Finishes off this level.'}
+  why=d.cat==='def'?(up?'25% more damage and health. The most strength for your gold right now.':'A whole extra defence beats any upgrade at this price.'):x.t==='barracks'?(()=>{const k=Object.keys(T).find(q=>T[q].unlock===x.l+1);return k?`Unlocks ${T[k].n}${x.l<TMAX?` and level ${x.l+1} warriors`:''}.`:x.l===9?`Room for ${LODGE10} more crew on every raid.`:'Lets your warriors train further.'})():x.t==='yard'?`Room for ${d.space[x.l]-(up?d.space[x.l-1]:0)} more crew on every raid.`:x.t==='vault'?'More gold from every raid, so everything after it comes sooner.':d.cat==='trap'?'A cheap surprise for anyone who gets in.':d.perk?'A small boost to every raid.':'Finishes off this level.'}
  return {n,why,act,cost:x.cost,have:cr,num:x.n||1,e:x.e}}

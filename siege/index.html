@@ -374,7 +374,7 @@ const B={
  th:{n:'Hall',c:'#d6b56d',cat:'core',tgt:1,sz:2,asz:2,h:1.05,max:10,hp:lvl(1400),cost:[0,120,250,400,600,800,1050,1300,1550,1850],lim:[1,1,1,1,1,1,1,1,1,1],d:'The heart of your village. Its level sets how many of everything you can own and how far you can upgrade.'},
  barracks:{n:'War Lodge',c:'#8c5a3c',cat:'core',tgt:1,sz:1.5,asz:1,h:.55,max:10,hp:lvl(420),cost:[50,45,80,130,190,260,340,430,520,620],lim:[1,1,1,1,1,1,1,1,1,1],d:'Unlocks new warriors and how far they can train.'},
  yard:{n:'War Camp',c:'#a98a5b',cat:'core',tgt:1,sz:2,asz:2,h:.25,hp:lvl(300),space:[10,13,16,19,22,25],cost:[45,30,45,65,95,135],lim:[1,1,2,2,3,3,3,4,4,4],d:'Room for your crew. Each camp adds crew space, and they sit round the fire here between raids.'},
- vault:{n:'Treasure Hoard',c:'#d0a03c',cat:'core',tgt:1,sz:1.5,asz:1,h:.5,hp:lvl(520),loot:[.04,.055,.07,.085,.10,.12],cost:[40,30,45,70,100,145],lim:[1,1,1,2,2,2,3,3,3,4],d:'Each hoard adds raid loot. All loot bonuses add up, to +40% at most.'},
+ vault:{n:'Treasure Hoard',c:'#d0a03c',cat:'core',tgt:1,sz:1.5,asz:1,h:.5,hp:lvl(520),loot:[.04,.055,.07,.085,.10,.12],cost:[40,30,45,70,100,145],lim:[1,1,1,2,2,2,3,3,3,4],d:'Pays 1 gold per level with your first win each day, and adds raid loot. All loot bonuses add up, to +40% at most.'},
  flats:{n:'Hut',c:'#b98a4a',cat:'core',tgt:1,sz:1,asz:1,h:.8,hp:lvl(220),res:[4,7,11,16,22,30],cost:[10,7,10,15,22,32],lim:[2,3,5,6,8,10,12,14,16,18],d:'Somewhere cosy to live. More villagers, a busier village.'},
  gym:{n:'The Forge',c:'#b24a4a',cat:'life',z:'forge',tgt:1,sz:1.5,asz:1,h:.55,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by your training. It grows as your Forge power grows.'},
  diner:{n:'The Feast Hall',c:'#4f9476',cat:'life',z:'lab',tgt:1,sz:1.5,asz:1,h:.5,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by eating well. It grows as your Lab power grows.'},
@@ -410,21 +410,21 @@ const DEFT=Object.keys(B).filter(t=>B[t].cat==='def'),LIFET=Object.keys(B).filte
 const ARMY=[20,28,36,44,52,60,68,76,84,92]; // crew space by Armoury level
 const TMAX=5;                          // raider levels (extend by adding to `up`)
 // Raiders. unlock = Armoury level. up = Intel to reach level 2..5. tg: what it goes for. air: flies over barricades and traps.
-const upC=u=>[u,Math.round(u*2),Math.round(u*3.5),Math.round(u*6)];
+// Priced so the last warrior is trained about when the last building is done (26,020 runes in all; it was 8,250). See ECONOMY.md, 31 Dec 2026.
 // n = short card name, full = whole name, q = their one line. wallx = damage multiplier against barricades.
 const T={
- brawler:{n:'Bjorn',full:'Bjorn Halfaxe',q:'Which end\'s the front?',c:'#b5482f',c2:'#c79a4b',hp:130,dmg:15,rate:.8,rng:.75,spd:1.15,sp:1,rage:.4,unlock:1,up:upC(20),role:'Berserker. Hits whatever building is closest. The more it hurts, the faster he swings.',counter:'Stone Throwers, Fire Pots and wolves.'},
- archer:{n:'Astrid',full:'Astrid Longshanks',q:'Lovely view from here.',c:'#3c74b0',c2:'#e6c06a',hp:50,dmg:11,rate:.8,rng:3,spd:1.25,sp:1,stilts:1,unlock:1,up:upC(20),role:'Archer on stilts. Shoots over walls, and steps clean over Spike Pits and Black Ice.',counter:'Ballistas and Stone Throwers.'},
- breaker:{n:'Olaf',full:'Olaf the Fuse',q:'Is it warm in here?',c:'#d07a2a',c2:'#5a4030',hp:70,dmg:14,rate:1,rng:.75,spd:1.6,sp:2,wallx:32,unlock:2,up:upC(30),tg:'wall',role:'Finds the wall that opens the way to the nearest closed-in building. Two make a hole. He is the keg, so it only works once.',counter:'Archer Towers.'},
- heavy:{n:'Halvar',full:'Halvar the Hill',q:'Knock, knock.',c:'#7a6a58',c2:'#b58a56',hp:650,dmg:24,rate:1.3,rng:.8,spd:.7,sp:5,wallx:3,res:{cannon:.6,tower:.6},unlock:3,up:upC(40),tg:'def',role:'Huge, slow, and only interested in defences. Somebody\'s front door stops a good part of every arrow and bolt.',counter:'Stone Throwers and the Frost Horn.'},
- blur:{n:'Sigrun',full:'Sigrun Ramrider',q:'Up and over!',c:'#8796a6',c2:'#8f3a3c',hp:95,dmg:12,rate:.4,rng:.7,spd:3.1,sp:3,jump:1,unlock:4,up:upC(50),tg:'back',role:'Rides a mountain ram with a frying pan. Leaps every wall to reach Archer Towers and Stone Throwers first.',counter:'Spike Pits, Black Ice and Ballistas.'},
- warden:{n:'The Jarl',full:'The Jarl',q:'This village is mine.',sp1:'Thunder Call',c:'#c9a877',c2:'#c79a4b',hp:1100,dmg:42,rate:1,rng:.8,spd:1.1,sp:0,wallx:2,hero:1,unlock:4,up:upC(60),role:'Hero: one per raid, takes no space. Tap Thunder Call: one blast on the horn shakes everything nearby and stuns defences for 3 s.',counter:'Save Thunder Call until the Jarl is in among the defences.'},
- glider:{n:'Brynhild',full:'Brynhild the Valkyrie',q:'One more verse.',c:'#d9b04a',c2:'#f4f1e6',hp:230,dmg:32,rate:1.2,rng:1.5,spd:1.4,sp:4,air:1,song:1,unlock:5,up:upC(60),tg:'def',role:'Valkyrie. Flies to the nearest defence and sings at it. Whatever she hits shoots a third slower.',counter:'Sky Harpoons, Archer Towers and Dragon\'s Breath.'},
- mender:{n:'Eir',full:'Eir Goodhands',q:'Eat up.',c:'#38845f',c2:'#e8c7a0',hp:280,dmg:0,heal:26,rate:1,rng:2.6,spd:1.1,sp:6,unlock:5,up:upC(60),tg:'heal',role:'Everybody\'s gran. No attack; her stew patches up every warrior close by, each second.',counter:'Stone Throwers. Keep Eir behind the big ones.'},
- shade:{n:'Skuld',full:'Skuld the Shade',q:'I\'m a shrub.',c:'#4b3f86',c2:'#9c8c70',hp:160,dmg:40,rate:1.1,rng:.75,spd:1.5,sp:3,cloak:4,crit:3,unlock:6,up:upC(70),role:'Nobody shoots at a shrub, for 4 seconds at least. The first strike lands for triple damage.',counter:'Boulders and fire, once the leaves are off.'},
- spark:{n:'Thora',full:'Thora Stormcaller',q:'Stand back. Further.',c:'#7fb8f0',c2:'#d5dbe6',hp:120,dmg:26,rate:1.4,rng:2.6,spd:1.1,sp:4,chain:3,res:{coil:.3},unlock:7,up:upC(80),role:'Stormcaller. Her lightning jumps to 3 more buildings, and Thor\'s Stone barely tickles.',counter:'Fragile: Ballistas and Fire Pots.'},
- titan:{n:'Grimnir',full:'Grimnir the Empty',q:'Nobody home.',c:'#66738a',c2:'#dfeaf2',hp:1800,dmg:48,rate:1.6,rng:.9,spd:.55,sp:12,wallx:8,splash:1.1,res:{gat:.5,mine:.5,hose:1.6},unlock:8,up:upC(90),tg:'any',role:'An empty suit of armour with a furnace inside. Swings an anchor through whatever is closest, walls included. Fire only does half damage.',counter:'Massed Ballistas and the Frost Horn. It hates cold water.'},
- thief:{n:'Ketil',full:'Ketil and Muninn',q:'It was the bird.',c:'#b8863a',c2:'#2b2f3a',hp:150,dmg:9,rate:2,rng:4,spd:1.2,sp:4,steal:1,unlock:9,up:upC(80),tg:'loot',role:'Ketil waits outside. Muninn the raven flies over the walls to hoards, huts and landmarks and brings back gold.',counter:'Wolves and Stone Throwers. Nobody has ever hit Muninn.'}};
+ brawler:{n:'Bjorn',full:'Bjorn Halfaxe',q:'Which end\'s the front?',c:'#b5482f',c2:'#c79a4b',hp:130,dmg:15,rate:.8,rng:.75,spd:1.15,sp:1,rage:.4,unlock:1,up:[60,150,350,700],role:'Berserker. Hits whatever building is closest. The more it hurts, the faster he swings.',counter:'Stone Throwers, Fire Pots and wolves.'},
+ archer:{n:'Astrid',full:'Astrid Longshanks',q:'Lovely view from here.',c:'#3c74b0',c2:'#e6c06a',hp:50,dmg:11,rate:.8,rng:3,spd:1.25,sp:1,stilts:1,unlock:1,up:[60,150,350,700],role:'Archer on stilts. Shoots over walls, and steps clean over Spike Pits and Black Ice.',counter:'Ballistas and Stone Throwers.'},
+ breaker:{n:'Olaf',full:'Olaf the Fuse',q:'Is it warm in here?',c:'#d07a2a',c2:'#5a4030',hp:70,dmg:14,rate:1,rng:.75,spd:1.6,sp:2,wallx:32,unlock:2,up:[80,190,420,800],tg:'wall',role:'Finds the wall that opens the way to the nearest closed-in building. Two make a hole. He is the keg, so it only works once.',counter:'Archer Towers.'},
+ heavy:{n:'Halvar',full:'Halvar the Hill',q:'Knock, knock.',c:'#7a6a58',c2:'#b58a56',hp:650,dmg:24,rate:1.3,rng:.8,spd:.7,sp:5,wallx:3,res:{cannon:.6,tower:.6},unlock:3,up:[110,250,500,950],tg:'def',role:'Huge, slow, and only interested in defences. Somebody\'s front door stops a good part of every arrow and bolt.',counter:'Stone Throwers and the Frost Horn.'},
+ blur:{n:'Sigrun',full:'Sigrun Ramrider',q:'Up and over!',c:'#8796a6',c2:'#8f3a3c',hp:95,dmg:12,rate:.4,rng:.7,spd:3.1,sp:3,jump:1,unlock:4,up:[130,280,550,1000],tg:'back',role:'Rides a mountain ram with a frying pan. Leaps every wall to reach Archer Towers and Stone Throwers first.',counter:'Spike Pits, Black Ice and Ballistas.'},
+ warden:{n:'The Jarl',full:'The Jarl',q:'This village is mine.',sp1:'Thunder Call',c:'#c9a877',c2:'#c79a4b',hp:1100,dmg:42,rate:1,rng:.8,spd:1.1,sp:0,wallx:2,hero:1,unlock:4,up:[150,320,620,1100],role:'Hero: one per raid, takes no space. Tap Thunder Call: one blast on the horn shakes everything nearby and stuns defences for 3 s.',counter:'Save Thunder Call until the Jarl is in among the defences.'},
+ glider:{n:'Brynhild',full:'Brynhild the Valkyrie',q:'One more verse.',c:'#d9b04a',c2:'#f4f1e6',hp:230,dmg:32,rate:1.2,rng:1.5,spd:1.4,sp:4,air:1,song:1,unlock:5,up:[160,340,650,1150],tg:'def',role:'Valkyrie. Flies to the nearest defence and sings at it. Whatever she hits shoots a third slower.',counter:'Sky Harpoons, Archer Towers and Dragon\'s Breath.'},
+ mender:{n:'Eir',full:'Eir Goodhands',q:'Eat up.',c:'#38845f',c2:'#e8c7a0',hp:280,dmg:0,heal:26,rate:1,rng:2.6,spd:1.1,sp:6,unlock:5,up:[160,340,650,1150],tg:'heal',role:'Everybody\'s gran. No attack; her stew patches up every warrior close by, each second.',counter:'Stone Throwers. Keep Eir behind the big ones.'},
+ shade:{n:'Skuld',full:'Skuld the Shade',q:'I\'m a shrub.',c:'#4b3f86',c2:'#9c8c70',hp:160,dmg:40,rate:1.1,rng:.75,spd:1.5,sp:3,cloak:4,crit:3,unlock:6,up:[190,390,720,1250],role:'Nobody shoots at a shrub, for 4 seconds at least. The first strike lands for triple damage.',counter:'Boulders and fire, once the leaves are off.'},
+ spark:{n:'Thora',full:'Thora Stormcaller',q:'Stand back. Further.',c:'#7fb8f0',c2:'#d5dbe6',hp:120,dmg:26,rate:1.4,rng:2.6,spd:1.1,sp:4,chain:3,res:{coil:.3},unlock:7,up:[220,440,800,1350],role:'Stormcaller. Her lightning jumps to 3 more buildings, and Thor\'s Stone barely tickles.',counter:'Fragile: Ballistas and Fire Pots.'},
+ titan:{n:'Grimnir',full:'Grimnir the Empty',q:'Nobody home.',c:'#66738a',c2:'#dfeaf2',hp:1800,dmg:48,rate:1.6,rng:.9,spd:.55,sp:12,wallx:8,splash:1.1,res:{gat:.5,mine:.5,hose:1.6},unlock:8,up:[260,520,900,1500],tg:'any',role:'An empty suit of armour with a furnace inside. Swings an anchor through whatever is closest, walls included. Fire only does half damage.',counter:'Massed Ballistas and the Frost Horn. It hates cold water.'},
+ thief:{n:'Ketil',full:'Ketil and Muninn',q:'It was the bird.',c:'#b8863a',c2:'#2b2f3a',hp:150,dmg:9,rate:2,rng:4,spd:1.2,sp:4,steal:1,unlock:9,up:[230,460,820,1400],tg:'loot',role:'Ketil waits outside. Muninn the raven flies over the walls to hoards, huts and landmarks and brings back gold.',counter:'Wolves and Stone Throwers. Nobody has ever hit Muninn.'}};
 const DEFS=['cannon','tower','mortar','kennel','flak','hose','coil','gat'];
 const RANKS=[[0,'Newcomer'],[150,'Farmhand'],[500,'Night watch'],[1100,'Shipmate'],[2000,'Shieldbearer'],[3500,'Chieftain'],[6000,'Warlord'],[10000,'Legend of the North']];
 // Life zones and what each powers. Zones are optional in the app: a switched-off zone's power runs on the zones you do use.
@@ -519,7 +519,8 @@ const raidsLeft=()=>Math.max(0,raidsMax()-(G.used.d===today()?G.used.n:0));
 const thL=()=>(G.b.find(x=>x.t==='th')||{l:1}).l;
 const count=t=>G.b.filter(x=>x.t===t).length;
 const armL=()=>(G.b.find(x=>x.t==='barracks')||{l:1}).l;
-const armySize=()=>10+G.b.filter(o=>o.t==='yard').reduce((a,o)=>a+B.yard.space[Math.min(6,o.l)-1],0);
+const LODGE10=12; // the last War Lodge level unlocks no warrior, so it brings room for more of them
+const armySize=()=>10+(armL()>=10?LODGE10:0)+G.b.filter(o=>o.t==='yard').reduce((a,o)=>a+B.yard.space[Math.min(6,o.l)-1],0);
 const limOf=(t,m)=>B[t].lim[Math.min(MAXM,m||thL())-1];
 const unlockAt=t=>B[t].lim.findIndex(n=>n>0)+1;
 const lifeLv=t=>1+Math.min(5,Math.floor((power().z[B[t].z]||0)/4)); // landmarks: zone power 0-20 gives level 1-6
@@ -535,6 +536,9 @@ const price=c=>c==null?null:Math.max(1,Math.round(c*(1-power().disc/100)));   //
 const buyCost=t=>price(B[t].cost[0]);
 const upCost=o=>B[o.t].cat!=='life'&&o.l<(B[o.t].max||6)?price(B[o.t].cost[o.l]):null;
 const perk=k=>G.b.reduce((a,o)=>a+((B[o.t].perk||{})[k]||0),0);
+const FIRST_WIN=8;        // runes for the first win of the day
+const hoardDay=()=>G.b.reduce((a,o)=>a+(o.t==='vault'?o.l:0),0); // gold the hoards pay with that win: outside the loot cap, so a hoard is never worth nothing
+const dayGold=()=>{const L=life();return Math.max(0,Math.floor(L.tot/XPC)-Math.floor((L.tot-L.dayXP)/XPC))}; // gold today's real life has earned so far
 const vaultBonus=()=>G.b.filter(o=>o.t==='vault').reduce((a,o)=>a+B.vault.loot[o.l-1],0);
 const tLv=k=>Math.max(1,Math.min(TMAX,G.tl[k]||1));
 const tCap=()=>Math.min(TMAX,armL());
@@ -568,7 +572,7 @@ function mindDue(){const b=(((get('sn.v1')||{}).mind)||{}).bonus||{},cut=addDays
   String(b[d]||'').split('+').forEach(t=>{if(MIND_PAY[t]&&!G.mind[d+':'+t])out.push({d,t,v:MIND_PAY[t]})})});return out}
 const mindVal=()=>mindDue().reduce((a,x)=>a+x.v,0);
 // Field kit: spend Intel before a raid for +10% raider health and damage that raid (still inside the 45% cap)
-const KIT=20;let KIT_ON=false;
+const KIT=40;let KIT_ON=false;
 // City restoration: an endless cosmetic credit sink once every upgrade is done. Lights a district on the skyline, +10 Intel,
 // counts toward rank. No power, so balance is untouched.
 const PROJ_BASE=400,PROJ_GROW=1.1,PROJ_INTEL=10;
@@ -2031,7 +2035,7 @@ function baseTap(e){const tt=SEL&&SEL.moving?SEL.t:PLACE,{x,y}=tt?cellFor(tt,e):
  if(PLACE){const t=PLACE,q=placeAt(t,x,y);if(q.ok){buzz();pop1(q.o,'#d6b56d',10);if(!canBuy(t)||!PLACE_MANY.includes(t))PLACE=null}else toast(q.why);refresh();return}
  SEL=pickAt(e);TAB='base';refresh()}
 function upgrade(o){const nx=upCost(o);if(nx==null||credits()<nx||o.l>=capL(o.t))return false;pushUndo(`Upgrade ${B[o.t].n}`);G.spent+=nx;o.l++;save();buzz([15,30,15]);pop1(o,'#f1d999',22);if(o.t==='th'&&typeof camRefit==='function')camRefit();return true}
-function train(k){const lv=tLv(k);if(!tOpen(k)||lv>=TMAX||lv>=tCap())return false;const c=T[k].up[lv-1];if(intel()<c)return false;G.intel-=c;G.tl[k]=lv+1;save();buzz([15,30,15]);return true}
+function train(k){const lv=tLv(k);if(!tOpen(k)||lv>=TMAX||lv>=tCap())return false;const c=T[k].up[lv-1];if(intel()<c)return false;UNDO=[];G.intel-=c;G.tl[k]=lv+1;save();buzz([15,30,15]);return true}
 function claim(id){const m=MS.find(x=>x[0]===id);if(!m||G.ms[id]||!m[2]())return false;UNDO=[];G.ms[id]=1;G.intel+=m[3];G.iearn+=m[3];save();buzz([10,30,10]);return true}
 function debrief(){const v=debriefVal();if(G.deb===today()||!v)return false;G.deb=today();G.intel+=v;G.iearn+=v;save();buzz([10,30,10]);return true}
 function mindClaim(){const due=mindDue();if(!due.length)return false;let v=0;
@@ -2039,7 +2043,7 @@ function mindClaim(){const due=mindDue();if(!due.length)return false;let v=0;
  const cut=addDays(today(),-21);Object.keys(G.mind).forEach(k=>{if(k.slice(0,10)<cut)delete G.mind[k]}); // prune past the 14-day window
  G.intel+=v;G.iearn+=v;save();buzz([10,30,10]);
  toast('Mind challenge: '+[...new Set(due.map(x=>MIND_LBL[x.t]))].join(', ')+': +'+uiN(v,'rune'));return true}
-function buyProject(){if(!projOpen())return false;const c=projCost();if(credits()<c)return false;G.spent+=c;G.proj++;G.intel+=PROJ_INTEL;G.iearn+=PROJ_INTEL;save();buzz([15,30,15]);
+function buyProject(){if(!projOpen())return false;const c=projCost();if(credits()<c)return false;UNDO=[];G.spent+=c;G.proj++;G.intel+=PROJ_INTEL;G.iearn+=PROJ_INTEL;save();buzz([15,30,15]);
  if(typeof CAM!=='undefined')CAM.dirty=true;if(typeof paintBg==='function')try{paintBg()}catch(e){}toast(`Beacon ${G.proj} lit: +${uiN(PROJ_INTEL,'rune')}`);return true}
 
 // ---------- battle ----------
@@ -2177,12 +2181,12 @@ function payout(e,stars,was){const rm=relMult(e.tl),k=lootMult(),L0=LOOT[e.tl-1]
  const gain=Math.max(0,stars-was);return {cr:Math.round(L0*STORYF*gain/3*rm*k),iv:gain?Math.round((I0*gain+2*stars)*rm):0,rm,gain}} // story pays once: replays pay nothing
 function finish(why){const b=BATTLE;if(!b||b.over)return;b.over=true;b.end=typeof why==='string'?why:'quit';const stars=starsOf(b),pct=pctOf(b);
  if(b.sim){const df=b.b.filter(o=>DEFS.includes(o.t));b.res={stars,pct,end:b.end,time:b.T-b.t,manor:!b.b.some(o=>o.t==='th'&&!o.dead),stats:b.stats,left:Math.max(0,Math.round(b.t)),fell:df.filter(o=>o.dead).sort((x,y)=>x.dk-y.dk).map(o=>o.t),stood:df.filter(o=>!o.dead).map(o=>o.t)};return}
- const e=b.e,was=e.rival?0:(G.best[e.id]||0),p=payout(e,stars,was),fw=stars>0&&G.fw!==today();let dtr=0;const stolen=Math.round(b.stolen*p.rm);p.cr+=stolen;
+ const e=b.e,was=e.rival?0:(G.best[e.id]||0),p=payout(e,stars,was),paid=stars>0&&(!!e.rival||p.gain>0),fw=paid&&G.fw!==today(),hoard=fw?hoardDay():0;let dtr=0;const stolen=Math.round(b.stolen*p.rm);p.cr+=stolen;
  const crew=Object.keys(b.stats).map(k=>({k,n:T[k].n,used:b.stats[k].n,lost:b.stats[k].lost,dmg:Math.round(b.stats[k].dmg),kills:b.stats[k].kills})).sort((x,y)=>y.dmg-x.dmg||y.kills-x.kills),best=crew.length&&crew[0].dmg>0?crew[0]:null;
  if(e.rival){dtr=trophyDelta(stars,G.tr,e.rival.tr);G.tr=Math.max(0,G.tr+dtr);G.trBest=Math.max(G.trBest,G.tr);if(stars)G.rv++;RIV=null}
- const iv=p.iv+(stars?perk('intel'):0)+(fw?8:0);
- if(p.gain)G.best[e.id]=stars;if(stars)G.wins++;if(fw)G.fw=today();G.loot+=p.cr;G.intel+=iv;G.iearn+=iv;save();
- setTimeout(()=>{RESULT={e,stars,pct,loot:p.cr,intel:iv,fw,rm:p.rm,better:p.gain>0,dtr,time:Math.max(0,Math.round(b.T-b.t)),T:Math.round(b.T),end:b.end,manor:!b.b.some(o=>o.t==='th'&&!o.dead),best,crew,stolen};BATTLE=null;refresh();if(stars)buzz([20,40,20])},stars?1400:1100)}
+ p.cr+=hoard;const iv=p.iv+(paid?perk('intel'):0)+(fw?FIRST_WIN:0);
+ if(p.gain)G.best[e.id]=stars;if(paid)G.wins++;if(fw)G.fw=today();G.loot+=p.cr;G.intel+=iv;G.iearn+=iv;save();
+ setTimeout(()=>{RESULT={e,stars,pct,loot:p.cr,intel:iv,fw,hoard,rm:p.rm,better:p.gain>0,dtr,time:Math.max(0,Math.round(b.T-b.t)),T:Math.round(b.T),end:b.end,manor:!b.b.some(o=>o.t==='th'&&!o.dead),best,crew,stolen};BATTLE=null;refresh();if(stars)buzz([20,40,20])},stars?1400:1100)}
 
 // ---------- turn your phone ----------
 const coarse=matchMedia('(pointer: coarse)');
@@ -2359,6 +2363,7 @@ function rewards(){const deb=G.deb===today()?0:debriefVal(),mind=mindPay(),gs=MS
 function claimAll(){const v0=intel();debrief();if(mindPay())mindClaim();MS.forEach(m=>claim(m[0]));const v=intel()-v0;if(v>0)toast(`Collected +${uiN(v,'rune')}`)}
 // story: the level to raid next. First one with no star that's open; if a chapter gate is in the way, the weakest open level.
 function nextLevel(){let b=-1;for(let i=0;i<STORY_N;i++){if(!storyOpen(i))continue;const s=G.best[i]||0;if(!s)return i;if(s<3&&(b<0||s<(G.best[b]||0)))b=i}return b}
+const saveFor=()=>Object.keys(T).filter(k=>tOpen(k)&&tLv(k)<tCap()).sort((a,b)=>T[a].up[tLv(a)-1]-T[b].up[tLv(b)-1])[0]; // the cheapest training still open
 const trainable=()=>Object.keys(T).filter(k=>{const l=tLv(k);return tOpen(k)&&l<tCap()&&intel()>=T[k].up[l-1]}).sort((a,b)=>tLv(a)-tLv(b)||T[a].up[tLv(a)-1]-T[b].up[tLv(b)-1]);
 
 // ---- what this device remembers about the menus: shop cards seen, the last tip closed ----
@@ -2485,6 +2490,7 @@ function uiStats(t,l,next){const d=B[t],R=Math.round,o=[],num=(arr,v)=>[arr[l-1]
  if(d.dmg&&!d.walk){row('hit',t==='kennel'?'Damage a bite':'Damage a shot',d.dmg,x=>fmt(R(x)))}
  if(d.rng&&!d.walk)o.push(uiStat('range','Range',`${Math.round(d.rng*2)} tiles`));
  if(d.dogs)o.push(uiStat('crew','Wolves',d.dogs));
+ if(t==='vault')o.push(uiStat('star','First win each day',`+${l} gold`,next?'+1':null,[l,next?l+1:l,6]));
  if(t==='vault')o.push(uiStat('vault','Raid loot',`+${R(d.loot[l-1]*100)}%`,next?`+${R((d.loot[l]-d.loot[l-1])*100)}%`:null,[d.loot[l-1],next?d.loot[l]:d.loot[l-1],d.loot[5]]));
  if(t==='yard')o.push(uiStat('crew','Crew space',d.space[l-1],next?`+${d.space[l]-d.space[l-1]}`:null,[d.space[l-1],next?d.space[l]:d.space[l-1],d.space[5]]));
  if(t==='flats')o.push(uiStat('people','Villagers',d.res[l-1],next?`+${d.res[l]-d.res[l-1]}`:null,[d.res[l-1],next?d.res[l]:d.res[l-1],d.res[5]]));
@@ -2537,14 +2543,14 @@ const tPicL=(k,l,cls)=>`<span class="pic ${cls||''}" data-pic="t|${k}|${l}"></sp
 // held back by the War Lodge: offer the upgrade that fixes it (the Hall first, if that's what's holding the War Lodge back), not a trip to the building
 function armNext(need){const a=armL(),m=a>=capL('barracks'),t=m?'th':'barracks',o=G.b.find(q=>q.t===t);
  return `<button class="btn wide" data-act="gotoup" data-b="${t}">Upgrade ${m?'Hall':'War Lodge'} to ${(o?o.l:a)+1} ${o?uiCost(upCost(o),'cr'):''}</button><p class="cap">${need}${m?` The next one needs Hall ${thL()+1} first.`:''}</p>`}
-function armyScreen(){const al=armL(),iv=intel(),can=trainable(),k=TSEL||can[0]||Object.keys(T).find(tOpen),t=T[k],lv=tLv(k),open=tOpen(k),look=TLOOK||lv,s=tStat(k,lv),up=open&&lv<TMAX,n=up?tStat(k,lv+1):null,c=up?t.up[lv-1]:0,capd=up&&lv>=tCap(),poor=up&&!capd&&iv<c;
+function armyScreen(){const al=armL(),iv=intel(),can=trainable(),k=TSEL||can[0]||saveFor()||Object.keys(T).find(tOpen),t=T[k],lv=tLv(k),open=tOpen(k),look=TLOOK||lv,s=tStat(k,lv),up=open&&lv<TMAX,n=up?tStat(k,lv+1):null,c=up?t.up[lv-1]:0,capd=up&&lv>=tCap(),poor=up&&!capd&&iv<c;
  const mx=tStat(k,TMAX),row=(icon,nm,q)=>uiStat(icon,nm,fmt(s[q]),n?`+${fmt(Math.round(n[q]*10)/10-Math.round(s[q]*10)/10)}`:null,[s[q],n?n[q]:s[q],mx[q]]);
  const side=`<div class="hero">${tPicL(k,open?look:1,'xl'+(open?'':' dark'))}<div class="hero-t"><h3>${esc(t.n)}</h3>${open?`<em>Level ${lv}</em>`:`<em class="ec-lv">${ic('lock')}War Lodge ${t.unlock}</em>`}${t.q?`<q>${esc(t.q.replace(/^["“]|["”]$/g,''))}</q>`:''}</div></div>${open?`<div class="lvs" role="group" aria-label="See each level">${[1,2,3,4,5].map(l=>`<button data-look="${l}" aria-pressed="${l===look}" class="${l<=lv?'on':''}" aria-label="Level ${l}">${l}</button>`).join('')}</div>`:''}
   <p class="role">${esc(t.role)}</p>
   <ul class="facts">${row('heart','Health','hp')}${t.heal?row('kit','Heals a second','heal'):row('hit','Damage a hit','dmg')}${uiFact(ic('crew')+'Crew space',t.hero?'None, 1 per raid':t.sp)}${uiFact(ic('shield')+(t.hero?'Tip':'Weak to'),esc(t.counter),'txt')}</ul>`;
  const foot=!open?`${armNext(`Unlocks at War Lodge ${t.unlock}. Yours is ${al}.`)}`
-  :!up?`<span class="tag ok wide">${ic('tick')}Max level</span>`:capd?`${armNext(`Training to level ${lv+1} needs War Lodge ${lv+1}. Yours is ${al}.`)}`
-  :`<button class="btn wide" data-tup="${k}" ${poor?'disabled':''}>Train to level ${lv+1} ${uiCost(c,'iv')}</button>${poor?`<p class="cap">${fmt(c-iv)} more ${c-iv===1?'rune':'runes'} needed. Win them in raids.</p>`:''}`;
+  :!up?`<span class="tag ok wide">${ic('tick')}Max level</span>${Object.keys(T).every(q=>tLv(q)>=TMAX)?'<p class="cap">Every warrior is fully trained. Spend spare runes on war paint before a raid.</p>':''}`:capd?`${armNext(`Training to level ${lv+1} needs War Lodge ${lv+1}. Yours is ${al}.`)}`
+  :`<button class="btn wide" data-tup="${k}" ${poor?'disabled':''}>Train to level ${lv+1} ${uiCost(c,'iv')}</button>${poor?`<div style="margin-top:8px">${uiMeter(iv/c)}</div><p class="cap">${fmt(iv)} of ${fmt(c)} runes. Raids and goals earn more.</p>`:''}`;
  return uiSheet({full:1,t:'Warriors',s:`<span class="opt">War Lodge ${al} · </span>${armySize()} crew space`,r:`<button class="x flat" data-info="army" aria-label="How training works">${ic('help')}</button>`+uiWallet('iv'),b:uiSplit('army',side,foot,`<div class="roster">${Object.keys(T).map(q=>{const o=tOpen(q),l=tLv(q);return `<button class="hc${o?'':' is-lock'}" data-sel="${q}" aria-pressed="${q===k}">${tPic(q)}<b>${uiShort(q)}</b>${o?`<small>Level ${l}</small>`:`<small>${ic('lock')}War Lodge ${T[q].unlock}</small>`}${can.includes(q)?`<em class="upb" aria-label="Can train">${ic('up')}</em>`:''}</button>`}).join('')}</div>`)})}
 
 // ---- upgrade panel ----
@@ -2596,7 +2602,7 @@ function goalProg(id){const m=id.match(/^(m|w|s|rv|tr|b|a|l|r|k|c|t|o|x)(\d+)$/)
  to=m[1]==='k'?RANKS[n-1][0]:n;return [Math.min(v,to),to]}
 function goalsScreen(){const w=rewards(),r=recommend(),dd=G.deb===today(),d=G.def&&G.def.d===today()?G.def:null,done0=MS.filter(m=>G.ms[m[0]]).length;
  const day=(icon,n,s,v,done,a)=>`<${a?`button ${a}`:'div'} class="day${v?' ok':done?' got':''}">${ic(icon)}<div><b>${n}</b><span>${s}</span></div>${v?`<strong>+${v}${IN}</strong>`:done?ic('tick','good'):a?ic('back','fwd'):''}</${a?'button':'div'}>`;
- const deb=debriefVal(),side=`<div class="lbl">Today</div>${day('list','Yesterday\'s effort',dd?'Collected today':deb?'For the directives you finished':'Finish directives today, collect tomorrow',w.deb,dd)}${hasMind()?day('sanctum','Mind challenge',w.mind?'Earned in the app':'Play it in the app to earn runes',w.mind):''}${day('star','First win of the day',G.fw===today()?'Collected today':'Win any raid',0,G.fw===today()).replace('</div></div>',`</div>${G.fw===today()?'':`<strong>+8${IN}</strong>`}</div>`)}${day('moon','Night raid',d?(d.stars<2?'You held them off':'They broke through'):'After your first directive each day',0,0,d?'data-tab="night"':'')}`;
+ const deb=debriefVal(),dg=dayGold(),hd=hoardDay(),side=`<div class="lbl">Today</div>${day('power','Today\'s real life',dg?`${fmt(life().dayXP)} XP so far, already in your gold`:`1 gold for every ${XPC} XP you earn`,0,0).replace('</div></div>',`</div>${dg?`<strong>+${fmt(dg)}${CR}</strong>`:''}</div>`)}${day('list','Yesterday\'s effort',dd?'Collected today':deb?'For the directives you finished':'Finish directives today, collect tomorrow',w.deb,dd)}${hasMind()?day('sanctum','Mind challenge',w.mind?'Earned in the app':'Play it in the app to earn runes',w.mind):''}${day('star','First win of the day',G.fw===today()?'Collected today':hd?`Runes, plus ${fmt(hd)} gold from your hoards`:'Win new stars or beat a rival',0,G.fw===today()).replace('</div></div>',`</div>${G.fw===today()?'':`<strong>+${FIRST_WIN}${IN}</strong>`}</div>`)}${day('moon','Night raid',d?(d.stars<2?'You held them off':'They broke through'):'After your first directive each day',0,0,d?'data-tab="night"':'')}`;
  const pj=projOpen(),pc=projCost();
  const foot=w.n?`<button class="btn wide" data-act="claimall">Claim all +${fmt(w.iv)}${IN}</button><p class="cap">${uiN(w.n,'reward')} ready</p>`
   :pj?`<button class="btn wide" data-act="proj" ${credits()>=pc?'':'disabled'}>Light it ${uiCost(pc,'cr')}</button><p class="cap">Beacon ${G.proj+1}</p>`
@@ -2632,7 +2638,7 @@ function powerScreen(){const p=power(),L=p.L,z=p.z,lb=lootBonus(),nn=nextCrew();
 function howScreen(){const on=life().on,step=(n,icon,t,s)=>`<li>${ic(icon)}<b>${n}. ${t}</b><span>${s}</span></li>`,fold=(t,s)=>`<details class="fold"><summary>${t}${ic('back','dn')}</summary><p>${s}</p></details>`;
  return uiSheet({full:1,t:'How it works',s:'<span class="opt">Real life powers the village</span>',b:`<div class="solo" data-scroll="how"><ol class="steps">${step(1,'list','Do your directives','They earn gold and raid crews.')}${step(2,'build','Build','Spend gold on your village.')}${step(3,'raid','Raid','Send a crew. Win gold and runes.')}${step(4,'crew','Train','Spend runes on stronger warriors.')}</ol>
  <div class="lbl">More detail</div><div class="folds">
- ${fold('Gold',`You get 1 gold for every ${XPC} XP you earn in the app, plus raid loot. A normal day buys something new every day or two.`)}
+ ${fold('Gold',`You get 1 gold for every ${XPC} XP you earn in the app, plus raid loot. Real life is the steady part, and raids need your directives done. Treasure Hoards pay a little more with your first win each day.`)}
  ${fold('Crews','Each raid uses 1 crew. Your first directive of the day earns one. You get another at 25%, 50% and 80% of today\'s list, up to 4. Custom and bonus directives don\'t count, and crews don\'t carry over. In your first week you get 1 free crew a day.')}
  ${fold('Runes',`They come from raid stars, your first win each day, yesterday\'s effort, goals and holding off a night raid${on.includes('sanctum')?`, plus the Mind challenge (all three games +${MIND_PAY.trio}, personal best +${MIND_PAY.pb}, 7-day streak +${MIND_PAY.streak})`:''}. Spend them on training, or on war paint for +10% in one raid.`)}
  ${fold('Stars and chapters',`Wreck half the village for 1 star, its Hall for another, and all of it for 3. One star opens the next level. ${CH_GATE} stars open the next chapter. Each story star pays once.`)}
@@ -2650,7 +2656,7 @@ function nightScreen(){const d=G.def,held=d.stars<2;
  ${d.cr||d.iv?`${uiPays(d.cr,d.iv,null,'You earned')}`:''}<p>${held?'A crew tested your defences overnight and you kept them out.':'Nothing was taken. Stronger defences earn you a reward next time.'}${d.fell&&d.fell.length?` First to fall: ${esc(d.fell.join(', '))}.`:''}${d.stood&&d.stood.length?` Still standing: ${esc(d.stood.join(', '))}.`:''}</p></div>
  <footer class="ft">${held?'<button class="btn wide" data-act="close">Got it</button>':'<button class="btn g" data-tab="layouts">Change layout</button><button class="btn" data-cat="def">Build defences</button>'}</footer>`})}
 function resultScreen(){const r=RESULT,win=r.stars>0,left=raidsLeft(),notes=[],bk=r.best&&T[r.best.k]?r.best:null;
- if(r.fw)notes.push('Includes +8 runes for your first win today.');
+ if(r.fw)notes.push(`Includes +${FIRST_WIN} runes${r.hoard?` and ${fmt(r.hoard)} gold from your hoards`:''} for your first win today.`);
  if(r.stolen)notes.push(`${esc(T.thief.n)} carried off ${fmt(r.stolen)} of that gold.`);
  if(r.rm<1&&win&&(r.loot||r.intel))notes.push(`This village is below your level, so it paid ${Math.round(r.rm*100)}%.`);
  if(win&&!r.e.rival&&!r.better)notes.push('You already had these stars, so there was nothing new to win.');
@@ -2901,7 +2907,7 @@ function coachSync(){let el=$('coach');const s=tutOn()&&!EDIT&&!MODAL.match(/hel
 // window.siegeSim({manorLv, troopLvs, army, targetId | tier+frac, deploy:'spread'|'focused', seed, profile}) runs one raid
 // with no rendering and returns {stars,pct}. window.siegeSimGrid({profile,seeds}) runs every Hall level against every tier.
 // Results are written into ECONOMY.md. Nothing here touches the save.
-const SIM_TL=[1,2,2,3,3,4,4,5,5,5];   // a typical player's raider level at each Hall level (runes pace, ECONOMY.md)
+const SIM_TL=[1,2,2,3,3,3,4,4,4,5];   // a typical player's raider level at each Hall level (runes pace, ECONOMY.md)
 // effort profiles: zero real life, a typical week, everything done (power() caps: 45% hp/dmg, readiness 70-100%)
 const SIM_PW={
  none:{hp:0,dmg:0,ready:.7,spd:0,time:0,heal:0,slam:false,slamCd:10},
@@ -2974,8 +2980,8 @@ const advFull=m=>DEFS.reduce((a,t)=>a+limOf(t,m)*advV(t),0)*Math.pow(GROW,LVCAP[
 function advGain(t,l,m){const D=advFull(m),A=D*.8,d=B[t],c=d.cost[Math.min(l,d.cost.length-1)];
  if(d.cat==='def')return advV(t)*(l?Math.pow(GROW,l)-Math.pow(GROW,l-1):1);
  if(t==='yard')return A*.7*(d.space[l]-(l?d.space[l-1]:0))/armySize();
- if(t==='barracks')return A*((l<TMAX?.125:0)+.1*Object.keys(T).filter(k=>T[k].unlock===l+1).length);
- if(t==='vault')return (d.loot[l]-(l?d.loot[l-1]:0))*ADV.raid[m-1]*21*ADV.eff;       // three weeks of extra loot
+ if(t==='barracks')return A*((l<TMAX?.125:0)+.1*Object.keys(T).filter(k=>T[k].unlock===l+1).length+(l===9?.7*LODGE10/armySize():0));
+ if(t==='vault')return (d.loot[l]-(l?d.loot[l-1]:0))*ADV.raid[m-1]*21*ADV.eff+21*ADV.eff;       // three weeks of extra loot and daily gold
  if(d.cat==='trap')return .008*c;
  const p=d.perk||{};if(d.perk)return Math.max(.0002*c,p.intel?.002*c:A*(.001*((p.dmg||0)+(p.hp||0))+.001*(p.spd||0)+.004*(p.time||0)));
  return (t==='flats'?.0015:.0002)*c}
@@ -3000,7 +3006,7 @@ function recommend(){const m=thL(),cr=credits(),off=1-power().disc/100,inc=ADV.d
  if(x.t==='th'){const nu=manorUnlocks(m).slice(0,3);n=`Upgrade your Hall to level ${m+1}`;act={k:'th'};why=`Opens up ${nu.slice(0,-1).join(', ')} and ${nu[nu.length-1]}. Worth more than anything left at this level.`}
  else if(x.t==='wall'){act=up?{k:'up',o:x.o,all:1}:{k:'buy',t:'wall'};n=up?`Upgrade ${uiN(x.n,'wall')} to level ${x.l+1}`:`Lay ${x.n} more ${x.n>1?'walls':'wall'}`;why=up?'Your defences are ahead of your walls now. This buys them more time to shoot.':'Closed rooms around your defences are cheap and slow every raid down.'}
  else{act=up?{k:'up',o:x.o}:{k:'buy',t:x.t};n=up?`Upgrade ${d.n} to level ${x.l+1}`:x.t==='flats'?'Build more huts':mk||`Build ${an} ${d.n}`;
-  why=d.cat==='def'?(up?'25% more damage and health. The most strength for your gold right now.':'A whole extra defence beats any upgrade at this price.'):x.t==='barracks'?(()=>{const k=Object.keys(T).find(q=>T[q].unlock===x.l+1);return k?`Unlocks ${T[k].n}${x.l<TMAX?` and level ${x.l+1} warriors`:''}.`:'Lets your warriors train further.'})():x.t==='yard'?`Room for ${d.space[x.l]-(up?d.space[x.l-1]:0)} more crew on every raid.`:x.t==='vault'?'More gold from every raid, so everything after it comes sooner.':d.cat==='trap'?'A cheap surprise for anyone who gets in.':d.perk?'A small boost to every raid.':'Finishes off this level.'}
+  why=d.cat==='def'?(up?'25% more damage and health. The most strength for your gold right now.':'A whole extra defence beats any upgrade at this price.'):x.t==='barracks'?(()=>{const k=Object.keys(T).find(q=>T[q].unlock===x.l+1);return k?`Unlocks ${T[k].n}${x.l<TMAX?` and level ${x.l+1} warriors`:''}.`:x.l===9?`Room for ${LODGE10} more crew on every raid.`:'Lets your warriors train further.'})():x.t==='yard'?`Room for ${d.space[x.l]-(up?d.space[x.l-1]:0)} more crew on every raid.`:x.t==='vault'?'More gold from every raid, so everything after it comes sooner.':d.cat==='trap'?'A cheap surprise for anyone who gets in.':d.perk?'A small boost to every raid.':'Finishes off this level.'}
  return {n,why,act,cost:x.cost,have:cr,num:x.n||1,e:x.e}}
 
 // ---------- FX: troops, battle effects, fxOverlays, render loop (FX/UI owner) ----------

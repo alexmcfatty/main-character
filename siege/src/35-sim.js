@@ -2,7 +2,7 @@
 // window.siegeSim({manorLv, troopLvs, army, targetId | tier+frac, deploy:'spread'|'focused', seed, profile}) runs one raid
 // with no rendering and returns {stars,pct}. window.siegeSimGrid({profile,seeds}) runs every Hall level against every tier.
 // Results are written into ECONOMY.md. Nothing here touches the save.
-const SIM_TL=[1,2,2,3,3,4,4,5,5,5];   // a typical player's raider level at each Hall level (runes pace, ECONOMY.md)
+const SIM_TL=[1,2,2,3,3,3,4,4,4,5];   // a typical player's raider level at each Hall level (runes pace, ECONOMY.md)
 // effort profiles: zero real life, a typical week, everything done (power() caps: 45% hp/dmg, readiness 70-100%)
 const SIM_PW={
  none:{hp:0,dmg:0,ready:.7,spd:0,time:0,heal:0,slam:false,slamCd:10},

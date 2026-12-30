@@ -109,7 +109,7 @@ function baseTap(e){const tt=SEL&&SEL.moving?SEL.t:PLACE,{x,y}=tt?cellFor(tt,e):
  if(PLACE){const t=PLACE,q=placeAt(t,x,y);if(q.ok){buzz();pop1(q.o,'#d6b56d',10);if(!canBuy(t)||!PLACE_MANY.includes(t))PLACE=null}else toast(q.why);refresh();return}
  SEL=pickAt(e);TAB='base';refresh()}
 function upgrade(o){const nx=upCost(o);if(nx==null||credits()<nx||o.l>=capL(o.t))return false;pushUndo(`Upgrade ${B[o.t].n}`);G.spent+=nx;o.l++;save();buzz([15,30,15]);pop1(o,'#f1d999',22);if(o.t==='th'&&typeof camRefit==='function')camRefit();return true}
-function train(k){const lv=tLv(k);if(!tOpen(k)||lv>=TMAX||lv>=tCap())return false;const c=T[k].up[lv-1];if(intel()<c)return false;G.intel-=c;G.tl[k]=lv+1;save();buzz([15,30,15]);return true}
+function train(k){const lv=tLv(k);if(!tOpen(k)||lv>=TMAX||lv>=tCap())return false;const c=T[k].up[lv-1];if(intel()<c)return false;UNDO=[];G.intel-=c;G.tl[k]=lv+1;save();buzz([15,30,15]);return true}
 function claim(id){const m=MS.find(x=>x[0]===id);if(!m||G.ms[id]||!m[2]())return false;UNDO=[];G.ms[id]=1;G.intel+=m[3];G.iearn+=m[3];save();buzz([10,30,10]);return true}
 function debrief(){const v=debriefVal();if(G.deb===today()||!v)return false;G.deb=today();G.intel+=v;G.iearn+=v;save();buzz([10,30,10]);return true}
 function mindClaim(){const due=mindDue();if(!due.length)return false;let v=0;
@@ -117,7 +117,7 @@ function mindClaim(){const due=mindDue();if(!due.length)return false;let v=0;
  const cut=addDays(today(),-21);Object.keys(G.mind).forEach(k=>{if(k.slice(0,10)<cut)delete G.mind[k]}); // prune past the 14-day window
  G.intel+=v;G.iearn+=v;save();buzz([10,30,10]);
  toast('Mind challenge: '+[...new Set(due.map(x=>MIND_LBL[x.t]))].join(', ')+': +'+uiN(v,'rune'));return true}
-function buyProject(){if(!projOpen())return false;const c=projCost();if(credits()<c)return false;G.spent+=c;G.proj++;G.intel+=PROJ_INTEL;G.iearn+=PROJ_INTEL;save();buzz([15,30,15]);
+function buyProject(){if(!projOpen())return false;const c=projCost();if(credits()<c)return false;UNDO=[];G.spent+=c;G.proj++;G.intel+=PROJ_INTEL;G.iearn+=PROJ_INTEL;save();buzz([15,30,15]);
  if(typeof CAM!=='undefined')CAM.dirty=true;if(typeof paintBg==='function')try{paintBg()}catch(e){}toast(`Beacon ${G.proj} lit: +${uiN(PROJ_INTEL,'rune')}`);return true}
 
 // ---------- battle ----------
@@ -255,12 +255,12 @@ function payout(e,stars,was){const rm=relMult(e.tl),k=lootMult(),L0=LOOT[e.tl-1]
  const gain=Math.max(0,stars-was);return {cr:Math.round(L0*STORYF*gain/3*rm*k),iv:gain?Math.round((I0*gain+2*stars)*rm):0,rm,gain}} // story pays once: replays pay nothing
 function finish(why){const b=BATTLE;if(!b||b.over)return;b.over=true;b.end=typeof why==='string'?why:'quit';const stars=starsOf(b),pct=pctOf(b);
  if(b.sim){const df=b.b.filter(o=>DEFS.includes(o.t));b.res={stars,pct,end:b.end,time:b.T-b.t,manor:!b.b.some(o=>o.t==='th'&&!o.dead),stats:b.stats,left:Math.max(0,Math.round(b.t)),fell:df.filter(o=>o.dead).sort((x,y)=>x.dk-y.dk).map(o=>o.t),stood:df.filter(o=>!o.dead).map(o=>o.t)};return}
- const e=b.e,was=e.rival?0:(G.best[e.id]||0),p=payout(e,stars,was),fw=stars>0&&G.fw!==today();let dtr=0;const stolen=Math.round(b.stolen*p.rm);p.cr+=stolen;
+ const e=b.e,was=e.rival?0:(G.best[e.id]||0),p=payout(e,stars,was),paid=stars>0&&(!!e.rival||p.gain>0),fw=paid&&G.fw!==today(),hoard=fw?hoardDay():0;let dtr=0;const stolen=Math.round(b.stolen*p.rm);p.cr+=stolen;
  const crew=Object.keys(b.stats).map(k=>({k,n:T[k].n,used:b.stats[k].n,lost:b.stats[k].lost,dmg:Math.round(b.stats[k].dmg),kills:b.stats[k].kills})).sort((x,y)=>y.dmg-x.dmg||y.kills-x.kills),best=crew.length&&crew[0].dmg>0?crew[0]:null;
  if(e.rival){dtr=trophyDelta(stars,G.tr,e.rival.tr);G.tr=Math.max(0,G.tr+dtr);G.trBest=Math.max(G.trBest,G.tr);if(stars)G.rv++;RIV=null}
- const iv=p.iv+(stars?perk('intel'):0)+(fw?8:0);
- if(p.gain)G.best[e.id]=stars;if(stars)G.wins++;if(fw)G.fw=today();G.loot+=p.cr;G.intel+=iv;G.iearn+=iv;save();
- setTimeout(()=>{RESULT={e,stars,pct,loot:p.cr,intel:iv,fw,rm:p.rm,better:p.gain>0,dtr,time:Math.max(0,Math.round(b.T-b.t)),T:Math.round(b.T),end:b.end,manor:!b.b.some(o=>o.t==='th'&&!o.dead),best,crew,stolen};BATTLE=null;refresh();if(stars)buzz([20,40,20])},stars?1400:1100)}
+ p.cr+=hoard;const iv=p.iv+(paid?perk('intel'):0)+(fw?FIRST_WIN:0);
+ if(p.gain)G.best[e.id]=stars;if(paid)G.wins++;if(fw)G.fw=today();G.loot+=p.cr;G.intel+=iv;G.iearn+=iv;save();
+ setTimeout(()=>{RESULT={e,stars,pct,loot:p.cr,intel:iv,fw,hoard,rm:p.rm,better:p.gain>0,dtr,time:Math.max(0,Math.round(b.T-b.t)),T:Math.round(b.T),end:b.end,manor:!b.b.some(o=>o.t==='th'&&!o.dead),best,crew,stolen};BATTLE=null;refresh();if(stars)buzz([20,40,20])},stars?1400:1100)}
 
 // ---------- turn your phone ----------
 const coarse=matchMedia('(pointer: coarse)');

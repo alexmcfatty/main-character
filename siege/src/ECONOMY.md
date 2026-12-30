@@ -235,6 +235,18 @@ Closed rooms cost the raider 0.4 stars on average, and the Manor falls 41% of th
 v1 to v3 upgrade in `migrate()` / `toV4()`: every building and level kept, each old barricade becomes four pieces of the same level, free Crew yards and half the Flats added, everything laid out again inside the plot. spent, loot, Intel, stars, goals, trophies untouched. The old save is copied to `sg.v1.old` once. Every load also repairs a base (off the grid, overlapping, outside the land, no Manor or two): bad items move to the nearest free spot, nothing is dropped. New field: `lay` (3 layout slots). Landmarks carry `life:1`.
 
 # History
+## Runes worth saving, 31 Dec 2026 (Alex: "we get too many of the rune tokens")
+The day-by-day player below runs the live code (`recommend()`, `simRun()`, `payout()`, goals) for 300 days: 710 XP and 2 raids a day.
+Before: 8,250 runes trained everyone by day 122 of a 245-day village, 246 of 300 days had nothing to train, and 10,800 runes sat unused at day 300.
+1. Training prices are a table per warrior (`T[k].up`), 26,020 runes in all. Bjorn and Astrid 60, 150, 350, 700; Grimnir 260, 520, 900, 1,500. Now 12 of 300 days have nothing to train and the last training is around day 290 (light: still going at 300; flat out: day 291). Rival stars stay 2.4 to 3.0. Rune income is unchanged.
+2. War paint 20 -> 40 runes. `SIM_TL` follows the new pace: 1, 2, 2, 3, 3, 3, 4, 4, 4, 5.
+3. Raiding a cleared story village no longer counts as a win, so it can't be used for the daily 8 runes, statue runes or win goals.
+4. Treasure Hoards also pay 1 gold per level with the first win each day (`hoardDay()`), outside the +40% cap. Before, a hoard took about 130 days to pay for itself, and paid nothing once streak and Vault zone had filled the cap.
+5. War Lodge 10 (620 gold) unlocked nothing: it now adds 12 crew space (`LODGE10`).
+6. Training and beacons clear the undo list, so an old undo can't hand gold back.
+Building prices were checked and left alone: Hall 2, 4, 6, 8, 10 on about day 2, 17, 47, 95, 181, with everything built by day 250.
+Sections 3 to 7 above still show the old rune prices.
+
 ## Balance pass, 23 Dec 2026 (all 10 fixes from docs/research/2026-12-22/siege-economy.md)
 1. Rival loot `RIVALF` .2 → .1. Loot bonuses (vaults + Vault zone + today + streak) add up, capped at +40% (`LOOT_CAP`).
 2. Crews follow the share of today's core directives (hub `cd/ct`): 1 for the first, +1 at 25/50/80%, max 4. Custom and bonus directives don't count.

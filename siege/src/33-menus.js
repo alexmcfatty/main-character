@@ -20,6 +20,7 @@ function rewards(){const deb=G.deb===today()?0:debriefVal(),mind=mindPay(),gs=MS
 function claimAll(){const v0=intel();debrief();if(mindPay())mindClaim();MS.forEach(m=>claim(m[0]));const v=intel()-v0;if(v>0)toast(`Collected +${uiN(v,'rune')}`)}
 // story: the level to raid next. First one with no star that's open; if a chapter gate is in the way, the weakest open level.
 function nextLevel(){let b=-1;for(let i=0;i<STORY_N;i++){if(!storyOpen(i))continue;const s=G.best[i]||0;if(!s)return i;if(s<3&&(b<0||s<(G.best[b]||0)))b=i}return b}
+const saveFor=()=>Object.keys(T).filter(k=>tOpen(k)&&tLv(k)<tCap()).sort((a,b)=>T[a].up[tLv(a)-1]-T[b].up[tLv(b)-1])[0]; // the cheapest training still open
 const trainable=()=>Object.keys(T).filter(k=>{const l=tLv(k);return tOpen(k)&&l<tCap()&&intel()>=T[k].up[l-1]}).sort((a,b)=>tLv(a)-tLv(b)||T[a].up[tLv(a)-1]-T[b].up[tLv(b)-1]);
 
 // ---- what this device remembers about the menus: shop cards seen, the last tip closed ----
@@ -146,6 +147,7 @@ function uiStats(t,l,next){const d=B[t],R=Math.round,o=[],num=(arr,v)=>[arr[l-1]
  if(d.dmg&&!d.walk){row('hit',t==='kennel'?'Damage a bite':'Damage a shot',d.dmg,x=>fmt(R(x)))}
  if(d.rng&&!d.walk)o.push(uiStat('range','Range',`${Math.round(d.rng*2)} tiles`));
  if(d.dogs)o.push(uiStat('crew','Wolves',d.dogs));
+ if(t==='vault')o.push(uiStat('star','First win each day',`+${l} gold`,next?'+1':null,[l,next?l+1:l,6]));
  if(t==='vault')o.push(uiStat('vault','Raid loot',`+${R(d.loot[l-1]*100)}%`,next?`+${R((d.loot[l]-d.loot[l-1])*100)}%`:null,[d.loot[l-1],next?d.loot[l]:d.loot[l-1],d.loot[5]]));
  if(t==='yard')o.push(uiStat('crew','Crew space',d.space[l-1],next?`+${d.space[l]-d.space[l-1]}`:null,[d.space[l-1],next?d.space[l]:d.space[l-1],d.space[5]]));
  if(t==='flats')o.push(uiStat('people','Villagers',d.res[l-1],next?`+${d.res[l]-d.res[l-1]}`:null,[d.res[l-1],next?d.res[l]:d.res[l-1],d.res[5]]));
@@ -198,14 +200,14 @@ const tPicL=(k,l,cls)=>`<span class="pic ${cls||''}" data-pic="t|${k}|${l}"></sp
 // held back by the War Lodge: offer the upgrade that fixes it (the Hall first, if that's what's holding the War Lodge back), not a trip to the building
 function armNext(need){const a=armL(),m=a>=capL('barracks'),t=m?'th':'barracks',o=G.b.find(q=>q.t===t);
  return `<button class="btn wide" data-act="gotoup" data-b="${t}">Upgrade ${m?'Hall':'War Lodge'} to ${(o?o.l:a)+1} ${o?uiCost(upCost(o),'cr'):''}</button><p class="cap">${need}${m?` The next one needs Hall ${thL()+1} first.`:''}</p>`}
-function armyScreen(){const al=armL(),iv=intel(),can=trainable(),k=TSEL||can[0]||Object.keys(T).find(tOpen),t=T[k],lv=tLv(k),open=tOpen(k),look=TLOOK||lv,s=tStat(k,lv),up=open&&lv<TMAX,n=up?tStat(k,lv+1):null,c=up?t.up[lv-1]:0,capd=up&&lv>=tCap(),poor=up&&!capd&&iv<c;
+function armyScreen(){const al=armL(),iv=intel(),can=trainable(),k=TSEL||can[0]||saveFor()||Object.keys(T).find(tOpen),t=T[k],lv=tLv(k),open=tOpen(k),look=TLOOK||lv,s=tStat(k,lv),up=open&&lv<TMAX,n=up?tStat(k,lv+1):null,c=up?t.up[lv-1]:0,capd=up&&lv>=tCap(),poor=up&&!capd&&iv<c;
  const mx=tStat(k,TMAX),row=(icon,nm,q)=>uiStat(icon,nm,fmt(s[q]),n?`+${fmt(Math.round(n[q]*10)/10-Math.round(s[q]*10)/10)}`:null,[s[q],n?n[q]:s[q],mx[q]]);
  const side=`<div class="hero">${tPicL(k,open?look:1,'xl'+(open?'':' dark'))}<div class="hero-t"><h3>${esc(t.n)}</h3>${open?`<em>Level ${lv}</em>`:`<em class="ec-lv">${ic('lock')}War Lodge ${t.unlock}</em>`}${t.q?`<q>${esc(t.q.replace(/^["“]|["”]$/g,''))}</q>`:''}</div></div>${open?`<div class="lvs" role="group" aria-label="See each level">${[1,2,3,4,5].map(l=>`<button data-look="${l}" aria-pressed="${l===look}" class="${l<=lv?'on':''}" aria-label="Level ${l}">${l}</button>`).join('')}</div>`:''}
   <p class="role">${esc(t.role)}</p>
   <ul class="facts">${row('heart','Health','hp')}${t.heal?row('kit','Heals a second','heal'):row('hit','Damage a hit','dmg')}${uiFact(ic('crew')+'Crew space',t.hero?'None, 1 per raid':t.sp)}${uiFact(ic('shield')+(t.hero?'Tip':'Weak to'),esc(t.counter),'txt')}</ul>`;
  const foot=!open?`${armNext(`Unlocks at War Lodge ${t.unlock}. Yours is ${al}.`)}`
-  :!up?`<span class="tag ok wide">${ic('tick')}Max level</span>`:capd?`${armNext(`Training to level ${lv+1} needs War Lodge ${lv+1}. Yours is ${al}.`)}`
-  :`<button class="btn wide" data-tup="${k}" ${poor?'disabled':''}>Train to level ${lv+1} ${uiCost(c,'iv')}</button>${poor?`<p class="cap">${fmt(c-iv)} more ${c-iv===1?'rune':'runes'} needed. Win them in raids.</p>`:''}`;
+  :!up?`<span class="tag ok wide">${ic('tick')}Max level</span>${Object.keys(T).every(q=>tLv(q)>=TMAX)?'<p class="cap">Every warrior is fully trained. Spend spare runes on war paint before a raid.</p>':''}`:capd?`${armNext(`Training to level ${lv+1} needs War Lodge ${lv+1}. Yours is ${al}.`)}`
+  :`<button class="btn wide" data-tup="${k}" ${poor?'disabled':''}>Train to level ${lv+1} ${uiCost(c,'iv')}</button>${poor?`<div style="margin-top:8px">${uiMeter(iv/c)}</div><p class="cap">${fmt(iv)} of ${fmt(c)} runes. Raids and goals earn more.</p>`:''}`;
  return uiSheet({full:1,t:'Warriors',s:`<span class="opt">War Lodge ${al} · </span>${armySize()} crew space`,r:`<button class="x flat" data-info="army" aria-label="How training works">${ic('help')}</button>`+uiWallet('iv'),b:uiSplit('army',side,foot,`<div class="roster">${Object.keys(T).map(q=>{const o=tOpen(q),l=tLv(q);return `<button class="hc${o?'':' is-lock'}" data-sel="${q}" aria-pressed="${q===k}">${tPic(q)}<b>${uiShort(q)}</b>${o?`<small>Level ${l}</small>`:`<small>${ic('lock')}War Lodge ${T[q].unlock}</small>`}${can.includes(q)?`<em class="upb" aria-label="Can train">${ic('up')}</em>`:''}</button>`}).join('')}</div>`)})}
 
 // ---- upgrade panel ----
@@ -257,7 +259,7 @@ function goalProg(id){const m=id.match(/^(m|w|s|rv|tr|b|a|l|r|k|c|t|o|x)(\d+)$/)
  to=m[1]==='k'?RANKS[n-1][0]:n;return [Math.min(v,to),to]}
 function goalsScreen(){const w=rewards(),r=recommend(),dd=G.deb===today(),d=G.def&&G.def.d===today()?G.def:null,done0=MS.filter(m=>G.ms[m[0]]).length;
  const day=(icon,n,s,v,done,a)=>`<${a?`button ${a}`:'div'} class="day${v?' ok':done?' got':''}">${ic(icon)}<div><b>${n}</b><span>${s}</span></div>${v?`<strong>+${v}${IN}</strong>`:done?ic('tick','good'):a?ic('back','fwd'):''}</${a?'button':'div'}>`;
- const deb=debriefVal(),side=`<div class="lbl">Today</div>${day('list','Yesterday\'s effort',dd?'Collected today':deb?'For the directives you finished':'Finish directives today, collect tomorrow',w.deb,dd)}${hasMind()?day('sanctum','Mind challenge',w.mind?'Earned in the app':'Play it in the app to earn runes',w.mind):''}${day('star','First win of the day',G.fw===today()?'Collected today':'Win any raid',0,G.fw===today()).replace('</div></div>',`</div>${G.fw===today()?'':`<strong>+8${IN}</strong>`}</div>`)}${day('moon','Night raid',d?(d.stars<2?'You held them off':'They broke through'):'After your first directive each day',0,0,d?'data-tab="night"':'')}`;
+ const deb=debriefVal(),dg=dayGold(),hd=hoardDay(),side=`<div class="lbl">Today</div>${day('power','Today\'s real life',dg?`${fmt(life().dayXP)} XP so far, already in your gold`:`1 gold for every ${XPC} XP you earn`,0,0).replace('</div></div>',`</div>${dg?`<strong>+${fmt(dg)}${CR}</strong>`:''}</div>`)}${day('list','Yesterday\'s effort',dd?'Collected today':deb?'For the directives you finished':'Finish directives today, collect tomorrow',w.deb,dd)}${hasMind()?day('sanctum','Mind challenge',w.mind?'Earned in the app':'Play it in the app to earn runes',w.mind):''}${day('star','First win of the day',G.fw===today()?'Collected today':hd?`Runes, plus ${fmt(hd)} gold from your hoards`:'Win new stars or beat a rival',0,G.fw===today()).replace('</div></div>',`</div>${G.fw===today()?'':`<strong>+${FIRST_WIN}${IN}</strong>`}</div>`)}${day('moon','Night raid',d?(d.stars<2?'You held them off':'They broke through'):'After your first directive each day',0,0,d?'data-tab="night"':'')}`;
  const pj=projOpen(),pc=projCost();
  const foot=w.n?`<button class="btn wide" data-act="claimall">Claim all +${fmt(w.iv)}${IN}</button><p class="cap">${uiN(w.n,'reward')} ready</p>`
   :pj?`<button class="btn wide" data-act="proj" ${credits()>=pc?'':'disabled'}>Light it ${uiCost(pc,'cr')}</button><p class="cap">Beacon ${G.proj+1}</p>`
@@ -293,7 +295,7 @@ function powerScreen(){const p=power(),L=p.L,z=p.z,lb=lootBonus(),nn=nextCrew();
 function howScreen(){const on=life().on,step=(n,icon,t,s)=>`<li>${ic(icon)}<b>${n}. ${t}</b><span>${s}</span></li>`,fold=(t,s)=>`<details class="fold"><summary>${t}${ic('back','dn')}</summary><p>${s}</p></details>`;
  return uiSheet({full:1,t:'How it works',s:'<span class="opt">Real life powers the village</span>',b:`<div class="solo" data-scroll="how"><ol class="steps">${step(1,'list','Do your directives','They earn gold and raid crews.')}${step(2,'build','Build','Spend gold on your village.')}${step(3,'raid','Raid','Send a crew. Win gold and runes.')}${step(4,'crew','Train','Spend runes on stronger warriors.')}</ol>
  <div class="lbl">More detail</div><div class="folds">
- ${fold('Gold',`You get 1 gold for every ${XPC} XP you earn in the app, plus raid loot. A normal day buys something new every day or two.`)}
+ ${fold('Gold',`You get 1 gold for every ${XPC} XP you earn in the app, plus raid loot. Real life is the steady part, and raids need your directives done. Treasure Hoards pay a little more with your first win each day.`)}
  ${fold('Crews','Each raid uses 1 crew. Your first directive of the day earns one. You get another at 25%, 50% and 80% of today\'s list, up to 4. Custom and bonus directives don\'t count, and crews don\'t carry over. In your first week you get 1 free crew a day.')}
  ${fold('Runes',`They come from raid stars, your first win each day, yesterday\'s effort, goals and holding off a night raid${on.includes('sanctum')?`, plus the Mind challenge (all three games +${MIND_PAY.trio}, personal best +${MIND_PAY.pb}, 7-day streak +${MIND_PAY.streak})`:''}. Spend them on training, or on war paint for +10% in one raid.`)}
  ${fold('Stars and chapters',`Wreck half the village for 1 star, its Hall for another, and all of it for 3. One star opens the next level. ${CH_GATE} stars open the next chapter. Each story star pays once.`)}
@@ -311,7 +313,7 @@ function nightScreen(){const d=G.def,held=d.stars<2;
  ${d.cr||d.iv?`${uiPays(d.cr,d.iv,null,'You earned')}`:''}<p>${held?'A crew tested your defences overnight and you kept them out.':'Nothing was taken. Stronger defences earn you a reward next time.'}${d.fell&&d.fell.length?` First to fall: ${esc(d.fell.join(', '))}.`:''}${d.stood&&d.stood.length?` Still standing: ${esc(d.stood.join(', '))}.`:''}</p></div>
  <footer class="ft">${held?'<button class="btn wide" data-act="close">Got it</button>':'<button class="btn g" data-tab="layouts">Change layout</button><button class="btn" data-cat="def">Build defences</button>'}</footer>`})}
 function resultScreen(){const r=RESULT,win=r.stars>0,left=raidsLeft(),notes=[],bk=r.best&&T[r.best.k]?r.best:null;
- if(r.fw)notes.push('Includes +8 runes for your first win today.');
+ if(r.fw)notes.push(`Includes +${FIRST_WIN} runes${r.hoard?` and ${fmt(r.hoard)} gold from your hoards`:''} for your first win today.`);
  if(r.stolen)notes.push(`${esc(T.thief.n)} carried off ${fmt(r.stolen)} of that gold.`);
  if(r.rm<1&&win&&(r.loot||r.intel))notes.push(`This village is below your level, so it paid ${Math.round(r.rm*100)}%.`);
  if(win&&!r.e.rival&&!r.better)notes.push('You already had these stars, so there was nothing new to win.');

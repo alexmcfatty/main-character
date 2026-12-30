@@ -26,7 +26,7 @@ const B={
  th:{n:'Hall',c:'#d6b56d',cat:'core',tgt:1,sz:2,asz:2,h:1.05,max:10,hp:lvl(1400),cost:[0,120,250,400,600,800,1050,1300,1550,1850],lim:[1,1,1,1,1,1,1,1,1,1],d:'The heart of your village. Its level sets how many of everything you can own and how far you can upgrade.'},
  barracks:{n:'War Lodge',c:'#8c5a3c',cat:'core',tgt:1,sz:1.5,asz:1,h:.55,max:10,hp:lvl(420),cost:[50,45,80,130,190,260,340,430,520,620],lim:[1,1,1,1,1,1,1,1,1,1],d:'Unlocks new warriors and how far they can train.'},
  yard:{n:'War Camp',c:'#a98a5b',cat:'core',tgt:1,sz:2,asz:2,h:.25,hp:lvl(300),space:[10,13,16,19,22,25],cost:[45,30,45,65,95,135],lim:[1,1,2,2,3,3,3,4,4,4],d:'Room for your crew. Each camp adds crew space, and they sit round the fire here between raids.'},
- vault:{n:'Treasure Hoard',c:'#d0a03c',cat:'core',tgt:1,sz:1.5,asz:1,h:.5,hp:lvl(520),loot:[.04,.055,.07,.085,.10,.12],cost:[40,30,45,70,100,145],lim:[1,1,1,2,2,2,3,3,3,4],d:'Each hoard adds raid loot. All loot bonuses add up, to +40% at most.'},
+ vault:{n:'Treasure Hoard',c:'#d0a03c',cat:'core',tgt:1,sz:1.5,asz:1,h:.5,hp:lvl(520),loot:[.04,.055,.07,.085,.10,.12],cost:[40,30,45,70,100,145],lim:[1,1,1,2,2,2,3,3,3,4],d:'Pays 1 gold per level with your first win each day, and adds raid loot. All loot bonuses add up, to +40% at most.'},
  flats:{n:'Hut',c:'#b98a4a',cat:'core',tgt:1,sz:1,asz:1,h:.8,hp:lvl(220),res:[4,7,11,16,22,30],cost:[10,7,10,15,22,32],lim:[2,3,5,6,8,10,12,14,16,18],d:'Somewhere cosy to live. More villagers, a busier village.'},
  gym:{n:'The Forge',c:'#b24a4a',cat:'life',z:'forge',tgt:1,sz:1.5,asz:1,h:.55,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by your training. It grows as your Forge power grows.'},
  diner:{n:'The Feast Hall',c:'#4f9476',cat:'life',z:'lab',tgt:1,sz:1.5,asz:1,h:.5,hp:lvl(380),cost:[0],lim:[1,1,1,1,1,1,1,1,1,1],d:'Built by eating well. It grows as your Lab power grows.'},
@@ -62,21 +62,21 @@ const DEFT=Object.keys(B).filter(t=>B[t].cat==='def'),LIFET=Object.keys(B).filte
 const ARMY=[20,28,36,44,52,60,68,76,84,92]; // crew space by Armoury level
 const TMAX=5;                          // raider levels (extend by adding to `up`)
 // Raiders. unlock = Armoury level. up = Intel to reach level 2..5. tg: what it goes for. air: flies over barricades and traps.
-const upC=u=>[u,Math.round(u*2),Math.round(u*3.5),Math.round(u*6)];
+// Priced so the last warrior is trained about when the last building is done (26,020 runes in all; it was 8,250). See ECONOMY.md, 31 Dec 2026.
 // n = short card name, full = whole name, q = their one line. wallx = damage multiplier against barricades.
 const T={
- brawler:{n:'Bjorn',full:'Bjorn Halfaxe',q:'Which end\'s the front?',c:'#b5482f',c2:'#c79a4b',hp:130,dmg:15,rate:.8,rng:.75,spd:1.15,sp:1,rage:.4,unlock:1,up:upC(20),role:'Berserker. Hits whatever building is closest. The more it hurts, the faster he swings.',counter:'Stone Throwers, Fire Pots and wolves.'},
- archer:{n:'Astrid',full:'Astrid Longshanks',q:'Lovely view from here.',c:'#3c74b0',c2:'#e6c06a',hp:50,dmg:11,rate:.8,rng:3,spd:1.25,sp:1,stilts:1,unlock:1,up:upC(20),role:'Archer on stilts. Shoots over walls, and steps clean over Spike Pits and Black Ice.',counter:'Ballistas and Stone Throwers.'},
- breaker:{n:'Olaf',full:'Olaf the Fuse',q:'Is it warm in here?',c:'#d07a2a',c2:'#5a4030',hp:70,dmg:14,rate:1,rng:.75,spd:1.6,sp:2,wallx:32,unlock:2,up:upC(30),tg:'wall',role:'Finds the wall that opens the way to the nearest closed-in building. Two make a hole. He is the keg, so it only works once.',counter:'Archer Towers.'},
- heavy:{n:'Halvar',full:'Halvar the Hill',q:'Knock, knock.',c:'#7a6a58',c2:'#b58a56',hp:650,dmg:24,rate:1.3,rng:.8,spd:.7,sp:5,wallx:3,res:{cannon:.6,tower:.6},unlock:3,up:upC(40),tg:'def',role:'Huge, slow, and only interested in defences. Somebody\'s front door stops a good part of every arrow and bolt.',counter:'Stone Throwers and the Frost Horn.'},
- blur:{n:'Sigrun',full:'Sigrun Ramrider',q:'Up and over!',c:'#8796a6',c2:'#8f3a3c',hp:95,dmg:12,rate:.4,rng:.7,spd:3.1,sp:3,jump:1,unlock:4,up:upC(50),tg:'back',role:'Rides a mountain ram with a frying pan. Leaps every wall to reach Archer Towers and Stone Throwers first.',counter:'Spike Pits, Black Ice and Ballistas.'},
- warden:{n:'The Jarl',full:'The Jarl',q:'This village is mine.',sp1:'Thunder Call',c:'#c9a877',c2:'#c79a4b',hp:1100,dmg:42,rate:1,rng:.8,spd:1.1,sp:0,wallx:2,hero:1,unlock:4,up:upC(60),role:'Hero: one per raid, takes no space. Tap Thunder Call: one blast on the horn shakes everything nearby and stuns defences for 3 s.',counter:'Save Thunder Call until the Jarl is in among the defences.'},
- glider:{n:'Brynhild',full:'Brynhild the Valkyrie',q:'One more verse.',c:'#d9b04a',c2:'#f4f1e6',hp:230,dmg:32,rate:1.2,rng:1.5,spd:1.4,sp:4,air:1,song:1,unlock:5,up:upC(60),tg:'def',role:'Valkyrie. Flies to the nearest defence and sings at it. Whatever she hits shoots a third slower.',counter:'Sky Harpoons, Archer Towers and Dragon\'s Breath.'},
- mender:{n:'Eir',full:'Eir Goodhands',q:'Eat up.',c:'#38845f',c2:'#e8c7a0',hp:280,dmg:0,heal:26,rate:1,rng:2.6,spd:1.1,sp:6,unlock:5,up:upC(60),tg:'heal',role:'Everybody\'s gran. No attack; her stew patches up every warrior close by, each second.',counter:'Stone Throwers. Keep Eir behind the big ones.'},
- shade:{n:'Skuld',full:'Skuld the Shade',q:'I\'m a shrub.',c:'#4b3f86',c2:'#9c8c70',hp:160,dmg:40,rate:1.1,rng:.75,spd:1.5,sp:3,cloak:4,crit:3,unlock:6,up:upC(70),role:'Nobody shoots at a shrub, for 4 seconds at least. The first strike lands for triple damage.',counter:'Boulders and fire, once the leaves are off.'},
- spark:{n:'Thora',full:'Thora Stormcaller',q:'Stand back. Further.',c:'#7fb8f0',c2:'#d5dbe6',hp:120,dmg:26,rate:1.4,rng:2.6,spd:1.1,sp:4,chain:3,res:{coil:.3},unlock:7,up:upC(80),role:'Stormcaller. Her lightning jumps to 3 more buildings, and Thor\'s Stone barely tickles.',counter:'Fragile: Ballistas and Fire Pots.'},
- titan:{n:'Grimnir',full:'Grimnir the Empty',q:'Nobody home.',c:'#66738a',c2:'#dfeaf2',hp:1800,dmg:48,rate:1.6,rng:.9,spd:.55,sp:12,wallx:8,splash:1.1,res:{gat:.5,mine:.5,hose:1.6},unlock:8,up:upC(90),tg:'any',role:'An empty suit of armour with a furnace inside. Swings an anchor through whatever is closest, walls included. Fire only does half damage.',counter:'Massed Ballistas and the Frost Horn. It hates cold water.'},
- thief:{n:'Ketil',full:'Ketil and Muninn',q:'It was the bird.',c:'#b8863a',c2:'#2b2f3a',hp:150,dmg:9,rate:2,rng:4,spd:1.2,sp:4,steal:1,unlock:9,up:upC(80),tg:'loot',role:'Ketil waits outside. Muninn the raven flies over the walls to hoards, huts and landmarks and brings back gold.',counter:'Wolves and Stone Throwers. Nobody has ever hit Muninn.'}};
+ brawler:{n:'Bjorn',full:'Bjorn Halfaxe',q:'Which end\'s the front?',c:'#b5482f',c2:'#c79a4b',hp:130,dmg:15,rate:.8,rng:.75,spd:1.15,sp:1,rage:.4,unlock:1,up:[60,150,350,700],role:'Berserker. Hits whatever building is closest. The more it hurts, the faster he swings.',counter:'Stone Throwers, Fire Pots and wolves.'},
+ archer:{n:'Astrid',full:'Astrid Longshanks',q:'Lovely view from here.',c:'#3c74b0',c2:'#e6c06a',hp:50,dmg:11,rate:.8,rng:3,spd:1.25,sp:1,stilts:1,unlock:1,up:[60,150,350,700],role:'Archer on stilts. Shoots over walls, and steps clean over Spike Pits and Black Ice.',counter:'Ballistas and Stone Throwers.'},
+ breaker:{n:'Olaf',full:'Olaf the Fuse',q:'Is it warm in here?',c:'#d07a2a',c2:'#5a4030',hp:70,dmg:14,rate:1,rng:.75,spd:1.6,sp:2,wallx:32,unlock:2,up:[80,190,420,800],tg:'wall',role:'Finds the wall that opens the way to the nearest closed-in building. Two make a hole. He is the keg, so it only works once.',counter:'Archer Towers.'},
+ heavy:{n:'Halvar',full:'Halvar the Hill',q:'Knock, knock.',c:'#7a6a58',c2:'#b58a56',hp:650,dmg:24,rate:1.3,rng:.8,spd:.7,sp:5,wallx:3,res:{cannon:.6,tower:.6},unlock:3,up:[110,250,500,950],tg:'def',role:'Huge, slow, and only interested in defences. Somebody\'s front door stops a good part of every arrow and bolt.',counter:'Stone Throwers and the Frost Horn.'},
+ blur:{n:'Sigrun',full:'Sigrun Ramrider',q:'Up and over!',c:'#8796a6',c2:'#8f3a3c',hp:95,dmg:12,rate:.4,rng:.7,spd:3.1,sp:3,jump:1,unlock:4,up:[130,280,550,1000],tg:'back',role:'Rides a mountain ram with a frying pan. Leaps every wall to reach Archer Towers and Stone Throwers first.',counter:'Spike Pits, Black Ice and Ballistas.'},
+ warden:{n:'The Jarl',full:'The Jarl',q:'This village is mine.',sp1:'Thunder Call',c:'#c9a877',c2:'#c79a4b',hp:1100,dmg:42,rate:1,rng:.8,spd:1.1,sp:0,wallx:2,hero:1,unlock:4,up:[150,320,620,1100],role:'Hero: one per raid, takes no space. Tap Thunder Call: one blast on the horn shakes everything nearby and stuns defences for 3 s.',counter:'Save Thunder Call until the Jarl is in among the defences.'},
+ glider:{n:'Brynhild',full:'Brynhild the Valkyrie',q:'One more verse.',c:'#d9b04a',c2:'#f4f1e6',hp:230,dmg:32,rate:1.2,rng:1.5,spd:1.4,sp:4,air:1,song:1,unlock:5,up:[160,340,650,1150],tg:'def',role:'Valkyrie. Flies to the nearest defence and sings at it. Whatever she hits shoots a third slower.',counter:'Sky Harpoons, Archer Towers and Dragon\'s Breath.'},
+ mender:{n:'Eir',full:'Eir Goodhands',q:'Eat up.',c:'#38845f',c2:'#e8c7a0',hp:280,dmg:0,heal:26,rate:1,rng:2.6,spd:1.1,sp:6,unlock:5,up:[160,340,650,1150],tg:'heal',role:'Everybody\'s gran. No attack; her stew patches up every warrior close by, each second.',counter:'Stone Throwers. Keep Eir behind the big ones.'},
+ shade:{n:'Skuld',full:'Skuld the Shade',q:'I\'m a shrub.',c:'#4b3f86',c2:'#9c8c70',hp:160,dmg:40,rate:1.1,rng:.75,spd:1.5,sp:3,cloak:4,crit:3,unlock:6,up:[190,390,720,1250],role:'Nobody shoots at a shrub, for 4 seconds at least. The first strike lands for triple damage.',counter:'Boulders and fire, once the leaves are off.'},
+ spark:{n:'Thora',full:'Thora Stormcaller',q:'Stand back. Further.',c:'#7fb8f0',c2:'#d5dbe6',hp:120,dmg:26,rate:1.4,rng:2.6,spd:1.1,sp:4,chain:3,res:{coil:.3},unlock:7,up:[220,440,800,1350],role:'Stormcaller. Her lightning jumps to 3 more buildings, and Thor\'s Stone barely tickles.',counter:'Fragile: Ballistas and Fire Pots.'},
+ titan:{n:'Grimnir',full:'Grimnir the Empty',q:'Nobody home.',c:'#66738a',c2:'#dfeaf2',hp:1800,dmg:48,rate:1.6,rng:.9,spd:.55,sp:12,wallx:8,splash:1.1,res:{gat:.5,mine:.5,hose:1.6},unlock:8,up:[260,520,900,1500],tg:'any',role:'An empty suit of armour with a furnace inside. Swings an anchor through whatever is closest, walls included. Fire only does half damage.',counter:'Massed Ballistas and the Frost Horn. It hates cold water.'},
+ thief:{n:'Ketil',full:'Ketil and Muninn',q:'It was the bird.',c:'#b8863a',c2:'#2b2f3a',hp:150,dmg:9,rate:2,rng:4,spd:1.2,sp:4,steal:1,unlock:9,up:[230,460,820,1400],tg:'loot',role:'Ketil waits outside. Muninn the raven flies over the walls to hoards, huts and landmarks and brings back gold.',counter:'Wolves and Stone Throwers. Nobody has ever hit Muninn.'}};
 const DEFS=['cannon','tower','mortar','kennel','flak','hose','coil','gat'];
 const RANKS=[[0,'Newcomer'],[150,'Farmhand'],[500,'Night watch'],[1100,'Shipmate'],[2000,'Shieldbearer'],[3500,'Chieftain'],[6000,'Warlord'],[10000,'Legend of the North']];
 // Life zones and what each powers. Zones are optional in the app: a switched-off zone's power runs on the zones you do use.
@@ -171,7 +171,8 @@ const raidsLeft=()=>Math.max(0,raidsMax()-(G.used.d===today()?G.used.n:0));
 const thL=()=>(G.b.find(x=>x.t==='th')||{l:1}).l;
 const count=t=>G.b.filter(x=>x.t===t).length;
 const armL=()=>(G.b.find(x=>x.t==='barracks')||{l:1}).l;
-const armySize=()=>10+G.b.filter(o=>o.t==='yard').reduce((a,o)=>a+B.yard.space[Math.min(6,o.l)-1],0);
+const LODGE10=12; // the last War Lodge level unlocks no warrior, so it brings room for more of them
+const armySize=()=>10+(armL()>=10?LODGE10:0)+G.b.filter(o=>o.t==='yard').reduce((a,o)=>a+B.yard.space[Math.min(6,o.l)-1],0);
 const limOf=(t,m)=>B[t].lim[Math.min(MAXM,m||thL())-1];
 const unlockAt=t=>B[t].lim.findIndex(n=>n>0)+1;
 const lifeLv=t=>1+Math.min(5,Math.floor((power().z[B[t].z]||0)/4)); // landmarks: zone power 0-20 gives level 1-6
@@ -187,6 +188,9 @@ const price=c=>c==null?null:Math.max(1,Math.round(c*(1-power().disc/100)));   //
 const buyCost=t=>price(B[t].cost[0]);
 const upCost=o=>B[o.t].cat!=='life'&&o.l<(B[o.t].max||6)?price(B[o.t].cost[o.l]):null;
 const perk=k=>G.b.reduce((a,o)=>a+((B[o.t].perk||{})[k]||0),0);
+const FIRST_WIN=8;        // runes for the first win of the day
+const hoardDay=()=>G.b.reduce((a,o)=>a+(o.t==='vault'?o.l:0),0); // gold the hoards pay with that win: outside the loot cap, so a hoard is never worth nothing
+const dayGold=()=>{const L=life();return Math.max(0,Math.floor(L.tot/XPC)-Math.floor((L.tot-L.dayXP)/XPC))}; // gold today's real life has earned so far
 const vaultBonus=()=>G.b.filter(o=>o.t==='vault').reduce((a,o)=>a+B.vault.loot[o.l-1],0);
 const tLv=k=>Math.max(1,Math.min(TMAX,G.tl[k]||1));
 const tCap=()=>Math.min(TMAX,armL());
@@ -220,7 +224,7 @@ function mindDue(){const b=(((get('sn.v1')||{}).mind)||{}).bonus||{},cut=addDays
   String(b[d]||'').split('+').forEach(t=>{if(MIND_PAY[t]&&!G.mind[d+':'+t])out.push({d,t,v:MIND_PAY[t]})})});return out}
 const mindVal=()=>mindDue().reduce((a,x)=>a+x.v,0);
 // Field kit: spend Intel before a raid for +10% raider health and damage that raid (still inside the 45% cap)
-const KIT=20;let KIT_ON=false;
+const KIT=40;let KIT_ON=false;
 // City restoration: an endless cosmetic credit sink once every upgrade is done. Lights a district on the skyline, +10 Intel,
 // counts toward rank. No power, so balance is untouched.
 const PROJ_BASE=400,PROJ_GROW=1.1,PROJ_INTEL=10;
