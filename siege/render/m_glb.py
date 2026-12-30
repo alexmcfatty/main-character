@@ -61,6 +61,9 @@ def pose_arms(arm, k, tall):
         if 'h'+S_[0] in k: q = k['h'+S_[0]]; hd = fw*q[0]+rt*side*q[1]+up*q[2]
         aim(arm, S_+'Hand', hd)
         if 'x'+S_[0] in k: q = k['x'+S_[0]]; GRIPX[S_+'Hand'] = fw*q[0]+rt*side*q[1]+up*q[2]
+    if 'stand' in k:                            # feet under the hips, still on the ground
+        hp = bone_m(arm, 'Hips').translation
+        for S_, side in (('Right', 1), ('Left', -1)): f, o = k['stand']; T = hp+(fw*f*side+rt*side*o)*tall; T.z = bone_m(arm, S_+'Foot').translation.z; limb(arm, S_+'UpLeg', S_+'Leg', S_+'Foot', T, fw+rt*side*.25); aim(arm, S_+'Foot', fw-up*.45+rt*side*.25)
     if 'FR' in k:                               # feet, from the hips: for riding
         hp = bone_m(arm, 'Hips').translation
         for S_, side in (('Right', 1), ('Left', -1)): f, o, u = k['F'+S_[0]]; limb(arm, S_+'UpLeg', S_+'Leg', S_+'Foot', hp+(fw*f+rt*side*o+up*u)*tall, fw*1.0+rt*side*.6+up*.4); aim(arm, S_+'Foot', fw-up*.5)
@@ -90,7 +93,7 @@ def fists(arm, ms, sides=('Right', 'Left'), palm=.46, turn=205):
             if s_ <= p: continue
             t = min((s_-p)/R, math.radians(turn+20)); v.co = inv[o] @ (h+d*(p+(R-w)*math.sin(t))+n*(w0+R-(R-w)*math.cos(t))+a*z*.92)
         FIST[arm.name, S_+'Hand'] = (p+R*.1, w0+R, d, n)
-_L = {}
+_L = {}; CUR = {}
 def levelled(m, l, wpn=0):
     """The same material in a level's own colours: leather and cloth (dark warm parts) and iron (grey parts) change, skin and hair don't."""
     if l == 3 or not m or not m.node_tree: return m
@@ -106,7 +109,9 @@ def levelled(m, l, wpn=0):
     H, S, V = sep.outputs; leather = mul(ramp(V, .012, .022, .13, .2), ramp(S, .25, .4, 1.1, 1.2)); iron = mul(ramp(V, .05, .1, .75, .85), ramp(S, -.2, -.1, .34, .42))
     if wpn: iron = mul(ramp(V, .02, .05, 1.1, 1.2), ramp(H, .48, .54, .68, .72))      # a weapon's steel is painted blue-grey
     c = src
-    for mask, col, gain in ((leather, LEATHER[l], 7), (iron, IRON[l], 1.5 if wpn else 2.1)):
+    tan = mul(mul(ramp(V, .11, .17, .42, .56), ramp(S, .72, .82, 1.1, 1.2)), ramp(H, .012, .025, .10, .125))      # light tan leather, skin and hair are brighter than this
+    lc = CUR.get('leather', LEATHER)[l]
+    for mask, col, gain in ((leather, lc, 7), (tan, lc, 3.1)) + (() if CUR.get('grey') else ((iron, IRON[l], 1.5 if wpn else 2.1),)):
         v = n.new('ShaderNodeMath'); v.operation = 'MULTIPLY'; v.inputs[1].default_value = gain; k.new(V, v.inputs[0]); t = n.new('ShaderNodeMix'); t.data_type = 'RGBA'; t.blend_type = 'MULTIPLY'; t.inputs['Factor'].default_value = 1; t.inputs[6].default_value = (*vk.hx(col), 1); k.new(v.outputs[0], t.inputs[7])
         x = n.new('ShaderNodeMix'); x.data_type = 'RGBA'; k.new(mask, x.inputs['Factor']); k.new(c, x.inputs[6]); k.new(t.outputs[2], x.inputs[7]); c = x.outputs[2]
     k.new(c, i); return q
@@ -129,13 +134,16 @@ def stand(key, mv, frames, i=0):
     return arm, ms
 def model(name):
     if name.startswith('face.'): return face(name)
-    key, rest = name.split('.'); pose, l, i = rest.split('_'); l, i = int(l), int(i); c = CREW[key]; pz, back = pose[:-1], pose[-1] == 'b'
+    key, rest = name.split('.'); pose, l, i = rest.split('_'); l, i = int(l), int(i); c = CREW[key]; CUR.clear(); CUR.update(c); pz, back = pose[:-1], pose[-1] == 'b'
     mv, frames = c['moves'][pz]
     if c.get('special') and pz in c['special']: return c['special'][pz](sys.modules[__name__], c, l, pose, i)
     arm, ms = stand(key, mv, frames, i)
     dg = bpy.context.evaluated_depsgraph_get()
     key_ = c.get('keys', {}).get(pz)
-    if key_: pose_arms(arm, key_[i % len(key_)], c['tall']); dg = bpy.context.evaluated_depsgraph_get()
+    if key_ or pz in ('atk', 'idle'):
+        k = dict(key_[i % len(key_)] if key_ else {'square': 0})
+        if pz in ('atk', 'idle') and mv == 'idle': k['lean'] = k.get('lean', 0)-c.get('up', 16)*(.6 if pz == 'atk' else 1); k['head'] = k.get('head', 0)-8      # the library's fighting stance stoops too much for a camera this high
+        pose_arms(arm, k, c['tall']); dg = bpy.context.evaluated_depsgraph_get()
     turn = c.get('turn', {}).get(pose, -68 if back else 20); s = c['height']/c['tall']*mc.LS[l]
     hip = bone_m(arm, 'Hips').translation; off = Matrix.Translation((-hip.x, -hip.y, 0)) if c.get('pin', 1) else Matrix.Identity(4)      # stay on the spot
     M = Matrix.Translation((.5, -.5, (c['lift'](l, pz, i)*mc.LS[l] if 'lift' in c else 0))) @ Matrix.Rotation(-math.radians(turn), 4, 'Z') @ Matrix.Rotation(math.pi/2, 4, 'Z') @ Matrix.Scale(s, 4) @ off
@@ -164,7 +172,7 @@ def hold(w, arm, M, dg, l, pz, i, back):
         bpy.context.view_layer.update()
         for o in g.objs: o.matrix_basis = W @ o.matrix_basis
 def face(name):
-    key, l = name[5:].split('_'); l = int(l); c = CREW[key]; mv, frames = c['moves']['idle']; arm, ms = stand(key, mv, frames)
+    key, l = name[5:].split('_'); l = int(l); c = CREW[key]; CUR.clear(); CUR.update(c); mv, frames = c['moves']['idle']; arm, ms = stand(key, mv, frames)
     pose_arms(arm, dict(lean=c.get('facelean', -14), head=c.get('facehead', -24), R=[.0, .3, -.4], L=[.0, .3, -.4]), c['tall']); dg = bpy.context.evaluated_depsgraph_get(); h = bone_m(arm, 'Head').translation; s = c.get('face', 2.7)
     M = Matrix.Translation((.5, -.5, 1.05+c.get('facey', 0))) @ Matrix.Rotation(-math.radians(24), 4, 'Z') @ Matrix.Rotation(math.pi/2, 4, 'Z') @ Matrix.Scale(s, 4) @ Matrix.Translation((-h.x, -h.y, -h.z-.14))
     for o in ms: bake(o, M, dg, l)
