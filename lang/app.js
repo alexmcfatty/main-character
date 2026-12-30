@@ -44,17 +44,22 @@ const women=loc=>[...voicesFor(loc).filter(v=>!MAN.test(v.name)),...VO.filter(v=
 // [voice, pitch] for whoever is talking
 function voiceOf(loc,sex){const V=voicesFor(loc);if(sex==='f'){const W=women(loc),v=loc===P.locale&&W.find(z=>vname(z)===G.set['vf_'+P.code])||W[0];return v?[v,1]:[V[0],V[0]?1.45:1]}const best=V[0]&&V[0].lang,m=sex==='m'?V.find(v=>v.lang===best&&MAN.test(v.name)):null;return[m||V[0],sex==='m'&&!m?.8:1]}
 function voicesFor(loc){if(!VO.length)voices();const L=loc.slice(0,2);return VO.filter(v=>v.lang.replace('_','-').slice(0,2)===L&&!TOY.test(v.name)&&!/HK|TW/.test(v.lang)).map(v=>[v,(v.lang.replace('_','-')===loc?4:0)+(/premium/i.test(v.name+v.voiceURI)?6:/enhanced|natural|neural|siri|google/i.test(v.name+v.voiceURI)?4:0)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
-const hush=()=>{SAYID++;try{speechSynthesis.cancel()}catch(e){}mouth(0);$$('.sp').forEach(e=>e.classList.remove('sp'))};
+const hush=()=>{SAYID++;try{const s=speechSynthesis;if(s.speaking||s.pending)s.cancel()}catch(e){}mouth(0);$$('.sp').forEach(e=>e.classList.remove('sp'))};
 const segs=t=>C&&C.cjk?C.read(t).map(x=>x[0]):t.split(' ').map((w,i,a)=>i<a.length-1?w+' ':w);
 // o: slow, loc, sex (whose voice), p (the person in the scene is saying it), el (light its words up as they're said)
 function speak(t,o={}){hush();const id=SAYID,loc=o.loc||P.locale,rate=o.rate||(o.slow?.6:o.loc?1:(G.set.rate||.92));return new Promise(res=>{const S=o.loc?[t]:segs(t),at=[];let n=0;S.forEach(s=>{at.push(n);n+=s.length});const ws=o.el?$$('w',o.el):[];let k=-1,real=0,done=0;
  const word=j=>{if(id!==SAYID||j<=k)return;k=j;ws.forEach((w,m)=>w.classList.toggle('h',m<=j));if(o.p&&RIG)RIG.word();pulse((S[j]||'').length)};
- const end=()=>{if(done)return;done=1;clearTimeout(tm);clearInterval(iv);if(o.el)o.el.classList.remove('sp');if(id===SAYID)mouth(0);res(id===SAYID)};
- if(TEST)return setTimeout(end,1),0;var tm,iv;
+ const end=()=>{if(done)return;done=1;clearTimeout(tm);clearInterval(iv);clearInterval(wd);if(o.el)o.el.classList.remove('sp');if(id===SAYID)mouth(0);res(id===SAYID)};
+ var tm,iv,wd;if(TEST)return setTimeout(end,1),0;
  const est=(500+t.length*(/[\u3040-\u9fff]/.test(t)?230:72))/rate;tm=setTimeout(end,1500+est*1.6);if(o.el)o.el.classList.add('sp');if(o.p)mouth(1);word(0);
  iv=setInterval(()=>{if(id!==SAYID)return end();if(!real&&k<S.length-1)word(k+1)},Math.max(140,est/S.length));
- try{const u=new SpeechSynthesisUtterance(t.replace(/…/g,' ')),[v,pi]=voiceOf(loc,o.loc?'':o.sex||(SC?SC.sex:''));u.lang=v?v.lang.replace('_','-'):loc;u.rate=rate;if(v)u.voice=v;u.pitch=pi;
-  u.onboundary=e=>{if(e.name&&e.name!=='word')return;real=1;let j=0;while(j<at.length-1&&at[j+1]<=e.charIndex)j++;word(j)};u.onend=end;u.onerror=end;speak.u=u;speechSynthesis.speak(u)}catch(e){end()}})}
+ // Phones drop a line now and then: it never starts, or it finishes and never says so. So watch it, say it again if it didn't start, and move on the moment it's quiet
+ let cur=null,go=0,seen=0,idle=0,tries=0,at0=0;
+ const fire=()=>{go=seen=idle=0;at0=Date.now();try{const u=cur=new SpeechSynthesisUtterance(t.replace(/…/g,' ')),[v,pi]=voiceOf(loc,o.loc?'':o.sex||(SC?SC.sex:''));u.lang=v?v.lang.replace('_','-'):loc;u.rate=rate;if(v)u.voice=v;u.pitch=pi;
+  u.onstart=()=>{go=1};u.onboundary=e=>{if(u!==cur)return;go=1;if(e.name&&e.name!=='word')return;real=1;let j=0;while(j<at.length-1&&at[j+1]<=e.charIndex)j++;word(j)};u.onend=()=>u===cur&&end();u.onerror=e=>{if(u!==cur)return;if(!go&&e.error!=='not-allowed'&&id===SAYID)return again();end()};speak.u=u;speechSynthesis.speak(u)}catch(e){end()}};
+ const again=()=>{if(tries++>1)return end();cur=null;at0=Date.now()+200;go=seen=0;clearTimeout(tm);tm=setTimeout(end,2200+est*1.6);try{speechSynthesis.cancel();speechSynthesis.resume()}catch(e){}setTimeout(()=>!done&&id===SAYID&&fire(),180)};
+ wd=setInterval(()=>{if(id!==SAYID)return end();if(!cur)return;const s=speechSynthesis,busy=s.speaking||s.pending,ms=Date.now()-at0;if(s.speaking)seen++;if(go||seen>1&&!busy){if(busy)idle=0;else if(++idle>2)end()}else if(ms>(busy?4000:1200))again()},200);
+ fire()})}
 const mouth=v=>{if(RIG)RIG.talk(!!v);if(!v)pulse(0)};
 function pulse(n){const l=$('lit');if(l)l.style.opacity=n?Math.min(1,.4+n*.08):0;const w=q1('.wave');if(w)$$('i',w).forEach((b,k)=>b.style.transform=`scaleY(${n?.18+.75*Math.abs(Math.sin(k*1.7+n*2.3+SAYID+Date.now()/300))*Math.min(1,.5+n/9):.1})`)}
 // ---------- listening to them speak ----------
