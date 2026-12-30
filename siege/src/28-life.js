@@ -79,8 +79,8 @@ function lfTalk(w){const p=P(w.x,w.y),r=tw*.085,x=p[0]+tw*.13,y=p[1]-tw*.42;if(t
 // ---------- ravens: they sit on roofs and in pines, hop off now and then and settle somewhere else ----------
 // A perch is the topmost solid pixel of the building's own picture, so their feet always touch something.
 const LF_TOP=new Map();
-function lfPerch(o){const n=vkOf(o);if(!n)return null;const m=vkMeta(n);let q=LF_TOP.get(n);if(!q){const im=vkImg(n);if(!im)return null;q=[];
-  try{const c=document.createElement('canvas');c.width=m[2];c.height=m[3];const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,m[2],m[3]).data,top=x=>{for(let y=0;y<m[3];y++)if(d[(y*m[2]+x)*4+3]>215)return y;return 1e4};
+function lfPerch(o){const n=vkOf(o);if(!n)return null;const m0=vkMeta(n),m=[0,0,Math.round(m0[2]),Math.round(m0[3]),m0[4],m0[5]];let q=LF_TOP.get(n);if(!q){const im=vkImg(n);if(!im)return null;q=[];
+  try{const c=document.createElement('canvas');c.width=m[2];c.height=m[3];const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,m[2],m[3]);const d=g.getImageData(0,0,m[2],m[3]).data,top=x=>{for(let y=0;y<m[3];y++)if(d[(y*m[2]+x)*4+3]>215)return y;return 1e4};
    for(let i=4;i<=14;i++){const x=Math.round(m[2]*i/18),y=top(x);if(y<m[3]*.5&&Math.abs(top(Math.max(0,x-3))-y)<7&&Math.abs(top(Math.min(m[2]-1,x+3))-y)<7)q.push([(x-m[4])/VKT,(y+3-m[5])/VKT])}}catch(e){}LF_TOP.set(n,q)}
  return q.length?lfRnd(q):null}
 function lfSpot(b){for(let i=0;i<4;i++){if(Math.random()<.22&&LF.grass.length){const c=lfAt(lfRnd(LF.grass));return {x:c[0],y:c[1],u:0,v:0,d:c[0]+c[1],o:null}}

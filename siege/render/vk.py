@@ -11,7 +11,7 @@ Nothing thin (< .03) and nothing tiny: it has to read at 90 px wide on a phone.
 import bpy, bmesh, math, random, os, json
 from mathutils import Vector, Matrix
 R = random.Random(1)
-TW = 150                      # sprite pixels for one tile's width at full size
+TW = int(os.environ.get('VK_TW', 150))                      # sprite pixels for one tile's width at full size
 OUT = os.environ.get('VK_OUT', '/tmp/vk')
 SAMPLES = int(os.environ.get('VK_SAMPLES', '48'))
 
@@ -32,8 +32,24 @@ LV = [None,
  dict(name='frost',     wall='stone', trim='steel',  roof='ice2',   base='snow',   metal='steel', accent='ice'),    # pale stone, ice roof, snow and icicles
  dict(name='gold',      wall='marble',trim='gold',   roof='purple', base='marble', metal='gold',  accent='rune')]   # white stone, gold trim, glowing runes
 
+# Every kind of building has its own roof tint, blended into the roof of its age (straw, shingle, slate, frost, gold), so you can tell buildings apart
+# and a village still matches its hall. The hall wears its age's plain colours; the war camp keeps its age's stripes.
+BRAND = dict(gym='#e8731a', flats='#edb93c', diner='#cf2f27', dojo='#17a398', office='#2f7de0', study='#7d46c4', vault='#1f9450', barracks='#434c66')
+SWAP = {}
+def _mix(a, b, t):
+    A, B = ([int(q.lstrip('#')[i:i+2], 16) for i in (0, 2, 4)] for q in (a, b)); return '#%02x%02x%02x' % tuple(round(u+(v-u)*t) for u, v in zip(A, B))
+def brand(name, l):
+    """Swap the age's roof colours for the building's own."""
+    SWAP.clear(); c = BRAND.get(name.split('.')[-1])
+    if not c: return
+    dk = _mix(c, '#1a1020', .25)
+    if name.endswith('barracks'):
+        if l in (3, 4, 5): c = _mix(c, PAL['thatch' if l == 3 else 'red'], .34); dk = _mix(c, '#1a1020', .25); SWAP.update(thatch=c, thatch2=dk, red=c, red2=dk)
+        return
+    l = min(l, 6); age = [0, 'hide', 'thatch', 'red', 'slate', 'ice2', 'purple'][l]; c = _mix(c, PAL[age] if l != 5 else '#cfeeff', [0, .42, .34, .16, .36, .42, .10][l]); dk = _mix(c, '#1a1020', .22)
+    SWAP.update({1: dict(hide=c), 2: dict(thatch=c, thatch2=dk), 3: dict(red=c, red2=dk), 4: dict(slate=c, slate2=dk), 5: dict(ice2=c, ice=_mix(c, '#ffffff', .5)), 6: dict(purple=c)}[l])
 def hx(c):
-    c = PAL.get(c, c).lstrip('#'); v = [int(c[i:i+2], 16)/255 for i in (0, 2, 4)]
+    c = SWAP.get(c) or PAL.get(c, c); c = c.lstrip('#'); v = [int(c[i:i+2], 16)/255 for i in (0, 2, 4)]
     return [(x/12.92 if x <= .04045 else ((x+.055)/1.055)**2.4) for x in v]
 _M = {}
 def mat(c, rough=.6, metal=0., emit=0., edge=.35, var=.10):
@@ -124,6 +140,15 @@ def tube(pts, r, c, r2=None, n=10):
 def disc(p, normal, r, th, c, n=24, bevel=.012):
     """Thick disc facing `normal` (game vector): shields, wheels, log ends."""
     p = Vector(p); nn = Vector(normal).normalized(); return rod(tuple(p-nn*th/2), tuple(p+nn*th/2), r, c, n=n, bevel=bevel)
+def torus(p, normal, r, th, c, n=22):
+    """Ring round p, facing along normal."""
+    z = Vector(normal).normalized(); u = z.orthogonal().normalized(); w = z.cross(u); P = [Vector(p)+(u*math.cos(2*math.pi*i/n)+w*math.sin(2*math.pi*i/n))*r for i in range(n)]; v, f = [], []; m = 8
+    for i, q in enumerate(P):
+        o = (q-Vector(p)).normalized()
+        for j in range(m): a = 2*math.pi*j/m; v.append(tuple(q+o*th*math.cos(a)+z*th*math.sin(a)))
+    for i in range(n):
+        for j in range(m): f.append((i*m+j, i*m+(j+1) % m, ((i+1) % n)*m+(j+1) % m, ((i+1) % n)*m+j))
+    return mesh(v, f, c, 0, True)
 def poly(pts, th, c, bevel=.012, axis='x'):
     """Flat cut-out of thickness th. axis 'x': pts are (y,z) at x; pass as [(x,y,z)...] all on one plane; extruded along axis."""
     d = dict(x=(th, 0, 0), y=(0, th, 0), z=(0, 0, th))[axis]; n = len(pts); v = list(pts)+[(p[0]+d[0], p[1]+d[1], p[2]+d[2]) for p in pts]
@@ -310,7 +335,7 @@ def main():
     """python m_x.py [--final] [--sheet out.png] [name | name_level | name_level_variant ...]   Without --final: small quick previews in OUT/preview."""
     import sys, zlib, time; global OUT, SAMPLES
     a = sys.argv[1:]; final = '--final' in a; sheet = a[a.index('--sheet')+1] if '--sheet' in a else None; want = [q for i, q in enumerate(a) if not q.startswith('--') and not (i and a[i-1] == '--sheet')]
-    OUT = OUT if final else OUT+'/preview'; SAMPLES = 28 if final else 10; os.environ['VK_THREADS'] = '1'; made = []
+    OUT = OUT if final else OUT+'/preview'; SAMPLES = int(os.environ.get('VK_SPP', 28)) if final else 10; os.environ['VK_THREADS'] = '1'; made = []
     for n, q in SPRITES.items():
         for l in q['levels']:
             for v in range(q['dirs'] or q['variants']):
@@ -318,12 +343,13 @@ def main():
                 if want and not (n in want or f'{n}_{l}' in want or name in want): continue
                 if q['dirs'] and not final and name not in want and v not in (1, 4): continue
                 reset(zlib.crc32(name.encode()) if not q['dirs'] else zlib.crc32(f'{n}{l}'.encode()))
+                brand(n, l)
                 try:
                     q['fn'](*((l, v) if q['variants'] > 1 else (l,)))
                     if q['dirs']: spin([o for o in bpy.data.objects if o.type in ('MESH', 'CURVE')], q['s']/2, q['s']/2, v*360/q['dirs'])
                     z = _top(); bpy.context.scene.render.threads = 1
                     if z > q['up']+.02: print(f'! {name}: {z:.2f} tall but up={q["up"]}: it will be cut off')
-                    with _slot(): p = shoot(name, q['s'], max(q['up'], .1), q['side'], q['down'], q['shadow'], q['tw'] if final else q['tw']//2)
+                    with _slot(): p = shoot(name, q['s'], max(q['up'], .1), q['side'], q['down'], q['shadow'], (int(os.environ.get('VK_ALLTW', 0)) or q['tw']) if final else q['tw']//2)
                     d = json.load(open(p[:-3]+'json')); d['z'] = round(z, 3); json.dump(d, open(p[:-3]+'json', 'w')); made.append(p)
                 except Exception: import traceback; print('FAILED', name); traceback.print_exc()
     if sheet and made: contact(made, sheet)

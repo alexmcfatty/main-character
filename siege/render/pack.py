@@ -6,11 +6,27 @@ sys.path.insert(0, str(Path(__file__).parent))
 from PIL import Image
 from multiprocessing import Pool
 ROOT = Path(__file__).resolve().parent.parent; SRC = os.environ.get('VK_OUT', '/tmp/vk'); T = 128      # pixels a tile in the packed pictures
+def rim(n): g = re.split(r'[._]', n)[0]; return g not in ('land', 'wall', 'fx', 'folk', 'beast', 'face', 'ruin', 'oil') and not n.startswith('tower.rail')
+def outline(im, tw):
+    """A thin dark edge round the solid part (not its shadow), so a building stands clear of whatever is behind it."""
+    from PIL import ImageFilter, ImageChops
+    m = im.getchannel('A').point(lambda v: max(0, v-200)*255//55); r = max(1, round(tw*.016)); e = m.filter(ImageFilter.MaxFilter(2*r+1)).filter(ImageFilter.GaussianBlur(r*.45)).point(lambda v: v*8//10)
+    b = Image.new('RGBA', im.size, (46, 24, 20, 0)); b.putalpha(e); sh = im.copy(); sh.putalpha(ImageChops.subtract(im.getchannel('A'), m)); out = Image.alpha_composite(im.copy(), b); return Image.alpha_composite(out, im)
 def one(f):
+    """One picture, kept in <source>/.packed so a second pack only redoes what changed."""
+    import pickle; r = os.path.realpath(f); c = Path(SRC)/'.packed'; k = c/(os.path.basename(f)+'.p'); key = (r, os.path.getmtime(r), os.path.getmtime(os.path.realpath(f[:-3]+'json')), os.path.getmtime(__file__)); c.mkdir(exist_ok=True)
+    if k.exists():
+        a, v = pickle.loads(k.read_bytes())
+        if a == key: return v
+    v = squash(f); k.write_bytes(pickle.dumps((key, v))); return v
+def squash(f):
     from vk import grade
-    d = json.load(open(f[:-3]+'json')); im = grade(Image.open(f)); k = T/d['tw']; bb = im.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox() or (0, 0, 1, 1); im = im.crop(bb)
+    n = os.path.basename(f)[:-4]; d = json.load(open(f[:-3]+'json')); im = grade(Image.open(f)); tw = d['tw']; s = max(1, tw/T); k = 1 if s > 1 else T/tw      # sharper than T: keep every pixel, note the scale
+    if rim(n): im = outline(im, tw)
+    bb = im.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox() or (0, 0, 1, 1); im = im.crop(bb)
     w, h = max(1, round(im.width*k)), max(1, round(im.height*k)); im = im.convert('RGBa').resize((w, h), Image.LANCZOS).convert('RGBA'); b = io.BytesIO(); im.save(b, 'WEBP', quality=78, alpha_quality=88, method=6)
-    return os.path.basename(f)[:-4], b.getvalue(), [w, h, round((d['ax']-bb[0])*k, 1), round((d['ay']-bb[1])*k, 1)], d.get('z', 0)
+    q = lambda v: round(v/s, 1) if s > 1 else v
+    return n, b.getvalue(), [q(w), q(h), q(round((d['ax']-bb[0])*k, 1)), q(round((d['ay']-bb[1])*k, 1))]+([round(s, 3)] if s > 1 else []), d.get('z', 0)
 if __name__ == '__main__':
     pick = {}
     for pat in ([SRC+'/preview/*.png'] if '--preview' in sys.argv else [])+[SRC+'/*.png']:

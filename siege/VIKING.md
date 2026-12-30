@@ -23,6 +23,11 @@ All artwork, names and shapes are our own: match the style, never copy a Superce
 | 5 | Frost | pale stone | ice-blue tiles, snow, icicles | snow | glowing blue fires |
 | 6 | Gold | white stone, gold trim | royal purple with gold | white stone | glowing runes, gold dragons |
 
+**Telling buildings apart (Alex asked for this, 30 December):** each kind of building tints its age's roof with its own colour (`BRAND` in render/vk.py: forge orange,
+hut straw, feast hall red, shield ring teal, trading post blue, seer purple, hoard green, lodge navy). It is only a tint: the roof must still belong to the
+hall's age. pack.py also draws a thin dark edge round every building and warrior.
+**Sharpness:** phones draw a tile about 260 px wide, so buildings are rendered at 240 a tile (`VK_ALLTW=240`) and warriors at 192; pack.py notes the scale and all sizes stay in 128s.
+
 ## The hall, `th` (2 x 2), the star of the village. Ten levels, ten different buildings
 1 **Shipwreck Camp**: an upturned longship hull on posts as the roof, hide walls, oar and shield leaning, campfire. up about 1.3
 2 **Turf House**: long low house under a thick grass-and-flower sod roof, log front, smoke hole, a goat on the roof. 1.5
@@ -65,20 +70,20 @@ All artwork, names and shapes are our own: match the style, never copy a Superce
 | court / garage / helipad | Duelling Ring / Boat Shed / Stone Circle | 2 tiles; the shed holds a longship; the circle is a glowing ritual ring |
 
 ## The warriors (keys stay). Levels 1 to 5 go from rags and wood to gold and runes, bigger each time
-| key | Name | Full | Look | Hero line |
-|---|---|---|---|---|
-| brawler | Bjorn | Bjorn Halfaxe | stocky red-bearded berserker, two axes | "Which end's the front?" |
-| archer | Astrid | Astrid Longshot | shield-maiden, blonde braid, big bow | "Near enough isn't." |
-| breaker | Olaf | Olaf the Fuse | wiry, singed beard, carries a smoking powder keg | "It's only a little keg." |
-| heavy | Halvar | Halvar the Hill | giant, bald, bare arms, huge hammer | "Lift with your legs." |
-| blur | Sigrun | Sigrun Wolfrider | rides a grey wolf with a short spear | "Try to keep up." |
-| warden | The Jarl | The Jarl | hero: horned crown-helm, fur cloak, great sword. Ability **Thunder Call** | "This village is mine." |
-| glider | Brynhild | Brynhild the Valkyrie | flying: white wings, gold armour, spear | "Mind your heads." |
-| mender | Eir | Eir Goodhands | healer: green cloak, glowing staff | "Hold still." |
-| shade | Skuld | Skuld the Shade | hooded, twin daggers, dark violet cloak | "You didn't see me." |
-| spark | Thora | Thora Stormcaller | silver hair, rune staff, crackling lightning | "Stand back. Further." |
-| titan | Grimnir | Grimnir the Jotunn | frost giant, blue-grey skin, ice beard, tree-trunk club | "Coming through." |
-| thief | Ketil | Ketil and Muninn | lanky man in a green hood with a sack, and Muninn the raven who does the stealing | "It was the bird." |
+| key | Name | Look | Power that fits it |
+|---|---|---|---|
+| brawler | Bjorn | short and wide, enormous orange beard and hair, two axes | the angrier (more hurt) the faster the swing |
+| archer | Astrid Longshanks | shield-maiden on stilts, big bow | long range; steps over spike pits and black ice |
+| breaker | Olaf the Fuse | wearing the powder barrel, lit fuse on the head | runs at a wall and goes off |
+| heavy | Halvar the Hill | giant hiding behind somebody's front door, swinging a leg of ham | the door takes a good part of bolts and arrows |
+| blur | Sigrun Ramrider | wild red hair, riding the ram Gruff, hits with a frying pan | jumps straight over walls |
+| warden | The Jarl | inside a whole bear skin, sword and great horn | hero: **Thunder Call** stops everything |
+| glider | Brynhild | opera singer with small wings and a horned helmet | flies; defences hit by the song slow down |
+| mender | Eir | granny with a cauldron of glowing stew and a ladle | heals |
+| shade | Skuld | disguised as a berry bush until the daggers come out | hidden until the first hit |
+| spark | Thora | hair standing on end, forked staff, lightning | chain lightning; Thor's Stone barely tickles |
+| titan | Grimnir the Empty | walking suit of armour with a furnace inside and nobody in it, swings an anchor | shrugs off fire; Frost Horn hurts far more |
+| thief | Ketil and Muninn | tall, thin, big nose, ochre hood, sack; the raven does the stealing | robs stores |
 Friendly dry Australian humour stays; the jokes just live in a Viking village now. No Marvel looks for Thor, Odin or Loki.
 
 ## Words

@@ -4,8 +4,11 @@
 // Speed: the city is painted once into a big background canvas (re-blitted while panning), buildings are cached as sprites per
 // type+level, and only the moving bits (turret heads, searchlights, rain, steam, neon) are drawn every frame.
 let W=0,H=0,DPR=1,tw=40,th=20,ox=0,oy=0,cx,cv,bg=null,TIME=0,shake=0;
+// as sharp as the phone's own screen. A phone that can't keep up drops to 2 by itself (dprWatch)
+let DPRMAX=3,DPRT=0,DPRE=.016;
+function dprWatch(dt){if(DPR<=2||document.hidden||TIME<6||CAM.busy)return;DPRE+=(dt-DPRE)*.03;DPRT=DPRE>.026?DPRT+dt:0;if(DPRT>3){DPRMAX=2;DPRT=0;layout();if(typeof uiLay==='function'&&BATTLE)uiLay()}}
 const CAM={z:1,fit:30,busy:false,dirty:false,init:false,mode:null,view:{l:0,r:0,t:0,b:0}};
-function layout(){cv=$('cv');DPR=Math.min(2,devicePixelRatio||1);
+function layout(){cv=$('cv');DPR=Math.min(DPRMAX,devicePixelRatio||1);
  const v0=CAM.view,g0=CAM.init?inv((v0.l+v0.r)/2,(v0.t+v0.b)/2):null;
  W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx=cv.getContext('2d');cv.style.touchAction='none';
  const short=H<500,top=short?52:64,dock=short?70:86,sa=typeof SAFE!=='undefined'&&SAFE||[0,0,0,0];CAM.view={l:8+sa[3],r:W-8-sa[1],t:top+4+sa[0],b:H-dock-4-sa[2]};

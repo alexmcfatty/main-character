@@ -154,7 +154,7 @@ const hiddenB=o=>o.up===false; // a Thor's Stone that hasn't risen yet
 const LOOTT=['vault','flats',...LIFET];
 // what each raider goes for: closest of its favourite kind, with buildings that are walled in counted as a little further away
 function pickTarget(u,b){const all=b.b.filter(o=>!o.dead&&B[o.t].tgt),seen=all.filter(o=>!hiddenB(o)),alive=seen.length?seen:all,tg=T[u.k].tg;if(!alive.length)return null;
- const near=pool=>{let r=null,bd=1e9;for(const o of pool){const d=rectD(o,u.x,u.y)+(u.air||!navShut(b,o)?0:1.5);if(d<bd){bd=d;r=o}}return r};let q;
+ const near=pool=>{let r=null,bd=1e9;for(const o of pool){const d=rectD(o,u.x,u.y)+(u.air||T[u.k].jump||!navShut(b,o)?0:1.5);if(d<bd){bd=d;r=o}}return r};let q;
  if(tg==='wall'&&(q=alive.filter(o=>navShut(b,o))).length)return near(q);
  if(tg==='loot'&&(q=alive.filter(o=>LOOTT.includes(o.t))).length)return near(q);
  if(tg==='back'&&(q=alive.filter(o=>o.t==='tower'||o.t==='mortar')).length)return near(q);
@@ -163,9 +163,9 @@ function pickTarget(u,b){const all=b.b.filter(o=>!o.dead&&B[o.t].tgt),seen=all.f
 function popUp(b,o){if(o.up!==false)return;o.up=true;o.cd=Math.max(o.cd,.3);const c=ctr(o);if(!b.sim){b.fx.push({k:'pop',x:c.x,y:c.y,t:.4,T:.4});sparks(c.x,c.y,T.spark.c,5)}}
 function damage(b,o,d,k){if(o.dead)return;if(o.up===false)popUp(b,o);b.quiet=0;const s=k&&b.stats[k];if(s)s.dmg+=Math.min(d,o.hp);o.hp-=d;o.hit=.15;
  if(o.hp<=0){o.hp=0;o.dead=true;b.kills=(b.kills||0)+1;o.dk=b.kills;if(B[o.t].tgt){b.down=(b.down||0)+1;if(s)s.kills++}navFall(b,o);const c=ctr(o);boom(c.x,c.y,o.t==='th'?2:o.t==='wall'?.6:1)}}
-// every hit on a raider goes through here
-function hurt(b,u,d){if(u.hp<=0)return;u.hp-=d;if(u.hp<=0){u.hp=0;statOf(b,u.k).lost++;sparks(u.x,u.y,'#888',6)}}
-function hurtTroops(x,y,r,d,air){const b=BATTLE;b.tr.forEach(u=>{if(u.hp>0&&!!u.air===!!air&&d2(u,x,y)<=r*r)hurt(b,u,d)});}
+// every hit on a raider goes through here. src: the defence or trap it came from (T[k].res: how much of that kind of damage gets through)
+function hurt(b,u,d,src){if(u.hp<=0)return;const rs=src&&T[u.k].res;if(rs&&rs[src]!=null)d*=rs[src];u.hp-=d;if(u.hp<=0){u.hp=0;statOf(b,u.k).lost++;sparks(u.x,u.y,'#888',6)}}
+function hurtTroops(x,y,r,d,air,src){const b=BATTLE;b.tr.forEach(u=>{if(u.hp>0&&!!u.air===!!air&&d2(u,x,y)<=r*r)hurt(b,u,d,src)});}
 // The Jarl's special (Thunder Call; the code still calls it slam)
 function slam(){const b=BATTLE,h=b&&b.hero;if(!h||h.hp<=0||b.slamUsed||b.slamT>0)return false;b.slamUsed=true;const g=Math.pow(GROW,h.lv-1),d=260*g*(1+b.bo.dmg/100)*b.bo.ready;
  b.b.forEach(o=>{if(o.dead||B[o.t].walk)return;const r=dist(h,ctr(o));if(r<=3.2&&B[o.t].rng)o.stun=3;if(r<=2.4)damage(b,o,d*(o.t==='wall'?2:1),h.k)});b.dogs.forEach(q=>{if(q.hp>0&&dist(h,q)<=2.4)q.hp=0});
@@ -174,7 +174,7 @@ function strike(u,b,o){const t=T[u.k],c=ctr(o);let d=u.dmg;if(u.crit){d*=t.crit;
  if(u.k==='breaker'){b.b.forEach(w=>{if(!w.dead&&w.t==='wall'&&w!==o&&dist(ctr(w),c)<=.8)damage(b,w,d*t.wallx*.5,u.k)});damage(b,o,o.t==='wall'?d*t.wallx:d*3,u.k);u.hp=0;statOf(b,u.k).lost++;boom(c.x,c.y,.7);return}
  if(t.steal&&LOOTT.includes(o.t)&&b.stolen<b.stealMax)b.stolen++;
  if(t.steal&&!b.sim)b.fx.push({k:'bird',x:u.x,y:u.y,x2:c.x,y2:c.y,t:1.5,T:1.5,got:LOOTT.includes(o.t)?1:0});
- if(t.wallx&&o.t==='wall')d*=t.wallx;damage(b,o,d,u.k);
+ if(t.wallx&&o.t==='wall')d*=t.wallx;if(t.song&&B[o.t].rng){o.song=2;if(!b.sim)b.fx.push({k:'song',x:c.x,y:c.y,z:hOut(o)*.6,t:.9,T:.9})}damage(b,o,d,u.k);
  if(t.splash)b.b.forEach(x=>{if(x!==o&&!x.dead&&!B[x.t].walk&&rectD(x,c.x,c.y)<=t.splash)damage(b,x,u.dmg*.4*(x.t==='wall'?t.wallx||1:1),u.k)});
  if(t.chain){let from=o,dd=d;const hit=new Set([o]);for(let n=0;n<t.chain;n++){dd*=.7;const f=ctr(from),nx=b.b.filter(x=>!x.dead&&B[x.t].tgt&&!hit.has(x)&&!hiddenB(x)&&dist(ctr(x),f)<=2.8);if(!nx.length)break;const q=nearest(f,nx),qc=ctr(q);
    if(!b.sim)b.fx.push({k:'shot',x:f.x,y:f.y,z:tw*.4,x2:qc.x,y2:qc.y,z2:tw*.4,t:.18,c:t.c,zap:1});damage(b,q,dd,u.k);hit.add(q);from=q}}
@@ -190,7 +190,7 @@ function follow(u,b,fld,dt,sp){const n=b.nav;u.nt=(u.nt||0)-dt;let dx=u.wx-u.x,d
  if(!(u.nt>0)||u.nv!==n.ver||u.nf!==fld||d<.08){navAim(u,b,fld);u.nt=.1+(b.tr.indexOf(u)%5)*.02;u.nv=n.ver;u.nf=fld;dx=u.wx-u.x;dy=u.wy-u.y;d=Math.sqrt(dx*dx+dy*dy)}
  if(u.brk&&!u.brk.dead&&rectD(u.brk,u.x,u.y)<=(u.rch>1?Math.min(1.6,u.rch):WALLREACH))return u.brk;
  if(d>.004){const s=Math.min(d,sp*dt)/d;u.x+=dx*s;u.y+=dy*s;face(u,dx,dy,dt)}return null}
-function fight(u,b,o){const c=ctr(o);u.fight=1;u.at=o;u.hitW=o.t==='wall'?1:0;const dx=c.x-u.x,dy=c.y-u.y;if(dx*dx+dy*dy>.01)face(u,dx,dy,.05);if(u.cd<=0){u.cd=T[u.k].rate;u.atk=.15;strike(u,b,o)}}
+function fight(u,b,o){const c=ctr(o);u.fight=1;u.at=o;u.hitW=o.t==='wall'?1:0;const dx=c.x-u.x,dy=c.y-u.y;if(dx*dx+dy*dy>.01)face(u,dx,dy,.05);if(u.cd<=0){u.cd=T[u.k].rate*(T[u.k].rage?1-T[u.k].rage*(1-u.hp/u.max):1);u.atk=.15;strike(u,b,o)}}
 function menderStep(u,b,dt,sp){const t=T[u.k];let g=null,gd=1e9,gh=null,ghd=1e9;
  for(const x of b.tr){if(x===u||x.hp<=0||x.air||T[x.k].tg==='heal')continue;const d=d2(u,x.x,x.y);if(d<gd){g=x;gd=d}if(x.hp<x.max&&d<ghd){gh=x;ghd=d}}
  const goal=gh||g;if(goal&&d2(u,goal.x,goal.y)>1.4){const dx=goal.x-u.x,dy=goal.y-u.y,d=Math.sqrt(dx*dx+dy*dy);
@@ -201,13 +201,13 @@ function stepRaider(u,b,dt){if(u.atk>0)u.atk-=dt;if(u.hp<=0)return;const t=T[u.k
  if(u.kb>0){u.kb-=dt;shove(b,u,u.kx*dt,u.ky*dt);u.nt=0;return}
  if(u.slip>0){u.slip-=dt;return}
  if(u.cd>0)u.cd-=dt;if(u.slow>0){u.slow-=dt;sp*=B.hose.slow}
- if(!u.air&&n.spk[navI(u.x,u.y)]){sp*=B.spikes.slow;hurt(b,u,B.spikes.dps*BAL.dmg*b.tx*dt);if(!b.sim&&RND()<dt*6)sparks(u.x,u.y,'#c9ced6',1);if(u.hp<=0)return}
+ if(!u.air&&!t.stilts&&n.spk[navI(u.x,u.y)]){sp*=B.spikes.slow;hurt(b,u,B.spikes.dps*BAL.dmg*b.tx*dt);if(!b.sim&&RND()<dt*6)sparks(u.x,u.y,'#c9ced6',1);if(u.hp<=0)return}
  if(t.tg==='heal'){menderStep(u,b,dt,sp);return}
  // a dog has hold of them: deal with it first
  const f=u.foe;if(f){if(f.hp<=0||d2(u,f.x,f.y)>(u.rch>1?9:1.7))u.foe=null;else{u.fight=1;u.at=null;face(u,f.x-u.x,f.y-u.y,dt);if(u.cd<=0){u.cd=t.rate;u.atk=.15;f.hp-=u.dmg;if(f.hp<=0)sparks(f.x,f.y,'#888',4)}return}}
  if(!u.tg||u.tg.dead||t.tg==='wall'&&u.tV!==n.ver){u.tg=pickTarget(u,b);u.tV=n.ver}if(!u.tg)return;
- if(rectD(u.tg,u.x,u.y)<=u.rch){fight(u,b,u.tg);return}
- if(u.air){const c=ctr(u.tg),dx=c.x-u.x,dy=c.y-u.y,d=Math.sqrt(dx*dx+dy*dy)||1;u.x+=dx/d*sp*dt;u.y+=dy/d*sp*dt;face(u,dx,dy,dt);return}
+ if(rectD(u.tg,u.x,u.y)<=u.rch){if(t.jump)u.jump=n.obs[navI(u.x,u.y)]?1:0;fight(u,b,u.tg);return}
+ if(u.air||t.jump){const c=ctr(u.tg),dx=c.x-u.x,dy=c.y-u.y,d=Math.sqrt(dx*dx+dy*dy)||1;u.x+=dx/d*sp*dt;u.y+=dy/d*sp*dt;if(t.jump)u.jump=n.obs[navI(u.x,u.y)]||n.obs[navI(u.x+dx/d*.45,u.y+dy/d*.45)]?1:0;face(u,dx,dy,dt);return}
  const fld=navField(u,b);if(!fld)return;const w=follow(u,b,fld,dt,sp);if(w)fight(u,b,w)}
 // guard dogs: out of the kennel when someone on foot comes near, over their own barricades, straight at the ankles
 function stepDogs(b,dt){for(const q of b.dogs){if(q.hp<=0){q.dt=(q.dt||0)+dt;continue}if(q.atk>0)q.atk-=dt;if(q.cd>0)q.cd-=dt;
@@ -216,7 +216,7 @@ function stepDogs(b,dt){for(const q of b.dogs){if(q.hp<=0){q.dt=(q.dt||0)+dt;con
   if(q.tg&&d<=.5){if(q.cd<=0){q.cd=B.kennel.rate;q.atk=.15;const u=q.tg;hurt(b,u,q.dmg);if(!b.sim)b.fx.push({k:'bite',x:u.x,y:u.y,t:.25,T:.25});const tg=T[u.k].tg;if(!u.foe&&u.hp>0&&u.dmg&&tg!=='def'&&tg!=='wall'&&u.k!=='titan')u.foe=q}}
   else if(d>.4){const s=Math.min(d,2.6*dt)/d;q.x+=dx*s;q.y+=dy*s;face(q,dx,dy,dt)}
   q.jump=b.nav.obs[navI(q.x,q.y)]?1:0}}
-function stepDefence(o,b,dt){if(o.flash>0)o.flash-=dt;if(o.hit>0)o.hit-=dt;const D=B[o.t];if(o.dead||!D.rng)return;if(o.stun>0){o.stun-=dt;o.ang=null;return}if(o.cd>0)o.cd-=dt;
+function stepDefence(o,b,dt){if(o.flash>0)o.flash-=dt;if(o.hit>0)o.hit-=dt;const D=B[o.t];if(o.dead||!D.rng)return;if(o.stun>0){o.stun-=dt;o.ang=null;return}if(o.song>0)o.song-=dt;if(o.cd>0)o.cd-=dt*(o.song>0?.65:1);
  const cx0=o.x+D.sz/2,cy0=o.y+D.sz/2,mn=(D.min||0)**2,R=D.rng*D.rng,can=u=>u.hp>0&&!(u.cloak>0)&&(u.air?!!D.air:D.air!==2),inR=u=>{const d=d2(u,cx0,cy0);return d<=R&&d>=mn};
  if(o.t==='kennel'){if(!o.out&&b.tr.some(u=>can(u)&&d2(u,cx0,cy0)<=R)){o.out=true;const hp=Math.round(70*Math.pow(GROW,o.l-1)*BAL.hp*b.tx);for(let i=0;i<D.dogs;i++)b.dogs.push({v:i%3,x:cx0+(i-1)*.35,y:cy0+D.sz/2+.2,dx:0,dy:1,hp,max:hp,dmg:D.dmg[o.l-1]*o.mul,atk:0,cd:i*.15,lv:o.l,home:{x:cx0+(i-1)*.4,y:cy0+D.sz/2+.35},tg:null});if(!b.sim)b.fx.push({k:'bark',x:cx0,y:cy0,t:.6,T:.6})}return}
  // stay on the same raider while they are in reach, so barrels don't twitch
@@ -225,14 +225,14 @@ function stepDefence(o,b,dt){if(o.flash>0)o.flash-=dt;if(o.hit>0)o.hit-=dt;const
  if(!b.sim){const[p1,p2]=P(cx0,cy0),[q1,q2]=P(u.x,u.y);o.ang=Math.atan2((q2-p2)*2,q1-p1)}if(o.cd>0)return;o.cd+=D.rate;if(o.cd<0)o.cd=0;o.flash=.12;const dmg=D.dmg[o.l-1]*o.mul,z=b.sim?0:hOut(o)*.78; // where the muzzle is, near the top of the art
  if(o.t==='mortar'){const T2=D.flight;if(!b.sim)b.fx.push({k:'shell',x:cx0,y:cy0,x2:u.x,y2:u.y,t:T2,T:T2,c:D.c});b.land.push({x:u.x,y:u.y,t:T2,dmg,r:D.splash});return}
  if(o.t==='hose'){const fx=u.x-cx0,fy=u.y-cy0,L=Math.sqrt(fx*fx+fy*fy)||1;if(!b.sim)b.fx.push({k:'spray',x:cx0,y:cy0,z,x2:u.x,y2:u.y,t:.45,T:.45,c:D.c});
-  for(const x of b.tr){if(x.hp<=0||x.air||d2(x,u.x,u.y)>.81)continue;hurt(b,x,dmg);if(x.hp<=0)continue;const k=(x.k==='titan'?.1:x.k==='heavy'||x.hero?.3:1)*D.push/.25;x.slow=1.3;if(!(x.kb>0)){x.kb=.25;x.kx=fx/L*k;x.ky=fy/L*k}}return}
- if(o.t==='flak'){hurtTroops(u.x,u.y,D.splash,dmg,true);if(!b.sim){b.fx.push({k:'shot',x:cx0,y:cy0,z,x2:u.x,y2:u.y,z2:tw*.9,t:.12,c:D.c,src:o.t});b.fx.push({k:'burst',x:u.x,y:u.y,z:tw*.9,r:D.splash,t:.4,T:.4,c:D.c})}return}
- hurt(b,u,dmg);if(!b.sim)b.fx.push({k:'shot',x:cx0,y:cy0,z,x2:u.x,y2:u.y,z2:u.air?tw*.9:tw*.2,t:o.t==='coil'?.18:.12,c:o.t==='coil'?T.spark.c:D.c,src:o.t,zap:o.t==='coil'?1:0})}
+  for(const x of b.tr){if(x.hp<=0||x.air||d2(x,u.x,u.y)>.81)continue;hurt(b,x,dmg,'hose');if(x.hp<=0)continue;const k=(x.k==='titan'?.1:x.k==='heavy'||x.hero?.3:1)*D.push/.25;x.slow=1.3;if(!(x.kb>0)){x.kb=.25;x.kx=fx/L*k;x.ky=fy/L*k}}return}
+ if(o.t==='flak'){hurtTroops(u.x,u.y,D.splash,dmg,true,o.t);if(!b.sim){b.fx.push({k:'shot',x:cx0,y:cy0,z,x2:u.x,y2:u.y,z2:tw*.9,t:.12,c:D.c,src:o.t});b.fx.push({k:'burst',x:u.x,y:u.y,z:tw*.9,r:D.splash,t:.4,T:.4,c:D.c})}return}
+ hurt(b,u,dmg,o.t);if(!b.sim)b.fx.push({k:'shot',x:cx0,y:cy0,z,x2:u.x,y2:u.y,z2:u.air?tw*.9:tw*.2,t:o.t==='coil'?.18:.12,c:o.t==='coil'?T.spark.c:D.c,src:o.t,zap:o.t==='coil'?1:0})}
 function stepTraps(b,dt){for(const o of b.traps){if(o.gone)continue;const D=B[o.t],x=o.x+D.sz/2,y=o.y+D.sz/2;
-  if(!o.arm){const r=o.t==='oil'?.3:.55;for(const u of b.tr)if(u.hp>0&&!u.air&&d2(u,x,y)<r){o.arm=o.t==='oil'?.05:.5;break}continue}
+  if(!o.arm){const r=o.t==='oil'?.3:.55;for(const u of b.tr)if(u.hp>0&&!u.air&&!(T[u.k].stilts&&o.t==='oil')&&d2(u,x,y)<r){o.arm=o.t==='oil'?.05:.5;break}continue}
   o.arm-=dt;if(o.arm>0)continue;o.gone=true;
-  if(o.t==='oil'){for(const u of b.tr)if(u.hp>0&&!u.air&&d2(u,x,y)<=D.splash*D.splash)u.slip=D.slip;if(!b.sim)b.fx.push({k:'slip',x,y,r:D.splash,t:.8,T:.8,c:'#3b3f4a'});continue}
-  hurtTroops(x,y,D.splash,D.dmg[0]*BAL.dmg*b.tx);boom(x,y,.8)}}
+  if(o.t==='oil'){for(const u of b.tr)if(u.hp>0&&!u.air&&!T[u.k].stilts&&d2(u,x,y)<=D.splash*D.splash)u.slip=D.slip;if(!b.sim)b.fx.push({k:'slip',x,y,r:D.splash,t:.8,T:.8,c:'#3b3f4a'});continue}
+  hurtTroops(x,y,D.splash,D.dmg[0]*BAL.dmg*b.tx,false,o.t);boom(x,y,.8)}}
 function stepFx(b,dt){b.fx.forEach(f=>{f.t-=dt;if(f.k==='p'){f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;f.vz-=f.g*dt;if(f.z<0){f.z=0;f.vz*=-.3;f.vx*=.6;f.vy*=.6}}});b.fx=b.fx.filter(f=>f.t>0)}
 function step(dt){const b=BATTLE;if(!b.started&&!b.sim){navWarm(b);return stepFx(b,dt)}if(b.started){b.t-=dt;b.quiet+=dt}if(b.hero&&b.slamT>0)b.slamT-=dt;b.nav.made=0;
  for(const u of b.tr)stepRaider(u,b,dt);navSpread(b,dt);if(b.dogs.length)stepDogs(b,dt);stepTraps(b,dt);for(const o of b.b)stepDefence(o,b,dt);

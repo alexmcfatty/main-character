@@ -68,7 +68,7 @@ def flag(l):
         rod(Q(s*.03, .42), Q(s*.035, .5), .016, 'gold', .01)
     for u in (-.05, 0, .05): rod(Q(u*.4, .4, .04), Q(u, .54, .04), .035, 'black', .02)
     raven(c, c, 1.38, .2)
-@sprite('gargoyle', s=.5, up=1.35, levels=1)
+@sprite('gargoyle', s=.5, up=1.45, levels=1)
 def gargoyle(l):
     c = .25; box(.06, .06, 0, .38, .38, .1, 'stone', .025); box(.1, .1, .1, .3, .3, .1, 'stone2', .02); box(.15, .15, .2, .2, .2, .36, 'wood', .02); [box(.135, .135, z, .23, .23, .045, 'gold', .012) for z in (.21, .5)]
     rune(.25, .355, .28, .2, 'l', 1); rune(.355, .25, .28, .2, 'r', 0); dragon(c-.05, c-.02, .52, .72, '#c8763a', (1, -.12), 'rune', 'red')

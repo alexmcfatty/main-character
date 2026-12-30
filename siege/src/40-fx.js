@@ -135,6 +135,7 @@ const FX_OFF=(o,s)=>{const x=ox+(o.x-o.y)*tw/2,y=oy+(o.x+o.y)*th/2;return x<-tw*
 function fxTroop(u){// a raider dropping in, on its feet, or flat on its back on the ice
  const q=RM||u.air||u._fd==null?1:fxClamp((TIME-u._fd)/.22,0,1);
  if(q<1){const big=u.hero||u.k==='titan',h=tw*(big?1.5:1.1)*(1-q)*(1-q*.35),[gx,gy]=P(u.x,u.y);fxEll(gx,gy,tw*.2*q+2,tw*.1*q+1,'rgba(20,50,10,.4)');cx.save();cx.translate(0,-h);drawTroop(u);cx.restore();return}
+ if(T[u.k].jump){const h=u.jump&&!RM?tw*.42:0;u._h=u._h==null?h:u._h+(h-u._h)*Math.min(1,FX_RDT*12);if(u._h>.5){const p=P(u.x,u.y);cx.save();cx.translate(0,-u._h);drawTroop(u);cx.restore();return}}
  drawTroop(u);if(u.slow>0){// chilled: snowflakes circle the feet
   const p=P(u.x,u.y);for(let i=0;i<3;i++){const a=(RM?0:TIME*4)+i*2.094;fzBit('flake',p[0]+Math.cos(a)*tw*.24,p[1]-tw*.06+Math.sin(a)*tw*.11,tw*.075,a)}}}
 function scene(dt){cx.setTransform(DPR,0,0,DPR,0,0);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.setLineDash([]);let sx=0,sy=0;if(shake>0&&!RM){const q=Math.min(.7,shake);sx=Math.sin(TIME*71)*3.2*q;sy=Math.cos(TIME*83)*2.4*q;shake=Math.max(0,shake-FX_RDT*2.4)}
@@ -171,7 +172,7 @@ function scene(dt){cx.setTransform(DPR,0,0,DPR,0,0);cx.globalAlpha=1;cx.globalCo
 function fxAdvance(b,dt){for(const f of b.fx){f.t-=dt;if(f.k==='p'){f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;f.vz-=f.g*dt;if(f.z<0){f.z=0;f.vz*=-.3;f.vx*=.6;f.vy*=.6}}}
  for(let i=b.fx.length-1;i>=0;i--)if(b.fx[i].t<=0)b.fx.splice(i,1)}
 let last=0,acc=0,raf=0;
-function loop(now){raf=requestAnimationFrame(loop);const rdt=Math.max(0,Math.min(.05,(now-last)/1000||0));last=now;TIME+=rdt;FX_RDT=rdt;camGlideStep(rdt);
+function loop(now){raf=requestAnimationFrame(loop);const rdt=Math.max(0,Math.min(.05,(now-last)/1000||0));last=now;TIME+=rdt;FX_RDT=rdt;camGlideStep(rdt);dprWatch(rdt);
  let dt=rdt;if(FX_SLOW>0){FX_SLOW=Math.max(0,FX_SLOW-rdt);if(!RM)dt=rdt*.3}
  if(BATTLE&&!BATTLE.over){let k=dt;try{while(k>0){const s=Math.min(k,1/60);step(s);k-=s;if(!BATTLE||BATTLE.over)break}}catch(e){if(!FX_K.err){FX_K.err=1;console.error(e)}}acc+=rdt;if(acc>.2){acc=0;barUpd()}}
  else if(BATTLE||fxStage())fxAdvance(BATTLE||FX_LASTB,dt);

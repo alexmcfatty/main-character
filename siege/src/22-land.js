@@ -22,7 +22,7 @@ function strPlot(M){return plotOf(Math.max(1,Math.min(10,M|0||1)))}
 function strScene(){const b=typeof BATTLE!=='undefined'&&BATTLE&&!BATTLE.sim?BATTLE:typeof fxStage==='function'?fxStage():null,M=Math.max(1,Math.min(10,(b?b.e&&b.e.tl:thL())|0||1));
  return {b,M,p:b&&b.plot&&b.plot.n?b.plot:strPlot(M),list:b?b.b:G.b,k:ldPick(b)}}
 
-function paintBg(){const v=CAM.view,canPan=N*tw>v.r-v.l+2||N*th+tw*.8>v.b-v.t+2,M=canPan?Math.round(Math.max(W,H)*.32):Math.round(tw*1.5),bw=W+2*M,bh=H+2*M,q=Math.min(DPR,W*H>700000?1.5:2);
+function paintBg(){const v=CAM.view,canPan=N*tw>v.r-v.l+2||N*th+tw*.8>v.b-v.t+2,M=canPan?Math.round(Math.max(W,H)*.32):Math.round(tw*1.5),bw=W+2*M,bh=H+2*M,q=Math.min(DPR,Math.max(1.5,Math.sqrt((DPR>2?11e6:8e6)/(bw*bh))));
  if(!BGB)BGB=document.createElement('canvas');const cw=Math.ceil(bw*q),ch=Math.ceil(bh*q);if(BGB.width!==cw||BGB.height!==ch){BGB.width=cw;BGB.height=ch}const g=BGB.getContext('2d');g.setTransform(q,0,0,q,0,0);
  const S=strScene(),keep=[cx,ox,oy];LD.k=S.k;LD.T=LAND[S.k];LD.M=S.M;LD.p=S.p;cx=g;ox+=M;oy+=M;
  try{ldWorld(g,bw,bh,q)}catch(e){console.warn('land paint',e)}finally{BGo={ox,oy,tw,q,w:bw,h:bh};cx=keep[0];ox=keep[1];oy=keep[2]}

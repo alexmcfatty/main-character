@@ -9,7 +9,7 @@ const wlBad=o=>{const f=o.max?o.hp/o.max:1;return f>.66?0:f>.33?1:2};
 // a damaged copy of a picture, made once and kept
 const WLD=new Map();
 function wlHurtPic(n,l,m,d){const key=n+'|'+d;let c=WLD.get(key);if(c)return c;const im=vkImg(n);if(!im)return null;const q=vkMeta(n),T=VKT,[tall,low]=WLH[l-1],r=rng(l*17+m*5+d*3+1),cy=q[4]+T*.125,z=v=>v*T*.6124;
- c=document.createElement('canvas');c.width=q[2];c.height=q[3];const g=c.getContext('2d');g.drawImage(im,0,0,q[2],q[3]);
+ c=document.createElement('canvas');const S=q[6]||1;c.width=Math.round(q[2]*S);c.height=Math.round(q[3]*S);const g=c.getContext('2d');g.scale(S,S);g.drawImage(im,0,0,q[2],q[3]);
  const X=q[3],top=cy-z(tall),arm=[];for(const [b,dx,dy] of [[1,-1,-.5],[2,1,-.5],[4,1,.5],[8,-1,.5]])if(m&b)arm.push([dx*T*.09,dy*T*.09]);
  // bits knocked out: the post loses its top corner, then most of its head and a notch from each link
  const bite=(x,y,w,h)=>{g.globalCompositeOperation='destination-out';g.beginPath();g.moveTo(x-w,y-h*2);g.lineTo(x-w,y-h*.1);g.lineTo(x-w*.45,y+h*.35);g.lineTo(x-w*.1,y);g.lineTo(x+w*.35,y+h*.6);g.lineTo(x+w,y+h*.1);g.lineTo(x+w,y-h*2);g.closePath();g.fill();

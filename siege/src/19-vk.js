@@ -16,10 +16,10 @@ const VKNEW=new Set();function vkArrived(n){VKNEW.add(vkSplit(n)[0]);if(VKQ)retu
  if(typeof vkOnArrive==='function')vkOnArrive(G2)},60)}
 // draw at grid (x,y) = the picture's footprint corner, at the current tile size. o: {k: extra scale, flip, a: alpha, px,py: screen point instead of grid}
 // The shrunken copy is kept, so a crisp small picture costs one drawImage. false = not loaded yet.
-function vkGet(n,k){const im=vkImg(n);if(!im)return null;const m=vkMeta(n),R=cx.canvas.id==='cv'?DPR:(cx.getTransform().a||1),z=Math.min(1,k*R),st=Math.round(Math.log(z)/Math.log(1.06)),key=n+'|'+st;let c=VKC.get(key);
- if(!c){const zz=Math.min(1,Math.pow(1.06,st));let s=im,w=m[2],h=m[3];while(w*.5>m[2]*zz){const q=document.createElement('canvas');q.width=Math.max(1,w*.5);q.height=Math.max(1,h*.5);const g=q.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(s,0,0,q.width,q.height);s=q;w=q.width;h=q.height}
+function vkGet(n,k){const im=vkImg(n);if(!im)return null;const m=vkMeta(n),R=cx.canvas.id==='cv'?DPR:(cx.getTransform().a||1),S=m[6]||1,z=Math.min(S,k*R),st=Math.round(Math.log(z)/Math.log(1.06)),key=n+'|'+st;let c=VKC.get(key);
+ if(!c){const zz=Math.min(S,Math.pow(1.06,st));let s=im,w=m[2]*S,h=m[3]*S;while(w*.5>m[2]*zz){const q=document.createElement('canvas');q.width=Math.max(1,w*.5);q.height=Math.max(1,h*.5);const g=q.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(s,0,0,q.width,q.height);s=q;w=q.width;h=q.height}
   const e=document.createElement('canvas');e.width=Math.max(1,Math.round(m[2]*zz));e.height=Math.max(1,Math.round(m[3]*zz));const g=e.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(s,0,0,e.width,e.height);c={c:e,u:0};VKC.set(key,c);vkPx+=e.width*e.height;
-  if(vkPx>12e6)for(const [k2,v] of [...VKC].sort((a,b)=>a[1].u-b[1].u)){if(vkPx<8e6||v===c)break;VKC.delete(k2);vkPx-=v.c.width*v.c.height;v.c.width=v.c.height=0}}
+  if(vkPx>(DPR>2?22e6:12e6))for(const [k2,v] of [...VKC].sort((a,b)=>a[1].u-b[1].u)){if(vkPx<(DPR>2?15e6:8e6)||v===c)break;VKC.delete(k2);vkPx-=v.c.width*v.c.height;v.c.width=v.c.height=0}}
  c.u=TIME;return c}
 function vkBlit(n,x,y,o){o=o||{};const k=tw*(o.k||1)/VKT,c=vkGet(n,k);if(!c)return false;const m=vkMeta(n),p=o.px!=null?[o.px,o.py]:P(x,y),a0=cx.globalAlpha;if(o.a!=null)cx.globalAlpha=a0*o.a;
  if(o.flip){cx.save();cx.translate(p[0],0);cx.scale(-1,1);cx.drawImage(c.c,-m[4]*k,p[1]-m[5]*k,m[2]*k,m[3]*k);cx.restore()}else cx.drawImage(c.c,p[0]-m[4]*k,p[1]-m[5]*k,m[2]*k,m[3]*k);cx.globalAlpha=a0;return true}
