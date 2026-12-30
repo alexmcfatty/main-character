@@ -204,7 +204,7 @@ button,a,[role=button],summary,label.btn,input[type=checkbox],input[type=radio]{
 @keyframes prin{from{transform:translate(-50%,-30px) scale(.9);opacity:0}}
 @keyframes prout{to{transform:translate(-50%,-30px);opacity:0}}
 @keyframes fade{0%{opacity:0}15%{opacity:1}85%{opacity:1}100%{opacity:0}}
-.dpc{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c,var(--brass));border-radius:14px;padding:12px 14px;margin:0 0 10px;color:var(--ink);min-height:64px}.dpc>span{min-width:0}.dpc b{display:block;font:600 17px/1.2 var(--hser)}.dpc small{display:block;font-size:13px;line-height:1.35;color:var(--soft);margin-top:3px}.dpc .dpk{margin:0 0 3px;color:var(--ink);font-weight:600}.dpc em{flex:none;font-style:normal;font-size:13px;color:var(--soft)}.dpc i{font-style:normal;font-size:22px;color:var(--soft)}
+.dpc{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c,var(--brass));border-radius:14px;margin:0 0 10px;color:var(--ink);min-height:64px;padding-right:14px}.dpc .dpm{flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:12px 0 12px 14px;min-height:62px;cursor:pointer}.dpc .dpb{flex:none;margin:0;min-height:44px;padding:0 18px;white-space:nowrap}.dpc .dpm small,.dpc .dpm b{overflow-wrap:anywhere}.dpc b{display:block;font:600 17px/1.2 var(--hser)}.dpc small{display:block;font-size:13px;line-height:1.35;color:var(--soft);margin-top:3px}.dpc .dpk{margin:0 0 3px;color:var(--ink);font-weight:600}.dpc em{flex:none;font-style:normal;font-size:13px;color:var(--soft)}.dpc i{font-style:normal;font-size:22px;color:var(--soft)}
 .dpr{display:grid;grid-template-columns:62px 20px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;min-height:50px;color:var(--ink)}.dpl .dpr:last-child{border:0}.dpr time{font-size:14px;line-height:20px;color:var(--soft);white-space:nowrap}.dpr i{width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--c);display:grid;place-items:center;font-style:normal;font-size:11px;color:#0a0b0d}.dpr b{display:block;font:600 16px/20px var(--hser)}.dpr small{display:block;font-size:13.5px;line-height:1.35;color:var(--soft);margin-top:2px}.dpr.ok i{background:var(--c)}.dpr.ok b{color:var(--soft);font-weight:500}.dpr.nx i{background:var(--c)}.dpr.nx time{color:var(--ink);font-weight:600}
 .dpw{margin:0;padding:10px 0 10px 102px;font-size:13.5px;color:var(--soft);border-bottom:1px solid var(--line)}.dpl .dpw:last-child{border:0}.dph{font:600 15px var(--hser);margin:16px 0 8px}
 .dpt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dpt label{min-width:0}.dpt span{display:block;font-size:14px;margin-bottom:5px}.dpt input{width:100%;min-width:0;min-height:50px;font-size:17px;-webkit-appearance:none;appearance:none}.dpd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.dpd button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font-weight:600}.dpd button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#171208}
@@ -453,7 +453,7 @@ footer{margin-top:24px;font-size:12px;color:var(--dim)}
 .zp[aria-pressed=false] b{color:var(--dim)}
 .steps{display:flex;gap:6px;margin:14px 0 18px}
 .steps i{flex:1;height:2px;background:var(--s3)}.steps i.on{background:var(--brass)}
-#toast{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:40;pointer-events:none}
+#toast{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:40;pointer-events:none}#toast .linkb{pointer-events:auto;margin-left:6px}
 .tst{background:var(--toast);border:1px solid var(--line);border-left:2px solid var(--c);padding:10px 14px;box-shadow:0 12px 30px #000c;animation:in .3s ease-out;font-size:14px;max-width:min(420px,90vw)}
 .tst b{font:600 16px var(--hser);color:var(--c);margin-right:8px}
 @keyframes in{from{transform:translateX(18px);opacity:0}}
@@ -1564,7 +1564,7 @@ function sfx(kind){if(G.mute)return;try{AC=AC||new (window.AudioContext||window.
 // each zone has a master, and one leads them all (website/masters). Where the pictures aren't served, the page looks as it did without them
 const HDS={forge:'forge',lab:'lab',dojo:'dojo',sanctum:'dojo',vault:'vault',engine:'engine',siege:'siege'};
 const head=(z,s)=>window.HERHEAD?HERHEAD(z,s):`<img class="mhd" src="masters/${HDS[z]||'master'}.jpg" alt="" width="${s}" height="${s}" style="--s:${s}px" decoding="sync" onerror="this.remove()">`;
-function toast(html,z){const t=document.createElement('div');t.className='tst';t.style.setProperty('--c',`var(--${z||'hq'})`);t.innerHTML=head(z,34)+'<div>'+html+'</div>';while($('toast').children.length>(innerWidth<700?0:2))$('toast').firstChild.remove();$('toast').append(t);setTimeout(()=>t.remove(),2600)}
+function toast(html,z,ms){const t=document.createElement('div');t.className='tst';t.style.setProperty('--c',`var(--${z||'hq'})`);t.innerHTML=head(z,34)+'<div>'+html+'</div>';while($('toast').children.length>(innerWidth<700?0:2))$('toast').firstChild.remove();$('toast').append(t);setTimeout(()=>t.remove(),ms||2600)}
 let S=null,PREV=new Set();
 const hoursLeft=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return Math.max(0,Math.round((m-n)/36e5))};
 const TABI={hq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>',zones:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',wire:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c2.4-.3 4.4 1.2 5 4.3"/></svg>',me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg>'};
@@ -3014,9 +3014,14 @@ function renderDay(Q,n,needN){
 // beyond the goals they set: habits come from their lists, meals from their protein target, money from their weekly goals.
 const DM=s=>{const m=/^(\d{1,2}):(\d\d)$/.exec(s||'');return m?+m[1]*60+ +m[2]:null},DT=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60);return (h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?'am':'pm')},R5=m=>Math.round(m/5)*5,R15=m=>Math.round(m/15)*15;
 const DPSLOT=n=>/tomorrow|\bin bed|\bbed by|before bed|asleep|evening|night|reflect|grat|journal|examen|screens? off|stretch|\bread\b/i.test(n)&&!/morning/i.test(n)?'pm':/morning|wake|make (your|my|the) bed|cold shower|sunlight|daylight|first (hour|\d+)|before (\d+ ?am|noon|work)|hard(est)?\b|supplement|creatine|vitamin|pray|stillness|meditat/i.test(n)?'am':'any';
-function dayPlan(){const P=G.dp;if(DEMO||!P||!S||!S.R)return null;const t=today(),Q=quests(S.R,t,G.q,G),I=[],up=DM(P.up),dow=pd(t).getDay();let bed=DM(P.bed);if(up==null||bed==null)return null;if(bed<=up)bed+=1440;
- const nw=new Date(),now=nw.getHours()*60+nw.getMinutes(),zon=ZON(),add=(at,z,n,s,ok,act)=>zon.includes(z)&&I.push({at,z,n,s:s||'',ok:!!ok,act});
- if(Q.some(q=>q.floor)){Q.filter(q=>q.floor).forEach(q=>add(null,q.z,q.t,'',q.ok,`data-dpx="${esc(q.id)}"`));return{I,now,up,bed,floor:1}}
+// Nobody has to fill anything in first: without their own times the order still works from a usual day, and no made-up times are shown (D.def).
+const DPDEF={up:'07:00',bed:'22:30',wf:'',wt:'',wd:[],tr:''};
+// today's meals from the Lab's plan. Its page usually loads in the background a few seconds after opening, so the last copy is kept on this phone
+const MPK='mc.mealplan',mpOwn=()=>{try{return localStorage.getItem('mc.owner')||''}catch(e){return ''}};
+function planMeals(t){if(DEMO||!on('lab'))return[];try{const w=FR.lab&&FR.lab.contentWindow;if(w&&w.labWidget){const a=w.labWidget(),m=a&&a[t]&&a[t].m||[],v={d:t,o:mpOwn(),m:m.map(({z,...x})=>x)};if(JSON.stringify(v)!==localStorage.getItem(MPK))put(MPK,v);return v.m}}catch(e){}const c=get(MPK);return c&&c.d===t&&c.o===mpOwn()&&Array.isArray(c.m)?c.m:[]}
+function dayPlan(){const P=G.dp||DPDEF,def=!G.dp;if(DEMO||!S||!S.R)return null;const t=today(),Q=quests(S.R,t,G.q,G),I=[],up=DM(P.up),dow=pd(t).getDay();let bed=DM(P.bed);if(up==null||bed==null)return null;if(bed<=up)bed+=1440;
+ const nw=new Date(),now=nw.getHours()*60+nw.getMinutes(),zon=ZON(),add=(at,z,n,s,ok,act,x)=>zon.includes(z)&&I.push({at,z,n,s:s||'',ok:!!ok,act,...(x||{})});
+ if(Q.some(q=>q.floor)){Q.filter(q=>q.floor).forEach(q=>add(null,q.z,q.t,'',q.ok,`data-dpx="${esc(q.id)}"`));return{I,now,up,bed,floor:1,def}}
  let wf=null,wt=null;if(P.wf&&P.wt&&(P.wd||[]).includes(dow)){wf=DM(P.wf);wt=DM(P.wt);if(wt<=wf)wt+=1440}
  const pa=z=>{const p=planOf(z);return p?DM(p.at):null};
  // training
@@ -3031,12 +3036,16 @@ function dayPlan(){const P=G.dp;if(DEMO||!P||!S||!S.R)return null;const t=today(
    if(names.length===1&&at+60<now){let a2=R15(Math.max(now+30,off?0:pm));if(wt!=null&&a2<wt+45&&a2+len>wf)a2=R15(wt+45);if(a2+len<=bed-45){why='Moved from '+DT(at);at=a2}}
    // two sessions never land on top of each other
    if(tr.length&&at<tr[tr.length-1].e+180)at=Math.min(tr[tr.length-1].e+180,bed-60-len);
-   tr.push({s:at,e:at+len});add(at,'forge',nm(x),`About ${len} min${why?' · '+why:''}`,0,'data-qs="work"')})}
+   tr.push({s:at,e:at+len});add(at,'forge',nm(x),`About ${len} min${why&&!def?' · '+why:''}`,0,'data-qs="work"',{b:own&&nm(T.name)===nm(x)?(T.items||[]).length>1?'Start':'Open':/\brun\b|\bkm\b|ride|swim/i.test(x)?'Open':'Start',go:'start',sn:nm(x)})})}
  // meals: what's left of the protein target, shared across the meals still to come
  if(on('lab',t)){const v=get('hub.foodlog.v1'),E=v&&v.days&&v.days[t]&&Array.isArray(v.days[t].entries)?v.days[t].entries:[],had=new Set(E.map(mealSlot)),A=tr.find(x=>x.s<up+240),B=tr.find(x=>x.s>=up+240);
   let br=A?A.e+15:up+45;if(wf!=null&&br>wf-10&&up<wf)br=Math.max(up+15,A?A.e+5:wf-20);let lu=R15(Math.max(up+(bed-up)*.39,br+150));const nn=tr.find(x=>x.s<lu+30&&x.e>lu-30&&x.s>=up+180);if(nn)lu=R5(nn.e+10);const di=Math.min(R15(Math.max(bed-180,B?B.e+30:0)),bed-45);let sn=B&&B.s-75>lu+60?B.s-75:R15((lu+di)/2);
   const M=[[0,R5(br),A?'Refuel after training':''],[1,lu,nn?'Refuel after training':B&&B.s-lu<150&&B.s>lu?'Carbs for the session coming up':''],[2,R5(sn),B&&sn<B.s?'Fuel before training':''],[3,di,B&&di>=B.e&&di-B.e<180?'Refuel after training':'']],known=!!(G.ptgt||+((get('hub.profile.v1')||{}).kg)>30),left=Math.max(0,pTgt()-sumP(t)),open=M.filter(m=>!had.has(m[0])&&m[1]>now-60),W=m=>m[0]===2?.6:1,tw=open.reduce((a,m)=>a+W(m),0)||1;
-  M.forEach(m=>{const h=had.has(m[0]),o=open.includes(m),g=Math.min(60,R5(left*W(m)/tw));add(m[1],'lab',MEALN[m[0]],h?'Logged':o?[known&&g>=5?`About ${g} g protein`:known?'Protein target hit':'Get some protein in',m[2]].filter(Boolean).join(' · '):'Not logged',h,'data-qlab="log"')})}
+  const PM=planMeals(t);
+  // a meal plan in the Lab: its own meals by name. Eaten something else at that sitting? It's crossed off all the same
+  if(PM.length){const pk=new Set(E.map(e=>e.pk).filter(Boolean)),oth=[0,0,0,0],sl=m=>m<630?0:m<870?1:m<1050?2:3;let lt=0;E.filter(e=>!e.pk).sort((a,b)=>a.t-b.t).forEach(e=>{if(e.t-lt>27e5)oth[mealSlot(e)]++;lt=e.t});
+   PM.forEach(m=>{const eat=pk.has(m.i),o=!eat&&oth[sl(m.t)]>0;if(o)oth[sl(m.t)]--;add(Math.max(m.t,up+10),'lab',m.n,`${m.s} · ${m.k} kcal, ${m.p} g protein`,eat||o,'data-qlab="log"',{b:'Ate it',pk:m.i,t:1})})}
+  else M.forEach(m=>{const h=had.has(m[0]),o=open.includes(m),g=Math.min(60,R5(left*W(m)/tw));add(m[1],'lab',MEALN[m[0]],h?'Logged':o?[known&&g>=5?`About ${g} g protein`:known?'Protein target hit':'Get some protein in',m[2]].filter(Boolean).join(' · '):'Not logged',h,'data-qlab="log"',{b:'Log it',go:'log'})})}
  {const q=Q.find(x=>x.id==='walk');if(q&&(q.auto||!(f&&f.id==='recover')))add(null,'engine',q.t,q.sub,q.ok,q.auto?'data-qgo="engine"':'data-dpx="walk"')}
  // the Forge's bulletproofing blocks: one small thing a day each, ticked over there
  if(T&&T.date===t&&Array.isArray(T.bp))T.bp.forEach(b=>add(null,'forge','Bulletproof: '+b.n,b.day,b.ok,'data-qgo="forge"'));
@@ -3054,19 +3063,29 @@ function dayPlan(){const P=G.dp;if(DEMO||!P||!S||!S.R)return null;const t=today(
   const si=(+g.side||0)-mv('side'),last=Math.max(...I.filter(i=>i.at!=null&&(i.z==='forge'||i.n==='Dinner')).map(i=>i.at),wt||0,up)+60;if(si>0&&last+60<=bed-60)add(R15(last),'vault','An hour on your side income',money(Math.ceil(si))+' to go this week',0,'data-qgo="vault"')}
  Q.filter(q=>q.extra&&!(q.id.startsWith('f:vault')&&I.some(i=>/side income/.test(i.n)))).forEach(q=>{const s=DPSLOT(q.t);add(s==='am'?up+20:s==='pm'?bed-50:null,q.z,q.t,'Bonus · +'+q.xp+' XP',q.ok,`data-dpx="${esc(q.id)}"`)});
  I.sort((a,b)=>(a.at==null?1e5:a.at)-(b.at==null?1e5:b.at));
- return{I,now,up,bed,wf,wt}}
+ return{I,now,up,bed,wf,wt,def}}
 // what to do now: something due in the last 2 hours or the next 15 minutes, otherwise the next thing coming up
-function dpNext(D){const L=D.I.filter(i=>!i.ok&&i.at!=null),n=L.filter(i=>i.at<=D.now+15&&i.at>D.now-120).pop();return n?{i:n,now:1}:(x=>x?{i:x}:null)(L.find(i=>i.at>D.now))}
+// nothing left on the clock: whatever is still open, training first
+function dpNext(D){const L=D.I.filter(i=>!i.ok&&i.at!=null),n=L.filter(i=>i.at<=D.now+15&&i.at>D.now-120).pop();if(n)return{i:n,now:1};const x=L.find(i=>i.at>D.now);if(x)return{i:x};const o=L.find(i=>i.z==='forge')||L[0]||(D.floor?D.I.find(i=>!i.ok):null);return o?{i:o,late:1}:null}
+// the button beside it does the thing itself. Anything with its own page or sheet just opens that
+function dpBtn(i){if(i.pk)return`<button class="btn dpb" data-dpa="ate" data-pk="${esc(i.pk)}">${i.b}</button>`;if(i.go)return`<button class="btn dpb" data-dpa="${i.go}"${i.sn?` data-sn="${esc(i.sn)}"`:''}>${i.b}</button>`;
+ const a=i.act||'';if(a.startsWith('data-dpx'))return`<button class="btn dpb" ${a}>Done</button>`;if(a.startsWith('data-pdue'))return`<button class="btn dpb" ${a}>Photo</button>`;
+ const g=/^data-qgo="(\w+)"/.exec(a);return`<button class="btn dpb" ${g?`data-go="${g[1]}"`:a}>Open</button>`}
+async function dpEat(pk,eaten){if(DPB)return;DPB=1;try{const t=today(),f=await mount('lab',$('v-lab')),w=f&&f.contentWindow;if(!w||!w.labWidgetTaps)throw 0;const m=planMeals(t).find(x=>x.i===pk);if(!m)throw 0;
+  w.labWidgetTaps([{day:t,pk,eaten,at:new Date().toISOString(),meal:{n:m.n,k:m.k,p:m.p,t:m.t}}]);SYNC.scan();buzz();render();if(!$('qs').hidden)drawQ();
+  if(eaten)toast(`<b>Logged</b>${esc(m.n)} · ${m.p} g protein <button class="linkb" data-dpa="un" data-pk="${esc(pk)}">Undo</button>`,'lab',6000)}
+ catch(e){toast("<b>That didn't save</b>open the Lab and log it there",'lab')}DPB=0}
+let DPB=0;
+async function dpStart(n){show('forge');const f=await mount('forge',$('v-forge'));try{if(f&&f.contentWindow.forgeLive)f.contentWindow.forgeLive(n)}catch(e){console.warn('start session',e)}}
 function renderPlan(){const el=$('dplan');if(!el)return;if(DEMO||!S||!S.R||!inPlay(quests(S.R,today(),G.q,G)).length){same(el,'');return}
- if(!G.dp){same(el,'<button class="dpc" data-qs="dayset"><span><b>Plan my day</b><small>Your training, meals, habits and money in order</small></span><i aria-hidden="true">›</i></button>');return}
- const D=dayPlan();if(!D){same(el,'');return}const x=dpNext(D),left=D.I.filter(i=>!i.ok).length;
- same(el,`<button class="dpc" data-qs="day"${x?` style="--c:var(--${x.i.z})"`:''}><span><small class="dpk">${x?x.now?'Now':'Next · '+DT(x.i.at):'Your day'}</small><b>${x?esc(x.i.n):left?left+' still to do':'All done. Rest up'}</b>${x&&x.i.s?`<small>${esc(x.i.s)}</small>`:''}</span><em aria-hidden="true">›</em></button>`)}
-function dpSheet(){const D=dayPlan();if(!D)return '';const x=dpNext(D),hrs=(1440-(D.bed-D.up))/60,row=i=>`<button class="dpr${i.ok?' ok':''}${x&&x.i===i?' nx':''}" ${i.act} style="--c:var(--${i.z})"><time>${i.at==null?'':DT(i.at)}</time><i>${i.ok?'✓':''}</i><span><b>${esc(i.n)}</b>${i.s&&!i.ok?`<small>${esc(i.s)}</small>`:''}</span></button>`,A=D.I.filter(i=>i.at!=null),B=D.I.filter(i=>i.at==null);
+ const D=dayPlan();if(!D||!D.I.length){same(el,'');return}const x=dpNext(D),left=D.I.filter(i=>!i.ok).length,tm=x&&(!D.def||x.i.t);
+ same(el,`<div class="dpc"${x?` style="--c:var(--${x.i.z})"`:''}><button class="dpm" data-qs="day"><small class="dpk">${x?x.now&&tm?'Now':x.late?'Still to do':tm?'Next · '+DT(x.i.at):'Next':'Your day'}</small><b>${x?esc(x.i.n):left?left+' still to do':'All done. Rest up'}</b>${x&&x.i.s?`<small>${esc(x.i.s)}</small>`:''}</button>${x?dpBtn(x.i):'<em aria-hidden="true">›</em>'}</div>`)}
+function dpSheet(){const D=dayPlan();if(!D)return '';const x=dpNext(D),hrs=(1440-(D.bed-D.up))/60,row=i=>`<button class="dpr${i.ok?' ok':''}${x&&x.i===i?' nx':''}" ${i.act} style="--c:var(--${i.z})"><time>${i.at==null||D.def&&!i.t?'':DT(i.at)}</time><i>${i.ok?'✓':''}</i><span><b>${esc(i.n)}</b>${i.s&&!i.ok?`<small>${esc(i.s)}</small>`:''}</span></button>`,A=D.I.filter(i=>i.at!=null),B=D.I.filter(i=>i.at==null);
  let h=qH('Your day');if(D.floor)return h+'<p class="small muted" style="margin:0 0 8px">Floor day: just the 2-minute versions.</p>'+B.map(row).join('');
- let w=D.wf==null;h+='<div class="dpl">';A.forEach(i=>{if(!w&&i.at>=D.wf){w=true;h+=`<p class="dpw">Work or uni, ${DT(D.wf)} to ${DT(D.wt)}</p>`}h+=row(i)});if(!w)h+=`<p class="dpw">Work or uni, ${DT(D.wf)} to ${DT(D.wt)}</p>`;
- h+=`<p class="dpw">Lights out ${DT(D.bed)} · ${Math.round(hrs*10)/10} hours in bed${hrs<7?'. Aim for at least 7':''}</p></div>`;
+ if(D.def)h+='<button class="btn g wide" style="margin:0 0 12px" data-qs="dayset">Add my wake-up, work and training times</button>';let w=D.wf==null;h+='<div class="dpl">';A.forEach(i=>{if(!w&&i.at>=D.wf){w=true;h+=`<p class="dpw">Work or uni, ${DT(D.wf)} to ${DT(D.wt)}</p>`}h+=row(i)});if(!w)h+=`<p class="dpw">Work or uni, ${DT(D.wf)} to ${DT(D.wt)}</p>`;
+ if(D.def)h+='</div>';else h+=`<p class="dpw">Lights out ${DT(D.bed)} · ${Math.round(hrs*10)/10} hours in bed${hrs<7?'. Aim for at least 7':''}</p></div>`;
  if(B.length)h+=`<p class="dph">Any time today</p><div class="dpl">${B.map(row).join('')}</div>`;
- return h+'<button class="btn g wide" data-qs="dayset">Change my times</button>'}
+ return D.def?h:h+'<button class="btn g wide" data-qs="dayset">Change my times</button>'}
 let DPF=null;
 const dpRead=()=>{if(!DPF)return;['up','bed','wf','wt'].forEach(k=>{const e=$('dp-'+k);if(e)DPF[k]=e.value})};
 function dpForm(){if(!DPF)DPF=G.dp?{...G.dp,wd:[...(G.dp.wd||[])],work:G.dp.wf?1:0}:{up:'',bed:'',wf:'',wt:'',wd:[1,2,3,4,5],work:null,tr:''};const F=DPF,c=(a,k,l)=>`<button data-dps="${a}" aria-pressed="${!!k}">${l}</button>`,ti=(k,l)=>`<label><span>${l}</span><input type="time" id="dp-${k}" value="${esc(F[k]||'')}"></label>`;
@@ -3074,7 +3093,8 @@ function dpForm(){if(!DPF)DPF=G.dp?{...G.dp,wd:[...(G.dp.wd||[])],work:G.dp.wf?1
  <p class="dph">Work or uni on set days?</p><div class="chips2">${c('w1',F.work===1,'Yes')}${c('w0',F.work===0,'No')}</div>${F.work?`<div class="dpt" style="margin-top:10px">${ti('wf','Starts')}${ti('wt','Finishes')}</div><div class="dpd" role="group" aria-label="Which days">${[1,2,3,4,5,6,0].map(d=>c('d'+d,F.wd.includes(d),'SMTWTFS'[d]).replace('<button',`<button aria-label="${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d]}"`)).join('')}</div>`:''}
  ${on('forge')?`<p class="dph">Best time to train</p><div class="chips2">${c('tam',F.tr==='am','Morning')}${c('tmid',F.tr==='mid','Lunch')}${c('tpm',F.tr==='pm','Afternoon or evening')}</div>`:''}
  <button class="btn wide" data-dps="save">${G.dp?'Save':'Build my day'}</button>`}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dps],[data-dpx]');if(!b||DEMO)return;e.stopPropagation();
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dps],[data-dpx],[data-dpa]');if(!b||DEMO)return;e.stopPropagation();
+ if(b.dataset.dpa){const a=b.dataset.dpa;if(a==='start')dpStart(b.dataset.sn||'');else if(a==='log')openLab();else{b.disabled=true;const T=b.closest('.tst');if(T)T.remove();dpEat(b.dataset.pk,a==='ate').finally(()=>{b.disabled=false})}return}
  if(b.dataset.dpx){const id=b.dataset.dpx,q=quests(S.R,today(),G.q,G).find(x=>x.id===id);if(!q)return;qSet(id,!q.ok);if(!q.ok)sfx('q');buzz();render();drawQ();return}
  dpRead();const a=b.dataset.dps,F=DPF;if(!F)return;
  if(a==='w1'||a==='w0')F.work=+a[1];else if(a[0]==='d'){const d=+a[1];F.wd=F.wd.includes(d)?F.wd.filter(x=>x!==d):[...F.wd,d]}else if(a[0]==='t')F.tr=a.slice(1);
@@ -3194,7 +3214,7 @@ function drawQ(){const t=today(),L=dayL(t),p=$('qsp'),z=(QI[QK]||[])[1]||'hq';p.
   <p class="small muted" style="margin:10px 0 0">Rough is fine. A palm of meat is about 30 g, two eggs 12 g, a glass of milk 9 g.</p>
   ${on('lab')&&gateOn(G,t)?pic&&!(mealOn(t)&&mealsLeft(t).length)?`<p class="small" style="margin:12px 0 0;color:var(--lab)">✓ ${mealOn(t)&&mealsN(G,t)>1?mealsN(G,t)+' meal photos':'Meal photo'} posted today</p>`:'<button class="btn wide" data-qsnap="1">Snap a meal</button><p class="small muted" style="margin:6px 0 0">'+(mealOn(t)?'Every meal you log with a photo earns +'+MEALXP+' XP, up to 4 a day.':'One photo a day banks your food.')+'</p>':''}
   ${fu&&!(gateOn(G,t)&&mealOn(t))?`<button class="btn g wide" data-qfuel="1">${fu.ok?'✓ Ate to plan':'I ate to plan today'}</button>`:''}${lastQP()?`<p class="small muted" style="margin:10px 0 0">Each tap shows in the Lab's Today as a quick add.</p><p style="margin:6px 0 0"><button class="linkb" data-qundo="p">Undo +${lastQP().p} g</button> · <button class="linkb" data-qtgt="1">Change target</button></p>`:'<p style="margin:10px 0 0"><button class="linkb" data-qtgt="1">Change target</button></p>'}`}
- if(QK==='day')h=G.dp?dpSheet():dpForm();if(QK==='dayset')h=dpForm();
+ if(QK==='day')h=dpSheet();if(QK==='dayset')h=dpForm();
  if(QK==='rest')h=qH('Rest day','forge')+`<p style="margin:0 0 12px">Resting is part of the plan, so it pays the same as training. Pick what you did, then take a photo.</p><div class="qc">${['Walk','Stretch','Easy swim','Foam roll','Sauna or ice','Nap or feet up'].map(x=>`<button data-qrest="${x}" style="flex-basis:44%">${x}</button>`).join('')}</div><p class="small muted" style="margin:12px 0 0">The path, the mat, the pool, the couch. You don't have to be in it.</p>`;
  if(QK==='tgt')h=qH('Protein target','lab')+`<div class="qst"><button data-qn="-5" aria-label="Less">−</button><input id="qv" inputmode="numeric" value="${pTgt()}" aria-label="Grams a day"><button data-qn="5" aria-label="More">+</button></div><button class="btn wide" data-qsave="tgt">Save</button>`;
  if(QK==='water'){const m=L.w||0;h=qH('Water','dojo')+`<div class="qbig">${(m/1000).toFixed(m%1000?2:1)}<small> L today</small></div><div class="qc" style="margin-top:14px">${[250,500,750,1000].map(x=>`<button data-qw="${x}">+${x<1000?x+' ml':'1 L'}</button>`).join('')}</div>${m?'<p style="margin:10px 0 0"><button class="linkb" data-qundo="w">Reset today</button></p>':''}`}
@@ -3379,7 +3399,7 @@ function mount(z,el){if(z==='engine')return Promise.resolve(null); // part of th
    const d=f.contentDocument;d.open();d.write(html);d.close();
    await new Promise(res=>{if(d.readyState==='complete')res();else{f.contentWindow.addEventListener('load',res);setTimeout(res,1500)}});
    if(!f.isConnected)return FR[z]||null; // a sync cleared this page while it was loading: a newer copy takes its place
-   skin(z,f);FR[z]=f;try{f.contentDocument.addEventListener('focusin',kbIn,true);f.contentDocument.addEventListener('focusout',kbOut,true);f.contentDocument.addEventListener('focusout',()=>vpSoon(300),true)}catch(e){}return f;
+   skin(z,f);FR[z]=f;if(z==='lab')setTimeout(()=>{try{if(S)renderPlan()}catch(e){}},300);try{f.contentDocument.addEventListener('focusin',kbIn,true);f.contentDocument.addEventListener('focusout',kbOut,true);f.contentDocument.addEventListener('focusout',()=>vpSoon(300),true)}catch(e){}return f;
   }catch(e){READY[z]=null;el.innerHTML='<p style="padding:24px">'+esc(Z[z].n)+" couldn't load. Check your connection, then try again. <button class=\"btn g\" data-retry=\""+z+'">Try again</button></p>';return null}
  })();
 }
