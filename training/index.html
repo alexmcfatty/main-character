@@ -1529,7 +1529,7 @@ function logPlanned(note,when){const p=prog(),a=S.active;const wd=whenDate(when|
 // ---------- bulletproofing: 4-week add-on blocks for one body part ----------
 // S.bp = [{id, at (when it was started), keep (1 = finished, kept going once a week)}], up to 3 at a time. Nothing in the main program changes.
 // A block is 12 sessions, 3 a week. bpWeek() picks which of the week's sessions it joins and exsNow() adds the work to those sessions; when fewer than
-// three suit it, the block simply takes longer. Progress is counted from the logs (l.bp = the blocks trained in that session), so deleting or editing
+// three suit it, the block simply takes longer. bpDays() marks the days whose legs have to stay fresh for a long or hard session. Progress is counted from the logs (l.bp = the blocks trained in that session), so deleting or editing
 // a log stays right. Sources: training/bulletproof-research.md
 // New exercises: name | muscle | how to | kit (house, db, bar, band, bench, gym; empty = nothing) | 1 = no weight to log
 const BPLIB=`Short foot hold | Feet | Stand barefoot. Pull the ball of your foot towards your heel so the arch lifts, without curling your toes. | | 1
@@ -1602,7 +1602,7 @@ Dead hang test | Forearms | Hang from a bar with straight arms. Time it until yo
 Neck hold test | Neck | Lie on your back, chin tucked, head 2 cm off the floor. Time it until your chin pokes out. | | 1`;
 BPLIB.split('\n').forEach(l=>{const [n,m,c,k,w]=l.split('|').map(s=>s.trim());if(!EX[n])EX[n]={m,c,alt:[]};if(w)EX[n].nw=1;EVX[n]=k?[k]:[]});
 // One item: [when: 's' before the main work, 'e' after it, [choices, best first; ['name', reps for weeks 1-4] when it needs its own], sets for weeks 1-4, reps for weeks 1-4, rest, note]
-// legs:1 = tiring for the legs, so it stays off the day before hard legs or a hard or long run. test = [exercise, unit]
+// legs:1 = tiring for the legs, so it stays off long, hard and race days and the day before them (bpDays). Moves in the other blocks are cut one by one (BPT). test = [exercise, unit]
 // The moves come from how people used the joint before shoes, chairs and soft food. Every block keeps at least one exercise with trial evidence behind it where
 // there is one. old = what we know about the ancestors, day = a small everyday habit. Sources: training/bulletproof-research.md
 const BP=[
@@ -1715,41 +1715,75 @@ const bpOver=b=>!b.keep&&bpDone(b)>=BPN;
 const bpStage=b=>b.keep?3:Math.min(3,Math.floor(bpDone(b)/3));
 // What the person can use in this session: the gym's kit when the session itself needs a gym, otherwise what they have at home
 function bpKit(E){return E.some(e=>kitOf(e.n).k.includes('gym'))?kitSet({k:'gym'}):kitSet(S.kit&&S.kit.k!=='gym'?S.kit:{k:'home',have:[]})}
-// The block's items for one session. st = week 0-3, H = kit, light = a deload week, have = names already in the session
-function bpItems(id,st,H,o={}){const out=[];BPX[id].ex.forEach(([when,ch,sets,reps,rest,note])=>{let n=sets[st];if(!n)return;if(o.light)n=Math.max(1,Math.ceil(n/2));
-  const c=ch.find(c=>can(Array.isArray(c)?c[0]:c,H));if(!c)return;const nm=Array.isArray(c)?c[0]:c;if((o.have||[]).includes(nm))return;
-  out.push({orig:nm,n:nm,sets:n,reps:Array.isArray(c)?c[st+1]:reps[st],rest,note:Array.isArray(note)?note[st]:note,bp:id,bs:when==='s'?1:0})});
- const t=BPX[id].test;if(o.test&&t&&can(t[0],H))out.unshift({orig:t[0],n:t[0],sets:1,reps:t[1]==='seconds'?'Max time':'Max '+t[1],rest:60,note:'type your '+t[1]+(/single|side|balance/i.test(t[0])?' on your weaker side':'')+'. You repeat this at the end of the block',bp:id,bs:out.some(x=>x.bs)?1:0});return out}
+// What a move tires: legs, calf, grip, press, core. 2 = tiring, so it never goes before main work that needs the same thing. 1 = light, so it can. Both are left out around
+// a long or hard session that needs those legs (bpDays). A move that isn't listed costs the main program nothing.
+const BPT=Object.assign(Object.create(null),Object.fromEntries(`legs2 calf2=Rock hop,Straight-leg bound
+legs1=Cossack squat,Ground get-up,Side-lying adductor raise,Bridge walkout,Bear crawl
+legs2=Step-down,Split squat,Reverse Nordic,Horse stance hold,Copenhagen raise,Nordic hamstring curl,Romanian deadlift,Single-leg Romanian deadlift,Odd-object lift,Wall sit test,Single-leg bridge test
+legs1 grip1=Bear hug carry
+calf2=Towel toe calf raise,Single-leg calf raise,Standing calf raise,Single-leg calf raise test
+grip2=Dead hang,Towel hang,Dead hang test
+press2=Shoulder tap test,Crab walk
+core2=Side plank test`.split('\n').flatMap(l=>{const [k,v]=l.split('=');return v.split(',').map(n=>[n,Object.fromEntries(k.split(' ').map(x=>[x.slice(0,-1),+x.at(-1)]))])})));
+const bpHits=(n,g,min)=>!!g&&Object.entries(BPT[n]||{}).some(([k,v])=>v>=(min||1)&&g[k]);
+// what today's own session needs, so nothing tiring for it goes first
+function bpBusy(E){const o={},hit=e=>spSport(e.n)?'end':spMus(e.n)||(muscle(e.n)==='Calves'?'calf':'');E.forEach(e=>{const m=hit(e);if(m==='end')o.legs=o.calf=o.core=1;else if(m==='legs')o.legs=o.calf=o.core=o.grip=1;else if(m==='calf')o.calf=1;else if(m==='back')o.grip=o.core=1;else if(m)o.press=o.core=1});return o}
+// The block's items for one session. st = week 0-3, H = kit, light = a deload week, have = names already in the session, busy = what the session needs,
+// guard = what has to stay fresh, keep = moves already ticked, cut = filled with what was left out
+function bpItems(id,st,H,o={}){const out=[],cut=n=>bpHits(n,o.guard)&&!(o.keep||[]).includes(n)?(o.cut&&o.cut.push(n),1):0;BPX[id].ex.forEach(([when,ch,sets,reps,rest,note])=>{let n=sets[st];if(!n)return;if(o.light)n=Math.max(1,Math.ceil(n/2));
+  const c=ch.find(c=>can(Array.isArray(c)?c[0]:c,H));if(!c)return;const nm=Array.isArray(c)?c[0]:c;if((o.have||[]).includes(nm)||cut(nm))return;
+  out.push({orig:nm,n:nm,sets:n,reps:Array.isArray(c)?c[st+1]:reps[st],rest,note:Array.isArray(note)?note[st]:note,bp:id,bs:when==='s'&&!bpHits(nm,o.busy,2)?1:0})});
+ const t=BPX[id].test;if(o.test&&t&&can(t[0],H)&&(o.test>1||!cut(t[0]))){const e={orig:t[0],n:t[0],sets:1,reps:t[1]==='seconds'?'Max time':'Max '+t[1],rest:60,note:'type your '+t[1]+(/single|side|balance/i.test(t[0])?' on your weaker side':'')+'. You repeat this at the end of the block',bp:id,bs:out.some(x=>x.bs)&&!bpHits(t[0],o.busy,2)?1:0};out.unshift(e)}return out}
 function bpMins(L){let t=0;L.forEach(e=>{const r=String(e.reps),k=/side/.test(r)?2:1,m=r.match(/(\d+)\s*min/),s=r.match(/(\d+)\s*s\b/),q=r.match(/(\d+)(?:-(\d+))?/);t+=e.sets*((m?m[1]*60:(s?+s[1]:q?(+(q[2]||q[1]))*3.5:45)*k)+e.rest)});return Math.max(2,Math.round(t/60))}
+// One week of the main program as the blocks see it. Each session gets: day (0 = Monday), t, legs (heavy legs), race, and g = what has to stay fresh that day:
+// {legs, calf, why}. A long session, a hard run or ride, or a race protects its own day and the day before. Heavy legs protects the day before, legs only.
+// soft = only today's own hard session is in the way and tomorrow is easy (the fallback in bpWeek).
+// A hard run on the same day as leg lifting is the plan putting its hard work together, so leg blocks can join the lifting that day, at half size.
+function bpDays(p,w){const rd=w=>(daysFor(p,w)||[]).map((d,i)=>{const E=exsFor(p,w,i),race=fpRace(d),t=dayType(E,d[0]);return{E,race,t,raw:[d[0],E.map(e=>[e.n,e.sets,e.reps,e.rest,e.note])]}}),
+  lay=D=>{const W=spWeek(D.map(d=>d.raw));W.forEach((x,k)=>x.forEach(s=>{const d=D[s.k],sp=Object.keys(s.sp),swim=sp.length&&sp.every(q=>q==='swim');d.day=k;const n=(s.mus.legs||0)+d.E.reduce((t,e)=>t+(/deadlift/i.test(e.n)&&spMus(e.n)!=='legs'?+e.sets||0:0),0);d.legs=n>=5;d.lift=n>=3||/\b(legs?|lower)\b/i.test(d.raw[0]);
+   d.nm=sp.find(q=>s.sp[q]===2)||sp.find(q=>q!=='swim');d.long=!swim&&d.t==='long';d.hard=!swim&&(!!s.hard||d.t==='hiit'&&d.E.some(e=>isEnd(e)&&ENDW.test(e.n)&&!/strides/i.test(e.note)));if(d.t==='hiit'&&!d.hard&&!swim)d.t='strength'}));return W},
+  D=rd(w),W=lay(D),N=w<p.weeks?rd(w+1):D,NW=N===D?W:lay(N),on=k=>k<7?W[k].map(s=>D[s.k]):NW[k-7].map(s=>N[s.k]),
+  nm=d=>({run:'run',bike:'ride',row:'row',hike:'hike',fight:'fight training'})[d.nm]||'session';
+ D.forEach((d,i)=>{if(d.day==null)return;const T=on(d.day),M=on(d.day+1),g=(why,leg)=>({legs:1,calf:leg?0:1,why});let x;
+  d.after=d.day>0&&on(d.day-1).some(x=>x.long||x.race);
+  d.g=T.concat(M,on(d.day+2)).some(x=>x.race)?g('your race'):(x=T.find(x=>x.long))?g(`today's long ${nm(x)}`):(x=M.find(x=>x.long))?g(`tomorrow's long ${nm(x)}`):(x=M.find(x=>x.hard))?g(`tomorrow's hard ${nm(x)}`)
+   :M.some(x=>x.legs)?g('tomorrow\'s leg session',1):T.some(x=>D.indexOf(x)>i&&(x.lift||x.hard))?g('your next session today'):(x=T.find(x=>x.hard))?{...g(`today's hard ${nm(x)}`),soft:1}:null});return D}
 // Which sessions of a week each block joins: {session index: [block ids]}. Same answer every time for the same week, so the plan can show it.
-function bpWeek(p,w){const out={},L=bpList().filter(b=>!bpOver(b));if(!L.length)return out;const ph=phaseOf(p,w),ds=daysFor(p,w)||[];
+// Blocks take turns to pick. Leg-tiring blocks never land on a protected day or on two days running, and only share a session when there is nowhere else.
+function bpWeek(p,w){const out={},L=bpList().filter(b=>!bpOver(b));if(!L.length)return out;const ph=phaseOf(p,w);
  if(/taper|race|test|peak week|fight week|meet week/i.test(ph[0])||p.raceDate&&w>=p.weeks)return out;
- const D=ds.map((d,i)=>{const E=exsFor(p,w,i);return{E,race:fpRace(d),t:dayType(E,d[0]),raw:[d[0],E.map(e=>[e.n,e.sets,e.reps,e.rest,e.note])]}}),W=spWeek(D.map(d=>d.raw)),at={};
- W.forEach((x,k)=>x.forEach(s=>{at[s.k]=k;D[s.k].legs=(s.mus.legs||0)>=5;D[s.k].hard=s.hard||D[s.k].t==='long'||D[s.k].t==='hiit'}));
- const tired=k=>W[(k+1)%7].some(s=>D[s.k].legs||D[s.k].hard),load=D.map(()=>0);
- L.forEach(b=>{const a=BPX[b.id],got=[];for(let n=0;n<(b.keep?1:3);n++){let best=-1,bs=-99;D.forEach((d,i)=>{if(d.race||at[i]==null||load[i]>1||got.some(g=>at[g]===at[i]))return;
-    let s=(d.t==='strength'?3:d.t==='long'||d.t==='hiit'?-1:1)-load[i]*2;const near=got.some(g=>{const x=Math.abs(at[g]-at[i]);return x===1||x===6});if(near)s-=a.legs?4:2;
-    if(a.legs){if(d.legs)s+=2;if(tired(at[i]))s-=3}if(s>bs){bs=s;best=i}});
-   if(best<0||bs<-3)break;got.push(best);load[best]++}
-  got.forEach(i=>(out[i]=out[i]||[]).push(b.id))});return out}
-// today's bulletproofing work, after the person's own "not today" or "add it today" choices (D.bpx) and swaps
-function bpNow(E,D){const L=bpList();if(!L.length)return [];const p=prog(),a=S.active,on=bpWeek(p,a.week)[a.day]||[],x=D.bpx||{},H=bpKit(E),light=/deload|lighter|recovery/i.test(phaseOf(p,a.week)[0]),have=E.map(e=>e.n),t=D.tsw||{},out=[];
- L.forEach(b=>{if(bpOver(b)||!(b.id in x?x[b.id]:on.includes(b.id)))return;const n=bpDone(b),test=!b.keep&&(n===0||n===BPN-1);
-  bpItems(b.id,bpStage(b),H,{light,have,test}).forEach(e=>{have.push(e.n);const s=t[e.orig]||S.swap[p.id+'|'+e.orig];if(s&&s!==e.n){e.n=s;if(t[e.orig])e.today=1}out.push(e)})});return out}
+ const D=bpDays(p,w),load=D.map(()=>0),lg=D.map(()=>0),got=L.map(()=>[]);
+ for(let n=0;n<3;n++)L.forEach((b,j)=>{if(b.keep&&n)return;const a=BPX[b.id],mine=got[j];let best=-1,bs=-99;D.forEach((d,i)=>{if(d.race||d.day==null||load[i]>1||mine.some(g=>D[g].day===d.day)||a.legs&&(d.g&&!(d.g.soft&&d.lift)||n&&lg[i]))return;
+    let s=(d.t==='strength'?3:d.t==='long'||d.t==='hiit'?-1:1)-load[i]*2;const near=mine.some(g=>{const x=Math.abs(D[g].day-d.day);return x===1||x===6});if(near&&a.legs)return;if(near)s-=2;
+    if(d.g&&a.ex.some(x=>x[1].some(c=>bpHits(Array.isArray(c)?c[0]:c,d.g))))s-=3;if(a.legs)s+=(d.legs?2:0)-(d.after?1:0)-(lg[i]?3:0);if(s>bs){bs=s;best=i}});
+   if(best<0||bs<-4)return;mine.push(best);load[best]++;if(a.legs)lg[best]++});
+ // plans with a hard or long day nearly every day: one half-size go after a hard session, when the next day is easy
+ L.forEach((b,j)=>{if(got[j].length||!BPX[b.id].legs)return;let i=D.findIndex((d,i)=>d.g&&d.g.soft&&!d.race&&!lg[i]&&load[i]<2);if(i<0)i=D.findIndex((d,i)=>d.g&&d.g.soft&&!d.race&&load[i]<2);if(i>=0){got[j].push(i);load[i]++;lg[i]++}});
+ // the order the blocks were started in, on every session
+ L.forEach((b,j)=>got[j].forEach(i=>(out[i]=out[i]||[]).push(b.id)));return out}
+// today's bulletproofing work, after the person's own choices (D.bpx: 0 = not today, 1 = all of it, whatever the day) and swaps. BPC = {block: {cut, why}} for what was left out
+let BPC={};
+function bpNow(E,D){BPC={};const L=bpList();if(!L.length)return [];const p=prog(),a=S.active,on=bpWeek(p,a.week)[a.day]||[],x=D.bpx||{},H=bpKit(E),light=/deload|lighter|recovery/i.test(phaseOf(p,a.week)[0]),have=E.map(e=>e.n),t=D.tsw||{},out=[],
+  g=(bpDays(p,a.week)[a.day]||{}).g,busy=bpBusy(E),keep=(D.ex||[]).filter(e=>e&&!have.includes(e.n)&&e.sets.some(s=>s[2])).map(e=>e.n);
+ L.forEach(b=>{if(bpOver(b))return;const n=bpDone(b),tn=(BPX[b.id].test||[])[0],first=!b.keep&&n<3&&!S.logs.some(l=>(l.at||l.date)>=b.at&&(l.ex||[]).some(e=>e.n===tn)),test=!b.keep&&n===BPN-1?2:first?1:0;
+  // work already ticked stays, even if the plan has moved the block to another day since
+  const mine=BPX[b.id].ex.flatMap(x=>x[1].map(c=>Array.isArray(c)?c[0]:c)).concat(tn||[]),was=keep.filter(n=>mine.includes(n));if(!(b.id in x?x[b.id]:on.includes(b.id)||was.length&&!L.some(o=>o.id!==b.id&&on.includes(o.id)&&BPX[o.id].ex.some(y=>y[1].some(c=>was.includes(Array.isArray(c)?c[0]:c))))))return;
+  const cut=[],soft=!!(g&&g.soft&&BPX[b.id].legs&&!x[b.id]);bpItems(b.id,bpStage(b),H,{light:light||soft,have,test,busy,keep,cut,guard:x[b.id]||soft?null:g}).forEach(e=>{have.push(e.n);const s=t[e.orig]||S.swap[p.id+'|'+e.orig];if(s&&s!==e.n){e.n=s;if(t[e.orig])e.today=1}out.push(e)});
+  if(cut.length||soft)BPC[b.id]={cut,why:g.why,soft}});return out}
 // the blocks trained in a finished session, and its exercises without the add-on work that was left undone
 function bpLog(D){const E=exsNow(),ok=x=>x&&x.sets.some(s=>s[2]),ids=[...new Set(E.filter((e,i)=>e.bp&&ok(D.ex[i])).map(e=>e.bp))];return{ids,ex:D.ex.filter((x,i)=>!(E[i]&&E[i].bp)||ok(x))}}
 // first and last test result of this run: [before, after] or null
 function bpTest(b){const t=BPX[b.id].test;if(!t)return null;const v=S.logs.filter(l=>!l.planned&&(l.at||l.date)>=b.at).map(l=>{const x=(l.ex||[]).find(e=>e.n===t[0]);return x?parseFloat((x.sets.find(s=>s[2])||[])[1]):NaN}).filter(n=>n>0);return v.length>1?[v[0],v.at(-1),t[1]]:null}
 const bpWk=b=>b.keep?'Once a week':`Week ${bpStage(b)+1} of 4 · ${bpDone(b)} of ${BPN} sessions done`;
 const bpHead=(id,E,when)=>{const b=bpGet(id),L=E.filter(e=>e.bp===id&&!!e.bs===(when==='s')),both=E.some(e=>e.bp===id&&e.bs)&&E.some(e=>e.bp===id&&!e.bs);
- return `<div class="bph"><div><small>${when==='s'?'Before you start':'To finish'} · ~${bpMins(L)} min</small><b>Bulletproof: ${esc(BPX[id].name)}</b>${when==='e'&&both?'':`<span>${bpWk(b)}</span>`}</div>${when==='e'&&both?'':`<button class="link small" data-act="bpskip" data-id="${id}">Not today</button>`}</div>`};
+ return `<div class="bph"><div><small>${when==='s'?'Before you start':'To finish'} · ~${bpMins(L)} min</small><b>Bulletproof: ${esc(BPX[id].name)}</b>${when==='e'&&both?'':`<span>${bpWk(b)}</span>`}</div>${when==='e'&&both?'':`<button class="link small" data-act="bpskip" data-id="${id}">Not today</button>`}</div>${BPC[id]&&!(when==='e'&&both)?`<div class="bpr"><span><b>Short version today</b><small>${BPC[id].soft?`Half the sets, because of ${esc(BPC[id].why)}`:`Keeps your legs fresh for ${esc(BPC[id].why)}`}</small></span><button class="link small" data-act="bpadd" data-id="${id}">Do it all</button></div>`:''}`};
 const bpGroup=(E,D,when)=>[...new Set(E.filter(e=>e.bp&&!!e.bs===(when==='s')).map(e=>e.bp))].map(id=>bpHead(id,E,when)+E.map((e,i)=>e.bp===id&&!!e.bs===(when==='s')?exCard(e,i,D):'').join('')).join('');
 // the blocks that aren't in today's session, a finished one, or the way in when there are none
-function bpRow(E){const L=bpList();if(!L.length)return '<button class="btn ghost wide" data-act="bpgo" style="margin-top:10px">Bulletproof a body part</button>';const p=prog(),a=S.active,Wk=bpWeek(p,a.week),ds=daysFor(p,a.week);
+function bpRow(E){const L=bpList();if(!L.length)return '<button class="btn ghost wide" data-act="bpgo" style="margin-top:10px">Bulletproof a body part</button>';const p=prog(),a=S.active,Wk=bpWeek(p,a.week),ds=daysFor(p,a.week);let G;
  return L.map(b=>{const n=esc(BPX[b.id].name);if(bpOver(b))return `<div class="bpr"><span><b>${n} block done</b>${(t=>t?`<small>${t[0]} to ${t[1]} ${t[2]}</small>`:'')(bpTest(b))}</span><button class="link small" data-act="bp" data-id="${b.id}">What next?</button></div>`;
-  if(E.some(e=>e.bp===b.id))return '';const nx=ds.map((d,i)=>i).filter(i=>i!==a.day&&(Wk[i]||[]).includes(b.id)&&!doneIn(p,a.week,i))[0];
-  return `<div class="bpr"><span><b>${n} is not in this session</b>${nx!=null?`<small>Next: ${esc(sName(ds[nx][0]))}</small>`:''}</span><button class="link small" data-act="bpadd" data-id="${b.id}">Add it</button></div>`}).join('')}
-function bpBox(){const el=$('bps');if(!el)return;const L=bpList();el.innerHTML=`<h2>Bulletproof</h2><p class="muted" style="margin-top:6px">Pick a body part. Each 4-week block is built on how people moved before shoes, chairs and soft food. It joins the sessions you already do, 3 times a week.</p>
+  if(E.some(e=>e.bp===b.id))return '';const g=G===undefined?G=(bpDays(p,a.week)[a.day]||{}).g:G,rest=g&&BPX[b.id].legs&&!(b.id in ((S.drafts[dkey()]||{}).bpx||{})),nx=ds.map((d,i)=>i).filter(i=>i!==a.day&&(Wk[i]||[]).includes(b.id)&&!doneIn(p,a.week,i))[0];
+  return `<div class="bpr"><span><b>${n} is not in this session</b>${rest?`<small>Keeps your legs fresh for ${esc(g.why)}</small>`:''}${nx!=null?`<small>Next: ${esc(sName(ds[nx][0]))}</small>`:''}</span><button class="link small" data-act="bpadd" data-id="${b.id}">${rest?'Add it anyway':'Add it'}</button></div>`}).join('')}
+function bpBox(){const el=$('bps');if(!el)return;const L=bpList();el.innerHTML=`<h2>Bulletproof</h2><p class="muted" style="margin-top:6px">Pick a body part. Each 4-week block is built on how people moved before shoes, chairs and soft food. It joins the sessions you already do, up to 3 times a week, and keeps tiring leg work away from your long runs and hard days.</p>
  ${bodyMap('bp',bpSt)}<p class="bmn"><b>${BP.filter(b=>bpSt(b.id)===2).length} of ${BP.length}</b> parts bulletproofed</p>${bpScores()}
  ${L.map(b=>`<button class="nx" data-act="bp" data-id="${b.id}" style="margin:12px 0 0"><span>${esc(BPX[b.id].name)}<small>${bpOver(b)?'Block done':bpWk(b)}</small></span><b>${bpOver(b)?'What next?':'Open'}</b></button>`).join('')}
  <div class="bpg">${BP.filter(b=>!bpGet(b.id)).map(b=>`<button data-act="bp" data-id="${b.id}"><b>${esc(b.name)}</b><small>${esc(b.tag)}</small></button>`).join('')}</div>`}
@@ -1758,7 +1792,7 @@ function bpOpen(id,v){const a=BPX[id];if(!a)return;const b=bpGet(id),over=b&&bpO
  const H=BPV==='gym'?kitSet({k:'gym'}):kitSet(S.kit&&S.kit.k!=='gym'?S.kit:{k:'home',have:[]}),W=[0,1,2,3].map(s=>bpItems(id,s,H)),st=b?bpStage(b):0,by={};W.forEach((L,s)=>L.forEach(e=>(by[e.n]=by[e.n]||[])[s]=e));
  // where it would land in this week's sessions, worked out on a copy
  let where='';if(!over){const keep=S;try{S={...S,bp:b?S.bp:[...bpList(),{id,at:new Date().toISOString()}]};const k=bpWeek(p,w),ds=daysFor(p,w),I=ds.map((d,i)=>i).filter(i=>(k[i]||[]).includes(id));
-   where=I.length?`Joins ${I.map(i=>`<b>${esc(sName(ds[i][0]))}</b>`).join(', ')} each week, about ${bpMins(W[st])} minutes a time.${!(b&&b.keep)&&I.length<3?` That is ${I.length} a week, so the block takes about ${Math.ceil((BPN-(b?bpDone(b):0))/I.length)} weeks.`:''}`:'Nothing is added this week, because of your race, taper or how full your sessions are. You can still add it to any session yourself.'}catch(e){}finally{S=keep}}
+   where=I.length?`Joins ${I.map(i=>`<b>${esc(sName(ds[i][0]))}</b>`).join(', ')} each week, about ${bpMins(W[st])} minutes a time.${!(b&&b.keep)&&I.length<3?` That is ${I.length} a week, so the block takes about ${Math.ceil((BPN-(b?bpDone(b):0))/I.length)} weeks.`:''}`:'Nothing is added this week, to protect your race, long runs, hard days or heavy leg days. You can still add it to any session yourself.'}catch(e){}finally{S=keep}}
  const t=b&&bpTest(b),full=!b&&bpList().filter(x=>!bpOver(x)).length>=BPMAX;
  dlg(`<div class="dh"><h3>Bulletproof: ${esc(a.name)}</h3>${X_('close')}</div>${b?`<p><span class="tag g">${over?'Block done':bpWk(b)}</span></p>`:''}
  ${over?`<p style="margin-top:12px">${t?`Your test went from <b>${t[0]}</b> to <b>${t[1]} ${t[2]}</b>. `:''}Once a week is a good way to hold on to it.</p><div class="acts" style="margin-top:14px;display:grid;gap:8px"><button class="btn" data-act="bpkeep" data-id="${id}">Keep it going once a week</button><button class="btn ghost" data-act="bpstart" data-id="${id}">Run the 4 weeks again</button><button class="btn ghost" data-act="bpstop" data-id="${id}">I'm finished with it</button></div>`
@@ -2360,7 +2394,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case 'bphab':{bpTick(t.dataset.id);save();const y=scrollY;show(VIEW);scrollTo(0,y);break}
  case 'bpkeep':{const b=bpGet(t.dataset.id);if(b){b.keep=1;save()}dclose();show(VIEW);toast('Kept going, once a week');break}
  case 'bpstop':if(!t.dataset.sure&&bpGet(t.dataset.id)&&!bpOver(bpGet(t.dataset.id))){t.dataset.sure=1;t.textContent='Tap again to stop it. Your logs are kept';break}S.bp=bpList().filter(b=>b.id!==t.dataset.id);save();dclose();show(VIEW);toast(BPX[t.dataset.id].name+' taken off your program');break;
- case 'bpskip':case 'bpadd':{const D=draft(),on=A==='bpadd';D.bpx={...(D.bpx||{}),[t.dataset.id]:on?1:0};OPEN={};NOPEN={};save();today();toast(BPX[t.dataset.id].name+(on?' added to this session':' left out today. It comes back next time'));break}
+ case 'bpskip':case 'bpadd':{const D=draft(),on=A==='bpadd';D.bpx={...(D.bpx||{}),[t.dataset.id]:on?1:0};OPEN={};NOPEN={};save();today();toast(BPX[t.dataset.id].name+(on?': all of it is in today\'s session':' left out today. It comes back next time'));break}
  case 'addex':dlg(`<div class="dh"><h3>Add an exercise</h3><button class="x" data-act="close" aria-label="Close">×</button></div><p class="small muted">Pick one or name your own. It gets its own history, bests and chart from today.</p>
   <label for="ax-n">Exercise</label><input id="ax-n" list="exlist" maxlength="60" placeholder="e.g. Cable crunch, or your own name" autocomplete="off">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><div><label for="ax-s">Sets</label><input id="ax-s" inputmode="numeric" value="3"></div><div><label for="ax-r">Reps</label><input id="ax-r" value="8-12"></div></div>

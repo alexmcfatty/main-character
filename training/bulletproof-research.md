@@ -4,8 +4,10 @@ Ten 4-week add-ons (feet, ankles, knees, hips and groin, hamstrings, lower back,
 
 ## How a block joins a program
 - 12 sessions, 3 a week. Progress is counted from logged sessions, not the calendar, so a missed week costs nothing.
-- `bpWeek()` picks the sessions: lifting days first, days spread out, at most 2 blocks in one session. Leg-tiring blocks avoid the day before hard legs or a hard or long run. Nothing is added in race, taper or test weeks. Lighter weeks get half the sets.
-- Balance, mobility and holds go before the main work. Anything tiring goes after, so it never weakens the main lifts.
+- `bpWeek()` picks the sessions: lifting days first, days spread out, at most 2 blocks in one session. Nothing is added in race, taper or test weeks. Lighter weeks get half the sets.
+- **The main program comes first (Alex, 30 December 2026: "wall sits on the same day as a long run would be cooked").** `bpDays()` marks the days that have to stay fresh: a long or hard run, ride, row or hike and the day before it, the two days before a race, and the day before heavy legs. Knees, hips and hamstrings never land there, or on two days running, or before a later leg session the same day. Feet, ankles and back can, but lose their tiring moves (`BPT`), with "Do it all" to bring them back.
+- When the plan puts a hard run and leg lifting on one day, a leg block can join the lifting at half the sets. Plans with something hard nearly every day get one half-size go a week, after a hard session with an easy day next.
+- Balance, mobility and light holds go before the main work. Anything tiring for that session goes after it, max tests such as the wall sit included, so it never weakens the main lifts. Test scores are therefore taken a bit tired, both times.
 - A session that needs a gym gets the gym version. Any other session gets the version for the kit the person has at home.
 - An exercise already in that day's session is not added twice.
 - Up to 3 blocks at once. After 12 sessions: keep it once a week, run it again, or stop.
