@@ -96,6 +96,10 @@ label{display:block;font-size:14px;font-weight:600;color:var(--soft)}
 .sr.done input{border-color:transparent;background:transparent}
 .tick{width:46px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--s3);color:var(--dim);font-weight:800;font-size:18px}
 .tick[aria-pressed=true]{background:var(--good);border-color:var(--good);color:#07150d}
+.bph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:10px 4px 0}.bph small,.bph span{display:block;font-size:14px;color:var(--soft)}.bph b{font:700 24px/1.15 "Saira Condensed",sans-serif}.bph .link{flex:none}
+.bpr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 4px;font-size:15px}.bpr b{font-weight:600}.bpr small{display:block;font-size:14px;color:var(--soft)}.bpr .link{flex:none}
+.bpg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.bpg button{flex:1 1 42%;text-align:left;border:1px solid var(--line);background:var(--s2);border-radius:12px;padding:10px 14px;min-height:60px}.bpg b{display:block;font-weight:600;line-height:1.3}.bpg small{display:block;font-size:13px;line-height:1.35;color:var(--soft)}
+.fp-m .bpt{color:var(--goldl)}
 .endrow{display:flex;justify-content:center;margin-top:6px}
 .side h3{margin-bottom:10px}
 .tl{display:grid;gap:12px}
@@ -279,6 +283,7 @@ footer{border-top:1px solid var(--line);padding-block:18px}
 <section id="v-programs" hidden>
 <div id="imp" class="box" hidden style="margin-bottom:18px;border-color:var(--gold)"></div>
 <div id="mine"></div>
+<div class="box" id="bps" style="margin-bottom:18px"></div>
 <div class="box" id="fbox"><h2>Find your program</h2>
 <p class="muted" style="margin-top:6px">Four questions. You only see programs you can do with your kit, days and experience.</p>
 <div class="finder">
@@ -381,7 +386,7 @@ const fmtRest=s=>!s?'':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s
 const unit=()=>S.unit||'kg';
 const NOW=/jump|sprint|hop|skip|\brun\b|running|walk|plank|hold|burpee|climber|bike|rower|row erg|bound|stride|interval|tempo|jog|swim|cycle|zone 2|cool-down|warm-up|hang\b|l-sit|support|skill|mobility|stretch|bear crawl|jacks/i;
 const BW=/push-up|pull-up|chin-up|\bdip|pistol|muscle-up|inverted row|nordic|bodyweight|australian row|pike|handstand|dragon flag|leg raise|knee raise|sit-up|crunch|dead bug|bird dog|glute bridge|copenhagen|superman|hollow/i;
-const noW=n=>EX[n]?.m==='Cardio'||(NOW.test(n)&&!/carry|sled|kettlebell|med ball|throw|weighted/i.test(n));
+const noW=n=>EX[n]?.m==='Cardio'||!!EX[n]?.nw||(NOW.test(n)&&!/carry|sled|kettlebell|med ball|throw|weighted/i.test(n));
 const isBW=n=>BW.test(n)&&!/weighted|dumbbell|barbell|cable|machine/i.test(n);
 const isDB=n=>/dumbbell|\bdb\b|kettlebell|goblet/i.test(n);
 const isLower=n=>['Quads','Hamstrings','Glutes','Calves'].includes(EX[n]?.m)||/squat|deadlift|lunge|leg press|hip thrust|rdl|split|calf|step-up|good morning|hack/i.test(n);
@@ -437,8 +442,11 @@ const dkey=()=>{const a=S.active;return a.pid+'|'+a.week+'|'+a.day};
 function mkEx(e){const h=hint(e),l=lastFor(e.n),rr=range(e.reps);return {n:e.n,sets:Array.from({length:e.sets},(_,j)=>[noW(e.n)?'':h&&h.w!=null?h.w:(l&&l[j]?l[j][0]:''),rr&&rr.lo===rr.hi?String(rr.hi):'',0])}}
 // today's session as you'll actually do it: the plan (with program swaps), your today-only swaps, and exercises you added
 function exsNow(){const p=prog(),a=S.active,E=exsFor(p,a.week,a.day),D=S.drafts[dkey()]||{},t=D.tsw||{};const out=E.map(e=>t[e.orig]?{...e,n:t[e.orig],today:1}:e);
- (D.add||[]).forEach((x,k)=>out.push({orig:x.n,n:x.n,sets:x.sets||3,reps:String(x.reps||'8-12'),rest:90,note:'',added:k+1}));return out}
-function draft(){const p=prog(),a=S.active,k=dkey();let D=S.drafts[k];if(!D)D=S.drafts[k]={ex:[],notes:'',t0:null};const E=exsNow();E.forEach((e,i)=>{if(!D.ex[i]||D.ex[i].n!==e.n)D.ex[i]=mkEx(e)});D.ex.length=E.length;return D}
+ (D.add||[]).forEach((x,k)=>out.push({orig:x.n,n:x.n,sets:x.sets||3,reps:String(x.reps||'8-12'),rest:90,note:'',added:k+1}));return out.concat(bpNow(E,D))}
+function draft(){const p=prog(),a=S.active,k=dkey();let D=S.drafts[k];if(!D)D=S.drafts[k]={ex:[],notes:'',t0:null};const E=exsNow(),old=D.ex,use=E.map((e,i)=>old[i]&&old[i].n===e.n?i:-1);
+ // the list can change mid-session (a block added or left out): what's already typed follows its exercise
+ E.forEach((e,i)=>{if(use[i]<0){const k=old.findIndex((x,j)=>x&&x.n===e.n&&!use.includes(j));if(k>=0)use[i]=k}});
+ const nx=E.map((e,i)=>use[i]>=0?old[use[i]]:mkEx(e));if(nx.length!==old.length||nx.some((x,i)=>x!==old[i]))D.ex=nx;return D}
 function counts(){const D=draft();let n=0,d=0;D.ex.forEach(x=>x.sets.forEach(s=>{n++;if(s[2])d++}));return [d,n]}
 // a restart begins a fresh run: logs from the last time round don't tick this one
 const inRun=l=>!S.active.run||l.pid!==S.active.pid||(l.at||l.date)>S.active.run;
@@ -599,7 +607,7 @@ function today(){exList();if(TDV&&TDV!==logDay()){dayView();return}TDV=null;
  const p=prog(),a=S.active,ds=daysFor(p,a.week);
  const ph=phaseOf(p,a.week),D=draft(),E=exsNow(),[d,n]=counts();
  const mins=Math.max(15,Math.round(E.reduce((t,e)=>{const r=String(e.reps),h=r.match(/(\d+(?:\.\d+)?)\s*h/),m=r.match(/(\d+)\s*min/),s=r.match(/^(\d+)\s*s\b/),km=r.match(/(\d+(?:\.\d+)?)\s*km/),me=r.match(/^(\d+)\s*m\b/);return t+e.sets*(Math.min(e.rest,240)+(h||m?(h?h[1]*3600:0)+(m?m[1]*60:0):s?+s[1]:km?km[1]*360:me?me[1]*1.5:40))},0)/300)*5);
- const wkn=splitNote(ph[3]),sets=E.reduce((t,e)=>t+e.sets,0),iv=E.length===1?itemView([E[0].n,E[0].sets,E[0].reps,E[0].rest,E[0].note]):null,solo=iv&&iv.kind!=='lift'&&E[0].sets===1?iv:null;
+ const wkn=splitNote(ph[3]),sets=E.reduce((t,e)=>t+e.sets,0),own1=E.filter(e=>!e.bp).length===1,iv=own1?itemView([E[0].n,E[0].sets,E[0].reps,E[0].rest,E[0].note]):null,solo=iv&&iv.kind!=='lift'&&E[0].sets===1?iv:null;
  $('v-today').innerHTML=`<div class="today"><div class="col">${dayNav()}${spaceCard(p)}${didToday(t.T)}${t.list.length>1?`<div class="two" role="group" aria-label="Today's sessions">${t.list.map(i=>`<button data-act="dayin" data-day="${i}" aria-current="${i===a.day}"><small>${partLab(ds,i)||'Session '+(t.list.indexOf(i)+1)}${doneIn(p,a.week,i)?' · ✓ done':''}</small>${esc(sName(ds[i][0]))}</button>`).join('')}</div>`:''}
  <section class="box hero"><div class="hero-top"><div><div class="kick">${(t.mode==='go')&&WDI(ds[a.day][0])>=0&&WDI(ds[a.day][0])!==t.wd?WDN[WDI(ds[a.day][0])]+"'s session · ":''}Week ${a.week} of ${p.weeks}${a.raceDate&&a.raceDate>=td()?` · <span style="color:var(--ink)">race in ${Math.round((pd(a.raceDate)-pd(td()))/864e5)} days</span>`:''}</div><h2>${esc(sName(ds[a.day][0]))}</h2>
  <div class="stats">${solo?`<span><b>${esc(solo.big)}</b>${esc(solo.load.split(' · ')[0].toLowerCase())}</span>`:`<span><b>${E.length}</b>exercise${E.length===1?'':'s'}</span><span><b>${sets}</b>set${sets===1?'':'s'}</span>`}<span><b>~${mins}</b>min</span></div></div>
@@ -608,8 +616,10 @@ function today(){exList();if(TDV&&TDV!==logDay()){dayView();return}TDV=null;
  ${paceRow(E)}
  ${S.logs.some(l=>l.sample)?'<p class="small dim" style="margin-top:12px">You are seeing five weeks of sample history so the app opens mid-use. It clears when you finish your first real session, and you start from week 1.</p>':''}
  </section>
- ${E.map((e,i)=>exCard(e,i,D)).join('')}
+ ${bpGroup(E,D,'s')}${E.some(e=>e.bs)?'<div class="bph"><div><b>Main session</b></div></div>':''}${E.map((e,i)=>e.bp?'':exCard(e,i,D)).join('')}
+ ${bpGroup(E,D,'e')}
  <button class="btn ghost wide" data-act="addex">+ Add an exercise</button>
+ ${bpRow(E)}
  ${window.parent!==window&&window.parent.snapLater?'<button class="btn ghost wide" data-act="snaplater" style="margin-top:10px">Take a photo for later</button>':''}
  <div class="box"><label for="notes">Session notes</label>${lnRow(lastSes(p,ds[a.day][0]),'data-act="notes"','Last time')}<textarea id="notes" placeholder="Sleep, energy, anything to remember">${esc(D.notes||'')}</textarea></div>
  ${whenBox()}
@@ -640,15 +650,16 @@ function finish(btn){
  if(!d){btn.textContent='Tick at least one set to save. Sessions with nothing ticked don\'t count';clearTimeout(finish.t);finish.t=setTimeout(()=>{btn.textContent='Finish session'},3500);toast('Tick the sets you did first');return}
  const p=prog(),a=S.active,D=draft();
  if(S.logs.some(l=>l.sample)){S.logs=S.logs.filter(l=>!l.sample);S.bw=S.bw.filter(b=>!b.sample);if(a.week>1){const k=dkey();a.week=1;S.drafts[dkey()]=D;delete S.drafts[k]}}
- const before=bests();
+ const before=bests(),BL=bpLog(D);
  const wd=whenDate(WHEN);if(creditFor(wd,Date.now()).bad){toast(WHEN==='earlier'?'Pick the day you trained first':'That date is not allowed');return}
- const L={id:Date.now(),date:wd,pid:p.id,week:a.week,day:a.day,name:dayName(p,a.week,a.day),notes:D.notes||'',dur:D.t0?Math.max(1,Math.round((Date.now()-D.t0)/60000)):0,ex:D.ex.map(x=>({n:x.n,sets:x.sets.map(s=>[...s]),...(String(x.note||'').trim()?{note:x.note.trim()}:{})}))};
- stamp(L);if(!QUIET){WHEN='today';WHENDATE=''}S.logs.push(L);S.logs.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.id-y.id);delete S.drafts[dkey()];const after=bests();
+ const L={id:Date.now(),date:wd,pid:p.id,week:a.week,day:a.day,name:dayName(p,a.week,a.day),notes:D.notes||'',dur:D.t0?Math.max(1,Math.round((Date.now()-D.t0)/60000)):0,ex:BL.ex.map(x=>({n:x.n,sets:x.sets.map(s=>[...s]),...(String(x.note||'').trim()?{note:x.note.trim()}:{})}))};
+ if(BL.ids.length)L.bp=BL.ids;stamp(L);if(!QUIET){WHEN='today';WHENDATE=''}S.logs.push(L);S.logs.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.id-y.id);delete S.drafts[dkey()];const after=bests();
  const prs=Object.keys(after).filter(k=>after[k].date===L.date&&(!before[k]||after[k].v>before[k].v+.01)&&L.ex.some(x=>x.n===k));
  advance();OPEN={};save();show('today');scrollTo(0,0);
  dlg(`<div class="dh"><h3>Session saved</h3><button class="x" data-act="close" aria-label="Close">×</button></div><p class="muted">${esc(L.name)} · ${esc(p.name)} week ${L.week}</p>
  <div class="sum"><div class="kpi"><b>${setsDone(L)}</b><span>sets done</span></div><div class="kpi"><b>${Math.round(vol(L)).toLocaleString()}</b><span>${unit()} lifted</span></div><div class="kpi"><b>${L.dur||'–'}</b><span>minutes</span></div></div>
  ${prs.length?`<h3 style="margin-top:6px">${Object.keys(before).length?'New bests':'Your first benchmarks'}</h3>${prs.map(k=>`<div class="pr"><span>${esc(k)}<br><span class="small muted">${after[k].w} ${unit()} × ${after[k].r}</span></span><b>${Math.round(after[k].v)} ${unit()} <span class="small muted">est. max</span></b></div>`).join('')}`:'<p>Consistency is what builds strength. See you next session.</p>'}
+ ${bpList().filter(b=>BL.ids.includes(b.id)).map(b=>`<div class="pr"><span>Bulletproof: ${esc(BPX[b.id].name)}<br><span class="small muted">${bpOver(b)?(t=>t?`Your test went from ${t[0]} to ${t[1]} ${t[2]}`:'All 12 sessions finished')(bpTest(b)):bpWk(b)}</span></span>${bpOver(b)?`<button class="link" data-act="bp" data-id="${b.id}">Block done</button>`:''}</div>`).join('')}
  <button class="btn wide" style="margin-top:16px" data-act="close">Done</button>`);
 }
 // ---------- one logger for a different workout, and for changing anything already logged ----------
@@ -968,8 +979,8 @@ function fpState(p,X,x,i,t){if(!X.cur)return '';if(doneIn(p,x.w,i))return 'done'
 function plan(){
  const p=byId(PV)||prog(),t=p.id===S.active.pid&&!S.active.complete?todayPlan():null,X=fpWeeks(p),{W,G}=X;
  let sel=FPW||(X.cur?X.aw:p.id===S.active.pid?p.weeks:1);sel=Math.max(1,Math.min(p.weeks,sel));const x=W[sel-1]||W[0],g=G[x.g],now=X.cur&&x.w===X.aw;
- const row=i=>{const d=fpDay(p,x.w,i),v=sessionView(d),st=t||!X.cur?fpState(p,X,x,i,t):'',lab=[x.named&&!fpRace(d)?partLab(x.ds,i):'',st==='now'?(t.mode==='go'||WDI(d[0])<0||WDI(d[0])===t.wd?'Today':'Up first'):st==='miss'?'Missed':st==='skip'?'Skipped':''].filter(Boolean).join(' · ');
-  return `<button class="fp-s ${st}" data-act="fpses" data-w="${x.w}" data-i="${i}"><span class="fp-m">${lab?`<small>${lab}</small>`:''}<b>${esc(sName(d[0]))}</b>${v.summary?`<span>${esc(v.summary)}</span>`:''}</span>${st==='done'?ICT:ICC('r')}</button>`};
+ const BW_=X.cur&&x.w===X.aw?bpWeek(p,x.w):{};const row=i=>{const d=fpDay(p,x.w,i),v=sessionView(d),st=t||!X.cur?fpState(p,X,x,i,t):'',lab=[x.named&&!fpRace(d)?partLab(x.ds,i):'',st==='now'?(t.mode==='go'||WDI(d[0])<0||WDI(d[0])===t.wd?'Today':'Up first'):st==='miss'?'Missed':st==='skip'?'Skipped':''].filter(Boolean).join(' · ');
+  return `<button class="fp-s ${st}" data-act="fpses" data-w="${x.w}" data-i="${i}"><span class="fp-m">${lab?`<small>${lab}</small>`:''}<b>${esc(sName(d[0]))}</b>${v.summary?`<span>${esc(v.summary)}</span>`:''}${BW_[i]&&st!=='done'?`<span class="bpt">+ Bulletproof: ${BW_[i].map(k=>esc(BPX[k].name.toLowerCase())).join(', ')}</span>`:''}</span>${st==='done'?ICT:ICC('r')}</button>`};
  const idx=x.ds.map((d,i)=>i);let rows='';
  if(x.named){for(let k=0;k<7;k++){const L=idx.filter(i=>!fpRace(x.ds[i])&&WDI(x.ds[i][0])===k),date=x.mon?addDay(x.mon,k):'';if(!L.length&&date&&((X.started&&date<X.started&&x.w===1)||(date===p.raceDate&&x.ds.some(fpRace))))continue;
    const isT=now&&date===X.T;rows+=`<div class="fp-d${isT?' tod':''}${L.length?'':' rst'}"><div class="fp-dt"><span>${WDN[k].slice(0,3)}</span>${date?`<b>${pd(date).getDate()}</b>`:''}</div><div class="fp-ss">${L.length?L.map(row).join(''):'<p>Rest</p>'}</div></div>`}
@@ -1354,7 +1365,7 @@ const pRow=p=>`<div class="row" data-pid="${esc(p.id)}"><span><b>${esc(p.name)}<
 const claudeBox=(t,d,ev)=>`<div class="box imp-cta" style="margin:0"><div><h3>${esc(t)}</h3><p class="muted small">${esc(d)}</p></div><button class="btn" data-act="buildc" ${ev?'data-ev="1"':''}>Build it with Claude</button></div>`;
 function kitChips(){const K=K_(),el=$('f-have');el.hidden=K.k!=='home';$('f-kit').value=K.k;
  el.innerHTML=`<p class="small muted">Tap what you have at home. A chair, a step and a backpack are assumed.</p><div class="seg" style="margin:8px 0 0">${HOMEK.map(([c,n])=>`<button data-act="have" data-k="${c}" aria-pressed="${(K.have||[]).includes(c)}">${n}</button>`).join('')}</div>`}
-function programs(){kitChips();mine();events();const {g,dy,l}=FI(),K=K_(),r=finder(g,dy,K,l);
+function programs(){kitChips();mine();bpBox();events();const {g,dy,l}=FI(),K=K_(),r=finder(g,dy,K,l);
  const why=[];if(!r.best){if(r.also.length)why.push(`The programs for this goal run ${[...new Set(r.also.map(p=>p.days))].join(' or ')} days a week, not ${dy}.`);else why.push(`No pre-built program fits "${GN[g]}" with ${kitText(K).toLowerCase()}, ${dy} days a week, at your level.`);if(r.close.length&&!r.also.length)why.push('The closest ones you can do now are below, but they are not that goal.')}
  const H=r.hid,hid=[H.kit&&`${H.kit} need kit you don't have`,H.days&&`${H.days} need more days`,H.level&&`${H.level} ${H.level>1?'are':'is'} for a different experience level`].filter(Boolean);
  const cards=[...(r.best?[pCard(r.best,'Best fit for you',1)]:[]),...r.also.map(p=>pCard(p,'Fits your goal')),...(r.best?[]:r.close.slice(0,3).map(p=>pCard(p,'Closest you can do now')))],rows=[...(r.best?r.close:r.close.slice(3)),...r.other];
@@ -1498,11 +1509,203 @@ function logPlanned(note,when){const p=prog(),a=S.active;const wd=whenDate(when|
  D.ex.forEach((x,i)=>{const e=E[i],l=e?lastFor(e.n):null,rr=e?range(e.reps):null;x.sets.forEach((s,j)=>{if(!s[2]){s[0]=noW(x.n)?'':(l&&l[j]&&l[j][0])||(l&&l.length?l[l.length-1][0]:'')||'';if(e)s[1]=rr?String(rr.lo):e.reps}s[2]=1})});
  const hadSample=S.logs.some(l=>l.sample);
  if(hadSample){S.logs=S.logs.filter(l=>!l.sample);S.bw=S.bw.filter(b=>!b.sample);if(a.week>1){const k=dkey();a.week=1;S.drafts[dkey()]=D;delete S.drafts[k]}}
- const before=bests();
- const L={id:Date.now(),date:wd,pid:p.id,week:a.week,day:a.day,name:dayName(p,a.week,a.day),notes:note||own(D.notes)||'Done as planned',dur:mins,quick:1,planned:1,ex:D.ex.map(x=>({n:x.n,sets:x.sets.map(s=>[...s]),...(String(x.note||'').trim()?{note:x.note.trim()}:{})}))};
- stamp(L);if(!QUIET){WHEN='today';WHENDATE=''}S.logs.push(L);S.logs.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.id-y.id);delete S.drafts[dkey()];const after=bests();
+ const before=bests(),BL=bpLog(D);
+ const L={id:Date.now(),date:wd,pid:p.id,week:a.week,day:a.day,name:dayName(p,a.week,a.day),notes:note||own(D.notes)||'Done as planned',dur:mins,quick:1,planned:1,ex:BL.ex.map(x=>({n:x.n,sets:x.sets.map(s=>[...s]),...(String(x.note||'').trim()?{note:x.note.trim()}:{})}))};
+ if(BL.ids.length)L.bp=BL.ids;stamp(L);if(!QUIET){WHEN='today';WHENDATE=''}S.logs.push(L);S.logs.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.id-y.id);delete S.drafts[dkey()];const after=bests();
  const prs=Object.keys(after).filter(k=>after[k].date===L.date&&(!before[k]||after[k].v>before[k].v+.01)&&L.ex.some(x=>x.n===k)).map(k=>({n:k,w:after[k].w,r:after[k].r,e1rm:Math.round(after[k].v),first:!before[k]}));
  advance();return {ok:true,log:L,late:!!L.late,back:!!L.back,date:L.date,active:S.active,clearSample:hadSample,name:L.name,program:p.name,week:L.week,sets:setsDone(L),volume:Math.round(vol(L)),unit:unit(),mins,prs}}
+// ---------- bulletproofing: 4-week add-on blocks for one body part ----------
+// S.bp = [{id, at (when it was started), keep (1 = finished, kept going once a week)}], up to 3 at a time. Nothing in the main program changes.
+// A block is 12 sessions, 3 a week. bpWeek() picks which of the week's sessions it joins and exsNow() adds the work to those sessions; when fewer than
+// three suit it, the block simply takes longer. Progress is counted from the logs (l.bp = the blocks trained in that session), so deleting or editing
+// a log stays right. Sources: training/bulletproof-research.md
+// New exercises: name | muscle | how to | kit (house, db, bar, band, bench, gym; empty = nothing) | 1 = no weight to log
+const BPLIB=`Short foot hold | Feet | Stand barefoot. Pull the ball of your foot towards your heel so the arch lifts, without curling your toes. | | 1
+Towel toe curl | Feet | Foot flat on a towel. Scrunch it towards you with your toes, then spread your toes wide. | house | 1
+Toe yoga | Feet | Foot flat. Lift only your big toe, then only the other four. Slow and clumsy is normal at first. | | 1
+Toe walk | Feet | Walk tall on the balls of your feet with your heels as high as they go. | | 1
+Single-leg balance | Ankles | Stand on one foot with a soft knee. Stand next to a wall so you can catch yourself. | | 1
+Knee-to-wall rock | Ankles | Foot a few centimetres from a wall. Drive your knee over your toes to touch it, heel down. | | 1
+Tibialis raise | Ankles | Lean back on a wall, feet a step out, legs straight. Pull your toes up to your shins, lower slowly. | | 1
+Hop and stick | Ankles | Small hop forward on one leg. Land softly and freeze for 2 seconds, knee over toes. | | 1
+Spanish squat hold | Quads | Thick band behind both knees, fixed to a post. Sit back with upright shins and hold. | band | 1
+Step-down | Quads | Stand on a step on one leg. Lower the other heel to the floor for 3 seconds, knee in line with your toes. | house |
+Reverse Nordic | Quads | Kneel tall on something soft. Lean back in one line from knee to shoulder, then pull yourself up. Go only as far as you control. | | 1
+Side-lying adductor raise | Adductors | Lie on your side, top foot on the floor in front. Lift the bottom leg straight up and lower slowly. | | 1
+90/90 hip switch | Hips | Sit with both knees bent at 90 degrees. Rotate your knees from one side to the other, chest tall. | | 1
+Side-lying hip raise | Hips | Lie on your side, legs straight. Lift the top leg with your toes pointing slightly down. | | 1
+Banded lateral walk | Hips | Band above your knees, slight squat. Step sideways without letting your knees fall in. | band | 1
+Standing knee drive hold | Hips | Lift one knee above hip height and hold it there without leaning back. | | 1
+Long-lever bridge hold | Hamstrings | Glute bridge with your feet walked out, knees nearly straight. Hips high, dig your heels in. | | 1
+McGill curl-up | Core | One knee bent, hands under your lower back. Lift head and shoulders a few centimetres and hold 8 seconds. | | 1
+Bird dog | Core | Hands and knees. Reach opposite arm and leg, hold 5 seconds, and keep your back still. | | 1
+Suitcase carry | Core | Carry one heavy weight in one hand and walk tall without leaning. Swap sides. | db |
+Band pull-apart | Shoulders | Arms straight in front. Pull the band to your chest and squeeze your shoulder blades. | band | 1
+Cable external rotation | Shoulders | Elbow tucked to your side at 90 degrees. Rotate your hand outwards, return slowly. | gym |
+Band external rotation | Shoulders | Elbow tucked to your side at 90 degrees. Rotate your hand outwards, return slowly. | band | 1
+Side-lying dumbbell external rotation | Shoulders | Lie on your side, top elbow tucked in. Rotate a light dumbbell up, lower for 3 seconds. | db |
+Wall slide | Shoulders | Forearms on a wall. Slide them up as you push the wall away, ribs down. | | 1
+Band face pull | Shoulders | Band at face height. Pull to your forehead, elbows high, and turn your hands back. | band | 1
+Scapular push-up | Shoulders | Push-up position, arms straight. Let your shoulder blades meet, then push the floor away. | | 1
+Wrist curl | Forearms | Forearm on your thigh, palm up. Curl the weight up, lower for 3 seconds. | db |
+Reverse wrist curl | Forearms | Forearm on your thigh, palm down. Lift with help from the other hand, lower alone for 3 seconds. | db |
+Dumbbell forearm rotation | Forearms | Hold one end of a light dumbbell, elbow at 90 degrees. Turn palm up, then palm down, slowly. | db |
+Self-resisted wrist curl | Forearms | Palm up. Press down with the other hand while the wrist slowly curls and lowers. | | 1
+Self-resisted wrist extension | Forearms | Palm down. Press down with the other hand while the wrist slowly lifts and lowers. | | 1
+Self-resisted forearm rotation | Forearms | Hold your own wrist. Turn palm up and palm down against the resistance. | | 1
+Chin tuck | Neck | Stand tall. Slide your head straight back to make a double chin, hold 5 seconds. | | 1
+Neck curl | Neck | Lie on your back. Tuck your chin, then lift your head and look at your feet. Lower slowly. | | 1
+Plate neck curl | Neck | Lie on a bench, head off the end, light plate on a towel on your forehead. Tuck and curl up, lower slowly. | gym |
+Prone neck extension | Neck | Lie face down, head off the edge of a bed or bench. Lift your head level, no higher. | | 1
+Plate neck extension | Neck | Lie face down on a bench, head off the end, light plate on a towel held behind your head. Lift to level, lower slowly. | gym |
+Side neck raise | Neck | Lie on your side. Lift your head towards your top shoulder, lower slowly. | | 1
+Firm gum chew | Jaw | Sugar-free gum, firm but not hard. Slow, even chews, swapping sides every minute. | house | 1
+Resisted jaw open | Jaw | Fist under your chin. Open your mouth a little against light pressure, hold 5 seconds, close slowly. | | 1
+Single-leg calf raise test | Calves | One set on each leg, full height, one rep every 2 seconds. Stop when the height drops. | | 1
+Eyes-closed balance test | Ankles | One foot, hands on hips, eyes closed. Time it until you touch down. | | 1
+Wall sit test | Quads | Thighs level, back flat on the wall. Time it until you have to stand. | | 1
+Side plank test | Core | Feet stacked, hips high. Time it until your hips drop. | | 1
+Single-leg bridge test | Hamstrings | Heel on the floor, other leg straight. Count full reps until your hips stop reaching the top. | | 1
+Shoulder tap test | Shoulders | Push-up position, feet wide. Count how many times you can tap the opposite shoulder in 15 seconds. | | 1
+Dead hang test | Forearms | Hang from a bar with straight arms. Time it until your grip goes. | bar | 1
+Neck hold test | Neck | Lie on your back, chin tucked, head 2 cm off the floor. Time it until your chin pokes out. | | 1`;
+BPLIB.split('\n').forEach(l=>{const [n,m,c,k,w]=l.split('|').map(s=>s.trim());if(!EX[n])EX[n]={m,c,alt:[]};if(w)EX[n].nw=1;EVX[n]=k?[k]:[]});
+// One item: [when: 's' before the main work, 'e' after it, [choices, best first; ['name', reps for weeks 1-4] when it needs its own], sets for weeks 1-4, reps for weeks 1-4, rest, note]
+// legs:1 = tiring for the legs, so it stays off the day before hard legs or a hard or long run. test = [exercise, unit]
+const BP=[
+{id:'feet',name:'Feet',tag:'Arches, toes, landing',sum:'Strong arches and toes, so every step, jump and squat starts from a solid base.',test:['Single-leg calf raise test','reps'],
+ ex:[['s',['Short foot hold'],[2,2,2,2],['15 s/side','25 s/side','30 s/side','40 s/side'],15,'barefoot'],
+  ['e',['Towel toe curl','Toe yoga'],[1,1,2,2],['10/side','15/side','20/side','20/side'],20,'barefoot'],
+  ['e',['Single-leg calf raise'],[2,2,2,2],['8-12/side','10-15/side','10-15/side','12-20/side'],45,'finish over your big toe; lower for 3 seconds'],
+  ['e',['Toe walk'],[1,1,1,1],['30 s','30 s','40 s','45 s'],30,'']],
+ why:['In a trial of 118 recreational runners, 8 weeks of foot training led to about 2.4 times fewer running injuries over a year. The benefit showed after 4 to 8 months, so keep it going once a week after the block (Taddei et al. 2020).'],
+ care:'Cramp in the arch is normal in week 1. Stop for sharp heel pain.'},
+{id:'ankles',name:'Ankles',tag:'Fewer rolls, stronger calves',sum:'Balance, calves and shins, so you are less likely to roll an ankle and quicker to catch it when you do.',test:['Eyes-closed balance test','seconds'],
+ ex:[['s',['Knee-to-wall rock'],[1,1,1,1],['10/side','12/side','12/side','15/side'],0,'heel stays down'],
+  ['s',['Single-leg balance'],[1,2,2,2],['30 s/side','30 s/side','30 s/side','40 s/side'],15,['eyes open','turn your head side to side','eyes closed','eyes closed, or on a folded towel']],
+  ['s',['Hop and stick'],[0,2,2,2],['5/side','4/side','6/side','6/side'],30,'soft, quiet landings'],
+  ['e',[['Standing calf raise','10-15','10-15','8-12','8-12'],'Single-leg calf raise'],[2,2,2,2],['8-12/side','10-15/side','12-15/side','15-20/side'],45,'full stretch at the bottom, 1 second pause at the top'],
+  ['e',['Tibialis raise'],[1,1,2,2],['12-15','15-20','20-25','20-25'],30,'']],
+ why:['Balance training cut ankle sprains by about 35% across 7 trials and 3,726 people (2015 meta-analysis). A 2023 review found about 40%.','It helps most if you have sprained that ankle before.'],
+ care:'Rolled it in the last few weeks? Get it checked and skip the hops until you can hop without pain.'},
+{id:'knees',name:'Knees',tag:'Quads, tendons, control',legs:1,sum:'Stronger quads and tendons, and better control on one leg, for squats, stairs, running and landing.',test:['Wall sit test','seconds'],
+ ex:[['s',['Spanish squat hold','Wall sit'],[2,2,2,3],['30 s','40 s','40 s','45 s'],45,'hard but pain-free'],
+  ['e',['Step-down','Split squat'],[2,2,2,2],['6-8/side','8-10/side','8-10/side','10-12/side'],45,'lower for 3 seconds'],
+  ['e',['Reverse Nordic'],[1,2,2,2],['5','6','8','8'],60,'only as far as you control'],
+  ['e',[['Lying leg curl','10-12','10-12','8-12','8-12'],'Sliding leg curl','Single-leg glute bridge'],[1,2,2,2],['8','10','10-12','12'],45,'']],
+ why:['Weak quads were a risk factor for pain around the kneecap in military recruits (2019 review).','Training programs that mix strength, landing and control cut knee injuries by about 27% and ACL injuries by about half (2015 meta-analysis). This block borrows from them but is not one of the exact programs tested.'],
+ care:'An ache up to 3 out of 10 that is gone by the next morning is fine. Swelling, locking or giving way needs a physio.'},
+{id:'hips',name:'Hips and groin',tag:'Adductors, glutes',legs:1,sum:'Inner thighs and glutes that hold up to sprinting, changing direction and heavy squats.',test:['Side plank test','seconds'],
+ ex:[['s',['90/90 hip switch'],[1,1,1,1],['6/side','8/side','8/side','10/side'],0,'slow'],
+  ['e',['Copenhagen plank',['Side-lying adductor raise','10-12/side','12-15/side','15/side','20/side']],[2,2,2,3],['10 s/side','15 s/side','20 s/side','25 s/side'],45,'bend the top knee to make it easier'],
+  ['e',['Banded lateral walk','Side-lying hip raise'],[1,2,2,2],['10/side','12/side','15/side','15/side'],30,''],
+  ['e',['Standing knee drive hold'],[1,1,2,2],['15 s/side','20 s/side','25 s/side','30 s/side'],15,'']],
+ why:['Footballers who did one adductor exercise, the Copenhagen, had 41% lower risk of groin problems over a season (652 players, Harøy et al. 2019).'],
+ care:'Copenhagens make you very sore at first, so week 1 is short on purpose.'},
+{id:'hams',name:'Hamstrings',tag:'Sprint-proof',legs:1,sum:'Hamstrings that are strong when they are stretched, which is when they tear.',test:['Single-leg bridge test','reps'],
+ ex:[['e',['Nordic hamstring curl','Bridge walkout'],[2,2,3,3],['3','4','5','6'],90,'lower as slowly as you can, push back up with your hands'],
+  ['e',[['Romanian deadlift','8-10','8-10','8','6-8'],['Dumbbell Romanian deadlift','10-12','10-12','8-12','8-12'],'Single-leg Romanian deadlift'],[2,2,2,2],['8/side','10/side','10/side','12/side'],75,'2-3 reps in reserve'],
+  ['e',['Long-lever bridge hold'],[1,2,2,2],['20 s','20 s','30 s','40 s'],30,'']],
+ why:['Programs that include the Nordic curl roughly halved hamstring injuries across 8,459 athletes (van Dyk et al. 2019).'],
+ care:'Expect real soreness after the first two sessions. Do not start this in race week.'},
+{id:'back',name:'Lower back',tag:'A trunk that does not give',sum:'A trunk that stays solid under a bar, in a chair and picking things up.',test:['Side plank test','seconds'],
+ ex:[['s',['Bird dog'],[2,2,2,2],['5/side','6/side','8/side','8/side'],15,'5 second holds'],
+  ['e',['McGill curl-up'],[2,2,2,2],['4/side','5/side','6/side','6/side'],20,'8 second holds'],
+  ['e',['Side plank'],[2,2,2,2],['15 s/side','25 s/side','30 s/side','40 s/side'],20,''],
+  ['e',[['Back extension','10','12','12-15','15'],'Superman hold'],[1,2,2,2],['20 s','25 s','30 s','30 s'],45,'squeeze your glutes, no jerking'],
+  ['e',['Suitcase carry','Backpack carry'],[0,1,1,2],['30 s/side','30 s/side','40 s/side','40 s/side'],45,'walk tall']],
+ why:['Exercise, with or without education, cut episodes of low back pain across 21 trials and 30,850 people (JAMA Internal Medicine 2016). No single exercise was the magic one: doing it regularly was.'],
+ care:'Pain down a leg, numbness or weakness: see a doctor before you train it.'},
+{id:'shoulders',name:'Shoulders',tag:'Rotator cuff, upper back',sum:'Balance out all the pressing: rotator cuff and shoulder blades that keep the joint happy.',test:['Shoulder tap test','taps'],
+ ex:[['s',['Band pull-apart','Wall slide'],[2,2,2,2],['12','15','15','20'],15,''],
+  ['e',['Cable external rotation','Band external rotation','Side-lying dumbbell external rotation','Prone Y-T-W raise'],[2,2,3,3],['12','12-15','12-15','15'],30,'light and strict'],
+  ['e',['Face pull','Band face pull','Prone swimmer'],[2,2,2,2],['12-15','12-15','15','15'],45,''],
+  ['e',['Scapular push-up'],[1,2,2,2],['8','10','12','15'],30,'']],
+ why:['Elite handball players who did a shoulder program in their warm-up had 28% lower risk of shoulder problems over a season (660 players, Andersson et al. 2017). It covered the same areas: rotation strength, shoulder blades and range.'],
+ care:'Keep it light. If you have to swing the weight, it is too heavy.'},
+{id:'elbows',name:'Elbows and wrists',tag:'Grip, forearms',sum:'Forearms and grip that keep up with your pulls, and tendons that cope with the load.',test:['Dead hang test','seconds'],
+ ex:[['e',['Reverse wrist curl','Self-resisted wrist extension'],[2,2,3,3],['12','15','12-15','15'],45,'lower for 3 seconds'],
+  ['e',['Wrist curl','Self-resisted wrist curl'],[1,2,2,2],['12','15','15','15-20'],30,''],
+  ['e',['Dumbbell forearm rotation','Self-resisted forearm rotation'],[1,1,1,1],['10/side','10/side','12/side','15/side'],30,'light'],
+  ['e',['Dead hang','Towel wring hold'],[1,2,2,2],['20 s','25 s','30 s','40 s'],60,'']],
+ why:['Adding slow lowering work eased pain and improved strength in people with tennis elbow (6 studies, 429 people, Yoon et al. 2021). That is treatment evidence: using it to prevent elbow pain is a sensible guess, not proven.'],
+ care:'A mild ache is fine. Pain that lingers into the next day means halve the weight.'},
+{id:'neck',name:'Neck',tag:'Thicker, stronger',sum:'A stronger, thicker neck. It frames your face and helps your head resist a knock.',test:['Neck hold test','seconds'],
+ ex:[['s',['Chin tuck'],[1,1,1,1],['8','10','10','12'],0,'5 second holds'],
+  ['e',[['Plate neck curl','15-20','15-20','15-20','15-20'],'Neck curl'],[1,2,2,2],['10','12','15','20'],45,'always 3 or more in reserve'],
+  ['e',[['Plate neck extension','15-20','15-20','15-20','15-20'],'Prone neck extension'],[1,2,2,2],['10','12','15','20'],45,'always 3 or more in reserve'],
+  ['e',['Side neck raise'],[1,1,1,1],['8/side','10/side','12/side','15/side'],30,'']],
+ why:['Squats, deadlifts, rows and shrugs did not grow the neck in a 12-week study. Direct neck work, 3 times a week, did (Conley et al. 1997).','Young athletes who got concussed tended to have weaker, thinner necks. That is a link, not proof that training prevents it.'],
+ care:'Start lighter than feels useful: 1.25 kg is plenty at first. No jerking, no neck bridges. Stop for dizziness, tingling or headaches.'},
+{id:'jaw',name:'Jaw',tag:'Chewing muscles, jawline',sum:'Work your chewing muscles for a stronger jaw, plus the neck that frames it.',test:null,
+ ex:[['e',['Neck curl'],[1,2,2,2],['10','12','15','20'],30,'3 or more in reserve'],
+  ['e',['Resisted jaw open'],[1,1,2,2],['8','10','10','12'],20,'light pressure, 5 second holds'],
+  ['e',['Firm gum chew','Chin tuck'],[1,1,1,1],['5 min','6 min','8 min','10 min'],0,'after training, never while you lift or run']],
+ why:['Two months of daily gum chewing raised bite force in a trial of older adults (Kashiwazaki et al. 2023). Strength is the solid part.','Whether it visibly changes your jaw is not proven. Bigger chewing muscles widen the lower face, so be sure that is the look you want.','For most people the jawline comes mainly from body fat and neck, which is why neck work is in here.'],
+ care:'Skip this one if your jaw clicks, locks or hurts, if you grind your teeth, or with recent dental work. Stop if you get jaw pain or headaches. More is not better here.'}];
+const BPX=Object.assign(Object.create(null),Object.fromEntries(BP.map(b=>[b.id,b]))),BPN=12,BPMAX=3;
+// link the choices, so Swap offers them
+BP.forEach(b=>b.ex.forEach(x=>{const n=x[1].map(c=>Array.isArray(c)?c[0]:c);n.forEach(a=>n.forEach(c=>{if(a!==c&&EX[a]&&!EX[a].alt.includes(c))EX[a].alt.push(c)}))}));
+const bpList=()=>(Array.isArray(S.bp)?S.bp:[]).filter(b=>b&&BPX[b.id]);
+const bpGet=id=>bpList().find(b=>b.id===id);
+const bpDone=b=>S.logs.filter(l=>Array.isArray(l.bp)&&l.bp.includes(b.id)&&(l.at||l.date)>=b.at).length;
+const bpOver=b=>!b.keep&&bpDone(b)>=BPN;
+const bpStage=b=>b.keep?3:Math.min(3,Math.floor(bpDone(b)/3));
+// What the person can use in this session: the gym's kit when the session itself needs a gym, otherwise what they have at home
+function bpKit(E){return E.some(e=>kitOf(e.n).k.includes('gym'))?kitSet({k:'gym'}):kitSet(S.kit&&S.kit.k!=='gym'?S.kit:{k:'home',have:[]})}
+// The block's items for one session. st = week 0-3, H = kit, light = a deload week, have = names already in the session
+function bpItems(id,st,H,o={}){const out=[];BPX[id].ex.forEach(([when,ch,sets,reps,rest,note])=>{let n=sets[st];if(!n)return;if(o.light)n=Math.max(1,Math.ceil(n/2));
+  const c=ch.find(c=>can(Array.isArray(c)?c[0]:c,H));if(!c)return;const nm=Array.isArray(c)?c[0]:c;if((o.have||[]).includes(nm))return;
+  out.push({orig:nm,n:nm,sets:n,reps:Array.isArray(c)?c[st+1]:reps[st],rest,note:Array.isArray(note)?note[st]:note,bp:id,bs:when==='s'?1:0})});
+ const t=BPX[id].test;if(o.test&&t&&can(t[0],H))out.unshift({orig:t[0],n:t[0],sets:1,reps:t[1]==='seconds'?'Max time':'Max '+t[1],rest:60,note:'type your '+t[1]+(/single|side|balance/i.test(t[0])?' on your weaker side':'')+'. You repeat this at the end of the block',bp:id,bs:out.some(x=>x.bs)?1:0});return out}
+function bpMins(L){let t=0;L.forEach(e=>{const r=String(e.reps),k=/side/.test(r)?2:1,m=r.match(/(\d+)\s*min/),s=r.match(/(\d+)\s*s\b/),q=r.match(/(\d+)(?:-(\d+))?/);t+=e.sets*((m?m[1]*60:(s?+s[1]:q?(+(q[2]||q[1]))*3.5:45)*k)+e.rest)});return Math.max(2,Math.round(t/60))}
+// Which sessions of a week each block joins: {session index: [block ids]}. Same answer every time for the same week, so the plan can show it.
+function bpWeek(p,w){const out={},L=bpList().filter(b=>!bpOver(b));if(!L.length)return out;const ph=phaseOf(p,w),ds=daysFor(p,w)||[];
+ if(/taper|race|test|peak week|fight week|meet week/i.test(ph[0])||p.raceDate&&w>=p.weeks)return out;
+ const D=ds.map((d,i)=>{const E=exsFor(p,w,i);return{E,race:fpRace(d),t:dayType(E,d[0]),raw:[d[0],E.map(e=>[e.n,e.sets,e.reps,e.rest,e.note])]}}),W=spWeek(D.map(d=>d.raw)),at={};
+ W.forEach((x,k)=>x.forEach(s=>{at[s.k]=k;D[s.k].legs=(s.mus.legs||0)>=5;D[s.k].hard=s.hard||D[s.k].t==='long'||D[s.k].t==='hiit'}));
+ const tired=k=>W[(k+1)%7].some(s=>D[s.k].legs||D[s.k].hard),load=D.map(()=>0);
+ L.forEach(b=>{const a=BPX[b.id],got=[];for(let n=0;n<(b.keep?1:3);n++){let best=-1,bs=-99;D.forEach((d,i)=>{if(d.race||at[i]==null||load[i]>1||got.some(g=>at[g]===at[i]))return;
+    let s=(d.t==='strength'?3:d.t==='long'||d.t==='hiit'?-1:1)-load[i]*2;const near=got.some(g=>{const x=Math.abs(at[g]-at[i]);return x===1||x===6});if(near)s-=a.legs?4:2;
+    if(a.legs){if(d.legs)s+=2;if(tired(at[i]))s-=3}if(s>bs){bs=s;best=i}});
+   if(best<0||bs<-3)break;got.push(best);load[best]++}
+  got.forEach(i=>(out[i]=out[i]||[]).push(b.id))});return out}
+// today's bulletproofing work, after the person's own "not today" or "add it today" choices (D.bpx) and swaps
+function bpNow(E,D){const L=bpList();if(!L.length)return [];const p=prog(),a=S.active,on=bpWeek(p,a.week)[a.day]||[],x=D.bpx||{},H=bpKit(E),light=/deload|lighter|recovery/i.test(phaseOf(p,a.week)[0]),have=E.map(e=>e.n),t=D.tsw||{},out=[];
+ L.forEach(b=>{if(bpOver(b)||!(b.id in x?x[b.id]:on.includes(b.id)))return;const n=bpDone(b),test=!b.keep&&(n===0||n===BPN-1);
+  bpItems(b.id,bpStage(b),H,{light,have,test}).forEach(e=>{have.push(e.n);const s=t[e.orig]||S.swap[p.id+'|'+e.orig];if(s&&s!==e.n){e.n=s;if(t[e.orig])e.today=1}out.push(e)})});return out}
+// the blocks trained in a finished session, and its exercises without the add-on work that was left undone
+function bpLog(D){const E=exsNow(),ok=x=>x&&x.sets.some(s=>s[2]),ids=[...new Set(E.filter((e,i)=>e.bp&&ok(D.ex[i])).map(e=>e.bp))];return{ids,ex:D.ex.filter((x,i)=>!(E[i]&&E[i].bp)||ok(x))}}
+// first and last test result of this run: [before, after] or null
+function bpTest(b){const t=BPX[b.id].test;if(!t)return null;const v=S.logs.filter(l=>!l.planned&&(l.at||l.date)>=b.at).map(l=>{const x=(l.ex||[]).find(e=>e.n===t[0]);return x?parseFloat((x.sets.find(s=>s[2])||[])[1]):NaN}).filter(n=>n>0);return v.length>1?[v[0],v.at(-1),t[1]]:null}
+const bpWk=b=>b.keep?'Once a week':`Week ${bpStage(b)+1} of 4 · ${bpDone(b)} of ${BPN} sessions done`;
+const bpHead=(id,E,when)=>{const b=bpGet(id),L=E.filter(e=>e.bp===id&&!!e.bs===(when==='s')),both=E.some(e=>e.bp===id&&e.bs)&&E.some(e=>e.bp===id&&!e.bs);
+ return `<div class="bph"><div><small>${when==='s'?'Before you start':'To finish'} · ~${bpMins(L)} min</small><b>Bulletproof: ${esc(BPX[id].name)}</b>${when==='e'&&both?'':`<span>${bpWk(b)}</span>`}</div>${when==='e'&&both?'':`<button class="link small" data-act="bpskip" data-id="${id}">Not today</button>`}</div>`};
+const bpGroup=(E,D,when)=>[...new Set(E.filter(e=>e.bp&&!!e.bs===(when==='s')).map(e=>e.bp))].map(id=>bpHead(id,E,when)+E.map((e,i)=>e.bp===id&&!!e.bs===(when==='s')?exCard(e,i,D):'').join('')).join('');
+// the blocks that aren't in today's session, a finished one, or the way in when there are none
+function bpRow(E){const L=bpList();if(!L.length)return '<button class="btn ghost wide" data-act="bpgo" style="margin-top:10px">Bulletproof a body part</button>';const p=prog(),a=S.active,Wk=bpWeek(p,a.week),ds=daysFor(p,a.week);
+ return L.map(b=>{const n=esc(BPX[b.id].name);if(bpOver(b))return `<div class="bpr"><span><b>${n} block done</b>${(t=>t?`<small>${t[0]} to ${t[1]} ${t[2]}</small>`:'')(bpTest(b))}</span><button class="link small" data-act="bp" data-id="${b.id}">What next?</button></div>`;
+  if(E.some(e=>e.bp===b.id))return '';const nx=ds.map((d,i)=>i).filter(i=>i!==a.day&&(Wk[i]||[]).includes(b.id)&&!doneIn(p,a.week,i))[0];
+  return `<div class="bpr"><span><b>${n} is not in this session</b>${nx!=null?`<small>Next: ${esc(sName(ds[nx][0]))}</small>`:''}</span><button class="link small" data-act="bpadd" data-id="${b.id}">Add it</button></div>`}).join('')}
+function bpBox(){const el=$('bps');if(!el)return;const L=bpList();el.innerHTML=`<h2>Bulletproof</h2><p class="muted" style="margin-top:6px">Pick a body part. A 4-week block of short extra work joins the sessions you already do, 3 times a week.</p>
+ ${L.map(b=>`<button class="nx" data-act="bp" data-id="${b.id}" style="margin:12px 0 0"><span>${esc(BPX[b.id].name)}<small>${bpOver(b)?'Block done':bpWk(b)}</small></span><b>${bpOver(b)?'What next?':'Open'}</b></button>`).join('')}
+ <div class="bpg">${BP.filter(b=>!bpGet(b.id)).map(b=>`<button data-act="bp" data-id="${b.id}"><b>${esc(b.name)}</b><small>${esc(b.tag)}</small></button>`).join('')}</div>`}
+let BPV='';
+function bpOpen(id,v){const a=BPX[id];if(!a)return;const b=bpGet(id),over=b&&bpOver(b),p=prog(),w=S.active.week,gymAny=daysFor(p,w).some((d,i)=>exsFor(p,w,i).some(e=>kitOf(e.n).k.includes('gym')));BPV=v||(gymAny?'gym':'home');
+ const H=BPV==='gym'?kitSet({k:'gym'}):kitSet(S.kit&&S.kit.k!=='gym'?S.kit:{k:'home',have:[]}),W=[0,1,2,3].map(s=>bpItems(id,s,H)),st=b?bpStage(b):0,by={};W.forEach((L,s)=>L.forEach(e=>(by[e.n]=by[e.n]||[])[s]=e));
+ // where it would land in this week's sessions, worked out on a copy
+ let where='';if(!over){const keep=S;try{S={...S,bp:b?S.bp:[...bpList(),{id,at:new Date().toISOString()}]};const k=bpWeek(p,w),ds=daysFor(p,w),I=ds.map((d,i)=>i).filter(i=>(k[i]||[]).includes(id));
+   where=I.length?`Joins ${I.map(i=>`<b>${esc(sName(ds[i][0]))}</b>`).join(', ')} each week, about ${bpMins(W[st])} minutes a time.${!(b&&b.keep)&&I.length<3?` That is ${I.length} a week, so the block takes about ${Math.ceil((BPN-(b?bpDone(b):0))/I.length)} weeks.`:''}`:'Nothing is added this week, because of your race, taper or how full your sessions are. You can still add it to any session yourself.'}catch(e){}finally{S=keep}}
+ const t=b&&bpTest(b),full=!b&&bpList().filter(x=>!bpOver(x)).length>=BPMAX;
+ dlg(`<div class="dh"><h3>Bulletproof: ${esc(a.name)}</h3>${X_('close')}</div>${b?`<p><span class="tag g">${over?'Block done':bpWk(b)}</span></p>`:''}
+ ${over?`<p style="margin-top:12px">${t?`Your test went from <b>${t[0]}</b> to <b>${t[1]} ${t[2]}</b>. `:''}Once a week is a good way to hold on to it.</p><div class="acts" style="margin-top:14px;display:grid;gap:8px"><button class="btn" data-act="bpkeep" data-id="${id}">Keep it going once a week</button><button class="btn ghost" data-act="bpstart" data-id="${id}">Run the 4 weeks again</button><button class="btn ghost" data-act="bpstop" data-id="${id}">I'm finished with it</button></div>`
+ :`<p style="margin-top:${b?12:0}px">${esc(a.sum)}</p>${where?`<p class="small" style="margin-top:10px">${where}</p>`:''}
+ <div class="seg" role="group" aria-label="Where you train" style="margin:16px 0 4px"><button data-act="bpv" data-id="${id}" data-v="gym" aria-pressed="${BPV==='gym'}">At the gym</button><button data-act="bpv" data-id="${id}" data-v="home" aria-pressed="${BPV==='home'}">Anywhere else</button></div>
+ <ul class="fp-x">${Object.entries(by).map(([n,L])=>{const f=L.find(Boolean),z=L[3]||f,s=e=>`${e.sets>1||!/min|s\b/.test(e.reps)?e.sets+' × ':''}${esc(e.reps.replace(/(\d)-(\d)/g,'$1–$2').replace('/side',' a side'))}`;return `<li><div><b>${esc(n)}</b><strong>${s(L[st]||z)}</strong></div><div class="fp-l"><span>${f.bs?'Before you start':'To finish'}${L[st]?'':' · from week 2'}</span>${st<3&&s(z)!==s(L[st]||z)?`<span>week 4: ${s(z)}</span>`:''}</div><p>${esc(EX[n]?.c||'')}</p></li>`}).join('')}</ul>
+ <div class="rule" style="margin-top:6px"><b>Go easy</b><span>${esc(a.care)}</span></div>
+ <div class="fp-ab" style="margin-top:14px"><details><summary>Does it work?${ICC('d')}</summary><div><ul class="why">${a.why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details></div>
+ ${b?`<button class="btn ghost wide" style="margin-top:16px" data-act="bpstop" data-id="${id}">Stop this block</button>`:full?`<p class="muted" style="margin-top:16px">You already have ${BPMAX} blocks going. Finish or stop one first, so the extra work stays small enough to recover from.</p>`:`<button class="btn wide" style="margin-top:16px" data-act="bpstart" data-id="${id}">Add to my program</button>`}`}`);$('dlg').scrollTop=0}
+// ---------- end bulletproofing ----------
 // ---------- the Lab's training week (hub.week.v1) follows the program you're doing ----------
 // Mon..Sun from the weekday labels on each session (unlabelled programs use the standard spread). Seeded weeks (src 'seed'
 // or none) are defaults and get overwritten; times are kept once the week is src 'forge' (they may have been adjusted); never touches a week they edited by hand in the Lab (src:'manual') until they tap "Use my program" there.
@@ -1874,14 +2077,21 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
   const D=draft();if(E.added){D.add[E.added-1].n=v}else if(t.dataset.scope==='today'){D.tsw=D.tsw||{};if(v===E.orig)delete D.tsw[E.orig];else D.tsw[E.orig]=v}
   else{const k=p.id+'|'+E.orig;const was=S.swap[k],n0=stacked(p,S.active.week).length;if(v===E.orig)delete S.swap[k];else S.swap[k]=v;const st=stacked(p,S.active.week);if(st.length>n0){if(was==null)delete S.swap[k];else S.swap[k]=was;toast('Not swapped: that makes '+st[0].t.replace(/^./,c=>c.toLowerCase())+'. Swap it for today only instead.');break}if(D.tsw)delete D.tsw[E.orig]}
   OPEN[i]=null;save();today();toast(t.dataset.scope==='today'||E.added?'Swapped to '+v+' for today':'Swapped to '+v+' for this program');break}
- case 'rmex':{const D=draft(),k=+t.dataset.k;if(D.add&&D.add[k]){const n=exsNow().length-(D.add.length-k);D.add.splice(k,1);D.ex.splice(n,1);save();today()}break}
+ case 'rmex':{const D=draft(),k=+t.dataset.k;if(D.add&&D.add[k]){const n=exsNow().findIndex(e=>e.added===k+1);D.add.splice(k,1);D.ex.splice(n,1);save();today()}break}
+ case 'bp':BPV='';bpOpen(t.dataset.id);break;
+ case 'bpv':{const y=$('dlg').scrollTop;bpOpen(t.dataset.id,t.dataset.v);$('dlg').scrollTop=y;break}
+ case 'bpgo':TDV=null;show('programs');$('bps').style.scrollMarginTop='140px';$('bps').scrollIntoView({block:'start'});break;
+ case 'bpstart':{const id=t.dataset.id;if(!BPX[id])break;S.bp=[...bpList().filter(b=>b.id!==id),{id,at:new Date().toISOString()}];save();dclose();show(VIEW);const on=VIEW==='today'?0:(bpWeek(prog(),S.active.week)[S.active.day]||[]).includes(id);toast(BPX[id].name+(on?' added. It starts with your next session':' added to your program'));break}
+ case 'bpkeep':{const b=bpGet(t.dataset.id);if(b){b.keep=1;save()}dclose();show(VIEW);toast('Kept going, once a week');break}
+ case 'bpstop':if(!t.dataset.sure&&bpGet(t.dataset.id)&&!bpOver(bpGet(t.dataset.id))){t.dataset.sure=1;t.textContent='Tap again to stop it. Your logs are kept';break}S.bp=bpList().filter(b=>b.id!==t.dataset.id);save();dclose();show(VIEW);toast(BPX[t.dataset.id].name+' taken off your program');break;
+ case 'bpskip':case 'bpadd':{const D=draft(),on=A==='bpadd';D.bpx={...(D.bpx||{}),[t.dataset.id]:on?1:0};OPEN={};NOPEN={};save();today();toast(BPX[t.dataset.id].name+(on?' added to this session':' left out today. It comes back next time'));break}
  case 'addex':dlg(`<div class="dh"><h3>Add an exercise</h3><button class="x" data-act="close" aria-label="Close">×</button></div><p class="small muted">Pick one or name your own. It gets its own history, bests and chart from today.</p>
   <label for="ax-n">Exercise</label><input id="ax-n" list="exlist" maxlength="60" placeholder="e.g. Cable crunch, or your own name" autocomplete="off">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><div><label for="ax-s">Sets</label><input id="ax-s" inputmode="numeric" value="3"></div><div><label for="ax-r">Reps</label><input id="ax-r" value="8-12"></div></div>
   <button class="btn wide" style="margin-top:14px" data-act="addex-ok">Add it</button>`);setTimeout(()=>$('ax-n')?.focus(),50);break
  case 'addex-ok':{const n=String(($('ax-n')||{}).value||'').replace(/[<>"]/g,'').trim().slice(0,60);if(!n){toast('Name the exercise first');break}
   const sets=Math.min(10,Math.max(1,parseInt(($('ax-s')||{}).value)||3)),reps=String(($('ax-r')||{}).value||'8-12').replace(/[<>"]/g,'').trim().slice(0,20)||'8-12';
-  const D=draft();D.add=D.add||[];D.add.push({n,sets,reps});save();dclose();today();const L=document.querySelectorAll('.ex');L[L.length-1]?.scrollIntoView({block:'center'});toast(n+' added');break}
+  const D=draft();D.add=D.add||[];D.add.push({n,sets,reps});save();dclose();today();$('ex'+exsNow().findIndex(e=>e.added===D.add.length))?.scrollIntoView({block:'center'});toast(n+' added');break}
  case 'fin-back':{dclose();const el=document.querySelector('.sr:not(.done):not(.head)');el?.scrollIntoView({block:'center'});break}
  case 'fin-ignore':dclose();finish.ok=1;finish($('finish')||t);break
  case 'fw':fwOpen();break;
