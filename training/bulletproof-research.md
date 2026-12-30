@@ -56,3 +56,10 @@ Only listed where it does something the block can't. Links are Amazon Australia 
 - **Barefoot shoes:** Ridge 2019 above. Whitin was the budget pick and Vivobarefoot Primus Lite IV the men's top pick, both with wide toe boxes, at https://www.outdoorgearlab.com/topics/shoes-and-boots/best-barefoot-shoes . Prices from https://adventureco.com.au/blogs/barefoot-hub/best-minimalist-shoes-australia-2026-barefoot-buyers-guide (a shop). Fast switching caused more bone stress in 36 runners: https://news.byu.edu/news/whoa-there-quick-switch-barefoot-shoes-can-be-bad-bone
 - **Balance board:** 522 athletes after a sprain, 22% against 33% re-sprained in a year. https://pmc.ncbi.nlm.nih.gov/articles/PMC2714677
 - **Left out:** neck harness, jaw trainers, FlexBar, Nordic strap: not needed, or not enough evidence.
+
+## Drawings, hold timer, "Something feels off" and the body map (30 December 2026)
+- **Drawings:** `MV` and `moveArt()`. Every move in a block has one. Drawn in code from joint angles, checked by eye against the written cue, not traced from photos. A new block move needs its own `MV` line.
+- **Hold timer:** any set written in seconds (up to 5 minutes). Does both sides, then ticks the set.
+- **Something feels off:** `S.sore`. A bit stiff changes nothing, "some moves" swaps, "most things" leaves out. Which moves load which part (`SORE`) is coaching judgement. Alex's rule: not soft, and never sends anyone to a physio unless it's absolutely necessary. So that only comes up for real warning signs the person picks themselves, or after 3 weeks at the worst level without improving.
+- **Training with some pain is fine:** 5 out of 10 or less, back to normal by next morning (https://pmc.ncbi.nlm.nih.gov/articles/PMC7905015). In long-term pain, exercise that hurt a bit did slightly better in the short term than pain-free exercise and no worse later (Smith 2017, https://nottingham-repository.worktribe.com/OutputFile/898375).
+- **Four steps or bone pain:** the Ottawa rules for an X-ray, https://www.aafp.org/pubs/afp/issues/2004/1015/p1535.html . The other warning signs are standard first-aid knowledge, not looked up one by one.
