@@ -458,7 +458,6 @@ footer{margin-top:24px;font-size:12px;color:var(--dim)}
 .tst b{font:600 16px var(--hser);color:var(--c);margin-right:8px}
 @keyframes in{from{transform:translateX(18px);opacity:0}}
 .hxsl{display:block;width:100%;margin:-4px 0 12px}
-#qticks:not(:empty){margin-top:14px;padding:6px 16px 8px;border:1px solid var(--line);border-radius:16px;background:var(--s1)}.qth{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0 2px}#qticks .linkb{min-height:44px}#qticks .xt span{overflow-wrap:anywhere}
 #dwin{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:var(--veil);text-align:center;padding:20px;overflow:auto}#dwin[hidden]{display:none}#dwin .in{width:min(360px,100%);animation:rise .45s ease-out}#dwin h2{font-size:clamp(25px,7.5vw,34px)}#dwin .num{margin:14px 0 18px}#dwin .num>b{display:inline-block;font:600 clamp(84px,26vw,120px)/1 var(--hser);color:var(--brass)}#dwin .num>span{display:block;font-size:14px;color:var(--soft)}#dwin p{margin:0 0 6px}#dwin .wkstrip{margin:0 0 18px}#dwin .wkstrip .t b{animation:dwpop .5s .5s cubic-bezier(.3,1.7,.5,1) both}#dwin .btn{margin-top:18px}@keyframes dwpop{from{transform:scale(.4)}}@media(prefers-reduced-motion:reduce){#dwin .in,#dwin .wkstrip .t b{animation:none}}
 .view:focus{outline:0}@media(max-width:350px){.seg.seg.soc button{font-size:12.5px;padding-inline:2px}.city .sk b{font-size:42px}.city .ov .rk{font-size:13px}.dayhd{flex-wrap:wrap;row-gap:0}.qc button{font-size:13px;padding-inline:4px}}
 #lvup{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:var(--veil);text-align:center;padding:20px}
@@ -948,7 +947,6 @@ footer{line-height:1.55}
 <div id="photodue"></div>
 <div id="dplan"></div>
 <div class="tiles" id="tiles"></div>
-<div id="qticks"></div>
 <div id="extras"></div>
 <div id="siegecta"></div>
 <div id="pushcta"></div>
@@ -2976,13 +2974,6 @@ function siegeBtn(){if(window.HERBTN)return HERBTN();const sg=get('sg.v1')||{},s
 return `<button class="sgcta" data-go="siege">${head('siege',44)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l4-3 4 3 4-3 4 3v12z"/><path d="M9 21v-5h6v5M4 9h16"/></svg><span><b>Siege</b><span>${left?`${left} raid${left===1?'':'s'} ready`:'Finish a directive for another raid'} · ${cr.toLocaleString()} credits</span></span><em>Play →</em></button>`}
 // everything due in the Dojo today, both halves
 const djDue=t=>[['dojo',S.R.ds],['sanctum',S.R.sn]].flatMap(([z,src])=>on(z,t)&&src?dueOn(src,t).map(h=>({z,n:h.n,ok:((src.done||{})[t]||[]).includes(h.id)})):[]);
-// Habits still to do, one tap each, right on Today. What suits this time of day comes first, and a tick stays put so a slip can be undone.
-let QTK={d:'',s:new Set()};
-function qTicks(t,Q){const el=$('qticks');if(!el)return;if(DEMO||Q.some(q=>q.floor)){same(el,'');return}if(QTK.d!==t)QTK={d:t,s:new Set()};
- const h=new Date().getHours(),ord=h<12?['am','any','pm']:h<17?['any','am','pm']:['pm','any','am'],rf=snReflectId({p:S.R.sn&&S.R.sn.h}),mi=snMindId({p:S.R.sn&&S.R.sn.h});
- const A=[['dojo','ds',S.R.ds,'std'],['sanctum','sn',S.R.sn,'sn']].flatMap(([z,k,src,qi])=>on(z,t)&&src&&Q.some(q=>q.id===qi&&!q.setup)?dueOn(src,t).map((x,i)=>({z,i,key:k+':'+x.id,n:x.n||'Untitled',ok:((src.done||{})[t]||[]).includes(x.id),s:ord.indexOf(DPSLOT(x.n||'')),go:k==='sn'&&x.id===rf?'Write it':k==='sn'&&x.id===mi?'Play it':''})):[]).sort((a,b)=>a.s-b.s);
- let room=4;const L=A.filter(x=>x.ok?QTK.s.has(x.key):room-->0),more=A.filter(x=>!x.ok).length-L.filter(x=>!x.ok).length;
- same(el,L.length?`<div class="qth"><b>Habits</b><span class="small muted">${A.filter(x=>x.ok).length} of ${A.length} done</span></div>${L.map(x=>`<button class="xt" data-tick="${esc(x.key)}" data-qt="1" aria-pressed="${x.ok}" style="--c:var(--${x.z})"><i>${x.ok?'✓':''}</i><span>${esc(x.n)}</span>${x.go&&!x.ok?`<em>${x.go}</em>`:''}</button>`).join('')}${more>0?`<button class="linkb" data-qs="${djp()}">${more} more</button>`:''}`:'')}
 function renderDay(Q,n,needN){
  const now=new Date(),t=today(),w=wkStart(t),zs=ZVON().map(z=>({z,...(zoneDay(z,Q)||{none:1})})).filter(x=>!x.none),done=zs.filter(x=>x.ok).length;
  $('dayt').textContent=now.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'short'});
@@ -3002,7 +2993,6 @@ function renderDay(Q,n,needN){
  const odd=zt.filter(x=>x.z!=='forge').length%2===1;if(odd&&!(!DEMO&&G.st&&zs.length<3)&&tl.length>1){const x=tl[tl.length-1];x.h=x.h.replace('class="tile','class="tile w')} // no gap beside a tile on its own
  const addT=!DEMO&&G.st&&zs.length<3?`<button class="tile add${zt.some(x=>x.z==='forge')===(zt.length%2===0)?'':' w'}" data-go="zones"><span class="tb">+ Add a zone</span><span class="ts">When you're ready for more</span></button>`:'';
  if(same($('tiles'),tl.map(x=>x.h).join('')+addT))requestAnimationFrame(()=>requestAnimationFrame(()=>{tl.forEach(x=>{const e=$('tiles').querySelector(`[data-z="${x.z}"]`);if(e)e.style.setProperty('--f',x.f);TF[x.z]=x.f})}));
- qTicks(t,Q);
  const E=Q.filter(q=>q.extra);same($('extras'),E.map(q=>`<button class="xt" data-q="${esc(q.id)}" aria-pressed="${!!q.ok}" style="--c:var(--${q.z})"><i>${q.ok?'✓':''}</i><span>${esc(q.t)}</span><em>+${q.xp}</em></button>`).join(''))}
 // ---------- Your day: today's sessions, meals, habits and money in order, fitted around wake, bed and work ----------
 // Worked out fresh from what each zone already holds, so nothing here is saved except G.dp (the person's own times). It never adds tasks of its own
@@ -3616,7 +3606,7 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();show(a.getAttribute('href').slice(1));return}
  const b=e.target.closest('button');if(!b||b.closest('#settings')||b.closest('#onb'))return;
  if(b.dataset.snap){openSnapKey(b.dataset.snap);return}
- if(b.dataset.tick){if(!DEMO){if(b.dataset.qt){QTK.s.add(b.dataset.tick);buzz()}tickSub(b.dataset.tick)}return}
+ if(b.dataset.tick){if(!DEMO)tickSub(b.dataset.tick);return}
  if(b.dataset.retry){READY[b.dataset.retry]=null;mount(b.dataset.retry,$('v-'+b.dataset.retry));return}
  if(b.dataset.people){CHAT=b.dataset.gopen||'';WF=b.dataset.gopen!=null?'groups':'people'}
  if(b.dataset.post){COMPO=1;WF='foryou'}
