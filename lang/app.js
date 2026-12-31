@@ -58,7 +58,7 @@ function speak(t,o={}){hush();const id=SAYID,loc=o.loc||P.locale,rate=o.rate||(o
  let cur=null,go=0,seen=0,idle=0,tries=0,at0=0;
  const fire=()=>{go=seen=idle=0;at0=Date.now();try{const u=cur=new SpeechSynthesisUtterance(t.replace(/…/g,' ')),[v,pi]=voiceOf(loc,o.loc?'':o.sex||(SC?SC.sex:''));u.lang=v?v.lang.replace('_','-'):loc;u.rate=rate;if(v)u.voice=v;u.pitch=pi;
   u.onstart=()=>{go=1};u.onboundary=e=>{if(u!==cur)return;go=1;if(e.name&&e.name!=='word')return;real=1;let j=0;while(j<at.length-1&&at[j+1]<=e.charIndex)j++;word(j)};u.onend=()=>u===cur&&end();u.onerror=e=>{if(u!==cur)return;if(!go&&e.error!=='not-allowed'&&id===SAYID)return again();end()};speak.u=u;speechSynthesis.speak(u)}catch(e){end()}};
- const again=()=>{if(tries++>1)return end();cur=null;at0=Date.now()+200;go=seen=0;clearTimeout(tm);tm=setTimeout(late,2200+est*1.6);try{speechSynthesis.cancel();speechSynthesis.resume()}catch(e){}setTimeout(()=>!done&&id===SAYID&&fire(),180)};
+ const again=()=>{speak.re=(speak.re||0)+1;if(tries++>1)return end();cur=null;at0=Date.now()+200;go=seen=0;clearTimeout(tm);tm=setTimeout(late,2200+est*1.6);try{speechSynthesis.cancel();speechSynthesis.resume()}catch(e){}setTimeout(()=>!done&&id===SAYID&&fire(),180)};
  wd=setInterval(()=>{if(id!==SAYID)return end();if(!cur)return;const s=speechSynthesis,busy=s.speaking||s.pending,ms=Date.now()-at0;if(s.speaking)seen++;if(go||seen>2&&!busy){if(busy)idle=0;else if(++idle>3)end()}else if(ms>(s.speaking?4000:busy?2000:1100))again()},100);
  fire()})}
 const mouth=v=>{if(RIG)RIG.talk(!!v);if(!v)pulse(0)};
