@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
-  <iq:application entry="SDCoach" id="4c528c1694884ac6908e280cfe5c883c" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0" name="@Strings.AppName" type="datafield" version="0.1.0">
+  <iq:application entry="SDCoach" id="4c528c1694884ac6908e280cfe5c883c" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0" name="@Strings.AppName" type="datafield" version="0.8.0">
     <iq:products>
       <iq:product id="fenix7"/>
       <iq:product id="fenix7s"/>
