@@ -1,6 +1,6 @@
 # Garmin watch app: setup
 
-The watch app shows the next week's planned sessions from the Forge: runs, rides, swims and gym. Press START and the session opens in the watch's own activity (Run, Bike, Bike Indoor, Pool Swim, Strength), which records it and saves to Garmin Connect (and Strava) as usual.
+The watch app shows the next week's planned sessions from the Forge: runs, rides, swims and gym. Press START and a run, ride or swim opens in the watch's own activity. A gym session runs inside this app, on its own screens. Both save to Garmin Connect (and Strava).
 
 ## Server (once)
 1. Supabase → **SQL Editor** → New query → paste all of `supabase/watch.sql` → **Run**.
@@ -25,6 +25,20 @@ No secrets to add.
 - Rides only get a power target when the plan states one with no "or by feel" option. Runs only get a pace target when the plan states a pace.
 - Everyone signed in can link a watch. Friends need the app put on their watch by cable once; after that their sessions arrive through their phone.
 - Unlink in the same place. It deletes the runs and the link from the server.
+
+## In the gym
+- **LAP** (bottom right): set done, which starts the rest. During a rest: go early. On a timed hold: start it.
+- **UP**: the plain activity screen. If you're on it when a set starts, it stays there for sets. A rest always takes over.
+- **DOWN**: the whole program. Pick an exercise to go to it, in any order.
+- **START** (top right): pause, undo the last set, skip an exercise, finish and save, or discard. Holding UP opens the same menu without pausing.
+- **Tap** during a rest: 30 more seconds. Tap during a set: the program.
+- If the app closes halfway, opening the same session within 3 hours offers Carry on. The first part is already saved, so the rest saves as a second activity.
+- On the day screen, hold UP on a gym session to open it in Garmin's own Strength instead.
+- It saves as a Strength activity with a lap per set and rest. An app can't write Garmin's own list of exercises and reps.
+- The week's gym sessions are fetched ahead, so the phone isn't needed at the gym.
+
+## SD Coach: one screen for runs and rides (`garmin-field/`)
+A data field for the watch's own Run and Bike. It shows the step, what's left, pace or power against the target, heart rate and what's next. Add it once per activity, in that activity's settings: Data Screens → Add New → a custom screen with 1 field → Connect IQ → SD Coach.
 
 ## Putting it on a friend's watch
 Run `~/garmin-tools/copy/gentle.sh <model>` on the owner's Mac (for example `fr265`), then plug the watch in. It waits 20 seconds, copies the app and checks it. No model means `fenix7`.
