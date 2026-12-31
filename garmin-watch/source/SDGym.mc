@@ -18,6 +18,7 @@ import Toybox.WatchUi;
 //   UP:      the plain activity screen (time, heart rate, clock). It stays for later sets if that's where you were.
 //   DOWN:    the whole program. Pick any exercise to go to it, in any order.
 //   START:   pause, change the weight or reps of a set, finish, undo, skip.
+//   Hold UP: log a warm-up set. Nobody has to: they're kept apart from the real sets.
 // Every set counts as done with the planned weight and reps unless they're changed (SDLift). Saving sends them to the Forge (result).
 // An exercise comes from the server as [name, sets, target, load, last time, rest s, hold s, group, sides, note, weight, reps, step, unit, place in the
 // day's plan, weight of the bar (0: not a barbell), best estimated max before today] (WK.guide in training/index.html). A weight or reps of 0 means it isn't known.
@@ -44,10 +45,6 @@ const PH_SET = 0;
 const PH_REST = 1;
 const PH_END = 2;
 
-const C_ORANGE = 0xFFAA00;
-const C_GREEN = 0x55FF55;
-const C_BLUE = 0x00AAFF;
-
 function clockOf(sec as Number) as String {
     if (sec < 0) { sec = 0; }
     if (sec >= 3600) { return (sec / 3600) + ":" + ((sec / 60) % 60).format("%02d") + ":" + (sec % 60).format("%02d"); }
@@ -60,19 +57,6 @@ function kgOf(v as Numeric) as String {
     return (c / 100) + (f == 0 ? "" : f % 10 == 0 ? "." + (f / 10) : "." + f.format("%02d"));
 }
 
-// what goes on each side of the bar: "25+5". Empty when the plates can't make it
-function sideOf(w as Numeric, bar as Numeric, unit as String) as String {
-    if (bar <= 0 || w < bar) { return ""; }
-    if (w == bar) { return "Just the bar"; }
-    var p = unit.equals("lb") ? [45, 35, 25, 10, 5, 2.5] : [25, 20, 15, 10, 5, 2.5, 1.25], r = (w - bar) / 2.0, t = "";
-    for (var i = 0; i < p.size(); i++) {
-        var n = 0, k = kgOf(p[i] as Numeric);
-        while (r > (p[i] as Numeric) - 0.001) { n++; r -= p[i] as Numeric; }
-        // three or more of the same: "3x25", so the list stays short enough to read
-        if (n > 0) { t += (t.length() > 0 ? "+" : "") + (n > 2 ? n + "x" + k : n == 2 ? k + "+" + k : k); }
-    }
-    return r > 0.01 ? "" : t;
-}
 // 6240 -> 6,240
 function commas(n as Number) as String { return n >= 1000 ? (n / 1000) + "," + (n % 1000).format("%03d") : n.toString(); }
 
@@ -110,6 +94,7 @@ class SDGym {
     var done as Array = [];                    // per step: 0 to do, 1 done, 2 skipped
     var restLen as Number = 0;                 // ms
     var lift as Array = [];                    // per step: [weight, reps]
+    var warms as Array = [];                   // warm-up sets logged: [place in the day's plan, weight, reps]
     private var _id as String;
     private var _before as Number = 0;         // minutes recorded before the app was closed and opened again
     private var _steps as Array = [];          // [exercise, set, side], in the order they're done
@@ -194,7 +179,7 @@ class SDGym {
         if (phase == PH_END) { save(); return; }
         var s = _session;
         if (s == null) { return; }
-        if (canUndo()) { keep(); }
+        if (canUndo() || warms.size() > 0) { keep(); }
         if (s.isRecording()) { s.stop(); }
         s.save();
         _session = null;
@@ -388,6 +373,19 @@ class SDGym {
         if (c.equals("+") || c.toNumber() != null) { return t; }
         return t.length() > 0 ? num + ", " + t : num;
     }
+    // the reps to do as [figure, label]: ["8", "REPS"], ["12", "REPS A SIDE"], ["Max", "REPS"]
+    function figure(i as Number) as Array {
+        var t = goalOf(i), c = t.find(" ");
+        if (t.length() == 0) { return ["Go", ""]; }
+        return c == null || c > 5 ? [t, ""] : [t.substring(0, c), (t.substring(c + 1, t.length()) as String).toUpper()];
+    }
+    // the rest of what's worth knowing: the plan's words that aren't a weight, and last time
+    function extra(i as Number) as String {
+        var e = exOf(i), t = e[E_LOAD] as String, last = e[E_LAST] as String, c = t.length() > 0 ? t.substring(0, 1) as String : "";
+        if (kg(i) > 0 && (c.equals("+") || c.toNumber() != null)) { t = ""; }
+        if (last.length() > 0) { t += (t.length() > 0 ? ", " : "") + last; }
+        return t.length() > 0 ? t : e[E_NOTE] as String;
+    }
     function goalOf(i as Number) as String {
         var e = exOf(i), r = reps(i);
         return hasReps(i) && r != (e[E_REPS] as Number) && r > 0 ? r + (r == 1 ? " rep" : " reps") : e[E_GOAL] as String;
@@ -401,18 +399,28 @@ class SDGym {
         var k = kg(i), r = reps(i), num = kgOf(k) + " " + exOf(i)[E_UNIT];
         return r > 0 ? (k > 0 ? r + " x " + num : r + (r == 1 ? " rep" : " reps")) : k > 0 && !hasReps(i) ? num : "";
     }
-    // ---------- plates, warm-ups, bests ----------
-    function bar(i as Number) as Numeric { return exOf(i)[E_BAR] as Numeric; }
-    function plates(i as Number) as String { return sideOf(kg(i), bar(i), exOf(i)[E_UNIT] as String); }
-    function canWarm(i as Number) as Boolean { return bar(i) > 0 && kg(i) > bar(i) * 1.2; }
-    // [[weight, reps]] up to the set's weight, the same steps as the Forge's Warm-up button
-    function warmUps(i as Number) as Array {
-        var w = kg(i), b = bar(i), step = exOf(i)[E_STEP] as Numeric, f = [0.4, 0.6, 0.8, 0.9], r = [8, 5, 3, 1], l = [[b, 10]] as Array;
-        for (var k = 0; k < 4; k++) {
-            var x = Math.round(w * (f[k] as Float) / step) * step;
-            if (x < w && x > ((l[l.size() - 1] as Array)[0] as Numeric)) { l.add([x, r[k]]); }
-        }
-        return l;
+    // ---------- warm-up sets, bests ----------
+    function warmed(i as Number) as Number {
+        var n = 0;
+        for (var k = 0; k < warms.size(); k++) { if ((warms[k] as Array)[0] == exOf(i)[E_PLACE]) { n++; } }
+        return n;
+    }
+    // a starting point for the next warm-up: lighter first, with more reps
+    function warmUp(i as Number) as Array {
+        var n = warmed(i), step = exOf(i)[E_STEP] as Numeric, f = [0.5, 0.7, 0.85], r = [10, 6, 3];
+        if (n > 2) { n = 2; }
+        if (step <= 0 || kg(i) <= 0) { return [0, r[n]]; }
+        var k = Math.round(kg(i) * (f[n] as Float) / step) * step, bar = exOf(i)[E_BAR] as Numeric;
+        return [k < bar ? bar : k, r[n]];
+    }
+    function addWarm(i as Number, k as Numeric, r as Number) as Void {
+        warms.add([exOf(i)[E_PLACE], k, r]);
+        _since = now();
+        keep();
+        buzz(1);
+    }
+    function dropWarm(i as Number) as Void {
+        for (var k = warms.size() - 1; k >= 0; k--) { if ((warms[k] as Array)[0] == exOf(i)[E_PLACE]) { warms.remove(warms[k]); keep(); return; } }
     }
     private function oneRep(i as Number) as Float {
         var r = reps(i), k = kg(i).toFloat();
@@ -459,7 +467,7 @@ class SDGym {
             }
             x.add([(ex[e] as Array)[E_PLACE], (ex[e] as Array)[E_NAME], sets]);
         }
-        return { "id" => _id, "n" => name, "e" => Time.now().value(), "m" => minutes(), "x" => x };
+        return { "id" => _id, "n" => name, "e" => Time.now().value(), "m" => minutes(), "x" => x, "u" => warms };
     }
 
     // ---------- if the app closes halfway, it can carry on ----------
@@ -487,6 +495,7 @@ class SDGym {
         at = k[2] as Number;
         lift = k[5] as Array;
         _before = (k[4] as Dictionary)["m"] as Number;
+        if ((k[4] as Dictionary)["u"] instanceof Array) { warms = (k[4] as Dictionary)["u"] as Array; }
         for (var i = 0; i < done.size(); i++) { if (done[i] == 1) { _past.add(i); } }
         if (done[at] != 0) {
             var n = after(at);
@@ -539,44 +548,25 @@ class SDGymView extends WatchUi.View {
     }
     function onPlain() as Boolean { return _plain; }
 
-    function text(dc as Graphics.Dc, y as Numeric, fonts as Array, s as String, color as Number) as Void {
-        if (s.length() == 0) { return; }
-        var h = dc.getHeight(), r = h / 2.0, dy = y * h / 100.0 - r, f = fonts[fonts.size() - 1], room = 2 * Math.sqrt(r * r - dy * dy) - 20;
-        if (room > dc.getWidth() - 24) { room = dc.getWidth() - 24; }
-        for (var i = 0; i < fonts.size(); i++) {
-            // the ends of a tall line sit higher and lower than its middle, where a round screen is narrower
-            var half = dc.getFontHeight(fonts[i] as Graphics.FontDefinition) * 0.3, far = dy.abs() + half, fits = far < r ? 2 * Math.sqrt(r * r - far * far) - 16 : 0;
-            if (dc.getTextWidthInPixels(s, fonts[i] as Graphics.FontDefinition) <= (fits < room ? fits : room)) { f = fonts[i]; break; }
+    // the button that finishes this: a green mark beside LAP, with a tick or a play sign
+    private function lap(dc as Graphics.Dc, inset as Number, go as Boolean) as Void {
+        UI.arc(dc, inset, 6, 321, 339, C_GREEN);
+        if (go) { UI.shape(dc, [[209, 173], [209, 189], [222, 181]], C_GREEN); } else { UI.tick(dc, 215, 180, 8, 4, C_GREEN); }
+    }
+    // how far through the session, round the edge
+    private function progress(dc as Graphics.Dc) as Void {
+        var c = gym.count(-1);
+        UI.ring(dc, 4, 2, 1, C_DIM);
+        if ((c[1] as Number) > 0) { UI.ring(dc, 4, 6, (c[0] as Number).toFloat() / (c[1] as Number), C_GOLD); }
+    }
+    // which set: a dot each, or words when there are sides
+    private function sets(dc as Graphics.Dc, y as Number) as Void {
+        var n = gym.cur()[E_SETS] as Number, at = gym.setNo();
+        if (gym.side() > 0 || n > 8) { UI.line(dc, y, [16], true, setLine(), C_GOLD, 14); return; }
+        for (var i = 1; n > 1 && i <= n; i++) {
+            var x = 130 + (i - (n + 1) / 2.0) * 16;
+            if (i == at) { UI.dot(dc, x, y, 5, C_GOLD, false); } else { UI.dot(dc, x, y, 4, i < at ? C_GOLD : C_DIM, true); }
         }
-        var t = s;
-        while (t.length() > 4 && dc.getTextWidthInPixels(t, f as Graphics.FontDefinition) > room) { t = t.substring(0, t.length() - 1) as String; }
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dc.getWidth() / 2, y * h / 100, f as Graphics.FontDefinition, t, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-    }
-    // the first of these that fits whole, in the smallest font. A plate list cut short would be the wrong weight
-    function whole(dc as Graphics.Dc, y as Number, inset as Number, a as Array) as String {
-        var r = dc.getHeight() / 2.0, far = (y * r / 50 - r).abs() + dc.getFontHeight(Graphics.FONT_XTINY) * 0.35, in = r - inset;
-        var room = far < in ? 2 * Math.sqrt(in * in - far * far) : 0;
-        for (var i = 0; i < a.size(); i++) { if (dc.getTextWidthInPixels(a[i] as String, Graphics.FONT_XTINY) <= room) { return a[i] as String; } }
-        return "";
-    }
-    // two numbers side by side, each with a small label over it
-    private function pair(dc as Graphics.Dc, y as Number, font as Graphics.FontDefinition, a as String, an as String, b as String, bn as String) as Void {
-        var w = dc.getWidth(), h = dc.getHeight(), j = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w * 31 / 100, y * h / 100, Graphics.FONT_XTINY, an, j);
-        dc.drawText(w * 69 / 100, y * h / 100, Graphics.FONT_XTINY, bn, j);
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w * 31 / 100, (y + 11) * h / 100, font, a, j);
-        dc.drawText(w * 69 / 100, (y + 11) * h / 100, font, b, j);
-    }
-    // a green mark beside the LAP button: that's the one to press
-    function lapMark(dc as Graphics.Dc, inset as Number) as Void {
-        var r = dc.getHeight() / 2;
-        dc.setColor(C_GREEN, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(6);
-        dc.drawArc(dc.getWidth() / 2, r, r - inset, Graphics.ARC_COUNTER_CLOCKWISE, 320, 340);
-        dc.setPenWidth(1);
     }
     private function hr() as String {
         var i = Activity.getActivityInfo();
@@ -592,101 +582,92 @@ class SDGymView extends WatchUi.View {
     }
 
     function onUpdate(dc as Graphics.Dc) as Void {
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-        dc.clear();
-        if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
-        if (gym.phase == PH_END) { drawEnd(dc); }
+        UI.begin(dc);
+        if (gym.phase == PH_END) { summary(dc, "All done", total(), gym.totals(), true); UI.pill(dc, 224, "START to save", C_GOLD, 0x000000, true); }
         else if (_plain) { drawPlain(dc); }
         else if (gym.phase == PH_REST) { drawRest(dc); }
         else { drawSet(dc); }
     }
 
     private function drawSet(dc as Graphics.Dc) as Void {
-        var e = gym.cur(), W = Graphics.COLOR_WHITE, G = Graphics.COLOR_LT_GRAY, big = [Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY];
-        var mid = [Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], small = [Graphics.FONT_XTINY];
-        text(dc, 11, small, setLine(), C_ORANGE);
-        text(dc, 24, mid, e[E_NAME] as String, W);
-        var load = gym.loadOf(gym.at), last = e[E_LAST] as String, note = e[E_NOTE] as String, hint = "LAP when done", low = 0;
+        var e = gym.cur(), i = gym.at, k = gym.kg(i), hint = "LAP when done";
+        progress(dc);
+        sets(dc, 32);
+        UI.line(dc, 58, [26, 23, 20, 18], true, e[E_NAME] as String, C_WHITE, 14);
         if (gym.holdFor() > 0) {
-            text(dc, 45, [Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE], clockOf(gym.holdLeft()), gym.holding() ? C_GREEN : W);
-            text(dc, 61, small, load.length() > 0 ? load : note, G);
+            UI.fit(dc, 130, 113, [84, 70], true, clockOf(gym.holdLeft()), gym.holding() ? C_GREEN : C_WHITE, UI.px(190));
+            UI.line(dc, 164, [17, 15], false, gym.extra(i), C_SOFT, 40);
             if (!gym.holding()) { hint = "LAP to start"; }
         } else {
-            var goal = gym.goalOf(gym.at);
-            // last time beside today's weight, when there's room for both
-            if (load.length() > 0 && last.length() > 0 && dc.getTextWidthInPixels(load + ", " + last, Graphics.FONT_XTINY) < dc.getWidth() * 0.86) { load = load + ", " + last; }
-            var side = gym.plates(gym.at);
-            text(dc, side.length() > 0 ? 39 : 42, big, goal.length() > 0 ? goal : "Go", C_GREEN);
-            if (side.length() > 0) {
-                text(dc, 52, mid, load, C_ORANGE);
-                text(dc, 62, small, side.find("bar") != null ? side : side + " a side", W);
-                low = 2;
-            } else { text(dc, 57, mid, load.length() > 0 ? load : last.length() > 0 ? last + " " : note, load.length() > 0 ? C_ORANGE : G); }
+            // what you're meant to do, as big as it goes
+            var f = gym.figure(i);
+            if (k > 0) {
+                UI.stat(dc, 72, 108, [72, 58, 48, 38], f[0] as String, f[1] as String, C_WHITE, 96);
+                UI.stat(dc, 186, 108, [72, 58, 48, 38], kgOf(k), (e[E_UNIT] as String).toUpper(), C_GOLD, 104);
+                UI.put(dc, 128, 110, UI.font(24, false, false), "x", C_SOFT);
+            } else { UI.stat(dc, 130, 108, [72, 58, 48, 38, 28], f[0] as String, f[1] as String, C_WHITE, 190); }
+            UI.fit(dc, 120, 177, [17, 15], false, gym.extra(i), C_SOFT, UI.px(150));
+            // nobody has to log these, so it only says how
+            if (gym.setNo() == 1) { var w = gym.warmed(i); hint = w > 0 ? w + (w == 1 ? " warm-up logged" : " warm-ups logged") : keys() ? "Hold UP: warm-up" : "Hold: warm-up"; }
         }
-        pair(dc, 69 + low, Graphics.FONT_SMALL, hr(), "HEART", clockOf(gym.holding() ? total() : gym.setTime()), gym.holding() ? "TOTAL" : "THIS SET");
-        text(dc, 92, small, hint, C_GREEN);
-        lapMark(dc, 5);
+        UI.pulse(dc, 86, 207, 24, hr());
+        UI.put(dc, 170, 207, UI.font(24, true, false), clockOf(gym.holding() ? total() : gym.setTime()), C_WHITE);
+        UI.line(dc, 234, [15], false, hint, C_SOFT, 12);
+        lap(dc, 12, gym.holdFor() > 0 && !gym.holding());
     }
+    private function keys() as Boolean { return (System.getDeviceSettings().inputButtons & System.BUTTON_INPUT_UP) != 0; }
 
     private function drawRest(dc as Graphics.Dc) as Void {
-        var e = gym.cur(), left = gym.restLeft(), color = left <= 10 ? C_ORANGE : C_BLUE, r = dc.getHeight() / 2, part = gym.restPart();
+        var left = gym.restLeft(), color = left <= 10 ? C_GOLD : C_BLUE, was = gym.lastSet(), i = gym.at, n = gym.cur()[E_SETS] as Number;
         // the ring empties as the rest runs out
-        dc.setPenWidth(9);
-        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawCircle(dc.getWidth() / 2, r, r - 5);
-        var deg = (360 * part).toNumber();
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        if (deg >= 360) { dc.drawCircle(dc.getWidth() / 2, r, r - 5); }
-        else if (deg > 0) { dc.drawArc(dc.getWidth() / 2, r, r - 5, Graphics.ARC_CLOCKWISE, 90, (450 - deg) % 360); }
-        dc.setPenWidth(1);
-        var small = [Graphics.FONT_XTINY], mid = [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY];
-        text(dc, 13, small, "REST, HR " + hr(), color);
-        text(dc, 31, [Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD], clockOf(left), Graphics.COLOR_WHITE);
-        var s = setLine();
-        text(dc, 50, small, s.length() > 0 ? "NEXT, " + s : "NEXT", C_ORANGE);
-        text(dc, 61, mid, e[E_NAME] as String, Graphics.COLOR_WHITE);
-        var todo = gym.what(gym.at), goal = gym.goalOf(gym.at);
-        // too long to fit inside the ring: the reps matter most
-        if (dc.getTextWidthInPixels(todo, Graphics.FONT_XTINY) > dc.getWidth() * 0.74 && goal.length() > 0) { todo = goal; }
-        text(dc, 72, mid, todo, C_GREEN);
+        UI.ring(dc, 5, 3, 1, C_DIM);
+        UI.ring(dc, 5, 9, gym.restPart(), color);
+        UI.pulse(dc, 130, 33, 19, hr());
+        UI.fit(dc, 130, 83, [84, 72], true, clockOf(left), C_WHITE, UI.px(200));
+        UI.line(dc, 136, [24, 21, 18], true, gym.cur()[E_NAME] as String, C_WHITE, 16);
+        var what = gym.what(i), side = gym.side() > 0 ? "Side " + gym.side() + ", " : "", set = n > 1 ? "Set " + gym.setNo() + ": " : "";
+        // too long to read at a glance: the reps matter most
+        if (dc.getTextWidthInPixels(set + side + what, UI.font(17, false, false)) > UI.room(dc, 161, 17, 18)) { what = gym.goalOf(i); }
+        UI.line(dc, 161, [19, 17], false, set + side + what, C_SOFT, 18);
         // what the set just done will be logged as. START or a tap here changes it
-        var was = gym.lastSet();
         if (was != null && gym.canChange(was)) {
-            var did = gym.didOf(was), side = gym.setNo() == 1 || gym.kg(gym.at) != gym.kg(was) ? gym.plates(gym.at) : "";
-            // a different weight next: after a few seconds, say what to put on the bar
-            if (side.length() > 0 && gym.setTime() > 12) { text(dc, 85, small, whole(dc, 85, 12, side.find("bar") != null ? [side] : ["Load " + side + " a side", side + " a side", side, "Load " + gym.loadOf(gym.at)]), Graphics.COLOR_WHITE); }
-            else if (gym.isBest(was)) { text(dc, 85, small, whole(dc, 85, 12, ["NEW BEST " + did, "BEST " + did, "NEW BEST"]), C_GREEN); }
-            else { text(dc, 85, small, did.length() > 0 ? "Did " + did : "How many reps?", Graphics.COLOR_LT_GRAY); }
+            var did = gym.didOf(was), best = gym.isBest(was), s = did.length() > 0 ? (best ? "Best " : "Did ") + did : "Add your reps";
+            UI.pill(dc, 197, s, best ? C_GREEN : C_DIM, best ? 0x000000 : C_WHITE, best);
         }
-        lapMark(dc, 16);
+        UI.line(dc, 229, [15], false, "LAP to go", C_SOFT, 16);
+        UI.arc(dc, 17, 6, 321, 339, C_GREEN);
     }
 
     private function drawPlain(dc as Graphics.Dc) as Void {
-        var e = gym.cur(), c = gym.count(-1), t = System.getClockTime(), h = t.hour, rest = gym.phase == PH_REST;
+        var c = gym.count(-1), t = System.getClockTime(), h = t.hour, rest = gym.phase == PH_REST;
         if (!System.getDeviceSettings().is24Hour) { h = h % 12; if (h == 0) { h = 12; } }
-        text(dc, 11, [Graphics.FONT_XTINY], h + ":" + t.min.format("%02d"), Graphics.COLOR_LT_GRAY);
-        text(dc, 29, [Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD], clockOf(total()), Graphics.COLOR_WHITE);
-        pair(dc, 46, Graphics.FONT_LARGE, hr(), "HEART", clockOf(rest ? gym.restLeft() : gym.holding() ? gym.holdLeft() : gym.setTime()), rest ? "REST" : gym.holding() ? "LEFT" : "THIS SET");
-        text(dc, 73, [Graphics.FONT_TINY, Graphics.FONT_XTINY], e[E_NAME] as String, C_ORANGE);
-        text(dc, 83, [Graphics.FONT_XTINY], gym.what(gym.at), Graphics.COLOR_LT_GRAY);
-        text(dc, 93, [Graphics.FONT_XTINY], c[0] + "/" + c[1] + " sets", C_GREEN);
-        lapMark(dc, 5);
+        progress(dc);
+        UI.line(dc, 30, [18], false, h + ":" + t.min.format("%02d"), C_SOFT, 14);
+        UI.fit(dc, 130, 74, [66, 56], true, clockOf(total()), C_WHITE, UI.px(200));
+        UI.rule(dc, 34, 108, 226, 108, 1, C_DIM);
+        UI.stat(dc, 76, 134, [44, 38], hr(), "HEART", C_RED, 90);
+        UI.stat(dc, 184, 134, [44, 38, 32], clockOf(rest ? gym.restLeft() : gym.holding() ? gym.holdLeft() : gym.setTime()), rest ? "REST" : gym.holding() ? "LEFT" : "THIS SET", rest ? C_BLUE : C_WHITE, 90);
+        UI.rule(dc, 130, 116, 130, 168, 1, C_DIM);
+        UI.rule(dc, 34, 176, 226, 176, 1, C_DIM);
+        UI.line(dc, 192, [20, 18], true, gym.cur()[E_NAME] as String, C_GOLD, 22);
+        UI.line(dc, 212, [16], false, gym.what(gym.at), C_SOFT, 22);
+        UI.line(dc, 233, [15], false, c[0] + " of " + c[1] + " sets", C_SOFT, 12);
+        UI.arc(dc, 12, 6, 321, 339, C_GREEN);
     }
 
-    private function drawEnd(dc as Graphics.Dc) as Void {
-        var t = gym.totals();
-        text(dc, 16, [Graphics.FONT_XTINY], "ALL DONE", C_GREEN);
-        text(dc, 34, [Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD], clockOf(total()), Graphics.COLOR_WHITE);
-        tally(dc, 52, t);
-        text(dc, 84, [Graphics.FONT_TINY, Graphics.FONT_XTINY], "START to save", C_ORANGE);
-    }
-
-    // sets, weight moved and new bests, a line each
-    function tally(dc as Graphics.Dc, y as Number, t as Array) as Void {
-        var f = [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], n = t[0] as Number, b = t[2] as Number;
-        text(dc, y, f, n + (n == 1 ? " set" : " sets"), Graphics.COLOR_WHITE);
-        if ((t[1] as Number) > 0) { text(dc, y + 10, f, commas(t[1] as Number) + " " + (gym.ex[0] as Array)[E_UNIT] + " lifted", Graphics.COLOR_LT_GRAY); }
-        if (b > 0) { text(dc, y + 20, f, b == 1 ? "1 new best" : b + " new bests", C_GREEN); }
+    // the finish: time, sets and weight moved in one row, and any new best
+    function summary(dc as Graphics.Dc, title as String, sec as Number, t as Array, ring as Boolean) as Void {
+        var v = t[1] as Number, b = t[2] as Number, w = gym.warms.size();
+        if (ring) { UI.ring(dc, 4, 6, 1, C_GOLD); }
+        UI.dot(dc, 130, 40, 17, C_GREEN, true);
+        UI.tick(dc, 130, 40, 8, 4, 0x000000);
+        UI.line(dc, 77, [28], true, title, C_WHITE, 12);
+        UI.stat(dc, v > 0 ? 54 : 84, 122, [34, 28, 24], clockOf(sec), "TIME", C_WHITE, 72);
+        UI.stat(dc, v > 0 ? 130 : 176, 122, [34, 28, 24], (t[0] as Number).toString(), "SETS", C_WHITE, 66);
+        if (v > 0) { UI.stat(dc, 206, 122, [34, 28, 24], commas(v), ((gym.ex[0] as Array)[E_UNIT] as String).toUpper(), C_WHITE, 72); }
+        var s = b > 0 ? (b == 1 ? "1 new best" : b + " new bests") : "";
+        if (w > 0) { s += (b > 0 ? ", " : "") + w + (w == 1 ? " warm-up" : " warm-ups"); }
+        UI.line(dc, 181, [19, 17], b > 0, s, b > 0 ? C_GOLD : C_SOFT, 14);
     }
 
     // the whole program, open at the exercise you're on
@@ -710,9 +691,13 @@ class SDGymView extends WatchUi.View {
         if (last != null && gym.phase == PH_REST) { m.addItem(last); }
         if (end) { m.addItem(new WatchUi.MenuItem("Save", null, :save, null)); }
         else { m.addItem(new WatchUi.MenuItem(pausing ? "Resume" : "Back", null, :resume, null)); }
-        if (!end && gym.canWarm(gym.at)) { m.addItem(new WatchUi.MenuItem("Warm-up and plates", gym.cur()[E_NAME] as String, :warm, null)); }
         if (gym.phase == PH_SET && gym.canChange(gym.at)) { m.addItem(new WatchUi.MenuItem("Change this set", gym.what(gym.at), :this, null)); }
         if (last != null && gym.phase != PH_REST) { m.addItem(last); }
+        if (!end && gym.canChange(gym.at)) {
+            var w = gym.warmed(gym.at);
+            m.addItem(new WatchUi.MenuItem("Log a warm-up set", w > 0 ? w + " so far" : "Only if you want to", :warm, null));
+            if (w > 0) { m.addItem(new WatchUi.MenuItem("Remove last warm-up", null, :unwarm, null)); }
+        }
         m.addItem(new WatchUi.MenuItem("Program", "See it, or pick an exercise", :program, null));
         if (gym.phase == PH_REST) { m.addItem(new WatchUi.MenuItem("Add 30 s rest", null, :more, null)); }
         if (gym.canUndo()) { m.addItem(new WatchUi.MenuItem("Undo last set", null, :undo, null)); }
@@ -727,10 +712,15 @@ class SDGymView extends WatchUi.View {
     // change a set's weight and reps
     function change(i as Number or Null) as Void {
         if (!gym.canChange(i)) { return; }
-        var v = new SDLift(self, i as Number);
+        var v = new SDLift(self, i as Number, false);
         WatchUi.pushView(v, new SDLiftDelegate(v), WatchUi.SLIDE_UP);
     }
-    function warm() as Void { WatchUi.pushView(new SDWarm(self, gym.at), new SDNoteDelegate(), WatchUi.SLIDE_UP); }
+    // a warm-up set for this exercise, starting from a sensible weight
+    function warm() as Void {
+        if (!gym.canChange(gym.at)) { return; }
+        var v = new SDLift(self, gym.at, true);
+        WatchUi.pushView(v, new SDLiftDelegate(v), WatchUi.SLIDE_UP);
+    }
     function leave() as Void { stop(); getApp0().gym = null; }
 }
 
@@ -744,7 +734,11 @@ class SDGymDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
     function onPreviousPage() as Boolean { if (_v.gym.phase != PH_END) { _v.flip(); } return true; }
-    function onMenu() as Boolean { _v.menu(false); return true; }
+    // hold UP: log a warm-up. Where there's nothing to warm up for, the options
+    function onMenu() as Boolean {
+        if (_v.gym.phase != PH_END && _v.gym.canChange(_v.gym.at)) { _v.warm(); } else { _v.menu(false); }
+        return true;
+    }
     // buttons and touch mean different things here, so neither of these is handled as a "behaviour": onKey, onTap and onSwipe get them
     function onBack() as Boolean { return false; }
     function onSelect() as Boolean { return false; }
@@ -765,8 +759,6 @@ class SDGymDelegate extends WatchUi.BehaviorDelegate {
             if (t.getCoordinates()[1] > System.getDeviceSettings().screenHeight * 0.78 && _v.gym.canChange(_v.gym.lastSet())) { _v.change(_v.gym.lastSet()); }
             else { _v.gym.moreRest(); WatchUi.requestUpdate(); }
         }
-        // the first set of a barbell lift: how to warm up to it, and what to load
-        else if (_v.gym.phase == PH_SET && !_v.onPlain() && _v.gym.setNo() == 1 && _v.gym.canWarm(_v.gym.at)) { _v.warm(); }
         else { _v.program(); }
         return true;
     }
@@ -809,6 +801,7 @@ class SDGymMenu extends WatchUi.Menu2InputDelegate {
         if (id == :undo) { g.undo(); }
         else if (id == :skip) { g.skip(); }
         else if (id == :more) { g.moreRest(); }
+        else if (id == :unwarm) { g.dropWarm(g.at); }
         close();
         if (id == :program) { _v.program(); }
         else if (id == :warm) { _v.warm(); }
@@ -827,47 +820,14 @@ class SDNote extends WatchUi.View {
     private var _t as String;
     function initialize(n as String, t as String) { View.initialize(); _n = n; _t = t; }
     function onUpdate(dc as Graphics.Dc) as Void {
-        var w = dc.getWidth(), h = dc.getHeight(), j = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER, fonts = [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], t = null;
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-        dc.clear();
-        var f = fonts[2];
-        for (var i = 0; i < 3 && t == null; i++) { f = fonts[i]; t = Graphics.fitTextToArea(_t, f, w * 74 / 100, h * 56 / 100, i == 2); }
-        dc.setColor(C_ORANGE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 15 / 100, Graphics.FONT_XTINY, _n.length() > 20 ? _n.substring(0, 20) as String : _n, j);
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        if (t != null) { dc.drawText(w / 2, h * 52 / 100, f, t, j); }
+        UI.begin(dc);
+        var sizes = [24, 21, 19, 17, 15], t = null, f = UI.font(15, false, false);
+        for (var i = 0; i < 5 && t == null; i++) { f = UI.font(sizes[i], false, false); t = Graphics.fitTextToArea(_t, f, UI.px(196), UI.px(144), i == 4); }
+        UI.line(dc, 36, [20, 18], true, _n, C_GOLD, 14);
+        UI.rule(dc, 100, 54, 160, 54, 2, C_DIM);
+        if (t != null) { UI.put(dc, 130, 138, f, t, C_WHITE); }
     }
 }
-// ---------- warming up to a barbell lift, with what goes on each side ----------
-class SDWarm extends WatchUi.View {
-    private var _v as SDGymView;
-    private var _i as Number;
-    function initialize(v as SDGymView, i as Number) { View.initialize(); _v = v; _i = i; }
-    private function row(dc as Graphics.Dc, y as Number, a as String, b as String, color as Number) as Void {
-        var h = dc.getHeight(), w = dc.getWidth(), j = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        // a long plate list moves in from the round edge
-        var r = h / 2.0, far = (y * r / 50 - r).abs() + dc.getFontHeight(Graphics.FONT_XTINY) * 0.35, x = w / 2 + Math.sqrt(r * r - far * far) - 4 - dc.getTextWidthInPixels(b, Graphics.FONT_XTINY) / 2;
-        dc.drawText(w * 26 / 100, y * h / 100, Graphics.FONT_XTINY, a, j);
-        dc.drawText(x < w * 68 / 100 ? x : w * 68 / 100, y * h / 100, Graphics.FONT_XTINY, b, j);
-    }
-    function onUpdate(dc as Graphics.Dc) as Void {
-        var g = _v.gym, e = g.exOf(_i), l = g.warmUps(_i), u = e[E_UNIT] as String, small = [Graphics.FONT_XTINY];
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-        dc.clear();
-        _v.text(dc, 12, small, "WARM UP", C_ORANGE);
-        _v.text(dc, 23, [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], e[E_NAME] as String, Graphics.COLOR_WHITE);
-        row(dc, 35, u.toUpper() + " x REPS", "EACH SIDE", Graphics.COLOR_LT_GRAY);
-        for (var i = 0; i < l.size(); i++) {
-            var x = l[i] as Array, side = sideOf(x[0] as Numeric, g.bar(_i), u);
-            row(dc, 44 + 9 * i, kgOf(x[0] as Numeric) + " x " + x[1], i == 0 ? "Bar" : side, Graphics.COLOR_WHITE);
-        }
-        var all = g.plates(_i);
-        var top = kgOf(g.kg(_i)) + " " + u;
-        _v.text(dc, 90, small, _v.whole(dc, 90, 4, all.length() > 0 ? [top + ": " + all, all + " a side", all, top] : [top]), C_GREEN);
-    }
-}
-
 // ---------- saved: what you did, and whether the Forge has it ----------
 class SDSaved extends WatchUi.View {
     private var _v as SDGymView;
@@ -875,13 +835,11 @@ class SDSaved extends WatchUi.View {
     private var _s as Number;
     function initialize(v as SDGymView, sec as Number) { View.initialize(); _v = v; _s = sec; _t = v.gym.totals(); }
     function onUpdate(dc as Graphics.Dc) as Void {
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-        dc.clear();
-        _v.text(dc, 14, [Graphics.FONT_XTINY], "SAVED", C_GREEN);
-        _v.text(dc, 31, [Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD], clockOf(_s), Graphics.COLOR_WHITE);
-        _v.tally(dc, 49, _t);
-        _v.text(dc, 81, [Graphics.FONT_XTINY], SDOut.waiting(_v.gym.id()) ? (System.getDeviceSettings().phoneConnected ? "Sending..." : "Sends near your phone") : "Sent to the Forge", Graphics.COLOR_LT_GRAY);
-        _v.text(dc, 90, [Graphics.FONT_XTINY], "Any button to close", Graphics.COLOR_LT_GRAY);
+        UI.begin(dc);
+        _v.summary(dc, "Saved", _s, _t, false);
+        var wait = SDOut.waiting(_v.gym.id());
+        UI.line(dc, 210, [17, 15], false, wait ? (System.getDeviceSettings().phoneConnected ? "Sending..." : "Sends near your phone") : "In your Forge", wait ? C_SOFT : C_GREEN, 14);
+        UI.line(dc, 232, [15], false, "Any button closes", C_SOFT, 12);
     }
 }
 class SDNoteDelegate extends WatchUi.InputDelegate {
@@ -893,20 +851,29 @@ class SDNoteDelegate extends WatchUi.InputDelegate {
 }
 
 // ---------- one set's reps and weight ----------
-// UP and DOWN (or a swipe) change the green number, START goes to the other one and then closes, LAP closes. Whatever it says is kept.
+// It opens on what you were meant to do. UP and DOWN (or a swipe) change the lit number, START goes to the other one and then closes, LAP closes. Whatever it
+// says is kept. The same screen logs a warm-up set: LAP logs it, holding UP or swiping right leaves without.
 class SDLift extends WatchUi.View {
     private var _v as SDGymView;
     private var _i as Number;
     private var _onKg as Boolean;
     private var _was as Boolean;               // it was a new best before it was changed
+    private var _warm as Array or Null = null; // logging a warm-up: [weight, reps]
     private var _fast as Number = 0;           // quick presses in a row, the same way
     private var _way as Number = 0;
     private var _when as Number = 0;
 
-    function initialize(v as SDGymView, i as Number) { View.initialize(); _v = v; _i = i; _onKg = !v.gym.hasReps(i); _was = v.gym.isBest(i); }
+    function initialize(v as SDGymView, i as Number, warm as Boolean) {
+        View.initialize();
+        _v = v; _i = i; _onKg = !v.gym.hasReps(i); _was = v.gym.isBest(i);
+        // for a warm-up the weight is what changes most
+        if (warm) { _warm = v.gym.warmUp(i); _onKg = v.gym.hasKg(i); }
+    }
+    private function kg() as Numeric { return _warm != null ? (_warm as Array)[0] as Numeric : _v.gym.kg(_i); }
+    private function reps() as Number { return _warm != null ? (_warm as Array)[1] as Number : _v.gym.reps(_i); }
     function both() as Boolean { return _v.gym.hasReps(_i) && _v.gym.hasKg(_i); }
     function add(way as Number) as Void {
-        var g = _v.gym, k = g.kg(_i), r = g.reps(_i), t = System.getTimer();
+        var g = _v.gym, k = kg(), r = reps(), t = System.getTimer();
         _fast = way == _way && t - _when < 450 ? _fast + 1 : 0;
         _way = way;
         _when = t;
@@ -921,54 +888,53 @@ class SDLift extends WatchUi.View {
             if (r < 0) { r = 0; }
             if (r > 200) { r = 200; }
         }
-        g.setLift(_i, k, r);
+        if (_warm != null) { _warm = [k, r]; } else { g.setLift(_i, k, r); }
         WatchUi.requestUpdate();
     }
     function next() as Void {
-        if (both() && !_onKg) { _onKg = true; _fast = 0; WatchUi.requestUpdate(); return; }
+        if (both() && _onKg == (_warm != null)) { _onKg = !_onKg; _fast = 0; WatchUi.requestUpdate(); return; }
         close();
     }
     function pick(right as Boolean) as Void { if (both()) { _onKg = right; _fast = 0; WatchUi.requestUpdate(); } }
+    // a warm-up nobody wanted after all
+    function leave() as Void { if (_warm == null) { close(); return; } WatchUi.popView(WatchUi.SLIDE_DOWN); }
     function close() as Void {
+        if (_warm != null) { if (reps() > 0) { _v.gym.addWarm(_i, kg(), reps()); } leave(); return; }
         _v.gym.keep();
         if (!_was && _v.gym.isBest(_i)) { _v.gym.buzz(3); }
         _v.settle();
         WatchUi.popView(WatchUi.SLIDE_DOWN);
     }
 
+    // the lit one is on a gold card, with arrows for UP and DOWN
     private function number(dc as Graphics.Dc, x as Number, label as String, s as String, on as Boolean) as Void {
-        var h = dc.getHeight(), j = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER, u = h / 100.0, y = 57 * u;
-        x = x * dc.getWidth() / 100;
-        dc.setColor(on ? C_GREEN : Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        var f = Graphics.FONT_NUMBER_MEDIUM;
-        if (dc.getTextWidthInPixels(s, f) > dc.getWidth() * 0.4) { f = Graphics.FONT_NUMBER_MILD; }
-        dc.drawText(x, y, f, s, j);
+        UI.box(dc, x - 50, 90, 100, 76, 14, on ? C_GOLD : C_DIM, on);
+        UI.fit(dc, x, 121, [58, 50, 42, 34], true, s, on ? 0x000000 : C_WHITE, UI.px(88));
+        UI.put(dc, x, 153, UI.font(14, true, false), label, on ? 0x000000 : C_SOFT);
         if (on) {
-            dc.fillPolygon([[x, y - 16 * u], [x - 4 * u, y - 12 * u], [x + 4 * u, y - 12 * u]]);
-            dc.fillPolygon([[x, y + 16 * u], [x - 4 * u, y + 12 * u], [x + 4 * u, y + 12 * u]]);
+            UI.shape(dc, [[x, 75], [x - 9, 84], [x + 9, 84]], C_GOLD);
+            UI.shape(dc, [[x, 181], [x - 9, 172], [x + 9, 172]], C_GOLD);
         }
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, 36 * u, Graphics.FONT_XTINY, label, j);
     }
     function onUpdate(dc as Graphics.Dc) as Void {
-        var g = _v.gym, e = g.exOf(_i), small = [Graphics.FONT_XTINY], rest = g.phase == PH_REST, n = e[E_SETS] as Number;
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-        dc.clear();
-        if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
+        var g = _v.gym, e = g.exOf(_i), rest = g.phase == PH_REST, n = e[E_SETS] as Number, left = rest ? g.restLeft() : 0;
+        UI.begin(dc);
         // a rest keeps counting down up here
-        var left = rest ? g.restLeft() : 0;
-        _v.text(dc, 12, small, rest ? "REST " + clockOf(left) : n > 1 ? "SET " + g.setOf(_i) + " OF " + n : "CHANGE", rest && left > 10 ? C_BLUE : C_ORANGE);
-        _v.text(dc, 24, [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], e[E_NAME] as String, Graphics.COLOR_WHITE);
+        if (rest) { UI.ring(dc, 4, 6, g.restPart(), left <= 10 ? C_GOLD : C_BLUE); }
+        var top = _warm != null ? "WARM-UP " + (g.warmed(_i) + 1) : n > 1 ? "SET " + g.setOf(_i) + " OF " + n : "CHANGE";
+        UI.line(dc, 30, [16], true, rest ? top + "  " + clockOf(left) : top, _warm != null ? C_GOLD : C_SOFT, 14);
+        UI.line(dc, 54, [22, 20, 18], true, e[E_NAME] as String, C_WHITE, 14);
         var unit = (e[E_UNIT] as String).toUpper();
         if (both()) {
-            number(dc, 28, "REPS", g.reps(_i).toString(), !_onKg);
-            number(dc, 72, unit, kgOf(g.kg(_i)), _onKg);
-        } else if (_onKg) { number(dc, 50, unit, kgOf(g.kg(_i)), true); }
-        else { number(dc, 50, "REPS", g.reps(_i).toString(), true); }
-        _v.text(dc, 80, small, both() && !_onKg ? "START for weight" : "UP, DOWN to change", Graphics.COLOR_LT_GRAY);
-        _v.text(dc, 91, small, "LAP when right", C_GREEN);
-        _v.lapMark(dc, 5);
+            number(dc, 76, "REPS", reps().toString(), !_onKg);
+            number(dc, 184, unit, kgOf(kg()), _onKg);
+        } else if (_onKg) { number(dc, 130, unit, kgOf(kg()), true); }
+        else { number(dc, 130, "REPS", reps().toString(), true); }
+        UI.line(dc, 205, [18, 16], true, _warm != null ? "LAP to log it" : "LAP to keep", C_GREEN, 30);
+        UI.line(dc, 229, [15], false, _warm != null ? (keysUp() ? "Hold UP to skip" : "Swipe right to skip") : both() ? "START: other number" : "UP and DOWN change it", C_SOFT, 12);
+        UI.arc(dc, 12, 6, 321, 339, C_GREEN);
     }
+    private function keysUp() as Boolean { return (System.getDeviceSettings().inputButtons & System.BUTTON_INPUT_UP) != 0; }
 }
 class SDLiftDelegate extends WatchUi.InputDelegate {
     private var _e as SDLift;
@@ -979,6 +945,7 @@ class SDLiftDelegate extends WatchUi.InputDelegate {
         else if (b == WatchUi.KEY_DOWN) { _e.add(-1); }
         else if (b == WatchUi.KEY_ENTER || b == WatchUi.KEY_START) { _e.next(); }
         else if (b == WatchUi.KEY_ESC || b == WatchUi.KEY_LAP) { _e.close(); }
+        else if (b == WatchUi.KEY_MENU) { _e.leave(); }
         return true;
     }
     function onTap(t as WatchUi.ClickEvent) as Boolean {
@@ -990,7 +957,7 @@ class SDLiftDelegate extends WatchUi.InputDelegate {
         var d = s.getDirection();
         if (d == WatchUi.SWIPE_UP) { _e.add(1); }
         else if (d == WatchUi.SWIPE_DOWN) { _e.add(-1); }
-        else if (d == WatchUi.SWIPE_RIGHT) { _e.close(); }
+        else if (d == WatchUi.SWIPE_RIGHT) { _e.leave(); }
         return true;
     }
 }
