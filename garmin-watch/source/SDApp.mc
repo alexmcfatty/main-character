@@ -18,13 +18,18 @@ const API = "https://dfqnzshyxxysrmofgsfq.supabase.co/functions/v1/watch";
 
 class SDApp extends Application.AppBase {
     var gym as SDGym or Null = null;      // the gym session being recorded
+    var view as SDView or Null = null;
     function initialize() { AppBase.initialize(); }
+    // a gym session was saved: send it to the Forge and mark it done
+    function finished() as Void { if (view != null) { (view as SDView).finished(); } }
     // closed in the middle of a gym session: keep what was recorded
     function onStop(state as Dictionary or Null) as Void {
         if (gym != null) { try { (gym as SDGym).shut(); } catch (e) {} }
     }
     function getInitialView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] {
+        SDGym.leftOver(null);
         var v = new SDView();
+        view = v;
         return [v, new SDDelegate(v)];
     }
 }
@@ -282,19 +287,55 @@ class SDView extends WatchUi.View {
         }, done);
     }
 
+    // ---------- finished gym sessions ----------
+    function finished() as Void {
+        sent();
+        _moved = false;
+        _at = home();
+        if (_runs.size() > 0) { Application.Storage.setValue("runs", _runs as Array<Application.PropertyValueType>); }
+        send();
+        say("");
+    }
+    // one that's on its way isn't still to do, whatever the plan says
+    private function sent() as Void {
+        for (var i = 0; i < _runs.size(); i++) {
+            var r = _runs[i] as Dictionary;
+            if (r["z"] == null && SDOut.waiting(r["i"])) { r["z"] = 1; r["h"] = "Done"; }
+        }
+    }
+    private var _sending as Number or Null = null; // when the one being sent finished
+    private function send() as Void {
+        var l = SDOut.all(), t = Application.Storage.getValue("token");
+        if (_sending != null || l.size() == 0 || !(t instanceof String) || !System.getDeviceSettings().phoneConnected) { return; }
+        var w = l[0] as Dictionary;
+        _sending = w["e"] as Number;
+        Communications.makeWebRequest(API, w as Dictionary<Object, Object>, {
+            :method => Communications.HTTP_REQUEST_METHOD_POST,
+            :headers => { "x-watch-token" => t, "Content-Type" => Communications.REQUEST_CONTENT_TYPE_JSON },
+            :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON
+        }, method(:onSent));
+    }
+    function onSent(code as Number, data as Dictionary or String or PersistedContent.Iterator or Null) as Void {
+        var e = _sending;
+        _sending = null;
+        // 400 and 413: the server will never take it. Anything else is tried again the next time the plan is checked
+        if (code == 200 && data instanceof Dictionary && "ok".equals(data["s"]) || code == 400 || code == 413) { SDOut.drop(e); send(); }
+    }
+
     function refresh() as Void {
         if (_busy) { return; }
         if (!System.getDeviceSettings().phoneConnected) {
             if (_runs.size() == 0) { say("Connect your\nphone first"); }
             return;
         }
+        send();
         _busy = true;
         if (Application.Storage.getValue("token") == null) {
             get({ "a" => "pair" }, Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON, method(:onPair));
             return;
         }
         var d = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT);
-        get({ "a" => "list", "r" => "0.5.0", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
+        get({ "a" => "list", "r" => "0.6.0", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
             Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON, method(:onList));
     }
 
@@ -355,6 +396,10 @@ class SDView extends WatchUi.View {
         _fresh = System.getTimer();
         if (_loading && !_quiet || _after != null) { return; }  // don't swap the list under a session that's opening
         var now = data["l"] as Array;
+        for (var i = 0; i < now.size(); i++) {
+            var n = now[i] as Dictionary;
+            if (n["z"] == null && SDOut.waiting(n["i"])) { n["z"] = 1; n["h"] = "Done"; }
+        }
         if (!now.toString().equals(_runs.toString())) {
             // stay on the session you were looking at, wherever it is in the new list. Not touched yet: today's
             var id = _runs.size() > 0 ? (_runs[_at] as Dictionary)["i"] : null;

@@ -2431,14 +2431,17 @@ const WK=(()=>{
    const tail=s.length&&s[s.length-1].z,bare=tail?s.slice(0,-1):s;if(b.n===1)out.push(...(end?bare:s));else if(end&&tail)out.push({x:b.n-1,s},...bare);else out.push({x:b.n,s})});
   const f=L=>L.flatMap(x=>x.x===1?x.s:[x]);return f(out)}
  // the same gym session for the watch app's own gym screens (garmin-watch/source/SDGym.mc), which walk through it set by set:
- // [name, sets, target, load, last time, rest s, hold s (0: not timed), group (lifts sharing one alternate), sides (2: once each side), note]
- function guide(E){const grp=e=>(String(e.note||'').match(/^([A-F])(\d?)(?=, |: |; | · |$)/)||[])[1]||'';let g=-1,pg='',pn=0,size=0;
+ // [name, sets, target, load, last time, rest s, hold s (0: not timed), group (lifts sharing one alternate), sides (2: once each side), note,
+ //  today's weight (0: none), reps to assume (0: unknown), one step up in weight, its unit, place in the day's plan]. What was lifted comes back through forgeWatchLog
+ const wn=n=>asc(NAME(n)).slice(0,32);
+ function guide(E,all){const grp=e=>(String(e.note||'').match(/^([A-F])(\d?)(?=, |: |; | · |$)/)||[])[1]||'';let g=-1,pg='',pn=0,size=0;
   return E.slice(0,24).map(e=>{const r=clean(e.reps),n=Math.min(20,Math.max(1,parseInt(e.sets)||1)),k=grp(e),v=FMT.itemView([e.n,e.sets,e.reps,e.rest,e.note])||{},w=kind(e);
    if(!(k&&k===pg&&n===pn&&size<4)){g++;size=0}size++;pg=k;pn=n;
    const m=r.match(/^(\d+)(?:-(\d+))?\s*(s|sec|min|mins)(\s*\/\s*(?:side|leg|arm)| each(?: side| leg| arm)?)?$/i),hold=m?len(m[2]||m[1],m[3].toLowerCase()).v:0,side=/\/\s*(side|leg|arm)|\beach\b/i.test(r);
    const load=trim(v.load||'',24),note=trim(v.detail||'',60),last=noW(e.n)?'':lastW(e.n);
    const goal=/^done$/i.test(r)?'':/^(max|amrap)/i.test(r)?'Max reps':side?r.replace(/\s*(\/|each).*$/i,'')+(m?'':' reps')+' a side':/^\d+(-\d+)?$/.test(r)?r+' reps':r;
-   return[asc(NAME(e.n)).slice(0,32),n,asc(goal).slice(0,28),asc(load),asc(last),w==='mobility'||WUP(e)&&n===1?0:Math.min(900,+e.rest||0),hold,g,m&&side?2:1,asc(note===load?'':note)]})}
+   const h=noW(e.n)?null:hint(e),W=noW(e.n)?0:h&&h.w!=null?+h.w:last?parseFloat(last.slice(5))||0:0,ar=autoReps(e,0,W||''),rp=hold?0:/^\d+$/.test(ar)?+ar:parseInt((lastFor(e.n)||[[]])[0][1])||(side&&parseInt(r))||0;
+   return[wn(e.n),n,asc(goal).slice(0,28),asc(load),asc(last),w==='mobility'||WUP(e)&&n===1?0:Math.min(900,+e.rest||0),hold,g,m&&side?2:1,asc(note===load?'':note),W>0&&W<2000?W:0,Math.min(200,rp),noW(e.n)?0:inc(e.n)>2.5&&!isDB(e.n)?inc(e.n)/2:inc(e.n),FU(),all.indexOf(e)]})}
  const cnt=L=>L.reduce((a,x)=>a+(x.x?x.s.length+1:1),0);
  // a whole session: its runs in order. A warm-up or cool-down walk comes too. Anything else between two runs becomes one open step, ended with the LAP button
  function chain(E,sp){const out=[];let gap=[],k=0;for(const e of E){const w=kind(e),on=w===sp,walk=!on&&sp==='run'&&/\b(walk|jog)\b/i.test(e.n)&&WUP(e);if(on||walk){const s=steps(e,sp);if(gap.length)out.push(S(gap.length===1?NAME(gap[0]):gap.length+' exercises',open,k?'rec':'warm',{o:'Press LAP when done'}));gap=[];s.forEach(x=>x.x===1?out.push(...x.s):out.push(x));if(on)k++}else gap.push(e.n)}
@@ -2455,7 +2458,7 @@ const WK=(()=>{
    for(let i=a;i<=b;i++)if(['run','ride','swim'].includes(K[i])&&K[i]!==sp){a=I[0];b=I[I.length-1];break}
    const J=E.map((e,i)=>i).filter(i=>i>=a&&i<=b&&!(['run','ride','swim'].includes(K[i])&&K[i]!==sp));
    const L=chain(J.map(i=>E[i]),sp);if(!L)continue;J.forEach(i=>used[i]=1);W.push({k:sp,at:a,n:NAME(E[I.find(i=>!WUP(E[i]))??I[0]].n),L})}
-  const G=E.filter((e,i)=>!used[i]),at=used.indexOf(0);if(G.length){let L=gym(G);if(cnt(L)>50)L=G.slice(0,50).map(e=>({...S(NAME(e.n),open,'work'),g:gx(NAME(e.n)),o:trim(e.sets+' x '+clean(e.reps),60)}));const c=!G.some((e,i)=>/lift|hold/.test(kind(e)));W.push({k:'gym',c:c?1:0,at,n:G.length===1?NAME(G[0].n):c?'Cardio':'Gym',L,m:G.filter(e=>!WUP(e)).length||G.length,one:G.length===1?G[0]:null,q:guide(G)})}
+  const G=E.filter((e,i)=>!used[i]),at=used.indexOf(0);if(G.length){let L=gym(G);if(cnt(L)>50)L=G.slice(0,50).map(e=>({...S(NAME(e.n),open,'work'),g:gx(NAME(e.n)),o:trim(e.sets+' x '+clean(e.reps),60)}));const c=!G.some((e,i)=>/lift|hold/.test(kind(e)));W.push({k:'gym',c:c?1:0,at,n:G.length===1?NAME(G[0].n):c?'Cardio':'Gym',L,m:G.filter(e=>!WUP(e)).length||G.length,one:G.length===1?G[0]:null,q:guide(G,E)})}
   return W.sort((x,y)=>x.at-y.at)}
  const session=E=>{const r=plan(E).find(w=>w.k==='run');return r?r.L:null};
  const f1=v=>String(Math.round(v*10)/10),tm=s=>s<90&&s%60?s+' s':s<60?s+' s':s%60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s/60+' min';
@@ -2491,7 +2494,7 @@ const WK=(()=>{
   if(w.k==='ride')return INDOOR.test(t)&&OUT.test(t)?[['Outside',F('ride')],['Indoors',F('indoor')]]:INDOOR.test(t)?[['Indoors',F('indoor')]]:OUT.test(t)?[['Outside',F('ride')]]:[['Outside',F('ride')],['Indoors',F('indoor')]];
   if(w.k==='swim')return/open.?water|ocean|\bsea\b|\blake\b/i.test(t)?[['Open water',F('open')]]:/50 ?m pool/i.test(t)?[['50 m pool',F('swim',50)]]:[['25 m pool',F('swim',25)],['50 m pool',F('swim',50)]];
   return[['',F(w.k==='gym'?w.c?'cardio':'gym':'run')]]}
- return{steps,session,plan,files,head,fit,b64,L1:LEN,effort}})();
+ return{steps,session,plan,files,head,fit,b64,L1:LEN,effort,wn}})();
 const mmss=v=>Math.floor(v/60)+':'+String(Math.round(v%60)).padStart(2,'0');
 // today's target paces, or the way to get them
 function paceRow(E){const Q=E.filter(e=>/interval|tempo|threshold|time trial/i.test(e.n)&&FMT.kindOf([e.n,e.sets,e.reps,e.rest,e.note])==='run'&&!/\d:\d\d ?(?:min)? ?\/ ?km/.test(e.note||''));if(!Q.length)return '';const L=[...new Set(Q.map(e=>{const p=WK.effort(e);return p?`${e.n} ${mmss(p[0])}-${mmss(p[1])}/km`:''}).filter(Boolean))];
@@ -2531,6 +2534,29 @@ function publishToday(){if(QUIET||!S||!S.active)return;publishWeek();publishWatc
 // the hub calls this when someone comes back to the Forge: land on today, and refresh if the day has changed. A workout in progress is left alone.
 let SEEN='';
 window.forgeHome=()=>{const T=logDay();if(LIV&&SEEN!==T)liveClose();if(VIEW!=='today'||SEEN!==T||TDV){TDV=null;show('today');scrollTo(0,0)}SEEN=T};
+// ---------- a gym session done on the watch comes back with what was really lifted ----------
+// w = {id: the session's id in mc.watch.v1, n: its name, e: when it ended (unix s), m: minutes, x: [[place in the plan, name, [[weight, reps, done], ...]], ...]}.
+// It saves like "Finish session". If the day holds more than the watch had (a run, a bulletproofing block), its sets are ticked and the session is left open.
+// Says what it did: log | open (ticked, still to finish) | had (already logged) | none (nothing lifted) | busy (mid-workout here: try again later)
+function watchIn(w){const at=(+w.e||0)*1000,m=String(w.id||'').match(/^(?:\d{4}-\d\d-\d\d|next)-(\d+)-(\d+)-gym$/),X=(Array.isArray(w.x)?w.x:[]).filter(x=>Array.isArray(x)&&Array.isArray(x[2]));
+ if(!at||at>Date.now()+6e5||at<Date.now()-14*864e5||!X.some(x=>x[2].some(s=>s&&s[2])))return 'none';if(LIV)return 'busy';
+ if(S.logs.some(l=>l.id===at||l.wat===at))return 'had';
+ const date=logDay(at),p=prog(),a=S.active,wk=m?+m[1]:0,di=m?+m[2]:0,E0=m&&!a.complete&&wk>=1&&wk<=p.weeks&&daysFor(p,wk)[di]?exsFor(p,wk,di):[];
+ const to=X.map(x=>{const i=+x[0];return E0[i]&&WK.wn(E0[i].n)===x[1]?i:E0.findIndex(e=>WK.wn(e.n)===x[1])}),okay=to.filter(i=>i>=0).length*2>X.length;
+ const num=v=>+v>0?String(Math.round(+v*100)/100):'',put=(L)=>{const c=creditFor(L.date,at);L.at=new Date(at).toISOString();L.wat=at;if(c.back)L.back=1;if(c.late)L.late=1;S.logs.push(L);S.logs.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.id-y.id);if(L.date===addDay(logDay(),-1)&&!L.xt)S.catchDone=L.date};
+ const mins=Math.max(1,Math.min(600,Math.round(+w.m||0)));
+ // the plan has changed since: it's still a workout, so keep it as its own
+ if(!okay){put({id:at,date,pid:'other',week:0,day:0,name:String(w.n||'Gym session').slice(0,60),kind:'gym',notes:'',dur:mins,ex:X.map(x=>({n:String(x[1]).slice(0,60),sets:x[2].map(s=>[num(s[0]),+s[1]>0?String(+s[1]):s[2]?'done':'',s[2]?1:0])}))});save();return 'log'}
+ const had=S.logs.find(l=>l.pid===p.id&&l.week===wk&&l.day===di&&inRun(l));if(had&&!had.planned)return 'had';
+ const fill=(e,sets,x)=>{x[2].forEach((s,j)=>{const o=sets[j]||(sets[j]=['','',0]);if(o[2]||!s[2])return;o[0]=noW(e.n)?'':num(s[0])||o[0];o[1]=+s[1]>0?String(+s[1]):o[1]!==''?o[1]:autoReps(e,j,o[0]);o[2]=1})};
+ // logged with one tap as "done as planned": the watch knows what was really lifted
+ if(had){X.forEach((x,k)=>{const e=E0[to[k]],q=e&&had.ex.find(z=>z.n===e.n);if(!q)return;const sets=x[2].map(()=>['','',0]);fill(e,sets,x);q.sets=sets});delete had.planned;had.wat=at;had.dur=mins;if(/^Done as planned/.test(had.notes||''))had.notes='';save();return 'log'}
+ const was={week:a.week,day:a.day};a.week=wk;a.day=di;const D=draft(),E=exsNow(),seen=new Set();
+ X.forEach((x,k)=>{const i=to[k];if(i>=0&&E[i]&&D.ex[i]){seen.add(i);fill(E[i],D.ex[i].sets,x)}});if(!D.t0)D.t0=at-mins*6e4;
+ if(D.ex.some((x,i)=>!seen.has(i)&&x.sets.some(s=>!s[2]))){a.week=was.week;a.day=was.day;save();return 'open'}
+ const BL=bpLog(D),L={id:at,date,pid:p.id,week:wk,day:di,name:dayName(p,wk,di),notes:D.notes||'',dur:mins,ex:BL.ex.map(x=>({n:x.n,sets:x.sets.map(s=>[...s]),...(String(x.note||'').trim()?{note:x.note.trim()}:{})}))};
+ if(BL.ids.length)L.bp=BL.ids;put(L);delete S.drafts[dkey()];if(was.week===wk&&was.day===di)advance();else{a.week=was.week;a.day=was.day}OPEN={};save();return 'log'}
+window.forgeWatchLog=rows=>{const out=(rows||[]).map(w=>{const k=JSON.stringify(S);try{return watchIn(w)}catch(e){S=JSON.parse(k);save();console.error('watch',e);return 'error'}});if(out.some(r=>r==='log'||r==='open')&&!$('dlg').open){try{show(VIEW)}catch(e){}}return out};
 window.forgeToday=()=>{publishToday();try{return JSON.parse(localStorage.getItem('tb.today'))}catch(e){return null}};
 window.forgeQuickLog=(note,opt)=>{const r=logPlanned(note,opt&&opt.when);if(r.ok){OPEN={};save();try{show(VIEW)}catch(e){}}return r};
 // ---------- routing & events ----------
