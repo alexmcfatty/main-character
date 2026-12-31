@@ -79,7 +79,7 @@
     if (/only request this after/i.test(m)) return 'An email went out moments ago. Check your inbox for the newest one, or wait a minute and try again.';
     if (/email rate limit/i.test(m)) return 'Too many reset emails have gone out. Try again in an hour.';
     if (/rate limit|too many/i.test(m)) return 'Too many tries. Wait a minute and try again.';
-    if (/failed to fetch|network/i.test(m)) return "Can't reach the server. Check your connection.";
+    if (/failed to fetch|load failed|network|connection|timed? ?out/i.test(m)) return "Can't reach the server. Check your connection.";
     return m;
   };
   async function submit(f) {

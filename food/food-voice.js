@@ -1065,7 +1065,8 @@ function step(x,d){const cnt=x.q!=null&&x.u!=='g'&&!U1[x.u]&&!x.done&&!(x.est&&!
 function open(o={}){shell();S=fresh();NOTE='';OPENX=0;ASKN=0;S.slot=o.slot??null;EL.hidden=false;document.body.style.overflow='hidden';tellHub(1);
  /* inside the tap: this is what lets the phone speak later on */
  if(VP.say&&!VL_T&&SY())try{const u=new (SW().SpeechSynthesisUtterance)(' ');u.volume=0;SY().speak(u)}catch(e){}
- loadFoods().then(()=>{LEX=null;loadBrands()}).catch(()=>{});if(o.type||(!SR()&&!VL_T))type();else talk()}
+ loadFoods().then(()=>{LEX=null;loadBrands()}).catch(()=>{});if(o.text){const me=S,go=()=>{if(S!==me)return;LEX=null;S.phase='type';S.tap=1;HEARD=o.text;PART='';doneTalk()};frame('<h2>Working out your food</h2>','');loadFoods().then(go,go);return}
+ if(o.type||(!SR()&&!VL_T))type();else talk()}
 function close(done){if(!EL||EL.hidden)return;if(!done&&S&&S.items.length&&S.phase!=='done'&&!S.sure){S.sure=1;const n=S.items.length;toast('Nothing was logged',()=>{const k=S0;open();S=k;S.sure=0;micOff();S.tap=1;review(1)})}S0=S;hushV();clearTimeout(QT_);ignore();EL.hidden=true;S.phase='done';tellHub(0);lockScroll();if(done)setTimeout(snapFlush,0)}
 let S0=null;
 return{T,WHICH,lex,byName,foodOf,nums,parse,settle,weigh,blank,unitOf,U1,U2,UG,NUM,FAT,VP,usualOf,learn,saveVP,key1,phraseAt,RAWW,LASTQ,SIZE,MEALW,SPREADY,wrapFd,HOW,FILL,take,nextQ,fix,sums,groups,commit,title,amt,toItem,saveMeal,open,close,hearAns,css:CSS,guesses,near,clean,sendO,fake(f){VL_T=f},get S(){return S},set S(v){S=v},fresh,log:()=>LOG.days,test(){TS.org={};TS.rec=[];A.organic=false;VP.p={};VP.al={};S=fresh()}}})();
