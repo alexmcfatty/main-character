@@ -2430,6 +2430,15 @@ const WK=(()=>{
   b.E.forEach((e,j)=>{const w=kind(e);s.push(...lift(e));const last=j===b.E.length-1;if(e.rest>0&&w!=='mobility'&&!(WUP(e)&&b.n===1))s.push({...S('Rest',len(e.rest,'s'),'rest'),z:last?1:0})});
    const tail=s.length&&s[s.length-1].z,bare=tail?s.slice(0,-1):s;if(b.n===1)out.push(...(end?bare:s));else if(end&&tail)out.push({x:b.n-1,s},...bare);else out.push({x:b.n,s})});
   const f=L=>L.flatMap(x=>x.x===1?x.s:[x]);return f(out)}
+ // the same gym session for the watch app's own gym screens (garmin-watch/source/SDGym.mc), which walk through it set by set:
+ // [name, sets, target, load, last time, rest s, hold s (0: not timed), group (lifts sharing one alternate), sides (2: once each side), note]
+ function guide(E){const grp=e=>(String(e.note||'').match(/^([A-F])(\d?)(?=, |: |; | · |$)/)||[])[1]||'';let g=-1,pg='',pn=0,size=0;
+  return E.slice(0,24).map(e=>{const r=clean(e.reps),n=Math.min(20,Math.max(1,parseInt(e.sets)||1)),k=grp(e),v=FMT.itemView([e.n,e.sets,e.reps,e.rest,e.note])||{},w=kind(e);
+   if(!(k&&k===pg&&n===pn&&size<4)){g++;size=0}size++;pg=k;pn=n;
+   const m=r.match(/^(\d+)(?:-(\d+))?\s*(s|sec|min|mins)(\s*\/\s*(?:side|leg|arm)| each(?: side| leg| arm)?)?$/i),hold=m?len(m[2]||m[1],m[3].toLowerCase()).v:0,side=/\/\s*(side|leg|arm)|\beach\b/i.test(r);
+   const load=trim(v.load||'',24),note=trim(v.detail||'',60),last=noW(e.n)?'':lastW(e.n);
+   const goal=/^done$/i.test(r)?'':/^(max|amrap)/i.test(r)?'Max reps':side?r.replace(/\s*(\/|each).*$/i,'')+(m?'':' reps')+' a side':/^\d+(-\d+)?$/.test(r)?r+' reps':r;
+   return[asc(NAME(e.n)).slice(0,32),n,asc(goal).slice(0,28),asc(load),asc(last),w==='mobility'||WUP(e)&&n===1?0:Math.min(900,+e.rest||0),hold,g,m&&side?2:1,asc(note===load?'':note)]})}
  const cnt=L=>L.reduce((a,x)=>a+(x.x?x.s.length+1:1),0);
  // a whole session: its runs in order. A warm-up or cool-down walk comes too. Anything else between two runs becomes one open step, ended with the LAP button
  function chain(E,sp){const out=[];let gap=[],k=0;for(const e of E){const w=kind(e),on=w===sp,walk=!on&&sp==='run'&&/\b(walk|jog)\b/i.test(e.n)&&WUP(e);if(on||walk){const s=steps(e,sp);if(gap.length)out.push(S(gap.length===1?NAME(gap[0]):gap.length+' exercises',open,k?'rec':'warm',{o:'Press LAP when done'}));gap=[];s.forEach(x=>x.x===1?out.push(...x.s):out.push(x));if(on)k++}else gap.push(e.n)}
@@ -2446,7 +2455,7 @@ const WK=(()=>{
    for(let i=a;i<=b;i++)if(['run','ride','swim'].includes(K[i])&&K[i]!==sp){a=I[0];b=I[I.length-1];break}
    const J=E.map((e,i)=>i).filter(i=>i>=a&&i<=b&&!(['run','ride','swim'].includes(K[i])&&K[i]!==sp));
    const L=chain(J.map(i=>E[i]),sp);if(!L)continue;J.forEach(i=>used[i]=1);W.push({k:sp,at:a,n:NAME(E[I.find(i=>!WUP(E[i]))??I[0]].n),L})}
-  const G=E.filter((e,i)=>!used[i]),at=used.indexOf(0);if(G.length){let L=gym(G);if(cnt(L)>50)L=G.slice(0,50).map(e=>({...S(NAME(e.n),open,'work'),g:gx(NAME(e.n)),o:trim(e.sets+' x '+clean(e.reps),60)}));const c=!G.some((e,i)=>/lift|hold/.test(kind(e)));W.push({k:'gym',c:c?1:0,at,n:G.length===1?NAME(G[0].n):c?'Cardio':'Gym',L,m:G.filter(e=>!WUP(e)).length||G.length,one:G.length===1?G[0]:null})}
+  const G=E.filter((e,i)=>!used[i]),at=used.indexOf(0);if(G.length){let L=gym(G);if(cnt(L)>50)L=G.slice(0,50).map(e=>({...S(NAME(e.n),open,'work'),g:gx(NAME(e.n)),o:trim(e.sets+' x '+clean(e.reps),60)}));const c=!G.some((e,i)=>/lift|hold/.test(kind(e)));W.push({k:'gym',c:c?1:0,at,n:G.length===1?NAME(G[0].n):c?'Cardio':'Gym',L,m:G.filter(e=>!WUP(e)).length||G.length,one:G.length===1?G[0]:null,q:guide(G)})}
   return W.sort((x,y)=>x.at-y.at)}
  const session=E=>{const r=plan(E).find(w=>w.k==='run');return r?r.L:null};
  const f1=v=>String(Math.round(v*10)/10),tm=s=>s<90&&s%60?s+' s':s<60?s+' s':s%60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s/60+' min';
@@ -2495,7 +2504,7 @@ function publishWatch(){let on=0;try{on=localStorage.getItem('mc.watch.on')==='1
   const GO={run:'START to run it',ride:'START to ride it',swim:'START to swim it',gym:'START to begin'};let size=2;
   const add=(d,w,i)=>{const day=!(d>end)&&daysFor(p,w)[i];if(!day)return;const E=exsFor(p,w,i),P=WK.plan(E);
    P.forEach(x=>{const n=(P.length===1?sName(day[0]):x.n!=='Gym'?x.n:/[+&\/,]|\b(run|ride|bike|swim|brick)\b/i.test(sName(day[0]))?'Strength':sName(day[0])).replace(/[–—]/g,'-').slice(0,28).trim(),h=WK.head(x.L,x),V=WK.files(x,E,(n+' '+h).slice(0,39),d||t.T),r={id:(d||'next')+'-'+w+'-'+i+(x.k==='run'?'':'-'+x.k),d,k:x.k,n,h,p:GO[x.k],f:V[0][1]};
-    if(V.length>1)r.v=V.map((q,j)=>j?{n:q[0],f:q[1]}:{n:q[0]});const z=JSON.stringify(r).length+2;if(list.length>=20||size+z>54000)return;size+=z;list.push(r)})};
+    if(x.q)r.q=x.q;if(V.length>1)r.v=V.map((q,j)=>j?{n:q[0],f:q[1]}:{n:q[0]});const z=JSON.stringify(r).length+2;if(list.length>=20||size+z>54000)return;size+=z;list.push(r)})};
   const note=(d,h,n,id)=>list.push({id:d+'-'+id,d,k:'rest',h,n,z:1}),was=(d,w,i)=>{const x=S.logs.find(l=>isRd(l,p,w,i));note(d,x?'Swapped':'Done',sName(daysFor(p,w)[i][0]).slice(0,28),w+'-'+i)};
   const todo=t.list.filter(i=>!sk.includes(i)&&!doneIn(p,a.week,i));if(t.mode!=='done'||byDay(p)(a.week))todo.forEach(i=>add(t.T,a.week,i));
   if(byDay(p)(a.week)){const wk=(w,from,after)=>daysFor(p,w).map((x,i)=>[WDI(x[0]),i]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).forEach(([k,i])=>{if(k>after&&!todo.includes(i)&&!doneIn(p,w,i))add(addDay(from,k),w,i)});

@@ -10,14 +10,19 @@ import Toybox.Timer;
 import Toybox.WatchUi;
 
 // Stay Delusional on the wrist: a screen per day, yesterday to 6 days ahead, with that day's planned sessions. Opens on today. It hands the chosen one to the watch's own activity
-// (Run, Bike, Bike Indoor, Pool Swim, Strength). Everything it says about a session comes from the server, so new kinds of
+// (Run, Bike, Bike Indoor, Pool Swim). Gym sessions run here instead, on their own screens (SDGym.mc); hold UP on one for Garmin's Strength. Everything it says about a session comes from the server, so new kinds of
 // session don't need a new version of this app.
 // First open: the watch asks the server for a secret and a short code. Typing the code into the app links the two.
 // Server: supabase/functions/watch
 const API = "https://dfqnzshyxxysrmofgsfq.supabase.co/functions/v1/watch";
 
 class SDApp extends Application.AppBase {
+    var gym as SDGym or Null = null;      // the gym session being recorded
     function initialize() { AppBase.initialize(); }
+    // closed in the middle of a gym session: keep what was recorded
+    function onStop(state as Dictionary or Null) as Void {
+        if (gym != null) { try { (gym as SDGym).save(); } catch (e) {} }
+    }
     function getInitialView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] {
         var v = new SDView();
         return [v, new SDDelegate(v)];
@@ -47,6 +52,9 @@ class SDView extends WatchUi.View {
     private var _had as Array = [];       // workouts on the watch before a download
     private var _want as Number or Null = null;
     private var _failed as Boolean = false;  // the last run didn't load
+    private var _gymFor as Dictionary or Null = null; // the gym session whose exercises are on their way
+    private var _gymGo as Boolean = false;   // ...and START was pressed, so open it when they land
+    private var _gymTried as Array = [];     // versions already asked for, so a failure isn't repeated
 
     function initialize() {
         View.initialize();
@@ -286,7 +294,7 @@ class SDView extends WatchUi.View {
             return;
         }
         var d = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT);
-        get({ "a" => "list", "r" => "0.4.0", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
+        get({ "a" => "list", "r" => "0.5.0", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
             Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON, method(:onList));
     }
 
@@ -358,6 +366,7 @@ class SDView extends WatchUi.View {
             if (!found || !_moved) { _at = home(); }
         }
         ahead();
+        gyms();
         if (_failed && _runs.size() > 0) { _failed = false; WatchUi.requestUpdate(); return; }
         _failed = false;
         say(_runs.size() > 0 ? "" : "Nothing planned\nthis week");
@@ -365,7 +374,7 @@ class SDView extends WatchUi.View {
 
     // ---------- buttons ----------
     function move(by as Number) as Void {
-        if (_runs.size() < 2 || _loading && !_quiet || _after != null) { return; }
+        if (_gymGo || _runs.size() < 2 || _loading && !_quiet || _after != null) { return; }
         _at = (_at + by + _runs.size()) % _runs.size();
         _moved = true;
         say("");
@@ -375,6 +384,7 @@ class SDView extends WatchUi.View {
         if (_loading && !_quiet || _after != null) { return; }
         if (_runs.size() == 0) { if (_code == null) { say("Loading..."); } refresh(); return; }
         if ((_runs[_at] as Dictionary)["z"] != null) { return; }  // a rest day, or already done
+        if ((_runs[_at] as Dictionary)["q"] != null) { openGymOf(_runs[_at] as Dictionary); return; }
         if (!System.getDeviceSettings().phoneConnected) { openSaved(_runs[_at] as Dictionary, "Connect your phone"); return; }
         // outside or indoors? 25 m or 50 m pool? Ask before loading
         var r = _runs[_at] as Dictionary, c = r["c"];
@@ -385,6 +395,78 @@ class SDView extends WatchUi.View {
             return;
         }
         load(0);
+    }
+
+    // ---------- gym sessions, on our own screens ----------
+    // hold UP: the same session in Garmin's own Strength activity
+    function native() as Void {
+        if (_loading && !_quiet || _after != null || _runs.size() == 0) { return; }
+        var r = _runs[_at] as Dictionary;
+        if (r["q"] == null || r["z"] != null) { return; }
+        if (!System.getDeviceSettings().phoneConnected) { openSaved(r, "Connect your phone"); return; }
+        load(0);
+    }
+    // the exercises kept on the watch: {session id => [version, name, exercises]}
+    private function guides() as Dictionary {
+        var g = Application.Storage.getValue("guides");
+        return g instanceof Dictionary ? g as Dictionary : {};
+    }
+    private function guide(r as Dictionary, same as Boolean) as Array or Null {
+        var g = guides()[r["i"]];
+        return g instanceof Array && g.size() == 3 && (!same || g[0].equals(r["x"])) ? g as Array : null;
+    }
+    private function openGymOf(r as Dictionary) as Void {
+        var g = guide(r, true);
+        if (g != null) { say(""); startGym(r["i"] as String, r["n"] as String, g[2] as Array); return; }
+        if (System.getDeviceSettings().phoneConnected) {
+            _gymGo = true;
+            say("Loading...");
+            if (_gymFor == null || !(_gymFor as Dictionary)["i"].equals(r["i"])) { askGym(r); }
+            return;
+        }
+        // no phone: an older version of the session is better than none
+        g = guide(r, false);
+        if (g != null) { say(""); startGym(r["i"] as String, r["n"] as String, g[2] as Array); return; }
+        say("Connect your phone");
+    }
+    // the week's gym sessions are fetched ahead of time, one after another, so the phone isn't needed at the gym
+    private function gyms() as Void {
+        if (_gymFor != null) { return; }
+        for (var i = 0; i < _runs.size(); i++) {
+            var r = _runs[i] as Dictionary;
+            if (r["q"] == null || r["z"] != null || guide(r, true) != null || _gymTried.indexOf(r["x"]) >= 0) { continue; }
+            askGym(r);
+            return;
+        }
+    }
+    private function askGym(r as Dictionary) as Void {
+        _gymFor = r;
+        _gymTried.add(r["x"]);
+        get({ "a" => "gym", "i" => r["i"] }, Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON, method(:onGym));
+    }
+    function onGym(code as Number, data as Dictionary or String or PersistedContent.Iterator or Null) as Void {
+        var r = _gymFor, go = _gymGo;
+        _gymFor = null;
+        if (r == null) { return; }
+        if (code == 200 && data instanceof Dictionary && data["q"] instanceof Array && (data["q"] as Array).size() > 0) {
+            var was = guides(), now = {};
+            for (var i = 0; i < _runs.size(); i++) { var id = (_runs[i] as Dictionary)["i"]; if (was[id] != null) { now[id] = was[id]; } }
+            now[r["i"]] = [r["x"], r["n"], data["q"]];
+            Application.Storage.setValue("guides", now as Dictionary<Application.PropertyKeyType, Application.PropertyValueType>);
+        } else if (go) {
+            _gymGo = false;
+            say(code == 404 ? "Plan changed" : "Didn't load (" + code + ")");
+            return;
+        }
+        if (go) {
+            var at = _runs[_at] as Dictionary;
+            if (at["i"].equals(r["i"])) { _gymGo = false; openGymOf(at); return; }
+            // they pressed START on another one while this was loading
+            if (at["q"] != null && guide(at, true) == null) { askGym(at); return; }
+            _gymGo = false;
+            say("");
+        }
+        gyms();
     }
 
     function load(choice as Number) as Void {
@@ -424,7 +506,7 @@ class SDView extends WatchUi.View {
     private function ahead() as Void {
         if (_loading || _runs.size() == 0) { return; }
         var r = _runs[home()] as Dictionary, x = r["x"];
-        if (!(x instanceof String) || r["z"] != null || !"TODAY".equals(r["w"]) || _tried.equals(x) || ready(r, 0) != null || count() > 18) { return; }
+        if (!(x instanceof String) || r["z"] != null || r["q"] != null || !"TODAY".equals(r["w"]) || _tried.equals(x) || ready(r, 0) != null || count() > 18) { return; }
         _tried = x;
         begin(r, 0, true);
     }
@@ -564,6 +646,7 @@ class SDDelegate extends WatchUi.BehaviorDelegate {
     private var _view as SDView;
     function initialize(v as SDView) { BehaviorDelegate.initialize(); _view = v; }
     function onSelect() as Boolean { _view.start(); return true; }
+    function onMenu() as Boolean { _view.native(); return true; }
     function onNextPage() as Boolean { _view.move(1); return true; }
     function onPreviousPage() as Boolean { _view.move(-1); return true; }
 }
