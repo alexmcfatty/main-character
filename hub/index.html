@@ -1944,7 +1944,7 @@ function renderArc(){const box=$('arcbox'),card=$('arccard');if(!box||!card)retu
  <input id="arc-n" maxlength="24" value="${esc(f.n)}" aria-label="Arc name" style="margin-top:10px"><input id="arc-g" maxlength="80" value="${esc(f.goal)}" placeholder="By the end I will… e.g. squat 140 and stop drinking on weeknights" aria-label="Goal" style="margin-top:8px">
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;align-items:center"><div class="seg" role="group" aria-label="Weeks">${[4,6,8].map(w=>`<button data-arcw="${w}" aria-pressed="${f.w===w}">${w} weeks</button>`).join('')}</div><div class="seg" role="group" aria-label="Days a week">${[3,4,5,6,7].map(n=>`<button data-arcp="${n}" aria-pressed="${f.per===n}">${n}</button>`).join('')}</div><span class="small muted">days a week</span></div>
  <p style="margin:10px 0 0;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" data-arc="start">Start today</button><button class="btn g" data-arc="startphoto">Start with a before photo</button></p>
- <p class="small muted" style="margin:8px 0 0">The before photo stays on this device. You choose whether the reveal gets posted.${last?` Last arc: ${esc(last.n)}, ${last.hit||0} of ${last.w} weeks hit.`:''}</p>`}
+ <p class="small muted" style="margin:8px 0 0">Only you can see the before photo. You choose whether the reveal gets posted.${last?` Last arc: ${esc(last.n)}, ${last.hit||0} of ${last.w} weeks hit.`:''}</p>`}
 function arcSnap(){return{lv:S.lv,tot:S.tot,st:S.streak,at:today()}}
 async function arcClick(k,b){
  if(k==='start'||k==='startphoto'){const n=($('arc-n').value||'').trim().slice(0,24)||seasonName()+' Arc',goal=($('arc-g').value||'').trim().slice(0,80),f=ARCF||{w:6,per:5};let img='';
@@ -3802,7 +3802,7 @@ function settingsHTML(){
  <h3>Labs</h3><p class="small muted">Test features borrowed from the best apps out there. Switch off any you don't like.</p>
  ${LABS.map(l=>`<div class="tg"><div><b style="color:var(--ink)">${esc(l.n)}</b><span>${esc(l.d)}</span></div><button class="sw" role="switch" aria-checked="${labOn(l.k)}" data-lab="${l.k}" aria-label="${esc(l.n)}"></button></div>`).join('')}
  <h3>Callsign</h3><p class="small muted">Your name on the rivals board.</p><div class="join"><input id="tagset" maxlength="20" value="${esc(G.tag)}" placeholder="Callsign" aria-label="Callsign"><button class="btn s" id="tagsave">Save</button></div>${avSetHTML()}
- <h3>Backup</h3><p class="small muted">Everything is saved in this browser only. Copy your save code somewhere safe, or use it to move to another phone or computer.</p>
+ <h3>Backup</h3><p class="small muted">${mpOwn()?'Everything is saved to your account, so signing in on another phone or computer brings it back. A save code is a spare copy.':'Everything is saved in this browser only. Copy your save code somewhere safe, or use it to move to another phone or computer.'}</p>
  <p><button class="btn g s" id="bcopy">Copy save code</button></p>
  <textarea id="bpaste" placeholder="Paste a save code to restore it" style="min-height:70px"></textarea><p><button class="btn g s" id="brestore">Restore</button> <span id="bmsg"></span></p>
  <h3>Other</h3>

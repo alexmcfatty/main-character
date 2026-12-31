@@ -333,7 +333,7 @@ footer{border-top:1px solid var(--line);padding-block:18px}
 </section>
 <section id="v-progress" hidden></section>
 </main>
-<footer><div class="wrap small dim">General guidance, not medical advice. Start lighter than you think, and check with a doctor if you have an injury or health condition. Your logs stay in this browser only: use Settings to back them up.</div></footer>
+<footer><div class="wrap small dim">General guidance, not medical advice. Start lighter than you think, and check with a doctor if you have an injury or health condition.<span id="ftb"> Your logs stay in this browser only: use Settings to back them up.</span></div></footer>
 <div id="live" role="region" aria-label="Workout" hidden></div>
 <div id="rest" hidden role="timer" aria-live="off"><span>Rest</span><b id="rest-t">2:00</b><button data-a="-15">−15s</button><button data-a="15">+15s</button><button data-a="skip">Skip</button></div>
 <div class="toast" id="toast" role="status"></div>
@@ -488,6 +488,8 @@ function hint(e){
 // ticking a set without typing the reps: assume what you got last time at this weight, else the bottom of the range. Assuming the top
 // told the app you'd hit every rep, so it put the weight up when you hadn't
 function autoReps(E,j,w){const rr=range(E.reps);if(!rr)return E.reps;if(rr.lo===rr.hi)return String(rr.hi);const l=lastFor(E.n),p=l&&(l[j]||l.at(-1)),n=p?parseInt(p[1]):0;return String(n>0&&(parseFloat(p[0])||0)===(parseFloat(w)||0)?n:rr.lo)}
+// one line about a finished session: distance for runs and rides, sets and weight for lifting
+function logLine(L){const v=Math.round(vol(L)),n=setsDone(L),km=(L.ex||[]).flatMap(e=>(e.sets||[]).filter(s=>s&&s[2]).map(s=>String(s[1]||''))).filter(t=>/^[\d.]+ ?km$/.test(t)),d=L.dur?L.dur+' min':'';if(!v&&km.length===1&&n<3)return[km[0],d].filter(Boolean).join(' · ');if(!v&&L.quick&&n<2)return d||'Done';return[n+(n===1?' set':' sets'),v?v.toLocaleString()+' '+unit():'',d].filter(Boolean).join(' · ')}
 const dkey=()=>{const a=S.active;return a.pid+'|'+a.week+'|'+a.day};
 // a weight the person's own plan gives ("95 kg · RPE 7", "+10 kg"): that's the weight for the day, not last time's plus a bit
 function planW(e){if(!prog().custom||e.bp||e.today||e.sore||e.n!==e.orig||noW(e.n)||unit()!=='kg')return null;const m=String(e.note||'').match(/^\s*(?:[A-F]\d[,:]?\s+)?\+?(\d+(?:\.\d+)?)\s*(?:-\s*\d+(?:\.\d+)?\s*)?kg\b/i);return m&&+m[1]>0?+m[1]:null}
@@ -1210,7 +1212,7 @@ function progress(){
  <div class="chart" id="bwc" style="height:180px"></div>
  ${rel.length?`<h3 style="margin-top:14px">Strength to bodyweight</h3>${rel.map(([n,r])=>`<div class="li"><span>${esc(n)}</span><b>${r.toFixed(2)}× bodyweight</b></div>`).join('')}`:''}</div></div>
  <div class="cols2"><div class="box"><h3>Best lifts</h3><p class="muted small">Estimated 1-rep max from sets of 12 or fewer</p>${Object.entries(B).sort((a,b)=>b[1].v-a[1].v).slice(0,10).map(([n,x])=>`<div class="pr"><span>${esc(n)}${x.date>=ago(7)?' <span class="tag g">New</span>':''}<br><span class="small muted">${x.w} ${unit()} × ${x.r} · ${esc(short(x.date))}</span></span><b>${Math.round(x.v)} ${unit()}</b></div>`).join('')||'<p class="muted">No weighted sets yet.</p>'}</div>
- <div class="box"><h3>Session log</h3>${shown.map(([L,k])=>`<div class="row"><span><b>${esc(L.name||'Session')}</b><br><span class="small muted">${esc(nice(L.date))}${L.late?' · history only (logged late)':L.back&&L.at?' · logged '+esc(short(logDay(Date.parse(L.at)))):''} · ${setsDone(L)} sets · ${Math.round(vol(L)).toLocaleString()} ${unit()}${L.dur?' · '+L.dur+' min':''}</span></span><span class="a"><button class="link" data-act="edit" data-k="${k}">Edit</button><button class="link" style="color:var(--soft)" data-act="del" data-k="${k}" aria-label="Delete this session">Delete</button></span></div>`).join('')||'<p class="muted">No sessions yet.</p>'}
+ <div class="box"><h3>Session log</h3>${shown.map(([L,k])=>`<div class="row"><span><b>${esc(L.name||'Session')}</b><br><span class="small muted">${esc(nice(L.date))}${L.late?' · history only (logged late)':L.back&&L.at?' · logged '+esc(short(logDay(Date.parse(L.at)))):''} · ${logLine(L)}</span></span><span class="a"><button class="link" data-act="edit" data-k="${k}">Edit</button><button class="link" style="color:var(--soft)" data-act="del" data-k="${k}" aria-label="Delete this session">Delete</button></span></div>`).join('')||'<p class="muted">No sessions yet.</p>'}
  ${logs.length>10?`<button class="link" data-act="all">${ALL?'Show fewer':'Show all '+logs.length}</button>`:''}</div></div>`;
  noteList();RO.disconnect();['trend','bwc'].forEach(i=>$(i)&&RO.observe($(i)));drawCharts();
 }
@@ -2700,6 +2702,7 @@ window.forgeOpenOn=d=>{try{const p=prog(),a=S.active;if(!p||a.complete||a.since&
  for(const w of [a.week,a.week-1]){if(w<1||!byDay(p)(w))continue;const m=wkMon(S.logs.filter(l=>l.pid===p.id&&!l.sample&&inRun(l)),w);if(m<'9'?m!==mon:!(w===a.week&&monday(T)===mon))continue;
   daysFor(p,w).forEach((x,i)=>{if(WDI(x[0])===wd&&!doneIn(p,w,i))out.push({week:w,day:i,name:sName(x[0]),items:exsFor(p,w,i).map(e=>({n:e.n,sets:e.sets,reps:e.reps,note:e.note}))})})}
  return out}catch(e){return []}};
+try{if(localStorage.getItem('mc.owner'))document.getElementById('ftb').textContent=' Your logs are saved to your account.'}catch(e){}
 window.forgeToday=()=>{publishToday();try{return JSON.parse(localStorage.getItem('tb.today'))}catch(e){return null}};
 window.forgeQuickLog=(note,opt)=>{const cu=!(opt&&opt.when&&opt.when!=='today')&&S.active.go!==logDay()&&catchUp();if(cu){S.catchDone=cu.date;QUIET=true;try{todayPlan()}finally{QUIET=false}}const r=logPlanned(note,opt&&opt.when);if(r.ok){OPEN={};save();try{show(VIEW)}catch(e){}}return r};
 // ---------- routing & events ----------
