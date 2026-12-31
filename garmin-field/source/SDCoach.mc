@@ -126,26 +126,26 @@ class SDCoachField extends WatchUi.DataField {
         dc.setColor(ink, bg);
         dc.clear();
         if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
-        var small = [Graphics.FONT_XTINY], mid = [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], num = [Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE, Graphics.FONT_MEDIUM];
+        var small = [Graphics.FONT_XTINY], mid = [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], num = [Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE, Graphics.FONT_MEDIUM], word = [Graphics.FONT_LARGE, Graphics.FONT_MEDIUM];  // the number fonts have digits only, no letters or dashes
         var hr = _hr != null ? (_hr as Number).toString() : "--", now = _ride ? (_speed * 3.6).format("%.1f") : pace(_speed), nowName = _ride ? "KM/H" : "PACE", x = _step;
         // squeezed in with other fields: just the one number
         if (dc.getHeight() < 180) {
             var s = x != null ? left(part(x)) : now;
             text(dc, 24, small, x != null ? name(x) : nowName, dim);
-            text(dc, 62, num, s, ink);
+            text(dc, 62, plain(s) ? num : word, s, ink);
             return;
         }
         if (x == null) {
             text(dc, 13, small, clock(_time / 1000), dim);
             text(dc, 25, small, nowName, dim);
-            text(dc, 41, num, now, ink);
+            text(dc, 41, plain(now) ? num : word, now, ink);
             pair(dc, 60, far(_dist), "DISTANCE", ink, hr, "HEART", ink, dim);
             return;
         }
         var p = part(x), t = aim(p), k = x.intensity, easy = k == Activity.WORKOUT_INTENSITY_REST || k == Activity.WORKOUT_INTENSITY_RECOVERY, head = name(x), s = x.step, c = ink;
         if (s instanceof Activity.WorkoutIntervalStep && s.repetitionNumber != null) { head = head + " " + s.repetitionNumber; }
         text(dc, 14, mid, head, easy ? (dark ? BLUE : 0x0055AA) : (dark ? ORANGE : 0xAA5500));
-        text(dc, 32, num, left(p), ink);
+        text(dc, 32, plain(left(p)) ? num : word, left(p), ink);
         if (t != null) {
             var say = "On pace", v = t[2] as Float;
             c = dark ? GREEN : 0x00AA00;
@@ -158,6 +158,7 @@ class SDCoachField extends WatchUi.DataField {
         text(dc, 83, small, "NEXT", dim);
         text(dc, 91, small, n != null ? (name(n) + " " + size(part(n))) : "Finish", ink);
     }
+    private function plain(s as String) as Boolean { return s.find("m") == null && s.find("-") == null; }
     private function cut(dc as Graphics.Dc, s as String) as String {
         while (s.length() > 4 && dc.getTextWidthInPixels(s, Graphics.FONT_XTINY) > dc.getWidth() - 30) { s = s.substring(0, s.length() - 1) as String; }
         return s;
@@ -169,7 +170,7 @@ class SDCoachField extends WatchUi.DataField {
             if (p.durationType == Activity.WORKOUT_STEP_DURATION_TIME) { return clock((p.durationValue as Numeric).toNumber() - gone); }
             if (p.durationType == Activity.WORKOUT_STEP_DURATION_DISTANCE) {
                 var m = (p.durationValue as Numeric).toFloat() - (_dist - _d0);
-                return m < 0 ? "0" : m >= 1000 ? (m / 1000).format("%.2f") : m.format("%d") + "m";
+                return m < 0 ? "0 m" : m >= 1000 ? (m / 1000).format("%.2f") + " km" : m.format("%d") + " m";
             }
         }
         return clock(gone);
