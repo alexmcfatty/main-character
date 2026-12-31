@@ -248,11 +248,12 @@ class SDGym {
             var left = _until - now();
             if (left <= 0) { go(); buzz(2); return true; }
             if (left <= 10000 && !_warned && restLen > 20000) { _warned = true; buzz(1); }
+            else if (left <= 3000) { pulse(); }
         } else if (phase == PH_SET && _hold != null && (_hold as Number) <= now()) {
             finish();
             buzz(2);
             return true;
-        }
+        } else if (phase == PH_SET && _hold != null && (_hold as Number) - now() <= 3000) { pulse(); }
         return false;
     }
     function moreRest() as Void {
@@ -380,6 +381,12 @@ class SDGym {
         var k = kg(i), r = reps(i), num = kgOf(k) + " " + exOf(i)[E_UNIT];
         return r > 0 ? (k > 0 ? r + " x " + num : r + (r == 1 ? " rep" : " reps")) : k > 0 && !hasReps(i) ? num : "";
     }
+    // everything lifted so far, where the weight and reps are known
+    function lifted() as Numeric {
+        var t = 0;
+        for (var i = 0; i < _steps.size(); i++) { if (done[i] == 1 && kg(i) > 0) { t += kg(i) * reps(i); } }
+        return t;
+    }
     private function minutes() as Number {
         var i = Activity.getActivityInfo();
         return _before + (i != null && i.timerTime != null ? ((i.timerTime as Number) + 30000) / 60000 : 0);
@@ -432,6 +439,10 @@ class SDGym {
         }
     }
 
+    // three, two, one: felt without looking
+    private function pulse() as Void {
+        if (Attention has :vibrate) { try { Attention.vibrate([new Attention.VibeProfile(60, 120)] as Array<Attention.VibeProfile>); } catch (e) {} }
+    }
     function buzz(times as Number) as Void {
         if (Attention has :vibrate) {
             var v = [];
@@ -541,6 +552,8 @@ class SDGymView extends WatchUi.View {
         } else {
             var goal = gym.goalOf(gym.at);
             text(dc, 42, big, goal.length() > 0 ? goal : "Go", C_GREEN);
+            // last time beside today's weight, when there's room for both
+            if (load.length() > 0 && last.length() > 0 && dc.getTextWidthInPixels(load + ", " + last, Graphics.FONT_XTINY) < dc.getWidth() * 0.86) { load = load + ", " + last; }
             text(dc, 57, mid, load.length() > 0 ? load : last.length() > 0 ? last + " " : note, load.length() > 0 ? C_ORANGE : G);
         }
         pair(dc, 69, Graphics.FONT_SMALL, hr(), "HEART", clockOf(gym.holding() ? total() : gym.setTime()), gym.holding() ? "TOTAL" : "THIS SET");
@@ -594,7 +607,7 @@ class SDGymView extends WatchUi.View {
         var c = gym.count(-1);
         text(dc, 22, [Graphics.FONT_XTINY], "ALL DONE", C_GREEN);
         text(dc, 42, [Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD], clockOf(total()), Graphics.COLOR_WHITE);
-        text(dc, 61, [Graphics.FONT_SMALL, Graphics.FONT_TINY], c[0] + (c[0] == 1 ? " set" : " sets"), Graphics.COLOR_LT_GRAY);
+        text(dc, 61, [Graphics.FONT_SMALL, Graphics.FONT_TINY], c[0] + (c[0] == 1 ? " set" : " sets") + (gym.lifted() > 0 ? ", " + gym.lifted().format("%d") + " " + (gym.ex[0] as Array)[E_UNIT] : ""), Graphics.COLOR_LT_GRAY);
         text(dc, 80, [Graphics.FONT_TINY, Graphics.FONT_XTINY], "START to save", C_ORANGE);
     }
 
