@@ -665,7 +665,7 @@ function today(){exList();if(TDV&&TDV!==logDay()){dayView();return}TDV=null;
  const t=todayPlan();if(t.mode!=='train'&&t.mode!=='go'){restScreen(t);return}
  const p=prog(),a=S.active,ds=daysFor(p,a.week);
  const ph=phaseOf(p,a.week),D=draft(),E=exsNow(),[d,n]=counts();
- const mins=Math.max(15,Math.round(E.reduce((t,e)=>{const r=String(e.reps),h=r.match(/(\d+(?:\.\d+)?)\s*h/),m=r.match(/(\d+)\s*min/),s=r.match(/^(\d+)\s*s\b/),km=r.match(/(\d+(?:\.\d+)?)\s*km/),me=r.match(/^(\d+)\s*m\b/);return t+e.sets*(Math.min(e.rest,240)+(h||m?(h?h[1]*3600:0)+(m?m[1]*60:0):s?+s[1]:km?km[1]*360:me?me[1]*1.5:40))},0)/300)*5);
+ const mins=Math.max(15,Math.round(E.reduce((t,e)=>{const r=String(e.reps),h=r.match(/(\d+(?:\.\d+)?)\s*h/),m=r.match(/(\d+)\s*min/),s=r.match(/^(\d+)\s*s\b/),km=r.match(/(\d+(?:\.\d+)?)\s*km/),me=r.match(/^(\d+)\s*m\b/);return t+e.sets*(Math.min(e.rest,240)+(h||m?(h?h[1]*3600:0)+(m?m[1]*60:0):s?+s[1]:km?km[1]*kmSec(e.note):me?me[1]*1.5:40))},0)/300)*5);
  const wkn=splitNote(ph[3]),sets=E.reduce((t,e)=>t+e.sets,0),own1=E.filter(e=>!e.bp).length===1,iv=own1?itemView([E[0].n,E[0].sets,E[0].reps,E[0].rest,E[0].note]):null,solo=iv&&iv.kind!=='lift'&&E[0].sets===1?iv:null;
  $('v-today').innerHTML=`<div class="today"><div class="col">${dayNav()}${spaceCard(p)}${testAsk()}${didToday(t.T)}${t.list.length>1?`<div class="two" role="group" aria-label="Today's sessions">${t.list.map(i=>`<button data-act="dayin" data-day="${i}" aria-current="${i===a.day}"><small>${partLab(ds,i)||'Session '+(t.list.indexOf(i)+1)}${doneIn(p,a.week,i)?' · ✓ done':''}</small>${esc(sName(ds[i][0]))}</button>`).join('')}</div>`:''}
  <section class="box hero"><div class="hero-top"><div><div class="kick">${(t.mode==='go')&&WDI(ds[a.day][0])>=0&&WDI(ds[a.day][0])!==t.wd?WDN[WDI(ds[a.day][0])]+"'s session · ":''}Week ${a.week} of ${p.weeks}${a.raceDate&&a.raceDate>=td()?` · <span style="color:var(--ink)">race in ${Math.round((pd(a.raceDate)-pd(td()))/864e5)} days</span>`:''}</div><h2>${esc(sName(ds[a.day][0]))}</h2>
@@ -1721,7 +1721,9 @@ window.forgeLogOptions=(pid,week)=>{const T=logDay(),p=byId(pid||S.active.pid)||
 // tb.today (localStorage) is a snapshot for the hub's Workout sheet. window.forgeQuickLog() logs the session as planned.
 // Both use the same code as "Finish session", so logs keep the tb.v2 shape and the plan advances the same way.
 var QUIET=false;
-function estMins(E){return Math.max(15,Math.round(E.reduce((t,e)=>{const r=String(e.reps),h=r.match(/(\d+(?:\.\d+)?)\s*h/),m=r.match(/(\d+)\s*min/),s=r.match(/^(\d+)\s*s\b/),km=r.match(/(\d+(?:\.\d+)?)\s*km/),me=r.match(/^(\d+)\s*m\b/);return t+e.sets*(Math.min(e.rest,240)+(h||m?(h?h[1]*3600:0)+(m?m[1]*60:0):s?+s[1]:km?km[1]*360:me?me[1]*1.5:40))},0)/300)*5)}
+// seconds a km: the plan's own pace when its note opens with one ("5:20-6:00/km easy"), else 6 minutes
+function kmSec(t){const m=String(t||'').match(/^\s*(\d):([0-5]\d)(?:\s*[-–]\s*(\d):([0-5]\d))?\s*\/\s*km/),a=m?+m[1]*60+ +m[2]:360;return m&&m[3]?(a+ +m[3]*60+ +m[4])/2:a}
+function estMins(E){return Math.max(15,Math.round(E.reduce((t,e)=>{const r=String(e.reps),h=r.match(/(\d+(?:\.\d+)?)\s*h/),m=r.match(/(\d+)\s*min/),s=r.match(/^(\d+)\s*s\b/),km=r.match(/(\d+(?:\.\d+)?)\s*km/),me=r.match(/^(\d+)\s*m\b/);return t+e.sets*(Math.min(e.rest,240)+(h||m?(h?h[1]*3600:0)+(m?m[1]*60:0):s?+s[1]:km?km[1]*kmSec(e.note):me?me[1]*1.5:40))},0)/300)*5)}
 function logPlanned(note,when){const p=prog(),a=S.active;const wd=whenDate(when||'today');if(creditFor(wd,Date.now()).bad)return {ok:false,reason:'bad-date'};if(!p||a.complete)return {ok:false,reason:a.complete?'block-complete':'no-program'};
  const D=draft(),E=exsNow(),mins=estMins(E);
  // one tap logs what you did last time (not the progression suggestion), at the bottom of the rep range; sets you ticked yourself stay as typed
@@ -2634,8 +2636,11 @@ function publishWatch(){let on=0;try{on=localStorage.getItem('mc.watch.on')==='1
 // tomorrow's sessions on a plan with named days, for the hub's evening card. null = can't say (a plan that runs in order)
 function tomorrowOf(){const keep=S;try{QUIET=true;S=JSON.parse(JSON.stringify(S));const p=prog(),a=S.active;if(!p||a.complete||S.logs.some(l=>l.sample)||catchUp())return null;const t=todayPlan(),w=t.wd===6&&!t.early?a.week+1:a.week,k=(t.wd+1)%7;if(w>p.weeks||!byDay(p)(w))return null;if(t.early&&t.wd!==6)return [];
   return daysFor(p,w).map((x,i)=>[x,i]).filter(([x,i])=>WDI(x[0])===k&&!doneIn(p,w,i)).slice(0,3).map(([x,i])=>{const E=exsFor(p,w,i),one=E.length===1?E[0]:null;return {n:sName(x[0]).slice(0,60),at:sPart(x[0]),mins:estMins(E),s:one?String(one.note||'').slice(0,90):E.slice(0,3).map(e=>e.n).join(', ').slice(0,90)}})}catch(e){return null}finally{S=keep;QUIET=false}}
-function publishToday(){if(QUIET||!S||!S.active)return;publishWeek();publishWatch();const p=prog();if(!p)return;const a=S.active,T=logDay(),any=S.logs.some(l=>!l.sample&&l.date===T&&!l.xt),tl=a.complete?{n:0,left:[]}:todayLeft(),more=any&&tl.n>1?tl.left:[];
- const base={v:1,updated:Date.now(),date:T,pid:p.id,program:p.name,week:a.week,weeks:p.weeks,day:a.day,doneToday:any&&!more.length,two:tl.n>1?tl:null,catchUp:catchUp(),backdate:{yesterday:addDay(T,-1),creditLeft:Math.max(0,BACKCAP-S.logs.filter(l=>!l.sample&&l.back&&!l.late&&l.at&&logDay(Date.parse(l.at))>=addDay(T,-6)).length)},raceDate:a.raceDate||'',bp:bpList().filter(b=>!bpOver(b)).map(b=>({id:b.id,n:BPX[b.id].name,day:BPX[b.id].day,ok:bpHab(b.id)}))};
+// while "did you do yesterday's?" is still open, the hub gets today's own session (or rest day) next to the question, not yesterday's again
+const settled=cu=>{S=JSON.parse(JSON.stringify(S));S.catchDone=cu.date;const q=QUIET;QUIET=true;try{todayPlan()}finally{QUIET=q}};
+function publishToday(){if(QUIET||!S||!S.active)return;publishWeek();publishWatch();const was=S,cu=catchUp();try{if(cu)settled(cu);publishDay(cu)}finally{S=was}}
+function publishDay(cu){const p=prog();if(!p)return;const a=S.active,T=logDay(),any=S.logs.some(l=>!l.sample&&l.date===T&&!l.xt),tl=a.complete?{n:0,left:[]}:todayLeft(),more=any&&tl.n>1?tl.left:[];
+ const base={v:1,updated:Date.now(),date:T,pid:p.id,program:p.name,week:a.week,weeks:p.weeks,day:a.day,doneToday:any&&!more.length,two:tl.n>1?tl:null,catchUp:cu,backdate:{yesterday:addDay(T,-1),creditLeft:Math.max(0,BACKCAP-S.logs.filter(l=>!l.sample&&l.back&&!l.late&&l.at&&logDay(Date.parse(l.at))>=addDay(T,-6)).length)},raceDate:a.raceDate||'',bp:bpList().filter(b=>!bpOver(b)).map(b=>({id:b.id,n:BPX[b.id].name,day:BPX[b.id].day,ok:bpHab(b.id)}))};
  if(a.complete){const nx=nextOf(p);try{localStorage.setItem('tb.today',JSON.stringify({...base,state:'block-complete',next:nx?{id:nx.id,name:nx.name,block:nx.block}:null}))}catch(e){}return}
  const E=exsNow();let dry=null;const keep=S,keepOpen=OPEN;
  try{QUIET=true;S=JSON.parse(JSON.stringify(S));dry=logPlanned()}catch(e){dry=null}finally{S=keep;OPEN=keepOpen;QUIET=false}
@@ -2678,7 +2683,7 @@ window.forgeOpenOn=d=>{try{const p=prog(),a=S.active;if(!p||a.complete||a.since&
   daysFor(p,w).forEach((x,i)=>{if(WDI(x[0])===wd&&!doneIn(p,w,i))out.push({week:w,day:i,name:sName(x[0]),items:exsFor(p,w,i).map(e=>({n:e.n,sets:e.sets,reps:e.reps,note:e.note}))})})}
  return out}catch(e){return []}};
 window.forgeToday=()=>{publishToday();try{return JSON.parse(localStorage.getItem('tb.today'))}catch(e){return null}};
-window.forgeQuickLog=(note,opt)=>{const r=logPlanned(note,opt&&opt.when);if(r.ok){OPEN={};save();try{show(VIEW)}catch(e){}}return r};
+window.forgeQuickLog=(note,opt)=>{const cu=!(opt&&opt.when&&opt.when!=='today')&&S.active.go!==logDay()&&catchUp();if(cu){S.catchDone=cu.date;QUIET=true;try{todayPlan()}finally{QUIET=false}}const r=logPlanned(note,opt&&opt.when);if(r.ok){OPEN={};save();try{show(VIEW)}catch(e){}}return r};
 // ---------- routing & events ----------
 const V=['today','plan','programs','progress'];let VIEW='today';
 const R={today,plan,programs,progress};
