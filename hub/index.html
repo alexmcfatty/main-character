@@ -335,18 +335,18 @@ details.sx{border-top:1px solid var(--line);margin-top:4px}details.sx>summary{cu
 .tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--brass)}
 .h2h{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .h2h .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:end}
-.h2h .vs div:last-child{text-align:right}
+.h2h .vs>div:last-child{text-align:right}
 .h2h .big{font:600 clamp(30px,4.9vw,43px)/1 var(--hser)}
 .h2h .who{font:600 14px var(--hser);color:var(--soft)}
 .h2h .sep{font:600 15px var(--hser);color:var(--dim);padding-bottom:8px}
 .split{display:flex;height:6px;margin:12px 0;background:var(--s3)}
 .split i{display:block;height:100%}
-.cmp{display:grid;gap:8px}
-.cmp div{display:grid;grid-template-columns:48px minmax(0,1fr) 76px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:13px}
-.cmp .l{display:flex;justify-content:flex-end}.cmp .l i,.cmp .r i{display:block;height:4px;background:var(--c)}
-.cmp span{text-align:center;color:var(--soft)}
-.cmp b{font:600 13px var(--hser)}
-.cmp b:last-child{text-align:right}
+.h2c{display:grid;gap:8px}
+.h2c div{display:grid;grid-template-columns:48px minmax(0,1fr) 76px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:13px}
+.h2c .l{display:flex;justify-content:flex-end}.h2c .l i,.h2c .r i{display:block;height:4px;background:var(--c)}
+.h2c span{text-align:center;color:var(--soft)}
+.h2c b{font:600 13px var(--hser)}
+.h2c b:last-child{text-align:right}
 .join{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .join input{flex:1 1 180px;width:auto}
 .zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px}
@@ -2508,7 +2508,7 @@ function h2hHTML(r){
  <div class="vs"><div>${avr(G.tag||'You',S.lv,'','',ME||'me')}<div class="who">You</div><div class="big" style="color:var(--brass)">${a.toLocaleString()}</div></div><div class="sep">vs</div><div>${avr(r.tag,r.lv,'','',r.uid)}<div class="who">${esc(r.tag)}${bdg(r)}</div><div class="big">${b.toLocaleString()}</div></div></div>
  <div class="split"><i style="width:${a/t*100}%;background:var(--brass)"></i><i style="width:${b/t*100}%;background:var(--blood)"></i></div>
  <p class="small muted" style="margin:0 0 12px">${a===b?'Dead level.':a>b?`You lead by ${(a-b).toLocaleString()} XP.`:`You trail by ${(b-a).toLocaleString()} XP. Close it.`}</p>
- <div class="cmp">${ZV.map(z=>{const x=both(me.zx,z),y=both(rz,z),m=Math.max(1,x,y);return `<div style="--c:var(--${z})"><b>${x.toLocaleString()}</b><div class="l"><i style="width:${x/m*100}%"></i></div><span>${Z[z].a}</span><div class="r"><i style="width:${y/m*100}%"></i></div><b>${y.toLocaleString()}</b></div>`}).join('')}</div>`;
+ <div class="h2c">${ZV.map(z=>{const x=both(me.zx,z),y=both(rz,z),m=Math.max(1,x,y);return `<div style="--c:var(--${z})"><b>${x.toLocaleString()}</b><div class="l"><i style="width:${x/m*100}%"></i></div><span>${Z[z].a}</span><div class="r"><i style="width:${y/m*100}%"></i></div><b>${y.toLocaleString()}</b></div>`}).join('')}</div>`;
 }
 async function connect(){
  const timer=setTimeout(()=>{if(RSTATE==='wait'){RSTATE='off';rivals()}},10000);

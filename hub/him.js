@@ -5,7 +5,7 @@ const CHZ=[['forge','Size','training day'],['lab','Definition','day hitting your
  HMAX=40,CHRX=/^h(?:[0-3]\d|40){5}$/,
  chNeed=(z,n)=>[Math.max(n,Math.ceil((z==='forge'?200:300)*Math.pow(n/HMAX,1.6))),Math.max(1,Math.round((z==='forge'?11:19)*n/HMAX))];
 const nwUp=()=>{try{const C=get('ml.chk');if(!C||C.sample||!Array.isArray(C.e)||C.e.length<2)return false;const n=x=>(+x.sav||0)+(+x.inv||0)-(+x.debt||0),e=[...C.e].sort((a,b)=>String(a.m).localeCompare(String(b.m))),l=e[e.length-1];return n(l)>n(e[Math.max(0,e.length-4)])}catch(e){return false}};
-function charLv(){const D={},t=today(),from=addD(t,-27),old=addD(t,-60),o={};CHZ.forEach(([z])=>D[z]=new Set());S.ev.forEach(e=>{const z=zu(e.z);if(D[z]&&e.xp>0&&e.date<=t)D[z].add(e.date)});
+function charLv(){if(DEMO)return Object.fromEntries(CHZ.map(([z,,w],i)=>[z,{lv:[28,25,22,20,18][i]||20,nx:`${i+2} more ${w.replace(/^day/,'days').replace(/ day$/,' days')}`}]));const D={},t=today(),from=addD(t,-27),old=addD(t,-60),o={};CHZ.forEach(([z])=>D[z]=new Set());S.ev.forEach(e=>{const z=zu(e.z);if(D[z]&&e.xp>0&&e.date<=t)D[z].add(e.date)});
  const c=G.ch=G.ch||{},b=c.h=c.h||{},k=c.n=c.n||{};let ch=0;
  CHZ.forEach(([z,,w])=>{
   // days older than two months are counted once and kept, so a cleared-out log never sets him back
@@ -65,7 +65,7 @@ async function himPlay(){const el=$('chart'),b=$('chplay'),s=charStr();if(HPL||b
   await hDraw(el,Array(5).fill(HMAX))}catch(e){if(HPL===me){delete b.dataset.on;b.textContent='See him at level 40';el.dataset.ck='';toast('<b>Couldn\'t load that</b>Try again when you\'re online','hq')}}
  if(HPL===me)HPL=0}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#chplay'))himPlay()});
-function renderChar(){const el=$('chbox');if(!el||DEMO||!S)return;if(HER)return window.HERME&&HERME(el);const L=charLv(),s=charStr(),on1=CHZ.filter(([z])=>z==='dojo'?on('dojo')||on('sanctum'):on(z));
+function renderChar(){const el=$('chbox');if(!el||!S||DEMO&&HER)return;if(HER)return window.HERME&&HERME(el);const L=charLv(),s=charStr(),on1=CHZ.filter(([z])=>z==='dojo'?on('dojo')||on('sanctum'):on(z));
  if(!el.firstChild)el.innerHTML='<div class="chs"><div class="cha" id="chart" role="img" aria-label="Your character"></div><button type="button" class="btn g s" id="chplay">See him at level 40</button></div><div class="chl" id="chl"></div>';
  same($('chl'),on1.map(([z,n])=>`<button type="button" data-go="${z==='dojo'&&!on('dojo')?'sanctum':z}"><span><b>${n}</b><small>${L[z].nx}</small></span>${chBar(z,L[z].lv)}</button>`).join(''));
  if(!$('v-me').hidden&&!$('chplay').dataset.on)charIn($('chart'),s)}
