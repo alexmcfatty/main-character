@@ -3213,7 +3213,7 @@ function dayPlan(){const P=G.dp||DPDEF,def=!G.dp;if(DEMO||!S||!S.R)return null;c
    if(names.length===1&&at+60<now){let a2=R15(Math.max(now+30,off?0:pm));if(wt!=null&&a2<wt+45&&a2+len>wf)a2=R15(wt+45);if(a2+len<=bed-45){why='Moved from '+DT(at);at=a2}}
    // two sessions never land on top of each other
    if(tr.length&&at<tr[tr.length-1].e+180)at=Math.min(tr[tr.length-1].e+180,bed-60-len);
-   tr.push({s:at,e:at+len});add(at,'forge',nm(x),`About ${len} min${why&&!def?' · '+why:''}`,0,'data-qs="work"',{b:own&&nm(T.name)===nm(x)?(T.items||[]).length>1?'Start':'Open':/\brun\b|\bkm\b|ride|swim/i.test(x)?'Open':'Start',go:'start',sn:nm(x)})})}
+   const mid=own&&nm(T.name)===nm(x)?setsIn(t):null;tr.push({s:at,e:at+len});add(at,'forge',nm(x),mid?`${mid[0]} of ${mid[1]} sets done`:`About ${len} min${why&&!def?' · '+why:''}`,0,'data-qs="work"',{b:mid?'Carry on':own&&nm(T.name)===nm(x)?(T.items||[]).length>1?'Start':'Open':/\brun\b|\bkm\b|ride|swim/i.test(x)?'Open':'Start',go:'start',sn:nm(x)})})}
  // meals: what's left of the protein target, shared across the meals still to come
  if(on('lab',t)){const v=peek('hub.foodlog.v1'),E=v&&v.days&&v.days[t]&&Array.isArray(v.days[t].entries)?v.days[t].entries:[],had=new Set(E.map(mealSlot)),A=tr.find(x=>x.s<up+240),B=tr.find(x=>x.s>=up+240);
   let br=A?A.e+15:up+45;if(wf!=null&&br>wf-10&&up<wf)br=Math.max(up+15,A?A.e+5:wf-20);let lu=R15(Math.max(up+(bed-up)*.39,br+150));const nn=tr.find(x=>x.s<lu+30&&x.e>lu-30&&x.s>=up+180);if(nn)lu=R5(nn.e+10);const di=Math.min(R15(Math.max(bed-180,B?B.e+30:0)),bed-45);let sn=B&&B.s-75>lu+60?B.s-75:R15((lu+di)/2);
@@ -3243,6 +3243,8 @@ function dayPlan(){const P=G.dp||DPDEF,def=!G.dp;if(DEMO||!S||!S.R)return null;c
  return{I,now,up,bed,wf,wt,def}}
 // what to do now: something due in the last 2 hours or the next 15 minutes, otherwise the next thing coming up
 // nothing left on the clock: whatever is still open, training first. A photo that's due has its own card just above, so it's skipped here
+// sets ticked so far in today's session, when it was started and not finished: [done, all]
+function setsIn(t){try{const v=get('tb.v2'),a=v&&v.active,D=a&&(v.drafts||{})[a.pid+'|'+a.week+'|'+a.day];if(!D||!+D.t0||ymd(new Date(+D.t0))!==t)return null;let n=0,d=0;(D.ex||[]).forEach(x=>(x.sets||[]).forEach(s=>{n++;if(s&&s[2])d++}));return d?[d,n]:null}catch(e){return null}}
 function dpNext(D){const ph=photoDue().length,L=D.I.filter(i=>!i.ok&&i.at!=null&&!(ph&&/^data-pdue/.test(i.act||''))),n=L.filter(i=>i.at<=D.now+15&&i.at>D.now-120).pop();if(n)return{i:n,now:1};const x=L.find(i=>i.at>D.now);if(x)return{i:x};const o=L.find(i=>i.z==='forge')||L[0]||(D.floor?D.I.find(i=>!i.ok):null);return o?{i:o,late:1}:null}
 // the button beside it does the thing itself. Anything with its own page or sheet just opens that
 function dpBtn(i){if(i.pk)return`<button class="btn dpb" data-dpa="ate" data-pk="${esc(i.pk)}">${i.b}</button>`;if(i.go)return`<button class="btn dpb" data-dpa="${i.go}"${i.sn?` data-sn="${esc(i.sn)}"`:''}>${i.b}</button>`;
