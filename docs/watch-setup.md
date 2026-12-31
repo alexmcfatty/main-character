@@ -35,6 +35,7 @@ No secrets to add.
 - **START** (top right): pause, change a set's weight or reps, undo the last set, read the plan's note on this exercise, skip it, finish and save, or discard. Holding UP opens the same menu without pausing.
 - **Tap** during a rest: 30 more seconds. Tap during a set: the program.
 - **Different weight or reps?** Every set counts as done with the plan's numbers. During the rest, press **START twice** (or tap "Did 8 x 80 kg" at the bottom): UP and DOWN change the reps, START moves to the weight, LAP closes. A new weight carries on to that exercise's next sets. "Change this set" in the same menu does it before you lift.
+- **Buzzes:** one with 10 seconds of rest left, then 3, 2, 1, then two when it's time to lift. Timed holds buzz 3, 2, 1 too.
 - **Plates:** a barbell lift shows what goes on each side of a 20 kg (45 lb) bar. If the next set needs a different weight, the rest screen says what to load after a few seconds. Trap bars, machines and Smith machines don't, because their bars differ.
 - **Warm-up sets:** on the first set of a barbell lift, tap the screen (or START, Warm-up and plates).
 - **New best:** three buzzes and a green line when a set beats your best for that lift, going by weight and reps together. The finish screen counts them, with your sets and total weight.
