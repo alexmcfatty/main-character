@@ -142,7 +142,7 @@ footer{padding-block:20px 28px;color:var(--soft);font-size:13px}
 .impbox{padding:clamp(16px,3vw,24px);display:grid;gap:14px}
 .impbox h3{font-size:15px;display:flex;gap:10px;align-items:center}
 .impbox h3 .n{width:24px;height:24px;border-radius:50%;background:var(--accs);color:var(--ink);font:700 12px/24px Inter,sans-serif;text-align:center;flex:none}
-.impbox textarea{font:13px/1.5 ui-monospace,Menlo,monospace;padding:12px 14px;background:var(--bg);resize:vertical}
+.impai summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:3px}.impbox #paste{font:16px/1.5 Inter,sans-serif}.impbox textarea{font:13px/1.5 ui-monospace,Menlo,monospace;padding:12px 14px;background:var(--bg);resize:vertical}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .modes{border:0;padding:0;margin:0;display:grid;gap:8px}
 .modes legend{padding:0;margin-bottom:8px}
@@ -212,18 +212,17 @@ textarea{padding:12px 14px;line-height:1.6;resize:vertical}select{color-scheme:i
 <div id="sup" class="tip" hidden><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5a5 5 0 01-7-7l10-10a5 5 0 017 7zM8.5 8.5l7 7"/></svg></span><div><b>Take supplements?</b><span class="small muted">Add it as a daily standard. Tick it, or snap a photo to prove it.</span><div class="acts"><button class="btn sm" type="button" data-sup="add">Add it</button><button class="btn g sm" type="button" data-sup="no">No thanks</button></div></div></div>
 <div id="jrec" class="tip" hidden><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></span><div><b>Recommended: journal most days</b><span class="small muted">Five minutes of gratitudes and a few lines clears your head and shows your progress. Totally optional.</span><div class="acts"><button class="btn sm" type="button" data-jrec="add">Add it</button><button class="btn g sm" type="button" data-jrec="no">No thanks</button></div></div></div>
 <div class="card" id="list"></div>
-<div class="add"><div class="addrow"><input id="new" placeholder="Add a standard" aria-label="New standard"><button class="btn" id="addb">Add</button></div><div class="tools"><button class="btn g" id="edit">Edit list</button><button class="btn g" id="impb">Import from Claude</button></div></div>
+<div class="add"><div class="addrow"><input id="new" placeholder="Add a standard" aria-label="New standard"><button class="btn" id="addb">Add</button></div><div class="tools"><button class="btn g" id="edit">Edit list</button><button class="btn g" id="impb">Paste a list</button></div></div>
 </div>
 </div>
 <section class="wrap imp" id="imp" hidden aria-labelledby="imph">
 <div class="impbox card">
-<div class="row" style="justify-content:space-between"><h2 id="imph" tabindex="-1">Import from Claude</h2><button class="btn g sm" id="impx">Close</button></div>
-<p class="small muted">Tell Claude your goals or routine (gym days, a study plan, Ironman prep) and it writes your standards: a name, a short note, and the days of the week each one applies to. Paste the reply here to load them.</p>
-<h3><span class="n">1</span>Copy this prompt into Claude, then add your goals after it</h3>
-<textarea id="prm" rows="8" readonly aria-label="Prompt for Claude"></textarea>
-<div class="row"><button class="btn" id="cpy">Copy prompt</button><span class="small muted" id="cpym" aria-live="polite"></span></div>
-<h3><span class="n">2</span>Paste Claude's reply</h3>
-<textarea id="paste" rows="6" aria-label="Claude's reply" placeholder='{ "app": "dojo", "v": 1, "standards": [ ... ] }'></textarea>
+<div class="row" style="justify-content:space-between"><h2 id="imph" tabindex="-1">Paste a list</h2><button class="btn g sm" id="impx">Close</button></div>
+<p class="small muted">Got your habits written down somewhere? Paste them here, one on each line. Add days at the end if it isn't every day.</p>
+<textarea id="paste" rows="6" aria-label="Your list" placeholder="Stretch 10 minutes&#10;Study French Mon, Wed, Fri&#10;Meal prep Sunday"></textarea>
+<details class="impai"><summary>Not sure what to put? Let Claude write it</summary><p class="small muted" style="margin:8px 0">Copy this prompt into Claude and add your goals after it. Then paste its reply in the box above.</p>
+<textarea id="prm" rows="6" readonly aria-label="Prompt for Claude"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn g" id="cpy">Copy prompt</button><span class="small muted" id="cpym" aria-live="polite"></span></div></details>
 <fieldset class="modes"><legend class="small muted">What should happen to your current list?</legend>
 <div class="seg"><label><input type="radio" name="mode" value="add" checked>Add to my list</label>
 <label><input type="radio" name="mode" value="replace">Replace my list</label></div></fieldset>
@@ -497,7 +496,7 @@ $('tund').addEventListener('click',()=>{if(!lastDel)return;if(lastDel.all){const
 $('toast').addEventListener('mouseenter',()=>clearTimeout(tTimer));$('toast').addEventListener('mouseleave',()=>{if(lastDel)tTimer=setTimeout(hideToast,3000)});
 const DN30='No phone for first 30 min';if(S.h.some(h=>h.n===DN30)){S.h.forEach(h=>{if(h.n===DN30)h.n='No socials for first 30 min'});save()}
 const add=(n,s,m)=>{if(!n||hasIt(n))return;if(toMind(n,m))return MND.add(n,s);S.h.push({id:nid(),n,s:s||''})};
-$('addb').addEventListener('click',()=>{const v=$('new').value.trim();if(v){fresh();add(v);$('new').value='';save();render()}});
+$('addb').addEventListener('click',()=>{const v=$('new').value.trim();if(v){fresh();const d=splitDays(v);if(d.w&&!hasIt(d.n)){const n=d.n[0].toUpperCase()+d.n.slice(1);toMind(n)?MND.set({n,s:'',w:d.w}):S.h.push({id:nid(),n,s:'',w:d.w})}else add(v);$('new').value='';save();render()}});
 $('new').addEventListener('keydown',e=>{if(e.key==='Enter')$('addb').click()});
 $('edit').addEventListener('click',()=>{const l=$('left').classList.toggle('editing');$('edit').textContent=l?'Done editing':'Edit list'});
 $('packs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const i=b.dataset.p;fresh();packOf(PACKS[i][1]).forEach(x=>add(x[0],x[1],x[2]==='mind'));save();render()});
@@ -546,9 +545,23 @@ function parseDays(v,label){
   w.add(i)}
  return {w:!w.size||w.size===7?null:[...w].sort()};
 }
+// Days written at the end or the start of a line: "Stretch Mon, Wed, Fri", "Sunday: meal prep", "Study (weekdays)"
+const DW='(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?s?|weekdays?|weekends?|every ?day|daily',DSEP='(?:\\s*(?:,|/|&|\\+|-|\\band\\b)\\s*|\\s+)';
+const D_END=new RegExp(`^(.*?\\S)[\\s,:(–-]+(?:on\\s+|every\\s+|each\\s+)?((?:${DW})(?:${DSEP}(?:${DW}))*)\\s*\\)?\\.?$`,'i'),D_START=new RegExp(`^((?:${DW})(?:${DSEP}(?:${DW}))*)\\s*[:–-]\\s*(\\S.*)$`,'i');
+function splitDays(l){let m=D_START.exec(l),n=l,d='';if(m){n=m[2];d=m[1]}else if(m=D_END.exec(l)){n=m[1];d=m[2]}if(!d||!/[a-z]{3}/i.test(n))return{n:l,w:null};
+ const g=/^(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*-\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*$/i.exec(d);if(g){const a=DK.indexOf(g[1].toLowerCase()),b=DK.indexOf(g[2].toLowerCase()),w=[];for(let i=a;;i=(i+1)%7){w.push(i);if(i===b||w.length>6)break}return{n,w:w.length>6?null:w.sort()}}
+ const r=parseDays(d.replace(/every ?day/gi,'daily').replace(/[-+]/g,' '),'');return r.err?{n:l,w:null}:{n,w:r.w}}
+// a plain list, one habit a line, straight from someone's notes
+function readPlain(t){const out=[],seen=new Set(),Q=t.split(/\n/).map(x=>x.trim()).filter(Boolean),L=Q.length===1&&(Q[0].match(/[,;]/g)||[]).length>1&&!splitDays(Q[0]).w?Q[0].split(/[,;]/):Q;let last='';
+ for(let l of L){l=l.replace(/^\s*(?:[-*•◦–—☐☑✓✔✅]|\[[ xX]?\]|\d{1,2}[.)])\s*/u,'').replace(/^\[[ xX]?\]\s*/,'').replace(/\*\*|__|^#+\s*/g,'').trim();
+  if(!/[a-z]{2}/i.test(l)||/:$/.test(l)||/^(my )?(new )?(daily |morning |evening |night(ly)? |weekly )?(habits?|standards?|routines?|goals?|non[- ]?negotiables)( list)?$/i.test(l)){last=l;continue}
+  let {n,w}=splitDays(l),s='';const m=/^(.{3,60}?)(?:\s+[–—-]\s+|:\s+|\s*\(([^)]*)\)$)(.*)$/.exec(n);if(m){n=m[1];s=(m[2]||m[3]||'').trim()}
+  n=n.replace(/[.,;\s]+$/,'');if(n.length>80){s=s||n.slice(0,140);n=n.slice(0,77).replace(/\s\S*$/,'')+'…'}n=n[0].toUpperCase()+n.slice(1);const k=n.toLowerCase();if(seen.has(k))continue;seen.add(k);out.push({n,s:s.slice(0,140),w})}
+ if(!out.length)return{err:'I couldn\'t find any habits in that. Put one on each line.'};if(out.length>25)return{err:`That's ${out.length} lines; the limit is 25. Keep the ones that matter most.`};return{items:out}}
 function readReply(text){
  let t=String(text||'').replace(/```[a-z]*\s*/gi,'').trim();
- if(!t)return {err:"Paste Claude's reply into the box first."};
+ if(!t)return {err:'Paste your list into the box first.'};
+ if(!/[{}[\]]\s*"|"\s*:/.test(t))return readPlain(t);
  const a=t.indexOf('{'),b=t.lastIndexOf('}');
  if(a>=0&&b<a)return {err:"The reply looks cut off: it starts with { but never closes. Ask Claude to send the whole JSON again."};
  if(a<0)return {err:"I couldn't find a JSON object in what you pasted. Copy Claude's whole reply, from the first { to the last }."};
