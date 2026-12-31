@@ -1419,7 +1419,7 @@ let TOURT=0;
 function tourMaybe(k,n=0){clearTimeout(TOURT);if(TI>=0&&TK&&TK!==k){TI=-1;TK='';const el=$('tut');if(el)el.remove()}
  if(DEMO||!G.onb||!TOURS[k]||(G.tr&&G.tr[k])||n>40||ZK.includes(k)&&!von(zu(k)))return;
  TOURT=setTimeout(()=>{if(document.documentElement.dataset.zone!==k||TI>=0||(G.tr&&G.tr[k]))return;
-  const z=ZK.includes(k);let busy=modalUp()||document.hidden||(z&&k!=='engine'&&!FR[k])||!!focusedInput();
+  const z=ZK.includes(k);let busy=modalUp()||SHEETZ===k||k==='lab'&&!!QRET||document.hidden||(z&&k!=='engine'&&!FR[k])||!!focusedInput();
   if(!busy&&z)try{const d=k==='engine'?$('v-engine'):FR[k].contentDocument;busy=!!d.querySelector('dialog[open],#sheet:not([hidden]),#logger:not([hidden]),#imp:not([hidden])')||!TOURS[k][0][0].split(', ').some(q=>[...d.querySelectorAll(q)].some(e=>e.offsetWidth))}catch(e){busy=true}
   if(busy){tourMaybe(k,n+1);return}TK=k;tutShow(0)},n?700:600)}
 function tutMaybe(){if(DEMO||G.tut||!G.onb||TI>=0)return;if(document.documentElement.dataset.zone!=='hq'||!$('onb').hidden)return;setTimeout(()=>{if(G.tut||TI>=0||!$('onb').hidden||document.documentElement.dataset.zone!=='hq')return;if(modalUp()){setTimeout(tutMaybe,1500);return}tutShow(0)},900)}
@@ -2097,9 +2097,9 @@ function suppSnap(id){const o=get('ds.v1'),h=o&&(o.h||[]).find(x=>x.id===id);if(
 function suppDone(id){const o=get('ds.v1');if(!o||!(o.h||[]).some(x=>x.id===id))return;const d=today(),add=(k)=>{o[k]=o[k]||{};const a=o[k][d]=o[k][d]||[];if(!a.includes(id))a.push(id)};add('done');add('px');Object.keys(o.px).forEach(k=>{if(k<addD(d,-14))delete o.px[k]});put('ds.v1',o);if(FR.dojo){FR.dojo=null;READY.dojo=null;const el=$('v-dojo');if(el)el.innerHTML='';if(document.documentElement.dataset.zone==='dojo')show('dojo')}SYNC.scan();render()}
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.mc==='snapsupp')suppSnap(String(e.data.id||''))});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-supp]');if(!b)return;e.preventDefault();e.stopPropagation();suppSnap(b.dataset.supp)},true);
-function tickSub(key){const[app,id]=[key.slice(0,2),key.slice(3)],k=app==='ds'?'ds.v1':'sn.v1',z='dojo',o=get(k);if(!o)return;
+function tickSub(key,day){const[app,id]=[key.slice(0,2),key.slice(3)],k=app==='ds'?'ds.v1':'sn.v1',z='dojo',o=get(k);if(!o)return;
  if(app==='sn'&&id===snMindId(o)){if(((o.done||{})[today()]||[]).includes(id)||mindToday()){toast('<b>Mind challenge done</b>'+(mindToday()?'scored '+mindToday().score+' · ':'')+'practise any time in the Dojo','sanctum');try{closeQ()}catch(e){}show('games')}else openMind();return}
- if(app==='sn'&&id===snReflectId(o)){try{closeQ()}catch(e){}openReflect();return}const d=today();o.done=o.done||{};const a=o.done[d]=o.done[d]||[],i=a.indexOf(id);if(i>-1)a.splice(i,1);else{a.push(id);sfx('q')}put(k,o);if(FR[z]){FR[z]=null;READY[z]=null;const el=$('v-'+z);if(el)el.innerHTML='';if(here()===z)show(z)}SYNC.scan();render()}
+ if(app==='sn'&&id===snReflectId(o)){try{closeQ()}catch(e){}openReflect();return}const d=day||today();o.done=o.done||{};const a=o.done[d]=o.done[d]||[],i=a.indexOf(id);if(i>-1)a.splice(i,1);else{a.push(id);sfx('q')}put(k,o);if(FR[z]){FR[z]=null;READY[z]=null;const el=$('v-'+z);if(el)el.innerHTML='';if(here()===z)show(z)}SYNC.scan();render()}
 function proofBtn(q){if(DEMO||!PROOFY(q))return '';const k='q:'+q.id;return postedKeys().has(k)?'<span class="small muted">posted</span>':`<button class="btn g s" data-snap="${esc(k)}">${PHOTO(k)?'Add proof':'Share'}</button>`}
 function snapItems(){if(!S)return[];const Q=quests(S.R,today(),S.Gq,S.cfg).filter(PROOFY).map(q=>{const x=(q.logged||q.snap)&&photoDue(today(),1).find(y=>y.k==='q:'+q.id);return{k:'q:'+q.id,z:q.z,label:x?x.label:q.t,xp:x?x.xp:q.xp}});return[...Q,...getV().a.filter(a=>a.date===today()).map(a=>({k:'a:'+a.id,z:'forge',label:'Activity: '+actLabel(a),xp:100})),...photoDue(today(),1).filter(x=>x.k==='q:train2')]}
 function checkSnaps(){if(DEMO||!S)return;const items=snapItems(),keys=new Set(items.map(i=>i.k));
@@ -3294,9 +3294,9 @@ function dySay(text,habits){let x=String(text||'').replace(/[‘’]/g,"'").repl
  x=x.replace(/(\d),(\d{3})\b/g,'$1$2').replace(/(\d) point (\d)/gi,'$1.$2').replace(/\b(slept|sleep)([a-z' ]{0,20}),\s*(?=(?:(?:about|maybe|only|like|around|just) )?\S+ ?(?:hours?|hrs?|h)\b)/gi,'$1$2 ').replace(/\b(before|after) (breakfast|lunch|dinner|training|work|bed|the gym|gym)\b(?=\s*(?:$|[,.;\n]))/gi,'').replace(/(\d),(?=\s*\d+ ?(?:min|h))/gi,'$1, ');
  // speech has no commas: a new thing starts where a new verb or label does ("slept 7 hours weighed 96.8 had eggs")
  x=x.replace(/\s+(?:(?:and|then|also)\s+)*(?=for (?:breakfast|lunch|dinner|brunch|a snack),? (?:i |we )?(?:had|ate)\b)/gi,'\n').replace(/(\S+)(\s+)((?:i(?:'ve| have| also| just)?\s+)?(?:slept|weigh(?:ed|t)?|sleep(?=\s+\d)|water(?=\s+\d)|scales|drank|ran|jogged|rode|cycled|swam|walked|went|played|had|ate|did|took|made|read|spent|paid|bought|meditated|stretched|benched|squatted|deadlifted|trained|woke|journal(?:l?ed)|prayed|finished|got)\b)/gi,(m,a,g,b)=>/^(for|i|i've|i'm|we|we've|have|also|just|breakfast|lunch|dinner|brunch|snack|which|that|who|not|to|well)$/i.test(a)&&/^(had|ate|made|got|did|read|took)/i.test(b)?m:a+'\n'+b);const out=[],push=(r,t,sep)=>{const p=out[out.length-1];if(p&&p.k===r.k&&(r.k==='food'||r.k==='lift'||r.k==='?')){p.t+=(sep||', ')+t;p.said+=(sep||', ')+t;return}out.push({...r,t:r.t!=null&&r.k!=='food'&&r.k!=='lift'?r.t:t,said:t})};
- const lead=t=>t.replace(/[\s,]+(?:and|then|plus|also|i)\s*$/i,'').replace(/^\s*(?:(?:and|then|also|plus|oh|um|uh|so|today|this morning|last night|tonight)\b[\s,]*)+/i,'').replace(/^\s*(?:i\s+(?=(?:slept|weigh|ran|rode|swam|walk|drank|did|had|ate|spent|paid)))/i,'').trim();
+ const lead=t=>t.replace(/[\s,]+(?:and|then|plus|also|i)\s*$/i,'').replace(/^\s*(?:(?:and|then|also|plus|oh|um|uh|so|today|yesterday|this morning|last night|tonight)\b[\s,]*)+/i,'').replace(/^\s*(?:i\s+(?=(?:slept|weigh|ran|rode|swam|walk|drank|did|had|ate|spent|paid)))/i,'').trim();
  // what's left of a part once its weight, sleep or water is taken out is a part of its own
- const FILW=/\b(i|i'm|am|was|is|this|morning|last|night|today|tonight|about|around|for|in|at|of|only|just|to|my|the|and|then|with|a|an|on|got|had|drank|took|roughly|nearly|almost|over|total|so|far|up|well|badly|great|good|bad|now|down|scales?|hours?|sleep|slept|weight|weighed|water|kgs?|kilos?)\b|[^a-z0-9 ]/gi,
+ const FILW=/\b(i|i'm|am|was|is|this|morning|last|night|today|tonight|about|around|for|in|at|of|only|just|to|my|the|and|then|with|a|an|on|got|had|drank|took|roughly|nearly|almost|over|total|so|far|up|well|maybe|didn't|much|badly|great|good|bad|now|down|scales?|hours?|sleep|slept|weight|weighed|water|kgs?|kilos?)\b|[^a-z0-9 ]/gi,
   rest=(r,t)=>{if(!r||!r.m)return;const i=t.toLowerCase().indexOf(r.m);if(i<0)return;[t.slice(0,i),t.slice(i+r.m.length)].forEach(u=>{u=lead(u);const w=u.replace(FILW,' ').trim();if(!w||/^(woke|got up|went to bed)\b/i.test(u))return;const q=dyOne(u,habits);if(q){push(q,u);rest(q,u)}else if(/\s/.test(w))push({k:'?'},u)})};
  for(const c0 of x.replace(/(\d)\.(?=\d)/g,'$1\u0001').split(/[;\n.]+|,(?!\d)|\bthen\b/i)){const q=lead(c0.replace(/\u0001/g,'.'));if(!q)continue;
   // "and" only splits when the two sides are different things ("eggs and toast" stays together)
@@ -3311,12 +3311,13 @@ function dySay(text,habits){let x=String(text||'').replace(/[‘’]/g,"'").repl
   if(!r&&(/^(woke|got|went) (up|to bed)\b/i.test(q)||!q.replace(FILW,' ').trim()))continue;if(!r&&pr&&pr.k==='food')r={k:'food',t:q};push(r||{k:'?'},q);rest(r,q)}
  return out}
 
-let QALL='',DYR=[];const ALLK='mc.allq',allPend=()=>{const x=get(ALLK);return x&&x.d===today()&&Array.isArray(x.L)?x.L:[]};
+// which day it's for: 0 today, 1 yesterday. After midnight and before 4 it starts on yesterday, since that's the day they've just lived
+let QALL='',DYR=[],DYD=0,DYT=0;const dyDay=()=>addD(today(),-DYD),ALLK='mc.allq',allPend=()=>{const x=get(ALLK);return x&&x.d===today()&&Array.isArray(x.L)?x.L:[]};
 const DYEX='96.8 kg, slept 7 hours, 2 litres of water. Three eggs on toast and a flat white. Bench 80 kg 3x8, squat 100 5x5';
-function dyHabits(){const t=today(),o=[];if(!S||!S.R)return o;const add=(src,app,z)=>{if(!src||!on(z))return;const dn=new Set((src.done||{})[t]||[]),L={p:src.h};dueOn(src,t).forEach(h=>{if(app==='sn'&&(h.id===snReflectId(L)||h.id===snMindId(L)))return;o.push({key:app+':'+h.id,n:String(h.n||''),dn:dn.has(h.id)})})};add(S.R.ds,'ds','dojo');add(S.R.sn,'sn','sanctum');return o}
+function dyHabits(){const t=dyDay(),o=[];if(!S||!S.R)return o;const add=(src,app,z)=>{if(!src||!on(z))return;const dn=new Set((src.done||{})[t]||[]),L={p:src.h};dueOn(src,t).forEach(h=>{if(app==='sn'&&(h.id===snReflectId(L)||h.id===snMindId(L)))return;o.push({key:app+':'+h.id,n:String(h.n||''),dn:dn.has(h.id)})})};add(S.R.ds,'ds','dojo');add(S.R.sn,'sn','sanctum');return o}
 const dyCat=t=>/coffee|latte|flat white|cappuccino/i.test(t)?'Coffee':DYFOOD.test(t)||/groceries|food|woolies|coles|aldi/i.test(t)?'Food':/drinks|pub|bar\b|movie|club|night out/i.test(t)?'Going out':/uber|taxi|train|bus|fuel|petrol|parking|toll/i.test(t)?'Transport':/bill|rent|power|phone|internet|insurance/i.test(t)?'Bills':/clothes|shoes|shop/i.test(t)?'Shopping':'Other';
 // what each part will do, in words. go: logged straight away. next: opened to check first
-function dyRow(r){const L=dayL(today()),q=t=>'“'+esc(t.length>90?t.slice(0,88)+'…':t)+'”';
+function dyRow(r){const L=dayL(dyDay()),q=t=>'“'+esc(t.length>90?t.slice(0,88)+'…':t)+'”';
  if(r.k==='kg')return{z:'forge',go:1,b:`Weight ${r.v} kg`,s:L.kg&&L.kg!==r.v?`Replaces ${L.kg} kg from earlier`:''};
  if(r.k==='sleep')return{z:'dojo',go:1,b:`Slept ${r.v} h`,s:'Last night'};
  if(r.k==='water')return{z:'dojo',go:1,b:`Water +${r.v<1000?r.v+' ml':r.v/1000+' L'}`,s:''};
@@ -3330,32 +3331,35 @@ function dyRow(r){const L=dayL(today()),q=t=>'“'+esc(t.length>90?t.slice(0,88)
 function dyList(){DYR=dySay(QALL,dyHabits());const V=DYR.map(dyRow),n=V.filter(v=>v.go||v.next).length,b=$('qallb');const el=$('qallp');if(!el)return;
  el.innerHTML=V.map((v,i)=>`<div class="dyr${v.go||v.next?'':' no'}" style="--c:var(--${v.z})"><i aria-hidden="true">${v.go?'✓':v.next?'›':v.bad?'?':'–'}</i><span><b>${v.b}</b>${v.s?`<small>${v.s}</small>`:''}</span>${v.bad&&on('lab')?`<button type="button" class="btn g s" data-dyf="${i}">It's food</button>`:''}</div>`).join('');
  if(b){b.disabled=!n;b.textContent=!n?'Log it':V.some(v=>v.next)?V.some(v=>v.go)?'Log it, then check the rest':'Next':'Log '+(n===1?'it':n===2?'both':'all '+n)}}
-function dySheet(){return qH('Log your day','hq')+`<p class="small muted" style="margin:0 0 10px">Everything in one go. Type it, or tap the mic on your keyboard and say it.</p><textarea id="qall" rows="3" maxlength="1200" aria-label="What did you do today?" placeholder="${DYEX}">${esc(QALL)}</textarea><div id="qallp" aria-live="polite"></div><button class="btn wide" id="qallb" data-qallgo="1" disabled>Log it</button>`}
-document.addEventListener('input',e=>{if(e.target.id==='qall'){QALL=e.target.value;e.target.style.height='auto';e.target.style.height=Math.min(260,e.target.scrollHeight+4)+'px';dyList()}});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dyf],[data-qallgo],[data-alln],[data-allx]');if(!b)return;e.stopPropagation();const D=b.dataset;
+function dySheet(){return qH('Log your day','hq')+`<p class="small muted" style="margin:0 0 10px">Everything in one go. Type it, or tap the mic on your keyboard and say it.</p><div class="qc" id="qalld" role="group" aria-label="Which day" style="margin-bottom:10px">${[0,1].map(i=>`<button type="button" data-dyd="${i}" aria-pressed="${DYD===i}" style="min-height:44px">${i?'Yesterday':'Today'}</button>`).join('')}</div><textarea id="qall" rows="3" maxlength="1200" aria-label="What did you do?" placeholder="${DYEX}">${esc(QALL)}</textarea><div id="qallp" aria-live="polite"></div><button class="btn wide" id="qallb" data-qallgo="1" disabled>Log it</button>`}
+document.addEventListener('input',e=>{if(e.target.id!=='qmn')return;const v=Math.round(num(e.target.value,1,1440));if(!v)return;const was=QW.min;QW.min=v;const b=document.querySelector('[data-qsave=work] .wl');if(b&&b.firstChild)b.firstChild.nodeValue=b.firstChild.nodeValue.replace(was+' min',v+' min')});
+const dyPick=i=>{DYD=i;document.querySelectorAll('[data-dyd]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.dyd===i))};
+document.addEventListener('input',e=>{if(e.target.id==='qall'){QALL=e.target.value;if(!DYT)dyPick(/^\s*yesterday\b/i.test(QALL)?1:new Date().getHours()<4?1:0);e.target.style.height='auto';e.target.style.height=Math.min(260,e.target.scrollHeight+4)+'px';dyList()}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dyd],[data-dyf],[data-qallgo],[data-alln],[data-allx]');if(!b)return;e.stopPropagation();const D=b.dataset;
+ if(D.dyd!=null){DYT=1;dyPick(+D.dyd);dyList();return}
  if(D.dyf!=null){const r=DYR[+D.dyf],i=r?QALL.toLowerCase().indexOf(String(r.said).toLowerCase()):-1;if(i<0)return;QALL=QALL.slice(0,i)+'ate '+QALL.slice(i);$('qall').value=QALL;dyList();return}
  if(D.alln!=null){dyOpen(+D.alln);return}
  if(D.allx!=null){put(ALLK,{d:today(),L:[]});render();return}
  if(QBUSY)return;QBUSY=1;try{dyLog()}finally{QBUSY=0}},true);
-function dyLog(){const R=DYR.map(r=>({r,v:dyRow(r)})),done=[],t=today();
+function dyLog(){const R=DYR.map(r=>({r,v:dyRow(r)})),done=[],t=today(),dt=dyDay(),set=(k,v)=>{const l=getL();l.d[dt]={...(l.d[dt]||{}),[k]:v};put(LK,l)};
  for(const{r,v}of R){if(!v.go)continue;
-  if(r.k==='kg'){putL('kg',r.v);const P=get('hub.profile.v1');if(P&&P.kg){P.kg=r.v;P.updated=Date.now();put('hub.profile.v1',P)}}
+  if(r.k==='kg'){set('kg',r.v);const P=get('hub.profile.v1');if(P&&P.kg&&(dt===t||!dayL(t).kg)){P.kg=r.v;P.updated=Date.now();put('hub.profile.v1',P)}}
   else if(r.k==='sleep'){const o=getV().s.find(a=>a.date===t)||{};addVitals([],[{...o,date:t,h:r.v,src:'manual'}])}
-  else if(r.k==='water')putL('w',Math.max(0,(+dayL(t).w||0)+r.v));
-  else if(r.k==='spend'){putL('sp',[...(dayL(t).sp||[]),{a:Math.round(r.v*100)/100,c:dyCat(r.t)}]);qSet('track',true)}
-  else if(r.k==='hab'){const h=dyHabits().find(h=>h.key===r.id);if(!h||h.dn)continue;tickSub(r.id)}
+  else if(r.k==='water')set('w',Math.max(0,(+dayL(dt).w||0)+r.v));
+  else if(r.k==='spend'){set('sp',[...(dayL(dt).sp||[]),{a:Math.round(r.v*100)/100,c:dyCat(r.t)}]);if(dt===t)qSet('track',true)}
+  else if(r.k==='hab'){const h=dyHabits().find(h=>h.key===r.id);if(!h||h.dn)continue;tickSub(r.id,dt)}
   done.push(v.b)}
- const N=R.filter(x=>x.v.next).map(x=>({k:x.r.k,t:x.r.t||'',ty:x.r.ty||'',km:x.r.km||0,min:x.r.min||0}));
- put(ALLK,{d:t,L:[...allPend(),...N]});QALL='';closeQ();render();if(done.length){buzz();toast(`<b>${done.length===1?'Logged':done.length+' things logged'}</b>${done.slice(0,4).join(' · ')}`,'hq')}
+ const N=R.filter(x=>x.v.next).map(x=>({k:x.r.k,t:x.r.t||'',ty:x.r.ty||'',km:x.r.km||0,min:x.r.min||0,dt}));
+ put(ALLK,{d:t,L:[...allPend(),...N]});QALL='';DYT=0;closeQ();render();if(done.length){buzz();toast(`<b>${done.length===1?'Logged':done.length+' things logged'}${dt===t?'':' for yesterday'}</b>${done.slice(0,4).join(' · ')}`,'hq')}
  if(N.length)dyOpen(allPend().length-N.length)}
 // open the next part that needs a look: food goes to the Lab, training to the Forge or the workout sheet
-function dyOpen(i){const L=allPend(),x=L[i];if(!x)return;put(ALLK,{d:today(),L:L.filter((_,j)=>j!==i)});render();
- if(x.k==='food'){openLab(false,true,x.t);return}
- if(x.k==='lift'&&on('forge')){show('forge');mount('forge',$('v-forge')).then(f=>f&&f.contentWindow.forgeLogGym&&f.contentWindow.forgeLogGym(tday(),x.t)).catch(()=>{});return}
+function dyOpen(i){const L=allPend(),x=L[i];if(!x)return;put(ALLK,{d:today(),L:L.filter((_,j)=>j!==i)});render();const td=tday(),dt=x.dt&&x.dt<td?x.dt:td,back=dt<td?1:0;
+ if(x.k==='food'){openLab(false,true,x.t,x.dt);return}
+ if(x.k==='lift'&&on('forge')){show('forge');mount('forge',$('v-forge')).then(f=>f&&f.contentWindow.forgeLogGym&&f.contentWindow.forgeLogGym(dt,x.t)).catch(()=>{});return}
  if(x.k==='act'||x.k==='lift'){const ty=x.k==='lift'?'gym':x.ty,pace={run:5.75,ride:2.4,swim:22,walk:11}[ty]||0;QW.type=ty;QW.min=x.min||(x.km&&pace?Math.max(5,Math.round(x.km*pace)):30);QW.km=x.km?String(x.km):'';QW.kmo=x.km?1:0}
- openQ('work');if(x.k==='act'){QW.km=x.km?String(x.km):'';QW.kmo=x.km?1:0;drawQ();setTimeout(qElse,30)}}
-function renderAll(){const el=$('allq');if(!el)return;const L=DEMO?[]:allPend();same(el,L.length?`<div class="pdue"><div class="pdh"><p class="k">Still to log</p><button class="pdx" type="button" data-allx="1" aria-label="Clear this"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>${L.map((x,i)=>{const v=dyRow(x);return `<div class="pdr">${head(v.z,34)}<span><b>${v.b}</b><small>${x.k==='act'?'From what you said':v.s}</small></span><button class="btn s" data-alln="${i}">Log it</button></div>`}).join('')}</div>`:'')}
-function openQ(k){DPF=null;if(DEMO){toast('<b>Preview</b>go back to your save to log','hq');return}QK=k;QA='';if(k==='work'){QE='';QW.rep=0;QW.day=0;QW.early=0;const T=get('tb.today');if(on('forge')&&!FR.forge&&(!T||!T.backdate||T.date!==tday()||T.state!=='planned'&&T.state!=='block-complete'))mount('forge',$('v-forge')).then(()=>{if(QK==='work')drawQ()})}drawQ();const was=$('qs').hidden;$('qs').hidden=false;if(was){const p=$('qsp');p.classList.remove('out');p.classList.add('fresh');setTimeout(()=>p.classList.remove('fresh'),700);p.focus({preventScroll:true})}if(k==='spend'||k==='all'){const i=$(k==='all'?'qall':'qv');if(i)i.focus({preventScroll:true})}}
+ openQ('work');if(back){QW.day=1;if(x.k!=='act')drawQ()}if(x.k==='act'){QW.km=x.km?String(x.km):'';QW.kmo=x.km?1:0;drawQ();setTimeout(qElse,30)}}
+function renderAll(){const el=$('allq');if(!el)return;const L=DEMO?[]:allPend();same(el,L.length?`<div class="pdue"><div class="pdh"><p class="k">Still to log</p><button class="pdx" type="button" data-allx="1" aria-label="Clear this"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>${L.map((x,i)=>{const v=dyRow(x);return `<div class="pdr">${head(v.z,34)}<span><b>${v.b}</b><small>${x.dt&&x.dt<today()?'Yesterday. ':''}${x.k==='act'?'From what you said':v.s}</small></span><button class="btn s" data-alln="${i}">Log it</button></div>`}).join('')}</div>`:'')}
+function openQ(k){DPF=null;if(k==='all'&&!QALL){DYT=0;DYD=new Date().getHours()<4?1:0}if(DEMO){toast('<b>Preview</b>go back to your save to log','hq');return}QK=k;QA='';if(k==='work'){QE='';QW.mino=0;QW.rep=0;QW.day=0;QW.early=0;const T=get('tb.today');if(on('forge')&&!FR.forge&&(!T||!T.backdate||T.date!==tday()||T.state!=='planned'&&T.state!=='block-complete'))mount('forge',$('v-forge')).then(()=>{if(QK==='work')drawQ()})}drawQ();const was=$('qs').hidden;$('qs').hidden=false;if(was){const p=$('qsp');p.classList.remove('out');p.classList.add('fresh');setTimeout(()=>p.classList.remove('fresh'),700);p.focus({preventScroll:true})}if(k==='spend'||k==='all'){const i=$(k==='all'?'qall':'qv');if(i)i.focus({preventScroll:true})}}
 function closeQ(anim){QK='';QBUSY=0;const p=$('qsp');if(anim&&!$('qs').hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){p.classList.add('out');setTimeout(()=>{p.classList.remove('out');if(!QK)$('qs').hidden=true},260)}else $('qs').hidden=true}
 // ---------- Workout sheet ----------
 // Today's planned session from the Forge (tb.today) up top with one-tap "Done as planned"; anything else below.
@@ -3426,7 +3430,7 @@ function workSheet(t){const q=trainQ(t),T=get('tb.today'),td=tday(),tb=get('tb.v
  if(q&&q.id==='recover'&&!q.ok&&!q.logged)h+=q.gate?'<button class="btn g wide" data-qs="rest">Rest day: show how you recovered</button>':'<button class="btn g wide" data-qrec="1">Rest day done: I walked or stretched</button>';
  h+=`<div class="qlab">How did it feel?</div><div class="qc">${['easy','solid','hard'].map(x=>`<button data-qeff="${x}" aria-pressed="${QE===x}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div>`;
  const R=recentActs();h+=`<div class="qlab" id="qelse">${QW.day?'What did you do?':'Something else'}</div>`+(R.length?`<div class="qc rec" style="margin-bottom:10px">${R.map((a,i)=>`<button data-qrep="${i}">${esc(actName(a))}</button>`).join('')}</div>`:'');
- h+=`<div class="qc">${['run','ride','swim','walk','gym','sport'].map(x=>`<button data-qty="${x}" aria-pressed="${QW.type===x}" style="flex-basis:28%">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div><div class="qc" style="margin-top:8px">${[20,30,45,60,90].map(x=>`<button data-qmi="${x}" aria-pressed="${QW.min===x}" style="flex-basis:54px">${x}</button>`).join('')}</div><p class="small muted" style="margin:6px 0 0">minutes</p>`;
+ const QMI=[20,30,45,60,90],mo=!!QW.mino||!QMI.includes(QW.min);h+=`<div class="qc">${['run','ride','swim','walk','gym','sport'].map(x=>`<button data-qty="${x}" aria-pressed="${QW.type===x}" style="flex-basis:28%">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div><div class="qc" style="margin-top:8px">${QMI.map(x=>`<button data-qmi="${x}" aria-pressed="${!mo&&QW.min===x}" style="flex-basis:44px">${x}</button>`).join('')}<button data-qmi="o" aria-pressed="${mo}" style="flex-basis:58px">Other</button></div>${mo?`<input id="qmn" inputmode="numeric" maxlength="4" placeholder="Minutes" value="${QW.min||''}" aria-label="Minutes" style="margin-top:8px">`:''}<p class="small muted" style="margin:6px 0 0">minutes</p>`;
  if(/run|ride|swim|walk/.test(QW.type))h+=`<div class="qc" style="margin-top:10px">${['2','5','10'].map(x=>`<button data-qkm="${x}" aria-pressed="${!QW.kmo&&QW.km===x}">${x} km</button>`).join('')}<button data-qkm="o" aria-pressed="${!!QW.kmo}">Other</button></div>${QW.kmo?`<input id="qkm" inputmode="decimal" placeholder="Distance in km" value="${esc(QW.km)}" aria-label="Distance in kilometres" style="margin-top:8px">`:''}`;
  if(QW.type==='gym'&&on('forge'))h+='<button class="btn g wide" style="margin-top:10px" data-qlift="1">Type in what I lifted</button>';
  const D0=QW.day||0;h+=`<div class="qlab" id="qwhen">When</div><div class="qc">${[0,1].map(o=>`<button data-qday="${o}" aria-pressed="${D0===o}">${dayLbl(o)}</button>`).join('')}<button data-qday="e" aria-pressed="${D0>1}" aria-expanded="${!!(QW.early||D0>1)}">${D0>1?dayLbl(D0):'Earlier'}</button></div>`;
@@ -3519,7 +3523,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-qs],[data-
  if(D.qdone){if(QBUSY)return;QBUSY=1;const T=get('tb.today'),r=quickDone(QE?'Done as planned · effort: '+QE:'');if(!r||r.ok===false){QBUSY=0;toast(`<b>Couldn't log it</b>${esc((r&&r.reason)||'open the Forge to log it')}`,'forge');return}
   r.lifts=(T&&T.items||[]).some(e=>!/run|ride|bike|swim|row|walk|hike|erg|cardio|interval|tempo|stride/i.test(e.n));afterLog(b,r.name||T.name,r);return}
  if(D.qrep!=null){if(QBUSY)return;const a=recentActs()[+D.qrep];if(!a)return;const dt=addD(tday(),-(QW.day||0));pastLog(b,{date:dt,type:a.type,min:a.min,km:a.km||0,eff:QE},actName(a));return}
- if(D.qmi){QW.min=+D.qmi;if(QW.kmo)QW.km=($('qkm')||{}).value||'';drawQ();return}
+ if(D.qmi){const o=D.qmi==='o';QW.mino=o?1:0;if(!o)QW.min=+D.qmi;if(QW.kmo)QW.km=($('qkm')||{}).value||'';drawQ();if(o){const i=$('qmn');if(i){i.focus();i.select()}}return}
  if(D.qtick){tickSub(D.qtick);buzz();if(QK)drawQ();return}
  if(D.qsave){const n=v();
   if(D.qsave==='tgt'){if(!(n>=40&&n<=400)){toast('<b>Between 40 and 400 g</b>','lab');return}G.ptgt=Math.round(n);saveG();QK='food';again();return}
@@ -3651,7 +3655,7 @@ addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc
 // the Lab's own toast is lost when we jump back to where you were, so the hub repeats it
 var LABBACK=0;addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc!=='labtoast')return;if(Date.now()-LABBACK<1500)toast('<b>Food logged</b>'+esc(String(e.data.text||'').replace(/^Logged /,'')),'lab')});
 // + → Log food / Build a meal: straight into the Lab's logger, then back to where you were once it closes
-async function openLab(build,voice,text){if(DEMO){toast('<b>Preview</b>go back to your save to log','hq');return}if(!on('lab')){toast('<b>The Lab is off</b>switch it on in settings','hq');return}const from=document.documentElement.dataset.zone;QRET=from&&from!=='lab'?from:'';show('lab');const f=await mount('lab',$('v-lab'));if(!f){QRET='';return}setTimeout(()=>{try{f.contentWindow.postMessage({mc:'openlog',tab:'search',build:!!build,voice:!!voice,...(text?{text}:{})},location.origin)}catch(e){}},60)}
+async function openLab(build,voice,text,day){if(DEMO){toast('<b>Preview</b>go back to your save to log','hq');return}if(!on('lab')){toast('<b>The Lab is off</b>switch it on in settings','hq');return}const from=document.documentElement.dataset.zone;QRET=from&&from!=='lab'?from:'';show('lab');const f=await mount('lab',$('v-lab'));if(!f){QRET='';return}setTimeout(()=>{try{f.contentWindow.postMessage({mc:'openlog',tab:'search',build:!!build,voice:!!voice,...(text?{text}:{}),...(day?{day}:{})},location.origin)}catch(e){}},60)}
 function mount(z,el){if(z==='engine')return Promise.resolve(null); // part of this page, not a frame
  return READY[z]=READY[z]||(async()=>{
   el.innerHTML='<div class="ld"><i></i>Loading '+Z[z].n+'…</div>';

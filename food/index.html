@@ -3037,10 +3037,11 @@ let LSLOT=null;
 function drawSlot(){$('lgSlot').innerHTML=ML.map((n,i)=>`<button type="button" role="radio" aria-checked="${i===LSLOT}" data-slot="${i}">${n==='Snacks'?'Snack':n}</button>`).join('')}
 (function(){const fix=el=>{if(el.matches&&el.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea')&&!el.hasAttribute('autocomplete'))el.setAttribute('autocomplete','off')};
  const run=r=>r.querySelectorAll&&r.querySelectorAll('input,textarea').forEach(fix);run(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){fix(n);run(n)}}))).observe(document.documentElement,{childList:true,subtree:true})})();
-const tellHub=open=>{try{if(window.parent!==window)window.parent.postMessage({mc:'sheet',open:!!open},location.origin)}catch(e){}};
+let VTMP=0;/* a past day opened from the + button: back to today once the logger closes */
+const tellHub=open=>{if(!open&&VTMP){VTMP=0;setTimeout(()=>{VIEW=null;try{renderTrack()}catch(e){}},300)}try{if(window.parent!==window)window.parent.postMessage({mc:'sheet',open:!!open},location.origin)}catch(e){}};
 // the hub's + button can open the logger (or the meal builder) straight away
 /* from the hub's + menu: always log to today, even if this Lab was left showing an earlier day */
-addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc!=='openlog')return;if(VIEW){VIEW=null;try{renderTrack()}catch(x){}}if(e.data.voice)return sayOpen(e.data.text?{text:String(e.data.text).slice(0,1200)}:{});openLogger(e.data.tab||'search',null,!!e.data.build)});
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc!=='openlog')return;const dv=/^\d{4}-\d\d-\d\d$/.test(e.data.day||'')&&e.data.day<todayK()?e.data.day:null;VTMP=dv?1:0;if(VIEW||dv){VIEW=dv;try{renderTrack()}catch(x){}}if(e.data.voice)return sayOpen(e.data.text?{text:String(e.data.text).slice(0,1200)}:{});openLogger(e.data.tab||'search',null,!!e.data.build)});
 function openLogger(tab,slot,build){tellHub(1);LSLOT=slot??mlOf(nowMin());drawSlot();$('logger').hidden=false;$('logger').classList.toggle('padd',PADD);lockScroll();$('lgH').textContent=PADD?'Add groceries':'Log food';$('lgDay').textContent=PADD?'To what I bought this week':'Logging to '+lowDay(viewK());renderPicks();setLTab(tab||LT);if(!$('q').value.trim())runSearch();renderMBGo();if(build)openMB()}
 function closeLogger(){tellHub(0);setTimeout(snapFlush,0);camClose();if(MB)closeMB();$('logger').hidden=true;ADDTO=false;if(PADD){PADD=false;$('logger').classList.remove('padd');$('cf').hidden=true;scanMsg('')}renderAddBar();lockScroll();$('logOpen').focus({preventScroll:true})}
 function setLTab(t){
