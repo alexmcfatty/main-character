@@ -393,7 +393,7 @@ class SDGym {
                 var s = _steps[i] as Array, n = s[1] as Number;
                 if (s[0] != e) { continue; }
                 if (sets.size() < n) { sets.add([kg(i), reps(i), done[i] == 1 ? 1 : 0]); }
-                else if (done[i] != 1) { (sets[n - 1] as Array)[2] = 0; }
+                else if (done[i] != 1) { var half = sets[n - 1] as Array; half[2] = 0; }
             }
             x.add([(ex[e] as Array)[E_PLACE], (ex[e] as Array)[E_NAME], sets]);
         }
