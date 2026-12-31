@@ -86,6 +86,11 @@ class SDCoachField extends WatchUi.DataField {
         if (p.durationType == Activity.WORKOUT_STEP_DURATION_DISTANCE) { return far((p.durationValue as Numeric).toFloat()); }
         return "";
     }
+    // "HR under 157" in the step's note: 157
+    private function capOf(s as String) as Number or Null {
+        var i = s.find("HR under ");
+        return i == null ? null : (s.substring(i + 9, i + 12) as String).toNumber();
+    }
     // the target as [low, high, now, words], higher meaning faster or harder. Null when the step has none
     private function aim(p as Activity.WorkoutStep or Null) as Array or Null {
         if (p == null || p.targetValueLow == null || p.targetValueHigh == null) { return null; }
@@ -110,14 +115,14 @@ class SDCoachField extends WatchUi.DataField {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, y * h / 100, f as Graphics.FontDefinition, s, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
-    private function pair(dc as Graphics.Dc, y as Number, a as String, an as String, ac as Number, b as String, bn as String, ink as Number, dim as Number) as Void {
+    private function pair(dc as Graphics.Dc, y as Number, a as String, an as String, ac as Number, b as String, bn as String, bc as Number, dim as Number) as Void {
         var w = dc.getWidth(), h = dc.getHeight(), j = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.setColor(dim, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w * 30 / 100, y * h / 100, Graphics.FONT_XTINY, an, j);
         dc.drawText(w * 70 / 100, y * h / 100, Graphics.FONT_XTINY, bn, j);
         dc.setColor(ac, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w * 30 / 100, (y + 11) * h / 100, Graphics.FONT_MEDIUM, a, j);
-        dc.setColor(ink, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(bc, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w * 70 / 100, (y + 11) * h / 100, Graphics.FONT_MEDIUM, b, j);
     }
 
@@ -142,6 +147,7 @@ class SDCoachField extends WatchUi.DataField {
             pair(dc, 60, far(_dist), "DISTANCE", ink, hr, "HEART", ink, dim);
             return;
         }
+        var note = x.notes != null ? x.notes as String : "", cap = capOf(note), over = cap != null && _hr != null && (_hr as Number) > (cap as Number), hot = ink, gentle = note.toLower().find("easy") != null;
         var p = part(x), t = aim(p), k = x.intensity, easy = k == Activity.WORKOUT_INTENSITY_REST || k == Activity.WORKOUT_INTENSITY_RECOVERY, head = name(x), s = x.step, c = ink;
         if (s instanceof Activity.WorkoutIntervalStep && s.repetitionNumber != null) { head = head + " " + s.repetitionNumber; }
         text(dc, 14, mid, head, easy ? (dark ? BLUE : 0x0055AA) : (dark ? ORANGE : 0xAA5500));
@@ -149,11 +155,18 @@ class SDCoachField extends WatchUi.DataField {
         if (t != null) {
             var say = "On pace", v = t[2] as Float;
             c = dark ? GREEN : 0x00AA00;
-            if (v < (t[0] as Float) * 0.985) { say = "Speed up"; c = dark ? ORANGE : 0xAA5500; }
+            if (v < (t[0] as Float) * 0.985) {
+                // on an easy run slower is fine
+                if (gentle) { say = "Easy, good"; } else { say = "Speed up"; c = dark ? ORANGE : 0xAA5500; }
+            }
             else if (v > (t[1] as Float) * 1.015) { say = "Ease off"; c = 0xFF0000; }
-            text(dc, 47, small, say + "  " + t[3], c);
-        } else if (x.notes != null) { text(dc, 47, small, cut(dc, x.notes), dim); }
-        pair(dc, 58, now, nowName, c, hr, "HEART", ink, dim);
+            // "HR under 157" in the plan comes before pace
+            if (over) { c = 0xFF0000; }
+            text(dc, 47, small, over ? "Ease off, HR under " + cap : say + "  " + t[3], c);
+        } else if (over) { text(dc, 47, small, "Ease off, HR under " + cap, 0xFF0000); }
+        else if (note.length() > 0) { text(dc, 47, small, cut(dc, note), dim); }
+        if (over) { hot = 0xFF0000; }
+        pair(dc, 58, now, nowName, c, hr, "HEART", hot, dim);
         var n = _next;
         text(dc, 83, small, "NEXT", dim);
         text(dc, 91, small, n != null ? (name(n) + " " + size(part(n))) : "Finish", ink);

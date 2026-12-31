@@ -27,18 +27,21 @@ No secrets to add.
 - Unlink in the same place. It deletes the runs and the link from the server.
 
 ## In the gym
+- On the day screen, **START** begins the session. A **tap** shows what's in it first; pick an exercise there to begin at that one.
 - **LAP** (bottom right): set done, which starts the rest. During a rest: go early. On a timed hold: start it.
 - **UP**: the plain activity screen. If you're on it when a set starts, it stays there for sets. A rest always takes over.
 - **DOWN**: the whole program. Pick an exercise to go to it, in any order.
-- **START** (top right): pause, undo the last set, skip an exercise, finish and save, or discard. Holding UP opens the same menu without pausing.
+- **START** (top right): pause, change a set's weight or reps, undo the last set, read the plan's note on this exercise, skip it, finish and save, or discard. Holding UP opens the same menu without pausing.
 - **Tap** during a rest: 30 more seconds. Tap during a set: the program.
-- If the app closes halfway, opening the same session within 3 hours offers Carry on. The first part is already saved, so the rest saves as a second activity.
+- **Different weight or reps?** Every set counts as done with the plan's numbers. During the rest, press **START twice** (or tap "Did 8 x 80 kg" at the bottom): UP and DOWN change the reps, START moves to the weight, LAP closes. A new weight carries on to that exercise's next sets. "Change this set" in the same menu does it before you lift.
+- **It logs itself in the Forge.** When you save, the watch sends the weights and reps through the phone, and the app logs the session the next time you open it. No signal? The watch keeps it and sends it later. If the day has something the watch didn't show, such as a bulletproofing block, its sets are ticked and the session waits for you to finish it.
+- If the app closes halfway, opening the same session within 3 hours offers Carry on. The first part is already saved, so the rest saves as a second activity in Garmin Connect. The Forge gets one session with everything in it.
 - On the day screen, hold UP on a gym session to open it in Garmin's own Strength instead.
 - It saves as a Strength activity with a lap per set and rest. An app can't write Garmin's own list of exercises and reps.
 - The week's gym sessions are fetched ahead, so the phone isn't needed at the gym.
 
 ## SD Coach: one screen for runs and rides (`garmin-field/`)
-A data field for the watch's own Run and Bike. It shows the step, what's left, pace or power against the target, heart rate and what's next. Add it once per activity, in that activity's settings: Data Screens → Add New → a custom screen with 1 field → Connect IQ → SD Coach.
+A data field for the watch's own Run and Bike. It shows the step, what's left, pace or power against the target, heart rate and what's next. If the plan says something like "HR under 157", going over it turns the heart rate red and says Ease off, whatever the pace. On easy runs it never tells you to speed up. Add it once per activity, in that activity's settings: Data Screens → Add New → a custom screen with 1 field → Connect IQ → SD Coach.
 
 ## Putting it on a friend's watch
 Run `~/garmin-tools/copy/gentle.sh <model>` on the owner's Mac (for example `fr265`), then plug the watch in. It waits 20 seconds, copies the app and checks it. No model means `fenix7`.
