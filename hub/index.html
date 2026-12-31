@@ -2126,7 +2126,7 @@ const SHOTS={lift:['The bar, loaded, before your top set.','Chalk, belt, straps:
  rest:['Where you are right now.','The view from the couch, the mat or the pool.','Whatever you did instead of training.'],
  read:['The page you stopped on.','The book, wherever you read it.'],
  any:['What\'s in front of you right now.','The thing you just finished.','Where you did it, from where you stood.']};
-function shotIdea(x){const k=String(x&&x.k||''),l=String(x&&x.label||'').toLowerCase(),t=/^(q:fuel|q:protein|x:meal)$/.test(k)||x&&x.z==='lab'?'food':k==='q:recover'?'rest':x&&x.z==='forge'||/^(q:train|a:|x:train)/.test(k)?/\b(run|running|jog|5k|10k|interval|tempo|parkrun)/.test(l)?'run':/\b(ride|cycl|bike)/.test(l)?'ride':/\bswim/.test(l)?'swim':/\b(walk|hike|ruck)/.test(l)?'walk':/\b(yoga|pilates|sport|football|soccer|boxing|bjj|tennis|basketball|class|climb|row|stretch|mobility)/.test(l)?'move':'lift':/\bread|chapter|\bbook/.test(l)?'read':'any';
+function shotIdea(x){const k=String(x&&x.k||''),l=String(x&&x.label||'').toLowerCase(),t=/^(q:fuel|q:protein|x:meal)$/.test(k)||x&&x.z==='lab'?'food':k==='q:recover'&&!/^session/.test(l)?'rest':x&&x.z==='forge'||/^(q:train|a:|x:train)/.test(k)?/\b(run|running|jog|5k|10k|interval|tempo|parkrun)/.test(l)?'run':/\b(ride|cycl|bike)/.test(l)?'ride':/\bswim/.test(l)?'swim':/\b(walk|hike|ruck)/.test(l)?'walk':/\b(yoga|pilates|sport|football|soccer|boxing|bjj|tennis|basketball|class|climb|row|stretch|mobility)/.test(l)?'move':'lift':/\bread|chapter|\bbook/.test(l)?'read':'any';
  const L=SHOTS[t],d=new Date();return L[(Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)+(+(x&&x.ml)||0))%L.length]}
 // one true line on the photo, picked from what they logged in the app. Never Strava or Garmin numbers (only that person may see those), and never
 // calories or body weight. They see it on the photo before posting and can change it or take it off
@@ -3248,8 +3248,8 @@ const PSK='mc.pskip',pSkip=()=>{const x=get(PSK);return x&&x.d===today()?x.L||[]
 function photoDue(t=today(),all){const L=photoAsks(t);if(all||t!==today()||!L.length)return L;const sk=pSkip();return sk.length?L.filter(x=>!sk.includes(pKey(x))):L}
 function photoAsks(t){if(DEMO||!S||!S.R||!gateOn(G,t))return[];const Q=quests(S.R,t,G.q,G),o=[];if(Q.some(q=>q.floor))return o;
  const f=Q.find(q=>q.id==='train'||q.id==='recover'),L=S.R.logs.filter(l=>l.date===t&&!l.xt).pop(),A=S.R.act.filter(a=>a.date===t).pop(),nm=L?stName(L.name):A?actLabel(A):'Your session';
- if(f&&f.logged)o.push(f.id==='train'?{k:'q:train',z:'forge',t:nm,s:'Logged. Now show it',label:'Session: '+nm,xp:100}:{k:'q:recover',z:'forge',t:L||A?nm:'Rest day',s:'Done. Now show it',label:'Rest day: '+(L||A?nm:'Recovery'),xp:100});
- else if(f&&f.snap)o.push({k:'q:'+f.id,z:'forge',t:nm,s:'Logged. Now show it',label:(f.id==='train'?'Session: ':'Rest day: ')+nm,xp:XPR.proof,w:1});
+ if(f&&f.logged)o.push(f.id==='train'?{k:'q:train',z:'forge',t:nm,s:'Logged. Now show it',label:'Session: '+nm,xp:100}:{k:'q:recover',z:'forge',t:L||A?nm:'Rest day',s:'Done. Now show it',label:L?'Session: '+nm:'Rest day: '+(A?nm:'Recovery'),xp:100});
+ else if(f&&f.snap)o.push({k:'q:'+f.id,z:'forge',t:nm,s:'Logged. Now show it',label:(f.id==='train'||L?'Session: ':'Rest day: ')+nm,xp:XPR.proof,w:1});
  else if(f&&f.id==='recover'&&!f.ok&&f.gate)o.push({rest:1,k:'rest',z:'forge',t:'Rest day',s:'Show how you recovered',xp:100});
  else if(f&&f.id==='train'&&secondDue(t))o.push({k:'q:train2',z:'forge',t:'Second session',s:nm+'. Bonus for the double',label:'Second session: '+nm,...(S.R.logs.filter(l=>l.date===t&&!l.xt&&!l.back&&l.sid&&!l.man).length>1?{xp:XPR.proof,w:1}:{xp:DBLXP})});
  const fu=Q.find(q=>q.id==='fuel'),pq=Q.find(q=>q.id==='protein');

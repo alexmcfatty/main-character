@@ -230,6 +230,7 @@ dialog .dh{position:sticky;top:-22px;z-index:3;background:var(--s1);margin:-22px
 .lp-days button small{display:block;font-size:11px;color:var(--soft)}
 .lp-days button[aria-pressed=true],.lp-chips button[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg)}
 .lp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.lp-read{display:grid;gap:6px;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.lp-read p{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin:0}.lp-read span{color:var(--dim,#9b9fa7);text-align:right}#lp-l{width:100%;font-size:16px;min-height:104px}
 .lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lp-grid input,.lp select,.lp input{width:100%;min-height:46px;padding:10px;margin-top:4px}
 .lp label{display:block;margin-top:14px}.lp .cred{font-size:13px;color:var(--soft);margin:4px 0 0}
 .lp-cta{display:block;width:100%;margin:2px 0 0;min-height:48px}
@@ -1621,8 +1622,8 @@ const LPT=[['gym','Gym','Gym session'],['run','Run','Run'],['ride','Ride','Ride'
 function logPast(o){o=o||{};const T=logDay(),date=o.date||T;if(!/^\d{4}-\d\d-\d\d$/.test(date))return {ok:false,reason:'bad-date'};if(date<addDay(T,-7))return {ok:false,reason:'too-old'};
  const c=creditFor(date,Date.now());if(c.bad)return {ok:false,reason:'bad-date'};
  const had=S.logs.some(l=>l.sample);let L,adv=false;
- if(o.activity){const a=o.activity,t=LPT.find(x=>x[0]===a.type)||LPT[5],nm=String(a.name||'').trim().slice(0,60)||t[2],mins=Math.max(0,Math.round(+a.mins||0)),km=Math.max(0,+a.km||0);
-  L={id:Date.now(),date,pid:'other',week:0,day:0,name:nm,kind:t[0],notes:String(o.note||''),dur:mins,quick:1,ex:[{n:t[2],sets:[['',km?km+' km':mins?mins+' min':'done',1]]}]}}
+ if(o.activity){const a=o.activity,t=LPT.find(x=>x[0]===a.type)||LPT[5],nm=String(a.name||'').trim().slice(0,60)||t[2],EXS=(a.ex||[]).filter(x=>x&&x.n&&x.sets&&x.sets.length),mins=Math.max(0,Math.round(+a.mins||0))||(EXS.length?Math.min(120,Math.max(15,Math.round(EXS.reduce((t,x)=>t+x.sets.length,0)*3/5)*5)):0),km=Math.max(0,+a.km||0);
+  L={id:Date.now(),date,pid:'other',week:0,day:0,name:nm,kind:t[0],notes:String(o.note||''),dur:mins,...(EXS.length?{ex:EXS}:{quick:1,ex:[{n:t[2],sets:[['',km?km+' km':mins?mins+' min':'done',1]]}]})}}
  else{const p=byId(o.pid||S.active.pid);if(!p)return {ok:false,reason:'no-program'};const act=p.id===S.active.pid;
   const w=Math.min(Math.max(1,Math.round(+o.week||(act?S.active.week:1))),p.weeks),ds=daysFor(p,w)||[];if(!ds.length)return {ok:false,reason:'no-days'};
   const d=Math.min(Math.max(0,o.day==null?(act?S.active.day:0):Math.round(+o.day)),ds.length-1),E=exsFor(p,w,d);
@@ -1637,10 +1638,30 @@ function logPast(o){o=o||{};const T=logDay(),date=o.date||T;if(!/^\d{4}-\d\d-\d\
 function lpCred(date){const T=logDay();if(date===T)return {k:'today',t:'Counts like any session today.'};const c=creditFor(date,Date.now());
  return c.late?{k:'history',t:c.cap?'You have already back-dated 2 sessions this week, so this one goes into your history, progress and bests, without XP or streak.':'Saved to your history, progress and bests. Sessions older than yesterday don\'t earn XP or streak.'}:{k:'full',t:'Counts in full for yesterday (no photo bonus for back-dated sessions).'}}
 let LP=null;
-function lpOpen(){const a=S.active,T=logDay();LP={date:addDay(T,-1),mode:'plan',pid:a.pid,week:a.week,day:a.day,adv:true,type:'gym',name:'',mins:'',km:'',note:'',done:null};lpRender()}
+// "Bench 80kg 3x8, squat 100x5, 100x5, chin ups 10 8 6" typed after a gym session, read into sets of weight and reps
+function parseLifts(txt){const out=[],bad=[],K='(?:kgs?|kilos?|lbs?)';
+ const P0=String(txt||'').replace(/[×✕]/g,'x').replace(/\b(?:and|then)\b(?=\s+[a-z]{3})/gi,'\n').split(/\n|;|\.\s+(?=[A-Za-z])/),parts=[];
+ for(const l of P0){let cur='';for(const x of l.split(/,/)){if(cur&&/^\s*[a-z]{2}/i.test(x)&&/\d/.test(cur)&&!/^\s*(?:x|reps?|sets?|kg|at|each|per|bodyweight|bw|rpe)\b/i.test(x)){parts.push(cur);cur=x}else cur+=(cur?', ':'')+x}parts.push(cur)}
+ for(let l of parts){l=l.replace(/^[\s>*•◦\-–—]+|^\s*\d{1,2}[.)]\s+/g,'').trim();if(!l)continue;
+  const q=/^([a-z][a-z0-9'’()\/ .&-]*?[a-z)])\s*(?:[:=–-]\s*)?(?=(?:@|\bat\b|\bfor\b|\bx\b)?\s*\d|\bbw\b|\bbodyweight\b)(.*)$/i.exec(l);if(!q){bad.push(l);continue}
+  const n=exName(cap1(q[1].trim()));let r=' '+q[2].toLowerCase().replace(/\brpe\s*\d+(?:\.\d)?|\brest\b.*$/g,' ').replace(/\bby\b/g,'x').replace(/\*/g,'x')+' ',S0=[],W='';
+  const num='(\\d+(?:\\.\\d+)?)',push=(w,rp,c)=>{for(let i=0;i<Math.min(c,12);i++)S0.push([w,rp])};
+  /* 3 sets of 8 */r=r.replace(/(\d{1,2})\s*sets?\s*(?:of|x)?\s*(\d{1,3})(?:\s*reps?)?/g,'$1x$2');
+  /* 80kg x 8 x 3 */r=r.replace(new RegExp(num+'\\s*'+K+'\\s*x\\s*(\\d{1,3})\\s*x\\s*(\\d{1,2})\\b','g'),(m,w,a,b)=>{push(w,a,+b);return ' '});
+  /* 3x8x80 and 80x8x3 */r=r.replace(new RegExp(num+'\\s*x\\s*(\\d{1,3})\\s*x\\s*'+num+'\\s*'+K+'?','g'),(m,a,b,c)=>{if(+c>12||+c>=+a)push(c,b,+a);else push(a,b,+c);return ' '});
+  /* 80kg x 8 */r=r.replace(new RegExp(num+'\\s*'+K+'\\s*(?:x|for)\\s*(\\d{1,3})(?!\\s*x|\\d)','g'),(m,w,a)=>{push(w,a,1);return ' '});
+  const wm=new RegExp('(?:@|\\bat\\b)\\s*'+num+'\\s*'+K+'?|'+num+'\\s*'+K).exec(r);if(wm){W=wm[1]||wm[2];r=r.replace(wm[0],' ')}
+  const pairs=[...r.matchAll(/(\d+(?:\.\d+)?)\s*x\s*(\d{1,3})/g)];pairs.forEach(m=>{const a=+m[1],b=m[2];if(!W&&(a>8||a%1))push(m[1],b,1);else push(W,b,a)});r=r.replace(/(\d+(?:\.\d+)?)\s*x\s*(\d{1,3})/g,' ');
+  if(!S0.length){let L=(r.match(/\d+/g)||[]).map(Number);if(L.length>1&&!W&&L[0]>=20&&L[1]<=30&&!noW(n)){W=String(L[0]);L=L.slice(1)}L.filter(x=>x>0&&x<=300).forEach(x=>push(W,String(x),1))}
+  if(!S0.length||S0.some(x=>+x[0]>1000||!(+x[1]>0))){bad.push(l);continue}
+  const e=out.find(x=>x.n===n),Z=S0.slice(0,20).map(x=>[String(x[0]||''),String(x[1]),1]);e?e.sets.push(...Z):out.push({n,sets:Z})}
+ return{ex:out.slice(0,25),bad}}
+const liftSay=x=>{const G=[];x.sets.forEach(([w,r])=>{const g=G.at(-1);g&&g[0]===w&&g[1]===r?g[2]++:G.push([w,r,1])});return G.map(([w,r,c])=>(w?w+' '+unit()+' × '+r:r+(/plank|\bhold|\bhang\b|wall sit/i.test(x.n)?' s':' reps'))+(c>1?', '+c+' sets':'')).join(' · ')};
+const liftPrev=()=>{const q=parseLifts(LP.lifts);return(q.ex.length?`<div class="lp-read">${q.ex.map(x=>`<p><b>${esc(x.n)}</b><span>${esc(liftSay(x))}</span></p>`).join('')}</div>`:'')+(q.bad.length?`<p class="cred">Couldn't read ${esc(q.bad.map(b=>'"'+b.slice(0,40)+'"').join(', '))}. Try "Bench 80 kg 3x8".</p>`:'')};
+function lpOpen(){const a=S.active,T=logDay();LP={date:addDay(T,-1),mode:'plan',pid:a.pid,week:a.week,day:a.day,adv:true,type:'gym',name:'',mins:'',km:'',note:'',lifts:'',done:null};lpRender()}
 function lpRender(){if(!LP)return;const T=logDay();
- if(LP.done){const r=LP.done,k=S.logs.findIndex(l=>l.id===r.id);dlg(`<div class="dh"><h3>Logged</h3>${X_('close')}</div><p><b>${esc(r.name)}</b> · ${esc(nice(r.date))}</p><p class="small muted" style="margin-top:6px">${esc(r.extra?`Saved as an extra. ${r.extra} is still to go.`:r.late?lpCred(r.date).t:r.date===T?'Counts like any session today.':'Counts in full for yesterday.')}${r.advanced?' Your plan has moved on to the next session.':''}</p>
-  <div class="acts" style="margin-top:14px">${k>=0&&r.pid!=='other'?`<button class="btn ghost" data-act="edit" data-k="${k}">Add weights and reps</button>`:''}<button class="btn ghost" data-act="lpmore">Log another</button><button class="btn" data-act="close">Done</button></div>`);return}
+ if(LP.done){const r=LP.done,k=S.logs.findIndex(l=>l.id===r.id);dlg(`<div class="dh"><h3>Logged</h3>${X_('close')}</div><p><b>${esc(r.name)}</b> · ${esc(nice(r.date))}</p><p class="small muted" style="margin-top:6px">${esc(r.extra?`Saved as an extra. ${r.extra} is still to go.`:r.late?lpCred(r.date).t:r.date===T?'Counts like any session today.':'Counts in full for yesterday.')}${r.advanced?' Your plan has moved on to the next session.':''}</p>${r.prs&&r.prs.length?`<p style="margin-top:8px"><b class="up">New best: ${esc(r.prs.join(', '))}</b></p>`:''}
+  <div class="acts" style="margin-top:14px">${k>=0&&(r.pid!=='other'||r.sets)?`<button class="btn ghost" data-act="edit" data-k="${k}">${r.sets?'Check the sets':'Add weights and reps'}</button>`:''}<button class="btn ghost" data-act="lpmore">Log another</button><button class="btn" data-act="close">Done</button></div>`);return}
  const ds=[...Array(8)].map((_,i)=>addDay(T,-i)),cr=lpCred(LP.date),p=byId(LP.pid)||prog(),wk=Math.min(LP.week,p.weeks),days=daysFor(p,wk)||[];
  const lab=(d,i)=>i===0?'Today':i===1?'Yesterday':pd(d).toLocaleDateString('en-AU',{weekday:'short'});
  const isNext=LP.mode==='plan'&&p.id===S.active.pid&&!S.active.complete&&wk===S.active.week&&LP.day===S.active.day&&!doneIn(p,wk,LP.day);
@@ -1656,13 +1677,14 @@ function lpRender(){if(!LP)return;const T=logDay();
  <p class="cred">Saved as planned. You can add your real weights and reps straight after.</p>`
  :`<label>Type</label><div class="lp-chips" role="group" aria-label="Type">${LPT.map(t=>`<button data-act="lptype" data-t="${t[0]}" aria-pressed="${LP.type===t[0]}">${t[1]}</button>`).join('')}</div>
  <label for="lp-n">Name (optional)</label><input id="lp-n" value="${esc(LP.name)}" placeholder="${esc((LPT.find(t=>t[0]===LP.type)||LPT[5])[2])}" maxlength="60">
+ ${LP.type==='gym'?`<label for="lp-l">What did you lift? (optional)</label><textarea id="lp-l" rows="4" placeholder="Bench 80 kg 3x8&#10;Squat 100x5, 105x5, 110x3&#10;Chin ups 10, 8, 6">${esc(LP.lifts)}</textarea><div id="lp-lp" aria-live="polite">${LP.lifts?liftPrev():''}</div>`:''}
  <div class="lp-grid"><div><label for="lp-m">Minutes</label><input id="lp-m" inputmode="numeric" value="${esc(LP.mins)}" placeholder="45"></div>${/run|ride|swim/.test(LP.type)?`<div><label for="lp-k">Distance (km)</label><input id="lp-k" inputmode="decimal" value="${esc(LP.km)}" placeholder="8"></div>`:''}</div>${(o=>o?`<label>Your plan had ${esc(sName(o.n))}</label><div class="seg" role="group" style="margin-top:6px"><button data-act="lprep" data-v="" aria-pressed="${!LP.rep}">Extra session</button><button data-act="lprep" data-v="1" aria-pressed="${!!LP.rep}">Replaces it</button></div><p class="cred">${LP.rep?'Counts as that day\'s training. Your plan moves on.':'That session stays open, so this alone doesn\'t finish the day.'}</p>`:'')(owed(LP.date))}`}
  <label for="lp-note">Notes (optional)</label><input id="lp-note" value="${esc(LP.note)}" placeholder="How it went" maxlength="200">
  <button class="btn wide" style="margin-top:16px" data-act="lpsave">Save session</button></div>`)}
 const X_=act=>`<button class="x" data-act="${act}" aria-label="Close">×</button>`;
-function lpSave(){const o={date:LP.date,note:LP.note,replaces:!!LP.rep};if(LP.mode==='plan'){o.pid=LP.pid;o.week=LP.week;o.day=LP.day;o.advance=LP.adv}else{if(!(+LP.mins>0)&&!(+LP.km>0)){toast('Add how long it took (or the distance)');$('lp-m')?.focus();return}o.activity={type:LP.type,name:LP.name,mins:LP.mins,km:LP.km}}
- const r=logPast(o);if(!r.ok){toast(r.reason==='too-old'?'You can log up to 7 days back':r.reason==='bad-date'?'Pick a day up to today':'Pick a session first');return}
- LP.done=r;lpRender();show(VIEW);toast(r.late?'Saved to your history':'Session logged')}
+function lpSave(){const o={date:LP.date,note:LP.note,replaces:!!LP.rep};if(LP.mode==='plan'){o.pid=LP.pid;o.week=LP.week;o.day=LP.day;o.advance=LP.adv}else{const X=LP.type==='gym'?parseLifts(LP.lifts):{ex:[],bad:[]};if(X.bad.length&&!LP.okBad){LP.okBad=1;toast('One line wasn\'t read. Fix it, or save again to leave it out');return}if(!(+LP.mins>0)&&!(+LP.km>0)&&!X.ex.length){toast('Add how long it took (or the distance)');$('lp-m')?.focus();return}o.activity={type:LP.type,name:LP.name,mins:LP.mins,km:LP.km,ex:X.ex}}
+ const B0=bests(),r=logPast(o);if(!r.ok){toast(r.reason==='too-old'?'You can log up to 7 days back':r.reason==='bad-date'?'Pick a day up to today':'Pick a session first');return}
+ {const B1=bests(),l=S.logs.find(l=>l.id===r.id);r.prs=o.activity&&l?l.ex.filter(x=>B0[x.n]&&B1[x.n]&&B1[x.n].v>B0[x.n].v+.01).map(x=>x.n):[];r.sets=l&&!l.quick}LP.okBad=0;LP.done=r;lpRender();show(VIEW);toast(r.late?'Saved to your history':'Session logged')}
 // Hub hooks. forgeLogPast(o) logs a past or other session and returns {ok, id, date, name, pid, late, back, cap, advanced} or {ok:false, reason}.
 //  o = {date:'YYYY-MM-DD' (today back to 7 days), pid?, week?, day?, advance?, note?}  or  {date, activity:{type:'gym|run|ride|swim|sport|other', name?, mins?, km?}, note?}
 // forgeLogOptions(pid?, week?) lists the allowed dates with their credit, the programs, and the sessions of one week.
@@ -2643,7 +2665,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.xn!=null){draft().ex[t.dataset.xn].note=t.value;save()}
  if(FW&&t.closest('.fw'))fwIn(t);
  if(t.id==='nq')noteList();
- if(LP&&t.closest('.lp')){if(t.id==='lp-n')LP.name=t.value;if(t.id==='lp-m')LP.mins=t.value;if(t.id==='lp-k')LP.km=t.value;if(t.id==='lp-note')LP.note=t.value}});
+ if(LP&&t.closest('.lp')){if(t.id==='lp-l'){LP.lifts=t.value;$('lp-lp').innerHTML=t.value.trim()?liftPrev():''}if(t.id==='lp-n')LP.name=t.value;if(t.id==='lp-m')LP.mins=t.value;if(t.id==='lp-k')LP.km=t.value;if(t.id==='lp-note')LP.note=t.value}});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='lp-p'){LP.pid=t.value;const q=byId(t.value);LP.week=q.id===S.active.pid?S.active.week:1;LP.day=q.id===S.active.pid?S.active.day:0;lpRender();return}
  if(t.id==='lp-w'){LP.week=+t.value;LP.day=0;lpRender();return}
@@ -2755,7 +2777,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case 'cu-today':S.catchDone=(catchUp()||{}).date;S.active.go=logDay();CUNO=false;save();today();toast('It stays as today\'s session');break;
  case 'cu-skip':{S.catchDone=(catchUp()||{}).date;CUNO=false;advance();OPEN={};save();today();scrollTo(0,0);toast('Skipped. On to the next session.');break}
  case 'lp':lpOpen();break;
- case 'lpmore':LP.done=null;LP.note='';LP.name='';LP.mins='';LP.km='';lpRender();break;
+ case 'lpmore':LP.done=null;LP.note='';LP.name='';LP.mins='';LP.km='';LP.lifts='';lpRender();break;
  case 'lpdate':LP.date=t.dataset.d;lpRender();break;
  case 'lpmode':LP.mode=t.dataset.m;lpRender();break;
  case 'lprep':LP.rep=!!t.dataset.v;lpRender();break;
