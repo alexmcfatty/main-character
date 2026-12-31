@@ -50,7 +50,7 @@ final class AppTests: XCTestCase {
     }
 
     func testLessonPageMayUseTheMicrophone() async throws {
-        try await until("window.SDN")
+        try await until("window.SDN&&typeof show==='function'")
         let ok = try await js("show('lang');for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,250));const f=document.querySelector('#v-lang iframe'),w=f&&f.contentWindow;if(w&&w.SDVOICE&&w.webkitSpeechRecognition&&w.document.readyState==='complete')return true}return false") as? Bool
         XCTAssertEqual(ok, true)
         let src = try await js("return (await (await fetch('lang.html')).text()).includes('canHear=()=>!!SRC&&!G.set.nosr;')") as? Bool
