@@ -456,26 +456,29 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // one list, two saves: k is 'd' for a standard, 'm' for a mind practice
 const rowsAll=()=>[...(stdOn()?S.h.map(h=>({k:'d',h})):[]),...MND.all().map(h=>({k:'m',h}))];
 const iDue=(x,d)=>x.k==='m'?MND.due(x.h,d):due(x.h,d),iOn=(x,d)=>x.k==='m'?MND.isOn(x.h.id,d):on(x.h.id,d);
-const share=d=>{const L=rowsAll().filter(x=>iDue(x,d));return L.length?L.filter(x=>iOn(x,d)).length/L.length:0};
+const share=d=>{const L=rowsAll().filter(x=>iDue(x,d)&&(bornOn(x.h)<=d||iOn(x,d)));return L.length?L.filter(x=>iOn(x,d)).length/L.length:0};
 const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 3.2-1.2 5-2.8 6.9C7.6 10.8 6 12.6 6 15.4 6 19 8.7 22 12 22s6-2.8 6-6.4c0-2.3-1-4.2-2.3-5.6-.2 1.7-1 2.9-2.2 3.4.3-3.6-.4-8.3-1.5-11.4z"/></svg>',BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>';
 function rowHTML(x){const h=x.h,m=x.k==='m',t=td(),o=iOn(x,t),r=!iDue(x,t),k=m?MND.streak(h.id):streak(h),dl=dayLabel(h.w),kd=m?MND.kind(h):'',act=!o&&!r&&{play:'Play',write:'Write',read:'Read'}[kd],lock=r&&m||kd==='play'&&o||kd==='write'&&o;
- const note=String(h.s||'').replace(/,? ?(written|write them) below$/,''),sm=[dl?`<span class="dl">${r?'Rest day · ':''}${esc(dl)}</span>`:'',esc(note)].filter(Boolean).join(' · ');
+ const note=String(h.s||'').replace(/,? ?(written|write them) below$/,''),sm=[dl?`<span class="dl">${r?'Not today · ':''}${esc(dl)}</span>`:'',esc(note)].filter(Boolean).join(' · ');
  const days=`<span class="days" role="group" aria-label="Days for ${esc(h.n)}">${ORD.map(i=>`<button data-h="${esc(h.id)}" data-l="${x.k}" data-w="${i}" aria-pressed="${!dl||h.w.includes(i)}">${DN[i]}</button>`).join('')}</span>`;
  return `<div class="habit${r?' rest':''}${o?' done':''}"><button class="chk" aria-pressed="${o}" data-t="${esc(h.id)}" data-l="${x.k}"${act&&kd!=='read'?` data-act="${kd}"`:''} ${lock?'disabled':''} aria-label="${act&&kd!=='read'?act+': ':'Mark '}${esc(h.n)}${act&&kd!=='read'?'':' done'}">${CK}</button><div><b>${esc(h.n)}</b>${sm?`<small>${sm}</small>`:''}${m?r?'':MND.extra(h):isSupp(h.n)&&!r&&parent!==window?(((S.px||{})[t]||[]).includes(h.id)?'<small class="phd">Photo added</small>':`<button class="ph" type="button" data-ph="${esc(h.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add a photo</button>`):''}</div><div class="hr">${act?`<button type="button" class="do" data-act="${kd}" aria-label="${act}: ${esc(h.n)}">${act}</button>`:`<span class="streak${k?' hot':''}" aria-label="${k} day streak"><span class="fl">${FL}${k}</span><small>streak</small></span>`}<button class="del" data-d="${esc(h.id)}" data-l="${x.k}" aria-label="Delete ${esc(h.n)}">${BIN}</button></div>${days}</div>`}
 window.stdDraw=()=>render();
+// a habit's id holds the moment it was added
+const bornOn=h=>{const m=/^[a-z]([0-9a-z]{8})[0-9a-z]{1,5}$/.exec(String(h.id||'')),t=m?parseInt(m[1],36):0;if(!(t>16e11&&t<41e11))return'';const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function render(){setTimeout(tips,0);ystDraw();
  $('date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
  const I=rowsAll(),D=I.filter(x=>x.k==='d'),P=I.filter(x=>x.k==='m'),ae=document.activeElement,pn=ae&&ae.classList&&ae.classList.contains('pnote')?{n:ae.dataset.n,v:ae.value,s:ae.selectionStart}:null;
  $('list').innerHTML=I.length?(D.length&&P.length?'<div class="grp">Every day</div>':'')+D.map(rowHTML).join('')+(D.length&&P.length?'<div class="grp">Mind</div>':'')+P.map(rowHTML).join(''):'<div class="empty"><div class="ei" aria-hidden="true">'+CK+'</div><b>Set your first standard</b><p>One small thing you do every day, no matter what. Add your own below or start from a pack.</p><button class="btn g" type="button" data-go="f-packs">Browse starter packs</button></div>';
  if(pn){const e=[...document.querySelectorAll('.pnote')].find(e=>e.dataset.n===pn.n);if(e){e.value=pn.v;e.focus({preventScroll:true});try{e.setSelectionRange(pn.s,pn.s)}catch(x){}}}
  const L=I.filter(x=>iDue(x,td())),n=L.filter(x=>iOn(x,td())).length,p=L.length?n/L.length:0;
- $('pct').textContent=Math.round(p*100)+'%';$('cnt').textContent=!I.length?'No standards yet':!L.length?'Rest day':n===L.length?'All done today':`${n} of ${L.length} done`;
+ $('pct').textContent=Math.round(p*100)+'%';$('cnt').textContent=!I.length?'No standards yet':!L.length?'Nothing due today':n===L.length?'All done today':`${n} of ${L.length} done`;
  $('arc').setAttribute('stroke-dashoffset',314.16*(1-p));
  $('week').innerHTML=Array.from({length:7},(_,i)=>{const d=td(6-i);return `<div${i===6?' class="t"':''}><i><span style="height:${share(d)*100}%"></span></i>${new Date(d+'T12:00').toLocaleDateString('en-AU',{weekday:'narrow'})}</div>`}).join('');
- const avg=Array.from({length:7},(_,i)=>share(td(i))).reduce((a,b)=>a+b,0)/7;
- $('msg').textContent=!I.length?'Add your first one below':`7-day average ${Math.round(avg*100)}%`;
+ // only days that could count: something was due, the habit existed by then, and today joins once it's finished
+ const D7=Array.from({length:7},(_,i)=>{const d=td(i),Q=I.filter(x=>iDue(x,d)&&(bornOn(x.h)<=d||iOn(x,d))),k=Q.filter(x=>iOn(x,d)).length;return !Q.length||!i&&k<Q.length?null:k/Q.length}).filter(v=>v!=null),avg=D7.reduce((a,b)=>a+b,0)/(D7.length||1);
+ $('msg').textContent=!I.length?'Add your first one below':!D7.length?'Day one':`Last 7 days: ${Math.round(avg*100)}%`;
  $('grid').innerHTML=I.map(x=>`<div class="gl"><span class="small">${esc(x.h.n)}</span><div class="cells">${Array.from({length:28},(_,i)=>`<i class="${iOn(x,td(27-i))?'on':''}${iDue(x,td(27-i))?'':' off'}${i===27?' t':''}"></i>`).join('')}</div></div>`).join('');
- $('samp').textContent=I.length?'Each square is a day, today on the right.'+(I.some(x=>x.h.w&&x.h.w.length)?' Outlined squares are rest days.':''):'Your standards show here once you add them.';
+ $('samp').textContent=I.length?'Each square is a day, today on the right.'+(I.some(x=>x.h.w&&x.h.w.length)?' Outlined squares are days it wasn\'t due.':''):'Your standards show here once you add them.';
  $('packs').innerHTML=PACKS.map(([n,L0],i)=>{const L=packOf(L0),have=L.every(x=>hasIt(x[0]));return `<div class="pack card"><div class="ph"><h3>${esc(n)}</h3><span>${L.length} standards</span></div><ul>${L.map(x=>`<li>${esc(x[0])}</li>`).join('')}</ul><button class="btn ${have?'q':'g'}" data-p="${i}"${have?' disabled':''}>${have?'Added':`Add ${esc(n.toLowerCase())} pack`}</button></div>`}).join('');
 }
 // Write opens Reflect, Read opens the reading plan, Play starts today's brain game

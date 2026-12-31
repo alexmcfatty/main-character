@@ -4062,7 +4062,9 @@ function renderStartCta(){const el=$('startcta');if(!el)return;const q=stDue();
 // current numbers
 function kgNow(){const l=get('hub.log.v1'),ds=l&&l.d?Object.keys(l.d).filter(d=>+l.d[d].kg>0).sort():[];if(ds.length)return{kg:+l.d[ds[ds.length-1]].kg,d:ds[ds.length-1]};const p=get('hub.profile.v1')||{};return +p.kg>0?{kg:+p.kg,d:''}:null}
 function cashNow(){const l=get('ml.lvl')||{},P=get('ml.port'),inv=P&&Array.isArray(P.h)&&!P.sample?P.h.reduce((a,h)=>a+(+h.q>0?(+h.q)*(+h.p||0):(+h.p||0)),0):0,sav=+l.sav||0,debt=+l.debt||0;return{sav,debt,inv:Math.round(inv),net:Math.round(sav+inv-debt)}}
-function keptPct(from,to){const o=get('ds.v1');if(!o||!o.h||o.sample)return null;let due=0,dn=0;for(let d=from;d<=to;d=addD(d,1)){const D=dueOn(o,d);due+=D.length;dn+=((o.done||{})[d]||[]).filter(id=>D.some(h=>h.id===id)).length}return due?Math.round(dn/due*100):null}
+// the day a Dojo habit was added, read from its id ('' when it can't be told): days before that aren't misses
+const hBorn=h=>{const m=/^[a-z]([0-9a-z]{8})[0-9a-z]{1,5}$/.exec(String(h.id||'')),t=m?parseInt(m[1],36):0;return t>16e11&&t<41e11?ymd(new Date(t)):''};
+function keptPct(from,to){const o=get('ds.v1');if(!o||!o.h||o.sample)return null;let due=0,dn=0;for(let d=from;d<=to;d=addD(d,1)){const D=dueOn(o,d).filter(h=>hBorn(h)<=d||((o.done||{})[d]||[]).includes(h.id));due+=D.length;dn+=((o.done||{})[d]||[]).filter(id=>D.some(h=>h.id===id)).length}return due?Math.round(dn/due*100):null}
 
 /* ---- body camera: 3:4 frame, faint ghost of day one to line up, self-timer ---- */
 let SCS=null,SCF='user',SCT=0,SCTM=0;
