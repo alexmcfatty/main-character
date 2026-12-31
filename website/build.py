@@ -139,7 +139,10 @@ if '--ios' in sys.argv:
     fu = (IOS / 'fuel.html').read_text(); old = "'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'"
     assert fu.count(old) == 1; (IOS / 'fuel.html').write_text(fu.replace(old, "'zxing.min.js'"))
     # speaking and hearing go through the phone's own recogniser (ios/App/Voice.swift), so the languages page may use the microphone in the app
-    shutil.copy(WEB / 'voice.js', IOS / 'voice.js')
+    vj = '<script>' + (WEB / 'voice.js').read_text().strip() + '</script>'
+    for f in IOS.glob('*.html'):
+        h = f.read_text(); m = '<meta charset="utf-8">'
+        if m in h: f.write_text(h.replace(m, m + vj, 1))
     lg = (IOS / 'lang.html').read_text(); old = "&&!(window.SDN||top_&&(()=>{try{return parent.SDN}catch(e){return 0}})())"
     assert lg.count(old) == 1; (IOS / 'lang.html').write_text(lg.replace(old, ''))
     # links in emails open in a browser, which can't open the app's own pages: send those to the website

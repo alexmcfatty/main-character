@@ -16,7 +16,7 @@ xcrun simctl install "$D" /tmp/seeded.app
 while IFS='|' read -r n js; do
   [ -z "$n" ] && continue
   xcrun simctl terminate "$D" $ID 2>/dev/null
-  SIMCTL_CHILD_SD_JS="$js" xcrun simctl launch "$D" $ID >/dev/null; sleep 11
+  SIMCTL_CHILD_SD_JS="$js" xcrun simctl launch "$D" $ID >/dev/null; sleep 14
   xcrun simctl io "$D" screenshot "$OUT/$n.png"
 done < ios/tools/screens.txt
 ls -la $OUT

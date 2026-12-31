@@ -17,6 +17,7 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
         case "plan": Task { await Nudges.plan(a["list"] as? [[String: Any]] ?? []); reply(true, nil) }
         case "settings": if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) }; reply(true, nil)
         case "buzz": tap.impactOccurred(); reply(true, nil)
+        case "turn": AppDelegate.turn(a["on"] as? Bool ?? false); reply(true, nil)
         case "healthAsk": Task { reply(await health.ask(), nil) }
         case "health": Task { do { reply(try await health.read(days: min(120, max(1, a["days"] as? Int ?? 7))), nil) } catch { reply(nil, error.localizedDescription) } }
         case "call": Task { await call(a, reply) }

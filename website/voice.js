@@ -1,5 +1,5 @@
 // iPhone app only: a stand-in for Safari's speech recognition that uses the phone's own (ios/App/Voice.swift).
-// The app puts this into every page before anything else runs, so the languages and the Lab's voice box work as written.
+// website/build.py --ios puts this at the top of every page in the app, so the languages and the Lab's voice box work as written.
 (function () {
   const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.sd;
   if (!h || window.SDVOICE) return;

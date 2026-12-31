@@ -23,10 +23,6 @@ final class WebController: UIViewController, WKUIDelegate, WKNavigationDelegate,
         c.allowsInlineMediaPlayback = true
         c.mediaTypesRequiringUserActionForPlayback = []
         c.userContentController.addScriptMessageHandler(bridge, contentWorld: .page, name: "sd")
-        // the microphone stand-in goes into every page, because each zone and the languages page is a frame of its own
-        if let u = Bundle.main.url(forResource: "voice", withExtension: "js", subdirectory: "www"), let js = try? String(contentsOf: u, encoding: .utf8) {
-            c.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: false))
-        }
         web = WKWebView(frame: .zero, configuration: c)
         web.uiDelegate = self
         web.navigationDelegate = self

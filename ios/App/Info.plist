@@ -11,6 +11,6 @@
 <key>NSPhotoLibraryAddUsageDescription</key><string>Save a photo you took in the app to your library, when you choose to.</string>
 <key>NSHealthShareUsageDescription</key><string>Show your sleep, heart rate, steps, weight and workouts in the app and count them towards your day. Only you see them.</string>
 <key>UILaunchScreen</key><dict><key>UIColorName</key><string>Launch</string></dict>
-<key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
+<key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
 <key>UIUserInterfaceStyle</key><string>Dark</string>
 </dict></plist>

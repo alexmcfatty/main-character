@@ -21,6 +21,15 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         UNUserNotificationCenter.current().delegate = self
         return true
     }
+    // Portrait everywhere except Siege, which plays sideways
+    static var sideways = false
+    func application(_ app: UIApplication, supportedInterfaceOrientationsFor w: UIWindow?) -> UIInterfaceOrientationMask { Self.sideways ? .landscape : .portrait }
+    static func turn(_ on: Bool) {
+        guard on != sideways, let s = UIApplication.shared.connectedScenes.first as? UIWindowScene else { return }
+        sideways = on
+        s.windows.first?.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
+        s.requestGeometryUpdate(.iOS(interfaceOrientations: on ? .landscapeRight : .portrait)) { _ in }
+    }
     // Tapping a reminder opens the zone it's about
     func userNotificationCenter(_ c: UNUserNotificationCenter, didReceive r: UNNotificationResponse) async {
         let zone = r.notification.request.content.userInfo["zone"] as? String ?? ""

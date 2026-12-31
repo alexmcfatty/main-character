@@ -51,10 +51,16 @@ final class AppTests: XCTestCase {
 
     func testLessonPageMayUseTheMicrophone() async throws {
         try await until("window.SDN")
-        let ok = try await js("return new Promise(r=>{const f=document.createElement('iframe');f.src='lang.html';f.onload=()=>setTimeout(()=>{const w=f.contentWindow;r(!!w.SDVOICE&&!!w.webkitSpeechRecognition);f.remove()},500);document.body.append(f)})") as? Bool
+        let ok = try await js("show('lang');for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,250));const f=document.querySelector('#v-lang iframe'),w=f&&f.contentWindow;if(w&&w.SDVOICE&&w.webkitSpeechRecognition&&w.document.readyState==='complete')return true}return false") as? Bool
         XCTAssertEqual(ok, true)
         let src = try await js("return (await (await fetch('lang.html')).text()).includes('canHear=()=>!!SRC&&!G.set.nosr;')") as? Bool
         XCTAssertEqual(src, true)
+    }
+
+    func testSiegeTurnsThePhone() async throws {
+        try await until("window.SDN&&typeof show==='function'")
+        _ = try await js("show('siege')"); try await until("innerWidth>innerHeight", 10)
+        _ = try await js("show('hq')"); try await until("innerWidth<innerHeight", 10)
     }
 
     func testRemindersKeepTheRules() async throws {

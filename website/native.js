@@ -46,6 +46,9 @@
     notif: k => ask('notif', { k }), settings: () => ask('settings'), plan: list => ask('plan', { list }), nudges,
     healthAsk: () => ask('healthAsk'), health: days => ask('health', { days: Math.round(days) }),
   };
+  // Siege plays sideways, so the phone turns for it and turns back after. Haven, its other half, stays upright
+  const root = document.documentElement, her = () => { try { return !!HER; } catch (e) { return false; } };
+  new MutationObserver(() => ask('turn', { on: root.dataset.zone === 'siege' && !her() }).catch(() => {})).observe(root, { attributes: true, attributeFilter: ['data-zone'] });
   // The server functions only answer the website's address, so those calls go through the phone
   const FN = ((window.MC_CONFIG || {}).SUPABASE_URL || '') + '/functions/v1/', real = window.fetch.bind(window);
   window.fetch = (u, o = {}) => {
