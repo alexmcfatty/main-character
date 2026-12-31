@@ -3900,7 +3900,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   stLogPlan(a,res.T,ex);finish(`${res.pn} logged with your weights${changed?', including your own changes':''}. Your plan moves on.`);return}});
 async function stSync(force){if(!stravaOn()||STBUSY||DEMO||!window.MC_SB||!SYNC.adapter)return;const s=getSt();if(!s.athlete||(!force&&Date.now()-s.last<ST_EVERY))return;
  STBUSY=1;STERR='';renderStrava();
- try{const after=s.last&&s.acts.length?Math.floor(s.last/1000)-7*86400:0,j=await stCall('activities',after?{after}:{});
+ try{await wtPull();const after=s.last&&s.acts.length?Math.floor(s.last/1000)-7*86400:0,j=await stCall('activities',after?{after}:{});
   const cur=getSt();if(!cur.athlete){STBUSY=0;renderStrava();return}
   const n=stAdd(cur,j.activities);if(j.athlete&&j.athlete.name)cur.athlete=j.athlete;cur.last=Date.now();put(SK,cur);SYNC.scan();STBUSY=0;
   stAfterSync(cur);render()}
@@ -4135,7 +4135,16 @@ async function wtCall(action,extra){const c=SCFG(),se=await gmSession();if(!se)t
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||(r.status===404?'The watch server isn\'t set up yet':'Server error'));return{...j,u:se.user.id}}
 function wtFresh(){if(!wtOn()||!on('forge'))return;WTDAY=tday();const go=()=>{try{FR.forge.contentWindow.forgeToday()}catch(e){}wtPub()};mount('forge',$('v-forge')).then(()=>setTimeout(go,300)).catch(()=>{})}
 function wtLinked(u){wtPut('on','1');wtPut('u',u);wtPut('sent','');wtFresh()}
-setTimeout(wtFresh,3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WTDAY&&WTDAY!==tday())setTimeout(wtFresh,1500)});
+setTimeout(()=>{wtFresh();wtPull()},3000);document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(WTDAY&&WTDAY!==tday())setTimeout(wtFresh,1500);setTimeout(wtPull,800)});
+// gym sessions done on the watch: the Forge logs them with the weights and reps from the wrist (forgeWatchLog), then the server is told they've arrived.
+// Asked for each time the app is opened, at most once a minute, and before a Strava sync so Strava doesn't ask for the same weights again
+let WTPULL=null,WTLAST=0;
+function wtPull(){if(WTPULL)return WTPULL;if(!wtOn()||!on('forge')||Date.now()-WTLAST<6e4)return Promise.resolve();WTLAST=Date.now();
+ return WTPULL=(async()=>{try{const L=(await wtCall('logs')).l||[];if(!L.length)return;await mount('forge',$('v-forge'));let W=null;for(let i=0;i<20&&!(W&&W.forgeWatchLog);i++){W=FR.forge&&FR.forge.contentWindow;if(!(W&&W.forgeWatchLog))await new Promise(r=>setTimeout(r,250))}
+  if(!W||!W.forgeWatchLog)return;const R=W.forgeWatchLog(L.map(x=>x.w)),ok=L.filter((x,i)=>!['busy','error'].includes(R[i]));SYNC.scan();render();
+  if(ok.length)await wtCall('got',{at:ok.map(x=>x.at)});
+  const i=R.lastIndexOf('log'),j=R.lastIndexOf('open');if(i>=0)toast(`<b>${esc(String(L[i].w.n||'Gym session'))} logged</b>from your watch, weights and reps included`,'forge');else if(j>=0)toast('<b>Your watch sets are ticked</b>Finish the rest of the session in the Forge','forge')}
+ catch(e){WTLAST=0;console.error('watch log',e)}finally{WTPULL=null}})()}
 const wtClear=()=>['on','u','sent','at','v1'].forEach(k=>wtPut(k,''));
 function wtQueue(){if(!wtOn())return;clearTimeout(WTT);WTT=setTimeout(wtPub,1500)}
 async function wtPub(){try{if(!wtOn()||!window.MC_SB)return;const v=wtGet('v1');if(!v||v===wtGet('sent'))return;const se=await gmSession();if(!se||se.user.id!==wtGet('u'))return;

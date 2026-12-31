@@ -26,3 +26,17 @@ create table if not exists public.watch_links (
 create index if not exists watch_links_user on public.watch_links (user_id);
 alter table public.watch_links enable row level security;
 revoke all on table public.watch_links from anon, authenticated;
+
+-- 3. Gym sessions finished on the watch, waiting for the app to log them: the exercises, weights and reps. "got" is set once the app has them,
+--    and the function clears anything older than a month. No policies: only the "watch" Edge Function touches it.
+create table if not exists public.watch_log (
+  user_id    uuid not null references auth.users on delete cascade,
+  at         bigint not null,
+  sid        text not null default '',
+  w          jsonb not null check (length(w::text) < 20000),
+  got        boolean not null default false,
+  created_at timestamptz not null default now(),
+  primary key (user_id, at)
+);
+alter table public.watch_log enable row level security;
+revoke all on table public.watch_log from anon, authenticated;

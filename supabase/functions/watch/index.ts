@@ -7,8 +7,10 @@
 //   ?a=list&d=YYYY-MM-DD {s:'wait'} until the code is typed into the app, then {s:'ok', l:[{i,x:<version>,d:<day>,z?:1 (nothing to start),w:'TODAY',h:'5 km',n:'Easy run',p:'START to run it',c?:['Outside','Indoors']}]};
 //                        {s:'new'} when the watch isn't known any more and should ask for a new code
 //   ?a=gym&i=<id>        a gym session's exercises (q:1 in the list), for the watch app's own gym screens
+//   POST with the x-watch-token header: a finished gym session, {id, n, e:<ended, unix s>, m:<minutes>, x:[[place, name, [[weight, reps, done]]]]}. {s:'ok'}
 //   ?a=fit&i=<id>&v=<n>  that session as a workout file. v picks one of its choices (c in the list), such as indoors
 // The app calls it with POST and the signed-in person's Supabase token:
+//   {action:'logs'} gym sessions from the watch the app hasn't taken yet | {action:'got', at:[...]} it has them now
 //   {action:'link', code} | {action:'status'} | {action:'unlink'}
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -61,13 +63,29 @@ async function pair(req) {
   return json(req, { s: 'pair', t, c });
 }
 
+// a gym session finished on the watch. Kept until the app has logged it, and a month at most
+async function keepLog(req, uid) {
+  const raw = await req.text();
+  if (raw.length > 12000) return json(req, { error: 'Too big' }, 413);
+  let b; try { b = JSON.parse(raw); } catch { return json(req, { error: 'Not readable' }, 400); }
+  const n = (v, top) => Math.min(top, Math.max(0, Number(v) || 0)), t = (v, l) => String(v ?? '').slice(0, l), at = Math.round(n(b?.e, 4e9));
+  if (!Array.isArray(b?.x) || at < 1.7e9 || at > Date.now() / 1000 + 86400) return json(req, { error: 'Not a session' }, 400);
+  const w = { id: t(b.id, 40), n: t(b.n, 60), e: at, m: Math.round(n(b.m, 1440)), x: b.x.slice(0, 24).map((e) => [Math.round(n(e?.[0], 99)), t(e?.[1], 40), (Array.isArray(e?.[2]) ? e[2] : []).slice(0, 20).map((s) => [n(s?.[0], 2000), Math.round(n(s?.[1], 999)), s?.[2] ? 1 : 0])]) };
+  must(await admin.from('watch_log').delete().eq('user_id', uid).lt('created_at', iso(Date.now() - 30 * 864e5)));
+  const { count } = await admin.from('watch_log').select('at', { count: 'exact', head: true }).eq('user_id', uid);
+  if ((count ?? 0) >= 100) return json(req, { error: 'Too many' }, 429);
+  must(await admin.from('watch_log').upsert({ user_id: uid, at, sid: w.id, w }, { onConflict: 'user_id,at', ignoreDuplicates: true }));   // sent twice is kept once
+  return json(req, { s: 'ok' });
+}
+
 async function watch(req, url) {
-  const a = url.searchParams.get('a');
+  const a = req.method === 'POST' ? 'log' : url.searchParams.get('a');
   if (a === 'pair') return pair(req);
   const t = req.headers.get('x-watch-token') ?? '';
   const row = /^[A-Z0-9]{40}$/.test(t) ? must(await admin.from('watch_links').select('token_hash,user_id,code_until').eq('token_hash', await hash(t)).maybeSingle()) : null;
   if (!row || (!row.user_id && Date.parse(row.code_until) < Date.now())) return json(req, { s: 'new' });
   if (!row.user_id) return json(req, { s: 'wait' });
+  if (a === 'log') return keepLog(req, row.user_id);
   const plan = must(await admin.from('watch_plan').select('runs').eq('user_id', row.user_id).maybeSingle());
   const runs = Array.isArray(plan?.runs) ? plan.runs : [];
   if (a === 'list') {
@@ -76,15 +94,18 @@ async function watch(req, url) {
     // 0.4 and later show a week by day: yesterday, rest days and finished sessions (z) too. Older ones only list what's still to do
     const days = (url.searchParams.get('r') ?? '') >= '0.4', from = days ? iso(Date.parse(today) - 864e5).slice(0, 10) : today;
     const L = runs.filter((r) => r && (!r.d || r.d >= from) && (days || !r.z)).slice(0, days ? 32 : 20);
+    // finished on the watch, but the phone hasn't been opened since: it's done as far as the watch is concerned
+    const did = new Set(must(await admin.from('watch_log').select('sid').eq('user_id', row.user_id).eq('got', false)).map((x) => x.sid));
+    L.forEach((r, i) => { if (days && did.has(String(r.id)) && !r.z) L[i] = { ...r, z: 1, h: 'Done' }; });
     const X = await Promise.all(L.map(async (r) => (await hash(JSON.stringify(r.q ? [r.f, r.v, r.q] : [r.f, r.v]))).slice(0, 10)));   // changes whenever the workout itself does
     return json(req, { s: 'ok', l: L.map((r, n) => ({ i: String(r.id), x: X[n], w: when(r.d, today, days), ...(days ? { d: String(r.d ?? '') } : {}), ...(r.z ? { z: 1 } : {}), ...(Array.isArray(r.q) && r.q.length ? { q: 1 } : {}), h: String(r.h), n: String(r.n), p: String(r.p ?? 'START to begin'), b: LOOK.find((x) => x[0] === r.k)?.[1] ?? 'Look in Workouts', k: String(r.k ?? 'run'), o: COLOUR.find((x) => x[0] === r.k)?.[1] ?? 0xffaa00, ...(Array.isArray(r.v) && r.v.length > 1 ? { c: r.v.map((x) => String(x.n)) } : {}) })) });
   }
-  // a gym session's exercises, for the watch app's own gym screens: [name, sets, target, load, last time, rest s, hold s, group, sides, note]
+  // a gym session's exercises, for the watch app's own gym screens: [name, sets, target, load, last time, rest s, hold s, group, sides, note, weight, reps, step, unit, place]
   if (a === 'gym') {
     const r = runs.find((x) => x && String(x.id) === url.searchParams.get('i'));
     if (!r || r.z || !Array.isArray(r.q)) return json(req, { error: 'That session has moved' }, 404);
-    const t = (v) => String(v ?? ''), n = (v) => Math.max(0, Math.round(Number(v) || 0));   // the watch trusts these types
-    return json(req, { q: r.q.slice(0, 24).map((e) => [t(e[0]), n(e[1]) || 1, t(e[2]), t(e[3]), t(e[4]), n(e[5]), n(e[6]), n(e[7]), n(e[8]) || 1, t(e[9])]) });
+    const t = (v) => String(v ?? ''), n = (v) => Math.max(0, Math.round(Number(v) || 0)), d = (v) => Math.max(0, Number(v) || 0);   // the watch trusts these types
+    return json(req, { q: r.q.slice(0, 24).map((e) => [t(e[0]), n(e[1]) || 1, t(e[2]), t(e[3]), t(e[4]), n(e[5]), n(e[6]), n(e[7]), n(e[8]) || 1, t(e[9]), d(e[10]), n(e[11]), d(e[12]), t(e[13] || 'kg'), n(e[14])]) });
   }
   if (a === 'fit') {
     const r = runs.find((x) => x && String(x.id) === url.searchParams.get('i'));
@@ -109,7 +130,17 @@ async function app(req) {
   if (b.action === 'unlink') {
     must(await admin.from('watch_links').delete().eq('user_id', uid));
     must(await admin.from('watch_plan').delete().eq('user_id', uid));
+    must(await admin.from('watch_log').delete().eq('user_id', uid).eq('got', true));   // one still on its way isn't lost
     return json(req, { linked: false });
+  }
+  if (b.action === 'logs') {
+    const L = must(await admin.from('watch_log').select('at,w').eq('user_id', uid).eq('got', false).order('at').limit(20));
+    return json(req, { l: L });
+  }
+  if (b.action === 'got') {
+    const at = (Array.isArray(b.at) ? b.at : []).map(Number).filter(Number.isFinite).slice(0, 50);
+    if (at.length) must(await admin.from('watch_log').update({ got: true }).eq('user_id', uid).in('at', at));
+    return json(req, { ok: true });
   }
   if (b.action === 'link') {
     const code = String(b.code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -130,7 +161,7 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
   try {
     if (req.method === 'GET') return await watch(req, new URL(req.url));
-    if (req.method === 'POST') return await app(req);
+    if (req.method === 'POST') return await (req.headers.get('x-watch-token') ? watch(req, new URL(req.url)) : app(req));
     return json(req, { error: 'Not allowed' }, 405);
   } catch (e) {
     console.error('watch:', e instanceof Error ? e.message : e); // the details stay in the log
