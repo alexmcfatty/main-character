@@ -6,6 +6,7 @@
 //   ?a=pair              a new watch: {s:'pair', t:<secret>, c:<code>}. The code lasts 10 minutes
 //   ?a=list&d=YYYY-MM-DD {s:'wait'} until the code is typed into the app, then {s:'ok', l:[{i,x:<version>,d:<day>,z?:1 (nothing to start),w:'TODAY',h:'5 km',n:'Easy run',p:'START to run it',c?:['Outside','Indoors']}]};
 //                        {s:'new'} when the watch isn't known any more and should ask for a new code
+//   ?a=gym&i=<id>        a gym session's exercises (q:1 in the list), for the watch app's own gym screens
 //   ?a=fit&i=<id>&v=<n>  that session as a workout file. v picks one of its choices (c in the list), such as indoors
 // The app calls it with POST and the signed-in person's Supabase token:
 //   {action:'link', code} | {action:'status'} | {action:'unlink'}
@@ -75,8 +76,15 @@ async function watch(req, url) {
     // 0.4 and later show a week by day: yesterday, rest days and finished sessions (z) too. Older ones only list what's still to do
     const days = (url.searchParams.get('r') ?? '') >= '0.4', from = days ? iso(Date.parse(today) - 864e5).slice(0, 10) : today;
     const L = runs.filter((r) => r && (!r.d || r.d >= from) && (days || !r.z)).slice(0, days ? 32 : 20);
-    const X = await Promise.all(L.map(async (r) => (await hash(JSON.stringify([r.f, r.v]))).slice(0, 10)));   // changes whenever the workout itself does
-    return json(req, { s: 'ok', l: L.map((r, n) => ({ i: String(r.id), x: X[n], w: when(r.d, today, days), ...(days ? { d: String(r.d ?? '') } : {}), ...(r.z ? { z: 1 } : {}), h: String(r.h), n: String(r.n), p: String(r.p ?? 'START to begin'), b: LOOK.find((x) => x[0] === r.k)?.[1] ?? 'Look in Workouts', k: String(r.k ?? 'run'), o: COLOUR.find((x) => x[0] === r.k)?.[1] ?? 0xffaa00, ...(Array.isArray(r.v) && r.v.length > 1 ? { c: r.v.map((x) => String(x.n)) } : {}) })) });
+    const X = await Promise.all(L.map(async (r) => (await hash(JSON.stringify(r.q ? [r.f, r.v, r.q] : [r.f, r.v]))).slice(0, 10)));   // changes whenever the workout itself does
+    return json(req, { s: 'ok', l: L.map((r, n) => ({ i: String(r.id), x: X[n], w: when(r.d, today, days), ...(days ? { d: String(r.d ?? '') } : {}), ...(r.z ? { z: 1 } : {}), ...(Array.isArray(r.q) && r.q.length ? { q: 1 } : {}), h: String(r.h), n: String(r.n), p: String(r.p ?? 'START to begin'), b: LOOK.find((x) => x[0] === r.k)?.[1] ?? 'Look in Workouts', k: String(r.k ?? 'run'), o: COLOUR.find((x) => x[0] === r.k)?.[1] ?? 0xffaa00, ...(Array.isArray(r.v) && r.v.length > 1 ? { c: r.v.map((x) => String(x.n)) } : {}) })) });
+  }
+  // a gym session's exercises, for the watch app's own gym screens: [name, sets, target, load, last time, rest s, hold s, group, sides, note]
+  if (a === 'gym') {
+    const r = runs.find((x) => x && String(x.id) === url.searchParams.get('i'));
+    if (!r || r.z || !Array.isArray(r.q)) return json(req, { error: 'That session has moved' }, 404);
+    const t = (v) => String(v ?? ''), n = (v) => Math.max(0, Math.round(Number(v) || 0));   // the watch trusts these types
+    return json(req, { q: r.q.slice(0, 24).map((e) => [t(e[0]), n(e[1]) || 1, t(e[2]), t(e[3]), t(e[4]), n(e[5]), n(e[6]), n(e[7]), n(e[8]) || 1, t(e[9])]) });
   }
   if (a === 'fit') {
     const r = runs.find((x) => x && String(x.id) === url.searchParams.get('i'));
