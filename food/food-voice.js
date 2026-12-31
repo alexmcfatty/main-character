@@ -777,6 +777,8 @@ function join(p){for(const n of p.no)S.no.add(n);let add=[];
   if(y&&isId(x,MILKY)&&x.q==null&&mlOK(x,y)){if(isId(y,/^(coffee|flat white)$/)){if(y.l.id==='coffee')y.l=byName('flat white');if(x.l.id!=='milk')y.key=COFM[x.l.id]||'a:11202001';weigh(y);add.splice(i--,1);continue}
    if(isId(y,/^(tea|long black)$/)){x.g=30;x.pour=30;x.need=0;x.est=1}}
   if(isId(x,MILKY)&&x.q==null&&!x.pour){const z=[...S.items,...add].find(z=>z!==x&&isId(z,POUR)&&mlOK(x,z));if(z){x.pour=z.l.id==='protein powder'?250:150;x.g=x.pour;x.est=1;x.need=0}}}
+ /* "3 egg omelette": the eggs are the omelette */
+ {const o=add.find(x=>isId(x,/^omelette$/)),e=o&&add.find(x=>isId(x,/^egg$/)&&x.q>0&&!x.u&&mlOK(x,o));if(e&&o.q==null||e&&o.q===1){o.g=e.g||e.q*51;o.q=null;o.est=1;o.need=0;add.splice(add.indexOf(e),1)}}
  for(const x of add)if(x.l&&/toast/.test(x.said||''))x.toast=1;
  S.items.push(...add);if(p.ml!=null&&!add.length&&!p.same&&!p.usual)S.ml=p.ml;if(p.day&&!add.length)S.day=p.day;return add}
 const mlOK=(a,b)=>(a.ml??-1)===(b.ml??-1)&&a.day===b.day;

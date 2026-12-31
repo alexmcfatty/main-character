@@ -888,17 +888,17 @@ fieldset legend .inf{margin-left:4px}
   <p class="note" id="soyNote" hidden></p>
 </form>
 </div></details>
-<details class="mic dd" id="import"><summary><b>Import your own plan from Claude</b><span id="importS"></span></summary><div class="ddb">
+<details class="mic dd" id="import"><summary><b>Bring your own meal plan</b><span id="importS"></span></summary><div class="ddb">
 
   <div class="imphead"><div>
-  <p class="muted">Got a plan from a coach, a spreadsheet or your own notes? Copy the prompt, paste it into Claude along with your plan, then paste Claude's reply here. You can bring in daily targets (one set, or training days and rest days), your own meals, foods with values per 100 g, and your training week.</p></div>
+  <p class="muted">From a coach, a spreadsheet or your notes. Start each meal with its name, then list the foods. Amounts stay the way you write them.</p></div>
   <p class="muted small" id="impNow"></p></div>
   <div class="cols">
-    <div><div class="seg" role="radiogroup" aria-label="What do you need?" style="margin-bottom:10px"><input type="radio" name="impMode" id="im1" value="have" checked><label for="im1">I have a plan</label><input type="radio" name="impMode" id="im2" value="build"><label for="im2">Build me one</label></div><label for="impPrompt">1. Prompt for Claude</label><textarea id="impPrompt" readonly rows="11"></textarea>
-      <div class="row"><button type="button" class="btn" id="impCopy">Copy prompt</button><span class="muted small" id="impCopied" role="status"></span></div></div>
-    <div><label for="impPaste">2. Paste Claude's reply</label><textarea id="impPaste" rows="11" placeholder="Paste the JSON Claude gives you here" spellcheck="false"></textarea>
-      <div class="row"><button type="button" class="btn ghost" id="impCheck">Check</button><button type="button" class="btn" id="impApply" disabled>Apply</button><button type="button" class="btn ghost" id="impUndo" hidden>Undo</button><button type="button" class="btn ghost" id="impClear">Remove imported plan</button></div>
+    <div><label for="impPaste">Paste your plan</label><textarea id="impPaste" rows="9" placeholder="Breakfast: 4 eggs, 2 slices sourdough&#10;Lunch: 200 g chicken, 1 cup rice, broccoli&#10;Dinner: 250 g steak, 300 g potato&#10;2,800 kcal, 180 g protein" spellcheck="false"></textarea>
+      <div class="row"><button type="button" class="btn" id="impCheck">Check it</button><button type="button" class="btn" id="impApply" disabled>Use this plan</button><button type="button" class="btn ghost" id="impUndo" hidden>Undo</button><button type="button" class="btn ghost" id="impClear">Remove imported plan</button></div>
       <div id="impStatus" role="status" aria-live="polite"></div><div id="impPreview" class="prev"></div><div id="impHeld" class="prev"></div></div>
+    <details id="impAi"><summary>Let Claude build or convert one</summary><p class="muted small" style="margin:8px 0">For a plan built around you, or one with recipes and different training days. Copy the prompt into Claude, then paste its reply in the box above.</p><div class="seg" role="radiogroup" aria-label="What do you need?" style="margin-bottom:10px"><input type="radio" name="impMode" id="im1" value="have" checked><label for="im1">I have a plan</label><input type="radio" name="impMode" id="im2" value="build"><label for="im2">Build me one</label></div><label for="impPrompt">Prompt for Claude</label><textarea id="impPrompt" readonly rows="7"></textarea>
+      <div class="row"><button type="button" class="btn ghost" id="impCopy">Copy prompt</button><span class="muted small" id="impCopied" role="status"></span></div></details>
   </div>
 
 </div></details>
@@ -979,7 +979,7 @@ lmince:{n:'Lean beef mince (5% fat)',k:137,p:21,c:0,f:5.5,cat:'m'},
 roo:{n:'Kangaroo steak',k:98,p:22,c:0,f:1,cat:'m'},
 liver:{n:'Beef or lamb liver',k:135,p:20.4,c:3.9,f:3.6,cat:'m'},
 chicken:{n:'Chicken thighs, skinless',k:121,p:19.7,c:0,f:4.1,cat:'m'},
-salmon:{n:'Salmon',k:142,p:19.8,c:0,f:6.3,cat:'m'},
+salmon:{n:'Salmon',k:233,p:20.4,c:0,f:17,cat:'m'},
 barra:{n:'Barramundi',k:92,p:19.5,c:0,f:1.5,cat:'m'},
 sardine:{n:'Sardines in olive oil (tinned)',k:208,p:24.6,c:0,f:11.5,cat:'x'},
 yog:{n:'Full-fat Greek yoghurt',k:95,p:9,c:4,f:5,cat:'d'},
@@ -1510,8 +1510,12 @@ function weekTargets(t){
     return{on:on[i],w,kcal,p:t.p,c:Math.max(20,r5(c)),f:r5(f)}
   })
 }
+/* a plan pasted in plain words is followed as written: its own meals, on its own days, in its own amounts */
+const ownPlan=()=>{const cu=A.custom;return cu&&cu.fix&&cu.only&&(cu.meals||[]).length?cu:null};
+const ownMeal=(i,k)=>{const cu=ownPlan();if(!cu)return null;const on=W.days[i].type!=='rest',L=cu.meals.filter(m=>m.slot===k&&(!m.on||(m.on==='training')===on)),d=L.filter(m=>m.days&&m.days.includes(i)),a=L.filter(m=>!m.days);return d[0]||(a.length?a[i%a.length]:L.length?L[i%L.length]:null)};
 function daySlots(i){
   const w=W.days[i],base=(A.meals==='3'?['b','l','d']:['b','l','s','d']).map(k=>({k,t:BASE[k][0],name:BASE[k][1]}));
+  if(ownPlan()){const s=hm(w.time),e=s+(+w.dur||60);if(ownMeal(i,'s')&&!base.some(m=>m.k==='s'))base.push({k:'s',t:BASE.s[0],name:BASE.s[1]});if(w.type!=='rest'){if(ownMeal(i,'pre'))base.push({k:'pre',t:Math.max(300,s-60),name:'Pre-training'});if(ownMeal(i,'post'))base.push({k:'post',t:e+20,name:'Post-training'})}return base.sort((a,b)=>a.t-b.t)}
   if(w.type==='rest')return base;
   const off=PREOFF[w.type]||90,s=hm(w.time),e=s+(+w.dur||60),early=s-off<360;
   const pre={k:early?'q':'pre',t:early?s-(w.type==='hiit'?40:30):s-off,name:early?'Quick pre-training':'Pre-training'};
@@ -1567,6 +1571,7 @@ hor:[['Greek yoghurt, oats, berries and honey',[['yog',250,'p'],['oats',50,'c'],
 const tplRun=(st,list)=>{const seen=new Set();return(list||[]).map((t,i)=>adapt(t,st,i)).filter(t=>t&&!t[1].some(([id])=>banned(id))&&!seen.has(t[0])&&seen.add(t[0]))};
 /* which prepped slot a meal belongs to: b/l/d, or post-training when it stands in for lunch or dinner */
 function prepKey(m){
+  if(ownPlan()&&ownPlan().meals.some(x=>x.slot===m.k))return '';
   const pr=A.prep||[];if(!pr.length)return'';
   const k=/^[bld]$/.test(m.k)?m.k:m.k==='post'?({Lunch:'l',Dinner:'d'})[String(m.name).split(',')[0]]||'':'';
   return k&&pr.includes(k)?k:''
@@ -1619,6 +1624,7 @@ const pickKey=(i,k,pp)=>pp?[i<4?0:4,'P'+pp]:[i,k];
 function pickIdx(i,k,pp){
   const list=slotList(k,pp),[di,kk]=pickKey(i,k,pp),p=((A.picks[A.style]||{})[di]||{})[kk];
   if(p>=0&&p<list.length)return p;
+  {const o=ownMeal(i,k),x=o?list.findIndex(t=>t[2]&&t[0]===o.name):-1;if(x>=0)return x}
   const n=list.top||list.length;
   return pp?(di?1:0)%n:(i+'blsdqpre'.indexOf(k[0]))%n;
 }
@@ -1655,13 +1661,15 @@ function lsq(V,rows){
 function buildDay(i,dt){
   const slots=daySlots(i).map(m=>({...m,pp:prepKey(m)})).filter(m=>slotList(m.k,m.pp).length),sum=[0,1,2].map(k=>slots.reduce((s,m)=>s+SH[m.k][k],0)),tg=[dt.p,dt.c,dt.f];
   const mult=[3,A.style==='low'?2:1,1],cut=goal()==='lose'||goal()==='recomp',fatHi=A.style==='low'?6:4;
-  const meals=slots.map(m=>{const L=slotList(m.k,m.pp),pi=pickIdx(i,m.k,m.pp),tpl=L[pi];return{...m,pi,nl:L.length,prep:!!m.pp,pan:!!tpl.pan,title:tpl[0],tpl:tpl[1],mt:[0,1,2].map(k=>tg[k]*SH[m.k][k]/sum[k]),X:[0,0,0]}});
+  const meals=slots.map(m=>{const L=slotList(m.k,m.pp),pi=pickIdx(i,m.k,m.pp),tpl=L[pi];return{...m,own:ownPlan()&&tpl[2]?1:0,pi,nl:L.length,prep:!!m.pp,pan:!!tpl.pan,title:tpl[0],tpl:tpl[1],mt:[0,1,2].map(k=>tg[k]*SH[m.k][k]/sum[k]),X:[0,0,0]}});
   const V=[],Xd=[0,0,0,0];meals.forEach(m=>{m.X=[0,0,0,0];m.mt.push(4*m.mt[0]+4*m.mt[1]+9*m.mt[2])});tg.push(dt.kcal);
   const mk=MILKID[A.milk]||'milk';
-  meals.forEach(m=>{m.tpl=m.tpl.map(([id,g,r])=>[cut&&id==='mince'?'lmince':id==='milk'&&!nope(mk)?mk:id,g,r])});
+  meals.forEach(m=>{if(m.own)return;m.tpl=m.tpl.map(([id,g,r])=>[cut&&id==='mince'?'lmince':id==='milk'&&!nope(mk)?mk:id,g,r])});
   meals.forEach((m,mi)=>m.tpl.forEach(([id,g,role],ii)=>{const fd=F[id],v=[fd.p,fd.c,fd.f].map(x=>x*g/100);
     v.push(fd.k*g/100);
     if(role==='x')v.forEach((x,k)=>{m.X[k]+=x;Xd[k]+=x});else V.push({mi,ii,v,lo:role==='f'?0:.3,hi:Math.min(role==='f'?fatHi:4,(MAXG[id]||9e9)/g)})}));
+  /* with a plan of their own, a meal they left out gets its usual share, not everything that's missing */
+  if(meals.some(m=>m.own)){const own=[0,1,2,3].map(k=>meals.reduce((s,m)=>s+(m.own?m.tpl.reduce((a,[id,g])=>a+[F[id].p,F[id].c,F[id].f,F[id].k][k]*g/100,0):m.mt[k]),0));for(let k=0;k<4;k++)tg[k]=own[k];dt={...dt,p:own[0],c:own[1],f:own[2],kcal:own[3]}}
   const rows=[];
   mult.push(1.5);
   for(let k=0;k<4;k++){
@@ -1670,21 +1678,25 @@ function buildDay(i,dt){
   }
   const sc=lsq(V,rows),S={};V.forEach((o,j)=>S[o.mi+'_'+o.ii]=sc[j]);
   return topUp(meals.map((m,mi)=>{
-    const items=m.tpl.map(([id,g,role],ii)=>{const gg=role==='x'?g:g*S[mi+'_'+ii];return{id,g:gg<3?0:roundG(id,gg)}}).filter(x=>x.g&&!banned(x.id));/* last line of defence */
+    const items=m.tpl.map(([id,g,role],ii)=>{const gg=role==='x'?g:g*S[mi+'_'+ii];return{id,g:gg<3&&!m.own?0:m.own&&!F[id].u?Math.round(gg):roundG(id,gg)}}).filter(x=>x.g&&!banned(x.id));/* last line of defence */
     const tot=items.reduce((a,{id,g})=>{const fd=F[id];a.k+=fd.k*g/100;a.p+=fd.p*g/100;a.c+=fd.c*g/100;a.f+=fd.f*g/100;return a},{k:0,p:0,c:0,f:0});
     return{...m,items,tot}
   }),dt)
 }
 /* after the solve: top up protein and calories, or trim carbs and fat, so every day lands close to its targets even when the food list is short */
 const isMeatFish=id=>F[id].cat==='m'||/^(tuna|sardine|tsalmon|mackerel)$/.test(id);
-function topUp(out,dt){
-  if(!out.length||!dt)return out;
+function topUp(all,dt){
+  const out=all.filter(m=>!m.own),res=all;if(!out.length||!dt)return all;
   const st=A.style,retot=m=>{m.tot=m.items.reduce((a,{id,g})=>{const fd=F[id];a.k+=fd.k*g/100;a.p+=fd.p*g/100;a.c+=fd.c*g/100;a.f+=fd.f*g/100;return a},{k:0,p:0,c:0,f:0})};
-  const tot=()=>out.reduce((a,m)=>{a.k+=m.tot.k;a.p+=m.tot.p;return a},{k:0,p:0});
+  const tot=()=>all.reduce((a,m)=>{a.k+=m.tot.k;a.p+=m.tot.p;return a},{k:0,p:0});
   const add=(m,id,g)=>{const cap=MAXG[id]||400,it=m.items.find(i=>i.id===id),room=cap-(it?it.g:0);g=Math.min(g,room);if(g<10)return false;if(it)it.g=roundG(id,it.g+g);else m.items.push({id,g:roundG(id,g)});retot(m);return true};
   const pick=(ks,by)=>out.filter(m=>ks.includes(m.k)).sort(by)[0];
   let t=tot();
+  /* a bigger serve of what's already on the plate beats a second meat on the side */
+  const more=(ok,per,need)=>{const L=[];out.forEach(m=>{if(['b','l','d','post','s'].includes(m.k))m.items.forEach(it=>{const cap=MAXG[it.id]||(isMeatFish(it.id)?300:0);if(ok(it.id)&&cap-it.g>=10)L.push([m,it,cap])})});
+    L.sort((a,b)=>a[1].g/a[2]-b[1].g/b[2]);const x=L[0];if(!x)return false;const w=x[1].g;x[1].g=Math.min(x[2],Math.max(roundG(x[1].id,w+Math.min(need/(F[x[1].id][per]/100),w*.5)),w+(F[x[1].id].u?F[x[1].id].u[2]:10)));retot(x[0]);return x[1].g>w};
   const protein=()=>{
+  for(let n=0;n<10&&t.p<dt.p*.97;n++){if(!more(id=>F[id].p>=10&&F[id].p*4/F[id].k>=.38&&id!=='liver'&&id!=='heart'&&id!=='oyster','p',dt.p-t.p))break;t=tot()}
   for(let n=0;n<12&&t.p<dt.p*.97;n++){
     const need=dt.p-t.p,c=Object.keys(F).filter(id=>!id.startsWith('u_')&&F[id].p>=6&&F[id].p*4/F[id].k>=.2&&usable(id,st)&&id!=='liver'&&id!=='heart'&&id!=='oyster').sort((a,b)=>F[b].p/F[b].k-F[a].p/F[a].k);
     let done=false;
@@ -1702,16 +1714,17 @@ function topUp(out,dt){
   }
   };
   trim();protein();trim();
-  for(let n=0;n<4&&t.k<dt.kcal*.97;n++){/* short on calories: carbs first, then fat */
+  for(let n=0;n<8&&t.k<dt.kcal*.97;n++){/* short on calories: carbs first, then fat */
+    if(more(id=>['rice','potato','oats','sweet','bread','banana'].includes(id)&&A.style!=='low'||A.style==='low'&&['oil','butter','avo','cheddar'].includes(id),'k',dt.kcal-t.k)){t=tot();continue}
     const need=dt.kcal-t.k,c=['rice','potato','oats','sweet','bread','banana','honey','dates','mango','oil','butter','avo','cheddar'].filter(id=>usable(id,st));
     let done=false;
     for(const id of c){const m=pick(['post','d','l'],(a,b)=>a.tot.k-b.tot.k)||out[out.length-1];if(m&&add(m,id,need/(F[id].k/100))){done=true;break}}
     if(!done)break;t=tot();
   }
-  return out
+  return res
 }
 /* one short line for a plan card: "275 g eggs · 80 g sourdough" */
-const itemShort=({id,g})=>{const fd=F[id];if(fd.u){const n=Math.round(g/fd.u[2]);return`${n} ${n===1?fd.u[0]:fd.u[1]}`}return`${g} ${fd.ml?'ml':'g'} ${SN[id]||fd.n.toLowerCase()}`};
+const itemShort=({id,g})=>{const fd=F[id];if(fd.u){const n=Math.round(g/fd.u[2]);return`${n} ${n===1?fd.u[0]:fd.u[1]}${/^(scoop|slice|cup|handful|tablespoon|teaspoon|serve|piece|tin|can|bowl|glass|square|rasher)$/i.test(fd.u[0])?' '+(SN[id]||fd.n.toLowerCase()):''}`}return`${g} ${fd.ml?'ml':'g'} ${SN[id]||fd.n.toLowerCase()}`};
 /* ---------- how to make it: steps built from the meal's own foods and grams ---------- */
 const HOWC={ // [minutes, step] for foods that need cooking; {g} = grams in this meal
  rice:[18,'Rinse {g} g rice, simmer in about double the water with the lid on for 12 min, then rest 5 min off the heat.'],
@@ -2171,12 +2184,13 @@ function checkImport(o){
           let role;if(it.role!==undefined){role=IROLE[String(it.role).toLowerCase()];if(!role){errs.push(`${at}, item ${j+1}: role must be protein, carbs, fat or fixed.`);return}}
           items.push({food:id,grams:g,...(role?{role}:{})});
         }
-        out.meals.push({name:String(m.name||'My meal').slice(0,60),slot,items});
+        out.meals.push({name:String(m.name||'My meal').slice(0,60),slot,items,...(Array.isArray(m.days)?{days:m.days}:{}),...(m.on?{on:m.on}:{})});
       });
       const SL={b:'breakfast',l:'lunch',s:'snack',d:'dinner',pre:'pre-training',post:'post-training',q:'quick pre-training'};
       if(out.meals.length)preview.push([`Your meals (${out.meals.length})`,out.meals.map(m=>`${SL[m.slot]}: ${m.name}`)]);
     }
   }
+  if(o.asWritten)out.fix=1;
   if(o.onlyMyMeals!==undefined){out.only=!!o.onlyMyMeals;preview.push(['Meal mix',[out.only?'Only your meals in the slots you gave':'Your meals added alongside the built-in ones']])}
   if(avOn()&&out.meals&&!errs.length){
     const by=Object.fromEntries([...(A.custom&&A.custom.foods||[]),...(out.foods||[])].map(f=>[f.id,f])),bad=out.meals.map(m=>[m,mealWhy(m,by,1)]).filter(x=>x[1].length);
@@ -2185,15 +2199,72 @@ function checkImport(o){
   if(!errs.length&&!preview.length)errs.push('Nothing to import: the reply has no targets, settings, week, foods or meals.');
   return{errs,out,preview}
 }
+/* A plan typed the way people write one: "Breakfast: 4 eggs, 2 slices sourdough". The food reader behind "Say what you ate" works out each food. */
+const PM_SLOT=[[/^(?:pre|before)[- ]?(?:workout|training|gym|run)\b/i,'pre'],[/^(?:post|after)[- ]?(?:workout|training|gym|run)\b/i,'post'],[/^(?:breakfast|brekk?y|brekkie|brunch)\b/i,'breakfast'],[/^(?:mid[- ]?)?(?:morning|afternoon|arvo) ?(?:tea|snack)\b|^(?:snacks?|smoko|supper|dessert)\b/i,'snack'],[/^lunch\b/i,'lunch'],[/^(?:dinner|tea(?=\s*[:\-–])|evening meal)\b/i,'dinner'],[/^meal (\d)\b/i,'n']];
+const PM_DAY=/^((?:(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?s?|weekdays?|weekends?|to|and|[,&\/+\-–\s])+|day \d)\s*:?\s*$/i;
+const pmDays=l=>{const D='mon tue wed thu fri sat sun'.split(' '),m=/^day (\d)/i.exec(l);if(m)return{n:+m[1]-1};if(/weekday/i.test(l))return[0,1,2,3,4];if(/weekend/i.test(l))return[5,6];const a=(l.toLowerCase().match(/mon|tue|wed|thu|fri|sat|sun/g)||[]).map(x=>D.indexOf(x));if(a.length===2&&/[-–]|\bto\b/i.test(l)){const o=[];for(let i=a[0];;i=(i+1)%7){o.push(i);if(i===a[1])break}return o}return a};
+async function plainPlan(txt){
+  const V=await __vox();await Promise.all([loadFoods().catch(()=>{}),loadBrands().catch(()=>{})]);
+  const M=[],skip=[],T0={};let slot=null,cur=null,scope='all',days=null;
+  const start=(sl,name)=>{cur={slot:sl,name:name||'',t:[],days,on:scope==='all'?null:scope};M.push(cur)};
+  const target=l=>{const g=(re)=>{const m=re.exec(l);return m?+(m[1]||m[2]).replace(/,/g,''):0},k=g(/([\d,]{4,6}|\d{3})\s*(?:k?cals?\b|calories)|(?:k?cals?|calories)\s*[:=\-–]?\s*([\d,]{3,6})/i),p=g(/(\d{2,3})\s*g?\s*(?:of\s*)?(?:p\b|pro\b|protein)|\bprotein\s*[:=\-–]?\s*(\d{2,3})/i),c=g(/(\d{2,3})\s*g?\s*(?:of\s*)?(?:c\b|carbs?\b|carbohydrates?)|\bcarb(?:s|ohydrates?)?\s*[:=\-–]?\s*(\d{2,3})/i),f=g(/(\d{2,3})\s*g?\s*(?:of\s*)?(?:f\b|fats?\b)|\bfats?\s*[:=\-–]?\s*(\d{2,3})/i);
+    const hit=[k,p,c,f].filter(Boolean).length,left=l.replace(/[\d,.]+|\b(g|k?cals?|calories|p|c|f|pro|protein|carbs?|carbohydrates?|fats?|of|per|a|day|days|daily|total|targets?|macros?|rest|training|goal|aim|for|and|about|kj|on|the|my|each|every)\b|[^a-z]/gi,'');if(!hit||left.length>2)return false;
+    const sc=/\brest\b/i.test(l)?'rest':/\btraining\b/i.test(l)?'training':scope,t=T0[sc]=T0[sc]||{};if(k)t.kcal=k;if(p)t.protein=p;if(c)t.carbs=c;if(f)t.fat=f;return true};
+  for(let l of String(txt).split(/\n/)){
+    l=l.replace(/^[\s>*•◦\-–—]+|\*\*|__|^#+\s*/g,'').replace(/^\s*\d{1,2}[.)]\s+/,'').replace(/\t+/g,' ').trim();if(!l)continue;
+    if(target(l))continue;
+    if(/^(training|rest)( days?)?\s*:?$/i.test(l)){scope=/^r/i.test(l)?'rest':'training';continue}
+    if(PM_DAY.test(l)&&/[a-z]{3}/i.test(l)){days=pmDays(l);slot=cur=null;continue}
+    if(/^(drink )?\d*[.\d]* ?(l|litres?|glasses( of)?)?\s*(of )?water\b.{0,20}$/i.test(l))continue;
+    const h=PM_SLOT.find(x=>x[0].test(l));
+    if(h){const m=h[0].exec(l);slot=h[1]==='n'?'n'+m[1]:h[1];let r=l.slice(m[0].length).replace(/^\s*[:\-–]?\s*(?:(?:option|opt)\b\.?\s*\d?|\d(?=\s*[:(\-–@]|\s*$|\s+at\b))/i,'').replace(/^[\s:(\-–@]*(?:(?:at|around)\s+)?(?:\d{1,2}(?:[:.]\d\d)?\s*[ap]m\b|\d{1,2}:\d\d\b)/i,'').replace(/^[\s:)\-–]+/,'');start(slot);if(!r)continue;l=r}
+    const o=/^(?:(?:option|opt)\s*[\da-e]\b|or\b)\s*[:\-–.]?\s*/i.exec(l);
+    if(o){if(!slot){skip.push(l);continue}if(cur.t.length)start(slot);l=l.slice(o[0].length);if(!l)continue}
+    if(!cur){if(slot)start(slot);else{if(!/^(my |the )?(\w+ ){0,3}(meal|diet|eating|food|nutrition) ?plan|^[^a-z]*$/i.test(l))skip.push(l);continue}}
+    /* "Beef stir fry: 200 g beef, 1 cup rice" names the meal, then lists it */
+    const nm=/^([^\d,:(]{4,50}?)\s*(?::|\s[-–]|\()\s*(.*\d.*?)\)?$/.exec(l);if(nm&&!cur.t.length&&!cur.name){cur.name=nm[1].trim();l=nm[2]}
+    cur.t.push(l);
+  }
+  const ns=[...new Set(M.map(m=>m.slot).filter(x=>x[0]==='n'))].sort();for(const m of M)if(/^n\d/.test(m.slot)){const i=ns.indexOf(m.slot);m.slot=i===0?'breakfast':i===ns.length-1&&ns.length>2?'dinner':i===(ns.length>4?2:1)?'lunch':'snack'}
+  /* read the foods without touching what the voice logger remembers */
+  const S0=V.S,vp=JSON.stringify({p:V.VP.p,al:V.VP.al}),foods={},meals=[],lines=[],sum={},cnt={};
+  const nD=Math.max(1,...M.map(m=>m.days&&!Array.isArray(m.days)?m.days.n+1:0));
+  try{for(const m of M){V.S=V.fresh();const rows=[];
+    for(const t of m.t){const n0=V.S.items.length;try{V.take(t.replace(/\s*[;+]\s*/g,', '))}catch(e){}V.S.pick=null;if(V.S.items.length===n0)skip.push(t)}
+    V.S.items.forEach(x=>{x.ml=null;x.day=0;if(x.byg&&x.l&&x.l.raw&&x.raw==null&&!(x.how||[]).some(h=>/cook|grill|roast|bak|fried|boil|steam|bbq/.test(h)))x.raw=/rice|pasta|spaghetti|noodle|quinoa|lentil|bean|couscous|potato/.test(x.l.id)&&x.g>=100?0:1});
+    for(let i=0;i<40;i++){const q=V.nextQ();if(!q)break;V.S.asked.add(q.id);try{(q.skip||q.none||(()=>{}))()}catch(e){}}
+    for(const x of V.S.items){let it=null;try{it=x.l&&V.toItem(x)}catch(e){}if(!it||!it.fd){if(x.said||x.name)skip.push(x.said||x.name);continue}
+      const nice=it.n.replace(/ · .*/,''),key=it.fd.key||'',b0=key.startsWith('p:')&&BASE_F.has(key.slice(2))?key.slice(2):'',b=b0&&Math.abs(F[b0].k*it.g/100-it.v.kcal)<it.v.kcal*.08+3?b0:'';let id=b;
+      if(!b){id=nice.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,36)||'food';if(BASE_F.has(id))id='my_'+id;const v=it.v,k=100/it.g,fd={id,name:nice,category:'pantry',per100g:{kcal:r1(v.kcal*k),protein:r1(v.p*k),carbs:r1(v.c*k),fat:r1(v.f*k)},_k:key};const was=foods[id];if(was&&was._k!==key){id+='_'+Object.keys(foods).length;fd.id=id}foods[id]=foods[id]||fd;if(it.q&&it.ul&&it.ul!=='g'&&/^1 [a-z]+$/i.test(it.ul)&&it.g/it.q>=5&&!fd.unit)foods[id].unit={name:it.ul.slice(2),grams:Math.round(it.g/it.q)}}
+      rows.push({n:nice,id,g:Math.round(it.g),v:it.v})}
+    if(!rows.length)continue;const low=x=>/^[A-Z]{2}/.test(x)?x:x[0].toLowerCase()+x.slice(1),big=[...rows].sort((a,b)=>b.v.kcal-a.v.kcal).slice(0,3),nn=rows.filter(r=>big.includes(r)).map((r,i)=>i?low(r.n):r.n);
+    let name=(m.name?m.name[0].toUpperCase()+m.name.slice(1):nn.length>1?nn.slice(0,-1).join(', ')+' and '+nn[nn.length-1]:nn[0]).slice(0,60);
+    const items=rows.map(r=>({food:r.id,grams:r.g,role:'fixed'})),dd=m.days?Array.isArray(m.days)?m.days:[0,1,2,3,4,5,6].filter(i=>i%nD===m.days.n):null;
+    const twin=meals.find(y=>y.slot===m.slot&&JSON.stringify(y.items)===JSON.stringify(items)&&(y.on||null)===(m.on||null)&&!!y.days===!!dd);if(twin){if(dd)twin.days=[...new Set([...twin.days,...dd])];continue}
+    if(meals.some(y=>y.slot===m.slot&&y.name===name)){let i=2;while(meals.some(y=>y.slot===m.slot&&y.name===name+' '+i))i++;name+=' '+i}
+    const K=rows.reduce((s,r)=>s+r.v.kcal,0),P_=rows.reduce((s,r)=>s+r.v.p,0);sum[m.slot]=(sum[m.slot]||0)+K;cnt[m.slot]=(cnt[m.slot]||0)+1;
+    meals.push({slot:m.slot,name,items,...(dd?{days:dd}:{}),...(m.on?{on:m.on}:{})});lines.push(`${m.slot[0].toUpperCase()+m.slot.slice(1)}: ${rows.map(r=>`${r.n} ${r.g} g`).join(', ')} (${fmt(K)} kcal, ${Math.round(P_)} g protein)`)}}
+  finally{V.S=S0;const o=JSON.parse(vp);V.VP.p=o.p;if(o.al)V.VP.al=o.al;else delete V.VP.al;V.saveVP()}
+  const tg={};for(const k in T0){const t=T0[k];if(t.protein)tg[k]=t}
+  const o={app:'lab',v:1};if(tg.training&&tg.rest)o.targets={training:tg.training,rest:tg.rest};else{const t=tg.all||tg.training||tg.rest;if(t)o.targets=t}
+  if(meals.length){o.foods=Object.values(foods).map(({_k,...f})=>f);if(!o.foods.length)delete o.foods;o.meals=meals;o.onlyMyMeals=true;o.asWritten=true;o.settings={mealsPerDay:meals.some(m=>m.slot==='snack')?4:3}}
+  if(!meals.length&&!o.targets)throw new Error('I couldn\'t find any meals in that. Start each one with its name, like "Breakfast: 4 eggs, 2 slices of toast".');
+  const tot=Object.keys(sum).filter(k=>/^(b|l|d|s)/.test(k)).reduce((s,k)=>s+sum[k]/cnt[k],0);
+  const gap=meals.length?['breakfast','lunch','dinner'].filter(k=>!cnt[k]):[];
+  return{o,lines,gap,skip:[...new Set(skip)].slice(0,8),tot:Math.round(tot),noP:Object.values(T0).some(t=>!t.protein)&&!o.targets}
+}
 let IMP=null,UNDO=null;
 function impStatus(html){$('impStatus').innerHTML=html}
 function impCheck(){
+  const raw=$('impPaste').value;if(raw.trim()&&!raw.includes('{')){impStatus('<p class="muted">Working out each food…</p>');IMP=null;$('impApply').disabled=true;$('impPreview').innerHTML='';plainPlan(raw).then(r=>impShow(r.o,r),e=>impStatus(`<p class="err">${esc(/meals in that/.test(e.message)?e.message:'That couldn\'t load. Check your connection and try again.')}</p>`));return}
   IMP=null;$('impApply').disabled=true;$('impPreview').innerHTML='';
   let o;try{o=parseReply($('impPaste').value)}catch(e){impStatus(`<p class="err">${esc(e.message)}</p>`);return}
-  const r=checkImport(o);
+  impShow(o)}
+function impShow(o,pl){
+  const r=checkImport(o);if(pl)r.preview=[...(pl.skip.length?[['Left out, because I couldn\'t tell what it was',pl.skip]]:[]),...r.preview.filter(x=>!/^(Your foods|Your meals|Settings|Meal mix)/.test(x[0])),...(pl.lines.length?[[`${pl.lines.length} meal${pl.lines.length>1?'s':''}, about ${fmt(pl.tot)} kcal a day`,pl.lines]]:[]),...(pl.gap.length?[[`No ${listAnd(pl.gap)} in your plan`,['The app will suggest one.']]]:[]),...(pl.lines.some(l=>/chicken|beef|steak|mince|salmon|fish|pork|lamb|turkey/i.test(l))?[['How it was counted',['Meat and fish as weighed raw, rice and pasta as weighed cooked, unless your plan says.']]]:[]),...(pl.noP?[['Your calorie target wasn\'t changed',['Add a protein target too, like "2,800 kcal, 180 g protein".']]]:[])];
   if(r.errs.length){impStatus(`<p class="err">Fix ${r.errs.length===1?'this':'these'} and paste again, or ask Claude to correct ${r.errs.length===1?'it':'them'}:</p><ul class="err">${r.errs.slice(0,12).map(e=>`<li>${e}</li>`).join('')}</ul>`);return}
   IMP=r.out;$('impApply').disabled=false;
-  impStatus('<p class="ok">Looks good. Check the preview, then press Apply.</p>');
+  impStatus('<p class="ok">Looks good. Check the preview, then press Use this plan.</p>');
   $('impPreview').innerHTML=r.preview.map(([h,ls])=>`<h4>${esc(h)}</h4><ul>${ls.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`).join('');
 }
 function impApply(){
@@ -2203,7 +2274,8 @@ function impApply(){
   if(IMP.targets)cu.targets=IMP.targets;
   if(IMP.settings)Object.assign(A,IMP.settings);
   if(IMP.foods){const keep=(cu.foods||[]).filter(f=>!IMP.foods.some(n=>n.id===f.id));cu.foods=[...keep,...IMP.foods]}
-  if(IMP.meals){const keep=(cu.meals||[]).filter(m=>!IMP.meals.some(n=>n.name===m.name&&n.slot===m.slot));cu.meals=[...keep,...IMP.meals]}
+  if(IMP.meals&&(IMP.fix||cu.fix)){cu.meals=[];A.picks={}}
+  if(IMP.meals){if(IMP.fix)cu.fix=1;else delete cu.fix;const keep=(cu.meals||[]).filter(m=>!IMP.meals.some(n=>n.name===m.name&&n.slot===m.slot));cu.meals=[...keep,...IMP.meals]}
   if(cu.ok){for(const f of IMP.foods||[])delete cu.ok['f:'+f.id];for(const m of IMP.meals||[])delete cu.ok['m:'+m.slot+':'+m.name]}
   if(IMP.only!==undefined)cu.only=IMP.only;
   if(IMP.week){manualW();W.days=IMP.week;saveW()}
@@ -2229,7 +2301,7 @@ function impSummary(){
   const bits=[];if(cu.targets)bits.push('your targets');if(cu.foods&&cu.foods.length)bits.push(cu.foods.length+' foods');if(cu.meals&&cu.meals.length)bits.push(cu.meals.length+' meals'+(cu.only?' (only yours)':''));
   $('impNow').textContent=bits.length?'Using '+bits.join(', ')+'.':'Nothing imported yet.';
 }
-window.openImport=()=>{showTab('setup');const s=$('import');s.open=true;s.scrollIntoView({block:'start'});$('impCopy').focus({preventScroll:true})};
+window.openImport=()=>{showTab('setup');const s=$('import');s.open=true;s.scrollIntoView({block:'start'});if(BUILD)$('impAi').open=true};
 $('impCopy').addEventListener('click',async()=>{const ta=$('impPrompt');try{await navigator.clipboard.writeText(ta.value);$('impCopied').textContent=BUILD?'Copied. Paste it into Claude and answer its questions.':'Copied. Paste it into Claude with your plan.'}catch(e){ta.focus();ta.select();$('impCopied').textContent='Copy blocked here. The prompt is selected: press Ctrl+C or Cmd+C.'}setTimeout(()=>$('impCopied').textContent='',4000)});
 $('impCheck').addEventListener('click',impCheck);
 $('impApply').addEventListener('click',impApply);
