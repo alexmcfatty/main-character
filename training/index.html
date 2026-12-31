@@ -594,9 +594,14 @@ const sName=n=>String(n||'').replace(/^\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*
 const sPart=n=>{const m=String(n||'').match(/^\s*[a-z]+\s+(am|pm)\b/i);return m?(m[1].toLowerCase()==='am'?'Morning':'Evening'):''};
 const byDay=p=>w=>{const d=daysFor(p,w)||[];return d.length>0&&d.every(x=>WDI(x[0])>=0)};
 const wkMon=(L,w)=>{const f=v=>L.filter(l=>l.week===v).map(l=>l.date).sort()[0],a=f(w),b=f(w-1);return !a?'9':b&&monday(b)===monday(a)?addDay(monday(a),7):monday(a)};
+// A plan with its dates written in ("Build · 4 Jan to 10 Jan") keeps to them: a week nobody logged is a missed week, not a pause.
+// Only when it was started on its own dates. Someone who starts it later, or runs it again, goes at their own pace
+function datedWeek(p,mon){for(const f of p.phases){const m=String(f[0]).match(/(\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec))[a-z]* (?:to|-|–) \d/i),d=m&&fpWritten(m[1],mon);if(!d)continue;const w=f[1]+Math.round((pd(mon)-pd(monday(d)))/6048e5);if(w>=f[1]&&w<=f[2])return w}return 0}
+function dateRoll(p,mon){const a=S.active;if(!a.since||a.complete)return 0;const w=datedWeek(p,mon);return w>a.week&&(datedWeek(p,monday(a.since))===1||datedWeek(p,addDay(monday(a.since),7))===1)?w:0}
 function todayPlan(){const p=prog(),a=S.active,T=logDay(),wd=(pd(T).getDay()+6)%7,mon=addDay(T,-wd),real=S.logs.filter(l=>l.pid===p.id&&!l.sample&&inRun(l)),lab=byDay(p)(a.week);
  // a new calendar week: a named-day plan moves on to its next week, once yesterday's question is settled
  if(lab&&a.go!==T&&a.week<p.weeks&&!catchUp()&&mon>wkMon(real,a.week)&&!real.some(l=>l.week===a.week&&l.date>=mon)){a.week++;a.day=0;save()}
+ if(lab&&a.go!==T&&!catchUp()){const w=dateRoll(p,mon);if(w){a.week=w;a.day=0;save()}}
  const ds=daysFor(p,a.week);if(a.day>=ds.length)a.day=0;
  const sk=a.sk&&a.sk.d===T?a.sk.l:[],did=real.filter(l=>l.date===T);
  if(a.go===T)return{T,wd,ds,mode:'go',list:[a.day],did};
