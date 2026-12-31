@@ -408,6 +408,65 @@ macadamia milk;a:20105009;cup262 glass210 splash30 dash30;210;dr a
 fish taco|chicken taco|prawn taco;a:13507017;e120;240;a
 chicken caesar wrap|chicken wrap|caesar wrap;+wrap,chicken breast,mayo,lettuce;;0;
 zinger|zinger burger|zinger box;a:d14;e280;280;
+chicken stir fry|chicken stirfry;a:18901010;cup200 bowl300 plate350;300;a
+beef stir fry|beef stirfry|mongolian beef;a:18701010;cup200 bowl300 plate350;300;a
+prawn stir fry|prawn stirfry;a:15605009;cup200 bowl300 plate350;300;a
+pork stir fry|pork stirfry;a:18714003;cup200 bowl300 plate350;300;a
+tofu stir fry|tofu stirfry;a:25202006;cup200 bowl300 plate350;300;a
+vege stir fry|veg stir fry;a:24901007;cup200 bowl300 plate350;300;a
+garlic naan|naan bread|garlic naan bread;a:12302003;e89 piece89;89;a
+chapati|chapatti|paratha;a:12302006;e76 piece76;76;a
+up and go|up n go|up go;a:11905001;e258 carton258 bottle515 glass206;258;dr
+creme egg|cadbury creme egg|cream egg;a:28103014;e40;40;s
+snickers|snickers bar;a:28102004;e50 bar50 block50;50;s
+mars bar;a:28103003;e50 bar50;50;s
+twix|twix bar;a:28103006;e50 bar50;50;s
+kit kat|kitkat;a:28103005;e50 bar50 finger11;50;s
+picnic bar;a:28102006;e50 bar50;50;s
+cherry ripe;a:28102001;e50 bar50;50;s
+bounty|bounty bar;a:28102002;e50 bar50;50;s
+crunchie|violet crumble;a:28103002;e50 bar50;50;s
+caramel slice;a:13304003;e50 slice50 piece50;50;
+lemon slice;a:13304009;e50 slice50 piece50;50;
+muesli slice|oat slice;a:13304011;e50 slice50 piece50;50;
+chocolate slice|hedgehog slice|hedgehog;a:13304006;e50 slice50 piece50;50;
+vanilla slice;a:13304013;e135 slice135 piece135;135;
+gozleme|spinach and feta pastry|spinach and cheese pastry|spanakopita|borek;a:13405007;e140 piece140;140;a
+samosa;a:13406008;e145 piece145;145;a
+pakora;a:24904005;e15 piece15;60;a
+corn fritter;a:24904001;e63;126;a
+zucchini fritter;a:24904003;e63;126;a
+zucchini slice;a:24904006;slice120 piece120;120;a
+chicken sandwich|chicken roll;a:13503008;e110;110;
+chicken and salad sandwich|chicken salad sandwich|chicken and salad roll|chicken salad roll;a:13503009;e160;160;
+ham and salad sandwich|ham and salad roll|ham salad roll|ham salad sandwich;a:13503016;e151;151;
+salad sandwich|salad roll;a:13503023;e171;171;
+egg sandwich|egg and lettuce sandwich|curried egg sandwich;a:13503010;e130;130;
+tuna sandwich|tuna and salad sandwich|tuna salad sandwich|tuna roll;a:13503026;e185;185;
+peanut butter sandwich;a:13503019;e81;81;
+vegemite and cheese sandwich|cheese and vegemite sandwich;a:13503028;e100;100;
+cheese toastie|grilled cheese|jaffle;a:13503006;e87;87;
+subway|sub|chicken sub|ham sub|turkey sub|meatball sub|roast beef sub|six inch sub|six inch subway|subway sandwich;a:13503009;e240;240;
+footlong|foot long|subway footlong|footlong sub;a:13503009;e480;480;
+almond croissant;a:13402002;e120;120;
+chocolate croissant|pain au chocolat;a:13403003;e100;100;
+cinnamon donut|cinnamon doughnut;a:13603001;e50;50;
+glazed donut|krispy kreme|glazed doughnut;a:13603003;e52;52;
+jam donut|jam doughnut;a:13603004;e97;97;
+churro;a:13603001;e50;100;a
+special fried rice|nasi goreng;a:13511001;cup200 bowl300 plate350;300;a
+vegetable risotto;a:13510013;cup240 bowl350 plate350;350;a
+chicken pad thai|pad see ew;a:d12;e413 serve413 bowl413 plate413;413;a
+tonkotsu|tonkotsu ramen|pork ramen|chicken ramen;a:d13;e840 bowl840;840;a
+rice pudding|creamed rice;a:19701011;tub160 cup260;160;a
+chia pudding;a:19701009;cup250 bowl250;200;a
+tiramisu;a:19702007;slice120 piece120;120;
+pavlova|pav;a:27301009;slice120 piece120;120;
+zooper dooper|icy pole|ice block;a:27303002;e64;64;
+carrot cake;a:13302005;slice100 piece100;100;
+mud cake;a:13301005;slice100 piece100;100;
+yo pro|chobani|chobani fit;a:19208006;e160 tub160 pot160 pouch140 cup250;160;
+cheezels|twisties|burger rings;a:26301002;e90 packet90 handful15 cup25;45;a
 `;
 /* when a word could mean different foods */
 const WHICH={
@@ -467,7 +526,7 @@ const SAME=[[/\bstakes?\b/g,'steak'],[/\b(chicken|caesar|caeser|salad|beef|lamb|
  /* the milk said before the coffee */[/\b(full cream|skim|skinny|light|lite|almond|oat|soy|macadamia|coconut|lactose free)(?: milk)? (latte|flat white|cappuccino|cap|coffee|piccolo)s?\b/g,(m,k,c)=>`${c} with ${k==='skinny'?'skim':k==='lite'?'light':k==='coconut'?'macadamia':k} milk`]];
 /* "eye fillet, tartar" is raw beef, not the sauce and not cream of tartar */
 const CUT='(?:beef )?(?:eye fillet|fillet steak|filet mignon|tenderloin|rump(?: steak)?|sirloin|scotch fillet|porterhouse)';
-function clean(t){t=norm(t);t=t.replace(/\btar ?tar[ei]?\b|\btartar[ei]?\b/g,'tartare').replace(/\bcream of tartare\b/g,'cream-of-tartar');
+function clean(t){t=norm(t);t=t.replace(/\b(6|six)[- ]?inch\b( sub(way)?| roll)?/g,'sub').replace(/\b(12|twelve)[- ]?inch (sub(way)?|roll)\b/g,'footlong').replace(/\b(footlong|sub)( from subway)? (chicken teriyaki|teriyaki chicken|meatball|italian bmt|pizza melt|turkey|chicken strips?|chicken schnitzel|roast beef|veggie delite|chicken|ham|tuna)\b(?! (and|with))/g,'$1');t=t.replace(/\btar ?tar[ei]?\b|\btartar[ei]?\b/g,'tartare').replace(/\bcream of tartare\b/g,'cream-of-tartar');
  t=t.replace(new RegExp(`\\b${CUT}[\\s,]+(?:as |for |in |into |a |made into )*(?:steak |beef )?tartare\\b(?! sauce)`,'g'),'eye fillet tartare').replace(/\b(steak|beef|salmon|tuna)[\s,]+(?:as |for |made into |a )*tartare\b(?! sauce)/g,'$1 tartare');
  t=t.replace(/(^|[^a-z ] *|\b(?!fillet|steak|beef|salmon|tuna)[a-z]+ )tartare\b(?! sauce)/g,(m,a,i,all)=>a+(/fish|calamari|squid|prawn|chips|flathead|snapper|barra/.test(all)?'tartare sauce':'steak tartare')).replace(/cream-of-tartar/g,'');
  for(const[a,b]of SAME)t=t.replace(a,b);return t.replace(/[a-z]{5,}/g,heard)}
