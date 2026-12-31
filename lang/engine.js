@@ -75,15 +75,19 @@ function Course(P){
   const x=w.map(y=>y[0]).filter(Boolean).sort().join(),y=w.map(z=>z[1]).filter(Boolean).sort().join();return x&&x===y?'order':w.some(z=>!z[0])&&!w.some(z=>z[0])?'missing':'word'};
  // ---- conversations: does what they said do the job, however they put it? ----
  const tparts=t=>t.split(/(\{[^}]*\})/).filter(x=>x.trim());
+ /* every word in the course, so a slip of the finger is let through but one real word isn't taken for another */let KW=null;const knownW=()=>{if(!KW){KW=new Set();const add=t=>toks(t).forEach(w=>{KW.add(fold(w));KW.add(' '+w)});P.units.forEach(u=>{u.p.forEach(p=>p[0].forEach(add));u.d.forEach(d=>add(d[1]));u.f.forEach(f=>add(f[0].replace(/\{[^}]*\}/g,' ')));Object.values(u.w).forEach(L=>L.forEach(w=>add(w[0])));u.t.q.forEach(q=>(q.a||[]).flat().forEach(t=>add(t.replace(/\{[^}]*\}/g,' '))))})}return KW};
+ const POL=new Set(({fr:'oui non ouais merci bonjour bonsoir salut euh ben bah alors ah oh ok donc mais moi desole s il vous te plait beaucoup',sv:'ja nej jo tack hej eh ah oh oj hmm ok okej alltsa men snalla forlat'}[code]||'').split(' ').filter(Boolean));
  function cover(said,t){ // how much of the meaning of one model answer is in what they said, 0 to 1
   let got=0,all=0;const need=(w,ok)=>{all+=w;if(ok)got+=w};
   if(cjk){const s=toLatin(said,t.replace(/\{[^}]*\}/g,'')),raw=clean(said).replace(/ /g,'');
    for(const p of tparts(t)){if(p[0]==='{'){const g=p.slice(1,-1);if(g==='*'){need(.5,s.length>2);continue}need(2,groups[g].some(w=>raw.includes(clean(w.t).replace(/ /g,''))||toLatin(said,w.t).includes(loose(C.latin(w.t),code))));continue}
     for(const[a,b]of C.read(p)){if(!b||!/[^\s.,!?。、！？]/.test(a))continue;const l=loose(b,code);if(!l)continue;need(stop.has(fold(a))||stop.has(l)?.25:1,raw.includes(clean(a))||s.includes(l)||l.length>3&&/^[iu]/.test(l)&&s.includes(l.slice(1)))}}
    return all?got/all:0}
-  const S=toks(said),has=w=>S.some(x=>wcost(x,w)<1);
+  const S=toks(said),hit=(x,w)=>x===w||fold(x)===fold(w)&&!(code==='sv'&&knownW().has(' '+x))||fold(x)!==fold(w)&&wcost(x,w)<1&&(w.length>3&&(!knownW().has(fold(x))||x.length>3&&fold(x).slice(0,-1)===fold(w).slice(0,x.length-1))||w.length<4&&x[0]===w[0]&&!(w.length<3&&stop.has(fold(x)))),has=w=>S.some(x=>hit(x,w));
+  /* "C'est …", "À …", "Non": with this little to go on, it has to be how they started, not a stray word in the middle of something else */
+  const fx=toks(t.replace(/\{[^}]*\}/g,' ')).filter(w=>!POL.has(fold(w)));if((/\{\*\}/.test(t)||!/\{/.test(t))&&fx.filter(w=>!stop.has(fold(w))&&w.length>3).length<1&&!/^\s*\{\w/.test(t)){const X=S.filter(w=>!POL.has(fold(w))),F=fx[0];if(!F&&!/\{/.test(t)&&X.length>1)return 0;if(F&&X.length){if(/\{\*\}/.test(t)&&!fx.every(w=>X.some(x=>hit(x,w))))return 0;if(/^\s*\{\*/.test(t)){if(!X.slice(1).includes(F))return 0}else if(!X.slice(0,2).some(x=>hit(x,F)))return 0;if(/\{\*\}/.test(t)&&fx.length===1&&X.length>5)return 0;if(fx.length===1&&!/\{/.test(t)&&X.length>3)return 0}}
   for(const p of tparts(t)){if(p[0]==='{'){const g=p.slice(1,-1);if(g==='*'){need(.5,S.length>1);continue}
-    need(2,groups[g].some(w=>{const W=toks(w.t).filter(x=>!stop.has(fold(x)));return W.length?W.every(has):toks(w.t).every(has)}));continue}
+    need(2,groups[g].some(w=>{const W=toks(w.t).filter(x=>!stop.has(fold(x)));return W.length?W.every(has):toks(w.t).every(has)&&(toks(w.t).length>1||S.length<3)}));continue}
    const T=noFree(toks(p));for(const w of T)need(stop.has(fold(w))?.25:1,has(w))}
   return all?got/all:toks(t).filter(x=>x.length>1&&!x.endsWith("'")).some(x=>S.includes(x)||S.some(y=>fold(y)===fold(x)))?1:0}
  const NEG={fr:/\b(ne|n'|pas|jamais|rien|non)\b/,es:/\b(no|nunca|nada|tampoco)\b/,it:/\b(non|no|mai|niente)\b/,de:/\b(nicht|kein\w*|nie|nein|nichts)\b/,sv:/\b(inte|ingen|inget|aldrig|nej)\b/,ja:/(nai|masen|iie|ません|ない|いいえ)/,zh:/(\bbu|\bmei(?! ?(tian|ge))|不|没|别)/}[code];
@@ -92,8 +96,8 @@ function Course(P){
    const st=/\{\*\}/.test(t);if(!st&&s>ms){ms=s;mt=t}if(s>best.s||s===best.s&&t.length<best.t.length)best={s,t}}
   if(/\{\*\}/.test(best.t)&&ms>.3)best.t=mt;if(best.s<.68&&!cjk&&/\byour (first )?name\b/i.test(q.ask||'')&&toks(said).length<=2&&!neg&&q.a.flat().some(t=>/\{\*\}/.test(t)))best.s=.7;best.v=best.s>=.68?'yes':best.s>=.42?'near':'no';return best};
  // fill the gaps in a sentence with real words
- C.fill=(t,pick)=>{const s=t.replace(/\{([^}]*)\}/g,(_,g)=>g==='*'?'…':(pick[g]||groups[g][0]).t);return code==='fr'?s.replace(/(^|[\s'])(de|que|je|ne|le) (?=[aeiouéèêàâîôûœ]|h[iôo])/gi,(_,a,w)=>a+w.slice(0,-1)+"'"):code==='es'?s.replace(/(^| )(a|de) el /gi,(_,a,w)=>a+w+'l '):s};
- C.fillE=(e,pick)=>{const s=e.replace(/\{(\w+)\}/g,(_,g)=>(pick[g]||groups[g][0]).e);return s[0].toUpperCase()+s.slice(1)};
+ C.fill=(t,pick)=>{const s=t.replace(/\{([^}]*)\}/g,(_,g)=>g==='*'?'…':(pick[g]||groups[g][0]).t);return code==='fr'?s.replace(/(^|[\s'])de (?:du |des |de la |de l')/gi,'$1de ').replace(/(^|[\s'])(de|que|je|ne|le) (?=[aeiouéèêàâîôûœ]|h[iôo])/gi,(_,a,w)=>a+w.slice(0,-1)+"'"):code==='es'?s.replace(/(^| )(a|de) el /gi,(_,a,w)=>a+w+'l '):s};
+ C.fillE=(e,pick)=>{const s=e.replace(/\{(\w+)\}/g,(_,g)=>(pick[g]||groups[g][0]).e).replace(/\ba (sore) (eyes|feet|legs|ears|knees|teeth|arms|hands)\b/g,'$1 $2');return s[0].toUpperCase()+s.slice(1)};
  C.model=(t,upto,rnd=Math.random,said='')=>{const pick={},near=g=>{if(!said)return null;let b=null,bs=.34;for(const w of groups[g]){const s=cover(said,w.t);if(s>bs){bs=s;b=w}}return b};t.replace(/\{(\w+)\}/g,(_,g)=>{const nw=near(g);if(nw){pick[g]=nw;return}const L=groups[g].filter(w=>w.u<=upto);pick[g]=(L.length?L:groups[g])[Math.floor(rnd()*(L.length||groups[g].length))]});return cap(C.fill(t,pick),cjk)};
  // every card: phrases (3p0) and words (3food2). Words are always asked for inside a sentence.
  C.card=id=>{const m=/^(\d+)([a-z]+)(\d+)$/i.exec(id);if(!m)return null;const u=P.units[m[1]-1];if(!u)return null;if(m[2]==='p'){const p=u.p[m[3]];return p?{id,u:+m[1],alts:p[0],e:p[1],note:p[2]}:null}const w=(u.w[m[2]]||[])[m[3]];return w?{id,u:+m[1],g:m[2],w:{t:w[0],e:w[1],u:+m[1],id}}:null};

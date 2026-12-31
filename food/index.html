@@ -427,6 +427,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:34px;background-ima
 .tabs button{min-height:36px;font-size:14px;border-radius:9px}
 .tabs button[aria-selected=true]{background:var(--pan);box-shadow:0 1px 3px rgba(0,0,0,.14)}
 .pane{background:none;border:0;padding:12px 0 0;margin:0}
+.agh{list-style:none;font-size:14px;font-weight:600;padding:14px 14px 4px}.agb{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:10px 14px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font-family:inherit}.agb b{display:block;font-size:15px;font-weight:600;line-height:1.3}.agb small{display:block;font-size:13px;margin-top:2px;opacity:.72}.agb i{flex:none;font-style:normal;font-size:24px;line-height:1;color:var(--good,#3fb584)}
 #q,#mbQ{min-height:46px;border-radius:12px;padding-left:40px;background:var(--pan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center;box-shadow:var(--sh)}
 .res{margin-top:8px;background:var(--pan);border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--hair);overflow:hidden}
 .res:empty{display:none}
@@ -919,7 +920,7 @@ fieldset legend .inf{margin-left:4px}
   </div>
   <div class="pane" id="p-search" role="tabpanel" aria-labelledby="t-search">
     <div id="addBar"></div>
-    <input id="q" type="search" placeholder="Search Australian foods: rump steak, banana…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search foods" aria-describedby="qStat">
+    <input id="q" type="search" placeholder="Search foods, like rump steak" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search foods" aria-describedby="qStat">
     <p class="note" id="qStat" role="status"></p>
     <ul class="res" id="qRes"></ul>
     <div id="moreP"></div>
@@ -2901,7 +2902,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mkmeal],[d
   else if(t.dataset.mname!=null)nameMerged();
   else if(t.dataset.mundo!=null)unmerge();
 });
-document.addEventListener('click',e=>{const t=e.target.closest('[data-slot]');if(!t||!t.closest('#lgSlot'))return;LSLOT=+t.dataset.slot;drawSlot()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-slot]');if(!t||!t.closest('#lgSlot'))return;LSLOT=+t.dataset.slot;drawSlot();if(!$('q').value.trim())runSearch()});
 /* ---------- say what you ate: its own file (food-voice.js), run in here so it can use the foods and the log. Fetched once the page is idle ---------- */
 let VOX=null;function __vox(){return VOX=VOX||fetch('food-voice.js').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>VOXR=eval(t+'\n;VL')).catch(e=>{VOX=null;throw e})}
 let VOXR=null;/* ready copy, so a tap can start the microphone straight away */
@@ -2917,7 +2918,7 @@ const tellHub=open=>{try{if(window.parent!==window)window.parent.postMessage({mc
 // the hub's + button can open the logger (or the meal builder) straight away
 /* from the hub's + menu: always log to today, even if this Lab was left showing an earlier day */
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.mc!=='openlog')return;if(VIEW){VIEW=null;try{renderTrack()}catch(x){}}if(e.data.voice)return sayOpen({});openLogger(e.data.tab||'search',null,!!e.data.build)});
-function openLogger(tab,slot,build){tellHub(1);LSLOT=slot??mlOf(nowMin());drawSlot();$('logger').hidden=false;$('logger').classList.toggle('padd',PADD);lockScroll();$('lgH').textContent=PADD?'Add groceries':'Log food';$('lgDay').textContent=PADD?'To what I bought this week':'Logging to '+lowDay(viewK());renderPicks();setLTab(tab||LT);renderMBGo();if(build)openMB()}
+function openLogger(tab,slot,build){tellHub(1);LSLOT=slot??mlOf(nowMin());drawSlot();$('logger').hidden=false;$('logger').classList.toggle('padd',PADD);lockScroll();$('lgH').textContent=PADD?'Add groceries':'Log food';$('lgDay').textContent=PADD?'To what I bought this week':'Logging to '+lowDay(viewK());renderPicks();setLTab(tab||LT);if(!$('q').value.trim())runSearch();renderMBGo();if(build)openMB()}
 function closeLogger(){tellHub(0);setTimeout(snapFlush,0);camClose();if(MB)closeMB();$('logger').hidden=true;ADDTO=false;if(PADD){PADD=false;$('logger').classList.remove('padd');$('cf').hidden=true;scanMsg('')}renderAddBar();lockScroll();$('logOpen').focus({preventScroll:true})}
 function setLTab(t){
   if(!LTS.includes(t))t='search';LT=t;
@@ -2964,10 +2965,25 @@ function moreProducts(q){
 function runSearch(){
   const q=$('q').value.trim();
   moreProducts(q);
-  if(!q){RES=[];$('qRes').innerHTML='';return}
+  if(!q){RES=[];$('qRes').innerHTML=againHTML();return}
   RES=search(q).slice(0,15);
   $('qRes').innerHTML=RES.map((fd,i)=>resRow(fd,'r',i)).join('')||`<li class="muted small" style="padding:8px 0">${DB?'Nothing matches. Try fewer words, or add it from the label under Scan.':'Still loading…'}</li>`;
 }
+/* nothing typed yet: what they've had at this meal lately, ready to log again in one tap. Same food and amounts, today's time */
+let AGAIN=[];
+function againList(){
+  const to=viewK(),from=addDays(to,-21),G={},had=new Set(((LOG.days[to]||{}).entries||[]).filter(e=>e.ml===LSLOT).map(e=>e.name));
+  for(const k of Object.keys(LOG.days).sort()){if(k<from||k>=to)continue;const L=LOG.days[k].entries.filter(e=>(e.ml??mlOf(new Date(e.t).getHours()*60))===LSLOT);if(!L.length||L.length>12)continue;
+    const id=L.map(e=>e.name+'|'+Math.round(e.kcal)).sort().join('~'),g=G[id]=G[id]||{n:0};g.n++;g.day=k;g.L=L}
+  const age=k=>Math.round((Date.parse(to)-Date.parse(k))/864e5);
+  return Object.values(G).filter(g=>!g.L.every(e=>had.has(e.name))).sort((a,b)=>(b.n-age(b.day)*.25)-(a.n-age(a.day)*.25)).slice(0,4)}
+function againHTML(){
+  AGAIN=PADD||ADDTO||LSLOT==null?[]:againList();if(!AGAIN.length)return'';
+  const d=k=>k===addDays(viewK(),-1)&&viewK()===todayK()?'Yesterday':new Date(k+'T12:00').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'});
+  return `<li class="agh">Have it again</li>`+AGAIN.map((g,i)=>{const t=[...new Set(g.L.map(e=>String(e.name).split(',')[0]))],k=g.L.reduce((a,e)=>a+e.kcal,0),p=g.L.reduce((a,e)=>a+(e.p||0),0);return `<li><button type="button" class="agb" data-again="${i}"><span><b>${esc(t.slice(0,3).join(', ')+(t.length>3?' +'+(t.length-3)+' more':''))}</b><small>${g.n>1?g.n+' times lately':d(g.day)} · ${fmt(k)} kcal · ${Math.round(p)} g protein</small></span><i aria-hidden="true">+</i></button></li>`}).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-again]');if(!b)return;const g=AGAIN[+b.dataset.again];if(!g)return;const day=viewK(),got=[];
+  g.L.forEach((x,i)=>{const {pk,r,...c}=JSON.parse(JSON.stringify(x));if(c.u)c.u=c.u.replace(/^As planned: /,'');const a=addEntry({...c,t:Date.now()+i,ml:LSLOT},day);if(a)got.push(a)});if(!got.length)return;
+  const k=g.L.reduce((a,x)=>a+x.kcal,0);closeLogger();refreshPlanCards();toast(`Logged again: ${fmt(k)} kcal`,()=>{got.forEach(a=>removeEntry(a.day,a.t));refreshPlanCards()})});
 function renderPicks(){
   if(!TS)return;
   const favs=Object.values(TS.fav).slice(0,20),h=nowMin()/60,cnt={},from=addDays(todayK(),-28);
@@ -3236,9 +3252,12 @@ setInterval(()=>{if(!document.hidden&&WT.length&&TS)renderPS()},300000);
 function renderUpNext(){
   const k=viewK(),el=$('upNext');
   if(k!==todayK()||!WEEK.length){el.innerHTML='';return}
-  const di=dowOf(k),day=WEEK[di]||[],done=pkSet(LOG.days[k]),left=day.filter(m=>!done.has(pkOf(m)));
+  const di=dowOf(k),day=WEEK[di]||[],done=pkSet(LOG.days[k]),oth=[0,0,0,0];
+  /* ate something else at that sitting: that planned meal is covered, same as the Now card on the hub's Today */
+  let lt=0;(LOG.days[k]?LOG.days[k].entries:[]).filter(e=>!e.pk).sort((a,b)=>a.t-b.t).forEach(e=>{const d=new Date(e.t);if(e.t-lt>27e5)oth[e.ml??mlOf(d.getHours()*60+d.getMinutes())]++;lt=e.t});
+  const all=day.filter(m=>!done.has(pkOf(m))),left=all.filter(m=>!(oth[mlOf(m.t)]>0&&oth[mlOf(m.t)]--));
   if(!day.length){el.innerHTML='';return}
-  if(!left.length){el.innerHTML=`<p class="upd">Every planned meal is logged today. Locked in. <button type="button" class="lnk" data-go="plan">See the plan</button></p>`;return}
+  if(!left.length){el.innerHTML=`<p class="upd">${all.length?'Every meal is covered today.':'Every planned meal is logged today. Locked in.'} <button type="button" class="lnk" data-go="plan">See the plan</button></p>`;return}
   const now=nowMin(),m=left.find(x=>x.t>=now-90)||left[left.length-1];
   el.innerHTML=`<div class="upn"><div class="gr" role="button" tabindex="0" data-rcp="${di}:${day.indexOf(m)}" aria-label="See the recipe for ${esc(m.title)}"><span class="ey">Up next · ${tm(m.t)} ${esc(m.name)}</span><span class="nm">${esc(m.title)}</span><small>${fmt(m.tot.k)} kcal · ${Math.round(m.tot.p)} g protein · <span class="lnk">Recipe</span></small></div><button type="button" class="btn" data-ate="${di}:${day.indexOf(m)}">Ate it</button></div>`;
 }

@@ -221,7 +221,7 @@ say: One thing that happened uses the past in two pieces: [j'ai joué hier]. How
 tag: Did it once, or how things were? Pick your past.
 use: (?<!\p{L})(?<!si j['’])(?<!s['’]il )(?:étai|avai|faisai|jouai|habitai|mangeai|regardai|allai|travaillai|pleuvai|parlai|buvai|voyai)(?:s|t|ent)(?!\p{L})
 slip: est>était suis>étais été>étais été>était ai>avais a>avait eu>avais fait>faisait joue>jouais joué>jouais habite>habitais mangé>mangeais regardé>regardais
-q: It was great = c'était génial / c'était super / c'était top
+q: It was great = c'était génial / c'était super / c'était top / c'était très bien / c'était trop bien / c'était excellent / c'était magnifique
 q: I was shy = j'étais timide
 q: I used to play soccer = je jouais au foot / avant, je jouais au foot
 q: I played soccer yesterday = j'ai joué au foot hier / hier, j'ai joué au foot

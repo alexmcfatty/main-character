@@ -20,7 +20,7 @@ A On regarde une photo de toi. C'est qui, à côté ? = We're looking at a photo
 T she | Il est grand et très sérieux. = He's tall and really serious. | Elle est grande et très sérieuse. = She's tall and really serious.
 T not | Mon voisin est très bavard. = My neighbour is very chatty. | Mon voisin n'est pas très bavard. / Mon voisin est pas très bavard. = My neighbour isn't very chatty.
 T ask | Tu t'entends bien avec ton patron. = You get on well with your boss. | Tu t'entends bien avec ton patron ? / Est-ce que tu t'entends bien avec ton patron ? / T'entends-tu bien avec ton patron ? = Do you get on well with your boss?
-T we | J'ai une très grande famille. = I have a very big family. | On a une très grande famille. = We have a very big family.
+T we | J'ai une très grande famille. = I have a very big family. | On a une très grande famille. / Nous avons une très grande famille. = We have a very big family.
 T vous | Tu habites avec ta famille ? = Do you live with your family? | Vous habitez avec votre famille ? / Est-ce que vous habitez avec votre famille ? / Habitez-vous avec votre famille ? = Do you live with your family?
 #30
 A Quand tu dînes chez un ami, tu viens avec quoi ? = When you have dinner at a friend's, what do you bring? | Je viens avec une bouteille de vin. = I bring a bottle of wine. | vin / bouteille / fromage / pain / dessert / gâteau / bière / bières / chocolat / chocolats / fleurs / fruits / salade / rien / champagne / jus / plat
@@ -105,7 +105,7 @@ T soon | Je le prends en gris. = I'm taking it in grey. | Je vais le prendre en 
 T not | Ce pantalon me va bien. = These trousers suit me. | Ce pantalon ne me va pas bien. / Ce pantalon me va pas bien. / Ce pantalon ne me va pas. / Ce pantalon me va pas. = These trousers don't suit me.
 T past | Je prends le t-shirt vert. = I'm taking the green t-shirt. | Hier, j'ai pris le t-shirt vert. / J'ai pris le t-shirt vert. / J'ai pris le t-shirt vert hier. = Yesterday, I took the green t-shirt.
 T vous | Tu veux l'essayer en rouge ? = Do you want to try it on in red? | Vous voulez l'essayer en rouge ? / Est-ce que vous voulez l'essayer en rouge ? / Voulez-vous l'essayer en rouge ? = Do you want to try it on in red?
-T we | J'aime bien ce petit magasin. = I quite like this little shop. | On aime bien ce petit magasin. = We quite like this little shop.
+T we | J'aime bien ce petit magasin. = I quite like this little shop. | On aime bien ce petit magasin. / Nous aimons bien ce petit magasin. = We quite like this little shop.
 #19
 A Tu préfères appeler ou écrire un message ? = Do you prefer to call or write a message? | Je préfère écrire un message. = I prefer to write a message. | appeler / appelle / écrire / message / messages / dépend / deux / parler / téléphone
 A Tu passes combien de temps par jour sur ton téléphone ? = How much time a day do you spend on your phone? | Trop ! Trois heures par jour. = Too much! Three hours a day. | heure / heures / minutes / trop / beaucoup / peu / dépend / sais

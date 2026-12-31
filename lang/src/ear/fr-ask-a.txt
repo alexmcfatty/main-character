@@ -92,7 +92,7 @@ A Tu vas au travail à pied ? = Do you walk to work? | Non, je prends le bus. = 
 A Il y a quoi, en face de chez toi ? = What's opposite your place? | Il y a une banque et une boulangerie. = There's a bank and a bakery. | banque / boulangerie / supermarché / parc / rue / maison / maisons / plage / gare / arrêt / l'arrêt / café / restaurant / école / musée / cinéma / hôtel / hôpital / pharmacie / station / rien / voisin / voisins / immeuble / magasin / jardin / mer / arbres
 A Excusez-moi, le musée, c'est où ? = Excuse me, where's the museum? | C'est tout droit, puis à droite. = It's straight ahead, then on the right. | droit / droite / gauche / côté / face / bout / là / loin / près / rue / minutes / sais / désolé / désolée
 T not | La station de métro est loin. = The metro station is far away. | La station de métro n'est pas loin. / La station de métro est pas loin. = The metro station isn't far away.
-T we | Je cherche l'arrêt de bus. = I'm looking for the bus stop. | On cherche l'arrêt de bus. = We're looking for the bus stop.
+T we | Je cherche l'arrêt de bus. = I'm looking for the bus stop. | On cherche l'arrêt de bus. / Nous cherchons l'arrêt de bus. = We're looking for the bus stop.
 T ask | L'hôpital est à côté de la banque. = The hospital is next to the bank. | L'hôpital est à côté de la banque ? / Est-ce que l'hôpital est à côté de la banque ? / L'hôpital est-il à côté de la banque ? = Is the hospital next to the bank?
 T she | Je prends la première rue à gauche. = I take the first street on the left. | Elle prend la première rue à gauche. = She takes the first street on the left.
 T vous | Tu es près du cinéma ? = Are you near the cinema? | Vous êtes près du cinéma ? / Est-ce que vous êtes près du cinéma ? / Êtes-vous près du cinéma ? = Are you near the cinema?
@@ -106,7 +106,7 @@ A Pardon, cette place est libre ? = Excuse me, is this seat free? | Oui, bien s�
 T ask | Il faut changer à Dijon. = You have to change at Dijon. | Il faut changer à Dijon ? / Est-ce qu'il faut changer à Dijon ? / Faut-il changer à Dijon ? = Do you have to change at Dijon?
 T not | Mon train part à midi. = My train leaves at midday. | Mon train ne part pas à midi. / Mon train part pas à midi. = My train doesn't leave at midday.
 T he | J'arrive à Bordeaux ce soir. = I get to Bordeaux tonight. | Il arrive à Bordeaux ce soir. / Il arrive ce soir à Bordeaux. = He gets to Bordeaux tonight.
-T we | Je prends le prochain bus. = I'm taking the next bus. | On prend le prochain bus. = We're taking the next bus.
+T we | Je prends le prochain bus. = I'm taking the next bus. | On prend le prochain bus. / Nous prenons le prochain bus. = We're taking the next bus.
 T vous | Tu vas à Lyon demain ? = Are you going to Lyon tomorrow? | Vous allez à Lyon demain ? / Est-ce que vous allez à Lyon demain ? / Allez-vous à Lyon demain ? = Are you going to Lyon tomorrow?
 #8
 A Tu préfères l'hôtel, ou un lit chez des amis ? = Do you prefer a hotel, or a bed at friends' place? | L'hôtel, c'est plus calme. = A hotel, it's quieter. | hôtel / l'hôtel / ami / amis / lit / dépend / deux / camping
@@ -118,7 +118,7 @@ A Il y a un problème avec votre chambre ? = Is there a problem with your room? 
 T not | La télé marche très bien. = The TV works really well. | La télé ne marche pas très bien. / La télé marche pas très bien. = The TV doesn't work very well.
 T not | Il y a une serviette ici. = There's a towel here. | Il n'y a pas de serviette ici. / Il y a pas de serviette ici. / Y a pas de serviette ici. = There's no towel here.
 T ask | Le petit déjeuner est compris. = Breakfast is included. | Le petit déjeuner est compris ? / Est-ce que le petit déjeuner est compris ? / Le petit déjeuner est-il compris ? = Is breakfast included?
-T we | Je voudrais une chambre plus calme. = I'd like a quieter room. | On voudrait une chambre plus calme. = We'd like a quieter room.
+T we | Je voudrais une chambre plus calme. = I'd like a quieter room. | On voudrait une chambre plus calme. / Nous voudrions une chambre plus calme. = We'd like a quieter room.
 T vous | Tu as le code du wifi ? = Have you got the wifi password? | Vous avez le code du wifi ? / Est-ce que vous avez le code du wifi ? / Avez-vous le code du wifi ? = Have you got the wifi password?
 #9
 A Il y a quelque chose que tu ne manges pas ? = Is there anything you don't eat? | Oui, je ne mange pas de porc. = Yes, I don't eat pork. | oui / non / mange / tout / rien / porc / viande / poisson / gluten / fromage / soja / allergique
@@ -129,7 +129,7 @@ A Bonsoir, vous êtes combien ? = Good evening, how many of you are there? | On 
 A Alors, ça vous a plu ? = So, did you enjoy it? | Oui, c'était délicieux, merci. = Yes, it was delicious, thanks. | oui / non / délicieux / bon / excellent / parfait / merci / plu / super
 T not | Je mange de la viande. = I eat meat. | Je ne mange pas de viande. / Je mange pas de viande. = I don't eat meat.
 T past | Le poisson est très bon. = The fish is very good. | Le poisson était très bon. / Le poisson était très bon hier. / Hier, le poisson était très bon. = The fish was very good.
-T we | Je vais prendre la soupe. = I'll have the soup. | On va prendre la soupe. = We'll have the soup.
+T we | Je vais prendre la soupe. = I'll have the soup. | On va prendre la soupe. / Nous allons prendre la soupe. = We'll have the soup.
 T she | Je suis allergique aux noix. = I'm allergic to nuts. | Elle est allergique aux noix. = She's allergic to nuts.
 T vous | Tu es allergique au gluten ? = Are you allergic to gluten? | Vous êtes allergique au gluten ? / Est-ce que vous êtes allergique au gluten ? / Êtes-vous allergique au gluten ? = Are you allergic to gluten?
 #31
@@ -141,7 +141,7 @@ A Pardon, j'ai dix minutes de retard ! Ça va ? = Sorry, I'm ten minutes late! I
 A Tu veux boire un truc vite fait ? = Want to grab a quick drink? | Ouais, on y va ! = Yeah, let's go! | oui / ouais / non / va / veux / temps / désolé / désolée / carrément / plaisir / accord
 T not | Y a du réseau ici. = There's signal here. | Y a pas de réseau ici. / Il y a pas de réseau ici. / Il n'y a pas de réseau ici. = There's no signal here.
 T vous | T'as une bonne idée. = You've got a good idea. | Vous avez une bonne idée. = You've got a good idea.
-T we | Je cherche un chargeur de téléphone. = I'm looking for a phone charger. | On cherche un chargeur de téléphone. = We're looking for a phone charger.
+T we | Je cherche un chargeur de téléphone. = I'm looking for a phone charger. | On cherche un chargeur de téléphone. / Nous cherchons un chargeur de téléphone. = We're looking for a phone charger.
 T not | J'ai cinq minutes, là. = I've got five minutes right now. | J'ai pas cinq minutes, là. / Je n'ai pas cinq minutes, là. = I haven't got five minutes right now.
 T he | Je sais pas comment faire. = I don't know how to do it. | Il sait pas comment faire. / Il ne sait pas comment faire. = He doesn't know how to do it.
 #10
@@ -152,7 +152,7 @@ A Je fais une salade. Il faut acheter quoi ? = I'm making a salad. What do we ne
 A Goûtez le melon ! Alors, il est bon ? = Taste the melon! So, is it good? | Oui, j'en prends deux ! = Yes, I'll take two! | oui / non / bon / délicieux / prends / mûr / sucré / excellent / super / merci / trop / très / parfait
 A Un kilo de tomates, c'est assez ? = Is a kilo of tomatoes enough? | Un peu plus, s'il vous plaît. = A bit more, please. | oui / non / assez / plus / moins / suffit / bon / parfait / merci / trop
 T not | Les pêches sont très mûres. = The peaches are very ripe. | Les pêches ne sont pas très mûres. / Les pêches sont pas très mûres. = The peaches aren't very ripe.
-T we | J'en voudrais trois kilos. = I'd like three kilos of them. | On en voudrait trois kilos. = We'd like three kilos of them.
+T we | J'en voudrais trois kilos. = I'd like three kilos of them. | On en voudrait trois kilos. / Nous en voudrions trois kilos. = We'd like three kilos of them.
 T past | C'est trop cher au marché. = It's too expensive at the market. | C'était trop cher au marché. / Hier, c'était trop cher au marché. / C'était trop cher au marché hier. / Hier, au marché, c'était trop cher. = It was too expensive at the market.
 T ask | Vous avez du jambon frais. = You have fresh ham. | Vous avez du jambon frais ? / Est-ce que vous avez du jambon frais ? / Avez-vous du jambon frais ? = Do you have fresh ham?
 T not | J'ai de l'huile d'olive. = I have some olive oil. | Je n'ai pas d'huile d'olive. / J'ai pas d'huile d'olive. = I don't have any olive oil.
@@ -176,7 +176,7 @@ A La cuisine, ça te plaît ? = Do you enjoy cooking? | Oui, mais je préfère m
 A Les jeux vidéo, tu aimes ou pas ? = Video games, do you like them or not? | Pas trop, je préfère la lecture. = Not really, I prefer reading. | oui / non / trop / j'aime / j'adore / aime / adore / préfère / déteste / joue / rarement / souvent / beaucoup / pas / peu
 A Samedi, on va surfer. Ça te dit ? = We're going surfing on Saturday. Are you keen? | Carrément, avec plaisir ! = Definitely, I'd love to! | oui / non / carrément / plaisir / accord / peux / libre / désolé / désolée / heure / vagues / surfer / sais / super / idée / peur / travaille
 T not | J'aime beaucoup le foot. = I like soccer a lot. | Je n'aime pas beaucoup le foot. / J'aime pas beaucoup le foot. = I don't like soccer much.
-T we | Je fais du vélo le week-end. = I go cycling on weekends. | On fait du vélo le week-end. / Le week-end, on fait du vélo. = We go cycling on weekends.
+T we | Je fais du vélo le week-end. = I go cycling on weekends. | On fait du vélo le week-end. / Le week-end, on fait du vélo. / Nous faisons du vélo le week-end. = We go cycling on weekends.
 T she | J'adore aller au cinéma. = I love going to the movies. | Elle adore aller au cinéma. = She loves going to the movies.
 T vous | Tu fais du yoga tous les jours ? = Do you do yoga every day? | Vous faites du yoga tous les jours ? / Est-ce que vous faites du yoga tous les jours ? / Faites-vous du yoga tous les jours ? = Do you do yoga every day?
 T ask | Ton frère fait de la guitare. = Your brother plays guitar. | Ton frère fait de la guitare ? / Est-ce que ton frère fait de la guitare ? / Ton frère fait-il de la guitare ? = Does your brother play guitar?
@@ -190,5 +190,5 @@ A On se retrouve où, demain ? = Where shall we meet tomorrow? | Devant la gare,
 T soon | Je mange au resto ce soir. = I'm eating out tonight. | Je vais manger au resto ce soir. / Ce soir, je vais manger au resto. = I'm going to eat out tonight.
 T soon | On prend un verre samedi. = We're having a drink on Saturday. | On va prendre un verre samedi. / Samedi, on va prendre un verre. = We're going to have a drink on Saturday.
 T not | Je peux sortir dimanche après-midi. = I can go out on Sunday afternoon. | Je ne peux pas sortir dimanche après-midi. / Je peux pas sortir dimanche après-midi. / Dimanche après-midi, je ne peux pas sortir. / Dimanche après-midi, je peux pas sortir. = I can't go out on Sunday afternoon.
-T we | Je vais aller à la plage. = I'm going to go to the beach. | On va aller à la plage. = We're going to go to the beach.
+T we | Je vais aller à la plage. = I'm going to go to the beach. | On va aller à la plage. / Nous allons aller à la plage. = We're going to go to the beach.
 T vous | Tu veux cuisiner avec moi ? = Do you want to cook with me? | Vous voulez cuisiner avec moi ? / Est-ce que vous voulez cuisiner avec moi ? / Voulez-vous cuisiner avec moi ? = Do you want to cook with me?
