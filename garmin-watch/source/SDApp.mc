@@ -26,11 +26,45 @@ class SDApp extends Application.AppBase {
     function onStop(state as Dictionary or Null) as Void {
         if (gym != null) { try { (gym as SDGym).shut(); } catch (e) {} }
     }
+    // today at a glance, in the watch's own list of glances
+    (:glance)
+    function getGlanceView() as [WatchUi.GlanceView] or [WatchUi.GlanceView, WatchUi.GlanceViewDelegate] or Null { return [new SDGlance()]; }
     function getInitialView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] {
         SDGym.leftOver(null);
         var v = new SDView();
         view = v;
         return [v, new SDDelegate(v)];
+    }
+}
+
+// Reads the short list SDView keeps for it: [[day, name, headline, 1 when there's nothing left to start]]. A glance has very little memory, so nothing else is loaded
+(:glance)
+class SDGlance extends WatchUi.GlanceView {
+    function initialize() { GlanceView.initialize(); }
+    function onUpdate(dc as Graphics.Dc) as Void {
+        var l = Application.Storage.getValue("glance"), a = "Stay Delusional", b = "Open to load your plan";
+        var now = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT), d = now.year.format("%04d") + "-" + (now.month as Number).format("%02d") + "-" + now.day.format("%02d");
+        if (l instanceof Array) {
+            var n = 0, left = 0;
+            b = "Nothing planned today";
+            for (var i = 0; i < l.size(); i++) {
+                var x = l[i] as Array;
+                if (!d.equals(x[0])) { continue; }
+                n++;
+                if (x[3] == 1) { if (left == 0) { b = (x[1] as String).length() > 0 ? "Done: " + x[1] : x[2] as String; } continue; }
+                left++;
+                if (left == 1) { a = x[1] as String; b = x[2] as String; } else if (left == 2) { b += ", then " + x[1]; }
+            }
+        }
+        var h = dc.getHeight(), j = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
+        dc.setColor(0xFFAA00, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(0, h * 30 / 100, Graphics.FONT_GLANCE, cut(dc, a, Graphics.FONT_GLANCE), j);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(0, h * 70 / 100, Graphics.FONT_XTINY, cut(dc, b, Graphics.FONT_XTINY), j);
+    }
+    private function cut(dc as Graphics.Dc, s as String, f as Graphics.FontDefinition) as String {
+        while (s.length() > 4 && dc.getTextWidthInPixels(s, f) > dc.getWidth()) { s = s.substring(0, s.length() - 1) as String; }
+        return s;
     }
 }
 
@@ -65,7 +99,7 @@ class SDView extends WatchUi.View {
     function initialize() {
         View.initialize();
         var l = Application.Storage.getValue("runs");
-        if (l instanceof Array) { _runs = l; _msg = ""; group(); _at = home(); }
+        if (l instanceof Array) { _runs = l; _msg = ""; if (Application.Storage.getValue("glance") == null) { store(); } group(); _at = home(); }
     }
 
     // ---------- days ----------
@@ -288,12 +322,22 @@ class SDView extends WatchUi.View {
         }, done);
     }
 
+    // the plan is new: keep it, and today's part of it for the glance
+    private function store() as Void {
+        Application.Storage.setValue("runs", _runs as Array<Application.PropertyValueType>);
+        var g = [];
+        for (var i = 0; i < _runs.size() && i < 14; i++) {
+            var r = _runs[i] as Dictionary;
+            g.add([r["d"] instanceof String ? r["d"] : "", r["n"], r["h"], r["z"] == null ? 0 : 1]);
+        }
+        Application.Storage.setValue("glance", g as Array<Application.PropertyValueType>);
+    }
     // ---------- finished gym sessions ----------
     function finished() as Void {
         sent();
         _moved = false;
         _at = home();
-        if (_runs.size() > 0) { Application.Storage.setValue("runs", _runs as Array<Application.PropertyValueType>); }
+        if (_runs.size() > 0) { store(); }
         send();
         say("");
     }
@@ -336,7 +380,7 @@ class SDView extends WatchUi.View {
             return;
         }
         var d = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT);
-        get({ "a" => "list", "r" => "0.6.0", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
+        get({ "a" => "list", "r" => "0.7.0", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
             Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON, method(:onList));
     }
 
@@ -386,6 +430,7 @@ class SDView extends WatchUi.View {
             // not linked any more, or the code ran out: start again with a fresh one
             Application.Storage.deleteValue("token");
             Application.Storage.deleteValue("runs");
+            Application.Storage.deleteValue("glance");
             _runs = []; _days = []; _at = 0; _moved = false; _failed = false; _msg = "Loading...";
             refresh();
             return;
@@ -405,7 +450,7 @@ class SDView extends WatchUi.View {
             // stay on the session you were looking at, wherever it is in the new list. Not touched yet: today's
             var id = _runs.size() > 0 ? (_runs[_at] as Dictionary)["i"] : null;
             _runs = now; _at = 0;
-            Application.Storage.setValue("runs", _runs as Array<Application.PropertyValueType>);
+            store();
             group();
             var found = false;
             for (var i = 0; i < _runs.size(); i++) { if ((_runs[i] as Dictionary)["i"].equals(id)) { _at = i; found = true; break; } }

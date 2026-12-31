@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
-  <iq:application entry="SDApp" id="5a58e216d53842ebb9f6f2edd13f9113" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0" name="@Strings.AppName" type="watch-app" version="0.6.0">
+  <iq:application entry="SDApp" id="5a58e216d53842ebb9f6f2edd13f9113" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0" name="@Strings.AppName" type="watch-app" version="0.7.0">
     <iq:products>
       <iq:product id="fenix7"/>
       <iq:product id="fenix7s"/>
