@@ -145,6 +145,11 @@ if '--ios' in sys.argv:
         if m in h: f.write_text(h.replace(m, m + vj, 1))
     lg = (IOS / 'lang.html').read_text(); old = "&&!(window.SDN||top_&&(()=>{try{return parent.SDN}catch(e){return 0}})())"
     assert lg.count(old) == 1; (IOS / 'lang.html').write_text(lg.replace(old, ''))
+    # what the review rules ask for: delete my account, agree to the rules, no hate posts
+    shutil.copy(WEB / 'store.js', IOS / 'store.js')
+    ix = (IOS / 'index.html').read_text(); assert ix.count('<script defer src="auth.js"></script>') == 1
+    (IOS / 'index.html').write_text(ix.replace('<script defer src="auth.js"></script>', '<script defer src="store.js"></script><script defer src="auth.js"></script>'))
+    for f in ('terms.html', 'privacy.html'): (IOS / f).write_text((ROOT / 'ios' / 'pages' / f).read_text().replace('CONTACT_EMAIL', CONTACT_EMAIL))
     # links in emails open in a browser, which can't open the app's own pages: send those to the website
     au = (IOS / 'auth.js').read_text(); site = "'https://alexmcfatty.github.io/main-character/'"
     for old, now in (('emailRedirectTo: here', 'emailRedirectTo: ' + site), ("new URL('reset.html', here)", f"new URL('reset.html', {site})")):
