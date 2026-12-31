@@ -52,6 +52,7 @@ input:focus,textarea:focus{border-color:var(--acc);outline:0;box-shadow:0 0 0 3p
 .tip .ti{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold)}
 .tip .ti svg{width:18px;height:18px}
 .tip b{display:block;font-weight:600;margin-bottom:2px}
+.yrow{display:flex;gap:12px;align-items:center;width:100%;min-height:44px;padding:6px 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.yrow:focus-visible{border-radius:10px}.yrow i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line2,var(--line));display:grid;place-items:center}.yrow i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;opacity:0}.yrow[aria-pressed=true] i{background:var(--acc);border-color:var(--acc);color:#fff}.yrow[aria-pressed=true] i svg{opacity:1}.yrow[aria-pressed=true] span{color:var(--mut,inherit)}
 .tip .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 /* ---------- standards list ---------- */
 #list{padding:4px 16px}
@@ -205,6 +206,7 @@ textarea{padding:12px 14px;line-height:1.6;resize:vertical}select{color-scheme:i
 <p class="date" id="date"></p>
 <section class="score card" aria-label="Today"><div class="rw"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="50" fill="none" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg><b id="pct">0%</b></div><div class="sc1"><b id="cnt"></b><span class="small muted" id="msg"></span></div><div class="week" id="week" role="img" aria-label="Last 7 days"></div></section>
 <div id="left">
+<div id="yst" class="card" style="margin:0 0 12px;padding:14px 16px" hidden></div>
 <div id="ssm" class="tip" hidden><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h4v-4h4v-4h4V6h4"/></svg></span><div><b>Start small, then stack</b><span class="small muted" id="ssmt"></span><div class="acts"><button class="btn g sm" type="button" id="ssmok">Got it</button></div></div></div>
 <div id="dup" class="tip" hidden><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></span><div><b>Already covered</b><span class="small muted" id="dupt"></span><div class="acts"><button class="btn sm" type="button" data-dup="go">Tidy up</button><button class="btn g sm" type="button" data-dup="keep">Keep both</button></div></div></div>
 <div id="sup" class="tip" hidden><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5a5 5 0 01-7-7l10-10a5 5 0 017 7zM8.5 8.5l7 7"/></svg></span><div><b>Take supplements?</b><span class="small muted">Add it as a daily standard. Tick it, or snap a photo to prove it.</span><div class="acts"><button class="btn sm" type="button" data-sup="add">Add it</button><button class="btn g sm" type="button" data-sup="no">No thanks</button></div></div></div>
@@ -433,7 +435,7 @@ function ssmShow(){const el=document.getElementById('ssm');if(!el)return;const n
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='ssmok'){S.noSS=1;save();tips()}});
 // one tip at a time: a double-up first, then supplements, then "start small"
 const dups=()=>S.sample?[]:S.h.filter(h=>{if((S.dupOK||[]).includes(h.id))return false;const H=homeOf(h.n);return H&&(H[0]!=='sanctum'||MND.all().some(p=>H[3].test(p.n)||/gratitude|grateful|journal/i.test(h.n)&&/^reflect/i.test(p.n)))});
-function tips(){const D=dups(),sp=!D.length&&!S.noSup&&S.h.length>0&&!S.h.some(h=>isSupp(h.n)),jj=!D.length&&!sp&&MND.on()&&!MND.noJ()&&!MND.wrote()&&S.h.length+MND.all().length>0;$('dup').hidden=!D.length;$('sup').hidden=!sp;$('jrec').hidden=!jj;
+function tips(){const D=dups(),sp=!D.length&&$('yst').hidden&&!S.noSup&&S.h.length>0&&!S.h.some(h=>isSupp(h.n)),jj=!D.length&&!sp&&MND.on()&&!MND.noJ()&&!MND.wrote()&&S.h.length+MND.all().length>0;$('dup').hidden=!D.length;$('sup').hidden=!sp;$('jrec').hidden=!jj;
  if(D.length){const Z=[...new Set(D.map(h=>homeOf(h.n)[1]))];$('dupt').textContent=D.length===1?`"${D[0].n}" belongs in the ${Z[0]}: ${homeOf(D[0].n)[2]}. Take it off this list so you only do it once?`:`${D.map(h=>'"'+h.n+'"').join(', ')} already live in the ${Z.length>1?Z.slice(0,-1).join(', the ')+' and the '+Z[Z.length-1]:Z[0]}. Take them off this list so you only do each once?`}
  if(D.length||sp||jj)$('ssm').hidden=true;else ssmShow()}
 function tidyUp(){fresh();const D=dups();if(!D.length)return;const h0=S.h.slice();S.h=S.h.filter(h=>!D.includes(h));save();render();lastDel={all:h0,ids:D.map(h=>h.id)};toastUp('Tidied up',8000)}
@@ -441,6 +443,17 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(b.dataset.ph){try{parent.postMessage({mc:'snapsupp',id:b.dataset.ph},location.origin)}catch(x){}return}
  if(b.dataset.jrec){b.dataset.jrec==='add'?MND.add('Reflect','Three things you\'re grateful for'):MND.skipJ();return}
  if(b.dataset.dup==='go'){tidyUp();return}fresh();if(b.dataset.dup)S.dupOK=[...(S.dupOK||[]),...dups().map(h=>h.id)];else if(b.dataset.sup==='add')add(PACKS[0][1][0][0],'Whatever you already take');else S.noSup=1;save();render()});
+// Bedtime habits happen after the app is put down, so yesterday's list stays open until 3 pm today. Only what was on the list yesterday.
+// YSET keeps a row on screen after it's ticked, so a slip can be undone.
+let YSET=null,YDAY='';
+const born=h=>{const m=/^h([0-9a-z]{8})[0-9a-z]{0,3}$/.exec(h.id||''),t=m?parseInt(m[1],36):0;return t>16e11&&t<4e12?t:0};
+function ystDraw(){const el=$('yst'),y=td(1),used=Object.keys(S.done||{}).some(k=>k<=y&&(S.done[k]||[]).length),end=new Date();end.setHours(0,0,0,0);
+ const L=S.sample||!stdOn()||S.yd===y||new Date().getHours()>=15?[]:S.h.filter(h=>due(h,y)&&(born(h)?born(h)<+end:used));
+ if(YDAY!==y){YSET=null;YDAY=y}const left=L.filter(h=>!on(h.id,y));if(left.length&&!YSET)YSET=new Set(left.map(h=>h.id));
+ const R=YSET?L.filter(h=>YSET.has(h.id)||!on(h.id,y)):[];el.hidden=!R.length;if(!R.length){el.innerHTML='';return}
+ el.innerHTML=`<b style="font-weight:600">Did you do ${R.length===1?'this':'these'} yesterday?</b><div class="small muted" style="margin:2px 0 6px">Tick what you did. It still counts until 3 pm.</div>${R.map(h=>`<button type="button" class="yrow" data-y="${esc(h.id)}" aria-pressed="${on(h.id,y)}"><i>${CK}</i><span>${esc(h.n)}</span></button>`).join('')}<button type="button" class="btn g sm" style="margin-top:8px" data-ydone="1">${left.length?left.length===R.length?'Not yesterday':'That\'s all':'Close'}</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-y],[data-ydone]');if(!b)return;fresh();const y=td(1);if(b.dataset.ydone){S.yd=y;save();render();return}
+ S.done=S.done||{};const a=S.done[y]=S.done[y]||[],i=a.indexOf(b.dataset.y);i>-1?a.splice(i,1):a.push(b.dataset.y);save();render();const n=document.querySelector(`[data-y="${CSS.escape(b.dataset.y)}"]`);if(n)n.focus({preventScroll:true})});
 // one list, two saves: k is 'd' for a standard, 'm' for a mind practice
 const rowsAll=()=>[...(stdOn()?S.h.map(h=>({k:'d',h})):[]),...MND.all().map(h=>({k:'m',h}))];
 const iDue=(x,d)=>x.k==='m'?MND.due(x.h,d):due(x.h,d),iOn=(x,d)=>x.k==='m'?MND.isOn(x.h.id,d):on(x.h.id,d);
@@ -451,7 +464,7 @@ function rowHTML(x){const h=x.h,m=x.k==='m',t=td(),o=iOn(x,t),r=!iDue(x,t),k=m?M
  const days=`<span class="days" role="group" aria-label="Days for ${esc(h.n)}">${ORD.map(i=>`<button data-h="${esc(h.id)}" data-l="${x.k}" data-w="${i}" aria-pressed="${!dl||h.w.includes(i)}">${DN[i]}</button>`).join('')}</span>`;
  return `<div class="habit${r?' rest':''}${o?' done':''}"><button class="chk" aria-pressed="${o}" data-t="${esc(h.id)}" data-l="${x.k}"${act&&kd!=='read'?` data-act="${kd}"`:''} ${lock?'disabled':''} aria-label="${act&&kd!=='read'?act+': ':'Mark '}${esc(h.n)}${act&&kd!=='read'?'':' done'}">${CK}</button><div><b>${esc(h.n)}</b>${sm?`<small>${sm}</small>`:''}${m?r?'':MND.extra(h):isSupp(h.n)&&!r&&parent!==window?(((S.px||{})[t]||[]).includes(h.id)?'<small class="phd">Photo added</small>':`<button class="ph" type="button" data-ph="${esc(h.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add a photo</button>`):''}</div><div class="hr">${act?`<button type="button" class="do" data-act="${kd}" aria-label="${act}: ${esc(h.n)}">${act}</button>`:`<span class="streak${k?' hot':''}" aria-label="${k} day streak"><span class="fl">${FL}${k}</span><small>streak</small></span>`}<button class="del" data-d="${esc(h.id)}" data-l="${x.k}" aria-label="Delete ${esc(h.n)}">${BIN}</button></div>${days}</div>`}
 window.stdDraw=()=>render();
-function render(){setTimeout(tips,0);
+function render(){setTimeout(tips,0);ystDraw();
  $('date').textContent=new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
  const I=rowsAll(),D=I.filter(x=>x.k==='d'),P=I.filter(x=>x.k==='m'),ae=document.activeElement,pn=ae&&ae.classList&&ae.classList.contains('pnote')?{n:ae.dataset.n,v:ae.value,s:ae.selectionStart}:null;
  $('list').innerHTML=I.length?(D.length&&P.length?'<div class="grp">Every day</div>':'')+D.map(rowHTML).join('')+(D.length&&P.length?'<div class="grp">Mind</div>':'')+P.map(rowHTML).join(''):'<div class="empty"><div class="ei" aria-hidden="true">'+CK+'</div><b>Set your first standard</b><p>One small thing you do every day, no matter what. Add your own below or start from a pack.</p><button class="btn g" type="button" data-go="f-packs">Browse starter packs</button></div>';

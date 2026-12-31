@@ -1025,6 +1025,8 @@ const memo=f=>{const M=new Map();return(...a)=>{const k=a.length>1?a[0]+'|'+a[1]
 const addD=memo((s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)});
 const wkStart=memo(s=>{const d=pd(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)});
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+// the same, for reading only: big saves (the food log, a year of sessions) are only unpacked again when they've changed. Never edit what it returns
+const PEEK={},peek=k=>{let r=null;try{r=localStorage.getItem(k)}catch(e){}const c=PEEK[k];if(c&&c.r===r)return c.v;let v=null;try{v=JSON.parse(r)}catch(e){}PEEK[k]={r,v};return v};
 let PUTWARN=0;const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(Date.now()-PUTWARN>6e4){PUTWARN=Date.now();setTimeout(()=>{try{toast('<b>Storage full: not saved</b>delete old private posts or copy your save code in Settings','hq')}catch(x){}},0)}}};
 const Z={
  forge:{n:'The Forge',a:'Strength',src:'train.html',d:'Training programs, set logging, personal bests.',imp:'Your own training block: lifting, running, triathlon, any sport.'},
@@ -1269,10 +1271,10 @@ const trainLeft=(R,d)=>{if(DEMO)return null;if(d===today()){const T=get('tb.toda
 // the hub logged one of today's sessions itself: what's left of the day (the Forge fills in the rest when it loads)
 const afterOne=T=>{const L=T.two?T.two.left.filter(n=>n!==String(T.name||'').replace(/^\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*(am|pm)?\s*[-–·:]\s*/i,'')):[];return L.length?{...T,date:today(),name:L[0],items:[],summary:'',fallback:null,doneToday:false,two:{...T.two,left:L}}:{...T,date:today(),doneToday:true,two:null}};
 const forgeAgain=()=>{const T=get('tb.today');if(T&&T.two&&!T.fallback)setTimeout(()=>{try{mount('forge',$('v-forge')).then(()=>render(true))}catch(e){}},400)};
-const forgeDue=d=>{if(DEMO||d!==today())return null;let T=null;try{T=JSON.parse(localStorage.getItem('tb.today')||'null')}catch(e){}
+const forgeDue=d=>{if(DEMO||d!==today())return null;let T=null;try{T=peek('tb.today')}catch(e){}
  if(!T||T.state!=='planned'||!T.date||T.date>d||(T.date===d&&T.doneToday)||!T.name||/rest|recovery|mobility/i.test(T.name)||T.date===d&&T.rest)return null;
  // an older snapshot still names the next session, as long as nothing has been logged in the Forge since it was taken
- try{const lg=(JSON.parse(localStorage.getItem('tb.v2')||'{}').logs)||[];if(lg.some(l=>!l.sample&&!l.xt&&(+l.id>(+T.updated||0)&&T.fallback||l.date===d&&!T.two)))return null}catch(e){}
+ try{const lg=(peek('tb.v2')||{}).logs||[];if(lg.some(l=>!l.sample&&!l.xt&&(+l.id>(+T.updated||0)&&T.fallback||l.date===d&&!T.two)))return null}catch(e){}
  const m=String(T.name).match(/^\s*(mon|tue|wed|thu|fri|sat|sun)/i),wi=m?['mon','tue','wed','thu','fri','sat','sun'].indexOf(m[1].toLowerCase()):-1,di=(pd(d).getDay()+6)%7;
  // yesterday's copy of a plan with named days: only today's own session is due, a missed one isn't
  return wi===di||wi<0||T.date===d&&wi<di?T:null};
@@ -1342,7 +1344,7 @@ let WGATE='2026-12-31';let RESTGATE='2026-12-25';const DBLXP=50;
 const MEALXP=25,mealOn=d=>d>=RESTGATE,mealsN=(cfg,d)=>Math.min(4,Math.max(Object.keys((cfg.mp||{})[d]||{}).length,hasPic(cfg,d,'fuel')?1:0));
 const mealSlot=e=>{if(Number.isInteger(e.ml)&&e.ml>=0&&e.ml<4)return e.ml;const h=new Date(e.t).getHours();return h<11?0:h<15?1:h<18?2:3},MEALN=['Breakfast','Lunch','Snack','Dinner'];
 // today's logged meals that have no photo yet, latest first
-const mealsLeft=t=>{const v=get('hub.foodlog.v1'),E=v&&v.days&&v.days[t]&&Array.isArray(v.days[t].entries)?v.days[t].entries:[],M=(G.mp||{})[t]||{},o={};E.forEach(e=>{const i=mealSlot(e);if(!M[i])o[i]=Math.max(o[i]||0,+e.t||0)});return Object.entries(o).map(([i,at])=>({ml:+i,at})).sort((a,b)=>b.at-a.at)};
+const mealsLeft=t=>{const v=peek('hub.foodlog.v1'),E=v&&v.days&&v.days[t]&&Array.isArray(v.days[t].entries)?v.days[t].entries:[],M=(G.mp||{})[t]||{},o={};E.forEach(e=>{const i=mealSlot(e);if(!M[i])o[i]=Math.max(o[i]||0,+e.t||0)});return Object.entries(o).map(([i,at])=>({ml:+i,at})).sort((a,b)=>b.at-a.at)};
 const CAMI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 20 19H4a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 4 8z"/><circle cx="12" cy="13" r="3.600"/></svg>';
 const gKey=k=>k==='q:train'||k==='q:train2'||(k==='q:recover'||k==='x:meal')&&today()>=RESTGATE||k==='q:protein'||k==='q:fuel'||String(k).startsWith('a:');
 const gateOn=(cfg,d)=>!!(cfg&&cfg.gateFrom&&d>=cfg.gateFrom);
@@ -2260,7 +2262,7 @@ function postOpts(){const quick=(have)=>{const mk=mealKey(),Q=S?quests(S.R,today
  const push=o=>{const l=o.label.toLowerCase();if(have.has(o.k)||lbl.has(l))return;have.add(o.k);lbl.add(l);out.push({...o,real:1})};
  vActs().filter(a=>a.date===d&&!a.late).forEach(a=>push({k:'a:'+a.id,z:'forge',label:devSrc(a)?devPub(a.type):actLabel(a),xp:devSrc(a)&&a.gps&&!a.back?0:100}));
  const tr=Q.find(q=>q.id==='train'&&(q.ok||q.logged));const L0=(S.R.logs||[]).find(l=>l.date===d&&!l.xt);if(tr&&(L0||!out.length)){const L=L0;push({k:'q:train',z:'forge',label:L&&L.src==='strava'&&L.pid==='other'?devPub(L.kind):L&&L.name?'Session: '+L.name:'Training session',xp:tr.snap?XPR.proof:tr.xp})}
- try{const f=get('hub.foodlog.v1'),en=f&&f.days&&f.days[d]&&Array.isArray(f.days[d].entries)?f.days[d].entries:[];if(en.length){const e=[...en].sort((a,b)=>(+b.t||0)-(+a.t||0))[0],mk=mealKey();push({k:mk||'x:meal',z:'lab',label:String(e.name||'Meal').slice(0,40)+(+e.p?` · ${Math.round(e.p)} g protein`:''),xp:mealOn(today())?mealX():mk?50:0})}}catch(e){}
+ try{const f=peek('hub.foodlog.v1'),en=f&&f.days&&f.days[d]&&Array.isArray(f.days[d].entries)?f.days[d].entries:[];if(en.length){const e=[...en].sort((a,b)=>(+b.t||0)-(+a.t||0))[0],mk=mealKey();push({k:mk||'x:meal',z:'lab',label:String(e.name||'Meal').slice(0,40)+(+e.p?` · ${Math.round(e.p)} g protein`:''),xp:mealOn(today())?mealX():mk?50:0})}}catch(e){}
  Q.filter(q=>(q.ok||q.logged)&&!q.setup&&!String(q.id).startsWith('su:')&&q.id!=='train').forEach(q=>push({k:'q:'+q.id,z:q.z,label:q.t,xp:q.xp}));
  const ev=(S.ev||[]).filter(e=>e&&e.xp>0&&e.label&&!PNOISE.test(e.label)&&!qt.has(e.label)&&!/^Bonus: /.test(e.label));
  ev.filter(e=>e.date===d&&!/^(Set up|Session: |Activity: )/.test(e.label)).forEach(e=>push({k:'e:'+d+':'+e.label.slice(0,40),z:ZK.includes(e.z)?e.z:'hq',label:e.label,xp:Math.round(e.xp)}));
@@ -2289,11 +2291,16 @@ function winItems(){if(DEMO||!S||!S.R)return[];const t=today(),y=addD(t,-1),tb=g
  if(st[t]==='g')O.push({k:'w:day:'+t,z:'hq',label:hy('Today counts','Day won'),when:'today',w:{k:'day',t:hy('Today counts','Day won'),big:String(S.streak),u:'day streak',s:MILES.includes(S.streak)?'Milestone hit':(S.dayXP[t]||0).toLocaleString('en-AU')+' XP today',d:dots}});
  {const a=lvOf(S.tot-(S.dayXP[t]||0));if(S.lv>a&&S.lv>1)O.push({k:'w:lv:'+S.lv,z:'hq',label:'Level '+S.lv,when:'today',w:{k:'lv',t:'Level up',big:String(S.lv),u:'level',s:rankOf(S.lv)}})}
  {const T=on('lab')?pTgt():0,g=T?Math.round(sumP(t)):0;if(T&&g>=T&&(G.ptgt||+((get('hub.profile.v1')||{}).kg)>30))O.push({k:'w:pro:'+t,z:'lab',label:'Protein target hit',when:'today',w:{k:'pro',t:'Protein hit',big:String(g),u:'g',s:'Target '+Math.round(T)+' g'}})}
+ // hours locked in today, on the clock (typed-in time doesn't make a card). Never says what the work was
+ {const B=on('vault')?vLive('ml.work','s').filter(x=>x.en&&x.d===t&&!x.hand&&+x.m>0):[],m=B.reduce((a,x)=>a+ +x.m,0);if(m>=50)O.push({k:'w:wrk:'+t,z:'vault',label:'Locked in',when:'today',w:{k:'wrk',t:'Locked in',big:m<60?String(m):Math.floor(m/60)+(m%60?':'+String(m%60).padStart(2,'0'):''),u:m<60?'minutes':m>=120||m%60?'hours':'hour',s:B.length===1?'One block of work':B.length+' blocks of work'}})}
+ // a standard kept for a round number of days. Private-sounding ones are never offered
+ if(on('dojo')&&S.R.ds){const D=S.R.ds,h=dueOn(D,t).map(h=>{if(/porn|alcohol|drink(?!.*water)|booze|smok|vape|gambl|\bbets?\b|medic|tablet|pill|pray|sober|weed|therap/i.test(h.n||''))return 0;let n=0;for(let d=t,g=0;g<400;d=addD(d,-1),g++){if(h.w&&h.w.length&&!h.w.includes(pd(d).getDay()))continue;if(((D.done||{})[d]||[]).includes(h.id))n++;else break}return{h,n}}).filter(x=>x&&[7,14,21,30,50,75,100,150,200,250,300,365].includes(x.n)).sort((a,b)=>b.n-a.n)[0];
+  if(h)O.push({k:'w:hab:'+h.h.id+':'+h.n,z:'dojo',label:h.n+' days: '+h.h.n,when:'today',w:{k:'hab',t:'Standard kept',big:String(h.n),u:'days in a row',s:h.h.n}})}
  // the week: this one on Sunday evening, last week's on Monday and Tuesday
  {const dw=(pd(t).getDay()+6)%7,w=dw===6&&new Date().getHours()>=16?wk:dw<2?addD(wk,-7):'';if(w)try{const f=weekFacts(w);if(f.days>=2)O.push({k:'w:wk:'+w,z:'hq',label:'My week',when:w===wk?'this week':'last week',w:{k:'wk',t:'My week',big:f.days+'/7',u:'days',s:[f.sess?f.sess+' session'+(f.sess===1?'':'s'):'',f.x?f.x.toLocaleString('en-AU')+' XP':''].filter(Boolean).join(' · '),d:f.dots.map(c=>c==='g'||c==='fl'?'1':'0').join('')}})}catch(e){}}
  // a race coming up, on the round numbers
  {const r=tb.active&&tb.active.raceDate,n=r?Math.round((pd(r)-pd(t))/864e5):0;if(n>0&&(n%50===0||[30,14,7,3,1].includes(n)))O.push({k:'w:race:'+r+':'+n,z:'forge',label:n+' days to go',when:'today',w:{k:'race',t:'Race day is coming',big:String(n),u:n===1?'day to go':'days to go',s:(get('tb.today')||{}).program||'Race day'}})}
- const done=new Set(myProofs().map(p=>p.qk)),RK=['tst','pb','lv','race','wk','day','ses','pro'];return O.filter(o=>!done.has(o.k)).sort((a,b)=>RK.indexOf(a.w.k)-RK.indexOf(b.w.k)).slice(0,8)}
+ const done=new Set(myProofs().map(p=>p.qk)),RK=['tst','pb','lv','race','wk','day','hab','ses','wrk','pro'];return O.filter(o=>!done.has(o.k)).sort((a,b)=>RK.indexOf(a.w.k)-RK.indexOf(b.w.k)).slice(0,8)}
 const wqItem=()=>{const t=today(),q=wqOf(t);return{k:'w:q:'+t,z:'hq',label:q,w:{k:'q',t:'Question of the day',s:q}}};
 const wqCount=k=>Object.values(FEED).reduce((n,f)=>n+(f.uid!==ME&&!(G.blocked||[]).includes(f.uid)&&(Array.isArray(f.posts)?f.posts:[]).some(p=>p&&p.qk===k)?1:0),0);
 // plates for one side of a 20 kg bar, biggest first
@@ -3004,7 +3011,7 @@ const dayL=d=>DEMO?{p:[42,35,28],w:1500,sp:[{a:18,c:'Food'}]}:(getL().d[d]||{});
 const putL=(k,v)=>{const l=getL(),d=today();l.d[d]={...(l.d[d]||{}),[k]:v};put(LK,l)};
 // protein today = quick taps here plus anything logged in the Lab's food tracker (hub.foodlog.v1)
 // protein for one calendar day only: add up that day's own entries (a saved total could be stale), never another day's
-const labP=d=>{try{const v=get('hub.foodlog.v1'),x=v&&v.days&&v.days[d];if(!x)return 0;const E=Array.isArray(x)?x:Array.isArray(x.entries)?x.entries:null;return Math.round(E?E.reduce((t,e)=>t+(+(e&&e.p)||0),0):(+x.p||0))}catch(e){return 0}};
+const labP=d=>{try{const v=peek('hub.foodlog.v1'),x=v&&v.days&&v.days[d];if(!x)return 0;const E=Array.isArray(x)?x:Array.isArray(x.entries)?x.entries:null;return Math.round(E?E.reduce((t,e)=>t+(+(e&&e.p)||0),0):(+x.p||0))}catch(e){return 0}};
 const sumP=d=>(dayL(d).p||[]).reduce((t,x)=>t+x,0)+labP(d),sumS=d=>(dayL(d).sp||[]).reduce((t,x)=>t+x.a,0);
 // The + menu's protein taps used to stay in hub.log.v1 only, so they never showed in the Lab's Today. Now each tap is a proper entry in the
 // Lab's log (same shape the Lab writes: t, ml, name, kcal, p, c, f, src) and counts once, through labP. Old taps move across once (labMigP).
@@ -3078,6 +3085,8 @@ function renderCard(){const el=$('mcard');if(!el)return;const L=S.lv,i=RANKS.fil
 // the Siege button, on Today and under the zones
 function siegeBtn(){if(window.HERBTN)return HERBTN();const sg=get('sg.v1')||{},sn=get('hub.today.v1')||{},mx=(()=>{const fr=sn.date===today(),d=fr?(sn.cd!=null?sn.cd:sn.done||0):0,tt=fr?(sn.ct||sn.total||1):1,sh=d/tt;return d>0?1+(sh>=.25)+(sh>=.5)+(sh>=.8):1})(),used=sg.used&&sg.used.d===today()?sg.used.n:0,left=Math.max(0,mx-used),cr=Math.floor((S.tot||0)/10)+(sg.loot||0)-(sg.spent||0);
 return `<button class="sgcta" data-go="siege">${head('siege',44)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l4-3 4 3 4-3 4 3v12z"/><path d="M9 21v-5h6v5M4 9h16"/></svg><span><b>Siege</b><span>${left?`${left} raid${left===1?'':'s'} ready`:'Finish a directive for another raid'} · ${cr.toLocaleString()} gold</span></span><em>Play →</em></button>`}
+// a bedtime standard that wasn't ticked last night: the Dojo still takes it until 3 pm (its "yesterday" box)
+const lastNight=()=>{const o=S.R.ds,y=addD(today(),-1);if(!on('dojo',y)||!o||!o.h||o.yd===y||new Date().getHours()>=15||!((o.done||{})[y]||[]).length)return '';const h=dueOn(o,y).find(h=>DPSLOT(h.n)==='pm'&&!o.done[y].includes(h.id));return h?h.n:''};
 // everything due in the Dojo today, both halves
 const djDue=t=>[['dojo',S.R.ds],['sanctum',S.R.sn]].flatMap(([z,src])=>on(z,t)&&src?dueOn(src,t).map(h=>({z,n:h.n,ok:((src.done||{})[t]||[]).includes(h.id)})):[]);
 function renderDay(Q,n,needN){
@@ -3095,7 +3104,7 @@ function renderDay(Q,n,needN){
   else if(q.z==='lab'){const p=sumP(t),T=pTgt(),pr=q.qs.find(x=>x.id==='protein');b=`${p}<small> / ${T} g</small>`;sub=q.ok?'Food done':p>=T&&pr&&!pr.ok?'Target hit. Needs one meal photo':pr&&pr.ok?'Protein banked. Ate to plan?':p>0&&T>p&&new Date().getHours()>=17?`${T-p} g to go. Quick ideas inside`:'protein so far'}
   else if(q.z==='vault'&&q.qs.some(x=>x.id==='lockin')){const B=(S.R.wkb||{})[t]||{m:0},r=vLive('ml.work','s').some(x=>!x.en);b=B.m?hrM(B.m):r?'Locked in':'Lock in';sub=r?'Block running. Tap to see it':q.ok?'Work done and finished':B.m?(q.qs.find(x=>!x.ok)||{t:''}).t:'Pick one thing and start the clock'}
   else if(q.z==='vault'){const m=sumS(t);b=money(m);sub=q.ok?'Tracked, no impulse buys':(L.sp||[]).length?'Any impulse buys?':'Tap to add a spend'}
-  else{const D=djDue(t),dn=D.filter(x=>x.ok),half=k=>q.qs.find(x=>x.z===k&&!x.setup),open=k=>half(k)&&!half(k).ok,nxh=D.find(x=>!x.ok&&open(x.z)),su=q.qs.find(x=>x.setup),pf=!nxh&&q.qs.find(x=>!x.ok&&!x.setup);b=`${dn.length}<small> of ${D.length}</small>`;sub=q.ok?(dn.length<D.length?'Enough for today':'All kept'):nxh&&nxh.n?'Next: '+esc(nxh.n):pf?'A line each earns the XP':su?esc(su.t):'Tap to tick';at=`data-tile="${nxh?nxh.z:pf?pf.z:su?su.z:djp()}"`}
+  else{const D=djDue(t),dn=D.filter(x=>x.ok),half=k=>q.qs.find(x=>x.z===k&&!x.setup),open=k=>half(k)&&!half(k).ok,nxh=D.find(x=>!x.ok&&open(x.z)),su=q.qs.find(x=>x.setup),pf=!nxh&&q.qs.find(x=>!x.ok&&!x.setup);b=`${dn.length}<small> of ${D.length}</small>`;sub=q.ok?(dn.length<D.length?'Enough for today':'All kept'):nxh&&nxh.n?'Next: '+esc(nxh.n):pf?'A line each earns the XP':su?esc(su.t):'Tap to tick';at=`data-tile="${nxh?nxh.z:pf?pf.z:su?su.z:djp()}"`;const ln=!DEMO&&!q.ok&&lastNight();if(ln){sub='Last night: '+esc(ln)+'?';at='data-go="dojo"'}}
   const ph=!DEMO&&(q.z==='forge'&&(q0.logged||q0.snap&&photoDue(t).some(x=>x.w))||q.z==='lab'&&!q.ok&&photoDue(t).some(x=>x.z==='lab'));return{...q,h:`<button class="tile${ph?' pho':''}${q.z==='forge'?' w':''}${q.ok?' ok':''}${q.z===nextZ?' nx':''}" ${at} data-z="${q.z}" style="--c:var(--${q.z});--f:${TF[q.z]||0}"><span class="tz"><span>${Zn}</span><span>${q.ok?'✓':ph?CAMI:q.z===nextZ?'Next':''}</span></span><span><span class="tb">${b}</span><span class="ts" style="display:block">${sub}</span></span></button>`}});
  const odd=zt.filter(x=>x.z!=='forge').length%2===1;if(odd&&!(!DEMO&&G.st&&zs.length<3)&&tl.length>1){const x=tl[tl.length-1];x.h=x.h.replace('class="tile','class="tile w')} // no gap beside a tile on its own
  const addT=!DEMO&&G.st&&zs.length<3?`<button class="tile add${zt.some(x=>x.z==='forge')===(zt.length%2===0)?'':' w'}" data-go="zones"><span class="tb">+ Add a zone</span><span class="ts">When you're ready for more</span></button>`:'';
@@ -3131,7 +3140,7 @@ function dayPlan(){const P=G.dp||DPDEF,def=!G.dp;if(DEMO||!S||!S.R)return null;c
    if(tr.length&&at<tr[tr.length-1].e+180)at=Math.min(tr[tr.length-1].e+180,bed-60-len);
    tr.push({s:at,e:at+len});add(at,'forge',nm(x),`About ${len} min${why&&!def?' · '+why:''}`,0,'data-qs="work"',{b:own&&nm(T.name)===nm(x)?(T.items||[]).length>1?'Start':'Open':/\brun\b|\bkm\b|ride|swim/i.test(x)?'Open':'Start',go:'start',sn:nm(x)})})}
  // meals: what's left of the protein target, shared across the meals still to come
- if(on('lab',t)){const v=get('hub.foodlog.v1'),E=v&&v.days&&v.days[t]&&Array.isArray(v.days[t].entries)?v.days[t].entries:[],had=new Set(E.map(mealSlot)),A=tr.find(x=>x.s<up+240),B=tr.find(x=>x.s>=up+240);
+ if(on('lab',t)){const v=peek('hub.foodlog.v1'),E=v&&v.days&&v.days[t]&&Array.isArray(v.days[t].entries)?v.days[t].entries:[],had=new Set(E.map(mealSlot)),A=tr.find(x=>x.s<up+240),B=tr.find(x=>x.s>=up+240);
   let br=A?A.e+15:up+45;if(wf!=null&&br>wf-10&&up<wf)br=Math.max(up+15,A?A.e+5:wf-20);let lu=R15(Math.max(up+(bed-up)*.39,br+150));const nn=tr.find(x=>x.s<lu+30&&x.e>lu-30&&x.s>=up+180);if(nn)lu=R5(nn.e+10);const di=Math.min(R15(Math.max(bed-180,B?B.e+30:0)),bed-45);let sn=B&&B.s-75>lu+60?B.s-75:R15((lu+di)/2);
   const M=[[0,R5(br),A?'Refuel after training':''],[1,lu,nn?'Refuel after training':B&&B.s-lu<150&&B.s>lu?'Carbs for the session coming up':''],[2,R5(sn),B&&sn<B.s?'Fuel before training':''],[3,di,B&&di>=B.e&&di-B.e<180?'Refuel after training':'']],known=!!(G.ptgt||+((get('hub.profile.v1')||{}).kg)>30),left=Math.max(0,pTgt()-sumP(t)),open=M.filter(m=>!had.has(m[0])&&m[1]>now-60),W=m=>m[0]===2?.6:1,tw=open.reduce((a,m)=>a+W(m),0)||1;
   const PM=planMeals(t);
@@ -3152,7 +3161,7 @@ function dayPlan(){const P=G.dp||DPDEF,def=!G.dp;if(DEMO||!S||!S.R)return null;c
   if(+g.lim)B.push(x>0?`${money(Math.floor(x))} left this week${dl>1?', about '+money(Math.floor(x/dl))+' a day':''}`:'Over your limit this week, so keep it tight');if(sv>0)B.push(money(Math.ceil(sv))+' still to put aside');
   const VT=V.filter(q=>q.id==='track'||q.id==='spend'),VL=V.find(q=>q.id==='lockin');if(VT.length)add(bed-60,'vault',"Log today's spending",B.join(' · '),VT.every(q=>q.ok),'data-qs="spend"');
   vLive('ml.subs','i').filter(x=>x.t&&!x.c&&x.d>=t&&x.d<=addD(t,2)).forEach(x=>add(null,'vault',`${x.n} free trial ends ${x.d===t?'today':x.d===addD(t,1)?'tomorrow':'in 2 days'}`,`${money(+x.a||0)} comes out unless you cancel`,0,'data-qgo="vault"'));
-  if(VL){const e=Math.max(...tr.map(x=>x.e),0),pt=pa('vault'),a=R15(wt!=null?Math.max(wt+90,e+60):up+120),A=vLive('ml.work','a').filter(x=>x.b)[0];add(VL.ok?null:pt!=null?pt:tr.some(x=>x.s<a+60&&x.e>a)?R15(e+45):Math.min(a,bed-90),'vault','Lock in: '+(A?A.n:'one work block'),VL.ok?VL.sub:'50 minutes, one thing finished',VL.ok,'data-qgo="vault"')}
+  if(VL){const e=Math.max(...tr.map(x=>x.e),0),pt=pa('vault'),a=R15(wt!=null?Math.max(wt+90,e+60):up+120),A=vLive('ml.work','a').filter(x=>x.b)[0],rb=vLive('ml.work','s').filter(x=>!x.en).pop();/* a block that's running comes first */if(rb){const e2=new Date((+rb.st||0)+(+rb.off||0)+(+rb.p||0)*6e4);add(now,'vault',rb.w||(vLive('ml.work','a').find(x=>x.id===rb.a)||{n:'Work block'}).n,rb.ps?'Paused. Pick it back up':e2>new Date()?'Locked in until '+DT(e2.getHours()*60+e2.getMinutes()):"Time's up. Finish it when you're ready",0,'data-qgo="vault"',{t:1})}else add(VL.ok?null:pt!=null?pt:tr.some(x=>x.s<a+60&&x.e>a)?R15(e+45):Math.min(a,bed-90),'vault','Lock in: '+(A?A.n:'one work block'),VL.ok?VL.sub:'50 minutes, one thing finished',VL.ok,'data-qgo="vault"')}
   const si=(+g.side||0)-mv('side'),last=Math.max(...I.filter(i=>i.at!=null&&(i.z==='forge'||i.n==='Dinner')).map(i=>i.at),wt||0,up)+60;if(si>0&&last+60<=bed-60)add(R15(last),'vault','An hour on your side income',money(Math.ceil(si))+' to go this week',0,'data-qgo="vault"')}
  Q.filter(q=>q.extra&&!(q.id.startsWith('f:vault')&&I.some(i=>/side income/.test(i.n)))).forEach(q=>{const s=DPSLOT(q.t);add(s==='am'?up+20:s==='pm'?bed-50:null,q.z,q.t,'Bonus · +'+q.xp+' XP',q.ok,`data-dpx="${esc(q.id)}"`)});
  I.sort((a,b)=>(a.at==null?1e5:a.at)-(b.at==null?1e5:b.at));
@@ -3403,7 +3412,7 @@ function hcData(d){const o={};try{
  (gm.acts||[]).filter(a=>a.start.slice(0,10)===d).forEach(a=>{if(!tr.some(x=>x.src==='Strava'))tr.push({n:gmLabel(a),src:'Garmin',sets:0,vol:0,dur:Math.round((+a.dur||0)/60)})});
  (vt.a||[]).filter(a=>a&&a.date===d&&!String(a.src||'').startsWith('strava')).forEach(a=>tr.push({n:actLabel(a),src:a.src&&SRCN[a.src]||'',sets:0,vol:0,dur:+a.min||0}));
  if(tr.length)o.tr=tr;
- const fl=get('hub.foodlog.v1'),fx=fl&&fl.days&&fl.days[d],E=fx?(Array.isArray(fx)?fx:fx.entries||[]):[];
+ const fl=peek('hub.foodlog.v1'),fx=fl&&fl.days&&fl.days[d],E=fx?(Array.isArray(fx)?fx:fx.entries||[]):[];
  if(E.length){const T=E.reduce((t,e)=>({k:t.k+(+e.kcal||0),p:t.p+(+e.p||0),c:t.c+(+e.c||0),f:t.f+(+e.f||0)}),{k:0,p:0,c:0,f:0});o.food={...T,n:E.length,items:E.slice(0,12).map(e=>String(e.name||'Food').slice(0,40)+' · '+Math.round(+e.kcal||0)+' kcal')}}
  const gd=gm.days[d]||{},sl=(vt.s||[]).find(x=>x&&x.date===d),L=dayL(d),body={};
  if(gd.sleepMin||sl&&sl.h)body.sleep=gd.sleepMin?Math.round(gd.sleepMin/6)/10:+sl.h;if(gd.sleepScore||sl&&sl.sc)body.score=gd.sleepScore||sl.sc;
@@ -4104,7 +4113,7 @@ function rmPlan(){
   let tr=w&&w.type&&w.type!=='rest'?(RMTYPE[w.type]||String(w.type).replace(/^./,c=>c.toUpperCase())):null;const at=w&&/^\d{1,2}:\d\d/.test(w.time||'')?w.time:'17:30';
   if(i===0){const f=forgeDue(t);if(f&&f.name)tr=String(f.name).replace(/^\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*(am|pm)?\s*[·:\-–]?\s*/i,'')||tr}
   if(tr)days[d]={tr:tr.slice(0,60),at,done:i===0?(R.logs.some(l=>l.date===t&&!l.xt)||R.act.some(a=>a.date===t))&&!trainLeft(R,t):false}}
- const fl=get('hub.foodlog.v1'),E=fl&&fl.days&&fl.days[t]&&Array.isArray(fl.days[t].entries)?fl.days[t].entries:[],m=[0,0,0,0];
+ const fl=peek('hub.foodlog.v1'),E=fl&&fl.days&&fl.days[t]&&Array.isArray(fl.days[t].entries)?fl.days[t].entries:[],m=[0,0,0,0];
  E.forEach(e=>{let i=Number.isInteger(e.ml)?e.ml:null;if(i==null){const h=new Date(e.t).getHours();i=h<11?0:h<15?1:h<18?2:3}if(i>=0&&i<4)m[i]++});
  const Q=quests(R,t,G.q,G),q={};['std','sn','track'].forEach(id=>{const x=Q.find(y=>y.id===id&&!y.setup);if(x)q[id]=x.ok?1:0});
  const z={};ZK.forEach(k=>z[k]=on(k,t));
