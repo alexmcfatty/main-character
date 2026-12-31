@@ -1294,7 +1294,7 @@ Here is my plan:
 `;
 const GOALS=['strength','muscle','physique','lean','run','hybrid','athletic','calisthenics','endurance','start'];
 let IMP=null,UNDO=null;
-function addCustom(p){Object.entries(p.lib||{}).forEach(([n,[m,c]])=>{if(!EX[n])EX[n]={m:/^(Cardio|Mobility)$/.test(m)?m:guessM(n),c,alt:[]}});const i=P.findIndex(x=>x.id===p.id);if(i>=0)P[i]=p;else P.push(p)}
+function addCustom(p){Object.entries(p.lib||{}).filter(([n])=>!EX[n]).map(([n,[m,c]])=>[n,/^(Cardio|Mobility)$/.test(m)?m:guessM(n),c]).forEach(([n,m,c])=>{EX[n]={m,c,alt:[]}});const i=P.findIndex(x=>x.id===p.id);if(i>=0)P[i]=p;else P.push(p)}
 // Imported and restored data can come from a shared code, so it is cleaned before anything renders it: no angle brackets or
 // straight double quotes in any text (stops HTML or attribute injection), safe ids, and numbers where numbers belong.
 function cleanDeep(v,d=0){if(d>12)return null;if(typeof v==='string')return v.replace(/[<>]/g,'').replace(/"/g,'”').slice(0,2000);if(Array.isArray(v))return v.slice(0,2000).map(x=>cleanDeep(x,d+1));if(v&&typeof v==='object'){const o={};Object.keys(v).slice(0,200).forEach(k=>{if(/^[\w$-]{1,40}$/.test(k))o[k]=cleanDeep(v[k],d+1)});return o}return typeof v==='number'||typeof v==='boolean'||v==null?v:null}
@@ -1817,7 +1817,8 @@ Single-leg bridge test | Hamstrings | Heel on the floor, other leg straight. Cou
 Shoulder tap test | Shoulders | Push-up position, feet wide. Count how many times you can tap the opposite shoulder in 15 seconds. | | 1
 Dead hang test | Forearms | Hang from a bar with straight arms. Time it until your grip goes. | bar | 1
 Neck hold test | Neck | Lie on your back, chin tucked, head 2 cm off the floor. Time it until your chin pokes out. | | 1`;
-BPLIB.split('\n').forEach(l=>{const [n,m,c,k,w]=l.split('|').map(s=>s.trim());if(!EX[n])EX[n]={m:/^(Cardio|Mobility)$/.test(m)?m:guessM(n),c,alt:[]};if(w)EX[n].nw=1;EVX[n]=k?[k]:[]});
+// muscles first, then add them all: adding one at a time rebuilt the name index for every line
+BPLIB.split('\n').map(l=>{const a=l.split('|').map(s=>s.trim());return[...a.slice(0,1),EX[a[0]]?'':/^(Cardio|Mobility)$/.test(a[1])?a[1]:guessM(a[0]),...a.slice(2,5)]}).forEach(([n,m,c,k,w])=>{if(!EX[n])EX[n]={m,c,alt:[]};if(w)EX[n].nw=1;EVX[n]=k?[k]:[]});
 // One item: [when: 's' before the main work, 'e' after it, [choices, best first; ['name', reps for weeks 1-4] when it needs its own], sets for weeks 1-4, reps for weeks 1-4, rest, note]
 // legs:1 = tiring for the legs, so it stays off long, hard and race days and the day before them (bpDays). Moves in the other blocks are cut one by one (BPT). test = [exercise, unit]
 // The moves come from how people used the joint before shoes, chairs and soft food. Every block keeps at least one exercise with trial evidence behind it where
