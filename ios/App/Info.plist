@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleDisplayName</key><string>Delusional</string>
+<key>CFBundleURLTypes</key><array><dict><key>CFBundleURLSchemes</key><array><string>staydelusional</string></array></dict></array>
+<key>ITSAppUsesNonExemptEncryption</key><false/>
+<key>LSApplicationCategoryType</key><string>public.app-category.healthcare-fitness</string>
+<key>NSCameraUsageDescription</key><string>Take the photo that proves a workout or a meal, or scan a food barcode.</string>
+<key>NSMicrophoneUsageDescription</key><string>Hear your answers in a language lesson, or what you ate when you log food by voice.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Turn what you say into words, to check your answers in a language lesson or log your food.</string>
+<key>NSPhotoLibraryAddUsageDescription</key><string>Save a photo you took in the app to your library, when you choose to.</string>
+<key>NSHealthShareUsageDescription</key><string>Show your sleep, heart rate, steps, weight and workouts in the app and count them towards your day. Only you see them.</string>
+<key>UILaunchScreen</key><dict><key>UIColorName</key><string>Launch</string></dict>
+<key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
+<key>UIUserInterfaceStyle</key><string>Dark</string>
+</dict></plist>

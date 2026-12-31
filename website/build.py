@@ -134,6 +134,19 @@ if '--ios' in sys.argv:
         shutil.copy(lib, IOS / 'supabase.min.js')
         swap(SUPABASE_JS, 'supabase.min.js')
     (IOS / 'index.html').write_text(page)
+    # the barcode reader too: the website fetches it when it's first needed, but an app may not download code
+    shutil.copy(ROOT / 'ios' / 'vendor' / 'zxing.min.js', IOS / 'zxing.min.js')
+    fu = (IOS / 'fuel.html').read_text(); old = "'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'"
+    assert fu.count(old) == 1; (IOS / 'fuel.html').write_text(fu.replace(old, "'zxing.min.js'"))
+    # speaking and hearing go through the phone's own recogniser (ios/App/Voice.swift), so the languages page may use the microphone in the app
+    shutil.copy(WEB / 'voice.js', IOS / 'voice.js')
+    lg = (IOS / 'lang.html').read_text(); old = "&&!(window.SDN||top_&&(()=>{try{return parent.SDN}catch(e){return 0}})())"
+    assert lg.count(old) == 1; (IOS / 'lang.html').write_text(lg.replace(old, ''))
+    # links in emails open in a browser, which can't open the app's own pages: send those to the website
+    au = (IOS / 'auth.js').read_text(); site = "'https://alexmcfatty.github.io/main-character/'"
+    for old, now in (('emailRedirectTo: here', 'emailRedirectTo: ' + site), ("new URL('reset.html', here)", f"new URL('reset.html', {site})")):
+        assert au.count(old) == 1; au = au.replace(old, now)
+    (IOS / 'auth.js').write_text(au)
     # the betting course isn't in the iPhone app at all: Apple wants gambling apps from registered companies only
     v = (IOS / 'vault.html').read_text()
     a, b = v.index('// ---------- matched betting course'), v.index('// ---------- this week')
@@ -142,6 +155,9 @@ if '--ios' in sys.argv:
     (IOS / 'vault.html').write_text(v)
     for f in IOS.rglob('*.html'):
         assert not re.search(r'matched.?bet|bookmaker|betstop|1800 858', f.read_text(), re.I), f'{f.name} still mentions betting'
+    for f in [*IOS.rglob('*.html'), *IOS.rglob('*.js')]:   # nothing in the app may fetch a script from the internet
+        for u in re.findall(r"""(?:src\s*=\s*|_SRC\s*=\s*|import\()['"](https?://[^'"]+)""", f.read_text()):
+            assert re.search(r'\.(png|jpe?g|webp|svg)(\?|$)', u) or '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"' in f.read_text(), f'{f.name} fetches code: {u}'
     todo = [m for ok, m in ((lib.exists(), 'ios/vendor/supabase.min.js is missing (the app would download code, which Apple rejects)'),
                             ('example.com' not in CONTACT_EMAIL, 'CONTACT_EMAIL is still the placeholder')) if not ok]
     print('iPhone copy in ios/www.', 'NOT READY FOR THE STORE: ' + '; '.join(todo) if todo else 'Ready for Xcode.')

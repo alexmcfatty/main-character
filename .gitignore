@@ -12,3 +12,7 @@ training/backups/
 online-10k/
 reports/
 research_notes/
+
+# the iPhone app: www is built (website/build.py --ios)
+ios/www/
+ios/build/
