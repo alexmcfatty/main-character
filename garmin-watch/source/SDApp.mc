@@ -59,6 +59,7 @@ class SDView extends WatchUi.View {
     private var _failed as Boolean = false;  // the last run didn't load
     private var _gymFor as Dictionary or Null = null; // the gym session whose exercises are on their way
     private var _gymGo as Boolean = false;   // ...and START was pressed, so open it when they land
+    private var _gymLook as Boolean = false; // ...tapped instead: show what's in it first
     private var _gymTried as Array = [];     // versions already asked for, so a failure isn't repeated
 
     function initialize() {
@@ -429,7 +430,7 @@ class SDView extends WatchUi.View {
         if (_loading && !_quiet || _after != null) { return; }
         if (_runs.size() == 0) { if (_code == null) { say("Loading..."); } refresh(); return; }
         if ((_runs[_at] as Dictionary)["z"] != null) { return; }  // a rest day, or already done
-        if ((_runs[_at] as Dictionary)["q"] != null) { openGymOf(_runs[_at] as Dictionary); return; }
+        if ((_runs[_at] as Dictionary)["q"] != null) { _gymLook = false; openGymOf(_runs[_at] as Dictionary); return; }
         if (!System.getDeviceSettings().phoneConnected) { openSaved(_runs[_at] as Dictionary, "Connect your phone"); return; }
         // outside or indoors? 25 m or 50 m pool? Ask before loading
         var r = _runs[_at] as Dictionary, c = r["c"];
@@ -451,6 +452,17 @@ class SDView extends WatchUi.View {
         if (!System.getDeviceSettings().phoneConnected) { openSaved(r, "Connect your phone"); return; }
         load(0);
     }
+    // a tap shows what's in a gym session before anything is recorded. START is what starts it, so a stray touch can't
+    function tap() as Void {
+        if (_runs.size() == 0 || (_runs[_at] as Dictionary)["q"] == null || (_runs[_at] as Dictionary)["z"] != null) { start(); return; }
+        if (_loading && !_quiet || _after != null) { return; }
+        _gymLook = true;
+        openGymOf(_runs[_at] as Dictionary);
+    }
+    private function go(r as Dictionary, list as Array) as Void {
+        say("");
+        if (_gymLook) { lookGym(r["i"] as String, r["n"] as String, list); } else { startGym(r["i"] as String, r["n"] as String, list, null); }
+    }
     // the exercises kept on the watch: {session id => [version, name, exercises]}
     private function guides() as Dictionary {
         var g = Application.Storage.getValue("guides");
@@ -462,7 +474,7 @@ class SDView extends WatchUi.View {
     }
     private function openGymOf(r as Dictionary) as Void {
         var g = guide(r, true);
-        if (g != null) { say(""); startGym(r["i"] as String, r["n"] as String, g[2] as Array); return; }
+        if (g != null) { go(r, g[2] as Array); return; }
         if (System.getDeviceSettings().phoneConnected) {
             _gymGo = true;
             say("Loading...");
@@ -471,7 +483,7 @@ class SDView extends WatchUi.View {
         }
         // no phone: an older version of the session is better than none
         g = guide(r, false);
-        if (g != null) { say(""); startGym(r["i"] as String, r["n"] as String, g[2] as Array); return; }
+        if (g != null) { go(r, g[2] as Array); return; }
         say("Connect your phone");
     }
     // the week's gym sessions are fetched ahead of time, one after another, so the phone isn't needed at the gym
@@ -690,7 +702,14 @@ class SDChoice extends WatchUi.Menu2InputDelegate {
 class SDDelegate extends WatchUi.BehaviorDelegate {
     private var _view as SDView;
     function initialize(v as SDView) { BehaviorDelegate.initialize(); _view = v; }
-    function onSelect() as Boolean { _view.start(); return true; }
+    // a tap and the START button do different things on a gym day, so neither is handled as "select": onKey and onTap get them
+    function onSelect() as Boolean { return false; }
+    function onKey(k as WatchUi.KeyEvent) as Boolean {
+        if (k.getKey() != WatchUi.KEY_ENTER && k.getKey() != WatchUi.KEY_START) { return false; }
+        _view.start();
+        return true;
+    }
+    function onTap(t as WatchUi.ClickEvent) as Boolean { _view.tap(); return true; }
     function onMenu() as Boolean { _view.garmins(); return true; }
     function onNextPage() as Boolean { _view.move(1); return true; }
     function onPreviousPage() as Boolean { _view.move(-1); return true; }

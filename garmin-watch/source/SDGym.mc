@@ -625,6 +625,7 @@ class SDGymView extends WatchUi.View {
         if (gym.phase == PH_REST) { m.addItem(new WatchUi.MenuItem("Add 30 s rest", null, :more, null)); }
         if (gym.canUndo()) { m.addItem(new WatchUi.MenuItem("Undo last set", null, :undo, null)); }
         if (!end) {
+            if ((gym.cur()[E_NOTE] as String).length() > 0) { m.addItem(new WatchUi.MenuItem("Notes", gym.cur()[E_NAME] as String, :note, null)); }
             m.addItem(new WatchUi.MenuItem("Skip exercise", gym.cur()[E_NAME] as String, :skip, null));
             m.addItem(new WatchUi.MenuItem("Finish and save", null, :save, null));
         }
@@ -713,9 +714,38 @@ class SDGymMenu extends WatchUi.Menu2InputDelegate {
         else if (id == :more) { g.moreRest(); }
         close();
         if (id == :program) { _v.program(); }
+        else if (id == :note) {
+            var n = new SDNote(g.cur()[E_NAME] as String, g.cur()[E_NOTE] as String);
+            WatchUi.pushView(n, new SDNoteDelegate(), WatchUi.SLIDE_UP);
+        }
         else if (id == :last) { _v.change(g.lastSet()); }
         else if (id == :this) { _v.change(g.at); }
     }
+}
+
+// ---------- the plan's note on an exercise, in full. Any button closes it ----------
+class SDNote extends WatchUi.View {
+    private var _n as String;
+    private var _t as String;
+    function initialize(n as String, t as String) { View.initialize(); _n = n; _t = t; }
+    function onUpdate(dc as Graphics.Dc) as Void {
+        var w = dc.getWidth(), h = dc.getHeight(), j = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER, fonts = [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], t = null;
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+        dc.clear();
+        var f = fonts[2];
+        for (var i = 0; i < 3 && t == null; i++) { f = fonts[i]; t = Graphics.fitTextToArea(_t, f, w * 74 / 100, h * 56 / 100, i == 2); }
+        dc.setColor(C_ORANGE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w / 2, h * 15 / 100, Graphics.FONT_XTINY, _n.length() > 20 ? _n.substring(0, 20) as String : _n, j);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        if (t != null) { dc.drawText(w / 2, h * 52 / 100, f, t, j); }
+    }
+}
+class SDNoteDelegate extends WatchUi.InputDelegate {
+    function initialize() { InputDelegate.initialize(); }
+    private function close() as Boolean { WatchUi.popView(WatchUi.SLIDE_DOWN); return true; }
+    function onKey(k as WatchUi.KeyEvent) as Boolean { return close(); }
+    function onTap(t as WatchUi.ClickEvent) as Boolean { return close(); }
+    function onSwipe(s as WatchUi.SwipeEvent) as Boolean { return close(); }
 }
 
 // ---------- one set's reps and weight ----------
@@ -842,10 +872,37 @@ class SDCarryOn extends WatchUi.Menu2InputDelegate {
     }
 }
 
-function startGym(id as String, name as String, list as Array) as Void {
+// what's in the session, before it starts. Picking an exercise starts there
+function lookGym(id as String, name as String, list as Array) as Void {
+    var g = new SDGym(id, name, list), m = new WatchUi.Menu2({ :title => name });
+    m.addItem(new WatchUi.MenuItem("Start", "Or pick where to begin", -1, null));
+    for (var i = 0; i < g.ex.size(); i++) {
+        var e = g.ex[i] as Array, n = e[E_SETS] as Number, w = g.what(g.stepFor(i));
+        m.addItem(new WatchUi.MenuItem(e[E_NAME] as String, (n > 1 ? n + " x " : "") + w, i, null));
+    }
+    WatchUi.pushView(m, new SDLook(id, name, list), WatchUi.SLIDE_UP);
+}
+class SDLook extends WatchUi.Menu2InputDelegate {
+    private var _id as String;
+    private var _n as String;
+    private var _l as Array;
+    function initialize(id as String, n as String, l as Array) { Menu2InputDelegate.initialize(); _id = id; _n = n; _l = l; }
+    function onSelect(item as WatchUi.MenuItem) as Void {
+        var i = item.getId() as Number;
+        WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
+        startGym(_id, _n, _l, i < 0 ? null : i);
+    }
+}
+
+// from: the exercise to begin at, or null for the first
+function startGym(id as String, name as String, list as Array, from as Number or Null) as Void {
     SDGym.leftOver(id);
     var g = new SDGym(id, name, list), k = SDGym.halfDone(id, g.size());
-    if (k == null) { openGym(g); return; }
+    if (k == null) {
+        if (from != null) { g.jump(from); }
+        openGym(g);
+        return;
+    }
     var m = new WatchUi.Menu2({ :title => "Halfway done" });
     m.addItem(new WatchUi.MenuItem("Carry on", null, :on, null));
     m.addItem(new WatchUi.MenuItem("Start again", null, :fresh, null));
