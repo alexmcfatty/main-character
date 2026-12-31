@@ -2324,9 +2324,11 @@ const ENDW=/run|ride|bike|cycl|swim|rowing|erg|walk|hike|jog|stair|interval|temp
 const isEnd=e=>{const t=e.n+' '+(e.reps||''),dist=/\d\s*(km|mi|min|h|hr|hours?)\b/i.test(String(e.reps||''))||/\d\s*(km|mi)\b/i.test(e.n);return (ENDW.test(e.n)||dist)&&!(LIFT.test(e.n)&&!/rowing|erg/i.test(e.n))};
 const runMins=e=>{const t=e.n+' '+(e.reps||''),km=t.match(/(\d+(?:\.\d+)?)\s*km\b/i),h=t.match(/(\d+(?:\.\d+)?)\s*(h|hr|hours?)\b/i),m=t.match(/(\d+)\s*min/i);return km?+km[1]*5.5:(h?+h[1]*60:0)+(m?+m[1]:0)};
 const MOB=/mobility|stretch|yoga|foam roll|prehab|breath|walk(?!ing lunge)/i;
-function dayType(E,name){if(E.length&&E.every(e=>MOB.test(e.n))&&!E.some(e=>runMins(e)>=30))return 'rest';const end=E.filter(isEnd);
+function dayType(E,name){if(E.length&&E.every(e=>MOB.test(e.n))&&!E.some(e=>runMins(e)>=30))return 'rest';
+ // a few minutes of holds or feet work before the weights isn't cardio, and strides after an easy run don't make it a hard day
+ const end=E.filter(e=>isEnd(e)&&(ENDW.test(e.n)||runMins(e)>=15)),soft=e=>/^(easy|recovery)\b/i.test(e.n),nt=e=>String(e.note||'').replace(/\d+\s*x\s*\d+\s*(s|secs?|seconds?|m)?\s*(fast |relaxed |easy )?strides?/gi,'');
  if(/^race day/i.test(name)||end.some(e=>/^(long |back-to-back|medium-long)|\blong\b/i.test(e.n+' '+name)||runMins(e)>=90))return 'long';
- if(end.some(e=>/interval|tempo|threshold|sprint|race-?pace|\bmp\b|marathon pace|vo2|sweet spot|compromised|simulation|shuttle|fast run|fartlek|hills?\b|repeats|progression|\d+\s*x\s*\d/i.test(e.n+' '+e.note+' '+(e.reps||''))&&!/^strides/i.test(e.n)))return 'hiit';
+ if(end.some(e=>!soft(e)&&/interval|tempo|threshold|sprint|race-?pace|\bmp\b|marathon pace|vo2|sweet spot|compromised|simulation|shuttle|fast run|fartlek|hills?\b|repeats|progression|\d+\s*x\s*\d/i.test(e.n+' '+nt(e)+' '+(e.reps||''))&&!/^strides/i.test(e.n)))return 'hiit';
  const strN=E.length-end.length;return end.length&&(strN===0||end.some(e=>runMins(e)>=30))?'cardio':strN?'strength':end.length?'cardio':'strength'}
 const WDI=n=>{const m=String(n||'').match(/^\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\b/i);return m?['mon','tue','wed','thu','fri','sat','sun'].indexOf(m[1].toLowerCase()):-1};
 const TYPEN={long:'long session',hiit:'hard session',strength:'strength',cardio:'easy cardio'};
@@ -2400,10 +2402,13 @@ function publishWeek(){try{const p=prog();if(!p||!S.active)return;let cur=null;t
  const lay=lab.map(i=>i>=0?i:(free.length?free.shift():spare.shift()));
  const keep=cur&&(cur.src==='forge'||cur.src==='manual');
  const RANK={long:4,hiit:3,cardio:2,strength:1},out=[...Array(7)].map((_,i)=>({type:'rest',time:(keep&&cur.days&&cur.days[i]&&cur.days[i].time)||'',dur:''}));
- ds.forEach((d,k)=>{const i=lay[k];if(i==null||i<0||i>6)return;const E=exsFor(p,a.week,k),t=dayType(E,d[0]),m=estMins(E),o=out[i];
+ ds.forEach((d,k)=>{const i=lay[k];if(i==null||i<0||i>6)return;const E=exsFor(p,a.week,k),t=dayType(E,d[0]),m=estMins(E),o=out[i],h=(/^\s*[a-z]+\s+(am|pm)\b/i.exec(d[0])||[])[1]||'',big=o.type==='rest'||RANK[t]>RANK[o.type];
   if(t==='rest'){o.mob=1;return}
-  if(o.type==='rest'){o.type=t;o.dur=String(m)}else{o.dur=String((+o.dur||0)+m);const lo=RANK[t]>RANK[o.type]?o.type:t;if(RANK[t]>RANK[o.type])o.type=t;o.also=[...new Set([...(o.also||[]),TYPEN[lo]])]}});
- out.forEach(o=>{if(o.type!=='rest'&&!o.time)o.time=o.type==='long'?'07:00':'17:30';if(o.type==='rest'){o.dur='';if(o.mob)o.note='Mobility'}if(o.mob&&o.type!=='rest')(o.also=o.also||[]).push('mobility');delete o.mob;if(o.also){o.note='Also: '+o.also.join(', ');delete o.also}});
+  
+  // a morning run and an evening gym session are two things: the day's time and length are the main one's
+  const apart=o.h&&h&&o.h!==h.toLowerCase();if(big&&h)o.h=h.toLowerCase();
+  if(o.type==='rest'){o.type=t;o.dur=String(m)}else{o.dur=apart?big?String(m):o.dur:String((+o.dur||0)+m);const lo=RANK[t]>RANK[o.type]?o.type:t;if(RANK[t]>RANK[o.type])o.type=t;o.also=[...new Set([...(o.also||[]),TYPEN[lo]])]}});
+ out.forEach(o=>{if(o.type!=='rest'&&(!o.time||/^(07:00|17:30)$/.test(o.time)))o.time=o.h?o.h==='am'?'07:00':'17:30':o.type==='long'?'07:00':'17:30';delete o.h;if(o.type==='rest'){o.dur='';if(o.mob)o.note='Mobility'}if(o.mob&&o.type!=='rest')(o.also=o.also||[]).push('mobility');delete o.mob;if(o.also){o.note='Also: '+o.also.join(', ');delete o.also}});
  const w={v:1,src:'forge',pid:p.id,week:a.week,days:out};const strip=x=>JSON.stringify({...x,updated:0});if(cur&&strip(cur)===strip(w))return;
  w.updated=Date.now();localStorage.setItem('hub.week.v1',JSON.stringify(w))}catch(e){}}
 // today's own sessions and which are still to do, worked out on a copy so nothing moves: a two-session day is only done when both are
