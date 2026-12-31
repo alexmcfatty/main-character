@@ -1642,19 +1642,40 @@ function lpCred(date){const T=logDay();if(date===T)return {k:'today',t:'Counts l
  return c.late?{k:'history',t:c.cap?'You have already back-dated 2 sessions this week, so this one goes into your history, progress and bests, without XP or streak.':'Saved to your history, progress and bests. Sessions older than yesterday don\'t earn XP or streak.'}:{k:'full',t:'Counts in full for yesterday (no photo bonus for back-dated sessions).'}}
 let LP=null;
 // "Bench 80kg 3x8, squat 100x5, 100x5, chin ups 10 8 6" typed after a gym session, read into sets of weight and reps
+// people also talk to this box with the keyboard's microphone: "bench eighty kilos for three sets of eight, then one single at a hundred"
+function liftWords(t){const U={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19},T={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90},u=Object.keys(U).join('|'),n=Object.keys(T).join('|'),n1='one|two|three|four|five|six|seven|eight|nine';
+ const lo=x=>{const w=String(x||'').toLowerCase().split(/[\s-]+/).filter(Boolean);return w.reduce((a,q)=>a+(U[q]||T[q]||0),0)},low=`(?:(?:${n})(?:[\\s-]+(?:${n1})\\b)?|(?:${u}))`;
+ return String(t||'').replace(/[’]/g,"'")
+  .replace(new RegExp(`\\b(${n1}|a|\\d)[\\s-]+hundred(?:\\s+(?:and\\s+)?(${low}))?\\b`,'gi'),(m,a,b)=>(/^\d$/.test(a)?+a:/^a$/i.test(a)?1:U[a.toLowerCase()])*100+lo(b))
+  .replace(new RegExp(`\\bone[\\s-]+((?:${n})(?:[\\s-]+(?:${n1})\\b)?)\\b`,'gi'),(m,b)=>100+lo(b))
+  .replace(new RegExp(`\\b(?:(?:${n})(?:[\\s-]+(?:${n1}))?|(?!one\\b)(?:${u}))\\b`,'gi'),m=>lo(m))
+  .replace(/\bone(?=\s+(?:set|rep|single|by|x)\b)|(\b(?:for|of|by|x|times)\s+)one\b(?!\s+[a-z])/gi,(m,a)=>(a||'')+1)
+  .replace(/(\d+)\s+point\s+(\d+)/gi,'$1.$2').replace(/(\d+) and a half\b/gi,'$1.5')
+  .replace(/\.\s+(?=\d)/g,' ').replace(/\b1 minute\b/gi,'60 seconds')
+  .replace(/\b(\d+)\s*(secs?|seconds?|s)\s*(?:,|for)?\s*(\d+)\s*(?:times|sets?)\b/gi,(m,a,b,c,i,q)=>b!=='s'||/plank|hold|hang|sit/i.test(q.slice(Math.max(0,i-30),i))?c+'x'+a:m).replace(/\b(\d+)\s*reps?\s*,?\s*(\d+)\s*times\b/gi,'$2x$1')
+  .replace(/\bfor (?:a |1 )?(single|double|triple)\b/gi,(m,a)=>'x '+{single:1,double:2,triple:3}[a.toLowerCase()])
+  .replace(/(\d)\s*,?\s*(?:and\s+)?then\s+(?:up to\s+)?(?=\d)/gi,'$1, ')
+  .replace(/\b(\d+(?:\.\d+)?\s*(?:kgs?|kilos?|lbs?))\s*,?\s*(?:for\s+)?(\d{1,3})\s*reps?\b/gi,'$1 x $2')
+  .replace(/\b(\d{2,3}(?:\.\d+)?) for (\d{1,2})\b(?!\s*(?:sets?|x|by|min|sec))/gi,'$1x$2')}
+// "3 sets of 10 lateral raises with 10 kilos" and "a single at 120 on bench" say the exercise last: put it first
+const liftTurn=l=>{let m;l=l.replace(/^(?:(?:and|then|next|also|today|so|after that|first|i|we|started with|finished with|finished|did|my|some|worked up to|got|hit)\s+)+(?=\S)/i,'');
+ if(m=/^(?:a |1 )?(single|double|triple)\s+(?:at|@|with|of)\s*(\d+(?:\.\d+)?)\s*(?:kgs?|kilos?|lbs?)?\s+(?:on|in|for)\s+(?:the\s+)?([a-z].+)$/i.exec(l))return `${m[3]} ${m[2]}x${{single:1,double:2,triple:3}[m[1].toLowerCase()]}`;
+ if(m=/^(\d{1,2})\s*(?:sets?\s*(?:of|x)?|x|by)\s*(\d{1,3})(?:\s*reps?)?(?:\s+(?:of|on))?\s+([a-z][a-z' -]*?)(?:\s*(?:,|with|at|@|using)?\s*(\d.*))?$/i.exec(l))if(!/^(?:kgs?|kilos?|lbs?|reps?|sets?|at|with|x|by|sec|min)/i.test(m[3]))return `${m[3]} ${m[1]}x${m[2]}${m[4]?' @ '+m[4]:''}`;
+ return l.replace(/^([a-z][a-z' -]+?)\s+(\d+(?:\.\d+)?)'?s\s*,?\s*(?=(?:for\s+)?\d+\s*(?:x|by|sets?))/i,'$1 @ $2 ')};
+const liftNm=x=>{const q=[x,x.replace(/-/g,' '),x.replace(/s$/,''),x.replace(/-/g,' ').replace(/s$/,'')],t=q.map(v=>exName(cap1(v))),k=t.findIndex((v,i)=>v!==cap1(q[i]));if(k>=0&&!t.some(v=>EX[v]))return t[k];return /^rows?$/i.test(x)?'Barbell row':t.find(v=>EX[v])||t[0]};
 function parseLifts(txt){const out=[],bad=[],K='(?:kgs?|kilos?|lbs?)';
- const P0=String(txt||'').replace(/[×✕]/g,'x').replace(/\b(?:and|then)\b(?=\s+[a-z]{3})/gi,'\n').split(/\n|;|\.\s+(?=[A-Za-z])/),parts=[];
+ const P0=liftWords(txt).replace(/[×✕]/g,'x').replace(/\b(?:and|then)\b(?=\s+[a-z]{3})/gi,'\n').split(/\n|;|\.\s+(?=[A-Za-z])/),parts=[];
  for(const l of P0){let cur='';for(const x of l.split(/,/)){if(cur&&/^\s*[a-z]{2}/i.test(x)&&/\d/.test(cur)&&!/^\s*(?:x|reps?|sets?|kg|at|each|per|bodyweight|bw|rpe)\b/i.test(x)){parts.push(cur);cur=x}else cur+=(cur?', ':'')+x}parts.push(cur)}
- for(let l of parts){l=l.replace(/^[\s>*•◦\-–—]+|^\s*\d{1,2}[.)]\s+/g,'').trim();if(!l)continue;
+ for(let l of parts){l=liftTurn(l.replace(/^[\s>*•◦\-–—]+|^\s*\d{1,2}[.)]\s+/g,'').trim());if(!l)continue;
   const q=/^([a-z][a-z0-9'’()\/ .&-]*?[a-z)])\s*(?:[:=–-]\s*)?(?=(?:@|\bat\b|\bfor\b|\bx\b)?\s*\d|\bbw\b|\bbodyweight\b)(.*)$/i.exec(l);if(!q){bad.push(l);continue}
-  const n=exName(cap1(q[1].trim()));let r=' '+q[2].toLowerCase().replace(/\brpe\s*\d+(?:\.\d)?|\brest\b.*$/g,' ').replace(/\bby\b/g,'x').replace(/\*/g,'x')+' ',S0=[],W='';
+  const n=liftNm(q[1].trim());let r=' '+q[2].toLowerCase().replace(/\brpe\s*\d+(?:\.\d)?|\brest\b.*$/g,' ').replace(/\bby\b/g,'x').replace(/\*/g,'x')+' ',S0=[],W='';
   const num='(\\d+(?:\\.\\d+)?)',push=(w,rp,c)=>{for(let i=0;i<Math.min(c,12);i++)S0.push([w,rp])};
   /* 3 sets of 8 */r=r.replace(/(\d{1,2})\s*sets?\s*(?:of|x)?\s*(\d{1,3})(?:\s*reps?)?/g,'$1x$2');
   /* 80kg x 8 x 3 */r=r.replace(new RegExp(num+'\\s*'+K+'\\s*x\\s*(\\d{1,3})\\s*x\\s*(\\d{1,2})\\b','g'),(m,w,a,b)=>{push(w,a,+b);return ' '});
   /* 3x8x80 and 80x8x3 */r=r.replace(new RegExp(num+'\\s*x\\s*(\\d{1,3})\\s*x\\s*'+num+'\\s*'+K+'?','g'),(m,a,b,c)=>{if(+c>12||+c>=+a)push(c,b,+a);else push(a,b,+c);return ' '});
   /* 80kg x 8 */r=r.replace(new RegExp(num+'\\s*'+K+'\\s*(?:x|for)\\s*(\\d{1,3})(?!\\s*x|\\d)','g'),(m,w,a)=>{push(w,a,1);return ' '});
   const wm=new RegExp('(?:@|\\bat\\b)\\s*'+num+'\\s*'+K+'?|'+num+'\\s*'+K).exec(r);if(wm){W=wm[1]||wm[2];r=r.replace(wm[0],' ')}
-  const pairs=[...r.matchAll(/(\d+(?:\.\d+)?)\s*x\s*(\d{1,3})/g)];pairs.forEach(m=>{const a=+m[1],b=m[2];if(!W&&(a>8||a%1))push(m[1],b,1);else push(W,b,a)});r=r.replace(/(\d+(?:\.\d+)?)\s*x\s*(\d{1,3})/g,' ');
+  const pairs=[...r.matchAll(/(\d+(?:\.\d+)?)\s*x\s*(\d{1,3})/g)];pairs.forEach(m=>{const a=+m[1],b=m[2];if(!W&&a<=15&&+b>=40&&!noW(n)&&!isBW(n))push(b,m[1],1);else if(!W&&(a>8||a%1))push(m[1],b,1);else push(W,b,a)});r=r.replace(/(\d+(?:\.\d+)?)\s*x\s*(\d{1,3})/g,' ');
   if(!S0.length){let L=(r.match(/\d+/g)||[]).map(Number);if(L.length>1&&!W&&L[0]>=20&&L[1]<=30&&!noW(n)){W=String(L[0]);L=L.slice(1)}L.filter(x=>x>0&&x<=300).forEach(x=>push(W,String(x),1))}
   if(!S0.length||S0.some(x=>+x[0]>1000||!(+x[1]>0))){bad.push(l);continue}
   const e=out.find(x=>x.n===n),Z=S0.slice(0,20).map(x=>[String(x[0]||''),String(x[1]),1]);e?e.sets.push(...Z):out.push({n,sets:Z})}
@@ -1680,7 +1701,7 @@ function lpRender(){if(!LP)return;const T=logDay();
  <p class="cred">Saved as planned. You can add your real weights and reps straight after.</p>`
  :`<label>Type</label><div class="lp-chips" role="group" aria-label="Type">${LPT.map(t=>`<button data-act="lptype" data-t="${t[0]}" aria-pressed="${LP.type===t[0]}">${t[1]}</button>`).join('')}</div>
  <label for="lp-n">Name (optional)</label><input id="lp-n" value="${esc(LP.name)}" placeholder="${esc((LPT.find(t=>t[0]===LP.type)||LPT[5])[2])}" maxlength="60">
- ${LP.type==='gym'?`<label for="lp-l">What did you lift? (optional)</label><textarea id="lp-l" rows="4" placeholder="Bench 80 kg 3x8&#10;Squat 100x5, 105x5, 110x3&#10;Chin ups 10, 8, 6">${esc(LP.lifts)}</textarea><div id="lp-lp" aria-live="polite">${LP.lifts?liftPrev():''}</div>`:''}
+ ${LP.type==='gym'?`<label for="lp-l">What did you lift? (optional)</label><textarea id="lp-l" rows="4" placeholder="Bench 80 kg 3x8&#10;Squat 100x5, 105x5, 110x3&#10;Or just say it: tap the mic on your keyboard">${esc(LP.lifts)}</textarea><div id="lp-lp" aria-live="polite">${LP.lifts?liftPrev():''}</div>`:''}
  <div class="lp-grid"><div><label for="lp-m">Minutes</label><input id="lp-m" inputmode="numeric" value="${esc(LP.mins)}" placeholder="45"></div>${/run|ride|swim/.test(LP.type)?`<div><label for="lp-k">Distance (km)</label><input id="lp-k" inputmode="decimal" value="${esc(LP.km)}" placeholder="8"></div>`:''}</div>${(o=>o?`<label>Your plan had ${esc(sName(o.n))}</label><div class="seg" role="group" style="margin-top:6px"><button data-act="lprep" data-v="" aria-pressed="${!LP.rep}">Extra session</button><button data-act="lprep" data-v="1" aria-pressed="${!!LP.rep}">Replaces it</button></div><p class="cred">${LP.rep?'Counts as that day\'s training. Your plan moves on.':'That session stays open, so this alone doesn\'t finish the day.'}</p>`:'')(owed(LP.date))}`}
  <label for="lp-note">Notes (optional)</label><input id="lp-note" value="${esc(LP.note)}" placeholder="How it went" maxlength="200">
  <button class="btn wide" style="margin-top:16px" data-act="lpsave">Save session</button></div>`)}
