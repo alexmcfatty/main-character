@@ -569,12 +569,15 @@ function toolBody(e,i){const t=OPEN[i],D=draft(),w=parseFloat(D.ex[i].sets[0]?.[
  if(t==='swap'){const alts=[...new Set([...(e.n!==e.orig?[e.orig]:[]),...(EX[e.orig]?.alt||[]),...(EX[e.n]?.alt||[])])].filter(a=>a!==e.n&&swapOK(a,e.orig));return `Machine busy? Swap for the same movement. It sticks for this program until you swap back.<div class="alts">${alts.length?alts.map(a=>`<button data-act="swap" data-i="${i}" data-to="${esc(a)}">${esc(a)}${a===e.orig?' (original)':''}</button>`).join(''):'<span class="muted">No swaps listed for this one.</span>'}</div><div class="swapany"><label for="swq${i}" class="small">Or any exercise, even your own</label><input id="swq${i}" list="exlist" maxlength="60" placeholder="Type or pick an exercise" autocomplete="off"><div class="acts" style="margin-top:8px"><button class="btn ghost" data-act="swapany" data-i="${i}" data-scope="today">Just today</button>${e.added?'':`<button class="btn ghost" data-act="swapany" data-i="${i}" data-scope="prog">For this program</button>`}</div></div>`}
  if(t==='warm')return warm(e.n,w);
  if(t==='plates')return plates(w);return ''}
+// "Superset A1." means nothing to most people: name the exercise it's paired with instead
+function pairTxt(i,s){if(!/^Superset [A-F]\d\./.test(s))return s;const E=exsNow(),b=liveSets(E).find(b=>b.t&&b.s.flat().includes(i)),o=b?b.s.flat().filter(j=>j!==i).map(j=>E[j].n):[];return s.replace(/^Superset [A-F]\d\.\s*/,o.length?'Superset with '+o.join(' and ')+': one set of each, back and forth. ':'').trim()}
+const rpeSay=s=>{const m=String(s).match(/\bRPE (\d+(?:\.\d)?)(?:\s*[-–]\s*(\d+(?:\.\d)?))?/);if(!m||S.logs.filter(l=>!l.sample).length>7)return '';const a=10-m[1],b=m[2]?10-m[2]:a;if(a<0||b<0||a>5)return '';return a+b?`${m[0]} means stop when you could still do ${b<a?Math.floor(b)+' or '+Math.ceil(a):Number.isInteger(a)?a:Math.floor(a)+' or '+Math.ceil(a)} more.`:m[0]+' means everything you have.'};
 function exCard(e,i,D){
  const x=D.ex[i],h=hint(e),l=lastFor(e.n),nw=noW(e.n),bw=isBW(e.n),rr=range(e.reps),t=OPEN[i],q=itemView([e.n,e.sets,e.reps,e.rest,e.note]);
  const tb=(k,lab)=>`<button data-act="tool" data-i="${i}" data-t="${k}" aria-expanded="${t===k}">${lab}</button>`;
  return `<article class="box ex" id="ex${i}"><div class="ex-h"><div><h3>${esc(e.n)}</h3><div class="tags"><span class="tag">${esc(muscle(e.n))}</span>${e.added?`<span class="tag g">Added</span><button class="link small" data-act="rmex" data-k="${e.added-1}" style="margin-left:6px">Remove</button>`:e.sore?`<span class="tag g">Easier on your ${esc(soreNm(e.sore))}</span>`:e.today?`<span class="tag g">Swapped today</span>`:e.n!==e.orig?`<span class="tag g">Swapped</span>`:''}</div></div>
  <div class="tgt"><b>${esc(q.big)}</b></div></div>
- ${q.load||q.rest||q.detail?`<div class="cue">${q.load||q.rest?`<div><b>${esc(q.load)}</b><span>${esc(q.rest)}</span></div>`:''}${q.detail?`<p>${esc(q.detail)}</p>`:''}</div>`:''}
+ ${q.load||q.rest||q.detail?`<div class="cue">${q.load||q.rest?`<div><b>${esc(q.load)}</b><span>${esc(q.rest)}</span></div>`:''}${q.detail?`<p>${esc(pairTxt(i,q.detail))}</p>`:''}${i===0&&rpeSay(q.load)?`<p>${esc(rpeSay(q.load))}</p>`:''}</div>`:''}
  ${e.bp?moveArt(e.n):''}
  ${h&&rr?`<div class="hint ${h.cls}">${esc(h.t)}</div>`:''}
  ${lnRow(lastNote(e.n),`data-act="exhist" data-n="${esc(e.n)}"`,'Your last note')}
@@ -1688,6 +1691,7 @@ function lpSave(){const o={date:LP.date,note:LP.note,replaces:!!LP.rep};if(LP.mo
 // Hub hooks. forgeLogPast(o) logs a past or other session and returns {ok, id, date, name, pid, late, back, cap, advanced} or {ok:false, reason}.
 //  o = {date:'YYYY-MM-DD' (today back to 7 days), pid?, week?, day?, advance?, note?}  or  {date, activity:{type:'gym|run|ride|swim|sport|other', name?, mins?, km?}, note?}
 // forgeLogOptions(pid?, week?) lists the allowed dates with their credit, the programs, and the sessions of one week.
+window.forgeLogGym=d=>{lpOpen();LP.mode='free';LP.type='gym';LP.date=/^\d{4}-\d\d-\d\d$/.test(d||'')?d:logDay();lpRender();const l=$('lp-l');if(l){l.scrollIntoView({block:'center'});l.focus({preventScroll:true})}return true};
 window.forgeLogPast=o=>{const r=logPast(o);if(r.ok&&!QUIET){try{show(VIEW)}catch(e){}}return r};
 window.forgeLogOptions=(pid,week)=>{const T=logDay(),p=byId(pid||S.active.pid)||prog(),w=Math.min(Math.max(1,+week||(p.id===S.active.pid?S.active.week:1)),p.weeks);
  return {today:T,dates:[...Array(8)].map((_,i)=>{const d=addDay(T,-i);return {date:d,credit:lpCred(d).k}}),active:{pid:S.active.pid,week:S.active.week,day:S.active.day},

@@ -424,6 +424,7 @@ footer{margin-top:24px;font-size:12px;color:var(--dim)}
 .sw[aria-checked=true]{background:color-mix(in srgb,var(--c,var(--brass)) 35%,#000);border-color:var(--c,var(--brass))}
 .sw[aria-checked=true]::after{left:25px;background:var(--c,var(--brass))}
 :root[data-theme=light] .sw[aria-checked=true]{background:var(--c,var(--brass))}:root[data-theme=light] .sw[aria-checked=true]::after{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.ifp{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}.ifp b{color:var(--c);font-weight:600}.ifp input{width:100%;min-width:0}.ifr{display:flex;gap:8px;align-items:center}.ifr label{display:flex;align-items:center;gap:8px;flex:1;min-width:0;font-size:14px;color:var(--mut,#9b9fa7)}.ifr input{flex:1;max-width:150px}
 .cd{display:grid;grid-template-columns:minmax(0,1fr) 110px 70px 44px;gap:6px;align-items:center;margin-top:6px}
 .cd input,.cd select{min-height:40px;padding:6px 8px;font-size:14px}
 @media(max-width:480px){.cd{grid-template-columns:minmax(0,1fr) 90px 44px}.cd input[data-f=xp]{display:none}}
@@ -962,7 +963,7 @@ footer{line-height:1.55}
 <div id="siegecta"></div>
 <div id="pushcta"></div>
 <div id="startcta"></div>
-<details class="more" id="fulllist"><summary><b>Full list</b> · every task and what it pays</summary><div id="quests"></div><div class="sweep" id="sweep"></div></details>
+<details class="more" id="fulllist"><summary><b>Full list</b>&nbsp;· every task and what it pays</summary><div id="quests"></div><div class="sweep" id="sweep"></div></details>
 </div>
 <div id="arcbox"></div><div id="whybox"></div>
 <div id="debrief"></div>
@@ -1300,6 +1301,7 @@ const FLOOR={forge:'Two minutes: 20 squats, or a walk round the block',lab:'Eat 
 const FLOORMAX=4,FLOORXP=25;
 const floorsIn=m=>Object.keys(G.floor||{}).filter(d=>d.startsWith(m)&&G.floor[d]).length;
 function floorOK(){const d=today();if((G.floor||{})[d])return{ok:false,on:true};if((G.floor||{})[addD(d,-1)])return{ok:false,why:'Never two in a row. Yesterday was a floor day.'};const n=floorsIn(d.slice(0,7));if(n>=FLOORMAX)return{ok:false,why:'All 4 floor days used this month.'};return{ok:true,left:FLOORMAX-n}}
+const IFX={lab:['I finish dinner',"pack tomorrow's lunch"],dojo:['my alarm goes off','make the bed'],vault:['I sit down with coffee','do one 50-minute block'],sanctum:['I get into bed','write three good things'],engine:['I finish lunch','walk for 15 minutes']};
 // If-then plans: "When I get home, gym bag straight to the car." Done within 90 minutes of the planned time = +15% of that zone's XP.
 const PLANWIN=90,PLANB=.15;
 const planOf=z=>{const p=(G.plans||{})[z];return p&&p.t?p:null};
@@ -1379,7 +1381,7 @@ const TUT=[
 const TOURS={
  forge:[['#v-today .two, #v-today .hero, #v-today .restd','Today\'s session is always first','Open the Forge and it\'s here. Type your weight and reps, tick each set, then finish. Use the arrows to look back or see what\'s coming.'],
   ['#t-plan','See the whole program','One week at a time. Tap a session for the details, or the week to jump ahead.'],
-  ['#t-programs','Change it any time','Pick another program, or bring in your own plan from Claude.']],
+  ['#t-programs','Change it any time','Pick another program, or paste in your own from your notes or a coach.']],
  lab:[['#sayOpen, #logOpen, #vt-today','Log what you eat','Tap Say what you ate and just talk. It asks about anything you missed. You can also search a food or scan a barcode.'],
   ['#vt-plan','Meals sorted for you','A day of eating that fits your target, with recipes.'],
   ['#vt-setup','Make it yours','Set your diet, your budget and the foods you won\'t eat. The plan sticks to it.']],
@@ -1583,7 +1585,7 @@ const ACH=[
  ['perf','hq','Clean sweep','Clear every directive in a day',s=>[s.perfect,1]],
  ['perf7','hq','Seven sweeps','7 clean sweeps',s=>[s.perfect,7]],
  ['all4','hq','Full spectrum','Earn XP in every zone you run, in one day',s=>[+s.allOn,1]],
- ['boss','hq','Target down','Neutralise a weekly target',s=>[s.bosses,1]],
+ ['boss','hq','Target down','Hit a weekly target',s=>[s.bosses,1]],
  ['l10','hq','Double digits','Reach level 10',s=>[s.lv,10]],
  ['l20','hq','Commander','Reach level 20',s=>[s.lv,20]],
  ['l30','hq','Main character','Reach level 30',s=>[s.lv,30]],
@@ -1699,8 +1701,8 @@ function render(silent){
  const zw={};ZK.forEach(z=>zw[z]=0);S.ev.forEach(e=>{if(wkStart(e.date)===w)zw[e.z]+=e.xp});
  const col=down?'var(--lock)':'var(--blood)';
  $('boss').innerHTML=`<svg class="reticle" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="38" fill="none" stroke="${col}" stroke-width="1.5"/><circle cx="48" cy="48" r="22" fill="none" stroke="${col}" stroke-width="1"/><path d="M48 2v20M48 74v20M2 48h20M74 48h20" stroke="${col}" stroke-width="1.5"/>${down?'<path d="M30 30l36 36M66 30L30 66" stroke="var(--brass)" stroke-width="3"/>':'<circle cx="48" cy="48" r="3" fill="var(--blood)"/>'}</svg>
- <div class="code">Weekly target · ${left} day${left>1?'s':''} left</div><div class="name">${tone()>1?esc(tg[0]):'This week'}</div><p class="muted" style="margin:6px 0 0">${tone()>1?esc(tg[1])+' Every XP you earn this week counts against it. Neutralise it for +300 XP.':'Every XP you earn this week counts toward it. Hit it for +300 XP.'}</p>
- <div class="hp"><i style="width:${100-bx/T*100}%"></i></div><div class="hpl"><span>${down?hy('Hit','Neutralised'):hy('To go','Resistance')}</span><span>${down?'+300 XP banked':(T-bx).toLocaleString()+' of '+T.toLocaleString()+' left'}</span></div>
+ <div class="code">Weekly target · ${left} day${left>1?'s':''} left</div><div class="name">${tone()>1?esc(tg[0]):'This week'}</div><p class="muted" style="margin:6px 0 0">${tone()>1?esc(tg[1])+' Every XP you earn this week counts against it. Hit it for +300 XP.':'Every XP you earn this week counts toward it. Hit it for +300 XP.'}</p>
+ <div class="hp"><i style="width:${100-bx/T*100}%"></i></div><div class="hpl"><span>${down?'Hit':hy('To go','Resistance')}</span><span>${down?'+300 XP banked':(T-bx).toLocaleString()+' of '+T.toLocaleString()+' left'}</span></div>
  <div class="dmg">${ZVON().map(z=>`<div style="--c:var(--${z})"><b>${both(zw,z).toLocaleString()}</b><span>${Z[z].a}</span></div>`).join('')}</div>`;
  $('attrs').innerHTML=ZVON().map(z=>{const x=both(S.zx,z),l=alvOf(x),p=(x-acum(l))/(acum(l+1)-acum(l));return `<a class="attr" href="#${z}" style="--c:var(--${z})"><div><div class="t"><b>${Z[z].a}</b><span class="muted">${x.toLocaleString()} XP</span></div><div class="m"><i style="width:${p*100}%"></i></div></div><span class="lvn">${l}</span></a>`}).join('');
  const days=[...Array(7)].map((_,i)=>addD(w,i)),lastw=days.map(d=>addD(d,-7));
@@ -1716,7 +1718,7 @@ function render(silent){
  $('demobar').hidden=!DEMO;
  renderLabs();renderBody();renderStrava();renderGarmin();renderAcct();renderDebrief();renderArc();renderRecapCard();
  $('monthbox').innerHTML=labOn('month')?`<div style="margin-bottom:14px">${inl('month')}</div>`:'';
- $('divbox').innerHTML=labOn('divs')?(()=>{try{const d=divisionOf(S);return `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap"><span><span class="small muted">Division</span> <b class="hud" style="font-size:20px;color:var(--brass)">${d.name}</b></span><span class="small muted">${d.now.length>=3?'Top third moves up, bottom third drops':'Neutralise your weekly target to move up'}${d.last==='up'?' · promoted last week':d.last==='down'?' · dropped last week':''}</span></div>`}catch(e){return ''}})():'';
+ $('divbox').innerHTML=labOn('divs')?(()=>{try{const d=divisionOf(S);return `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap"><span><span class="small muted">Division</span> <b class="hud" style="font-size:20px;color:var(--brass)">${d.name}</b></span><span class="small muted">${d.now.length>=3?'Top third moves up, bottom third drops':'Hit your weekly target to move up'}${d.last==='up'?' · promoted last week':d.last==='down'?' · dropped last week':''}</span></div>`}catch(e){return ''}})():'';
  const AGE=ageD();$('boss').hidden=AGE<2;$('acct').hidden=AGE<6;$('labs').hidden=AGE<6;
  $('wagerbox').innerHTML=labOn('wager')&&AGE>=6?`<div class="inl">${inl('wager')}</div>`:'';
  const otd=labOn('otd')?otdLine():'';if(otd)$('whybox').insertAdjacentHTML('beforeend',otd);
@@ -1999,7 +2001,7 @@ function renderDebrief(){
  if(DEMO||!had||(G.deb||{})[lw]){$('debrief').innerHTML='';return}
  const r=weekReport(lw);
  $('debrief').innerHTML=`<details class="debd" ${DEBO?'open':''}><summary><span>Look back on last week</span><span class="muted">+${XPR.debrief} XP</span></summary><div class="deb">
- <p style="margin:0">${r.x.toLocaleString()} XP against ${r.T.toLocaleString()}: <b style="color:${r.won?'var(--brass)':'var(--risk)'}">${r.won?'target neutralised':'target missed'}</b>. ${r.days} of 7 days counted. Best zone: ${r.best?Z[r.best].n:'none'}.</p>
+ <p style="margin:0">${r.x.toLocaleString()} XP against ${r.T.toLocaleString()}: <b style="color:${r.won?'var(--brass)':'var(--risk)'}">${r.won?'target hit':'target missed'}</b>. ${r.days} of 7 days counted. Best zone: ${r.best?Z[r.best].n:'none'}.</p>
  ${r.stake&&!r.won?`<p class="risk" style="margin:6px 0 0">Your stake was “${esc(r.stake)}”. Time to pay it.</p>`:''}
  ${(()=>{const n=nudgedMe().map(u=>(MSGS[u]||{}).tag||'A mate');return n.length?`<p class="small" style="margin:8px 0 0;color:var(--brass)">${esc(n.join(', '))} nudged you to check in.</p>`:''})()}
  <p style="margin:12px 0 6px"><b>What will you do differently this week?</b>${mutuals().length?` <span class="small muted">Shared with your ${mutuals().length} ${FON()?'friend':'connection'}${mutuals().length>1?'s':''} as your check-in</span>`:''}</p><textarea id="debin" maxlength="240" style="min-height:70px" placeholder="One specific change, e.g. Train before work on Tuesday and Thursday."></textarea>
@@ -3288,7 +3290,7 @@ function qElse(){const p=$('qsp'),el=$('qelse');if(p&&el)p.scrollTop=Math.max(0,
 function workSheet(t){const q=trainQ(t),T=get('tb.today'),td=tday(),tb=get('tb.v2'),rw=rewardLine(t);let h=qH('Workout','forge');
  h+=`<button class="wlink" style="margin:-6px 0 10px;padding-left:0" data-qpast="1">Log a session from another day →</button>`;
  if(on('forge')&&T&&T.catchUp&&T.catchUp.date&&!(tb&&tb.catchDone===T.catchUp.date)){const left=backLeft();
-  h+=`<div class="wcard" style="margin-bottom:12px"><div class="k">Yesterday</div><h3 style="font-size:19px">You had ${esc(T.catchUp.name||'a session')} planned. Did you do it?</h3><p class="small muted" style="margin:2px 0 0">${left?'Logging it for yesterday counts for your streak and plan · base XP, no photo bonus':"You've used this week's 2 late logs, so it goes in your history only"}</p>
+  h+=`<div class="wcard" style="margin-bottom:12px"><div class="k">Yesterday</div><h3 style="font-size:19px">You had ${T.catchUp.name?esc(stName(T.catchUp.name)):'a session'} planned. Did you do it?</h3><p class="small muted" style="margin:2px 0 0">${left?'Logging it for yesterday counts for your streak and plan · base XP, no photo bonus':"You've used this week's 2 late logs, so it goes in your history only"}</p>
   <button class="btn wgo" style="min-height:48px;font-size:15px" data-qcu="yes"><span class="wl">Yes, as planned</span>${CK}</button><div class="qc" style="margin-top:8px"><button data-qcu="diff">Yes, but different</button><button data-qcu="miss">No, I missed it</button></div></div>`}
  if(on('forge')){
   if(q&&(q.logged||q.snap))h+=`<div class="wcard"><div class="k">Today</div><h3>Session logged ✓</h3><p class="small muted" style="margin:2px 0 0">${q.snap?'Now show it.':'Post the photo to bank it.'}</p><button class="btn wgo" data-qtrain="1"><span class="wl">Snap a photo<small>+${q.snap?XPR.proof:QXP} XP when you post</small></span></button></div>`;
@@ -3303,6 +3305,7 @@ function workSheet(t){const q=trainQ(t),T=get('tb.today'),td=tday(),tb=get('tb.v
  const R=recentActs();h+=`<div class="qlab" id="qelse">${QW.day?'What did you do?':'Something else'}</div>`+(R.length?`<div class="qc rec" style="margin-bottom:10px">${R.map((a,i)=>`<button data-qrep="${i}">${esc(actName(a))}</button>`).join('')}</div>`:'');
  h+=`<div class="qc">${['run','ride','swim','walk','gym','sport'].map(x=>`<button data-qty="${x}" aria-pressed="${QW.type===x}" style="flex-basis:28%">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div><div class="qc" style="margin-top:8px">${[20,30,45,60,90].map(x=>`<button data-qmi="${x}" aria-pressed="${QW.min===x}" style="flex-basis:54px">${x}</button>`).join('')}</div><p class="small muted" style="margin:6px 0 0">minutes</p>`;
  if(/run|ride|swim|walk/.test(QW.type))h+=`<div class="qc" style="margin-top:10px">${['2','5','10'].map(x=>`<button data-qkm="${x}" aria-pressed="${!QW.kmo&&QW.km===x}">${x} km</button>`).join('')}<button data-qkm="o" aria-pressed="${!!QW.kmo}">Other</button></div>${QW.kmo?`<input id="qkm" inputmode="decimal" placeholder="Distance in km" value="${esc(QW.km)}" aria-label="Distance in kilometres" style="margin-top:8px">`:''}`;
+ if(QW.type==='gym'&&on('forge'))h+='<button class="btn g wide" style="margin-top:10px" data-qlift="1">Type in what I lifted</button>';
  const D0=QW.day||0;h+=`<div class="qlab" id="qwhen">When</div><div class="qc">${[0,1].map(o=>`<button data-qday="${o}" aria-pressed="${D0===o}">${dayLbl(o)}</button>`).join('')}<button data-qday="e" aria-pressed="${D0>1}" aria-expanded="${!!(QW.early||D0>1)}">${D0>1?dayLbl(D0):'Earlier'}</button></div>`;
  if(QW.early||D0>1)h+=`<div class="qc" style="margin-top:8px">${[2,3,4,5,6,7].map(o=>`<button data-qday="${o}" aria-pressed="${D0===o}" style="flex-basis:28%;font-size:15px">${dayLbl(o)}</button>`).join('')}</div>`;
  if(D0)h+=`<p class="small muted" style="margin:6px 0 0">${backNote(D0)}</p>`;
@@ -3340,7 +3343,7 @@ function drawQ(){const t=today(),L=dayL(t),p=$('qsp'),z=(QI[QK]||[])[1]||'hq';p.
  if(QK==='day')h=dpSheet();if(QK==='dayset')h=dpForm();
  if(QK==='rest')h=qH('Rest day','forge')+`<p style="margin:0 0 12px">Resting is part of the plan, so it pays the same as training. Pick what you did, then take a photo.</p><div class="qc">${['Walk','Stretch','Easy swim','Foam roll','Sauna or ice','Nap or feet up'].map(x=>`<button data-qrest="${x}" style="flex-basis:44%">${x}</button>`).join('')}</div><p class="small muted" style="margin:12px 0 0">The path, the mat, the pool, the couch. You don't have to be in it.</p>`;
  if(QK==='tgt')h=qH('Protein target','lab')+`<div class="qst"><button data-qn="-5" aria-label="Less">−</button><input id="qv" inputmode="numeric" value="${pTgt()}" aria-label="Grams a day"><button data-qn="5" aria-label="More">+</button></div><button class="btn wide" data-qsave="tgt">Save</button>`;
- if(QK==='water'){const m=L.w||0;h=qH('Water','dojo')+`<div class="qbig">${(m/1000).toFixed(m%1000?2:1)}<small> L today</small></div><div class="qc" style="margin-top:14px">${[250,500,750,1000].map(x=>`<button data-qw="${x}">+${x<1000?x+' ml':'1 L'}</button>`).join('')}</div>${m?'<p style="margin:10px 0 0"><button class="linkb" data-qundo="w">Reset today</button></p>':''}`}
+ if(QK==='water'){const m=L.w||0;h=qH('Water','dojo')+`<div class="qbig">${(m/1000).toFixed(m%1000?2:1)}<small> L today</small></div><div class="qc" style="margin-top:14px">${[250,500,750,1000].map(x=>`<button data-qw="${x}">+${x<1000?x+' ml':'1 L'}</button>`).join('')}</div>${m?'<p style="margin:10px 0 0"><button class="linkb" data-qw="-250">Take off 250 ml</button> &nbsp; <button class="linkb" data-qundo="w">Reset today</button></p>':''}`}
  if(QK==='spend'){const A=L.sp||[],Q=quests(S.R,t,G.q,G),im=Q.find(q=>q.id==='spend'),wk=[...Array(7)].map((_,i)=>sumS(addD(wkStart(t),i))).reduce((a,b)=>a+b,0);
   h=qH('Spend','vault')+`<input id="qv" inputmode="decimal" placeholder="A$0" value="${esc(QA)}" aria-label="Amount in dollars" style="font:600 36px 'Archivo',sans-serif;height:70px;text-align:center"><p class="small muted" style="margin:8px 0">Type the amount, then tap what it was.</p><div class="qc">${['Food','Coffee','Going out','Shopping','Transport','Fun','Bills','Other'].map(c=>`<button data-qcat="${c}" style="flex-basis:86px">${c}</button>`).join('')}</div>
   ${A.length?`<div style="margin-top:12px">${A.map((x,i)=>`<div class="ql"><span>${esc(x.c)}</span><span style="margin-left:auto">${money(x.a)}</span><button data-qdel="${i}" aria-label="Remove ${esc(x.c)}">×</button></div>`).join('')}</div>`:'<button class="btn g wide" data-qno="1">Spent nothing today</button>'}
@@ -3359,12 +3362,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-qs],[data-
  // a Today card opens that zone's own page (the quick logger stays on the + button); a logged session still asks for its photo
  if(D.tile){const z=D.tile;if(!DEMO&&z==='forge'){const q=quests(S.R,today(),G.q,G).find(x=>x.z==='forge'&&!x.extra);if(q&&(q.logged||q.snap&&photoDue().some(x=>x.w))){dueGo('q:'+q.id);return}}show(z);return}
  if(D.qx){closeQ();return}
+ if(D.qlift){const d=addD(tday(),-(QW.day||0));closeQ();show('forge');mount('forge',$('v-forge')).then(f=>f&&f.contentWindow.forgeLogGym&&f.contentWindow.forgeLogGym(d)).catch(()=>{});return}
  if(D.qgo){closeQ();show(D.qgo);return}
  const again=()=>{buzz();render();drawQ()};
  if(D.qp){const T=pTgt(),was=sumP(today());labAddP(+D.qp);if(was<T&&was+ +D.qp>=T){qSet('protein',true);toast('<b>Protein target hit</b>'+(hasPic(G,today(),'protein')||!gateOn(G,today())?'banked':'snap a meal to bank it'),'lab')}again();return}
  if(D.qundo==='p'){labUndoP();if(sumP(today())<pTgt())qSet('protein',false);again();return}
  if(D.qtgt){QK='tgt';drawQ();return}
- if(D.qw){putL('w',(dayL(today()).w||0)+ +D.qw);again();return}
+ if(D.qw){putL('w',Math.max(0,(dayL(today()).w||0)+ +D.qw));again();return}
  if(D.qundo==='w'){putL('w',0);again();return}
  if(D.qn){const i=$('qv'),n=Math.max(0,(v()||0)+ +D.qn);i.value=Math.round(n*10)/10;return}
  if(D.qlater){snapLater();return}
@@ -3408,7 +3412,7 @@ function renderZones(){const t=today(),w=wkStart(t),Q=quests(S.R,t,S.Gq,S.cfg),d
   dojo(){const D=djDue(t),mt=on('sanctum')&&mindToday();return D.length?`${D.filter(x=>x.ok).length} of ${D.length} done today${mt?' · Mind challenge '+esc(mt.score):''}<br><span class="muted">${on('sanctum')?on('dojo')?'Standards, reading, gratitude and journal':'Reading, gratitude and journal':'Your standards and their streaks'}</span>`:on('dojo')?'Set your daily standards':'Choose your practices'},
   vault(){if(!vMod(t).spend){const B=S.R.wkb||{},m=ds.filter(d=>d>=w).reduce((a,d)=>a+((B[d]||{}).m||0),0),n=vLive('ml.subs','i').filter(x=>!x.c).length;return `${m?hrM(m)+' locked in this week':'Nothing locked in this week yet'}<br><span class="muted">${n?n+' subscription'+(n===1?'':'s')+' tracked':'Work blocks, subscriptions and money goals'}</span>`}const m=ds.filter(d=>d>=w).reduce((a,d)=>a+sumS(d),0);return `${money(Math.round(m*100)/100)} spent this week<br><span class="muted">${S.mlv?'Money level '+(S.mlv+1):'Spending, weekly goals and net worth'}</span>`},
   engine(){const n=S.R.slp.find(x=>x.date===t),L=wgList(),X=L.length?wgData():null;return `${n&&+n.h?hxHM(+n.h*60)+' slept last night':'Last night isn\'t in yet'}<br><span class="muted">${L.length?L.filter(g=>wgState(g,X).ok).length+' of '+L.length+' goals hit':'Sleep, heart, energy and goals'}</span>`}};
- same($('zones'),ZVON().map(z=>{const v=ds.map(d=>S.ev.reduce((a,e)=>a+(zu(e.z)===z&&e.date===d?e.xp:0),0)),m=Math.max(1,...v);return `<a class="zc2" href="#${z}" style="--c:var(--${z})"><div class="zr">${head(z,56)}<div class="zx"><h3>${Z[z].n}</h3><p>${ln[z]()}</p></div><div class="zb" role="img" aria-label="XP over the last 7 days">${v.map(x=>`<i class="${x?'':'z'}" style="height:${Math.round(x/m*100)}%"></i>`).join('')}</div></div></a>`}).join('')+(DEMO?'':`<div style="margin-top:12px">${siegeBtn()}</div>`)+(DEMO?'':ZV.filter(z=>!von(z)).map(z=>`<div class="zoff" style="--c:var(--${z})">${head(z,44)}<div><b>${Z[z].n}</b><span>${Z[z].d}</span></div><button class="btn g s" data-zon="${z}" aria-label="Turn on ${Z[z].n}">Turn on</button></div>`).join(''))+`<p class="small muted" style="margin:14px 2px 0">Turn zones on or off, or bring your own plan from Claude, in <button class="linkb" data-open="settings">Settings</button>.</p>`)}
+ same($('zones'),ZVON().map(z=>{const v=ds.map(d=>S.ev.reduce((a,e)=>a+(zu(e.z)===z&&e.date===d?e.xp:0),0)),m=Math.max(1,...v);return `<a class="zc2" href="#${z}" style="--c:var(--${z})"><div class="zr">${head(z,56)}<div class="zx"><h3>${Z[z].n}</h3><p>${ln[z]()}</p></div><div class="zb" role="img" aria-label="XP over the last 7 days">${v.map(x=>`<i class="${x?'':'z'}" style="height:${Math.round(x/m*100)}%"></i>`).join('')}</div></div></a>`}).join('')+(DEMO?'':`<div style="margin-top:12px">${siegeBtn()}</div>`)+(DEMO?'':ZV.filter(z=>!von(z)).map(z=>`<div class="zoff" style="--c:var(--${z})">${head(z,44)}<div><b>${Z[z].n}</b><span>${Z[z].d}</span></div><button class="btn g s" data-zon="${z}" aria-label="Turn on ${Z[z].n}">Turn on</button></div>`).join(''))+`<p class="small muted" style="margin:14px 2px 0">Turn zones on or off, or paste in your own plan, in <button class="linkb" data-open="settings">Settings</button>.</p>`)}
 // Weight: a dot for each weigh-in and a line through the 7-day average, since one morning's number says little
 function kgAll(){const m={},put=(d,v)=>{v=+v;if(/^\d{4}-\d\d-\d\d$/.test(d)&&v>25&&v<350&&d<=today())(m[d]=m[d]||[]).push(v)};Object.entries(getL().d||{}).forEach(([d,x])=>x&&x.kg&&put(d,x.kg));const t=get('tb.v2');((t&&t.bw)||[]).forEach(b=>b&&!b.sample&&put(b.date,b.kg));return Object.keys(m).sort().map(d=>[d,m[d].reduce((a,b)=>a+b,0)/m[d].length])}
 function kgBox(){const L=kgAll();if(!L.length)return '<div class="small muted" style="margin-top:14px">Weight</div><p style="margin:4px 0 0"><button class="btn g s" data-qs="weight">Add a weigh-in</button></p>';
@@ -3611,7 +3615,7 @@ function settingsHTML(){
  <h3>Tone</h3><p class="small muted">How much edge the app has. It starts plain; turn it up when you want harder bonus challenges and more hype.</p>
  <div class="modes">${Object.entries(TONES).map(([k,t])=>`<button class="mode" data-tone="${k}" aria-pressed="${(G.tone||'plain')===k}"><b>${t.n}</b><span>${t.d}</span></button>`).join('')}</div>
  <h3 id="plans" tabindex="-1">If-then plans</h3><p class="small muted">Decide when and where in advance: "When I get home, gym bag straight to the car." It's one of the best-proven ways to make a habit stick. Get that zone done within 90 minutes of the time and it earns 15% more.</p>
- ${ZON().map(z=>{const p=(G.plans||{})[z]||{};return `<div class="cd" style="--c:var(--${z});flex-wrap:wrap" data-plan="${z}"><b style="min-width:70px;color:var(--c);font-weight:500">${zn(z)}</b><input data-pf="w" maxlength="50" value="${esc(p.w||'')}" placeholder="When… (I get home)" aria-label="${Z[z].n} trigger" style="flex:1;min-width:130px"><input data-pf="t" maxlength="60" value="${esc(p.t||'')}" placeholder="I will… (train for 45 minutes)" aria-label="${Z[z].n} action" style="flex:1.4;min-width:150px"><input data-pf="at" type="time" value="${esc(p.at||'')}" aria-label="${Z[z].n} time" style="width:110px"><button class="btn g s" data-plansave="${z}">Save</button>${p.t?`<button class="btn g s" data-plandel="${z}">Clear</button>`:''}</div>`}).join('')}
+ ${ZON().map(z=>{const p=(G.plans||{})[z]||{};return `<div class="ifp" style="--c:var(--${z})" data-plan="${z}"><b>${zn(z)}</b><input data-pf="w" maxlength="50" value="${esc(p.w||'')}" placeholder="When… (${IFX[z]?IFX[z][0]:'I get home'})" aria-label="${Z[z].n} trigger"><input data-pf="t" maxlength="60" value="${esc(p.t||'')}" placeholder="I will… (${IFX[z]?IFX[z][1]:'train for 45 minutes'})" aria-label="${Z[z].n} action"><div class="ifr"><label>At <input data-pf="at" type="time" value="${esc(p.at||'')}" aria-label="${Z[z].n} time"></label><button class="btn g s" data-plansave="${z}">Save</button>${p.t?`<button class="btn g s" data-plandel="${z}">Clear</button>`:''}</div></div>`}).join('')}
  <h3>Commitment level</h3><p class="small muted">Pick what you can actually keep up. You can change it any time; it applies from today on.</p>
  <div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode" data-mode="${k}" aria-pressed="${G.mode===k}"><b>${m.n}</b><span>${m.d}</span></button>`).join('')}</div>
  <h3>Your reason</h3><p class="small muted">One line on why you're doing this. It sits on Today where you'll see it every day.</p>
@@ -3623,7 +3627,7 @@ function settingsHTML(){
  <p class="small muted" style="margin-top:14px"><b style="color:var(--ink);font-weight:500">Get Claude to write them.</b> Copy this prompt into Claude, add your goals at the end, then paste Claude's reply below.</p>
  <div class="prompt" id="cprompt">${esc(CPROMPT)}</div><p><button class="btn g s" id="ccopy">Copy prompt</button></p>
  <textarea id="cpaste" placeholder="Paste Claude's reply here"></textarea><p><button class="btn s" id="cimp">Load directives</button> <span id="cmsg"></span></p>
- <h3>Bring your own plan</h3><p class="small muted">Each zone has its own prompt for Claude, so you can load a plan you've built yourself, like an Ironman block or a meal plan.</p>
+ <h3>Bring your own plan</h3><p class="small muted">Paste a plan from your notes, a coach or Claude: a training block, a meal plan or a list of habits.</p>
  ${ZVON().filter(z=>Z[z].imp).map(z=>`<div class="tg" style="--c:var(--${z})"><div><b>${Z[z].n}</b><span>${Z[z].imp}</span></div><button class="btn g s" data-imp="${z}">Open import</button></div>`).join('')}
  ${stSetHTML()}
  ${privSetHTML()}
@@ -3639,7 +3643,7 @@ function settingsHTML(){
  <textarea id="bpaste" placeholder="Paste a save code to restore it" style="min-height:70px"></textarea><p><button class="btn g s" id="brestore">Restore</button> <span id="bmsg"></span></p>
  <h3>Other</h3>
  <div class="tg"><div><b style="color:var(--ink)">Sound</b><span>A quiet tone when you earn XP.</span></div><button class="sw" role="switch" aria-checked="${!G.mute}" id="soundsw" aria-label="Sound"></button></div>
- <p style="margin-top:14px"><button class="btn g s" id="replay">Replay the intro</button> <button class="btn g s" id="retour">Show the section guides again</button></p>`;
+ <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px"><button class="btn g s" id="replay">Replay the intro</button> <button class="btn g s" id="retour">Show the section guides again</button></p>`;
 }
 function pointsHTML(){const n=ZON().length,half=on('dojo')&&on('sanctum');return `<div class="small muted" style="margin-top:8px">
  <p><b style="color:var(--ink)">Every zone is worth the same:</b> up to 100 points a day for the core action, plus 50 for doing it properly. The Dojo has two halves, standards and mind practices, and each half counts as a zone here.</p>
@@ -3721,7 +3725,7 @@ function onb(step){
    :mine?['Your training','Your program stays as it is','Change it any time in the Forge. This just makes sure the zones you need are on.','Open the Forge']
    :['Your program',p[1],`${p[2]} days a week. First session ${late?'tomorrow':'today'}. Week 1 starts at weights you can own, then it climbs.${OB.g==='muscle'&&OB.a==='none'?' Your back and biceps will want a pull-up bar or a gym eventually.':''}`,'See my first session'];
   h=bar(2)+obCity(g.z)+`<div class="obw" style="--c:var(--${g.c})"><span class="small">${k}</span><h2>${esc(t)}</h2><p>${esc(sub)}</p></div>
-  <button class="btn wide" data-ob="go">${go}</button><button class="btn g wide" data-ob="look">Look around first</button>`}
+  <button class="btn wide" data-ob="go">${go}</button><button class="btn g wide" data-ob="look">Look around first</button>${mine?'':'<p class="obf"><button class="linkb" data-ob="own">I already have a plan</button></p>'}`}
  else if(step===2){const [t,sub]=g.w(OB.a),p=g.p&&g.p[OB.a],evn=g.ev&&!G.onb,note=OB.g==='muscle'&&OB.a==='none'?' Your back and biceps will want a pull-up bar or a gym eventually.':'',hasP=p&&!G.onb;
   h=bar(2)+obCity(g.z)+`<div class="obw" style="--c:var(--${g.c})"><span class="small">Your first win, about 2 minutes</span><h2>${esc(t)}</h2><p>${esc(sub)}</p></div>
   <button class="btn wide" data-ob="win">Done</button><button class="btn g wide" data-ob="later">I'll do it later</button>
@@ -3759,6 +3763,7 @@ $('onb').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(o==='preview'){$('onb').hidden=true;DEMO=makeDemo();show('hq');return}
  if(o==='win'||o==='later'){obFinish(o==='win');return}
  if(o==='go'||o==='look'){obFinish(false,o==='go');return}
+ if(o==='own'){obFinish(false,true);G.tr=Object.assign({},G.tr,{forge:1});saveG();mount('forge',$('v-forge')).then(f=>setTimeout(()=>{try{f.contentWindow.openImport()}catch(e){}},600));return}
  if(o==='done'){if(!G.onb)G.djn=1;G.zones={...OBZ};recordZones();G.onb=true;OBZ=null;saveG();$('onb').hidden=true;show('hq');toast("<b>You're in</b>start with any tile",'hq')}
 });
 function makeDemo(){
@@ -3953,10 +3958,10 @@ function stPanelHTML(){const s=getSt();
  return `<div class="tg"><div><b style="color:var(--ink)">Strava · ${esc(s.athlete.name||'connected')}</b><span>Last synced ${esc(stAgo(s.last))}${STERR?` · <span class="err">${esc(STERR)}</span>`:''}</span></div></div><p style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0"><button class="btn g s" data-strava="sync"${STBUSY?' disabled':''}>${STBUSY?'Syncing…':'Sync now'}</button><button class="btn g s" data-strava="off">Disconnect</button></p>`}
 function stCardHTML(){const s=getSt(),ws=wkStart(today()),A=s.acts.filter(a=>a.start_date_local.slice(0,10)>=ws),km=A.reduce((t,a)=>t+(+a.distance||0),0)/1000,run=A.filter(a=>stKind(a.sport_type||a.type)==='run').reduce((t,a)=>t+(+a.distance||0),0)/1000,mins=A.reduce((t,a)=>t+(+a.moving_time||0),0)/60;
  const last=[...s.acts].reverse().slice(0,3);
- return `<div class="sh"><h2>Strava</h2><span class="small muted">${s.athlete?'Syncs when you open the app':'Garmin and most watches, through Strava'}</span></div>
+ return `<div class="sh"><h2>Strava</h2><span class="small muted">${s.athlete?'Syncs when you open the app':''}</span></div>
  ${s.athlete?`<div class="stw"><div><b>${km.toFixed(1)}</b> <span class="muted small">km this week</span></div>${run&&run<km?`<div><b>${run.toFixed(1)}</b> <span class="muted small">km running</span></div>`:''}<div><b>${A.length}</b> <span class="muted small">session${A.length===1?'':'s'} · ${Math.round(mins)} min</span></div></div>
  ${last.map(a=>`<div class="al"><span>${esc(stLabel(a))} <span class="small muted">${pd(a.start_date_local.slice(0,10)).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})}${a.late?' · history':a.back?' · next-day sync':''}</span></span></div>`).join('')}`:''}
- ${stPanelHTML()}<p class="stpow">Powered by <b>Strava</b></p>`}
+ ${stPanelHTML().replace('<b style="color:var(--ink)">Strava</b>','')}<p class="stpow">Powered by <b>Strava</b></p>`}
 // ---------- push notifications ("Run synced from Strava"), sent by the strava-hook Edge Function ----------
 const pushKey=()=>(SCFG()||{}).VAPID_PUBLIC_KEY||'';
 const pushIOS=()=>!NAT()&&/iP(hone|ad|od)/.test(navigator.userAgent)&&!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
