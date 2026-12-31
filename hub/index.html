@@ -1142,6 +1142,12 @@ const byDay=(o,n,mix)=>{const x={...(o||{})};Object.entries(n||{}).forEach(([k,v
  onlyClash=(ok,mix)=>({c:1,ok,sig:canon,mix:(l,r,rNew)=>rNew?mix(l,r):mix(r,l)});
 MERGE['tb.v2']=onlyClash(v=>!!v&&Array.isArray(v.logs),(o,n)=>{const real=[...o.logs,...n.logs].some(l=>l&&!l.sample),nl=real?n.logs.filter(l=>l&&!l.sample):n.logs;
  return{...o,...n,logs:rowsMix(o.logs,nl,l=>String(l.id||l.date+l.name)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(+a.id||0)-(+b.id||0)),bw:rowsMix(o.bw,n.bw,b=>b.date).sort((a,b)=>a.date<b.date?-1:1),...(o.tests||n.tests?{tests:rowsMix(o.tests,n.tests,x=>String(x.id))}:{})}});
+// posts and sleep/activities: one made on a phone with no signal must not vanish because another device saved in the meantime. Deleted posts are
+// remembered (PDK), so an older copy can't bring one back
+const PDK='hub.proofdel.v1';
+MERGE['hub.proof.v1']=onlyClash(v=>Array.isArray(v),(o,n)=>{const N=new Map(n.filter(p=>p&&p.id).map(p=>[p.id,p]));o.forEach(p=>{if(!p||!p.id)return;const y=N.get(p.id);if(!y)N.set(p.id,p);else if(p.img&&!y.img){const{th,up,...z}=y;N.set(p.id,{...z,img:p.img})}});return[...N.values()].sort((a,b)=>(+a.at||0)-(+b.at||0))});
+MERGE[PDK]={ok:v=>!!v&&!Array.isArray(v),sig:canon,mix:(l,r)=>({...l,...r})};
+MERGE['hub.vitals.v1']=onlyClash(v=>!!v&&(Array.isArray(v.a)||Array.isArray(v.s)),(o,n)=>({...o,...n,a:rowsMix(o.a,n.a,a=>String(a.id)),s:rowsMix(o.s,n.s,a=>a.date).sort((a,b)=>a.date<b.date?-1:1)}));
 MERGE['ds.v1']=onlyClash(v=>!!v&&!v.sample&&Array.isArray(v.h),(o,n)=>({...o,...n,done:byDay(o.done,n.done,idsMix),...(o.px||n.px?{px:byDay(o.px,n.px,idsMix)}:{})}));
 MERGE['sn.v1']=onlyClash(v=>!!v&&!v.sample&&Array.isArray(v.p),(o,n)=>{const x={...o,...n,done:byDay(o.done,n.done,idsMix)},txt=(a,b)=>String(Array.isArray(b)?b.join(''):b||'').trim()?b:a;
  if(o.j||n.j)x.j=byDay(o.j,n.j,txt);if(o.g||n.g)x.g=byDay(o.g,n.g,txt);if(o.nt||n.nt)x.nt=byDay(o.nt,n.nt,(a,b)=>({...a,...b}));
@@ -2035,7 +2041,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 // ---------- the feed: proof posts, vouches and caps ----------
 let WIREPEND=0,AS=null,FEED={},FEEDOK=0,REACTS={},MYR={},MYC={},OPENC=new Set(),SNAP=null,SNAPQ=[],STHOLD=0,PREVOK=null,myrDirty=0,WF='foryou',QUIETOPEN=0,PWHAT='',COMPO=0,PIMG=null,PTH=null,PVIS=null,lastFeed='';
 const PK='hub.proof.v1';
-const myProofs=()=>{const a=get(PK);return Array.isArray(a)?a:[]};
+const myProofs=()=>{const a=get(PK),d=get(PDK);return Array.isArray(a)?d?a.filter(p=>p&&!d[p.id]):a:[]};
 // XP for photos is counted from this list, so posts stay on it for a long time. Only ones that carry their photo on this phone are heavy, so those stop at 60
 const saveProofs=a=>{let n=a.filter(p=>p.th).length-60;try{localStorage.setItem(PK,JSON.stringify(a.filter(p=>!(p.th&&n-->0)).slice(-300)))}catch(e){toast('<b>Storage full</b>delete some private posts','hq')}};
 const okImgId=x=>typeof x==='string'&&/^[A-Za-z0-9_.-]{4,200}$/.test(x);
@@ -2451,7 +2457,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(b.id==='pc-save'){savePhoto(PIMG);return}
  if(b.dataset.proofcam){const id=b.dataset.proofcam,a=myProofs(),p=a.find(x=>x.id===id);if(!p)return;const r=await takePhoto();if(!r)return;try{if(AS&&(p.vis!=='private'||FOK())){const up=await DB.upload(dataToBlob(r.img),upVis(p.vis||'public'));p.img=up.id}else p.th=r.th;p.proofAt=Date.now();saveProofs(a);pushFeed();render(true);renderWire();toast('<b>Proof added</b>','hq')}catch(x){toast('<b>Upload failed</b>try again','hq')}return}
  if(b.dataset.rx){react(b.dataset.u,b.dataset.p,b.dataset.rx);return}
- if(b.dataset.pdel){const pid=b.dataset.pdel,gp=[...Object.values(G.pl||{}),...Object.values(G.mp||{})].some(L=>Object.values(L).includes(pid));if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=gp?'Delete? You lose its XP':'Delete for good?';return}[...Object.values(G.pl||{}),...Object.values(G.mp||{})].forEach(L=>Object.keys(L).forEach(k=>{if(L[k]===pid)delete L[k]}));saveG();saveProofs(myProofs().filter(p=>p.id!==pid));pushFeed();render(true);renderWire();return}
+ if(b.dataset.pdel){const pid=b.dataset.pdel,gp=[...Object.values(G.pl||{}),...Object.values(G.mp||{})].some(L=>Object.values(L).includes(pid));if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=gp?'Delete? You lose its XP':'Delete for good?';return}[...Object.values(G.pl||{}),...Object.values(G.mp||{})].forEach(L=>Object.keys(L).forEach(k=>{if(L[k]===pid)delete L[k]}));saveG();{const d=Object.entries(get(PDK)||{}).filter(([,t])=>+t>Date.now()-90*864e5);put(PDK,{...Object.fromEntries(d),[pid]:Date.now()})}saveProofs(myProofs().filter(p=>p.id!==pid));pushFeed();render(true);renderWire();return}
  if(b.id==='pc-post'){const k=$('pc-what').value,o=postOpts().find(x=>x.k===k)||{z:'hq',label:'Proof',xp:0};let z=o.z,label=o.label,xp=o.xp;
   const cap=($('pc-cap').value||'').trim().slice(0,140);if(!PIMG&&!cap){toast('<b>Add something</b>a photo or a caption','hq');return}
   if(gKey(k)&&!PIMG&&gateOn(G,today())){toast('<b>Photo needed</b>food and training count with a photo','hq');return}
