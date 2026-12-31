@@ -46,5 +46,7 @@ A data field for the watch's own Run and Bike. It shows the step, what's left, p
 ## Putting it on a friend's watch
 Run `~/garmin-tools/copy/gentle.sh <model>` on the owner's Mac (for example `fr265`), then plug the watch in. It waits 20 seconds, copies the app and checks it. No model means `fenix7`.
 
+The gym screens are laid out for round watches such as the Fenix 7. On an Instinct 2 the small window covers their top lines, so it isn't ready for that one.
+
 ## Building it
 `garmin-watch/` holds the source. It needs Garmin's SDK, Java and the signing key, which stay on the owner's Mac and never go in this repo.
