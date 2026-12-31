@@ -1029,7 +1029,7 @@ const wkStart=memo(s=>{const d=pd(s);d.setDate(d.getDate()-((d.getDay()+6)%7));r
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 // the same, for reading only: big saves (the food log, a year of sessions) are only unpacked again when they've changed. Never edit what it returns
 const PEEK={},peek=k=>{let r=null;try{r=localStorage.getItem(k)}catch(e){}const c=PEEK[k];if(c&&c.r===r)return c.v;let v=null;try{v=JSON.parse(r)}catch(e){}PEEK[k]={r,v};return v};
-let PUTWARN=0;const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(Date.now()-PUTWARN>6e4){PUTWARN=Date.now();setTimeout(()=>{try{toast('<b>Storage full: not saved</b>delete old private posts or copy your save code in Settings','hq')}catch(x){}},0)}}};
+let PUTWARN=0;const mcFull=window.mcFull=()=>{if(Date.now()-PUTWARN>6e4){PUTWARN=Date.now();setTimeout(()=>{try{toast('<b>Storage full: not saved</b>delete old private posts or copy your save code in Settings','hq')}catch(x){}},0)}};const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mcFull()}};
 const Z={
  forge:{n:'The Forge',a:'Strength',src:'train.html',d:'Training programs, set logging, personal bests.',imp:'Your own training block: lifting, running, triathlon, any sport.'},
  lab:{n:'The Lab',a:'Fuel',src:'fuel.html',d:'Calorie and protein targets, meal plans built around training.',imp:'Your own targets, meal plan or foods.'},

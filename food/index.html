@@ -1461,7 +1461,7 @@ const PDEF={v:1,sex:HERV?'f':'m',age:24,cm:HERV?165:180,kg:HERV?65:80,activity:'
 const WDEF=()=>({v:1,days:[['strength','17:30','60'],['strength','17:30','60'],['rest','17:30','60'],['strength','17:30','60'],['strength','17:30','60'],['cardio','08:00','45'],['rest','17:30','60']].map(([type,time,dur])=>({type,time,dur}))});
 const ADEF={eatFor:'',style:'bal',meals:'4',weeks:'1',tier:'std',milk:'full',nosoy:true,organic:false,picks:{},am:''};
 const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
-const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){try{if(window.parent!==window&&parent.mcFull)parent.mcFull()}catch(z){}}};
 let P,W,A,SEL=(new Date().getDay()+6)%7;
 /* the shared profile is only written once they confirm it (so a single changed default is never a finished setup); until then it's a draft */
 function saveP(){P.updated=Date.now();P.typed=[...ENTERED];if(!profileSet()&&!P.confirmed){put('lab.profdraft',P);return}put(PK,P);dispatchEvent(new CustomEvent('hub:profile',{detail:P}))}

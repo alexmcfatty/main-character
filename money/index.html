@@ -184,7 +184,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const gbp=n=>(n<0?'−':'')+'A$'+Math.round(Math.abs(n)).toLocaleString('en-AU');
 const short=n=>Math.abs(n)>=1e6?(n<0?'−':'')+'A$'+(Math.abs(n)/1e6).toFixed(Math.abs(n)>=1e7?0:1)+'m':Math.abs(n)>=1e4?(n<0?'−':'')+'A$'+Math.round(Math.abs(n)/1e3)+'k':gbp(n);
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){try{if(window.parent!==window&&parent.mcFull)parent.mcFull()}catch(z){}}};
 const when=m=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m);return d.toLocaleDateString('en-AU',{month:'long',year:'numeric'})};
 const mos=m=>m+' month'+(m===1?'':'s');
 const fv=(mo,yrs,r=.07)=>{const i=r/12,n=yrs*12;return i?mo*((1+i)**n-1)/i:mo*n};

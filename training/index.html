@@ -230,7 +230,7 @@ dialog .dh{position:sticky;top:-22px;z-index:3;background:var(--s1);margin:-22px
 .lp-days button small{display:block;font-size:11px;color:var(--soft)}
 .lp-days button[aria-pressed=true],.lp-chips button[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg)}
 .lp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.lp-read{display:grid;gap:6px;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.lp-read p{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin:0}.lp-read span{color:var(--dim,#9b9fa7);text-align:right}#lp-l{width:100%;font-size:16px;min-height:104px}
+#evp{scroll-margin-top:64px}.lp-read{display:grid;gap:6px;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.lp-read p{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin:0}.lp-read span{color:var(--dim,#9b9fa7);text-align:right}#lp-l{width:100%;font-size:16px;min-height:104px}
 .lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lp-grid input,.lp select,.lp input{width:100%;min-height:46px;padding:10px;margin-top:4px}
 .lp label{display:block;margin-top:14px}.lp .cred{font-size:13px;color:var(--soft);margin:4px 0 0}
 .lp-cta{display:block;width:100%;margin:2px 0 0;min-height:48px}
@@ -417,7 +417,9 @@ const byId=id=>P.find(p=>p.id===id);
 const isDl=f=>/deload|taper|recovery|test/i.test(f[0])&&!f[4];
 const phaseOf=(p,w)=>p.phases.find(f=>w>=f[1]&&w<=f[2])||p.phases[0];
 const wks=f=>(f[2]>f[1]?'Weeks '+f[1]+'–'+f[2]:'Week '+f[1]);
-function daysFor(p,w){let d=p.phases[0][4];for(const f of p.phases){if(f[4])d=f[4];if(w>=f[1]&&w<=f[2])break}return d}
+function daysFor(p,w){let d=p.phases[0][4];for(const f of p.phases){if(f[4])d=f[4];if(w>=f[1]&&w<=f[2])break}return raceDay(p,d)}
+// a race with a date gets its weekday ("Sun - Race day"), so race week follows the calendar like every other week
+function raceDay(p,d){if(!p.raceDate||!d||!d.some(x=>/^\s*race day/i.test(x[0]))||!d.every(x=>/^\s*race day/i.test(x[0])||WDI(x[0])>=0))return d;const n=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][(pd(p.raceDate).getDay()+6)%7];return d.map(x=>/^\s*race day/i.test(x[0])?[n+' - '+x[0].trim(),...x.slice(1)]:x)}
 const range=r=>{const m=String(r).trim().match(/^(\d+)(?:\s*[-–]\s*(\d+))?$/);return m?{lo:+m[1],hi:+(m[2]||m[1])}:null};
 const fmtRest=s=>!s?'':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s+'s';
 const unit=()=>S.unit||'kg';
@@ -443,7 +445,7 @@ function guessM(n){const o=EX[exFind(n)]?.m;if(o)return o; const t=[[/time trial
 // ---------- state ----------
 const K='tb.v2';
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
-const save=()=>{if(QUIET)return;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}try{publishToday()}catch(e){}};
+const save=()=>{if(QUIET)return;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){try{if(window.parent!==window&&parent.mcFull)parent.mcFull()}catch(z){}}try{publishToday()}catch(e){}};
 function exsFor(p,w,di){const ph=phaseOf(p,w),ds=daysFor(p,w),d=ds[di]||ds[0],half=isDl(ph);
  return d[1].map(e=>{const v=viewEx(p,e);return {orig:e[0],n:v[0],sets:half?Math.max(1,Math.ceil(e[1]/2)):e[1],reps:String(v[2]),rest:e[3]??90,note:v[4]||''}})}
 // What the person actually does: their own swap first, then a stand-in for kit they don't have.
@@ -528,7 +530,7 @@ function grp(p){const g=[];p.phases.forEach(f=>{const l=g.at(-1),r=String(f[3]).
 let TLX={},TLALL=false;
 const phKey=n=>/^\s*(week|wk)\.?\s*\d+\s*$/i.test(String(n||''))?'':String(n||'').replace(/\s*[\/·:|–-]\s*(week|wk)\.?\s*\d+\b.*$/i,'').replace(/^(week|wk)\.?\s*\d+\s*[\/·:|–-]?\s*/i,'').trim();
 function splitNote(t){t=String(t||'').replace(/^Lighter recovery week\.\s*/,'');const m=t.match(/^\s*((?:\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,6})|(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,6}\s+\d{1,2}))?\s*(?:·\s*)?((?:\d+(?:\.\d+)?)\s*km(?=\s*(?:[.·:]|$)))?\s*[.·:]?\s*/);return {date:m&&m[1]||'',km:m&&m[2]||'',rest:t.slice(m?m[0].length:0).trim()}}
-function wkLoad(days){let run=0,ride=0,mins=0,n=0;(days||[]).forEach(d=>{if(/^race day/i.test(d[0]))return;n++;d[1].forEach(x=>{const t=String(x[2]),km=t.match(/^(?:\{)?(\d+(?:\.\d+)?)(?:\})?\s*km\b/),mm=t.match(/(\d+(?:\.\d+)?)\s*h\b/),mi=t.match(/(\d+)\s*min/);
+function wkLoad(days){let run=0,ride=0,mins=0,n=0;(days||[]).forEach(d=>{if(fpRace(d))return;n++;d[1].forEach(x=>{const t=String(x[2]),km=t.match(/^(?:\{)?(\d+(?:\.\d+)?)(?:\})?\s*km\b/),mm=t.match(/(\d+(?:\.\d+)?)\s*h\b/),mi=t.match(/(\d+)\s*min/);
  if(km){if(/ride|bike|cycl/i.test(x[0]))ride+=+km[1];else if(/run|jog|tempo|interval|long|race/i.test(x[0]))run+=+km[1]*(x[1]||1)}else if(mm||mi){if(/run|ride|bike|swim|row|walk|hike|cardio|erg|interval|tempo/i.test(x[0]))mins+=(mm?+mm[1]*60:0)+(mi&&!/x\s*\d/.test(t)?+mi[1]:0)}})});
  const hm=m=>m>=90?Math.floor(m/60)+' h '+String(Math.round(m%60)).padStart(2,'0'):Math.round(m)+' min';
  return {v:run*6+ride*2+mins||n,txt:run?Math.round(run)+' km'+(mins>=10?' + '+hm(mins):''):ride?Math.round(ride)+' km ride'+(mins>=10?' + '+hm(mins):''):mins?(mins>=90?Math.floor(mins/60)+' h '+String(Math.round(mins%60)).padStart(2,'0'):Math.round(mins)+' min'):n+' session'+(n===1?'':'s')}}
@@ -609,8 +611,13 @@ const wkMon=(L,w)=>{const f=v=>L.filter(l=>l.week===v).map(l=>l.date).sort()[0],
 // A plan with its dates written in ("Build · 4 Jan to 10 Jan") keeps to them: a week nobody logged is a missed week, not a pause.
 // Only when it was started on its own dates. Someone who starts it later, or runs it again, goes at their own pace
 function datedWeek(p,mon){for(const f of p.phases){const m=String(f[0]).match(/(\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec))[a-z]* (?:to|-|–) \d/i),d=m&&fpWritten(m[1],mon);if(!d)continue;const w=f[1]+Math.round((pd(mon)-pd(monday(d)))/6048e5);if(w>=f[1]&&w<=f[2])return w}return 0}
-function dateRoll(p,mon){const a=S.active;if(!a.since||a.complete)return 0;const w=datedWeek(p,mon);return w>a.week&&(datedWeek(p,monday(a.since))===1||datedWeek(p,addDay(monday(a.since),7))===1)?w:0}
+// A plan built for a race counts back from race day: weeks off are missed, never pushed past the race
+const ownDates=(p,a)=>datedWeek(p,monday(a.since))===1||datedWeek(p,addDay(monday(a.since),7))===1;
+function datedOver(p,mon){const a=S.active,f=p.phases.at(-1),m=a.since&&!a.complete&&String(f[0]).match(/(\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec))[a-z]* (?:to|-|–) \d/i),d=m&&fpWritten(m[1],mon);if(!d)return false;const w=f[1]+Math.round((pd(mon)-pd(monday(d)))/6048e5);return w>p.weeks&&w<p.weeks+12&&(a.week===p.weeks||ownDates(p,a)||!!a.auto)}
+const planOver=(p,mon=monday(logDay()))=>!!(p.event&&p.raceDate&&logDay()>p.raceDate||datedOver(p,mon));
+function dateRoll(p,mon){const a=S.active;if(!a.since||a.complete)return 0;if(p.event&&p.raceDate){const w=p.weeks-Math.round((pd(monday(p.raceDate))-pd(mon))/6048e5);return w>a.week&&w<=p.weeks?w:0}const w=datedWeek(p,mon);return w>a.week&&ownDates(p,a)?w:0}
 function todayPlan(){const p=prog(),a=S.active,T=logDay(),wd=(pd(T).getDay()+6)%7,mon=addDay(T,-wd),real=S.logs.filter(l=>l.pid===p.id&&!l.sample&&inRun(l)),lab=byDay(p)(a.week);
+ if(planOver(p,mon)&&a.go!==T)return{T,wd,ds:daysFor(p,a.week),mode:'rest',list:[],did:real.filter(l=>l.date===T),over:1};
  // a new calendar week: a named-day plan moves on to its next week, once yesterday's question is settled
  if(lab&&a.go!==T&&a.week<p.weeks&&!catchUp()&&mon>wkMon(real,a.week)&&!real.some(l=>l.week===a.week&&l.date>=mon)){a.week++;a.day=0;save()}
  if(lab&&a.go!==T&&!catchUp()){const w=dateRoll(p,mon);if(w){a.week=w;a.day=0;save()}}
@@ -637,7 +644,8 @@ function upNext(t){const p=prog(),a=S.active,ds=t.ds,open=ds.map((d,i)=>i).filte
 function didToday(T){const L=S.logs.map((l,k)=>[l,k]).filter(([l])=>!l.sample&&l.date===T);return L.length?`<div class="did">${L.map(([l,k])=>{const n=setsDone(l),e=(l.ex||[]).length;return `<button data-act="edit" data-k="${k}"><span><small>${l.xt?'Extra session logged':l.replaced?'Logged · replaced '+esc(sName(l.replaced)):'Logged today'}</small><b>${esc(sName(l.name))}</b><em>${[e>1||n>1?e+' exercise'+(e===1?'':'s')+', '+n+' set'+(n===1?'':'s'):'',l.dur?l.dur+' min':''].filter(Boolean).join(' · ')}</em></span><i>Edit</i></button>`}).join('')}</div>`:''}
 function moreRow(){return `<div class="more"><button class="btn ghost" data-act="fw">${S.fw?'Carry on with your extra workout':'Log a different workout'}</button><button class="btn ghost" data-act="lp">Log another day</button><button class="btn ghost" data-act="pickday">Do another session</button></div>`}
 function pickDay(){const p=prog(),a=S.active,ds=daysFor(p,a.week);dlg(`<div class="dh"><h3>Pick a session</h3><button class="x" data-act="close" aria-label="Close">×</button></div><p class="small muted">Week ${a.week} of ${p.weeks}. It opens as today's session.</p><div class="plist">${ds.map((d,i)=>`<button data-act="day" data-day="${i}"><span>${WDI(d[0])>=0?`<small>${WDN[WDI(d[0])]}${sPart(d[0])?' '+sPart(d[0]).toLowerCase():''}</small>`:''}${esc(sName(d[0]))}</span>${doneIn(p,a.week,i)?'<span class="ok">✓ Done</span>':''}</button>`).join('')}</div>`)}
-function restScreen(t){const p=prog(),a=S.active,u=upNext(t),ds=t.ds,nm=u.next>=0?ds[u.next][0]:u.name,done=t.mode==='done'||t.mode==='off';
+function overScreen(t){const p=prog();$('v-today').innerHTML=`${dayNav()}<section class="restd"><div class="rmid"><div class="kick">${p.event&&p.raceDate?'Race day was '+esc(nice(p.raceDate)):'Week '+p.weeks+' of '+p.weeks+' is behind you'}</div><h2>That plan is done</h2><p>${esc(p.name.split(/:\s/)[0])} has run its course. Take an easy week, then pick what you're training for next.</p>${didToday(t.T)}<button class="btn" data-act="toprogs" style="margin-top:14px">Pick what's next</button></div><div class="rbot">${moreRow()}</div></section>`}
+function restScreen(t){if(t.over){overScreen(t);return}const p=prog(),a=S.active,u=upNext(t),ds=t.ds,nm=u.next>=0?ds[u.next][0]:u.name,done=t.mode==='done'||t.mode==='off';
  const row=(i,lab)=>`<button class="nx" data-act="day" data-day="${i}"><span><small>${esc(lab)}</small>${esc(sName(ds[i][0]))}</span><b>Do it today</b></button>`;
  $('v-today').innerHTML=`${dayNav()}${spaceCard(p)}<section class="restd"><div class="rmid"><div class="kick">Week ${t.early?a.week-1:a.week} of ${p.weeks}</div>
  <h2>${done?'Done for today':'Rest day'}</h2><p>${done?(t.did.length?t.did.map(l=>esc(sName(l.name))).join(' and ')+' logged. Eat, sleep, go again.':'Nothing left on the plan today.'):'Nothing on the plan today. Recovery is where the work pays off.'}</p>${t.mode==='rest'?restSore():''}${testAsk()}${didToday(t.T)}
@@ -668,7 +676,7 @@ function today(){exList();if(TDV&&TDV!==logDay()){dayView();return}TDV=null;
  const mins=Math.max(15,Math.round(E.reduce((t,e)=>{const r=String(e.reps),h=r.match(/(\d+(?:\.\d+)?)\s*h/),m=r.match(/(\d+)\s*min/),s=r.match(/^(\d+)\s*s\b/),km=r.match(/(\d+(?:\.\d+)?)\s*km/),me=r.match(/^(\d+)\s*m\b/);return t+e.sets*(Math.min(e.rest,240)+(h||m?(h?h[1]*3600:0)+(m?m[1]*60:0):s?+s[1]:km?km[1]*kmSec(e.note):me?me[1]*1.5:40))},0)/300)*5);
  const wkn=splitNote(ph[3]),sets=E.reduce((t,e)=>t+e.sets,0),own1=E.filter(e=>!e.bp).length===1,iv=own1?itemView([E[0].n,E[0].sets,E[0].reps,E[0].rest,E[0].note]):null,solo=iv&&iv.kind!=='lift'&&E[0].sets===1?iv:null;
  $('v-today').innerHTML=`<div class="today"><div class="col">${dayNav()}${spaceCard(p)}${testAsk()}${didToday(t.T)}${t.list.length>1?`<div class="two" role="group" aria-label="Today's sessions">${t.list.map(i=>`<button data-act="dayin" data-day="${i}" aria-current="${i===a.day}"><small>${partLab(ds,i)||'Session '+(t.list.indexOf(i)+1)}${doneIn(p,a.week,i)?' · ✓ done':''}</small>${esc(sName(ds[i][0]))}</button>`).join('')}</div>`:''}
- <section class="box hero"><div class="hero-top"><div><div class="kick">${(t.mode==='go')&&WDI(ds[a.day][0])>=0&&WDI(ds[a.day][0])!==t.wd?WDN[WDI(ds[a.day][0])]+"'s session · ":''}Week ${a.week} of ${p.weeks}${a.raceDate&&a.raceDate>=td()?` · <span style="color:var(--ink)">race in ${Math.round((pd(a.raceDate)-pd(td()))/864e5)} days</span>`:''}</div><h2>${esc(sName(ds[a.day][0]))}</h2>
+ <section class="box hero"><div class="hero-top"><div><div class="kick">${(t.mode==='go')&&WDI(ds[a.day][0])>=0&&WDI(ds[a.day][0])!==t.wd?WDN[WDI(ds[a.day][0])]+"'s session · ":''}Week ${a.week} of ${p.weeks}${a.raceDate&&a.raceDate>=td()?` · <span style="color:var(--ink)">${(d=>d===0?'race day':d===1?'race tomorrow':'race in '+d+' days')(Math.round((pd(a.raceDate)-pd(td()))/864e5))}</span>`:''}</div><h2>${esc(sName(ds[a.day][0]))}</h2>
  <div class="stats">${solo?`<span><b>${esc(solo.big)}</b>${esc(solo.load.split(' · ')[0].toLowerCase())}</span>`:`<span><b>${E.length}</b>exercise${E.length===1?'':'s'}</span><span><b>${sets}</b>set${sets===1?'':'s'}</span>`}<span><b>~${mins}</b>min</span></div></div>
  ${n>1?`<div class="ring" id="ring">${ring(d,n)}</div>`:''}</div>
  ${wkn.rest||wkn.km?`<div class="rule"><b>This week: ${esc(fpBase(ph[0]))}</b>${wkn.rest?`<span>${esc(wkn.rest)}</span>`:''}${wkn.km?`<span class="rkm">${esc(wkn.km)} of running in total this week</span>`:''}</div>`:''}
@@ -696,7 +704,7 @@ function today(){exList();if(TDV&&TDV!==logDay()){dayView();return}TDV=null;
 const seqOf=p=>p.seq||p.id;
 const blocks=s=>P.filter(x=>!x.custom&&seqOf(x)===s).sort((x,y)=>(x.block||1)-(y.block||1));
 const nextOf=p=>p.custom?null:blocks(seqOf(p)).find(x=>(x.block||1)===(p.block||1)+1)||null;
-function advance(){const p=prog(),a=S.active;delete a.go;const n=daysFor(p,a.week).length;let i=a.day+1;while(i<n&&doneIn(p,a.week,i))i++;if(i<n){a.day=i;return}a.day=0;a.week++;if(a.week>p.weeks){const nx=nextOf(p);if(nx){a.week=p.weeks;a.complete=1;(QUIET?()=>{}:toast)('Block complete. Your next block is ready.')}else{a.week=1;a.run=new Date().toISOString();a.since=addDay(monday(logDay()),7);(QUIET?()=>{}:toast)('Program complete. Run it again a little heavier, or pick a new one.')}}}
+function advance(){const p=prog(),a=S.active;delete a.go;const n=daysFor(p,a.week).length;let i=a.day+1;while(i<n&&doneIn(p,a.week,i))i++;if(i<n){a.day=i;return}a.day=0;a.week++;if(a.week>p.weeks){const nx=nextOf(p);if(nx){a.week=p.weeks;a.complete=1;(QUIET?()=>{}:toast)('Block complete. Your next block is ready.')}else{a.week=1;a.auto=1;a.run=new Date().toISOString();a.since=addDay(monday(logDay()),7);(QUIET?()=>{}:toast)('Program complete. Run it again a little heavier, or pick a new one.')}}}
 // sessions on the same weekday belong together; plans without day names stay Day 1, Day 2...
 function dayGroups(L){const out=[];L.forEach((d,i)=>{const w=L.every(x=>WDI(x[0])>=0)?WDI(d[0]):-1,g=w>=0&&out.find(x=>x.w===w);if(g)g.d.push(d);else out.push({w,t:w>=0?WDN[w]:'Day '+(i+1),d:[d]})});return out}
 function doneCard(){const p=prog(),nx=nextOf(p),B=blocks(seqOf(p)),real=S.logs.filter(l=>l.pid===p.id&&!l.sample);
@@ -1011,7 +1019,7 @@ function planText(p){return [`${p.name.toUpperCase()} · ${p.days} days a week �
  ...p.phases.filter(f=>f[4]).map(f=>`\n== ${f[0]}, ${wks(f).toLowerCase()} ==\n`+f[4].map((d,i)=>`${WDI(d[0])>=0?'':`Day ${i+1}: `}${d[0]}\n`+d[1].map(e=>viewEx(p,e)).map(e=>`  - ${e[0]}: ${e[1]} × ${e[2]}${e[3]?', rest '+fmtRest(e[3]):''}${e[4]?', '+e[4]:''}`).join('\n')).join('\n'))].join('\n')}
 // Full plan = one calm week at a time. Sessions open in a sheet; all weeks and the background reading each have their own sheet.
 const fpBase=l=>String(l||'').replace(/\s*\((?=[^)]*(?:step.?back|deload|easy|easier|light|recovery|cut.?back|down week|unload|taper))[^)]*\)\s*$/i,'').trim()||String(l||'');
-const fpRace=d=>/^\s*race day/i.test(d[0]);
+const fpRace=d=>/^\s*(?:(?:mon|tue|wed|thu|fri|sat|sun) - )?race day/i.test(d[0]);
 const MONS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
 // "24 Dec" in a plan's own notes, as the date nearest to when it should fall
 function fpWritten(t,near){const m=String(t||'').match(/(\d{1,2})\s+([A-Za-z]{3})|([A-Za-z]{3})[a-z]*\s+(\d{1,2})/);if(!m)return '';const k=MONS.indexOf((m[2]||m[3]).toLowerCase());if(k<0)return '';const n=pd(near);let best='';for(const y of [-1,0,1]){const d=fmt(new Date(n.getFullYear()+y,k,+(m[1]||m[4])));if(!best||Math.abs(pd(d)-n)<Math.abs(pd(best)-n))best=d}return best}
@@ -1088,7 +1096,7 @@ function blockBox(p){const B=blocks(seqOf(p));if(p.custom||B.length<2)return '';
  ${p.deload?`<div class="bk"><span>Deload</span><p>${esc(p.deload)}</p></div>`:''}
  ${p.bench&&p.bench.length?`<div class="bk"><span>End-of-block tests</span><p>${p.bench.map(esc).join(' · ')}</p></div>`:''}
  ${nx&&cur.id===p.id?`${kitMiss(nx)?kitWarn(nx):''}<div class="acts" style="margin-top:12px"><button class="btn ghost" data-act="start" data-id="${esc(nx.id)}">${kitMiss(nx)?`Start block ${nx.block} anyway`:`Start block ${nx.block} now`}</button></div>`:''}</div></div>`}
-function mine(){const C=P.filter(p=>p.custom);$('mine').innerHTML=C.length?`<h2 style="font-size:34px;margin-bottom:12px">Your programs</h2><div class="grid">${C.map(p=>`<article class="box card ${p.id===S.active.pid?'rec':''}"><span class="tag g" style="align-self:start">${p.event?'Event plan':'Imported'}${p.id===S.active.pid?' · current':''}</span><h3>${esc(p.name)}</h3><div class="meta"><span class="tag">${p.days} sessions/wk</span><span class="tag">${p.weeks} weeks</span><span class="tag">${esc(p.level)}</span></div><p class="muted">${esc(p.sum)}</p><div class="mini" aria-hidden="true">${grp(p).map(f=>`<i class="${/deload|taper|recovery/i.test(f[0])?'dl':''}" style="flex:${f[2]-f[1]+1}"></i>`).join('')}</div><div class="acts"><button class="btn ghost" data-act="goplan" data-id="${esc(p.id)}">See full plan</button>${p.id===S.active.pid?'<button class="btn ghost" data-act="view" data-v="today">Current</button>':`<button class="btn" data-act="start" data-id="${esc(p.id)}">Start</button>`}<button class="btn ghost" data-act="delc" data-id="${esc(p.id)}">Delete</button></div></article>`).join('')}</div><div class="acts" style="margin:14px 0 22px"><button class="btn ghost" data-act="openimp">Paste another plan</button></div>`:`<p class="small muted" style="margin-bottom:12px">Already have a plan? <button class="link" data-act="openimp">Import it from Claude</button></p>`}
+function mine(){const C=P.filter(p=>p.custom);$('mine').innerHTML=C.length?`<h2 style="font-size:34px;margin-bottom:12px">Your programs</h2><div class="grid">${C.map(p=>`<article class="box card ${p.id===S.active.pid?'rec':''}"><span class="tag g" style="align-self:start">${p.event?'Event plan':'Imported'}${p.id===S.active.pid?' · current':''}</span><h3>${esc(p.name)}</h3><div class="meta"><span class="tag">${p.days} sessions/wk</span><span class="tag">${p.weeks} weeks</span><span class="tag">${esc(p.level)}</span></div><p class="muted">${esc(p.sum)}</p><div class="mini" aria-hidden="true">${grp(p).map(f=>`<i class="${/deload|taper|recovery/i.test(f[0])?'dl':''}" style="flex:${f[2]-f[1]+1}"></i>`).join('')}</div><div class="acts"><button class="btn ghost" data-act="goplan" data-id="${esc(p.id)}">See full plan</button>${p.id===S.active.pid?'<button class="btn ghost" data-act="view" data-v="today">Current</button>':`<button class="btn" data-act="start" data-id="${esc(p.id)}">Start</button>`}<button class="btn ghost" data-act="delc" data-id="${esc(p.id)}">Delete</button></div></article>`).join('')}</div><div class="acts" style="margin:14px 0 22px"><button class="btn ghost" data-act="openimp">Paste another plan</button></div>`:`<p class="small muted" style="margin-bottom:12px">Already have a plan? <button class="link" data-act="openimp">Paste it here</button></p>`}
 // ---------- progress ----------
 let TR=null,ALL=false;
 function lineChart(el,pts,lab){
@@ -1461,7 +1469,7 @@ function buildEvent(ev,br,L,date){
 function setActive(p,wk=1){delete S.pick;S.active={since:logDay(),run:new Date().toISOString(),pid:p.id,week:wk,day:0};PV=FPW=null;if(p.event){S.active.event=p.event;S.active.bracket=p.bracket;if(p.raceDate)S.active.raceDate=p.raceDate}OPEN={}}
 function events(){const el=$('evs');if(!el)return;const CO=['Running','Triathlon','Swim','Cycling','Hybrid','Hiking','Strength','Combat','Tests'],cats=[...new Set(EV.map(e=>e.cat))].sort((a,b)=>(CO.indexOf(a)+99)%99-(CO.indexOf(b)+99)%99);
  el.innerHTML=`<h2 style="font-size:34px">Train for an event</h2><p class="muted" style="margin:4px 0 14px">Pick your race, your level or goal time, and your race date. Your plan is built to the exact number of weeks you have, so it finishes on race day with a proper taper.</p>
- ${cats.map(c=>`<h3 class="evcat">${esc(c)}</h3><div class="evg">${EV.filter(e=>e.cat===c).map(e=>`<button class="evt" data-act="ev" data-id="${esc(e.id)}" aria-pressed="${EVS.id===e.id}"><b>${esc(e.name)}</b><span>${esc(e.dist)}</span></button>`).join('')}</div>`).join('')}
+ ${cats.map(c=>`<h3 class="evcat">${esc(c)}</h3><div class="evg">${EV.filter(e=>e.cat===c).map(e=>`<button class="evt" data-act="ev" data-id="${esc(e.id)}" aria-pressed="${EVS.id===e.id}"><b>${esc(e.name)}</b>${e.dist===e.name?'':`<span>${esc(e.dist)}</span>`}</button>`).join('')}</div>`).join('')}
  <div id="evp"></div>`;
  if(EVS.id)evPanel()}
 function evPanel(){const ev=evById(EVS.id),el=$('evp');if(!ev||!el)return;const br=ev.brackets.find(b=>b.id===EVS.br);
@@ -1471,7 +1479,7 @@ function evPanel(){const ev=evById(EVS.id),el=$('evp');if(!ev||!el)return;const 
  <p class="muted" style="max-width:70ch">${esc(ev.sum)}</p>${ev.au?`<p class="small dim" style="margin-top:6px">${esc(ev.au)}</p>`:''}
  <h3 style="margin-top:18px;font-size:22px">1. Your level or goal</h3>
  <div class="brs">${ev.brackets.map(b=>`<button class="br" data-act="evbr" data-id="${esc(b.id)}" aria-pressed="${b.id===EVS.br}"><span class="tag ${b.id===EVS.br?'g':''}">${esc(b.level)}</span><b>${esc(b.name)}</b><span class="small">${esc(b.ready||'')}</span><span class="small dim">${Math.max(...['base','build'].map(k=>((b.tpl||ev.tpl)[k]||[]).length))} sessions a week · ${esc(b.peak||'')}${b.prep?' · '+b.prep[0]+'–'+b.prep[1]+' weeks prep':''}</span></button>`).join('')}</div>
- ${br?`<div class="tool" style="margin-top:12px"><b>What ${esc(br.name)} takes</b><ul class="why small" style="margin-top:8px">${(br.key||[]).map(k=>`<li>${esc(k)}</li>`).join('')}</ul>${br.bench&&br.bench.length?`<p class="small" style="margin-top:8px"><b>Benchmarks:</b> ${br.bench.map(esc).join(' · ')}</p>`:''}${br.paces&&Object.keys(br.paces).length?`<p class="small muted" style="margin-top:4px">Paces: ${Object.entries(br.paces).map(([k,v])=>esc(k)+' '+esc(v)).join(' · ')}</p>`:''}</div>
+ ${br?`<div class="tool" style="margin-top:12px"><b>What ${esc(br.name)} takes</b><ul class="why small" style="margin-top:8px">${(br.key||[]).map(k=>`<li>${esc(k)}</li>`).join('')}</ul>${br.bench&&br.bench.length?`<p class="small" style="margin-top:8px"><b>Benchmarks:</b> ${br.bench.map(esc).join(' · ')}</p>`:''}${br.paces&&Object.keys(br.paces).length?`<p class="small muted" style="margin-top:4px">Paces: ${Object.entries(br.paces).map(([k,v])=>esc(k==='int'?'intervals':k)+' '+esc(v)).join(' · ')}</p>`:''}</div>
  ${evNeedBox(ev)}
  <h3 style="margin-top:18px;font-size:22px">3. Race day</h3>
  <div class="finder evf" style="margin-top:6px"><div><label for="ev-date">Race date</label><input type="date" id="ev-date" value="${esc(EVS.date)}" min="${td()}" style="width:100%;padding:10px;min-height:46px;margin-top:4px"></div>
@@ -1491,7 +1499,7 @@ function fitBox(ev,br,W,v){const r=v.r,best=r.best?`${r.best[0]}–${r.best[1]}`
  return `<div class="box imp-cta" style="margin-top:14px;border-color:var(--gold)"><div><h3>${esc(t)}</h3><p class="muted small">${esc(d)}</p></div><button class="btn" data-act="buildc" data-ev="1">Build my ${W}-week plan with AI</button></div>`}
 function evBuild(){const ev=evById(EVS.id),br=ev&&ev.brackets.find(b=>b.id===EVS.br),W=EVS.date?weeksTo(EVS.date):EVS.weeks;if(!br||!W||W<(ev.minWeeks||4))return;
  const v=pickVersion(ev,W,br),p=buildEvent(ev,br,v.len,EVS.date);fitEvent(p,ev,evKit());S.custom=(S.custom||[]).filter(x=>x.id!==p.id);S.custom.push(p);syncCustom();setActive(p,v.start);save();EVS={id:null,br:null,date:'',weeks:0};show('today');scrollTo(0,0);toast(p.name+': week '+S.active.week+' of '+p.weeks+' starts now')}
-function targetBox(p){const t=p.target;if(!t)return '';return `<div class="sec"><h3>Your target: ${esc(t.name)}</h3><div class="box"><p>${esc(t.ready||'')}</p>${t.peak?`<p class="muted small" style="margin-top:6px">Peak training: ${esc(t.peak)}</p>`:''}<ul class="why small" style="margin-top:10px">${t.key.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>${t.bench.length?`<p class="small" style="margin-top:10px"><b>Benchmarks:</b> ${t.bench.map(esc).join(' · ')}</p>`:''}${Object.keys(t.paces).length?`<p class="small muted" style="margin-top:4px">Paces: ${Object.entries(t.paces).map(([k,v])=>esc(k)+' '+esc(v)).join(' · ')}</p>`:''}${p.raceDate?`<p class="small" style="margin-top:8px"><b>Race day:</b> ${esc(nice(p.raceDate))}</p>`:''}</div></div>`}
+function targetBox(p){const t=p.target;if(!t)return '';return `<div class="sec"><h3>Your target: ${esc(t.name)}</h3><div class="box"><p>${esc(t.ready||'')}</p>${t.peak?`<p class="muted small" style="margin-top:6px">Peak training: ${esc(t.peak)}</p>`:''}<ul class="why small" style="margin-top:10px">${t.key.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>${t.bench.length?`<p class="small" style="margin-top:10px"><b>Benchmarks:</b> ${t.bench.map(esc).join(' · ')}</p>`:''}${Object.keys(t.paces).length?`<p class="small muted" style="margin-top:4px">Paces: ${Object.entries(t.paces).map(([k,v])=>esc(k==='int'?'intervals':k)+' '+esc(v)).join(' · ')}</p>`:''}${p.raceDate?`<p class="small" style="margin-top:8px"><b>Race day:</b> ${esc(nice(p.raceDate))}</p>`:''}</div></div>`}
 // ---------- finder rules ----------
 // Goals each program honestly serves. The rest are only ever offered as "closest".
 const GOALS2={pwrb:['muscle','strength'],quick:['muscle','strength','start'],found:['start','strength','muscle'],two:['muscle','strength','start'],home:['muscle','start'],db:['muscle','start'],'nk-musc':['muscle'],'nk-start':['start']};
@@ -1611,7 +1619,7 @@ function whenBox(){const d=whenDate(WHEN),c=WHEN==='today'?{}:creditFor(d,Date.n
  const note=WHEN==='today'?'':WHEN==='earlier'&&!WHENDATE?'Pick the day you trained.':c.bad?'Pick a day before yesterday.':c.late?(c.cap?'You have already back-dated 2 sessions this week, so this one goes into your history, progress and bests without XP or streak.':'Goes into your history, progress and bests, but older sessions do not earn XP or streak.'):'Counts in full for yesterday.';
  return `<div class="box"><div class="seg" role="group" aria-label="When did you train?" style="margin:0;align-items:center"><span class="small muted" style="margin-right:4px">When?</span>${[['today','Today'],['yesterday','Yesterday'],['earlier','Earlier']].map(([k,l])=>`<button data-act="when" data-w="${k}" aria-pressed="${WHEN===k}">${l}</button>`).join('')}${WHEN==='earlier'?`<input type="date" id="whendate" max="${addDay(T,-2)}" value="${esc(WHENDATE)}" aria-label="Day you trained" style="padding:8px;min-height:42px">`:''}</div>${note?`<p class="small muted" style="margin-top:8px">${esc(note)}</p>`:''}</div>`}
 // yesterday's planned session, if nothing was logged: asked once when the app opens
-function catchUp(){const p=prog(),a=S.active;if(!p||a.complete||S.logs.some(l=>l.sample)||!S.logs.length)return null; /* no logs yet = brand new: nothing to catch up on */const T=logDay(),Y=addDay(T,-1);if(S.catchDone===Y||a.since&&a.since>Y)return null;
+function catchUp(){const p=prog(),a=S.active;if(!p||a.complete||S.logs.some(l=>l.sample)||!S.logs.length)return null; /* no logs yet = brand new: nothing to catch up on */const T=logDay(),Y=addDay(T,-1);if(S.catchDone===Y||a.since&&a.since>Y||planOver(p)&&!(p.raceDate===Y||pd(T).getDay()===1))return null;
  const d=(daysFor(p,a.week)||[])[a.day];if(!d)return null;const yw=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][pd(Y).getDay()];if(!new RegExp('^'+yw+'\\b').test(d[0]))return null;
  if(S.logs.some(l=>!l.sample&&l.date===Y&&!l.xt))return null;return {date:Y,name:d[0]}}
 let CUNO=false;
@@ -2634,7 +2642,7 @@ function publishWatch(){let on=0;try{on=localStorage.getItem('mc.watch.on')==='1
   list.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0)}}catch(e){}finally{S=keep;QUIET=q}
  try{const j=JSON.stringify(list);if(localStorage.getItem('mc.watch.v1')!==j)localStorage.setItem('mc.watch.v1',j)}catch(e){}}
 // tomorrow's sessions on a plan with named days, for the hub's evening card. null = can't say (a plan that runs in order)
-function tomorrowOf(){const keep=S;try{QUIET=true;S=JSON.parse(JSON.stringify(S));const p=prog(),a=S.active;if(!p||a.complete||S.logs.some(l=>l.sample)||catchUp())return null;const t=todayPlan(),w=t.wd===6&&!t.early?a.week+1:a.week,k=(t.wd+1)%7;if(w>p.weeks||!byDay(p)(w))return null;if(t.early&&t.wd!==6)return [];
+function tomorrowOf(){const keep=S;try{QUIET=true;S=JSON.parse(JSON.stringify(S));const p=prog(),a=S.active;if(!p||a.complete||S.logs.some(l=>l.sample)||catchUp())return null;const t=todayPlan();if(t.over)return null;const w=t.wd===6&&!t.early?a.week+1:a.week,k=(t.wd+1)%7;if(w>p.weeks||!byDay(p)(w))return null;if(t.early&&t.wd!==6)return [];
   return daysFor(p,w).map((x,i)=>[x,i]).filter(([x,i])=>WDI(x[0])===k&&!doneIn(p,w,i)).slice(0,3).map(([x,i])=>{const E=exsFor(p,w,i),one=E.length===1?E[0]:null;return {n:sName(x[0]).slice(0,60),at:sPart(x[0]),mins:estMins(E),s:one?String(one.note||'').slice(0,90):E.slice(0,3).map(e=>e.n).join(', ').slice(0,90)}})}catch(e){return null}finally{S=keep;QUIET=false}}
 // while "did you do yesterday's?" is still open, the hub gets today's own session (or rest day) next to the question, not yesterday's again
 const settled=cu=>{S=JSON.parse(JSON.stringify(S));S.catchDone=cu.date;const q=QUIET;QUIET=true;try{todayPlan()}finally{QUIET=q}};
@@ -2790,7 +2798,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case 'edit':editLog(+t.dataset.k);break;
  case 'del':if(t.dataset.sure){if(S.logs[+t.dataset.k].rd)unsettle(S.logs[+t.dataset.k]);S.logs.splice(+t.dataset.k,1);save();progress();toast('Session deleted')}else{t.dataset.sure=1;t.textContent='Sure?';t.style.color='var(--red)'}break;
  case 'settings':settings();break;
- case 'ev':EVS={id:EVS.id===t.dataset.id?null:t.dataset.id,br:null,date:EVS.date,weeks:EVS.weeks};events();if(EVS.id)$('evp').scrollIntoView({block:'nearest'});break;
+ case 'ev':EVS={id:EVS.id===t.dataset.id?null:t.dataset.id,br:null,date:EVS.date,weeks:EVS.weeks};events();if(EVS.id)$('evp').scrollIntoView({block:'start'});break;
  case 'evbr':EVS.br=t.dataset.id;if(!EVS.date&&!EVS.weeks){const b=evById(EVS.id).brackets.find(x=>x.id===EVS.br);EVS.weeks=b&&b.prep?b.prep[1]:12}evPanel();break;
  case 'evclose':EVS.id=null;events();break;
  case 'evbuild':evBuild();break;
@@ -2816,6 +2824,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case 'lpsave':lpSave();break;
  case 'tlx':TLX[t.dataset.k]=!TLX[t.dataset.k];show(VIEW);break;
  case 'tlall':TLALL=!TLALL;show(VIEW);break;
+ case 'toprogs':show('programs');scrollTo(0,0);break;
  case 'openimp':if($('dlg').open)dclose();window.openImport();break;
  case 'spfix':{const r=respaceProg(p,spaceFrom(p));if(r.weeks){S.custom=(S.custom||[]).map(x=>x.id===p.id?p:x);if(S.active.day>=daysFor(p,S.active.week).length)S.active.day=0}else S.spok={...(S.spok||{}),[p.id]:1};save();syncCustom();today();toast(r.weeks?`Spacing fixed in ${r.weeks} week${r.weeks===1?'':'s'}`:'No better order fits this many sessions');break}
  case 'spkeep':S.spok={...(S.spok||{}),[p.id]:1};save();today();break;
