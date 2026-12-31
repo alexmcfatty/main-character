@@ -2051,7 +2051,20 @@ function proofState(uid,p){
 async function shrink(file,max,q){const url=URL.createObjectURL(file);try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});const k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',q)}finally{URL.revokeObjectURL(url)}}
 const dataToBlob=d=>{const b=atob(d.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:'image/jpeg'})};
 const FOK=()=>!!(DB&&DB.kind==='supabase'),VL=()=>FOK()?'Friends':'Only me';
-function pushFeed(){if(DEMO||!DB||!ME||!G.tag)return;const pubs=myProofs().filter(p=>p.vis!=='private'||FOK()).slice(-60).map(({th,...p})=>p);const body={uid:ME,tag:G.tag,lv:S?S.lv:1,posts:pubs},j=JSON.stringify(body);if(j===lastFeed)return;lastFeed=j;return DB.put('feed',{...body,at:Date.now()}).then(()=>true).catch(()=>{lastFeed='';toast('<b>Not shared</b>'+(FOK()?'check your connection':'ask the owner for permission to contribute'),'hq');return false})}
+// photos posted with no signal: the full picture waits on this phone and goes up by itself once there's a connection. The post is held back
+// until then, so friends never see it without its photo. After two days it goes out as it is
+const UPMAX=1728e5,upWait=p=>!!p.up&&!p.img&&Date.now()-p.at<UPMAX;let UPB=0;
+const upSoon=(p,s)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('slow')),s*1000))]); // one bar of signal can hang for minutes
+
+async function upRetry(){if(UPB||DEMO||!AS||!ME||navigator.onLine===false)return;const Q=myProofs().filter(p=>p.up);if(!Q.length)return;UPB=1;let n=0;
+ try{for(const q of Q){const v=q.img?null:await picGet('up-'+q.id);if(!v){if(q.img||!upWait(q)){upSet(q.id);n=n||-1}continue}
+  let id='';try{id=(await upSoon(DB.upload(dataToBlob(v),upVis(q.vis)),90)).id}catch(e){break}
+  if(!id)break;if(upSet(q.id,id))n=Math.max(n,0)+1;picDel('up-'+q.id)}}finally{UPB=0}
+ if(n){pushFeed();render(true);renderWire();if(n>0)toast(`<b>${n===1?'Your photo is':n+' photos are'} up</b>${n===1?'It was':'They were'} waiting for signal`,'hq')}}
+// marks a waiting post as sent; false if they deleted it while it waited
+function upSet(pid,img){const a=myProofs(),p=a.find(x=>x.id===pid);if(!p)return false;delete p.up;if(img){p.img=img;delete p.th}saveProofs(a);return true}
+addEventListener('online',()=>setTimeout(upRetry,1500));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(upRetry,2500)});setInterval(upRetry,60000);
+function pushFeed(){if(DEMO||!DB||!ME||!G.tag)return;const pubs=myProofs().filter(p=>(p.vis!=='private'||FOK())&&!upWait(p)).slice(-60).map(({th,up,...p})=>p);const body={uid:ME,tag:G.tag,lv:S?S.lv:1,posts:pubs},j=JSON.stringify(body);if(j===lastFeed)return;lastFeed=j;return DB.put('feed',{...body,at:Date.now()}).then(()=>true).catch(()=>{lastFeed='';toast('<b>Not shared</b>'+(FOK()?'check your connection':'ask the owner for permission to contribute'),'hq');return false})}
 async function react(uid,id,t){if(!DB||!ME){toast('<b>Not connected</b>check your signal, then try again','hq');return}const k=uid+':'+id;myrDirty=1;if(MYR[k]&&MYR[k].t===t)delete MYR[k];else MYR[k]={t,at:Date.now()};const cut=Date.now()-14*864e5;Object.keys(MYR).forEach(x=>{if(+MYR[x].at<cut)delete MYR[x]});renderWire();await saveReacts();myrDirty=0;render(true)}
 async function saveReacts(){const cut=Date.now()-30*864e5;Object.keys(MYC).forEach(k=>{MYC[k]=(MYC[k]||[]).filter(c=>+c.at>cut).slice(-40);if(!MYC[k].length)delete MYC[k]});try{await DB.put('reacts',{uid:ME,p:MYR,cm:MYC})}catch(e){toast('<b>Not saved</b>ask the owner for permission to contribute','hq')}}
 const ago2=ms=>{const m=Math.round((Date.now()-ms)/6e4);return m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d'};
@@ -2148,7 +2161,7 @@ const SHOTS={lift:['The bar, loaded, before your top set.','Chalk, belt, straps:
  read:['The page you stopped on.','The book, wherever you read it.'],
  any:['What\'s in front of you right now.','The thing you just finished.','Where you did it, from where you stood.']};
 function shotIdea(x){const k=String(x&&x.k||''),l=String(x&&x.label||'').toLowerCase(),t=/^(q:fuel|q:protein|x:meal)$/.test(k)||x&&x.z==='lab'?'food':k==='q:recover'&&!/^session/.test(l)?'rest':x&&x.z==='forge'||/^(q:train|a:|x:train)/.test(k)?/\b(run|running|jog|5k|10k|interval|tempo|parkrun)/.test(l)?'run':/\b(ride|cycl|bike)/.test(l)?'ride':/\bswim/.test(l)?'swim':/\b(walk|hike|ruck)/.test(l)?'walk':/\b(yoga|pilates|sport|football|soccer|boxing|bjj|tennis|basketball|class|climb|row|stretch|mobility)/.test(l)?'move':'lift':/\bread|chapter|\bbook/.test(l)?'read':'any';
- const L=SHOTS[t],d=new Date();return L[(Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)+(+(x&&x.ml)||0))%L.length]}
+ const L=/^(q:train|a:|x:train)/.test(k)?SHOTS[t].filter(s=>!/before you/.test(s)):SHOTS[t],d=new Date();return L[(Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)+(+(x&&x.ml)||0))%L.length]}
 // one true line on the photo, picked from what they logged in the app. Never Strava or Garmin numbers (only that person may see those), and never
 // calories or body weight. They see it on the photo before posting and can change it or take it off
 function factLines(x){const o=[],T=get('tb.v2')||{},u=T.unit==='lb'?'lb':'kg';
@@ -2203,8 +2216,8 @@ function drawSnap(){const x=SNAP;if(x.win){drawWin();return}if(x.img&&x.ft===und
 function closeSnap(){$('snap').hidden=true;SNAP=null;setTimeout(()=>{strNext();nextSnap()},400)}
 async function makePost({k,z,label,xp,cap,vis,img,th,ml,ft,w}){const gp=gKey(k)&&!!img;if(gp)vis='public';const p={id:Date.now().toString(36),qk:k,d:today(),at:Date.now(),z,label,xp,cap,img:'',vis,...(img&&ft?{ft}:{}),...(w?{w}:{})};
  if(gp){G.pl=G.pl||{};G.pl[p.d]={...(G.pl[p.d]||{}),[k]:p.id};if(k==='q:protein'||k==='q:fuel'||k==='q:recover'){const a=G.q[p.d]=G.q[p.d]||[];if(!a.includes(k.slice(2)))a.push(k.slice(2))}saveG()}if(img&&ml==null&&/^(q:fuel|q:protein|x:meal)$/.test(k)){const m=mealsLeft(p.d)[0];if(m)ml=m.ml}if(img&&ml!=null){G.mp=G.mp||{};G.mp[p.d]={...(G.mp[p.d]||{}),[ml]:p.id};saveG()}if(img&&labOn('drop')&&dropState().open)p.drop=1;
- if(img){try{if(AS&&(vis==='public'||FOK())){const up=await DB.upload(dataToBlob(img),upVis(vis));p.img=up.id}else p.th=th}catch(x){p.th=th;toast('<b>Photo kept on this device</b>the upload failed','hq')}p.proofAt=Date.now()}
- const a=myProofs();a.push(p);saveProofs(a);pushFeed();render(true);renderWire();toast(`<b>Posted</b>${vis==='public'?(FON()&&fPriv(ME)?'your followers can see it now':'everyone can see it now'):FOK()?'only your friends can see it':'kept on this device'}`,z);return p}
+ if(img){try{if(AS&&(vis==='public'||FOK())){const up=await upSoon(DB.upload(dataToBlob(img),upVis(vis)),25);p.img=up.id}else p.th=th}catch(x){p.th=th;p.up=1}if(p.th&&!AS&&vis==='public'&&!DEMO)p.up=1;if(p.up)try{await picPut('up-'+p.id,img)}catch(e){delete p.up}p.proofAt=Date.now()}
+ const a=myProofs();a.push(p);saveProofs(a);if(!p.up)pushFeed();render(true);renderWire();toast(p.up?'<b>Saved</b>no signal right now, so it posts itself when you\'re back online':`<b>Posted</b>${vis==='public'?(FON()&&fPriv(ME)?'your followers can see it now':'everyone can see it now'):FOK()?'only your friends can see it':'kept on this device'}`,z);return p}
 $('snap').addEventListener('change',async e=>{if(e.target.id!=='snap-img'||!e.target.files[0]||!SNAP)return;try{SNAP.img=await shrink(e.target.files[0],900,.72);SNAP.th=await shrink(e.target.files[0],360,.6)}catch(x){toast('<b>Photo failed</b>try another image','hq')}const c=($('snap-cap')||{}).value||'';drawSnap();$('snap-cap').value=c});
 $('snap').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!SNAP)return;
  if(b.id==='snap-cam'||b.id==='snap-cam2'){if(b.id==='snap-cam'&&SNAP.img)return;const c=($('snap-cap')||{}).value||'';const r=await takePhoto(SNAP);if(!r||!SNAP)return;SNAP.img=r.img;SNAP.th=r.th;SNAP.dr='';drawSnap();$('snap-cap').value=c;chipSync();return}
