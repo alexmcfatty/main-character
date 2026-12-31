@@ -37,12 +37,12 @@ class SDApp extends Application.AppBase {
     }
 }
 
-// Reads the short list SDView keeps for it: [[day, name, headline, 1 when there's nothing left to start]]. A glance has very little memory, so nothing else is loaded
+// Reads the short list SDView keeps for it: [[day, name, headline, 1 when there's nothing left to start, colour]]. A glance has very little memory, so nothing else is loaded
 (:glance)
 class SDGlance extends WatchUi.GlanceView {
     function initialize() { GlanceView.initialize(); }
     function onUpdate(dc as Graphics.Dc) as Void {
-        var l = Application.Storage.getValue("glance"), a = "Stay Delusional", b = "Open to load your plan";
+        var l = Application.Storage.getValue("glance"), a = "Stay Delusional", b = "Open to load your plan", color = 0xFFAA00;
         var now = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT), d = now.year.format("%04d") + "-" + (now.month as Number).format("%02d") + "-" + now.day.format("%02d");
         if (l instanceof Array) {
             var n = 0, left = 0;
@@ -53,17 +53,19 @@ class SDGlance extends WatchUi.GlanceView {
                 n++;
                 if (x[3] == 1) { if (left == 0) { b = (x[1] as String).length() > 0 ? "Done: " + x[1] : x[2] as String; } continue; }
                 left++;
-                if (left == 1) { a = x[1] as String; b = x[2] as String; } else if (left == 2) { b += ", then " + x[1]; }
+                if (left == 1) { a = x[1] as String; b = x[2] as String; if (x[4] instanceof Number) { color = x[4] as Number; } } else if (left == 2) { b += ", then " + x[1]; }
             }
         }
         var h = dc.getHeight(), j = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
-        dc.setColor(0xFFAA00, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(0, h * 30 / 100, Graphics.FONT_GLANCE, cut(dc, a, Graphics.FONT_GLANCE), j);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(0, h * 18 / 100, 5, h * 64 / 100);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(0, h * 70 / 100, Graphics.FONT_XTINY, cut(dc, b, Graphics.FONT_XTINY), j);
+        dc.drawText(14, h * 32 / 100, Graphics.FONT_GLANCE, cut(dc, a, Graphics.FONT_GLANCE), j);
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(14, h * 70 / 100, Graphics.FONT_XTINY, cut(dc, b, Graphics.FONT_XTINY), j);
     }
     private function cut(dc as Graphics.Dc, s as String, f as Graphics.FontDefinition) as String {
-        while (s.length() > 4 && dc.getTextWidthInPixels(s, f) > dc.getWidth()) { s = s.substring(0, s.length() - 1) as String; }
+        while (s.length() > 4 && dc.getTextWidthInPixels(s, f) > dc.getWidth() - 16) { s = s.substring(0, s.length() - 1) as String; }
         return s;
     }
 }
@@ -82,8 +84,6 @@ class SDView extends WatchUi.View {
     private var _after as Array or Null = null; // START pressed on another session while a quiet one was loading: [session, choice]
     private var _tried as String = "";         // the session last fetched ahead of time, so a failure isn't repeated
     private var _fresh as Number or Null = null; // when the plan was last checked
-    private var _fit as Dictionary = {};       // text -> the biggest font it fits in: measuring is the slow part of drawing
-    private var _pics as Dictionary = {};      // sport -> its symbol, drawn once
     private var _timer as Timer.Timer or Null = null;
     private var _polls as Number = 0;
     private var _pick as Number = 0;      // the choice being loaded
@@ -105,7 +105,7 @@ class SDView extends WatchUi.View {
     // ---------- days ----------
     // The watch names the days itself, so a plan saved yesterday still says the right thing with no phone around
     private function group() as Void {
-        var names = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
+        var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
         var t = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         var now = Time.Gregorian.moment({ :year => t.year, :month => t.month as Number, :day => t.day, :hour => 12 }).value();
         var keep = [], days = [], last = null;
@@ -116,7 +116,7 @@ class SDView extends WatchUi.View {
                 if (y != null && m != null && a != null) {
                     off = Math.round((Time.Gregorian.moment({ :year => y, :month => m, :day => a, :hour => 12 }).value() - now) / 86400.0).toNumber();
                     if (off < -1) { continue; }
-                    title = off == -1 ? "YESTERDAY" : off == 0 ? "TODAY" : off == 1 ? "TOMORROW" : names[((t.day_of_week as Number) - 1 + off) % 7];
+                    title = off == -1 ? "Yesterday" : off == 0 ? "Today" : off == 1 ? "Tomorrow" : names[((t.day_of_week as Number) - 1 + off) % 7];
                 }
             }
             if (days.size() == 0 || !title.equals(last)) { days.add([title, keep.size(), keep.size(), off]); last = title; }
@@ -158,91 +158,110 @@ class SDView extends WatchUi.View {
     function onHide() as Void { stopPolling(); }
 
     // ---------- drawing ----------
-    private function line(dc as Graphics.Dc, y as Number, fonts as Array, s as String, color as Number) as Void {
-        var h = dc.getHeight(), r = h / 2.0, dy = y * h / 100 - r;
-        var key = y + "|" + s, f = _fit[key];
-        if (f == null) {
-            var room = 2 * Math.sqrt(r * r - dy * dy) - 26;
-            f = fonts[fonts.size() - 1];
-            for (var i = 0; i < fonts.size(); i++) {
-                if (dc.getTextWidthInPixels(s, fonts[i]) <= room) { f = fonts[i]; break; }
-            }
-            if (_fit.size() > 90) { _fit = {}; }
-            _fit[key] = f;
+    // each sport's colour comes from the server. Plain red is hard on the eyes as a block, so runs are a warmer one
+    private function tint(r as Dictionary) as Number {
+        var c = r["o"];
+        return !(c instanceof Number) ? UI.ORANGE : c == UI.RED ? 0xFF0055 : c as Number;
+    }
+    // one of the day's sessions. The picked one is a solid block in its sport's colour, so what START does is never in doubt
+    private function card(dc as Graphics.Dc, y as Number, h as Number, r as Dictionary, on as Boolean) as Void {
+        var c = tint(r), off = r["z"] != null, ink = "run".equals(r["k"]) ? UI.WHITE : 0, n = r["n"] as String, head = r["h"] as String;
+        // "Easy run 5 km" already says 5 km
+        if (!off && n.find(head) != null) { head = r["p"] instanceof String && (r["p"] as String).length() > 0 ? r["p"] as String : "START to begin"; }
+        dc.setColor(on && !off ? c : UI.DIM, Graphics.COLOR_TRANSPARENT);
+        if (on && !off) { dc.fillRoundedRectangle(UI.x(26), UI.px(y), UI.px(208), UI.px(h), UI.px(18)); }
+        else if (on) { dc.setPenWidth(UI.px(2)); dc.drawRoundedRectangle(UI.x(26), UI.px(y), UI.px(208), UI.px(h), UI.px(18)); dc.setPenWidth(1); }
+        else { ink = UI.WHITE; dc.setColor(off ? UI.DIM : c, Graphics.COLOR_TRANSPARENT); dc.fillRoundedRectangle(UI.x(38), UI.px(y + 8), UI.px(4), UI.px(h - 16), UI.px(2)); }
+        if (off) { ink = UI.GRAY; }
+        var m = y + h / 2.0, left = on ? 84 : 52, max = UI.px(on ? 142 : 160);
+        if (on) {
+            if (off) { UI.icon(dc, 55, m, 12, :check, UI.GREEN); }
+            else { sport(dc, 55, m, r["k"], ink); }
         }
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dc.getWidth() / 2, y * h / 100, f as Graphics.FontDefinition, s, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        if (n.length() == 0) { UI.text(dc, left, m, 24, true, head, ink, UI.LEFT, max); return; }
+        var two = on && h > 80 ? UI.wrap(dc, n, 24, true, max) : [n, ""], big = h > 80 ? 24 : on ? 21 : 18;
+        if ((two[1] as String).length() > 0) {
+            UI.text(dc, left, m - 27, 23, true, two[0] as String, ink, UI.LEFT, max);
+            UI.text(dc, left, m - 3, 23, true, two[1] as String, ink, UI.LEFT, max);
+            UI.text(dc, left, m + 25, 17, false, head, ink, UI.LEFT, max);
+            return;
+        }
+        UI.text(dc, left, m - h * 0.17, big, true, n, ink, UI.LEFT, max);
+        UI.text(dc, left, m + h * 0.21, on ? 17 : 15, false, head, on ? ink : UI.GRAY, UI.LEFT, max);
+    }
+    private function sport(dc as Graphics.Dc, cx as Numeric, cy as Numeric, k as Object or Null, color as Number) as Void {
+        _ox = UI.x(cx);
+        _oy = UI.px(cy);
+        _u = 1.75 * UI.k;
+        icon(dc, k, color);
+        dc.setPenWidth(1);
+    }
+    // the week along the bottom: a letter a day, green once it's done
+    private function week(dc as Graphics.Dc, at as Number) as Void {
+        var n = _days.size(), gap = n > 8 ? 160 / n : 21, now = Time.now().value();
+        if (n < 2) { return; }
+        for (var i = 0; i < n; i++) {
+            var d = _days[i] as Array, cx = 130 + (i - (n - 1) / 2.0) * gap, off = d[3], s = "-", all = true, rest = true;
+            if (off != null) { s = (["S", "M", "T", "W", "T", "F", "S"] as Array)[(Time.Gregorian.info(new Time.Moment(now + (off as Number) * 86400), Time.FORMAT_SHORT).day_of_week as Number) - 1] as String; }
+            for (var j = d[1] as Number; j < (d[2] as Number); j++) {
+                var r = _runs[j] as Dictionary;
+                if (r["z"] == null) { all = false; }
+                if (!"rest".equals(r["k"])) { rest = false; }
+            }
+            if (i == at) { dc.setColor(UI.WHITE, Graphics.COLOR_TRANSPARENT); dc.fillCircle(UI.x(cx), UI.px(218), UI.px(11)); }
+            UI.text(dc, cx, 218, 16, i == at, s, i == at ? 0 : rest ? UI.DIM : all ? UI.GREEN : UI.GRAY, UI.MID, UI.px(30));
+        }
     }
 
     function onUpdate(dc as Graphics.Dc) as Void {
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-        dc.clear();
-        var big = [Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY];
-        var mid = [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY];
-        var small = [Graphics.FONT_XTINY];
-        var W = Graphics.COLOR_WHITE, Y = Graphics.COLOR_YELLOW, G = Graphics.COLOR_LT_GRAY;
+        UI.begin(dc, 0);
         if (_code != null) {
-            line(dc, 20, small, "LINK YOUR WATCH", Y);
-            line(dc, 44, [Graphics.FONT_LARGE], (_code as String).substring(0, 3) + " " + (_code as String).substring(3, 6), W);
-            line(dc, 65, small, "Type this in the app:", G);
-            line(dc, 76, small, "Settings, Connections", G);
+            UI.text(dc, 130, 52, 19, true, "Link your watch", UI.ORANGE, UI.MID, 0);
+            UI.text(dc, 130, 108, 54, true, (_code as String).substring(0, 3) + " " + (_code as String).substring(3, 6), UI.WHITE, UI.MID, 0);
+            UI.text(dc, 130, 158, 18, false, "Type this in the app:", UI.GRAY, UI.MID, 0);
+            UI.text(dc, 130, 182, 18, false, "Settings, Connections", UI.WHITE, UI.MID, 0);
             return;
         }
         if (_runs.size() == 0) {
-            line(dc, 22, small, "STAY DELUSIONAL", Y);
             var cut = _msg.find("\n");
-            if (cut == null) { line(dc, 50, mid, _msg, W); return; }
-            line(dc, 44, mid, _msg.substring(0, cut), W);
-            line(dc, 58, mid, _msg.substring(cut + 1, _msg.length()), W);
+            UI.text(dc, 130, 58, 19, true, "Stay Delusional", UI.ORANGE, UI.MID, 0);
+            UI.text(dc, 130, cut == null ? 130 : 118, 25, true, cut == null ? _msg : _msg.substring(0, cut) as String, UI.WHITE, UI.MID, 0);
+            if (cut != null) { UI.text(dc, 130, 146, 25, true, _msg.substring(cut + 1, _msg.length()) as String, UI.WHITE, UI.MID, 0); }
             return;
         }
-        var r = _runs[_at] as Dictionary;
-        if (r["o"] instanceof Number) { Y = r["o"] as Number; }  // each sport has its own colour, from the server
-        var off = r["z"] != null, at = day(), D = _days[at] as Array, first = D[1] as Number, many = (D[2] as Number) - first;
-        if (off) { Y = Graphics.COLOR_LT_GRAY; }
-        if (many == 1) {
-            var pic = !off && symbol(dc, r["k"], Y);
-            line(dc, pic ? 29 : 24, small, D[0] as String, Y);
-            line(dc, pic ? 46 : 46, big, r["h"] as String, W);
-            line(dc, pic ? 63 : 62, mid, r["n"] as String, G);
-        } else {
-            // several that day: the picked one big, the others a line each
-            line(dc, 14, small, D[0] as String, W);
-            var row = many == 2 ? 15 : many == 3 ? 12 : 26 / (many - 1), y = 49 - (28 + row * (many - 1)) / 2;
-            for (var i = 0; i < many; i++) {
-                var s = _runs[first + i] as Dictionary;
-                if (first + i == _at) {
-                    line(dc, y + 9, big, s["h"] as String, W);
-                    line(dc, y + 22, small, s["n"] as String, Y);
-                    y += 28;
-                } else {
-                    line(dc, y + row / 2, small, (s["n"] as String) + ": " + (s["h"] as String), G);
-                    y += row;
-                }
+        var at = day(), D = _days[at] as Array, first = D[1] as Number, many = (D[2] as Number) - first, r = _runs[_at] as Dictionary, off = r["z"] != null;
+        UI.text(dc, 130, 34, 25, true, D[0] as String, UI.WHITE, UI.MID, 0);
+        if (D[3] != null) {
+            var t = Time.Gregorian.info(new Time.Moment(Time.now().value() + (D[3] as Number) * 86400), Time.FORMAT_MEDIUM);
+            UI.text(dc, 130, 56, 16, false, t.day + " " + t.month, UI.GRAY, UI.MID, 0);
+        }
+        if ("rest".equals(r["k"]) && many == 1 && (r["n"] as String).length() == 0) {
+            UI.text(dc, 130, 118, 38, true, r["h"] as String, UI.WHITE, UI.MID, 0);
+            for (var i = _at + 1; i < _runs.size(); i++) {
+                var x = _runs[i] as Dictionary;
+                if (x["z"] == null) { UI.text(dc, 130, 152, 17, false, "Next: " + x["n"], UI.GRAY, UI.MID, UI.px(200)); break; }
+            }
+        } else if (many == 1) { card(dc, 78, 106, r, true); }
+        else {
+            // up to three at a time, with the picked one bigger
+            var show = many > 3 ? 3 : many, from = _at - first - 1, big = show == 2 ? 70 : 56, small = show == 2 ? 46 : 36, y = show == 2 ? 74 : 69;
+            if (from > many - show) { from = many - show; }
+            if (from < 0) { from = 0; }
+            for (var i = first + from; i < first + from + show; i++) {
+                card(dc, y, i == _at ? big : small, _runs[i] as Dictionary, i == _at);
+                y += (i == _at ? big : small) + 5;
             }
         }
-        var hint = r["p"] instanceof String ? r["p"] as String : "START to begin";
-        if (off) {
-            // nothing to start here. If yesterday's was missed, point to it
-            var b = _days[0] as Array;
-            hint = D[3] != null && D[3] == 0 && at > 0 && b[3] == -1 && todo(D) == null && todo(b) != null ? "UP for yesterday" : "";
-        }
-        if (_msg.length() > 0) { line(dc, 80, small, _msg, W); }
-        else if (hint.length() > 0) { line(dc, 80, small, hint, Y); }
-        // which day of the week this is, down the left edge
-        if (_days.size() > 1) {
-            var h = dc.getHeight(), n = _days.size(), gap = h / 20.0;
-            if (gap * n > h * 0.42) { gap = h * 0.42 / n; }
-            for (var i = 0; i < n; i++) {
-                dc.setColor(i == at ? Y : Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-                dc.fillCircle(12, h / 2 + (i - (n - 1) / 2.0) * gap, i == at ? 4 : (n > 9 ? 2 : 3));
-            }
-        }
+        // nothing to start here. If yesterday's was missed, point to it
+        var b = _days[0] as Array, hint = off && D[3] != null && D[3] == 0 && at > 0 && b[3] == -1 && todo(D) == null && todo(b) != null ? "UP for yesterday" : _msg;
+        if (_msg.length() > 0) { hint = _msg; }
+        if (hint.length() > 0) { UI.text(dc, 130, 218, 18, true, hint, UI.WHITE, UI.MID, 0); } else { week(dc, at); }
+        if (!off) { UI.button(dc, 30, tint(r), :none, 2); }
     }
 
     // ---------- the sport's symbol, drawn so it's sharp on every screen size and takes the sport's colour ----------
     private function path(dc as Graphics.Dc, p as Array, pen as Float) as Void {
-        var u = _u > 0 ? _u : dc.getHeight() * 0.0078, x = _u > 0 ? _ox : dc.getWidth() / 2, y = _u > 0 ? _oy : dc.getHeight() * 0.148;
+        var u = _u, x = _ox, y = _oy;
         dc.setPenWidth(Math.round(pen * u).toNumber() > 1 ? Math.round(pen * u).toNumber() : 1);
         for (var i = 0; i + 3 < p.size(); i += 2) {
             dc.drawLine(x + p[i] * u, y + p[i + 1] * u, x + p[i + 2] * u, y + p[i + 3] * u);
@@ -250,34 +269,12 @@ class SDView extends WatchUi.View {
         }
     }
     private function dot(dc as Graphics.Dc, cx as Numeric, cy as Numeric, r as Numeric, ring as Boolean) as Void {
-        var u = _u > 0 ? _u : dc.getHeight() * 0.0078, x = (_u > 0 ? _ox : dc.getWidth() / 2) + cx * u, y = (_u > 0 ? _oy : dc.getHeight() * 0.148) + cy * u;
+        var u = _u, x = _ox + cx * u, y = _oy + cy * u;
         if (ring) { dc.setPenWidth(Math.round(1.6 * u).toNumber()); dc.drawCircle(x, y, r * u); } else { dc.fillCircle(x, y, r * u); }
-    }
-    // the symbol takes dozens of strokes, so it's drawn once and then stamped. Older watches without room for that draw it each time
-    private function symbol(dc as Graphics.Dc, k as Object or Null, color as Number) as Boolean {
-        if (!(k instanceof String) || !(Graphics has :createBufferedBitmap)) { return icon(dc, k, color); }
-        var key = (k as String) + color.toString(), p = _pics[key], w = dc.getWidth(), h = dc.getHeight(), top = (h * 0.045).toNumber(), side = (h * 0.21).toNumber();
-        try {
-            if (p == null || (p as Graphics.BufferedBitmapReference).get() == null) {
-                p = Graphics.createBufferedBitmap({ :width => side, :height => side });
-                var b = (p as Graphics.BufferedBitmapReference).get() as Graphics.BufferedBitmap or Null;
-                if (b == null) { return icon(dc, k, color); }
-                var d = b.getDc();
-                d.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
-                d.clear();
-                _ox = side / 2; _oy = h * 0.148 - top; _u = h * 0.0078;
-                var ok = icon(d, k, color);
-                _u = 0.0;
-                if (!ok) { return false; }
-                _pics[key] = p;
-            }
-            dc.drawBitmap(w / 2 - side / 2, top, p as Graphics.BufferedBitmapReference);
-            return true;
-        } catch (e) { _u = 0.0; return icon(dc, k, color); }
     }
     private var _ox as Numeric = 0;
     private var _oy as Numeric = 0;
-    private var _u as Float = 0.0;             // set while drawing into a stamp
+    private var _u as Float = 0.0;             // size of one unit of the symbol
     private function icon(dc as Graphics.Dc, k as Object or Null, color as Number) as Boolean {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
@@ -328,7 +325,7 @@ class SDView extends WatchUi.View {
         var g = [];
         for (var i = 0; i < _runs.size() && i < 14; i++) {
             var r = _runs[i] as Dictionary;
-            g.add([r["d"] instanceof String ? r["d"] : "", r["n"], r["h"], r["z"] == null ? 0 : 1]);
+            g.add([r["d"] instanceof String ? r["d"] : "", r["n"], r["h"], r["z"] == null ? 0 : 1, r["o"] instanceof Number ? r["o"] : 0xFFAA00]);
         }
         Application.Storage.setValue("glance", g as Array<Application.PropertyValueType>);
     }
@@ -380,7 +377,7 @@ class SDView extends WatchUi.View {
             return;
         }
         var d = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT);
-        get({ "a" => "list", "r" => "0.7.0", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
+        get({ "a" => "list", "r" => "0.8.0", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
             Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON, method(:onList));
     }
 

@@ -7,7 +7,7 @@
 //   ?a=list&d=YYYY-MM-DD {s:'wait'} until the code is typed into the app, then {s:'ok', l:[{i,x:<version>,d:<day>,z?:1 (nothing to start),w:'TODAY',h:'5 km',n:'Easy run',p:'START to run it',c?:['Outside','Indoors']}]};
 //                        {s:'new'} when the watch isn't known any more and should ask for a new code
 //   ?a=gym&i=<id>        a gym session's exercises (q:1 in the list), for the watch app's own gym screens
-//   POST with the x-watch-token header: a finished gym session, {id, n, e:<ended, unix s>, m:<minutes>, x:[[place, name, [[weight, reps, done]]]]}. {s:'ok'}
+//   POST with the x-watch-token header: a finished gym session, {id, n, e:<ended, unix s>, m:<minutes>, x:[[place, name, [[weight, reps, done]], [[weight, reps]] warm-ups if any]]}. {s:'ok'}
 //   ?a=fit&i=<id>&v=<n>  that session as a workout file. v picks one of its choices (c in the list), such as indoors
 // The app calls it with POST and the signed-in person's Supabase token:
 //   {action:'logs'} gym sessions from the watch the app hasn't taken yet | {action:'got', at:[...]} it has them now
@@ -70,7 +70,8 @@ async function keepLog(req, uid) {
   let b; try { b = JSON.parse(raw); } catch { return json(req, { error: 'Not readable' }, 400); }
   const n = (v, top) => Math.min(top, Math.max(0, Number(v) || 0)), t = (v, l) => String(v ?? '').slice(0, l), at = Math.round(n(b?.e, 4e9));
   if (!Array.isArray(b?.x) || at < 1.7e9 || at > Date.now() / 1000 + 86400) return json(req, { error: 'Not a session' }, 400);
-  const w = { id: t(b.id, 40), n: t(b.n, 60), e: at, m: Math.round(n(b.m, 1440)), x: b.x.slice(0, 24).map((e) => [Math.round(n(e?.[0], 99)), t(e?.[1], 40), (Array.isArray(e?.[2]) ? e[2] : []).slice(0, 20).map((s) => [n(s?.[0], 2000), Math.round(n(s?.[1], 999)), s?.[2] ? 1 : 0])]) };
+  const w = { id: t(b.id, 40), n: t(b.n, 60), e: at, m: Math.round(n(b.m, 1440)), x: b.x.slice(0, 24).map((e) => [Math.round(n(e?.[0], 99)), t(e?.[1], 40), (Array.isArray(e?.[2]) ? e[2] : []).slice(0, 20).map((s) => [n(s?.[0], 2000), Math.round(n(s?.[1], 999)), s?.[2] ? 1 : 0]),
+    ...(Array.isArray(e?.[3]) && e[3].length ? [e[3].slice(0, 8).map((s) => [n(s?.[0], 2000), Math.round(n(s?.[1], 999))])] : [])]) };
   must(await admin.from('watch_log').delete().eq('user_id', uid).lt('created_at', iso(Date.now() - 30 * 864e5)));
   const { count } = await admin.from('watch_log').select('at', { count: 'exact', head: true }).eq('user_id', uid);
   if ((count ?? 0) >= 100) return json(req, { error: 'Too many' }, 429);

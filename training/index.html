@@ -600,7 +600,7 @@ function lastNote(n){for(let i=S.logs.length-1;i>=0;i--){const L=S.logs[i];if(L.
 const lastSes=(p,nm)=>{const L=S.logs.filter(l=>!l.sample&&l.pid===p.id&&sName(l.name)===sName(nm)&&own(l.notes)).at(-1);return L?{d:L.date,t:own(L.notes)}:null};
 const lnRow=(x,act,lab)=>x?`<button class="lnote" ${act}><small>${lab} · ${esc(nice(x.d))}</small><span>${esc(x.t)}</span></button>`:'';
 function exHist(n){const H=S.logs.map((L,k)=>({L,k,x:(L.ex||[]).find(e=>e.n===n)})).filter(h=>h.x&&!h.L.sample&&(didText(h.x)||h.x.note)).reverse();
- dlg(`<div class="dh"><h3>${esc(n)}</h3>${X_('close')}</div>${H.length?`<div class="nl">${H.slice(0,40).map(h=>`<button data-act="edit" data-k="${h.k}"><small>${esc(nice(h.L.date))} · ${esc(sName(h.L.name))}</small><b>${esc(didText(h.x)||'No sets')}</b>${h.x.note?`<span>${esc(h.x.note)}</span>`:''}</button>`).join('')}</div>`:'<p class="muted">Nothing logged yet.</p>'}`);$('dlg').scrollTop=0}
+ dlg(`<div class="dh"><h3>${esc(n)}</h3>${X_('close')}</div>${H.length?`<div class="nl">${H.slice(0,40).map(h=>`<button data-act="edit" data-k="${h.k}"><small>${esc(nice(h.L.date))} · ${esc(sName(h.L.name))}</small><b>${esc(didText(h.x)||'No sets')}</b>${h.x.wu?`<span>Warm-up: ${esc(h.x.wu)}</span>`:''}${h.x.note?`<span>${esc(h.x.note)}</span>`:''}</button>`).join('')}</div>`:'<p class="muted">Nothing logged yet.</p>'}`);$('dlg').scrollTop=0}
 // the exercise search: the whole library plus every name you've ever logged (your own exercises included)
 function exList(){const d=$('exlist');if(!d)return;const names=[...new Set([...Object.keys(EX),...S.logs.flatMap(L=>(L.ex||[]).map(x=>x.n))])].filter(Boolean).sort();if(d.childElementCount===names.length)return;d.innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('')}
 // ---------- which sessions belong to today ----------
@@ -663,7 +663,7 @@ function dayNav(){const T=logDay(),d=TDV||T,X=fpWeeks(prog()),[lo,hi]=dayLim(X),
  return `<div class="dv"><button class="fp-ar" data-act="tdv" data-n="-1" aria-label="Previous day"${d<=lo?' disabled':''}>${ICC('l')}</button><div aria-live="polite"><b>${nm}</b><span>${n===0||Math.abs(n)===1?nice(d):short(d)}</span></div><button class="fp-ar" data-act="tdv" data-n="1" aria-label="Next day"${d>=hi?' disabled':''}>${ICC('r')}</button></div>`}
 function dayView(){const p=prog(),X=fpWeeks(p),d=TDV,past=d<X.T,can=d>=addDay(X.T,-7),wd=(pd(d).getDay()+6)%7,x=X.W.find(w=>w.mon&&d>=w.mon&&d<=addDay(w.mon,6))||(X.cur&&d===p.raceDate?X.W.at(-1):null),L=S.logs.filter(l=>!l.sample&&l.date===d);
  const card=(k,t,body,ok)=>`<section class="box dvc"><div class="dvh"><div>${k?`<small>${esc(k)}</small>`:''}<h3>${esc(t)}</h3></div>${ok?ICT:''}</div>${body}</section>`;
- const out=L.map(l=>{const mine=l.pid===p.id&&l.week&&l.day!=null&&inRun(l)&&daysFor(p,l.week)[l.day],ex=(l.ex||[]).map(e=>{const t=l.planned?'':didText(e);return `<li><div><b>${esc(e.n)}</b></div>${t?`<p class="fp-did">${esc(t)}</p>`:''}${e.note?`<p>${esc(e.note)}</p>`:''}</li>`}).join('');
+ const out=L.map(l=>{const mine=l.pid===p.id&&l.week&&l.day!=null&&inRun(l)&&daysFor(p,l.week)[l.day],ex=(l.ex||[]).map(e=>{const t=l.planned?'':didText(e);return `<li><div><b>${esc(e.n)}</b></div>${t?`<p class="fp-did">${esc(t)}</p>`:''}${e.wu?`<p>Warm-up: ${esc(e.wu)}</p>`:''}${e.note?`<p>${esc(e.note)}</p>`:''}</li>`}).join('');
   return card(l.xt?'Extra session':mine?'Done · week '+l.week:'Done',sName(l.name),(ex?`<ul class="fp-x">${ex}</ul>`:'')+(l.notes?`<p class="small muted">${esc(l.notes)}</p>`:'')+`<button class="btn ghost wide" data-act="edit" data-k="${S.logs.indexOf(l)}">Edit</button>`,l.xt?0:1)});
  if(x&&(!past||d>=X.started))x.ds.forEach((q,i)=>{if(fpRace(q)?d!==p.raceDate:WDI(q[0])!==wd||d>addDay(x.mon,6))return;const dn=S.logs.find(l=>l.pid===p.id&&l.week===x.w&&l.day===i&&inRun(l)||isRd(l,p,x.w,i));if(dn&&dn.date===d)return;const D=fpDay(p,x.w,i),v=sessionView(D),h=fpRace(q)?'':partLab(x.ds,i);
   const k=[h,dn?'Done '+nice(dn.date):past?'Not logged':v.mins?'about '+v.mins+' min':''].filter(Boolean).join(' · ');
@@ -725,7 +725,7 @@ function finish(btn){
  if(S.logs.some(l=>l.sample)){S.logs=S.logs.filter(l=>!l.sample);S.bw=S.bw.filter(b=>!b.sample);if(a.week>1){const k=dkey();a.week=1;S.drafts[dkey()]=D;delete S.drafts[k]}}
  const before=bests(),BL=bpLog(D);
  const wd=whenDate(WHEN);if(creditFor(wd,Date.now()).bad){toast(WHEN==='earlier'?'Pick the day you trained first':'That date is not allowed');return}
- const L={id:Date.now(),date:wd,pid:p.id,week:a.week,day:a.day,name:dayName(p,a.week,a.day),notes:D.notes||'',dur:D.t0?Math.max(1,Math.round((Date.now()-D.t0)/60000)):0,ex:BL.ex.map(x=>({n:x.n,sets:x.sets.map(s=>[...s]),...(String(x.note||'').trim()?{note:x.note.trim()}:{})}))};
+ const L={id:Date.now(),date:wd,pid:p.id,week:a.week,day:a.day,name:dayName(p,a.week,a.day),notes:D.notes||'',dur:D.t0?Math.max(1,Math.round((Date.now()-D.t0)/60000)):0,ex:BL.ex.map(x=>({n:x.n,sets:x.sets.map(s=>[...s]),...(x.wu?{wu:x.wu}:{}),...(String(x.note||'').trim()?{note:x.note.trim()}:{})}))};
  if(BL.ids.length)L.bp=BL.ids;stamp(L);if(!QUIET){WHEN='today';WHENDATE=''}S.logs.push(L);S.logs.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.id-y.id);delete S.drafts[dkey()];const after=bests();
  const prs=Object.keys(after).filter(k=>after[k].date===L.date&&(!before[k]||after[k].v>before[k].v+.01)&&L.ex.some(x=>x.n===k));
  advance();OPEN={};save();if(!QUIET&&LIV){restOff();liveClose()}show('today');scrollTo(0,0);
@@ -749,7 +749,7 @@ function settle(L,as){const T=logDay(),a=S.active;
 // put the replaced session back on the plan (only while its day is still today)
 function unsettle(L){const r=L.rd,a=S.active;delete L.rd;delete L.replaced;if(!r||L.date!==logDay()||a.pid!==r.p)return;a.week=r.w;a.day=r.i;delete a.complete;delete a.go;if(a.sk)a.sk.l=a.sk.l.filter(i=>i!==r.i)}
 const fwEx=()=>({n:'',sets:[['','',0],['','',0],['','',0]]});
-function fwOpen(k){if(k!=null){const L=S.logs[k];if(!L)return;FW={id:L.id,name:sName(L.name),dur:L.dur||'',date:L.date,notes:own(L.notes),ex:(L.ex||[]).map(x=>({n:x.n,note:x.note||'',sets:x.sets.map(s=>[String(s[0]??''),String(s[1]??''),s[2]?1:0])})),as:L.rd?'r':L.xt?owed(L.date)?'x':'':L.pid==='other'&&!L.replaced&&owed(L.date)?'x':''}}
+function fwOpen(k){if(k!=null){const L=S.logs[k];if(!L)return;FW={id:L.id,name:sName(L.name),dur:L.dur||'',date:L.date,notes:own(L.notes),ex:(L.ex||[]).map(x=>({n:x.n,note:x.note||'',...(x.wu?{wu:x.wu}:{}),sets:x.sets.map(s=>[String(s[0]??''),String(s[1]??''),s[2]?1:0])})),as:L.rd?'r':L.xt?owed(L.date)?'x':'':L.pid==='other'&&!L.replaced&&owed(L.date)?'x':''}}
  else FW=S.fw&&S.fw.ex?{...S.fw,as:owed()?S.fw.as||'x':''}:{id:null,name:'',dur:'',notes:'',ex:[fwEx()],as:owed()?'x':''};exList();fwRender(1)}
 const fwKeep=()=>{if(FW&&!FW.id){S.fw=FW;save()}};
 const fwTxt=x=>noW(x.n)||x.sets.some(s=>/[a-z]/i.test(s[1]));
@@ -777,7 +777,7 @@ function fwUp(e){const d=$('dlg');if(!d.classList.contains('full')||!matchMedia(
 document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('.fw input:not([type=date]),.fw textarea'))fwUp(e.target)});
 document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!a||!a.closest||!a.closest('.fw')||a.tagName==='BUTTON')$('dlg').classList.remove('kb')},200));
 function fwSave(){const cl=s=>String(s||'').replace(/[<>"]/g,'').trim().slice(0,60),old=FW.id?S.logs.find(l=>l.id===FW.id):null;if(FW.id&&!old){dclose();return}
- const ex=FW.ex.map(x=>({n:cl(x.n),sets:x.sets.map(s=>[String(s[0]).trim(),String(s[1]).trim(),s[2]]).filter(z=>z[0]!==''||z[1]!==''),...(String(x.note||'').trim()?{note:x.note.trim()}:{})}));
+ const ex=FW.ex.map(x=>({n:cl(x.n),sets:x.sets.map(s=>[String(s[0]).trim(),String(s[1]).trim(),s[2]]).filter(z=>z[0]!==''||z[1]!==''),...(x.wu?{wu:x.wu}:{}),...(String(x.note||'').trim()?{note:x.note.trim()}:{})}));
  if(ex.some(x=>!x.n&&x.sets.some(s=>s[2]))){toast('Name the exercise first');return}const E=ex.filter(x=>x.n&&(x.sets.length||x.note));
  if(!E.some(x=>x.sets.some(s=>s[2]))){toast('Add at least one set with reps');return}
  const T=logDay(),dur=Math.max(0,parseInt(FW.dur)||0),notes=String(FW.notes||'').trim();let L;
@@ -2566,7 +2566,7 @@ const WK=(()=>{
   const f=L=>L.flatMap(x=>x.x===1?x.s:[x]);return f(out)}
  // the same gym session for the watch app's own gym screens (garmin-watch/source/SDGym.mc), which walk through it set by set:
  // [name, sets, target, load, last time, rest s, hold s (0: not timed), group (lifts sharing one alternate), sides (2: once each side), note,
- //  today's weight (0: none), reps to assume (0: unknown), one step up in weight, its unit, place in the day's plan, weight of the bar (0: not a barbell lift), best estimated max so far (0: none)]. What was lifted comes back through forgeWatchLog
+ //  today's weight (0: none), the reps asked for (8-10: 8. 0: unknown), one step up in weight, its unit, place in the day's plan, weight of the bar (0: not a barbell lift), best estimated max so far (0: none)]. What was lifted comes back through forgeWatchLog
  const wn=n=>asc(NAME(n)).slice(0,32);
  function guide(E,all){const grp=e=>(String(e.note||'').match(/^([A-F])(\d?)(?=, |: |; | · |$)/)||[])[1]||'';let g=-1,pg='',pn=0,size=0;const top=bests();
   return E.slice(0,24).map(e=>{const r=clean(e.reps),n=Math.min(20,Math.max(1,parseInt(e.sets)||1)),k=grp(e),v=FMT.itemView([e.n,e.sets,e.reps,e.rest,e.note])||{},w=kind(e);
@@ -2574,7 +2574,7 @@ const WK=(()=>{
    const m=r.match(/^(\d+)(?:-(\d+))?\s*(s|sec|min|mins)(\s*\/\s*(?:side|leg|arm)| each(?: side| leg| arm)?)?$/i),hold=m?len(m[2]||m[1],m[3].toLowerCase()).v:0,side=/\/\s*(side|leg|arm)|\beach\b/i.test(r);
    const load=trim(v.load||'',24),note=trim(v.detail||'',60),last=noW(e.n)?'':lastW(e.n);
    const goal=/^done$/i.test(r)?'':/^(max|amrap)/i.test(r)?'Max reps':side?r.replace(/\s*(\/|each).*$/i,'')+(m?'':' reps')+' a side':/^\d+(-\d+)?$/.test(r)?r+' reps':r;
-   const h=noW(e.n)?null:hint(e),W=noW(e.n)?0:h&&h.w!=null?+h.w:last?parseFloat(last.slice(5))||0:0,ar=autoReps(e,0,W||''),rp=hold?0:/^\d+$/.test(ar)?+ar:parseInt((lastFor(e.n)||[[]])[0][1])||(side&&parseInt(r))||0;
+   const h=noW(e.n)?null:hint(e),W=noW(e.n)?0:h&&h.w!=null?+h.w:last?parseFloat(last.slice(5))||0:0,rr=range(e.reps),rp=hold?0:rr?rr.lo:side&&parseInt(r)||parseInt((lastFor(e.n)||[[]])[0][1])||0; // what the plan asks for, not what was done last time
    return[wn(e.n),n,asc(goal).slice(0,28),asc(load),asc(last),w==='mobility'||WUP(e)&&n===1?0:Math.min(900,+e.rest||0),hold,g,m&&side?2:1,asc(note===load?'':note),W>0&&W<2000?W:0,Math.min(200,rp),noW(e.n)?0:inc(e.n)>2.5&&!isDB(e.n)?inc(e.n)/2:inc(e.n),FU(),all.indexOf(e),!noW(e.n)&&isBar(e.n)?FU()==='lb'?45:20:0,noW(e.n)||!top[e.n]?0:Math.round(top[e.n].v*10)/10]})}
  const cnt=L=>L.reduce((a,x)=>a+(x.x?x.s.length+1:1),0);
  // a whole session: its runs in order. A warm-up or cool-down walk comes too. Anything else between two runs becomes one open step, ended with the LAP button
@@ -2677,7 +2677,8 @@ function publishDay(cu){const p=prog();if(!p)return;const a=S.active,T=logDay(),
 let SEEN='';
 window.forgeHome=()=>{const T=logDay();if(LIV&&SEEN!==T)liveClose();if(VIEW!=='today'||SEEN!==T||TDV){TDV=null;show('today');scrollTo(0,0)}SEEN=T};
 // ---------- a gym session done on the watch comes back with what was really lifted ----------
-// w = {id: the session's id in mc.watch.v1, n: its name, e: when it ended (unix s), m: minutes, x: [[place in the plan, name, [[weight, reps, done], ...]], ...]}.
+// w = {id: the session's id in mc.watch.v1, n: its name, e: when it ended (unix s), m: minutes, x: [[place in the plan, name, [[weight, reps, done], ...], [[weight, reps], ...] warm-ups if any], ...]}.
+// Warm-ups are kept as words beside the exercise (wu), so they never count as sets, bests or volume
 // It saves like "Finish session". If the day holds more than the watch had (a run, a bulletproofing block), its sets are ticked and the session is left open.
 // Says what it did: log | open (ticked, still to finish) | had (already logged) | none (nothing lifted) | busy (mid-workout here: try again later)
 function watchIn(w){const at=(+w.e||0)*1000,m=String(w.id||'').match(/^(?:\d{4}-\d\d-\d\d|next)-(\d+)-(\d+)-gym$/),X=(Array.isArray(w.x)?w.x:[]).filter(x=>Array.isArray(x)&&Array.isArray(x[2]));
@@ -2686,17 +2687,17 @@ function watchIn(w){const at=(+w.e||0)*1000,m=String(w.id||'').match(/^(?:\d{4}-
  const date=logDay(at),p=prog(),a=S.active,wk=m?+m[1]:0,di=m?+m[2]:0,E0=m&&!a.complete&&wk>=1&&wk<=p.weeks&&daysFor(p,wk)[di]?exsFor(p,wk,di):[];
  const to=X.map(x=>{const i=+x[0];return E0[i]&&WK.wn(E0[i].n)===x[1]?i:E0.findIndex(e=>WK.wn(e.n)===x[1])}),okay=to.filter(i=>i>=0).length*2>X.length;
  const num=v=>+v>0?String(Math.round(+v*100)/100):'',put=(L)=>{const c=creditFor(L.date,at);L.at=new Date(at).toISOString();L.wat=at;if(c.back)L.back=1;if(c.late)L.late=1;S.logs.push(L);S.logs.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.id-y.id);if(L.date===addDay(logDay(),-1)&&!L.xt)S.catchDone=L.date};
- const mins=Math.max(1,Math.min(600,Math.round(+w.m||0)));
+ const mins=Math.max(1,Math.min(600,Math.round(+w.m||0))),wu=x=>{const l=(Array.isArray(x[3])?x[3]:[]).filter(s=>s&&+s[0]>0&&+s[1]>0).slice(0,8);return l.length?{wu:l.map(s=>`${Math.round(s[1])} × ${num(s[0])}`).join(', ')+' '+unit()}:{}};
  // the plan has changed since: it's still a workout, so keep it as its own
- if(!okay){put({id:at,date,pid:'other',week:0,day:0,name:String(w.n||'Gym session').slice(0,60),kind:'gym',notes:'',dur:mins,ex:X.map(x=>({n:String(x[1]).slice(0,60),sets:x[2].map(s=>[num(s[0]),+s[1]>0?String(+s[1]):s[2]?'done':'',s[2]?1:0])}))});save();return 'log'}
+ if(!okay){put({id:at,date,pid:'other',week:0,day:0,name:String(w.n||'Gym session').slice(0,60),kind:'gym',notes:'',dur:mins,ex:X.map(x=>({n:String(x[1]).slice(0,60),sets:x[2].map(s=>[num(s[0]),+s[1]>0?String(+s[1]):s[2]?'done':'',s[2]?1:0]),...wu(x)}))});save();return 'log'}
  const had=S.logs.find(l=>l.pid===p.id&&l.week===wk&&l.day===di&&inRun(l));if(had&&!had.planned)return 'had';
  const fill=(e,sets,x)=>{x[2].forEach((s,j)=>{const o=sets[j]||(sets[j]=['','',0]);if(o[2]||!s[2])return;o[0]=noW(e.n)?'':num(s[0])||o[0];o[1]=+s[1]>0?String(+s[1]):o[1]!==''?o[1]:autoReps(e,j,o[0]);o[2]=1})};
  // logged with one tap as "done as planned": the watch knows what was really lifted
- if(had){X.forEach((x,k)=>{const e=E0[to[k]],q=e&&had.ex.find(z=>z.n===e.n);if(!q)return;const sets=x[2].map(()=>['','',0]);fill(e,sets,x);q.sets=sets});delete had.planned;had.wat=at;had.dur=mins;if(/^Done as planned/.test(had.notes||''))had.notes='';save();return 'log'}
+ if(had){X.forEach((x,k)=>{const e=E0[to[k]],q=e&&had.ex.find(z=>z.n===e.n);if(!q)return;const sets=x[2].map(()=>['','',0]);fill(e,sets,x);q.sets=sets;Object.assign(q,wu(x))});delete had.planned;had.wat=at;had.dur=mins;if(/^Done as planned/.test(had.notes||''))had.notes='';save();return 'log'}
  const was={week:a.week,day:a.day};a.week=wk;a.day=di;const D=draft(),E=exsNow(),seen=new Set();
- X.forEach((x,k)=>{const i=to[k];if(i>=0&&E[i]&&D.ex[i]){seen.add(i);fill(E[i],D.ex[i].sets,x)}});if(!D.t0)D.t0=at-mins*6e4;
+ X.forEach((x,k)=>{const i=to[k];if(i>=0&&E[i]&&D.ex[i]){seen.add(i);fill(E[i],D.ex[i].sets,x);Object.assign(D.ex[i],wu(x))}});if(!D.t0)D.t0=at-mins*6e4;
  if(D.ex.some((x,i)=>!seen.has(i)&&x.sets.some(s=>!s[2]))){a.week=was.week;a.day=was.day;save();return 'open'}
- const BL=bpLog(D),L={id:at,date,pid:p.id,week:wk,day:di,name:dayName(p,wk,di),notes:D.notes||'',dur:mins,ex:BL.ex.map(x=>({n:x.n,sets:x.sets.map(s=>[...s]),...(String(x.note||'').trim()?{note:x.note.trim()}:{})}))};
+ const BL=bpLog(D),L={id:at,date,pid:p.id,week:wk,day:di,name:dayName(p,wk,di),notes:D.notes||'',dur:mins,ex:BL.ex.map(x=>({n:x.n,sets:x.sets.map(s=>[...s]),...(x.wu?{wu:x.wu}:{}),...(String(x.note||'').trim()?{note:x.note.trim()}:{})}))};
  if(BL.ids.length)L.bp=BL.ids;put(L);delete S.drafts[dkey()];if(was.week===wk&&was.day===di)advance();else{a.week=was.week;a.day=was.day}OPEN={};save();return 'log'}
 window.forgeWatchLog=rows=>{const out=(rows||[]).map(w=>{const k=JSON.stringify(S);try{return watchIn(w)}catch(e){S=JSON.parse(k);save();console.error('watch',e);return 'error'}});if(out.some(r=>r==='log'||r==='open')&&!$('dlg').open){try{show(VIEW)}catch(e){}}return out};
 // sessions a named-day plan had on a past day that aren't done yet (the hub matches a late-synced run to them)
