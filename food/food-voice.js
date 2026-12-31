@@ -574,7 +574,7 @@ function boxes(I){const out=[];for(let i=0;i<I.length;i++){const x=I[i];if(!x.bo
  return out}
 /* work out grams, or what's still missing */
 const LASTQ=l=>{const r=TS.rec.find(x=>x.food.key===l.key);return r&&r.q>0?r:null};
-const strict=n=>{if(!DB&&!BR)return null;const ws=words(n);return search(n).find(fd=>{const tw=new Set([...words(tidy(fd.n,fd.key).t),...(fd.bw||[]),...(fd.w1||[])]);return ws.every(w=>tw.has(w))&&(fd.w1||fd.w).length<=ws.length+2})||null};
+const strict=n=>{if(!DB&&!BR)return null;const ws=words(n),L=search(n);return L.find(fd=>{const tw=new Set([...words(tidy(fd.n,fd.key).t),...(fd.bw||[]),...(fd.w1||[])]);return ws.every(w=>tw.has(w))&&(fd.w1||fd.w).length<=ws.length+2})||(/* "snickers", "red bull": the everyday list knows */typeof FIRST!=='undefined'&&FIRST.has(ws.join(' '))&&L[0])||null};
 /* what they told it a word meant. Told once it's the first guess, told the same thing twice it stops asking */
 const alias=n=>{const a=(VP.al||{})[key1(n)];if(!a)return null;const l=a.w?byName(a.w):a.fd?wrapFd(a.fd,tidy(a.fd.n,a.fd.key).t):null;return l?{l,n:a.n}:null},aliasOf=n=>{const a=alias(n);return a&&a.n>1?a.l:null};
 function teach(n,l){const k=key1(n);if(k.length<3||!l||l.id==='my:')return;const o=VP.al=VP.al||{},was=o[k],e=byName(l.as||l.n)&&!l.fd?{w:l.as||l.n}:l.fd?{fd:snap(l.fd)}:null;if(!e)return;const same=was&&(e.w?was.w===e.w:was.fd&&was.fd.key===e.fd.key);delete o[k];o[k]={...e,n:same?was.n+1:1};const K=Object.keys(o);if(K.length>150)delete o[K[0]];saveVP()}
@@ -603,7 +603,7 @@ function settle(x){
  /* "spinach pie", "satay chicken": the words around it can name something more exact */
  if(x.l&&!x.fd&&DB&&!x.l.fd&&x.l.key[0]!=='0'&&((x.pre||[]).length||x.un.length)){const n=[...(x.pre||[]),x.said||x.l.as,...x.un].join(' '),fd=x.l.f.has('dr')||x.l.key==='?coffeemilk'?null:strict(n);if(fd&&fd.key[0]!=='b'){x.fd=fd;x.l=wrapFd(fd,n);x.name=n}}
  weigh(x);return x}
-const wrapFd=(fd,n)=>{const u={};for(const[l,g]of fd.ms||[]){const m=/^1 ([a-z]+)/i.exec(l);if(!m)continue;const k=unitOf(m[1].toLowerCase());if(k&&!u[k])u[k]=+g;if(!u.e)u.e=+g}/* a whole family quiche isn't a serve */const one=(fd.ms||[]).map(m=>+m[1]).filter(g=>g>=60&&g<=400);if(u.e>450&&one.length)u.e=one[0];
+const wrapFd=(fd,n)=>{const u={};for(const[l,g]of fd.ms||[]){const m=/^1 ([a-z]+)/i.exec(l);if(!m)continue;const k=unitOf(m[1].toLowerCase());if(k&&!u[k])u[k]=+g;if(!u.e)u.e=+g}{/* a "mini" listed first isn't what "a Snickers" means */const us=unitsOf(fd),f1=us.find(x=>/^1 [a-z]/i.test(x.l)),d=us[defU(us)];if(u.e&&f1&&d&&d!==f1&&ODDU.test(f1.l)&&/^1 /.test(d.l))u.e=d.g}/* a whole family quiche isn't a serve */const one=(fd.ms||[]).map(m=>+m[1]).filter(g=>g>=60&&g<=400);if(u.e>450&&one.length)u.e=one[0];
  return{id:'fd:'+fd.key,n:cap(n||tidy(fd.n,fd.key).t),as:n,key:fd.key,u,typ:u.serve||u.slice||(u.e>=15&&u.e<=450?u.e:u.e>450?200:u.tbsp||(u.e?Math.max(10,u.e*3):100)),f:new Set(['a']),fd}};
 const RAWW=x=>x.how.includes('raw')||x.how.includes('uncooked')||x.how.includes('dry');
 function weigh(x){const l=x.l;if(!l)return;const u=l.u||{},q=x.q;x.g=0;x.est=0;x.need=0;

@@ -2250,7 +2250,43 @@ const dayName=k=>k===todayK()?'Today':k===addDays(todayK(),-1)?'Yesterday':`${DA
 const lowDay=k=>{const n=dayName(k);return /^(Today|Yesterday)$/.test(n)?n.toLowerCase():n};
 const shortN=n=>String(n).split(', ').slice(0,2).join(', ').slice(0,34);
 /* ---------- display names: AUSNUT "Egg, chicken, whole, raw" reads as "Eggs"; the full name stays in the food sheet ---------- */
-const TIDY_RX=[[/^egg, chicken, (white|albumen)/i,'Egg whites'],[/^egg, chicken, yolk/i,'Egg yolks'],[/^egg, chicken/i,'Eggs'],[/^egg, (duck|emu|quail|goose)/i,m=>cap(m[1].toLowerCase())+' egg'],[/^milk, cow, fluid, rich or creamy/i,'Creamy milk'],[/^milk, cow, fluid, regular fat/i,'Full cream milk'],[/^milk, cow, fluid, reduced fat/i,'Lite milk'],[/^milk, cow, fluid, skim/i,'Skim milk'],[/^milk, cow, fluid/i,'Milk'],[/^cheese, cottage/i,'Cottage cheese'],[/^cheese, cream/i,'Cream cheese'],[/^oats, rolled/i,'Rolled oats'],[/^rice, white/i,'White rice'],[/^rice, brown/i,'Brown rice'],[/^yoghurt, greek/i,'Greek yoghurt'],[/^oil, olive/i,'Olive oil'],[/^bread, sourdough/i,'Sourdough'],[/^beef, mince/i,'Beef mince'],[/^banana, (cavendish|lady finger)/i,'Banana'],[/^potato, chips, takeaway outlet/i,'Hot chips'],[/^potato, chips/i,'Oven or home chips'],[/^potato, wedges/i,'Potato wedges'],[/^potato, hash brown/i,'Hash brown'],[/^potato, gem, nugget or royal/i,'Potato gems'],[/^potato, mashed/i,'Mashed potato'],[/^potato, scallop/i,'Potato scallop'],[/^potato(?=, )/i,'Potato'],[/^sweet potato/i,'Sweet potato'],[/^tuna, canned/i,'Tuna']];
+const TIDY_RX=[[/^egg, chicken, (?:whole, )?(?:hard-|soft-)?(scrambled|boiled|fried|poached)(?! or)/i,m=>cap(m[1].toLowerCase())+' eggs'],[/^coffee, flat white[^,]*/i,'Flat white or latte'],[/^coffee, espresso/i,'Espresso'],[/^coffee, black/i,'Black coffee'],[/^coffee, (long black|macchiato|mocha)/i,m=>cap(m[1].toLowerCase())],[/^egg, chicken, (white|albumen)/i,'Egg whites'],[/^egg, chicken, yolk/i,'Egg yolks'],[/^egg, chicken/i,'Eggs'],[/^egg, (duck|emu|quail|goose)/i,m=>cap(m[1].toLowerCase())+' egg'],[/^milk, cow, fluid, rich or creamy/i,'Creamy milk'],[/^milk, cow, fluid, regular fat/i,'Full cream milk'],[/^milk, cow, fluid, reduced fat/i,'Lite milk'],[/^milk, cow, fluid, skim/i,'Skim milk'],[/^milk, cow, fluid/i,'Milk'],[/^cheese, cottage/i,'Cottage cheese'],[/^cheese, cream/i,'Cream cheese'],[/^oats, rolled/i,'Rolled oats'],[/^rice, white/i,'White rice'],[/^rice, brown/i,'Brown rice'],[/^yoghurt, greek/i,'Greek yoghurt'],[/^oil, olive/i,'Olive oil'],[/^bread, sourdough/i,'Sourdough'],[/^beef, mince/i,'Beef mince'],[/^banana, (cavendish|lady finger)/i,'Banana'],[/^potato, chips, takeaway outlet/i,'Hot chips'],[/^potato, chips/i,'Oven or home chips'],[/^potato, wedges/i,'Potato wedges'],[/^potato, hash brown/i,'Hash brown'],[/^potato, gem, nugget or royal/i,'Potato gems'],[/^potato, mashed/i,'Mashed potato'],[/^potato, scallop/i,'Potato scallop'],[/^potato(?=, )/i,'Potato'],[/^sweet potato/i,'Sweet potato'],[/^tuna, canned/i,'Tuna']];
+/* "Nut, almond" reads as "Almonds", "Fish, barramundi" as "Barramundi": say what it is, not the shelf it's filed under */
+const lc=x=>x.trim().toLowerCase(),withW=(x,w)=>{x=lc(x).replace(/^with /,'').replace(/^(nut|bean)s$/,'$1').replace(/^fried pork$/,'pork').replace(/\//g,' or ').replace(/ based$/,'');return cap(new RegExp(w.replace(/s$/,''),'i').test(x)?x:x+' '+w)};
+const HEAD_RX=[
+ [/^nut, (almond meal|mixed[^,]*)/i,m=>/mixed/i.test(m[1])?'Mixed nuts':'Almond meal'],[/^nut, ([^,]+)/i,m=>{const x=lc(m[1]);return cap(/^(brazil|pine)/.test(x)?x.replace(/ nuts?$/,'')+' nuts':x.replace(/y$/,'ie').replace(/s$/,'')+'s')}],
+ [/^coconut, (milk|cream|water)/i,m=>'Coconut '+lc(m[1])],[/^seed, linseed[^,]*/i,'Flaxseed (linseed)'],[/^seed, ([^,]+)/i,m=>withW(m[1],'seeds')],
+ [/^fish, white flesh, (battered|crumbed)/i,m=>cap(lc(m[1]))+' fish'],[/^fish, white flesh/i,'White fish'],[/^fish, (?!flesh|fish|liver|oil|stock)([^,]+)/i,m=>cap(lc(m[1]))],
+ [/^(curry|casserole|stir-fry), (?:commercial|homemade), ([^,]+)/i,m=>withW(m[2],lc(m[1]))],
+ [/^salad, (coleslaw|tabouli|tabbouleh)/i,m=>cap(lc(m[1]))],[/^cake, (lamington|friand|brownie|sponge|pavlova|scone|tiramisu)(?=,|$)/i,m=>cap(lc(m[1]))+(/sponge/i.test(m[1])?' cake':'')],[/^(salad|cake|slice|dressing), ([^,]+)/i,m=>withW(m[2],lc(m[1]))],
+ [/^pasta dish, (?:commercial|homemade), (vegan )?(bolognese|carbonara)( sauce)?/i,m=>(m[1]?'Vegan pasta ':'Pasta ')+lc(m[2])],[/^pasta dish, (?:commercial|homemade), ([^,]+?)( based)? sauce/i,m=>/^dairy|^cream/i.test(m[1])?'Creamy pasta':'Pasta with '+lc(m[1])+' sauce'],
+ [/^pizza, meat & vegetable/i,'Supreme pizza'],[/^pizza, ([^,(]+)/i,m=>withW(m[1],'pizza')],
+ [/^sandwich or roll, (.+), toasted/i,m=>cap(lc(m[1]))+' toastie'],[/^sandwich or roll, ([^,]+(?:, [^,&]+ & [^,]+)?)/i,m=>cap(lc(m[1]))+' sandwich'],
+ [/^pie, savoury, without pastry[^,]*, meat filling, topped with potato/i,"Shepherd's or cottage pie"],[/^pie, (?:savoury|sweet), ([^,]+)/i,m=>withW(m[1].replace(/ (with additions|filling)$/i,''),'pie')],
+ [/^muffin, english style/i,'English muffin'],[/^muffin, cake-style, ([^,(]+)/i,m=>withW(m[1],'muffin')],
+ [/^noodle, wheat, instant/i,'Instant noodles'],[/^noodle, (buckwheat|konjac|rice|wheat)[^,]*/i,m=>/^b/i.test(m[1])?'Soba noodles':cap(lc(m[1]))+' noodles'],
+ [/^dip, avocado[^,]*/i,'Guacamole'],[/^dip, hummus[^,]*/i,'Hummus'],[/^dip, cucumber & yoghurt/i,'Tzatziki'],[/^dip, taramosalata/i,'Taramosalata'],[/^dip, ([^,]+)/i,m=>withW(m[1],'dip')],
+ [/^wine, (red|white), sparkling/i,m=>'Sparkling '+lc(m[1])+' wine'],[/^wine, (red|white|rose)/i,m=>/rose/i.test(m[1])?'Rosé':cap(lc(m[1]))+' wine'],
+ [/^syrup, (agave|golden|date|maple|rice malt|malt)( flavoured)?/i,m=>withW(m[1]+(m[2]||''),'syrup')],
+ [/^spread, hazelnut & chocolate flavoured/i,'Chocolate hazelnut spread'],[/^spread, (?:yeast|vegetable & yeast extract), ([^,]+)/i,m=>cap(lc(m[1]))],
+ [/^mixed drink, .*?spirit & ([^,]+)/i,m=>'Spirit & '+lc(m[1]).replace('non-cola soft drink','soft drink').replace('cola soft drink','cola')],
+ [/^beverage, chocolate flavour, (?:made with )?(milo|ovaltine) powder & ([^,]+)/i,m=>cap(lc(m[1]))+' with '+lc(m[2]).replace("cow's ",'')],[/^beverage, chocolate flavour, milo/i,'Milo drink'],[/^beverage, chocolate flavour, made with/i,'Hot chocolate'],
+ [/^beverage base, .*?\((milo|ovaltine|nesquik|aktavite)[^)]*\)/i,m=>cap(lc(m[1]))+' powder'],[/^beverage base, (drinking chocolate|malted milk)/i,m=>cap(lc(m[1]))+' powder'],
+ [/^soft drink, (cola|creaming soda|dry ginger ale or ginger beer|lemon, lime & bitters|tonic water)(?: flavour)?(, (?:caffeine free, )?intense sweetened or diet)?/i,m=>{const x=lc(m[1]).replace('dry ginger','ginger');return cap(m[2]?'diet '+x:x)}],
+ [/^(oat|almond|soy|rice|coconut|macadamia|cashew|hemp) beverage/i,m=>cap(lc(m[1]))+(/coco/i.test(m[1])?' milk drink':' milk')],[/^breakfast cereal, beverage/i,'Breakfast drink'],
+ [/^bar, (.+?)(?: centre)?, (?:milk |dark )?chocolate-coated/i,m=>cap(lc(m[1]))+' bar'],[/^bar, ([^,(]+)/i,m=>withW(m[1],'bar')],
+ [/^hamburger, with the lot/i,'Burger with the lot'],[/^hamburger(?=.*\bcheese\b)(, beef patty)?/i,'Cheeseburger'],[/^hamburger, (lamb|pork)[^,]*/i,m=>cap(lc(m[1]))+' burger'],[/^hamburger(, beef patty)?/i,'Beef burger'],
+ [/^breakfast cereal, corn, flakes/i,'Corn flakes'],[/^breakfast cereal, rice, puffed or popped, cocoa coating/i,'Cocoa puffed rice cereal'],[/^breakfast cereal, rice, puffed or popped/i,'Puffed rice cereal'],[/^breakfast cereal, wheat bran, flakes/i,'Bran flakes'],[/^breakfast cereal, whole wheat, (small )?biscuit/i,m=>m[1]?'Mini wheat biscuits':'Wheat biscuits'],
+ [/^biscuit, savoury, (rice cake|corn cake|rice cracker)/i,m=>cap(lc(m[1]))+'s'],[/^biscuit, savoury, wheat, water cracker[^,]*/i,'Water crackers'],[/^biscuit, savoury, wheat, salada[^,]*/i,'Salada crackers'],[/^biscuit, savoury, (wheat|rye|corn), crispbread/i,m=>cap(lc(m[1]))+' crispbread'],[/^biscuit, savoury, wheat, plain cracker style/i,'Plain crackers'],
+ [/^biscuit, sweet, (biscotti|gingerbread|sponge finger|macaron|macaroon)\b/i,m=>cap(lc(m[1]))],[/^biscuit, sweet, (anzac|shortbread|wafer|chocolate|ginger|oatmeal|chocolate chip|fruit-filled|plain|breakfast)( style| flavoured)?(?=,|$)/i,m=>cap(lc(m[1])).replace('Anzac','Anzac')+(/shortbread/i.test(m[1])?'':' biscuit')],[/^biscuit, sweet, sandwich, cream filling/i,'Cream biscuit'],
+ [/^cake or bread, banana/i,'Banana bread or cake'],[/^confectionery, ([^,(]+?)(?: centre)?, (milk )?chocolate[- ]coated/i,m=>'Chocolate-coated '+lc(m[1])],[/^confectionery, ([^,(]+)/i,m=>cap(lc(m[1]))],
+ [/^nuts, ([^,]+)/i,m=>cap(lc(m[1]))],[/^seeds, (?!mixed)([^,]+)/i,m=>cap(lc(m[1]))],[/^beans, snap, (green|yellow)/i,m=>cap(lc(m[1]))+' beans'],[/^beans, (kidney|fava|navy|pinto|mung|adzuki)/i,m=>cap(lc(m[1]))+' beans'],
+ [/^bread, (croutons|damper)/i,m=>cap(lc(m[1]))],[/^bread, flat, (naan|roti|pita|paratha|chapatti|injera|tortilla)/i,m=>cap(lc(m[1]))],[/^bread, flat wrap[^,]*/i,'Wrap'],[/^bread, sour dough/i,'Sourdough'],[/^bread, commercial, added dried fruit/i,'Fruit bread'],
+ [/^chicken, barbecued/i,'Barbecue chicken'],[/^chicken, broilers or fryers, (breast|thigh|drumstick|wing|leg|back|neck|giblets)/i,m=>'Chicken '+lc(m[1])],[/^chicken, broilers or fryers/i,'Chicken'],
+ [/^extruded snack, cheese/i,'Cheese puffs'],[/^extruded snack/i,'Puffed snacks'],[/^potato crisps or chips/i,'Potato chips'],[/^spirit, all types/i,'Spirits'],
+ [/^sushi, california roll/i,'California roll'],[/^sushi, nigiri or aburi, ([^,]+)/i,m=>withW(m[1],'nigiri')],[/^(sushi|taco|kebab wrap), (?:hard shell, |soft, )?([^,(]+)/i,m=>withW(m[2],lc(m[1]).replace(' wrap',''))],
+ [/^dumpling, savoury, ([^,]+)/i,m=>withW(m[1],'dumplings')],[/^sausage, (beef|pork|lamb|chicken|kangaroo)/i,m=>cap(lc(m[1]))+' sausage'],[/^sausage, chorizo/i,'Chorizo'],
+ [/^bean, ([^,]+)/i,m=>/edamame/i.test(m[1])?'Edamame':withW(m[1].replace(/^haricot or /i,''),'beans')],[/^ready meal, ([^,]+)/i,m=>cap(lc(m[1]))]];
 const TDROP=/^(raw|fresh|peeled|unpeeled|whole|not further defined|commercial|homemade|flesh|fluid|plain|natural|as purchased|drained|no added fat|no fat added|all flavours|all cuts|unflavoured|no fat removed|(pale|red|white|brown) skin|monounsaturated oil|blended oil|fat not further defined|separable lean|lean|fully trimmed|semi-trimmed|untrimmed|cow|meat|added vitamins.*|B\d.*|Fe & Zn|Ca|E & folate|.*fortified|purchased.*)$/i;
 const TMEAT=new Set('beef lamb pork veal chicken turkey duck goat venison buffalo mutton'.split(' ')),TREORD=new Set('cheese rice bread yoghurt oil juice sauce soup tea flour cream biscuit oats pasta noodles'.split(' ')),TCHEESE=new Set('cottage cream processed string goat blue swiss'.split(' '));
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
@@ -2260,16 +2296,16 @@ function tidy(name,key){
   const [n1,...bb]=String(name||'Food').split(' · '),b=bb.join(' · '),n0=plainCook(n1);
   if(String(key||'').startsWith('a:d'))return{t:cap(n0.replace(/\s*\(.*\)\s*$/,'').trim()),d:'',b};/* dishes: the recipe shows in the food sheet */
   if((key&&!String(key).startsWith('a:'))||!n0.includes(', '))return{t:cap(n0.trim()),d:'',b};
-  const segs=n0.split(', ').map(x=>x.replace(/\s*\([^)]*\)/g,'').trim()).filter(Boolean);if(!segs.length)return{t:n0,d:'',b};
+  const bare=x=>x.replace(/\s*\([^)]*\)/g,''),segs=bare(n0).split(', ').map(x=>x.trim()).filter(Boolean);if(!segs.length)return{t:n0,d:'',b};
   let t='',used=1;
-  for(const [rx,v] of TIDY_RX){const m=n0.match(rx);if(m){t=typeof v==='function'?v(m):v;used=m[0].split(', ').length;break}}
+  for(const [rx,v] of [...TIDY_RX,...HEAD_RX]){const m=n0.match(rx);if(m){t=typeof v==='function'?v(m):v;used=bare(m[0]).split(', ').length;break}}
   const head=segs[0],H=head.toLowerCase(),rest=segs.slice(used).filter(x=>!TDROP.test(x));
   if(!t){
-    if(TMEAT.has(H)){const i=rest.findIndex(x=>!/^(skin|separable|regular fat|reduced fat)/i.test(x)&&x.split(' ').length<=3);if(i>=0){t=head+' '+rest[i].toLowerCase();rest.splice(i,1)}else t=head}
+    if(TMEAT.has(H)){const i=rest.findIndex(x=>!/^(baked|boiled|roasted|grilled|smoked|fried|barbecued|cooked|stewed|skin|separable|regular fat|reduced fat)/i.test(x)&&x.split(' ').length<=3);if(i>=0){t=head+' '+rest[i].toLowerCase();rest.splice(i,1)}else t=head}
     else if(TREORD.has(H)&&rest.length&&rest[0].split(' ').length<=2){const m=rest.shift().toLowerCase();t=H==='cheese'&&!TCHEESE.has(m)?cap(m):cap(m)+' '+H}
     else t=head
   }
-  if(/milk$/i.test(t)&&segs.some(x=>/^raw$/i.test(x)))t='Raw milk';
+  if(/milk$/i.test(t)&&!/coconut|nut/i.test(t)&&segs.some(x=>/^raw$/i.test(x)))t='Raw milk';
   const tl=t.toLowerCase();
   return{t,d:rest.filter(x=>!tl.includes(x.toLowerCase())).map(x=>x.toLowerCase()).join(', '),b}
 }
@@ -2302,9 +2338,11 @@ const CAMI='<svg class="cam" viewBox="0 0 24 24" fill="none" stroke="currentColo
 const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const LEAF='<span class="leaf" role="img" aria-label="Organic" title="Organic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5C11 3.5 5 7.6 5 14.6c0 1.5.4 2.9 1.1 4L3.3 21.3l1.4 1.4 2.8-2.8c1.1.7 2.4 1.1 3.9 1.1 6.6 0 9.1-6.6 9.1-17.5z"/></svg></span>';
 const mchips=(p,c,f)=>`<span class="mcs" aria-label="Protein ${Math.round(p)} g, carbs ${Math.round(c)} g, fat ${Math.round(f)} g"><i class="xp">P ${Math.round(p)}</i><i class="xc">C ${Math.round(c)}</i><i class="xf">F ${Math.round(f)}</i></span>`;
+/* the brand people type, next to the plain food it's closest to */
+const LIKE={28102004:'a Snickers',28103003:'a Mars Bar',28103006:'a Twix',28103005:'a Kit Kat',28102006:'a Picnic',28102001:'a Cherry Ripe',28102002:'a Bounty',28103002:'a Crunchie',11905003:'Up&Go',11905001:'chocolate Up&Go',27204002:'Nutella',26301002:'Twisties',13506015:'a McDonald\'s cheeseburger',13506016:'a Big Mac',13506017:'a Whopper',13506007:'a Zinger',29504001:'a Cruiser'};
 function resRow(fd,attr,i){
-  const T=tidy(fd.n,fd.key),u=unitsOf(fd)[1],kind=/^a:d/.test(fd.key)?'dish':{u:'yours',o:'product',b:'product',s:'product',r:'meal',p:'plan food'}[fd.key[0]];
-  return`<li><button type="button" data-${attr}="${i}"><span class="rt"><span><span class="tn">${esc(T.t)}</span>${qtag(quals(fd.n,fd.key,qualOrg(fd)))}${T.d?` <em>${esc(T.d)}</em>`:''}${fd.dq?` <em>${esc(fd.dq)}</em>`:''}${fd.org?' '+LEAF:''}${PSET.has(fd.key)?'<span class="tag pt">in your pantry</span>':kind?`<span class="tag">${kind}</span>`:''}</span><small>${fd.b?esc(fd.b)+' · ':''}${fmt(fd.k)} kcal · ${r1(fd.p)} g protein per 100 g${u?` · ${esc(amtText({u:u.l}))}`:''}</small></span><span class="plus" aria-hidden="true">+</span></button></li>`
+  const T=tidy(fd.n,fd.key),us=unitsOf(fd),u=us[defU(us)||1],kind=/^a:d/.test(fd.key)?'dish':{u:'yours',o:'product',b:'product',s:'product',r:'meal',p:'plan food'}[fd.key[0]];
+  return`<li><button type="button" data-${attr}="${i}"><span class="rt"><span><span class="tn">${esc(T.t)}</span>${qtag(quals(fd.n,fd.key,qualOrg(fd)))}${T.d?` <em>${esc(T.d)}</em>`:''}${fd.dq?` <em>${esc(fd.dq)}</em>`:''}${LIKE[String(fd.key).slice(2)]?` <em>like ${esc(LIKE[fd.key.slice(2)])}</em>`:''}${fd.org?' '+LEAF:''}${PSET.has(fd.key)?'<span class="tag pt">in your pantry</span>':kind?`<span class="tag">${kind}</span>`:''}</span><small>${fd.b?esc(fd.b)+' · ':''}${fmt(fd.k)} kcal · ${r1(fd.p)} g protein per 100 g${u?` · ${esc(amtText({u:u.l}))}`:''}</small></span><span class="plus" aria-hidden="true">+</span></button></li>`
 }
 let LOGFIX=false,EDM=false,LPT=0,LOG={v:1,days:{}},TS=null,VIEW=null,LASTK=todayK(),WGT=null,CURTAB='today',LT='search',ADDTO=false,EXTRA=null;
 const viewK=()=>VIEW&&VIEW<todayK()?VIEW:todayK();
@@ -2472,6 +2510,10 @@ function extras(){
     for(const id of Object.keys(F)){const fd=planFood(id);if(!fd||seen.has(fd.key)||tw.has(words(fd.n).join(' ')))continue;seen.add(fd.key);out.push(fd)}}
   return EXTRA=out.map(fd=>({...fd,w:words(fd.n+' '+(fd.b||'')),mw:[]}))
 }
+/* What a plain word should find first, picked by hand (AUSNUT and extra-food ids; the second one is usually the cooked version, or the other common pick).
+   Foods the person already logs still come before these. */
+const FIRST=new Map(`almond:22204001 22204004;cashew:22204006 22204008;walnut:22204021;pistachio:22204019 22204020;peanut:22201002 22201001;macadamia:22204014;steak|beef steak:18101033 18101038;beef:18101033 18101034;pork:18103038 18103039;turkey:18302012 18302014;fish|white fish:15101060 15101061;salmon|salmon fillet:15101036 15101037;chicken|chicken breast|chicken fillet:18301009 18301010;chicken thigh:18301022 18301023;chicken drumstick:18301016 18301017;grilled chicken|cooked chicken|baked chicken|cooked chicken breast|grilled chicken breast:18301010 18301023;bbq chicken|barbecue chicken|rotisserie chicken|hot chook|charcoal chicken:18301007 18301008;cooked steak|grilled steak:18101038 18101034;pulled pork:u167846;rib|pork rib:u168300 18103046;scrambled egg|scrambled:17201003;fried egg:17101005 17101004;boiled egg|hard boiled egg|soft boiled egg:17101003;poached egg:17101006;omelette|omelet:17201018 17201005;porridge|cooked oats:12601005 12601004;rice|white rice|basmati rice|jasmine rice|basmati|jasmine:12102002 12102003;brown rice:12102006 12102007;cooked rice|steamed rice|boiled rice:12102003 12102007;pasta|spaghetti|penne|fettuccine|macaroni:12401003 12401004;cooked pasta|cooked spaghetti:12401004;toast|white toast:12201012 12201027;sourdough:12201026 12201027;sourdough toast:12201027;wrap|tortilla:12302007 12302014;naan|naan bread|garlic naan:12302003;roti:12302006;raisin toast|fruit toast|fruit loaf|raisin bread:12305005 12305004;vegemite:31102001;marmite:31102005;vegemite toast|vegemite on toast|vegemite sandwich:13503027 13503028;nutella:27204002;maple syrup:27102008 27102009;tasty cheese|cheese|cheddar|colby|cheese slice:19401003 19402001;parmesan:19401020 19401019;fetta|feta:19401007 19402002;spag bol|spaghetti bolognese|bolognese|spag|pasta bolognese|spag bog:13508010;mac and cheese|mac n cheese|macaroni and cheese:13508005;toastie|ham and cheese toastie|ham cheese toastie|ham toastie|toasted sandwich|ham and cheese toasted sandwich:13503013 13503006;cheese toastie|grilled cheese|jaffle|cheese on toast:13503006;burger|beef burger|hamburger:13505007 13506021;cheeseburger|mcdonalds cheeseburger:13506015 13506021;quarter pounder:13506015;whopper:13506017;big mac:13506016;burger and chips:13505007 24102004;fish and chip|fish n chip:15502001 24102004;mcmuffin|egg mcmuffin|bacon and egg mcmuffin:13506001;mi goreng|indomie|2 minute noodle|two minute noodle|instant noodle|maggi noodle:12402005 12402004;coffee:11202001 11201001;long black|americano:11201003 11201004;black coffee|filter coffee:11201001 11201003;espresso|short black:11201002;flat white|latte|cappuccino|cap|white coffee:11202001 11202002 11202003;skim latte|skim flat white|skim cappuccino|skim cap:11202003;tea|black tea|english breakfast|english breakfast tea|cup of tea:11101001;oat milk:20104001;almond milk:20106001 20106003;milo:11901001 11902002;up and go|up n go:11905003 11905001;gatorade|powerade|sport drink|hydralyte:11701001 11701002;red bull:11703003 11704003;beer|lager|pale ale|vb|xxxx|carlton|great northern|corona|schooner|pint:29101002 29101003 29102001;light beer:29102002;zero beer|alcohol free beer|non alcoholic beer:29601001;vodka|gin|rum|whisky|whiskey|tequila|bourbon|spirit:29301002;champagne|prosecco|sparkling wine|bubbles:29202003;cruiser|vodka cruiser|premix:29504001;vodka soda:29504003;rum and coke|bourbon and coke|jack and coke:29503001;dorito|cc|corn chip:26201003 26201001;twisties|cheezels|burger ring:26301002;potato chip|crisp|smith|smiths chips|red rock deli|packet of chips:26101001 26101004;pringles:26101007;snickers|snickers bar:28102004;mars bar|mars:28103003;twix:28103006;kitkat|kit kat:28103005;picnic|picnic bar:28102006;cherry ripe:28102001;bounty|bounty bar:28102002;crunchie:28103002;chocolate|milk chocolate|cadbury|dairy milk:28101004 28101001;dark chocolate:28101002 28101001;yopro|protein yoghurt|high protein yoghurt:19208006 19205001;chobani:19205001 19208006;flour|plain flour:12103009;cream:19301002 19302001;bbq sauce|barbecue sauce:23102003;soup:21102007 21101004;stir fry|stirfry:18901010 18702007;chicken stir fry|chicken stirfry:18901010;blueberry muffin:13303003;chicken burger:13506004;zinger|zinger burger:13506007;muesli:12511011 12509002;butter:14101001 14101003;coconut milk:22203006 20106005;pizza|slice of pizza:13502001 13502009 13502012;supreme pizza:13502012;meat lover pizza|pepperoni pizza:13502009;guacamole|guac:23502002 23502001`.split(';').flatMap(r=>{const [k,v]=r.split(':');return k.split('|').map(x=>[words(x).join(' '),v.split(' ')])}));
+const firstOf=qn=>{const k=words(qn).join(' ');if(FIRST.has(k))return FIRST.get(k);if(k.length<4||k.includes(' '))return null;/* still typing: "porri" */const m=[...FIRST.keys()].filter(x=>!x.includes(' ')&&x.startsWith(k)).sort((a,b)=>a.length-b.length)[0];return m?FIRST.get(m):null};
 function search(q){
   const qt=qtoks(q);if(!qt.length)return[];
   const rec=new Set(TS.rec.map(r=>r.food.key)),out=[];
@@ -2484,6 +2526,9 @@ function search(q){
   if(BR&&!GENW&&DB)GENW=new Set(DB.list.flatMap(f=>f.w1));
   if(BR)for(const fd of BR.list)look(fd,qt.some(x=>x.length>2&&!(GENW&&GENW.has(x))&&fd.bw.some(w=>w.startsWith(x)))?.5:-3);/* basics first, unless you name the brand */else loadBrands();
   if(DB)for(const fd of DB.list)look(fd,0);
+  const ft=DB&&firstOf(qn);
+  if(ft){const own=fd=>rec.has(fd.key)||PSET.has(fd.key)||/^[ur]:/.test(fd.key),top=out.reduce((m,x)=>own(x[1])?m:Math.max(m,x[0]),0);for(const x of out)if(own(x[1])&&x[0]>=top)x[0]+=100;
+    ft.forEach((id,i)=>{const at=out.findIndex(x=>x[1].key==='a:'+id),fd=at<0?DB.list.find(f=>f.key==='a:'+id):out[at][1];if(!fd)return;if(at<0)out.push([60-i,fd]);else out[at][0]=Math.max(out[at][0],60-i)})}
   out.sort((a,b)=>b[0]-a[0]||a[1].n.length-b[1].n.length);
   return sameFood(out.slice(0,160).map(x=>x[1]),rec).slice(0,40)
 }
@@ -2671,6 +2716,10 @@ function saveCustom(e){
 let SHT=null;
 const pmode=m=>/^p/.test(m);
 const unitsOf=fd=>[{l:'g',g:1},...(fd.ms||[]).filter(x=>Array.isArray(x)&&+x[1]>0).map(([l,g])=>({l:String(l),g:+g}))];
+/* the size to start on: a medium one, but never a mini, a family pie, a whole chook or a whole large pizza when there's a normal size to pick */
+const ODDU=/\bmini\b|fun size|\bking|family|party|bite-size|\bchips?\b|regular\/large|\bwhole (duck|chicken|turkey)|1 (cabbage|cauliflower|pumpkin|watermelon)$|\bloaf|\bjug|\bbunch/i;
+const defU=us=>{if(us.length<2)return 0;const m=us.findIndex((u,i)=>i&&/medium|regular/.test(u.l)),was=m>0?m:1,odd=u=>ODDU.test(u.l)||/\begg, (large|medium)/.test(u.l)&&us.some(x=>/\bblock|\brow\b|square|bunny/.test(x.l));
+  if(!odd(us[was]))return was;const ok=us.map((u,i)=>i).filter(i=>i&&us[i].g>=5&&us[i].g<=600&&!odd(us[i])&&!/multi-pack/.test(us[i].l));return ok.find(i=>/medium|regular|single serve/.test(us[i].l))??ok[0]??was};
 /* regular or organic: your last pick for that food, else what you usually buy */
 const orgKey=k=>/^[apu]:/.test(k||''),orgOf=fd=>orgKey(fd.key)?orgOn(fd.key):!!fd.org;
 const orgOn=key=>TS.org[key]!=null?!!TS.org[key]:!!A.organic;
@@ -2680,7 +2729,7 @@ function openSheet(fd,o={}){
   if(pm&&!o.ul&&!o.g){const j=units.findIndex((u,i)=>i>1&&/^1 /.test(u.l)&&u.g<150);if(j>0){ui=j;q=6}else{ui=1;q=1}}
   else if(o.ul){const i=units.findIndex(u=>u.l===o.ul);if(i>=0){ui=i;q=+o.q>0?+o.q:1}}
   else if(o.g){q=r1(o.g)}
-  else if(units.length>1){const m=units.findIndex((u,i)=>i&&/medium|regular/.test(u.l));ui=m>0?m:1;q=1}
+  else if(units.length>1){ui=defU(units);q=1}
   SHT={fd,units,ui,q,mode:o.mode||(PADD?'pantry':ADDTO?'recipe':'log'),t:o.t,day:o.day,pid:o.pid,org:o.org!=null?!!o.org:orgOf(fd)};
   const fav=!!TS.fav[fd.key],canFav=!/^(recipe|pantry|pedit)$/.test(SHT.mode)&&!fd.key.startsWith('x:');
   $('sbox').innerHTML=`<div class="shh"><h3 id="shN">${esc(tidy(fd.n,fd.dk||fd.key).t)}</h3>${canFav?`<button type="button" class="ico" id="shFav" aria-pressed="${fav}" aria-label="Favourite">${fav?'★':'☆'}</button>`:''}<button type="button" class="ico" id="shX" aria-label="Close">&times;</button></div>
@@ -2825,7 +2874,7 @@ function mbSearch(){
 function mbAdd(fd){
   if(!fd||!TS.draft)return;const us=unitsOf(fd),r=TS.rec.find(x=>x.food.key===fd.key);let ui=0,q=100;
   if(r){const j=us.findIndex(u=>u.l===r.ul);if(j>=0){ui=j;q=+r.q>0?+r.q:1}}
-  else if(us.length>1){const m=us.findIndex((u,i)=>i&&/medium|regular/.test(u.l));ui=m>0?m:1;q=1}
+  else if(us.length>1){ui=defU(us);q=1}
   const u=us[ui];TS.draft.items.push({food:snap(fd),g:r1(q*u.g),q,ul:u.l});saveTS();remember(fd,q,u.l);
   MBSAVE=0;$('mbQ').value='';MBRES=[];$('mbRes').innerHTML='';renderMB();
   try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}
