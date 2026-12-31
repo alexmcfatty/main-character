@@ -111,9 +111,10 @@ async function connectMainCharacter(sb, known) {
   function watchMsgs(onRows, onErr) {
     const load = async () => {
       const [{ data: cs, error: e1 }, { data: ms, error: e2 }, { data: ck }] = await Promise.all([
-        sb.from('connects').select('*'), sb.from('messages').select('*').order('at').limit(2000), sb.from('checkins').select('*')]);
+        sb.from('connects').select('*'), sb.from('messages').select('*').order('at', { ascending: false }).limit(2000), sb.from('checkins').select('*')]);
       const { data: gp } = await sb.from('group_posts').select('*').order('at', { ascending: false }).limit(200);
       if (e1 || e2) return onErr && onErr(e1 || e2);
+      ms.reverse();   // newest 2,000, oldest first
       const docs = {}, doc = u => docs[u] = docs[u] || { uid: u, out: {}, req: {} };
       cs.filter(c => c.ok !== false).forEach(c => doc(c.from_uid).req[c.to_uid] = { at: Number(c.at), t: c.t || '' });
       ms.forEach(m => { const o = doc(m.from_uid).out; (o[m.to_uid] = o[m.to_uid] || []).push({ t: m.t, at: Number(m.at) }); });
