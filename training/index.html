@@ -429,6 +429,8 @@ const noW=n=>EX[n]?.m==='Cardio'||!!EX[n]?.nw||(NOW.test(n)&&!/carry|sled|kettle
 const isBW=n=>BW.test(n)&&!/weighted|dumbbell|barbell|cable|machine/i.test(n);
 const isDB=n=>/dumbbell|\bdb\b|kettlebell|goblet/i.test(n);
 const isLower=n=>['Quads','Hamstrings','Glutes','Calves'].includes(EX[n]?.m)||/squat|deadlift|lunge|leg press|hip thrust|rdl|split|calf|step-up|good morning|hack/i.test(n);
+// lifts done on a standard bar, so its weight can be taken off to say what goes on each side. A trap bar isn't one: they all weigh something else
+const isBar=n=>/barbell|\bbench press|back squat|front squat|pause squat|tempo squat|deadlift|\brdl\b|overhead press|push press|military press|good morning|hip thrust|pendlay|bent-over row|power clean|hang clean/i.test(n)&&!isDB(n)&&!/machine|cable|smith|trap|hex|single|one-|split|landmine|backpack|bodyweight|band|b-stance/i.test(n);
 const step=n=>isDB(n)?(unit()==='lb'?5:2):(unit()==='lb'?5:2.5);
 const inc=n=>isDB(n)?step(n):isLower(n)?step(n)*2:step(n);
 const rnd=(n,x)=>Math.round(x/step(n))*step(n);
@@ -2564,16 +2566,16 @@ const WK=(()=>{
   const f=L=>L.flatMap(x=>x.x===1?x.s:[x]);return f(out)}
  // the same gym session for the watch app's own gym screens (garmin-watch/source/SDGym.mc), which walk through it set by set:
  // [name, sets, target, load, last time, rest s, hold s (0: not timed), group (lifts sharing one alternate), sides (2: once each side), note,
- //  today's weight (0: none), reps to assume (0: unknown), one step up in weight, its unit, place in the day's plan]. What was lifted comes back through forgeWatchLog
+ //  today's weight (0: none), reps to assume (0: unknown), one step up in weight, its unit, place in the day's plan, weight of the bar (0: not a barbell lift), best estimated max so far (0: none)]. What was lifted comes back through forgeWatchLog
  const wn=n=>asc(NAME(n)).slice(0,32);
- function guide(E,all){const grp=e=>(String(e.note||'').match(/^([A-F])(\d?)(?=, |: |; | · |$)/)||[])[1]||'';let g=-1,pg='',pn=0,size=0;
+ function guide(E,all){const grp=e=>(String(e.note||'').match(/^([A-F])(\d?)(?=, |: |; | · |$)/)||[])[1]||'';let g=-1,pg='',pn=0,size=0;const top=bests();
   return E.slice(0,24).map(e=>{const r=clean(e.reps),n=Math.min(20,Math.max(1,parseInt(e.sets)||1)),k=grp(e),v=FMT.itemView([e.n,e.sets,e.reps,e.rest,e.note])||{},w=kind(e);
    if(!(k&&k===pg&&n===pn&&size<4)){g++;size=0}size++;pg=k;pn=n;
    const m=r.match(/^(\d+)(?:-(\d+))?\s*(s|sec|min|mins)(\s*\/\s*(?:side|leg|arm)| each(?: side| leg| arm)?)?$/i),hold=m?len(m[2]||m[1],m[3].toLowerCase()).v:0,side=/\/\s*(side|leg|arm)|\beach\b/i.test(r);
    const load=trim(v.load||'',24),note=trim(v.detail||'',60),last=noW(e.n)?'':lastW(e.n);
    const goal=/^done$/i.test(r)?'':/^(max|amrap)/i.test(r)?'Max reps':side?r.replace(/\s*(\/|each).*$/i,'')+(m?'':' reps')+' a side':/^\d+(-\d+)?$/.test(r)?r+' reps':r;
    const h=noW(e.n)?null:hint(e),W=noW(e.n)?0:h&&h.w!=null?+h.w:last?parseFloat(last.slice(5))||0:0,ar=autoReps(e,0,W||''),rp=hold?0:/^\d+$/.test(ar)?+ar:parseInt((lastFor(e.n)||[[]])[0][1])||(side&&parseInt(r))||0;
-   return[wn(e.n),n,asc(goal).slice(0,28),asc(load),asc(last),w==='mobility'||WUP(e)&&n===1?0:Math.min(900,+e.rest||0),hold,g,m&&side?2:1,asc(note===load?'':note),W>0&&W<2000?W:0,Math.min(200,rp),noW(e.n)?0:inc(e.n)>2.5&&!isDB(e.n)?inc(e.n)/2:inc(e.n),FU(),all.indexOf(e)]})}
+   return[wn(e.n),n,asc(goal).slice(0,28),asc(load),asc(last),w==='mobility'||WUP(e)&&n===1?0:Math.min(900,+e.rest||0),hold,g,m&&side?2:1,asc(note===load?'':note),W>0&&W<2000?W:0,Math.min(200,rp),noW(e.n)?0:inc(e.n)>2.5&&!isDB(e.n)?inc(e.n)/2:inc(e.n),FU(),all.indexOf(e),!noW(e.n)&&isBar(e.n)?FU()==='lb'?45:20:0,noW(e.n)||!top[e.n]?0:Math.round(top[e.n].v*10)/10]})}
  const cnt=L=>L.reduce((a,x)=>a+(x.x?x.s.length+1:1),0);
  // a whole session: its runs in order. A warm-up or cool-down walk comes too. Anything else between two runs becomes one open step, ended with the LAP button
  function chain(E,sp){const out=[];let gap=[],k=0;for(const e of E){const w=kind(e),on=w===sp,walk=!on&&sp==='run'&&/\b(walk|jog)\b/i.test(e.n)&&WUP(e);if(on||walk){const s=steps(e,sp);if(gap.length)out.push(S(gap.length===1?NAME(gap[0]):gap.length+' exercises',open,k?'rec':'warm',{o:'Press LAP when done'}));gap=[];s.forEach(x=>x.x===1?out.push(...x.s):out.push(x));if(on)k++}else gap.push(e.n)}

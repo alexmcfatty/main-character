@@ -100,12 +100,12 @@ async function watch(req, url) {
     const X = await Promise.all(L.map(async (r) => (await hash(JSON.stringify(r.q ? [r.f, r.v, r.q] : [r.f, r.v]))).slice(0, 10)));   // changes whenever the workout itself does
     return json(req, { s: 'ok', l: L.map((r, n) => ({ i: String(r.id), x: X[n], w: when(r.d, today, days), ...(days ? { d: String(r.d ?? '') } : {}), ...(r.z ? { z: 1 } : {}), ...(Array.isArray(r.q) && r.q.length ? { q: 1 } : {}), h: String(r.h), n: String(r.n), p: String(r.p ?? 'START to begin'), b: LOOK.find((x) => x[0] === r.k)?.[1] ?? 'Look in Workouts', k: String(r.k ?? 'run'), o: COLOUR.find((x) => x[0] === r.k)?.[1] ?? 0xffaa00, ...(Array.isArray(r.v) && r.v.length > 1 ? { c: r.v.map((x) => String(x.n)) } : {}) })) });
   }
-  // a gym session's exercises, for the watch app's own gym screens: [name, sets, target, load, last time, rest s, hold s, group, sides, note, weight, reps, step, unit, place]
+  // a gym session's exercises, for the watch app's own gym screens: [name, sets, target, load, last time, rest s, hold s, group, sides, note, weight, reps, step, unit, place, bar, best]
   if (a === 'gym') {
     const r = runs.find((x) => x && String(x.id) === url.searchParams.get('i'));
     if (!r || r.z || !Array.isArray(r.q)) return json(req, { error: 'That session has moved' }, 404);
     const t = (v) => String(v ?? ''), n = (v) => Math.max(0, Math.round(Number(v) || 0)), d = (v) => Math.max(0, Number(v) || 0);   // the watch trusts these types
-    return json(req, { q: r.q.slice(0, 24).map((e) => [t(e[0]), n(e[1]) || 1, t(e[2]), t(e[3]), t(e[4]), n(e[5]), n(e[6]), n(e[7]), n(e[8]) || 1, t(e[9]), d(e[10]), n(e[11]), d(e[12]), t(e[13] || 'kg'), n(e[14])]) });
+    return json(req, { q: r.q.slice(0, 24).map((e) => [t(e[0]), n(e[1]) || 1, t(e[2]), t(e[3]), t(e[4]), n(e[5]), n(e[6]), n(e[7]), n(e[8]) || 1, t(e[9]), d(e[10]), n(e[11]), d(e[12]), t(e[13] || 'kg'), n(e[14]), d(e[15]), d(e[16])]) });
   }
   if (a === 'fit') {
     const r = runs.find((x) => x && String(x.id) === url.searchParams.get('i'));
