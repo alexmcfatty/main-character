@@ -16,10 +16,6 @@ class SDCoach extends Application.AppBase {
     function getInitialView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] { return [new SDCoachField()]; }
 }
 
-const GREEN = 0x55FF55;
-const ORANGE = 0xFFAA00;
-const BLUE = 0x00AAFF;
-
 class SDCoachField extends WatchUi.DataField {
     private var _d0 as Float = 0.0;            // distance and time when this step began
     private var _t0 as Number = 0;
@@ -108,73 +104,71 @@ class SDCoachField extends WatchUi.DataField {
     }
 
     // ---------- drawing ----------
-    private function text(dc as Graphics.Dc, y as Numeric, fonts as Array, s as String, color as Number) as Void {
-        if (s.length() == 0) { return; }
-        var h = dc.getHeight(), w = dc.getWidth(), r = h / 2.0, dy = y * h / 100.0 - r, round = w == h, room = round ? 2 * Math.sqrt(r * r - dy * dy) - 24 : w - 8, f = fonts[fonts.size() - 1];
-        for (var i = 0; i < fonts.size(); i++) { if (dc.getTextWidthInPixels(s, fonts[i] as Graphics.FontDefinition) <= room) { f = fonts[i]; break; } }
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, y * h / 100, f as Graphics.FontDefinition, s, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+    // the colour of a word on black, or its darker twin when the watch is set to a white background
+    private function tone(c as Number, dark as Boolean) as Number {
+        if (dark) { return c; }
+        return c == UI.WHITE ? 0x000000 : c == UI.GRAY ? UI.DIM : c == UI.GREEN ? 0x00AA00 : c == UI.BLUE ? 0x0055AA : c == UI.ORANGE ? 0xAA5500 : c;
     }
-    private function pair(dc as Graphics.Dc, y as Number, a as String, an as String, ac as Number, b as String, bn as String, bc as Number, dim as Number) as Void {
-        var w = dc.getWidth(), h = dc.getHeight(), j = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
-        dc.setColor(dim, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w * 30 / 100, y * h / 100, Graphics.FONT_XTINY, an, j);
-        dc.drawText(w * 70 / 100, y * h / 100, Graphics.FONT_XTINY, bn, j);
-        dc.setColor(ac, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w * 30 / 100, (y + 11) * h / 100, Graphics.FONT_MEDIUM, a, j);
-        dc.setColor(bc, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w * 70 / 100, (y + 11) * h / 100, Graphics.FONT_MEDIUM, b, j);
+    private function big(dc as Graphics.Dc, y as Number, size as Number, s as String, color as Number) as Void { UI.text(dc, 130, y, size, true, s, color, UI.MID, 0); }
+    private function two(dc as Graphics.Dc, y as Number, a as String, an as String, ac as Number, b as String, bn as String, bc as Number, dim as Number) as Void {
+        UI.text(dc, 80, y, 38, true, a, ac, UI.MID, UI.px(94));
+        UI.text(dc, 80, y + 26, 15, false, an, dim, UI.MID, UI.px(90));
+        UI.text(dc, 180, y, 38, true, b, bc, UI.MID, UI.px(94));
+        UI.text(dc, 180, y + 26, 15, false, bn, dim, UI.MID, UI.px(90));
     }
 
     function onUpdate(dc as Graphics.Dc) as Void {
-        var bg = getBackgroundColor(), dark = bg == Graphics.COLOR_BLACK, ink = dark ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK, dim = dark ? Graphics.COLOR_LT_GRAY : Graphics.COLOR_DK_GRAY;
-        dc.setColor(ink, bg);
-        dc.clear();
-        if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
-        var small = [Graphics.FONT_XTINY], mid = [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY], num = [Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE, Graphics.FONT_MEDIUM], word = [Graphics.FONT_LARGE, Graphics.FONT_MEDIUM];  // the number fonts have digits only, no letters or dashes
-        var hr = _hr != null ? (_hr as Number).toString() : "--", now = _ride ? (_speed * 3.6).format("%.1f") : pace(_speed), nowName = _ride ? "KM/H" : "PACE", x = _step;
-        // squeezed in with other fields: just the one number
+        var bg = getBackgroundColor(), dark = bg == Graphics.COLOR_BLACK, ink = tone(UI.WHITE, dark), dim = tone(UI.GRAY, dark);
+        var hr = _hr != null ? (_hr as Number).toString() : "--", now = _ride ? (_speed * 3.6).format("%.1f") : pace(_speed), nowName = _ride ? "KM/H" : "PACE /KM", x = _step;
+        // squeezed in with other fields: just the one number, in the watch's own type
         if (dc.getHeight() < 180) {
-            var s = x != null ? left(part(x)) : now;
-            text(dc, 24, small, x != null ? name(x) : nowName, dim);
-            text(dc, 62, plain(s) ? num : word, s, ink);
+            dc.setColor(ink, bg);
+            dc.clear();
+            var s = x != null ? left(part(x)) : now, w = dc.getWidth(), h = dc.getHeight();
+            dc.setColor(dim, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w / 2, h * 22 / 100, Graphics.FONT_XTINY, x != null ? name(x) : nowName, UI.MID);
+            dc.setColor(ink, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w / 2, h * 62 / 100, dc.getTextWidthInPixels(s, Graphics.FONT_LARGE) < w - 8 ? Graphics.FONT_LARGE : Graphics.FONT_SMALL, s, UI.MID);
             return;
         }
+        UI.begin(dc, bg);
         if (x == null) {
-            text(dc, 13, small, clock(_time / 1000), dim);
-            text(dc, 25, small, nowName, dim);
-            text(dc, 41, plain(now) ? num : word, now, ink);
-            pair(dc, 60, far(_dist), "DISTANCE", ink, hr, "HEART", ink, dim);
+            UI.text(dc, 130, 34, 20, false, clock(_time / 1000), dim, UI.MID, 0);
+            big(dc, 88, 74, now, ink);
+            UI.text(dc, 130, 131, 15, false, nowName, dim, UI.MID, 0);
+            two(dc, 172, (_dist / 1000).format("%.2f"), "KM", ink, hr, "HEART", ink, dim);
             return;
         }
-        var note = x.notes != null ? x.notes as String : "", cap = capOf(note), over = cap != null && _hr != null && (_hr as Number) > (cap as Number), hot = ink, gentle = note.toLower().find("easy") != null;
-        var p = part(x), t = aim(p), k = x.intensity, easy = k == Activity.WORKOUT_INTENSITY_REST || k == Activity.WORKOUT_INTENSITY_RECOVERY, head = name(x), s = x.step, c = ink;
+        var note = x.notes != null ? x.notes as String : "", cap = capOf(note), over = cap != null && _hr != null && (_hr as Number) > (cap as Number), gentle = note.toLower().find("easy") != null;
+        var p = part(x), t = aim(p), k = x.intensity, easy = k == Activity.WORKOUT_INTENSITY_REST || k == Activity.WORKOUT_INTENSITY_RECOVERY, head = name(x), s = x.step, c = ink, main = tone(easy ? UI.BLUE : UI.ORANGE, dark);
         if (s instanceof Activity.WorkoutIntervalStep && s.repetitionNumber != null) { head = head + " " + s.repetitionNumber; }
-        text(dc, 14, mid, head, easy ? (dark ? BLUE : 0x0055AA) : (dark ? ORANGE : 0xAA5500));
-        text(dc, 32, plain(left(p)) ? num : word, left(p), ink);
+        UI.ring(dc, share(p), 8, main);
+        UI.text(dc, 130, 34, 22, true, head, main, UI.MID, 0);
+        big(dc, 78, 62, left(p), ink);
         if (t != null) {
             var say = "On pace", v = t[2] as Float;
-            c = dark ? GREEN : 0x00AA00;
+            c = tone(UI.GREEN, dark);
             if (v < (t[0] as Float) * 0.985) {
                 // on an easy run slower is fine
-                if (gentle) { say = "Easy, good"; } else { say = "Speed up"; c = dark ? ORANGE : 0xAA5500; }
+                if (gentle) { say = "Easy, good"; } else { say = "Speed up"; c = main; }
             }
-            else if (v > (t[1] as Float) * 1.015) { say = "Ease off"; c = 0xFF0000; }
+            else if (v > (t[1] as Float) * 1.015) { say = "Ease off"; c = UI.RED; }
             // "HR under 157" in the plan comes before pace
-            if (over) { c = 0xFF0000; }
-            text(dc, 47, small, over ? "Ease off, HR under " + cap : say + "  " + t[3], c);
-        } else if (over) { text(dc, 47, small, "Ease off, HR under " + cap, 0xFF0000); }
-        else if (note.length() > 0) { text(dc, 47, small, cut(dc, note), dim); }
-        if (over) { hot = 0xFF0000; }
-        pair(dc, 58, now, nowName, c, hr, "HEART", hot, dim);
+            if (over) { c = UI.RED; }
+            UI.text(dc, 130, 121, 20, true, over ? "Ease off, HR under " + cap : say + "  " + t[3], c, UI.MID, 0);
+        } else if (over) { UI.text(dc, 130, 121, 20, true, "Ease off, HR under " + cap, UI.RED, UI.MID, 0); }
+        else if (note.length() > 0) { UI.text(dc, 130, 121, 17, false, note, dim, UI.MID, 0); }
+        two(dc, 157, now, nowName, c, hr, "HEART", over ? UI.RED : ink, dim);
         var n = _next;
-        text(dc, 83, small, "NEXT", dim);
-        text(dc, 91, small, n != null ? (name(n) + " " + size(part(n))) : "Finish", ink);
+        UI.text(dc, 130, 212, 18, false, n != null ? "Next  " + name(n) + " " + size(part(n)) : "Last one", dim, UI.MID, 0);
     }
-    private function plain(s as String) as Boolean { return s.find("m") == null && s.find("-") == null; }
-    private function cut(dc as Graphics.Dc, s as String) as String {
-        while (s.length() > 4 && dc.getTextWidthInPixels(s, Graphics.FONT_XTINY) > dc.getWidth() - 30) { s = s.substring(0, s.length() - 1) as String; }
-        return s;
+    // how much of this step is still to go, for the ring. An open step has no end, so its ring stays full
+    private function share(p as Activity.WorkoutStep or Null) as Float {
+        if (p == null || p.durationValue == null) { return 1.0; }
+        var all = (p.durationValue as Numeric).toFloat(), gone = p.durationType == Activity.WORKOUT_STEP_DURATION_TIME ? (_time - _t0) / 1000.0 : p.durationType == Activity.WORKOUT_STEP_DURATION_DISTANCE ? _dist - _d0 : 0.0;
+        if (all <= 0) { return 1.0; }
+        var r = 1.0 - gone / all;
+        return r < 0 ? 0.0 : r > 1 ? 1.0 : r;
     }
     // what's left of this step. An open step has no end, so it counts up until LAP
     private function left(p as Activity.WorkoutStep or Null) as String {
