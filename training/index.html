@@ -299,6 +299,7 @@ footer{border-top:1px solid var(--line);padding-block:18px}
 .ghms{display:flex;gap:10px;margin-top:12px}.ghms label{flex:1;min-width:0}.ghms input{width:100%;min-height:50px;font-size:20px;text-align:center}.gask{border-color:var(--gold);margin-top:14px}
 .rbox{margin-top:16px}.rbox small{display:block;font-size:13px;color:var(--soft);font-weight:500}.rbox .gnx{align-items:flex-start}.rbox .dim2{color:var(--soft);font-weight:600}.rbox .gr>b{font-size:18px}.rbox h4{font-size:16px;margin:18px 0 6px}
 .kb{height:120px;margin-top:34px}.kb em{position:absolute;top:-20px;left:-8px;right:-8px;text-align:center;font-style:normal;font-size:12px;font-weight:600;color:var(--ink)}.kb .pl{background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}.kb .pl i{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(var(--goldl),var(--gold));border-radius:4px 4px 0 0}
+#imp{scroll-margin-top:calc(var(--sat,0px) + 90px)}
 </style>
 </head>
 <body>
@@ -1205,7 +1206,7 @@ const editLog=k=>fwOpen(k);
 function settings(){dlg(`<div class="dh"><h3>Settings and backup</h3><button class="x" data-act="close" aria-label="Close">×</button></div>
  <label>Weight unit</label><div class="seg" style="margin-top:6px"><button data-act="unit" data-u="kg" aria-pressed="${unit()==='kg'}">kg</button><button data-act="unit" data-u="lb" aria-pressed="${unit()==='lb'}">lb</button></div>
  <h3 style="margin-top:10px;font-size:20px">Your 5 km time</h3><p class="small muted">${+S.k5?`${mmss(+S.k5)}. Sets the pace for intervals and tempo runs, here and on your watch.`:'Turns efforts like "5 km pace" into a real pace, here and on your watch.'}</p><div class="acts" style="margin-top:8px"><button class="btn ghost" data-act="k5">${+S.k5?'Change it':'Add it'}</button></div>
- <h3 style="margin-top:18px;font-size:20px">Your own program</h3><p class="small muted">Load any plan you built with Claude: lifting, running, triathlon.</p><div class="acts" style="margin-top:8px"><button class="btn ghost" data-act="openimp">Import from Claude</button></div>
+ <h3 style="margin-top:18px;font-size:20px">Your own program</h3><p class="small muted">Paste any plan from your notes, a coach, a spreadsheet or Claude: lifting, running, triathlon.</p><div class="acts" style="margin-top:8px"><button class="btn ghost" data-act="openimp">Paste a plan</button></div>
  <h3 style="margin-top:18px;font-size:20px">Back up your logs</h3><p class="small muted">Everything lives in this browser. Save a backup file now and then, or copy the backup code into a note.</p>
  <div class="acts" style="margin-top:10px"><button class="btn ghost" data-act="export">Download backup</button><button class="btn ghost" data-act="copyb">Copy backup code</button></div>
  <h3 style="margin-top:18px;font-size:20px">Restore</h3><label for="rst" style="margin-top:6px">Paste a backup code</label><textarea id="rst" placeholder='{"v":2,...}'></textarea>
@@ -1288,9 +1289,56 @@ function cleanDeep(v,d=0){if(d>12)return null;if(typeof v==='string')return v.re
 function cleanProg(p){p=cleanDeep(p)||{};const id=String(p.id||'');p.id=/^[\w.:-]{1,60}$/.test(id)?id:'c'+Date.now().toString(36)+Math.floor(Math.random()*1e4);
  ['days','weeks','block'].forEach(k=>{if(p[k]!=null)p[k]=Math.max(0,Math.min(400,parseInt(p[k])||0))});if(p.kit!=null&&!(typeof p.kit==='string'&&/^[a-z]{1,12}$/.test(p.kit)))p.kit='gym';p.custom=p.custom||true;return p}
 function syncCustom(){for(let i=P.length-1;i>=0;i--)if(P[i].custom)P.splice(i,1);S.custom=(S.custom||[]).map(cleanProg);(S.custom||[]).forEach(addCustom)}
+/* a plan pasted as plain text: day names on their own line, one exercise a line ("Bench press 3x8 @ 80 kg, rest 90s"), or rows from a spreadsheet */
+const PL_DAY=/^(?:(?:day|session|workout|training day)\s*(?:\d+|[a-g])\b|(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?\b|(?:push|pull|legs?|upper|lower|full[- ]body|chest|back|shoulders|arms|torso|core|glutes|cardio|conditioning|strength|hypertrophy)\b(?:\s*(?:day|body|session|workout|[a-d1-4]\b|&|and|\+|\/|,|chest|back|shoulders?|biceps?|triceps?|arms?|legs?|core|abs|push|pull|upper|lower|strength|power|volume|heavy|light))*\s*$)/i;
+const PL_SR=/(\d{1,2})\s*(?:[x×*]|sets?\s*(?:of|[x×,])?)\s*(\d{1,4}(?:\s*(?:[-–]|to)\s*\d{1,4})?(?:\s*[,\/]\s*\d{1,3}\b(?!\s*(?:kg|lb|%)))*\s*(?:seconds?|secs?|s\b|minutes?|mins?|metres?|meters?|m\b|km\b|cal\b)?|amrap|max|failure)\s*(?:reps?\b)?(\s*(?:each|per|\/|a)\s*(?:side|leg|arm)|\s*e\/s)?/i;
+const PL_CARDIO=/\b(run|jog|ride|bike|cycle|spin|row|swim|walk|hike|ski ?erg|cardio|intervals?|tempo|fartlek|strides|brick|treadmill|elliptical|stair ?master|yoga|pilates|mobility|stretch(?:ing)?)\b/i;
+const PL_AMT=/\d+(?:\.\d+)?\s*(?:km|kms|k\b|m\b|metres?|meters?|miles?|mi\b|min(?:ute)?s?\b|hrs?\b|hours?\b|h\b)/i;
+function parsePlain(txt){
+ const L=String(txt||'').replace(/\r/g,'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").split('\n').map(l=>l.replace(/\*\*|__|^#+\s*/g,'').replace(/^\s*(?:[-•·*–▪◦]|\d{1,2}[.)]|[A-F]\d?[.)])\s+/,'').trim()).filter(l=>l&&!/^[-|: =_]+$/.test(l));
+ const ph=[],skip=[];let name='',f=null,d=null,col=null,n=0;
+ const phase=(nm,a,b)=>{f={name:nm,a,b,days:[]};ph.push(f);d=null},day=nm=>{if(!f)phase('',0,0);d={name:nm.slice(0,50),items:[]};f.days.push(d)};
+ const put=x=>{if(!d)day('Workout');const k=exName(x.name.replace(/[<>"]/g,''));d.items.push({...x,name:k.slice(0,60)});n++};
+ const rest=l=>{const m=/\brest(?:\s*(?:for|time|period))?\s*:?\s*(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+(?:\.\d+)?))?\s*(seconds?|secs?|s|minutes?|mins?|m|'|")?/i.exec(l)||/(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+(?:\.\d+)?))?\s*(seconds?|secs?|s|minutes?|mins?|m)(?:\s+(?:jog|walk|easy|slow))?\s*rest\b/i.exec(l);if(!m)return null;const v=+(m[2]||m[1]);return{at:m[0],s:Math.round(/^m|'/.test(m[3]||'')||(!m[3]&&v<10)?v*60:v)}};
+ const tidy=x=>x.replace(/\(\s*[,;·]*\s*\)/g,' ').replace(/^[\s:;,.|@()–-]+|[\s:;,|@(–-]+$/g,'').replace(/\s+/g,' ').trim();
+ for(const l0 of L){let l=l0,m;
+  /* "Tue: 6 km easy": the day and the session on one line */
+  if((m=/^((?:mon|tue|wed|thu|fri|sat|sun)[a-z]*|day\s*\d+)\s*[:–-]\s*(.+)$/i.exec(l))&&(PL_SR.test(m[2])||PL_AMT.test(m[2]))){day(m[1]);l=m[2]}
+  /* spreadsheet rows */
+  const c=/\t|\|/.test(l)?l.split(/\t|\|/).map(x=>x.trim()).filter((x,i,a)=>x||(i&&i<a.length-1)):null;
+  if(c&&c.length>1){const H=c.map(x=>x.toLowerCase());if(H.some(x=>/^sets?$/.test(x))){const ix=r=>H.findIndex(x=>r.test(x));col={n:Math.max(0,ix(/exercise|movement|lift|name/)),s:ix(/^sets?$/),r:ix(/rep|time|duration|distance/),w:ix(/weight|load|kg|rpe|intensity|%/),t:ix(/rest/),o:ix(/note|comment|cue/),d:ix(/^day|session/)};continue}
+   const C=col||{n:0,s:1,r:2,w:-1,t:-1,o:-1,d:-1},g=i=>i>=0&&c[i]||'';if(C.d>=0&&g(C.d)&&(!d||d.name!==g(C.d)))day(g(C.d));
+   if(g(C.n)&&/^\d{1,2}$/.test(g(C.s))&&g(C.r)){const t=g(C.t)&&rest('rest '+g(C.t));put({name:g(C.n),sets:+g(C.s),reps:g(C.r).replace(/\s*reps?$/i,''),type:'lift',load:/^\d+(\.\d+)?$/.test(g(C.w))?g(C.w)+' '+unit():g(C.w),note:g(C.o),...(t?{rest:t.s}:{})});continue}
+   l=c.filter(Boolean).join(' ')}
+  const isEx=PL_SR.test(l);
+  if(!isEx&&(m=/^(?:(phase|block|mesocycle|stage)\s*(\w+)\s*[:–-]?\s*)?(.*?)\(?\b(?:weeks?|wks?)\s*:?\s*(\d{1,3})(?:\s*(?:[-–]|to|and|&)\s*(\d{1,3}))?\)?\s*[:–-]?\s*(.*)$/i.exec(l))&&l.length<90&&!/days?\s*(a|per)|per week|a week/i.test(l)){const nm=tidy([m[1]?cap1(m[1])+' '+m[2]:'',tidy(m[3]),tidy(m[6])].filter(Boolean).join(' '));phase(nm,+m[4],+(m[5]||m[4]));continue}
+  if(!isEx&&(m=/^(phase|block|mesocycle|stage)\s*\w+/i.exec(l))&&l.length<80){phase(tidy(l),0,0);continue}
+  if(!isEx&&(m=/\b(\d{1,2})[\s-]*weeks?\b/i.exec(l))&&!d){f?f.len=+m[1]:ph.len=+m[1];if(!name)name=tidy(l);continue}
+  if(!isEx&&PL_DAY.test(l)&&!PL_AMT.test(l.replace(/^[^:–-]*[:–-]/,''))){if(/\brest( day)?\b|\boff\b|recovery day/i.test(l)&&!/active/i.test(l)){d=null;f=f||null;continue}day(tidy(l));continue}
+  if(isEx){m=PL_SR.exec(l);const t=rest(l);let a=l.slice(0,m.index),b=l.slice(m.index+m[0].length);if(t){a=a.replace(t.at,' ');b=b.replace(t.at,' ')}
+   let nm=tidy(a),more=b;if(!nm){/* "3x8 bench press @ 80 kg" */const q=/^[\s:of–-]*([a-z][^@,;(\d]*)/i.exec(b);nm=tidy(q?q[1]:'');more=q?b.slice(q[0].length):b;if((!nm||/^(at|with)\b/i.test(nm))&&/m\b|min|sec|\ds$/i.test(m[2])){nm='Intervals';more=b}}
+   let load='';const w=/@?\s*(\d+(?:\.\d+)?)\s*(kgs?|lbs?|%[^,;)]*)|@?\s*\bRPE\s*:?\s*\d+(?:\.\d+)?(?:\s*[-–]\s*\d+)?|@\s*(\d+(?:\.\d+)?)\b/i;let ww=w.exec(more),inN=0;if(!ww&&(ww=/(\d+(?:\.\d+)?)\s*(kgs?|lbs?)\b/i.exec(nm)))inN=1;if(ww){load=tidy(ww[0].replace(/kgs/i,'kg').replace(/lbs/i,'lb'))+(ww[3]?' '+unit():'');load=load.replace(/(\d)(kg|lb)/i,'$1 $2');if(inN)nm=tidy(nm.replace(ww[0],' '));else more=more.replace(ww[0],' ').replace(/^\s*x\b/i,' ')}
+   if(!/[a-z]{2}/i.test(nm)){skip.push(l0);continue}
+   if(d==null&&f&&f.days.length&&ph.rest)day('Workout');
+   const reps=m[2].replace(/\s+/g,' ').replace(/ ?to ?|–/g,'-').replace(/\s*-\s*/g,'-').trim();
+   put({name:nm,sets:Math.max(1,+m[1]),reps:/^(max|failure|amrap)$/i.test(reps)?(/amrap/i.test(reps)?'AMRAP':'Max'):reps+(m[3]?' each side':''),type:PL_CARDIO.test(nm)&&/m|km|min|sec/i.test(reps.replace(/amrap|max/i,''))&&!/\brows?\b/i.test(nm)?'cardio':'lift',load,note:tidy(more),...(t?{rest:t.s}:{})});continue}
+  const dl=PL_DAY.exec(l)&&/^((?:mon|tue|wed|thu|fri|sat|sun)[a-z]*|day\s*\w+)\s*[:–-]?\s*(.+)$/i.exec(l),body=dl?dl[2]:l;
+  if((PL_CARDIO.test(body)||/\bwarm[- ]?up|cool[- ]?down/i.test(body)||/\d\s*(?:km|kms|k|miles?)\b/i.test(body))&&(PL_AMT.test(body)||dl)&&body.length<120){if(dl)day(tidy(dl[1]));const am=PL_AMT.exec(body),kind=PL_CARDIO.exec(body),nm=tidy((am?body.replace(am[0],' '):body).split(/[,;(@]| at | with /)[0]).replace(/^(of|an?)\s+/i,'');put({name:cap1(/[a-z]{3}/i.test(nm)?(kind||/warm|cool/i.test(nm)?nm:nm+' run'):kind?kind[0]:/k|mile/i.test(am?am[0]:'')?'Run':'Cardio'),sets:1,target:am?am[0].trim():'Done',type:/yoga|pilates|mobil|stretch|warm|cool/i.test(body)?'mobility':'cardio',note:tidy(body.split(/[,;(@]| at /).slice(1).join(', ').replace(am?am[0]:'\0',''))});continue}
+  if(d&&d.items.length&&/^(note|tip|cue|rest|tempo|focus)\b/i.test(l)){const e=d.items[d.items.length-1],t=rest(l);if(t)e.rest=t.s;else e.note=tidy([e.note,l].filter(Boolean).join('. ')).slice(0,120);continue}
+  if(!name&&!n&&!d&&l.length<70){name=tidy(l);continue}
+  skip.push(l0)}
+ if(!n)throw ['I couldn\'t find any exercises in that. Put one on each line with its sets and reps, like "Bench press 3x8". Or use the prompt to have Claude turn your plan into the right format.'];
+ /* the app picks the weekdays itself, so "Monday: Chest" becomes "Chest" */
+ ph.forEach(x=>{x.days=x.days.filter(y=>y.items.length);x.days.forEach((y,i)=>{const r=tidy(y.name.replace(/^(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*|(?:day|session|workout)\s*(?:\d+|[a-g])\b)/i,''));y.name=cap1(r||(y.items.length===1?y.items[0].name:/^(mon|tue|wed|thu|fri|sat|sun)/i.test(y.name)?'Session '+(i+1):y.name))})});const Q=ph.filter(x=>x.days.length);let at=0;const W=[];
+ Q.forEach((x,i)=>{let len=x.a&&x.b>=x.a?x.b-x.a+1:x.len||ph.len||0;if(!len){len=Q.length>1?4:8;if(!i)W.push(`It didn't say how many weeks, so ${Q.length>1?'each phase runs '+len:'it repeats for '+len}.`)}x.w=[at+1,at+len];at+=len});
+ if(Q.length===1&&ph.len&&Q[0].b-Q[0].a+1<ph.len)Q[0].w=[1,ph.len];
+ if(skip.length)W.push(`Left out ${skip.length} line${skip.length===1?'':'s'} that didn't look like an exercise: ${skip.slice(0,3).map(x=>x.slice(0,50)).join(' / ')}${skip.length>3?' …':''}`);
+ return{app:'forge',v:1,_W:W,program:{name:(name||'My program').slice(0,60),goal:(I=>I.filter(e=>e.type==='lift').length>=I.length/2)(Q.flatMap(x=>x.days.flatMap(y=>y.items)))?'muscle':'endurance',summary:'Your own program, pasted in.',phases:Q.map((x,i)=>({name:x.name||(Q.length>1?'Phase '+(i+1):'Main block'),weeks:x.w,days:x.days}))}}}
+const cap1=x=>{x=String(x||'');return x.charAt(0).toUpperCase()+x.slice(1)};
 function parseReply(txt){
+ if(!/[{}]/.test(String(txt||''))&&String(txt||'').trim())return parsePlain(txt);
  const s=String(txt||'').replace(/```[a-z]*/gi,'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'"),a=s.indexOf('{'),b=s.lastIndexOf('}');
- if(a<0||b<a)throw ['No JSON found. Paste Claude\'s whole reply: it should start with { and end with }.'];
+ if(a<0||b<a)throw ['Paste Claude\'s whole reply: it should start with { and end with }. Or paste a plan as plain text, one exercise a line.'];
  const j=s.slice(a,b+1);try{return JSON.parse(j)}catch(e){try{return JSON.parse(j.replace(/,\s*([}\]])/g,'$1'))}catch(e2){throw ['Claude\'s reply is not valid JSON ('+e.message+'). Ask Claude: "Resend that as one valid JSON object only."']}}
 }
 const txt=(v,n=200)=>v==null?'':String(v).trim().slice(0,n);
@@ -1302,7 +1350,7 @@ function toProgram(o){
  const name=txt(p.name,60);if(!name)E.push('program.name is missing: give the program a name.');
  const ph=p.phases||p.blocks;if(!Array.isArray(ph)||!ph.length)throw [...E,'program.phases is missing or empty: there must be at least one phase with its sessions.'];
  if(ph.length>60)E.push('program.phases: more than 60 phases. Merge weeks that repeat.');
- const lib={},out=[];let wk=0,maxD=0,nl=0,ne=0;
+ if(Array.isArray(o._W))W.push(...o._W);const lib={},out=[];let wk=0,maxD=0,nl=0,ne=0;
  ph.forEach((f,i)=>{const at=`Phase ${i+1}${f&&f.name?' ("'+txt(f.name,40)+'")':''}`;if(!f||typeof f!=='object'){E.push(at+' is not an object.');return}
   let a,b;const w=f.weeks??f.week;
   if(Array.isArray(w)){a=int(w[0]);b=int(w.length>1?w[1]:w[0])}else if(typeof w==='string'&&/^\s*\d+\s*([-–to]+\s*\d+)?\s*$/.test(w)){const m=w.match(/\d+/g);a=+m[0];b=+(m[1]||m[0])}else if(Number.isFinite(+w)&&w!==''&&w!=null){a=b=+w}else if(f.from!=null){a=int(f.from);b=int(f.to??f.from)}else if(f.length||f.duration_weeks){a=wk+1;b=wk+int(f.length||f.duration_weeks)}else{a=b=wk+1;W.push(at+' had no weeks, so it was set to week '+a+'.')}
@@ -1333,16 +1381,18 @@ function toProgram(o){
  return {W,nl,ne,p:{id,custom:1,name,goal,kit,level:txt(p.level,20)||'All levels',days:maxD,weeks:wk,sum:txt(p.summary??p.sum??p.description,300)||'Your own program, imported from Claude.',why:(Array.isArray(p.why)?p.why:[]).slice(0,8).map(x=>txt(x,300)),rules:(Array.isArray(p.rules)?p.rules:[]).slice(0,10).map(x=>txt(x,200)),phases:out,lib}};
 }
 let IMPEV=null;
-function impPanel(ctx){IMPEV=null;const el=$('imp');el.hidden=false;el.innerHTML=`<div class="dh"><h3>${ctx?'Build it with Claude':'Import a program from Claude'}</h3><button class="x" data-act="impclose" aria-label="Close">×</button></div>
+function impPanel(ctx){IMPEV=null;const el=$('imp');el.hidden=false;el.innerHTML=`<div class="dh"><h3>${ctx?'Build it with Claude':'Bring your own program'}</h3><button class="x" data-act="impclose" aria-label="Close">×</button></div>
  <p class="muted">${ctx?'Claude writes a plan for you and this app runs it. Your goal, days and equipment are already in the prompt.':'Built your own plan with Claude, a coach or a spreadsheet? Lifting and endurance both work: swim, bike, run, brick, sets and reps, many weeks.'}</p>
- <ol class="steps"><li>${ctx?'Copy the prompt, paste it into Claude and answer its questions.':'Copy the prompt and paste it into Claude, followed by your plan, notes or spreadsheet.'}</li><li>Copy Claude's reply and paste it in box 2.</li><li>Check the preview, then add it. It shows under Your programs.</li></ol>
- <label for="imp-prompt">1. The prompt</label><textarea id="imp-prompt" class="mono" readonly style="height:170px"></textarea>
- <div class="acts" style="margin-top:8px"><button class="btn ghost" data-act="impcopy">Copy prompt</button></div>
+ ${ctx?`<ol class="steps"><li>Copy the prompt, paste it into Claude and answer its questions.</li><li>Copy Claude's reply and paste it in box 2.</li><li>Check the preview, then add it. It shows under Your programs.</li></ol>`:''}
+ ${ctx?'<label for="imp-prompt">1. The prompt</label>':`<label for="imp-reply" style="margin-top:12px">Paste your plan</label><p class="small muted" id="imp-how">From your notes, a coach or a spreadsheet. Put each day on its own line, then one exercise a line, like this:<br><span class="mono" style="display:block;margin-top:6px;color:var(--ink)">Push day<br>Bench press 4x6-8 @ 80 kg<br>Lateral raise 3x15, rest 60s</span></p><textarea id="imp-reply" aria-describedby="imp-how" style="min-height:150px"></textarea>
+ <div class="acts" style="margin-top:8px"><button class="btn" data-act="impcheck">Check and preview</button></div><div id="imp-out"></div>
+ <details class="more" style="margin-top:16px"><summary>Long or complicated plan? Let Claude convert it</summary><p class="small muted" style="margin-top:8px">Copy this prompt into Claude with your plan after it, then paste the reply in the box above.</p>`}<textarea id="imp-prompt" class="mono" readonly aria-label="The prompt" style="height:170px"></textarea>
+ <div class="acts" style="margin-top:8px"><button class="btn ghost" data-act="impcopy">Copy prompt</button></div>${ctx?`
  <label for="imp-reply" style="margin-top:16px">2. Claude's reply</label><textarea id="imp-reply" placeholder='{"app": "forge", "v": 1, "program": { ... }}' style="min-height:120px"></textarea>
- <div class="acts" style="margin-top:8px"><button class="btn" data-act="impcheck">Check and preview</button></div><div id="imp-out"></div>`;
+ <div class="acts" style="margin-top:8px"><button class="btn" data-act="impcheck">Check and preview</button></div><div id="imp-out"></div>`:'</details>'}`;
  $('imp-prompt').value=ctx?PROMPT.replace(/Here is my plan:\s*$/,'About me and the plan I want:\n')+ctx:PROMPT}
 function impPreview(){const o=$('imp-out');IMP=null;let r;
- try{r=toProgram(parseReply($('imp-reply').value))}catch(e){const L=Array.isArray(e)?e:['Something went wrong reading that reply.'];o.innerHTML=`<div class="err"><b>Fix ${L.length>1?'these':'this'} first</b><ul>${L.slice(0,12).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${L.length>12?`<p>…and ${L.length-12} more.</p>`:''}<p class="small">Tip: paste the list into Claude and ask it to fix the JSON.</p></div>`;return}
+ try{r=toProgram(parseReply($('imp-reply').value))}catch(e){const L=Array.isArray(e)?e:['Something went wrong reading that reply.'];o.innerHTML=`<div class="err"><b>Fix ${L.length>1?'these':'this'} first</b><ul>${L.slice(0,12).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${L.length>12?`<p>…and ${L.length-12} more.</p>`:''}${/[{}]/.test($('imp-reply').value)?'<p class="small">Tip: paste the list into Claude and ask it to fix the JSON.</p>':''}</div>`;return}
  r.sp=respaceProg(r.p);const stuck=r.sp.left.filter(x=>x.r===1);
  if(stuck.length){o.innerHTML=`<div class="err"><b>This plan stacks one sport too many days in a row</b><ul>${stuck.slice(0,6).map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul><p class="small">The app couldn't spread it out without dropping sessions. Paste this into Claude: "Keep every session but move the days so no sport lands on 3 or more days in a row, then resend the JSON."</p></div>`;return}
  IMP=r;const p=r.p,ex=byId(p.id),f0=p.phases[0][4];
