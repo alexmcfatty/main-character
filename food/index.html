@@ -3436,17 +3436,27 @@ function nrv(){
     ['vc','Vitamin C','mg',teen?40:45],['fo','Folate','µg',400],['b12','Vitamin B12','µg',2.4],['va','Vitamin A','µg',f?700:900,3000],['vd','Vitamin D','µg',a>70?15:a>50?10:5,80],
     ['se','Selenium','µg',f?60:70,400],['io','Iodine','µg',150,1100]]
 }
+/* vitamins over the week, and the everyday foods that would lift what's low */
+let MICV='';
+const MSV={milk:250,rawmilk:250,litemilk:250,lfmilk:250,soymilk:250,kefir:250,yog:200,lfyog:200,cottage:150,cheddar:30,butter:10,egg:110,yolk:34,oats:60,bread:80,walnut:30,brazil:10,avo:80,dates:48,banana:120,liver:60,heart:100,oyster:80,sardine:100,tsalmon:95,tuna:95,mackerel:100,spinach:60,leaves:50,potato:250,sweet:250,beans:120,lentil:150,tofu:150,rice:70,onion:0,honey:0,oil:0,tallow:0,ghee:10};
+function micFix(key,tg,gap){const i=MIC.indexOf(key),sf=MIC.indexOf('sf'),na=MIC.indexOf('na');
+  return Object.keys(F).filter(id=>PMI[id]&&MSV[id]!==0&&usable(id,A.style)&&!(id==='lfyog'&&usable('yog',A.style))).map(id=>{const g=MSV[id]||(F[id].cat==='m'?150:100);return{id,g,v:PMI[id][i]*g/100,bad:PMI[id][sf]*g/100>9||PMI[id][na]*g/100>700}}).filter(x=>!x.bad&&x.v>=Math.min(tg*.15,Math.max(gap*.4,tg*.05))).sort((a,b)=>b.v-a.v).slice(0,3)}
+function micWeek(){const L=[...Array(7)].map((_,i)=>LOG.days[addDays(todayK(),i-7)]).filter(d=>d&&d.entries.length&&d.kcal>=600);const t=Array(MIC.length).fill(0);let no=0,k=0;
+  for(const d of L){k+=d.kcal;for(const e of d.entries)if(e.m)e.m.forEach((x,i)=>{if(x)t[i]+=x});else no+=e.kcal}return{n:L.length,t:t.map(x=>L.length?x/L.length:0),miss:k?no/k:0}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-micv]');if(b){MICV=b.dataset.micv;renderInsights();const x=document.querySelector(`[data-micv=${MICV}]`);if(x)x.focus({preventScroll:true})}});
 function renderInsights(){
   if(!TS||!WT.length)return;
-  const k=viewK(),D=LOG.days[k]||{entries:[]},t=Array(MIC.length).fill(0),no=D.entries.filter(e=>!e.m).length;
-  for(const e of D.entries)if(e.m)e.m.forEach((x,i)=>{if(x)t[i]+=x});
-  const at=key=>t[MIC.indexOf(key)],L=nrv(),dt=WT[dowOf(k)],sfMax=Math.round(dt.kcal*.1/9);
+  const k=viewK(),D=LOG.days[k]||{entries:[]},wkm=micWeek(),wv=wkm.n>=2&&(MICV==='week'||!MICV&&!D.entries.length),t=wv?wkm.t:Array(MIC.length).fill(0),no=wv?0:D.entries.filter(e=>!e.m).length;
+  if(!wv)for(const e of D.entries)if(e.m)e.m.forEach((x,i)=>{if(x)t[i]+=x});
+  const at=key=>t[MIC.indexOf(key)],L=nrv(),dt=WT[dowOf(k)],sfMax=Math.round(dt.kcal*.1/9),lows=[];
   let cov=0;
-  const rows=L.map(([key,n,u,tg,ul])=>{const v=at(key),st=ul&&v>ul?'over':v>=tg?'ok':'low';if(v>=tg)cov++;
+  const rows=L.map(([key,n,u,tg,ul])=>{const v=at(key),st=ul&&v>ul?'over':v>=tg?'ok':'low';if(v>=tg)cov++;else if(v<tg*.8)lows.push([key,n,u,tg,v]);
     return`<div class="mrow m-${st}"><span>${n}</span><span class="tr"><i style="width:${Math.min(100,v/tg*100)}%"></i></span><span>${v<10&&v%1?r1(v):fmt(v)} / ${tg<10?tg:fmt(tg)} ${u}${st==='over'?' · over limit':''}</span></div>`}).join('');
   const lim=[['Sodium','mg',at('na'),2000],['Saturated fat','g',at('sf'),sfMax]].map(([n,u,v,mx])=>`<div class="mrow m-${v>mx?'over':'ok'}"><span>${n}</span><span class="tr"><i style="width:${Math.min(100,v/mx*100)}%"></i></span><span>${fmt(v)} / under ${fmt(mx)} ${u}</span></div>`).join('');
-  $('micSum').textContent=D.entries.length?`${dayName(k)}: ${cov} of ${L.length} covered`:`Nothing logged ${lowDay(k)}`;
-  $('micB').innerHTML=`<p class="note" style="margin:0 0 6px">${dayName(k)} against the Australian daily targets (NHMRC) for ${P.sex==='f'?'women':'men'} your age.</p>${rows}<p class="lab" style="margin:10px 0 4px">Keep under</p>${lim}${no?`<p class="note">${no} entr${no>1?'ies have':'y has'} no micronutrient data (quick adds), so the real totals are higher.</p>`:''}`;
+  const seg=wkm.n>=2?`<div class="seg3" style="margin:0 0 10px">${[['day',dayName(k)],['week','Daily average']].map(([v,l])=>`<button type="button" data-micv="${v}" aria-pressed="${(v==='week')===wv}">${l}</button>`).join('')}</div>`:'';
+  const fix=wv&&wkm.miss<.35?lows.sort((a,b)=>a[4]/a[3]-b[4]/b[3]).slice(0,3).map(([key,n,u,tg,v])=>{const f=micFix(key,tg,tg-v);return f.length?`<li><b>${n}</b>, ${Math.round(v/tg*100)}% of the target. ${f.map(x=>`${itemShort(x)} adds ${x.v<10?r1(x.v):fmt(x.v)} ${u}`).join(', ')}.${key==='vd'?' Your skin makes most of it from sunlight.':''}</li>`:''}).filter(Boolean).join(''):'';
+  $('micSum').textContent=wv?`${cov} of ${L.length} covered`:D.entries.length?`${dayName(k)}: ${cov} of ${L.length} covered`:`Nothing logged ${lowDay(k)}`;
+  $('micB').innerHTML=seg+`<p class="note" style="margin:0 0 6px">${wv?`Average of your ${wkm.n} logged days in the last week,`:dayName(k)} against the Australian daily targets (NHMRC) for ${P.sex==='f'?'women':'men'} your age.</p>${fix?`<div class="note" style="margin:0 0 10px"><p class="lab" style="margin:0 0 4px">Usually low</p><ul style="margin:0;padding-left:18px;display:grid;gap:6px">${fix}</ul></div>`:''}${rows}<p class="lab" style="margin:10px 0 4px">Keep under</p>${lim}${no?`<p class="note">${no} entr${no>1?'ies have':'y has'} no micronutrient data (quick adds), so the real totals are higher.</p>`:wv&&wkm.miss>.1?`<p class="note">About ${Math.round(wkm.miss*100)}% of what you ate has no micronutrient data, so the real numbers are higher.</p>`:''}`;
   const days=[...Array(7)].map((_,i)=>addDays(todayK(),i-6)),rw=days.map(d=>({d,tg:WT[dowOf(d)],x:LOG.days[d]})),logged=rw.filter(r=>r.x),mx=Math.max(...rw.map(r=>Math.max(r.tg.kcal,r.x?r.x.kcal:0)),1);
   const avg=f=>logged.length?logged.reduce((s,r)=>s+f(r),0)/logged.length:0;
   const wl=weighIns(),w=smoothKg(wl),w7=w&&smoothKg(wl,addDays(w.last,-7));
