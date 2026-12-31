@@ -1,5 +1,5 @@
 // "Delete my account" in the iPhone app. Whoever is signed in can delete themselves and nobody else.
-// Photos go first (they aren't tied to the account row), then the sign-in, which takes every table's rows with it (all are "on delete cascade").
+// Photos go first (they aren't tied to the account row), then the sign-in, which takes every table's rows with it (all are "on delete cascade", groups included, so those are handed on first).
 // Not deployed yet. When it is: Verify JWT on.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 const env = (k: string) => Deno.env.get(k) ?? '';
@@ -26,6 +26,14 @@ Deno.serve(async req => {
   const uid = data.user.id;
   try {
     for (const b of ['proof', 'proof-friends', 'start']) await wipe(b, uid);
+    // a group they started carries on for everyone else, under someone who's still in it
+    const g = await admin.from('groups').select('k').eq('owner', uid); if (g.error) throw g.error;
+    for (const { k } of g.data ?? []) {
+      const m = await admin.from('group_members').select('user_id').eq('k', k).neq('user_id', uid).limit(1); if (m.error) throw m.error;
+      if (m.data?.length) { const u = await admin.from('groups').update({ owner: m.data[0].user_id }).eq('k', k).eq('owner', uid); if (u.error) throw u.error; }
+    }
+    // connections go while both people still exist, because removing one touches both sides
+    const c = await admin.from('connects').delete().or(`from_uid.eq.${uid},to_uid.eq.${uid}`); if (c.error) throw c.error;
     const r = await admin.auth.admin.deleteUser(uid);
     if (r.error) throw r.error;
     return out(200, { ok: true });
