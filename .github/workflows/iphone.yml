@@ -1,4 +1,4 @@
-# Builds and tests the iPhone app on GitHub's Mac, so it doesn't need one of ours. Nothing is signed, sent to Apple or published.
+# Builds and tests the iPhone app on GitHub's Mac, so it doesn't need one of ours. Nothing is signed or sent to Apple.
 name: iPhone app
 on:
   push:
@@ -26,13 +26,23 @@ jobs:
           set -o pipefail
           xcodebuild build -project ios/StayDelusional.xcodeproj -scheme StayDelusional -configuration Release -destination 'generic/platform=iOS' -derivedDataPath /tmp/dd2 CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|warning: .*ios/|\*\*"
           du -sh /tmp/dd2/Build/Products/Release-iphoneos/StayDelusional.app
-      - name: Screenshots
-        if: always()
-        run: bash ios/tools/shots.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: out
-          path: |
-            /tmp/shots
-            /tmp/test.log
+  # Store screenshots, kept on their own branch (iphone-shots) with no history.
+  shots:
+    runs-on: macos-26
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 website/build.py --ios
+      - run: |
+          set -o pipefail
+          xcodebuild build -project ios/StayDelusional.xcodeproj -scheme StayDelusional -configuration Debug -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' -derivedDataPath /tmp/dd CODE_SIGN_IDENTITY=- 2>&1 | grep -E "error:|\*\*"
+      - run: bash ios/tools/shots.sh
+      - run: |
+          B=$(git remote get-url origin); H=$(git config --get http.https://github.com/.extraheader)
+          cd /tmp/shots && git init -q -b iphone-shots && git add *.png
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Store screenshots"
+          git -c http.https://github.com/.extraheader="$H" push -qf "$B" iphone-shots
