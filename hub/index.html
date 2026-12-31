@@ -2180,8 +2180,8 @@ const SHOTS={lift:['The bar, loaded, before your top set.','Chalk, belt, straps:
  rest:['Where you are right now.','The view from the couch, the mat or the pool.','Whatever you did instead of training.'],
  read:['The page you stopped on.','The book, wherever you read it.'],
  any:['What\'s in front of you right now.','The thing you just finished.','Where you did it, from where you stood.']};
-function shotIdea(x){const k=String(x&&x.k||''),l=String(x&&x.label||'').toLowerCase(),t=/^(q:fuel|q:protein|x:meal)$/.test(k)||x&&x.z==='lab'?'food':k==='q:recover'&&!/^session/.test(l)?'rest':x&&x.z==='forge'||/^(q:train|a:|x:train)/.test(k)?/\b(run|running|jog|5k|10k|interval|tempo|parkrun)/.test(l)?'run':/\b(ride|cycl|bike)/.test(l)?'ride':/\bswim/.test(l)?'swim':/\b(walk|hike|ruck)/.test(l)?'walk':/\b(yoga|pilates|sport|football|soccer|boxing|bjj|tennis|basketball|class|climb|row|stretch|mobility)/.test(l)?'move':'lift':/\bread|chapter|\bbook/.test(l)?'read':'any';
- const L=/^(q:train|a:|x:train)/.test(k)?SHOTS[t].filter(s=>!/before you/.test(s)):SHOTS[t],d=new Date();return L[(Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)+(+(x&&x.ml)||0))%L.length]}
+function shotIdea(x){const k=String(x&&x.k||''),l=String(x&&x.label||'').toLowerCase(),t=/^(q:fuel|q:protein|x:meal)$/.test(k)||x&&x.z==='lab'?'food':k==='q:recover'&&!/^session/.test(l)?'rest':x&&x.z==='forge'||/^(q:train|a:|x:train)/.test(k)?/\b(run|running|jog|5k|10k|interval|tempo|parkrun)/.test(l)?'run':/\b(ride|cycl|bike)/.test(l)?'ride':/\bswim/.test(l)?'swim':/\b(walk|hike|ruck)/.test(l)?'walk':/\b(yoga|pilates|sport|football|soccer|boxing|bjj|tennis|basketball|class|climb|row|stretch|mobility|cardio|core|abs|circuit|conditioning|hiit|bodyweight|calisthenics)/.test(l)?'move':'lift':/\bread|chapter|\bbook/.test(l)?'read':'any';
+ const L=t!=='food'&&(/^(q:train|a:|x:train)/.test(k)||k==='q:recover'&&t!=='rest')?SHOTS[t].filter(s=>!/before you/.test(s)):SHOTS[t],d=new Date();return L[(Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)+(+(x&&x.ml)||0))%L.length]}
 // one true line on the photo, picked from what they logged in the app. Never Strava or Garmin numbers (only that person may see those), and never
 // calories or body weight. They see it on the photo before posting and can change it or take it off
 function factLines(x){const o=[],T=get('tb.v2')||{},u=T.unit==='lb'?'lb':'kg';
@@ -3202,7 +3202,7 @@ function dayPlan(){const P=G.dp||DPDEF,def=!G.dp;if(DEMO||!S||!S.R)return null;c
  let wf=null,wt=null;if(P.wf&&P.wt&&(P.wd||[]).includes(dow)){wf=DM(P.wf);wt=DM(P.wt);if(wt<=wf)wt+=1440}
  const pa=z=>{const p=planOf(z);return p?DM(p.at):null};
  // training
- const f=Q.find(q=>q.id==='train'||q.id==='recover'),T=get('tb.today'),wk=get('hub.week.v1'),wd=(wk&&wk.days||[])[(dow+6)%7]||{};let tr=[];
+ const f=Q.some(q=>q.id==='su:forge'&&!q.ready)?null:Q.find(q=>q.id==='train'||q.id==='recover'),T=get('tb.today'),wk=get('hub.week.v1'),wd=(wk&&wk.days||[])[(dow+6)%7]||{};let tr=[];
  if(f&&f.id==='recover')add(R15(wt!=null?Math.min(wt+45,bed-150):up+(bed-up)*.6),'forge','Rest day: recover','A walk, a stretch or a swim, 20 minutes',f.ok,f.logged?'data-pdue="q:recover"':f.gate&&!f.ok?'data-qs="rest"':'data-qgo="forge"');
  else if(f){const own=T&&T.date===t&&T.state==='planned'&&!T.doneToday,two=own&&T.two&&T.two.n>1?T.two:null,nm=x=>stName(x||'')||'Train',names=f.ok||f.logged&&!two?[]:two?two.left:[own?T.name:'Train'],n=two?two.n:1,off=two?n-two.left.length:0;
   if(f.ok||f.logged||off){const l=S.R.logs.filter(x=>x.date===t&&!x.xt).pop(),lt=l&&+l.id>1e12&&ymd(new Date(+l.id))===t?new Date(+l.id):null;add(lt?R5(lt.getHours()*60+lt.getMinutes()):up+30,'forge',l?nm(l.name):'Training',f.logged?'Logged. Needs its photo':'Done',!f.logged,f.logged?'data-pdue="q:train"':'data-qgo="forge"')}
