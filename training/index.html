@@ -1172,7 +1172,7 @@ function progress(){
  const logs=S.logs.map((L,k)=>[L,k]).reverse(),shown=ALL?logs:logs.slice(0,10);
  $('v-progress').innerHTML=`<div class="dh" style="flex-wrap:wrap;margin-bottom:0"><h2>Your progress</h2><button class="btn ghost" data-act="lp">+ Log a past session</button></div>${S.logs.some(l=>l.sample)?'<p class="small dim" style="margin-top:6px">Sample data: it clears when you finish your first real session.</p>':''}
  ${goalsBox()}${runBox()}
- <div class="kpis"><div class="box kpi"><b>${streak}</b><span>week streak (2+ sessions)</span></div><div class="box kpi"><b>${wkN(tw)}/${p.days}</b><span>sessions this week</span></div><div class="box kpi"><b>${(total/1000).toFixed(1)}</b><span>tonnes lifted${unit()==='lb'?' (thousand lb)':''}</span></div><div class="box kpi"><b>${recent}</b><span>new bests in 30 days</span></div></div>
+ <div class="kpis"><div class="box kpi"><b>${streak}</b><span>week streak (2+ sessions)</span></div><div class="box kpi"><b>${wkN(tw)}/${(daysFor(p,S.active.week)||[]).length||p.days}</b><span>sessions this week</span></div><div class="box kpi"><b>${(total/1000).toFixed(1)}</b><span>tonnes lifted${unit()==='lb'?' (thousand lb)':''}</span></div><div class="box kpi"><b>${recent}</b><span>new bests in 30 days</span></div></div>
  ${allNotes().length?`<div class="box" id="notesbox" style="margin:14px 0"><h3>Your notes</h3><input id="nq" type="search" placeholder="Search an exercise or word" aria-label="Search your notes"><div class="nl" id="nlist"></div><button class="link" id="nmore" data-act="nall"></button></div>`:''}
  <div class="cols2"><div class="box"><div class="dh" style="flex-wrap:wrap"><h3>Strength trend</h3>${exs.length?`<select id="trsel" style="width:auto;margin:0" aria-label="Exercise">${exs.map(n=>`<option ${n===TR?'selected':''}>${esc(n)}</option>`).join('')}</select>`:''}</div>
  ${TR?`<p class="muted small">Estimated 1-rep max from your best set each session</p><p style="margin-top:6px"><span class="big">${Math.round(B[TR].v)} ${unit()}</span> ${tp.length>1?`<span class="${chg>=0?'up':''}" style="font-weight:700">${chg>=0?'+':''}${chg.toFixed(1)}%</span> <span class="small muted">since ${esc(short(tp[0][0]))}</span>`:''}</p><div class="chart" id="trend"></div>`:'<p class="muted">Log a weighted set to see your strength trend.</p>'}</div>
@@ -1568,6 +1568,7 @@ function logPast(o){o=o||{};const T=logDay(),date=o.date||T;if(!/^\d{4}-\d\d-\d\
    ex:E.map(e=>{const rr=range(e.reps),l=lastFor(e.n);return {n:e.n,sets:[...Array(e.sets)].map((_,j)=>[l?((l[j]||l.at(-1))[0]||''):'',rr?String(rr.hi):e.reps,1])}})};
   adv=!!o.advance&&act&&!S.active.complete&&w===S.active.week&&d===S.active.day}
  if(had){S.logs=S.logs.filter(l=>!l.sample);S.bw=S.bw.filter(b=>!b.sample);if(S.active.week>1){S.active.week=1;S.active.day=0;adv=false}}
+ if(o.sid){L.src='strava';L.sid=o.sid;if(o.mins)L.dur=o.mins;if(o.hr)L.hr=o.hr;if(L.pid!=='other'&&o.did)L.ex.forEach(x=>x.sets.forEach(z=>{if(/km|min|done/i.test(String(z[1]))||!+z[1])z[1]=o.did}))}
  stamp(L);S.logs.push(L);S.logs.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.id-b.id);
  if(L.pid==='other'&&o.replaces!=null)settle(L,o.replaces?'r':'x');if(date===addDay(T,-1)&&!L.xt)S.catchDone=date;if(adv)advance();save();
  return {ok:true,id:L.id,date,name:L.name,pid:L.pid,late:!!L.late,back:!!L.back,cap:!!c.cap,advanced:adv,extra:L.xt||'',replaced:L.replaced||''}}
@@ -2521,12 +2522,17 @@ function publishWatch(){let on=0;try{on=localStorage.getItem('mc.watch.on')==='1
    if(real.length&&!(a.since&&a.since>Y)&&yw>0&&byDay(p)(yw))daysFor(p,yw).forEach((x,i)=>{if(WDI(x[0])!==yd||(yw===a.week&&t.mode==='go'&&t.list.includes(i)))return;doneIn(p,yw,i)?was(Y,yw,i):add(Y,yw,i)})}
   list.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0)}}catch(e){}finally{S=keep;QUIET=q}
  try{const j=JSON.stringify(list);if(localStorage.getItem('mc.watch.v1')!==j)localStorage.setItem('mc.watch.v1',j)}catch(e){}}
+// tomorrow's sessions on a plan with named days, for the hub's evening card. null = can't say (a plan that runs in order)
+function tomorrowOf(){const keep=S;try{QUIET=true;S=JSON.parse(JSON.stringify(S));const p=prog(),a=S.active;if(!p||a.complete||S.logs.some(l=>l.sample)||catchUp())return null;const t=todayPlan(),w=t.wd===6&&!t.early?a.week+1:a.week,k=(t.wd+1)%7;if(w>p.weeks||!byDay(p)(w))return null;if(t.early&&t.wd!==6)return [];
+  return daysFor(p,w).map((x,i)=>[x,i]).filter(([x,i])=>WDI(x[0])===k&&!doneIn(p,w,i)).slice(0,3).map(([x,i])=>{const E=exsFor(p,w,i),one=E.length===1?E[0]:null;return {n:sName(x[0]).slice(0,60),at:sPart(x[0]),mins:estMins(E),s:one?String(one.note||'').slice(0,90):E.slice(0,3).map(e=>e.n).join(', ').slice(0,90)}})}catch(e){return null}finally{S=keep;QUIET=false}}
 function publishToday(){if(QUIET||!S||!S.active)return;publishWeek();publishWatch();const p=prog();if(!p)return;const a=S.active,T=logDay(),any=S.logs.some(l=>!l.sample&&l.date===T&&!l.xt),tl=a.complete?{n:0,left:[]}:todayLeft(),more=any&&tl.n>1?tl.left:[];
  const base={v:1,updated:Date.now(),date:T,pid:p.id,program:p.name,week:a.week,weeks:p.weeks,day:a.day,doneToday:any&&!more.length,two:tl.n>1?tl:null,catchUp:catchUp(),backdate:{yesterday:addDay(T,-1),creditLeft:Math.max(0,BACKCAP-S.logs.filter(l=>!l.sample&&l.back&&!l.late&&l.at&&logDay(Date.parse(l.at))>=addDay(T,-6)).length)},raceDate:a.raceDate||'',bp:bpList().filter(b=>!bpOver(b)).map(b=>({id:b.id,n:BPX[b.id].name,day:BPX[b.id].day,ok:bpHab(b.id)}))};
  if(a.complete){const nx=nextOf(p);try{localStorage.setItem('tb.today',JSON.stringify({...base,state:'block-complete',next:nx?{id:nx.id,name:nx.name,block:nx.block}:null}))}catch(e){}return}
  const E=exsNow();let dry=null;const keep=S,keepOpen=OPEN;
  try{QUIET=true;S=JSON.parse(JSON.stringify(S));dry=logPlanned()}catch(e){dry=null}finally{S=keep;OPEN=keepOpen;QUIET=false}
- const snap={...base,week:dry&&dry.ok?dry.log.week:a.week,state:'planned',name:dayName(p,a.week,a.day),mins:estMins(E),sample:S.logs.some(l=>l.sample),
+ // nothing on the plan today: the hub shows a rest day, not the next or a missed session as if it were due
+ let rest=0;if(!any&&!keep.logs.some(l=>l.sample)){try{QUIET=true;S=JSON.parse(JSON.stringify(S));const t=todayPlan();rest=t.mode==='rest'||t.mode==='off'?1:0}catch(e){}finally{S=keep;QUIET=false}}
+ const tom=tomorrowOf(),snap={...base,...(tom?{tom}:{}),...(rest?{rest:1}:{}),week:dry&&dry.ok?dry.log.week:a.week,state:'planned',name:dayName(p,a.week,a.day),mins:estMins(E),sample:S.logs.some(l=>l.sample),
   items:E.map(e=>({n:e.n,sets:e.sets,reps:e.reps,note:e.note})),summary:E.map(e=>e.n+' '+e.sets+'×'+e.reps).join(' · '),
   // Fallback when the Forge isn't loaded: push log into tb.v2.logs (new id and date), set tb.v2.active to active, and if clearSample drop sample logs and bw.
   fallback:dry&&dry.ok?{log:dry.log,active:dry.active,clearSample:dry.clearSample}:null};
@@ -2557,6 +2563,11 @@ function watchIn(w){const at=(+w.e||0)*1000,m=String(w.id||'').match(/^(?:\d{4}-
  const BL=bpLog(D),L={id:at,date,pid:p.id,week:wk,day:di,name:dayName(p,wk,di),notes:D.notes||'',dur:mins,ex:BL.ex.map(x=>({n:x.n,sets:x.sets.map(s=>[...s]),...(String(x.note||'').trim()?{note:x.note.trim()}:{})}))};
  if(BL.ids.length)L.bp=BL.ids;put(L);delete S.drafts[dkey()];if(was.week===wk&&was.day===di)advance();else{a.week=was.week;a.day=was.day}OPEN={};save();return 'log'}
 window.forgeWatchLog=rows=>{const out=(rows||[]).map(w=>{const k=JSON.stringify(S);try{return watchIn(w)}catch(e){S=JSON.parse(k);save();console.error('watch',e);return 'error'}});if(out.some(r=>r==='log'||r==='open')&&!$('dlg').open){try{show(VIEW)}catch(e){}}return out};
+// sessions a named-day plan had on a past day that aren't done yet (the hub matches a late-synced run to them)
+window.forgeOpenOn=d=>{try{const p=prog(),a=S.active;if(!p||a.complete||a.since&&a.since>d||S.logs.some(l=>l.sample))return [];const T=logDay(),wd=(pd(d).getDay()+6)%7,mon=addDay(d,-wd),out=[];
+ for(const w of [a.week,a.week-1]){if(w<1||!byDay(p)(w))continue;const m=wkMon(S.logs.filter(l=>l.pid===p.id&&!l.sample&&inRun(l)),w);if(m<'9'?m!==mon:!(w===a.week&&monday(T)===mon))continue;
+  daysFor(p,w).forEach((x,i)=>{if(WDI(x[0])===wd&&!doneIn(p,w,i))out.push({week:w,day:i,name:sName(x[0]),items:exsFor(p,w,i).map(e=>({n:e.n,sets:e.sets,reps:e.reps,note:e.note}))})})}
+ return out}catch(e){return []}};
 window.forgeToday=()=>{publishToday();try{return JSON.parse(localStorage.getItem('tb.today'))}catch(e){return null}};
 window.forgeQuickLog=(note,opt)=>{const r=logPlanned(note,opt&&opt.when);if(r.ok){OPEN={};save();try{show(VIEW)}catch(e){}}return r};
 // ---------- routing & events ----------
