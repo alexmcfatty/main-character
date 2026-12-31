@@ -4344,7 +4344,11 @@ async function wtCall(action,extra){const c=SCFG(),se=await gmSession();if(!se)t
 let FFD='';function forgeFresh(){if(DEMO||document.hidden||!on('forge')||!get('tb.v2'))return;const d=tday(),T=get('tb.today');if(T&&T.date===d||FFD===d)return;
  // left open overnight: a Forge that's still on yesterday starts again (what's ticked is saved). While it's on screen it rolls over by itself
  if(FR.forge){if(here()==='forge')return;FR.forge=null;READY.forge=null;const el=$('v-forge');if(el)el.innerHTML=''}FFD=d;
- mount('forge',$('v-forge')).then(f=>setTimeout(()=>{try{f.contentWindow.forgeToday()}catch(e){}SYNC.scan();render(true)},300)).catch(()=>{FFD=''})}
+ mount('forge',$('v-forge')).then(f=>setTimeout(()=>{try{f.contentWindow.forgeToday()}catch(e){}SYNC.scan();render(true);labFresh()},300)).catch(()=>{FFD=''})}
+// a new week: the Lab builds its meals around the new week's training, so last week's copy of the plan is out of date. Only for people with a plan
+setTimeout(()=>labFresh(),4000);
+function labFresh(){const c=get(MPK);if(DEMO||!on('lab')||here()==='lab'||!c||c.o!==mpOwn()||!c.d||wkStart(c.d)===wkStart(today()))return;
+ if(FR.lab){FR.lab=null;READY.lab=null;const el=$('v-lab');if(el)el.innerHTML=''}mount('lab',$('v-lab')).then(()=>setTimeout(()=>render(true),400)).catch(()=>{})}
 setTimeout(forgeFresh,500);setInterval(forgeFresh,60000);document.addEventListener('visibilitychange',()=>setTimeout(forgeFresh,600));
 function wtFresh(){if(!wtOn()||!on('forge'))return;WTDAY=tday();const go=()=>{try{FR.forge.contentWindow.forgeToday()}catch(e){}wtPub()};mount('forge',$('v-forge')).then(()=>setTimeout(go,300)).catch(()=>{})}
 function wtLinked(u){wtPut('on','1');wtPut('u',u);wtPut('sent','');wtFresh()}
