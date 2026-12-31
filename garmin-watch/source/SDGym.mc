@@ -118,6 +118,15 @@ class SDGym {
         over();
         return true;
     }
+    // the app is closing: save what's recorded, but remember the place so opening the session again can carry on
+    function shut() as Void {
+        if (phase == PH_END) { save(); return; }
+        var s = _session;
+        if (s == null) { return; }
+        if (s.isRecording()) { s.stop(); }
+        s.save();
+        _session = null;
+    }
     function discard() as Void {
         var s = _session;
         if (s != null) {
@@ -330,7 +339,7 @@ class SDGymView extends WatchUi.View {
 
     private function text(dc as Graphics.Dc, y as Numeric, fonts as Array, s as String, color as Number) as Void {
         if (s.length() == 0) { return; }
-        var h = dc.getHeight(), r = h / 2.0, dy = y * h / 100.0 - r, f = fonts[fonts.size() - 1], room = 2 * Math.sqrt(r * r - dy * dy) - 24;
+        var h = dc.getHeight(), r = h / 2.0, dy = y * h / 100.0 - r, f = fonts[fonts.size() - 1], room = 2 * Math.sqrt(r * r - dy * dy) - 20;
         if (room > dc.getWidth() - 24) { room = dc.getWidth() - 24; }
         for (var i = 0; i < fonts.size(); i++) {
             // the ends of a tall line sit higher and lower than its middle, where a round screen is narrower
@@ -424,7 +433,10 @@ class SDGymView extends WatchUi.View {
         var s = setLine();
         text(dc, 50, small, s.length() > 0 ? "NEXT, " + s : "NEXT", C_ORANGE);
         text(dc, 61, mid, e[E_NAME] as String, Graphics.COLOR_WHITE);
-        text(dc, 72, mid, what(e), C_GREEN);
+        var todo = what(e);
+        // too long to fit inside the ring: the reps matter most
+        if (dc.getTextWidthInPixels(todo, Graphics.FONT_XTINY) > dc.getWidth() * 0.74 && (e[E_GOAL] as String).length() > 0) { todo = e[E_GOAL] as String; }
+        text(dc, 72, mid, todo, C_GREEN);
         text(dc, 85, small, "Heart " + hr(), Graphics.COLOR_LT_GRAY);
         lapMark(dc, 16);
     }

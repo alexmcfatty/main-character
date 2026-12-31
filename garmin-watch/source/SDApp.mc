@@ -21,7 +21,7 @@ class SDApp extends Application.AppBase {
     function initialize() { AppBase.initialize(); }
     // closed in the middle of a gym session: keep what was recorded
     function onStop(state as Dictionary or Null) as Void {
-        if (gym != null) { try { (gym as SDGym).save(); } catch (e) {} }
+        if (gym != null) { try { (gym as SDGym).shut(); } catch (e) {} }
     }
     function getInitialView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] {
         var v = new SDView();
@@ -399,7 +399,7 @@ class SDView extends WatchUi.View {
 
     // ---------- gym sessions, on our own screens ----------
     // hold UP: the same session in Garmin's own Strength activity
-    function native() as Void {
+    function garmins() as Void {
         if (_loading && !_quiet || _after != null || _runs.size() == 0) { return; }
         var r = _runs[_at] as Dictionary;
         if (r["q"] == null || r["z"] != null) { return; }
@@ -646,7 +646,7 @@ class SDDelegate extends WatchUi.BehaviorDelegate {
     private var _view as SDView;
     function initialize(v as SDView) { BehaviorDelegate.initialize(); _view = v; }
     function onSelect() as Boolean { _view.start(); return true; }
-    function onMenu() as Boolean { _view.native(); return true; }
+    function onMenu() as Boolean { _view.garmins(); return true; }
     function onNextPage() as Boolean { _view.move(1); return true; }
     function onPreviousPage() as Boolean { _view.move(-1); return true; }
 }
