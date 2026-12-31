@@ -19,7 +19,7 @@ No secrets to add.
 - The app sends the next 7 days whenever the plan changes and you open it.
 - Each sport has its own colour and symbol: runs red, swims blue, rides green, gym orange.
 - It keeps at most 7 of its own sessions saved on the watch and removes the oldest itself. A watch has room for about 25 workouts from every app together. If other plans fill it, the app clears its own saved ones and tries again, then says Full: delete a workout. It never deletes workouts it didn't make.
-- Add **Stay Delusional** to the watch's glances and today's session shows without opening the app. On the watch face, scroll down past the last glance, press START and pick it.
+- Add **Stay Delusional** to the watch's glances and today's session shows without opening the app. You add it where you edit the watch's list of glances.
 - UP and DOWN browse the week. START loads the session on screen. For a ride it asks outside or indoors, and for a swim 25 m or 50 m pool, unless the plan says.
 - A day with a run and weights shows as two sessions.
 - If a watch saves a session but won't let the app open it, the screen says where it is (for example Open Pool Swim, Workouts). Garmin's simulator does this for swims and gym; runs and rides open directly.
