@@ -11,7 +11,7 @@ def data(name):
     pre = f'const {name}='
     return json.dumps(json.JSONDecoder().raw_decode(line(pre)[len(pre):])[0])
 guard = SRC[SRC.index('// ---------- spacing guard'):SRC.index('// ---------- end spacing guard')]
-parts = [line('const LIB='), 'const EX={};', line("LIB.trim().split"), line('const muscle='), line('function guessM'),
+parts = [line('const LIB='), 'const EX={};', line("LIB.trim().split"), line('const muscle='), line('const exKey='), line('const NICK='), line('let EXIX='), line('const exFind='), line('function guessM'),
          line('const WLAY='), line('const WDI='), guard, f'const P={data("P")};', f'const EV={data("EV")};', r'''
 const say=typeof console!=='undefined'?x=>console.log(x):print;let n=0,bad=0;
 const chk=(id,d)=>{n++;const r=spacing(d);if(r.length){bad++;say('FAIL '+id+': '+r.map(x=>x.t).join('; ')+'  ['+d.map(x=>x[0]).join(' / ')+']')}};

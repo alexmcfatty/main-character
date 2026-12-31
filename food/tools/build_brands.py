@@ -43,6 +43,13 @@ for r,x in zip(rows,P):
     if key in out:out[key][13]=sorted(set(out[key][13])|set(codes));continue
     if brand not in bi:bi[brand]=len(brands);brands.append([brand,r['d']])
     out[key]=[hashlib.sha1('|'.join(key).encode()).hexdigest()[:9],n[:70],bi[brand],org,round(x['kj']/4.184),g('p') or 0,g('c') or 0,g('f') or 0,g('fb'),g('su'),g('sf'),None if x.get('na') is None else round(x['na']),x['sv'] if 1<x.get('sv',0)<=600 else None,codes]
+# Pages whose "per 100 g" column really holds one serve (a 25 g slice, a 5 g knob, a 250 ml glass). Their energy still agrees with their macros, so only the size gives them away. 0 = leave out.
+SERVE={'c92326a34':250,'bea1ad856':250,'3edcad258':250,'620ce2f6b':250,'e0cb04cb7':250,'4e12cea9c':250,'b84c572fb':250,'7fdeee1bb':250,'2be0a7951':25,'2fa4ea39b':25,'ca7eb8e2d':25,'a803bf783':25,'44ecce7c2':25,'7c028f120':25,'a884db37f':5,'600678966':5,'fe1629944':5,'7035eaaa3':5,'2156d1d78':5,'7f03b24c3':10,'81c081c09':15,'9db613cf7':0,'e9ec94b01':0}
+for k,a in list(out.items()):
+    if a[0] not in SERVE:continue
+    if not SERVE[a[0]]:del out[k];continue
+    for i in range(4,12):
+        if a[i] is not None and not (SERVE[a[0]]<=25 and a[i]==1 and i in(5,6,9)):a[i]=round(a[i]*100/SERVE[a[0]],1) if i not in(4,11) else round(a[i]*100/SERVE[a[0]])  # a bare 1 is "less than 1 g"
 F=sorted(out.values(),key=lambda a:(brands[a[2]][0],a[1]));own={}
 for a in F:
     for c in a[13]:own[c]=own.get(c,0)+1
