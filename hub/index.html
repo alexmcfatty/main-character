@@ -1694,7 +1694,7 @@ function render(silent){
  $('beststreak').textContent=`Best ${S.bestStreak} · ${S.daysDone} day${S.daysDone===1?'':'s'} done`;$('beststreak').title='Days done never resets';
  $('chain').innerHTML=[...Array(21)].map((_,i)=>{const d=addD(today(),i-20),st=S.dayState[d];return `<i class="${st==='g'?'g':st==='sh'?'sh':st==='cr'?'cr':st==='fl'?'fl':''}${d===today()?' t':''}" title="${pd(d).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})}"></i>`}).join('');
  const why=DEMO?'Because the man I said I would be is the one I am going to be.':G.why;
- $('whybox').innerHTML=why?`<p class="why">“${esc(why)}”<small>Your reason${!DEMO&&G.whyAt?', set '+pd(G.whyAt).toLocaleDateString('en-AU',{day:'numeric',month:'short'}):''}</small></p>`:`<p class="small muted" style="margin-top:14px">Write down why you're doing this. People who name their reason stick with it longer. <button class="btn g s" data-open="why">Add your reason</button></p>`;
+ $('whybox').innerHTML=why?`<p class="why">“${esc(why)}”<small>Your reason${!DEMO&&G.whyAt?', set '+pd(G.whyAt).toLocaleDateString('en-AU',{day:'numeric',month:'short'}):''}</small></p>`:`<p class="small muted" style="margin-top:14px">Write down why you're doing this. People who name their reason stick with it longer.</p><button class="btn g s" data-open="why" style="margin-top:8px">Add your reason</button>`;
  const Q=quests(S.R,today(),S.Gq,S.cfg),n=Q.filter(q=>q.ok).length,needN=MD(modeAt(today())).need(Q.length);
  {const zs=inPlay(Q),k=SCALE(zs.length),P0=prioAt(today()),sw=zs.reduce((t,z)=>t+PW[P0[z]||'core'],0)||1;Q.forEach(q=>{q.rx=q.extra||q.setup?q.xp:Math.round(q.xp*k*(zs.includes(q.z)?PW[P0[q.z]||'core']*zs.length/sw:1))})}
  const ip=inPlay(Q).length,fz=ZON().filter(z=>pr(z)==='focus');$('qcount').textContent=`${n} of ${Q.length} done`;
@@ -2042,7 +2042,7 @@ function renderDebrief(){
  ${r.stake&&!r.won?`<p class="risk" style="margin:6px 0 0">Your stake was “${esc(r.stake)}”. Time to pay it.</p>`:''}
  ${(()=>{const n=nudgedMe().map(u=>(MSGS[u]||{}).tag||'A mate');return n.length?`<p class="small" style="margin:8px 0 0;color:var(--brass)">${esc(n.join(', '))} nudged you to check in.</p>`:''})()}
  <p style="margin:12px 0 6px"><b>What will you do differently this week?</b>${mutuals().length?` <span class="small muted">Shared with your ${mutuals().length} ${FON()?'friend':'connection'}${mutuals().length>1?'s':''} as your check-in</span>`:''}</p><textarea id="debin" maxlength="240" style="min-height:70px" placeholder="One specific change, e.g. Train before work on Tuesday and Thursday."></textarea>
- <p><button class="btn" data-deb="${lw}">Lock it in</button> <button class="btn g s" data-recap="${lw}">Make my recap image</button> <button class="btn g s" data-rep="${lw}">Copy report for a mate</button></p></div></details>`;$('debrief').firstChild.addEventListener('toggle',e=>{DEBO=e.target.open});
+ <p style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn" data-deb="${lw}">Lock it in</button> <button class="btn g s" data-recap="${lw}">Make my recap image</button> <button class="btn g s" data-rep="${lw}">Copy report for a mate</button></p></div></details>`;$('debrief').firstChild.addEventListener('toggle',e=>{DEBO=e.target.open});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||DEMO)return;
  if(b.dataset.stake==='save'){const v=($('stakein').value||'').trim().slice(0,80);if(!v)return;G.stakes={...G.stakes,[wkStart(today())]:v};saveG();render(true);toast('<b>Stake set</b>now go earn it','hq')}
@@ -4239,7 +4239,10 @@ async function stYesterday(cur){const Y=addD(today(),-1),seen=get(STR_SEEN)||{},
  for(const a of L){const tb=get('tb.v2')||{},k=stKind(a.sport_type||a.type);nw[a.id]=Date.now();if((tb.logs||[]).some(l=>String(l.sid)===String(a.id)))continue;
   const x=w.forgeOpenOn(Y).find(o=>stPlanKind(o)===k);if(!x)continue;const r=w.forgeLogPast({date:Y,week:x.week,day:x.day,note:'Synced from Strava · '+stLabel(a),advance:true,sid:a.id,mins:Math.round((+a.moving_time||0)/60),hr:Math.round(+a.average_heartrate||0),did:stAmt(a)});if(r&&r.ok)got.push(x.name)}
  put(STR_SEEN,{...(get(STR_SEEN)||{}),...nw});if(got.length){SYNC.scan();render();toast('<b>Yesterday ticked off</b>'+esc(got.join(' and '))+' matched from Strava','forge')}}
-function stAfterSync(cur){try{stFresh(cur)}finally{stYesterday(cur).catch(()=>{})}}
+// first open of the day: the plan on this phone can still be the last day you looked. Wait for the Forge to say what today is before matching a run to it
+function stAfterSync(cur){const go=c=>{try{stFresh(c)}finally{stYesterday(c).catch(()=>{})}},T=get('tb.today');
+ if(DEMO||!on('forge')||!get('tb.v2')||!T||T.date===tday())return go(cur);
+ forgeFresh();let done=0;const once=()=>{if(done)return;done=1;go(getSt());render()};Promise.resolve(FFP).then(once,once);setTimeout(once,8000)}
 function stFresh(cur){const t=today(),seen=get(STR_SEEN)||{},fresh=(cur.acts||[]).filter(a=>a.start_date_local.slice(0,10)===t&&!a.back&&!a.late&&!seen[a.id]);if(!fresh.length)return;
  STHOLD=1;try{fresh.forEach(a=>{const res=stDecide(a);if(res&&res.v==='wait')return;seen[a.id]=Date.now();if(res)STQ.push({a,res})});put(STR_SEEN,seen);SYNC.scan();strNext()}finally{STHOLD=0}render()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-stc]');if(!b)return;const P=$('strcp'),a=P._a,res=P._r,act=b.dataset.stc,t=today();
@@ -4498,10 +4501,10 @@ async function wtCall(action,extra){const c=SCFG(),se=await gmSession();if(!se)t
  let r;try{r=await fetch(c.SUPABASE_URL+'/functions/v1/watch',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+se.access_token,apikey:c.SUPABASE_KEY},body:JSON.stringify({action,...(extra||{})})})}catch(e){throw new Error("Can't reach the server. Check your connection.")}
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||(r.status===404?'The watch server isn\'t set up yet':'Server error'));return{...j,u:se.user.id}}
 // a new day: today's session comes from the Forge, so load it quietly behind Today. Without this Today kept showing the last session you'd looked at
-let FFD='';function forgeFresh(){if(DEMO||document.hidden||!on('forge')||!get('tb.v2'))return;const d=tday(),T=get('tb.today');if(T&&T.date===d||FFD===d)return;
+let FFD='',FFP=null;function forgeFresh(){if(DEMO||document.hidden||!on('forge')||!get('tb.v2'))return;const d=tday(),T=get('tb.today');if(T&&T.date===d||FFD===d)return;
  // left open overnight: a Forge that's still on yesterday starts again (what's ticked is saved). While it's on screen it rolls over by itself
  if(FR.forge){if(here()==='forge')return;FR.forge=null;READY.forge=null;const el=$('v-forge');if(el)el.innerHTML=''}FFD=d;
- mount('forge',$('v-forge')).then(f=>setTimeout(()=>{try{f.contentWindow.forgeToday()}catch(e){}SYNC.scan();render(true);labFresh()},300)).catch(()=>{FFD=''})}
+ FFP=mount('forge',$('v-forge')).then(f=>new Promise(ok=>setTimeout(()=>{try{f.contentWindow.forgeToday()}catch(e){}ok();SYNC.scan();render(true);labFresh()},300))).catch(()=>{FFD=''})}
 // a new week: the Lab builds its meals around the new week's training, so last week's copy of the plan is out of date. Only for people with a plan
 setTimeout(()=>labFresh(),4000);
 function labFresh(){const c=get(MPK);if(DEMO||!on('lab')||here()==='lab'||!c||c.o!==mpOwn()||!c.d||wkStart(c.d)===wkStart(today()))return;
