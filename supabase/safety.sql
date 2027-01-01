@@ -1,4 +1,4 @@
--- DRAFT, not run yet: waits for Alex. Needs website/schema.sql (with follow.sql) first. Safe to run again.
+-- LIVE since 1 January 2027, with Alex's yes. Needs website/schema.sql (with follow.sql) first. Safe to run again.
 -- 1. Word filter: slurs, threats and "kill yourself" are starred out before anyone else sees them, whichever app they came from.
 --    Ordinary swearing is left alone. Already-saved posts are only cleaned when they're next saved.
 --    Add a word:     insert into mc.words values ('word');       (a Postgres pattern, whole words only, at least 3 letters)
@@ -51,5 +51,5 @@ drop policy if exists "posts: not hidden" on public.posts;
 create policy "posts: not hidden" on public.posts as restrictive for select to authenticated using (uid = auth.uid() or not mc.hidden_post(uid, id));
 
 revoke all on mc.words, mc.cleared, mc.taken_down from public, anon, authenticated;
-revoke execute on function mc.clean(text), mc.clean_json(jsonb), mc.clean_t(), mc.clean_data(), mc.clean_meta(), mc.hidden_post(uuid, text) from public, anon;
+revoke execute on function mc.clean(text), mc.clean_json(jsonb), mc.clean_t(), mc.clean_data(), mc.clean_meta(), mc.hidden_post(uuid, text) from public, anon, authenticated;
 grant execute on function mc.hidden_post(uuid, text) to authenticated;
