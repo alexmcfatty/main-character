@@ -36,6 +36,13 @@ beef|roast beef|beef roast;a:u174570;slice25 palm120;120;o a
 mince|beef mince|ground beef|minced beef;?mince;;150;o
 lean mince|lean beef mince|five star mince;a:18101013;palm120 cup150;150;o a r=a:18101009
 regular mince|normal mince;a:18101013;palm120 cup150;150;o a r=a:18101011
+kangaroo mince|roo mince|minced kangaroo;a:18201002;palm120 cup150;150;a r=a:18201001
+chicken mince|minced chicken|ground chicken;a:18301021;palm120 cup150;150;o a r=a:18301020
+turkey mince|minced turkey|ground turkey;a:18302020;palm120 cup150;150;o a
+lamb mince|minced lamb|ground lamb;a:18102029;palm120 cup150;150;o a
+pork mince|minced pork|ground pork;a:18103026;palm120 cup150;150;o a r=a:18103025
+pork and beef mince|beef and pork mince;a:18103048;palm120 cup150;150;o a r=a:18103047
+venison mince;a:18202014;palm120 cup150;150;a
 beef jerky|jerky|biltong;a:18607001;e25 slice25 packet50;25;a
 lamb chop|chop|lamb cutlet|cutlet;a:18102020;e75;150;o a
 lamb|roast lamb|lamb roast|leg of lamb;a:u174314;slice40 palm120;150;o a r=a:18102033
@@ -54,6 +61,7 @@ grilled fish|baked fish|steamed fish;a:15101003;e130 fillet130 palm120;130;a
 battered fish|fried fish|flake;a:15502001;e200 piece200;200;a
 crumbed fish;a:15501001;e130 fillet130;130;a
 fish finger;a:15502006;e22;88;a
+fish cake|salmon cake|tuna cake|crab cake|salmon patty|tuna patty|fish patty;a:15502006;e75;150;a
 kfc|kfc chicken|fried chicken|original recipe|popcorn chicken;a:18906006;e100 piece100 serve200 drumstick70 wing50 bowl200;200;a
 fish and chips;+battered fish,hot chips;;0;
 tuna|tinned tuna|canned tuna|tin of tuna;a:15401015;e95 can95 packet95;95;a
@@ -116,13 +124,13 @@ almond milk;a:20105003;cup262 glass210 splash30 dash30;210;dr a
 oat milk;=oat beverage;cup260 glass208 splash30 dash30;208;dr a
 soy milk;=soy beverage;cup260 glass208 splash30 dash30;208;dr a
 coconut milk;a:22203006;cup255 tbsp20 can400;60;a
-chocolate milk|iced chocolate;a:u170879;cup250 glass200 carton600 bottle500;300;dr a
+chocolate milk|iced chocolate|banana milk|strawberry milk|vanilla milk|flavoured milk;a:u170879;cup250 glass200 carton600 bottle500;300;dr a
 milo;a:11901001;cup257 glass206 mug300;257;dr
 iced coffee;a:19802007;cup250 glass250 carton500 bottle500;300;dr a
 yoghurt|yogurt;?yoghurt;;170;o
 greek yoghurt|greek yogurt|greek style yoghurt;a:19201001;cup260 tbsp22 bowl200 scoop60 tub170 dollop40 spoon30;170;o a
 natural yoghurt|plain yoghurt;a:19201002;cup260 tbsp22 bowl200 scoop60 tub170 dollop40 spoon30;170;o a
-flavoured yoghurt|fruit yoghurt|vanilla yoghurt;a:19203003;cup260 tbsp22 bowl200 tub170 packet110;170;a
+flavoured yoghurt|fruit yoghurt|vanilla yoghurt|strawberry yoghurt|mango yoghurt|passionfruit yoghurt|blueberry yoghurt|peach yoghurt|honey yoghurt|chocolate yoghurt|berry yoghurt|banana yoghurt;a:19203003;cup260 tbsp22 bowl200 tub170 packet110;170;a
 protein yoghurt|high protein yoghurt|yopro;a:19205001;tub160 packet150 cup260;160;
 kefir;p:kefir;cup250 glass200 shot50;200;o dr a
 cheese|cheddar|tasty cheese|cheddar cheese;a:19401003;e20 slice20 cup120 handful30 tbsp8;20;o s
@@ -155,12 +163,12 @@ honey;a:27102002;tsp7 tbsp28 drizzle14 squeeze14;14;o s
 nutella;a:27204002;tbsp20 tsp7 spoon20;20;s
 maple syrup;a:27102008;tbsp26 tsp7 drizzle20;26;s
 hummus|hommus|houmous;a:23503001;tbsp20 dollop30;30;s
-mayo|mayonnaise|aioli|kewpie;a:23301003;tbsp20 tsp5 dollop20 squeeze20;20;s
+mayo|mayonnaise|aioli|kewpie|garlic sauce|garlic mayo|garlic aioli;a:23301003;tbsp20 tsp5 dollop20 squeeze20;20;s
 tomato sauce|ketchup;a:23104007;tbsp21 squeeze20 e10;20;s
 bbq sauce|barbecue sauce;a:23102003;tbsp21 squeeze20;20;s
 sweet chilli sauce|sweet chilli|chilli sauce|hot sauce|sriracha|siracha;a:23102005;tbsp20 tsp7;10;s
 soy sauce;a:23102022;tbsp18 tsp6 splash10;10;s
-gravy;a:23101004;tbsp20 cup252;60;s
+gravy|mushroom sauce|pepper sauce|peppercorn sauce|diane sauce;a:23101004;tbsp20 cup252;60;s
 pesto;a:23102016;tbsp23;20;s
 salsa;a:23104001;tbsp22 dollop30;40;s
 salad dressing|dressing|vinaigrette;a:23303003;tbsp18 splash15;18;s
@@ -170,7 +178,7 @@ apple;a:16101015;e155 slice15;155;o
 orange;a:16301003;e150;150;o
 mandarin|mandy;a:16303003;e54;54;o
 pear;a:16102006;e190;190;o
-grapes|grape;a:16601004;e4.5 handful75 cup150 bunch150;75;o
+grapes|grape;a:16601004;e4.5 handful75 cup150 bunch150 packet500 bag500;75;o
 strawberry|strawberries;a:16201014;e19 handful75 cup150 punnet250;100;o
 blueberry|blueberries;a:16201004;e1.2 handful50 cup148 punnet125;60;o
 raspberry|raspberries;a:16201012;e1.9 handful50 cup123 punnet125;60;o
@@ -248,12 +256,12 @@ nuts|mixed nuts|trail mix;a:22205003;handful36 packet30 cup140;36;s
 chia seeds|chia;a:22101001;tbsp12 tsp4;12;s
 pumpkin seeds|pepitas|seeds;a:22101006;tbsp10 handful30;15;s
 protein powder|whey|whey protein|protein|protein shake|shake;a:30105002;e35 scoop35 serve35;35;a mk
-protein bar;a:28305002;e60;60;
+protein bar|quest bar|barebells|clif bar|carb killa|protein brownie;a:28305002;e60;60;
 muesli bar;a:28301004;e35;35;
 dark chocolate;a:28101001;e10 square10 row25 piece10 bar50;25;a
 chocolate|milk chocolate|cadbury;a:28101004;e10 square6 row25 piece10 bar50 block180;30;a
-tim tam;a:13101003;e18;18;a
-biscuit|bikkie|cookie|bickie;a:13105002;e18;36;a
+tim tam;a:13101003;e18 packet200;18;a
+biscuit|bikkie|cookie|bickie;a:13105002;e18 packet200;36;a
 cake|chocolate cake|birthday cake;a:13301005;e100 slice100 piece100;100;a
 cheesecake;a:19702004;e155 slice155;155;
 brownie;a:13304001;e60 piece60;60;
@@ -263,6 +271,7 @@ potato chips|crisps|salt and vinegar chips|packet of chips|bag of chips|chicken 
 corn chips|doritos;a:26201001;packet50 handful25 bowl60;50;a
 popcorn;a:26202001;cup8 packet25 handful5 bowl30;25;a
 rice cake;a:13203001;e12;24;a
+corn thin|corn cake|rice thin;a:13203001;e6;12;a
 cracker|crackers|sao|vitawheat;a:13201006;e6;30;a
 coffee;?coffee;;0;
 flat white|latte|cappuccino|cap|milk coffee|white coffee|piccolo;?coffeemilk;e255 cup255 mug300 small204 regular255 medium255 large380;255;cf dr
@@ -606,10 +615,19 @@ const ASIDE=[[/\b(?:at|from) (?:a |the |my |our |mum'?s? |mate'?s? )*(?:barbecue
  [/\b(?:with |and )?(?:the |its )?(?:skin|fat|bone|shell)s? (?:still )?(?:on|off|in)\b/g,' '],[/\b(?:with|without) (?:the |its )?(?:skin|bone|shell)s?\b(?! (?:on|off|in)\b)/g,' '],
  [/\b(?:(?:and |then )?(?:one|a|another)? ?(?:just |right |straight )?(?:before|after|during|post|at)) (?:my |the |our |a |his |her )?(?:morning |arvo |afternoon |long |easy |big )?(?:gym|runs?|training|train|workouts?|sessions?|swim|ride|lift(?:ing)?|jog|walk|footy|sport|bed|sauna)(?: (?:session|workout|run|training))?\b/g,m=>/^(and |then )?(one|another)/.test(m)?' ':m.startsWith('and ')?' and ':' '],
  [/\b(?:went|been|popped|stopped|drove|headed|duck(?:ed)?) (?:over |down |in |out )?(?:to|at|by|into|past) (?:the |my )?[a-z' ]{2,22}?(?= (?:and|for|where|then|to (?:get|grab))\b|,)(?: (?:where|then|to))?/g,' ']];
-function clean(t){t=norm(t);for(const[a,b]of ASIDE)t=t.replace(a,b);t=t.replace(/\b(\d+|an?|one|two|three|four|five|six) ((?:(?:raw|cooked|fresh|crispy|spicy|teriyaki|salmon|tuna|prawn|chicken|avocado|avo|cucumber|and) )+)(?:sushi|hand) rolls?\b/g,'$1 sushi roll').replace(/\bsushi,? (\d+|an?|one|two|three|four|five|six) (?:hand )?rolls?\b(?: of)?(?:,? (?:raw|cooked|salmon|tuna|prawn|teriyaki|chicken|avocado|avo|cucumber)\b)*/g,'$1 sushi roll');t=t.replace(/\bquarter pounder/g,'quarterpounder');t=t.replace(/\b(pizza hut|dominos|domino's|crust|pizza capers) (?=\w)/g,'').replace(/\bmeat ?lovers?('s)?( pizza)?\b/g,'meat lovers pizza').replace(/\bsupreme\b(?! pizza)/g,'supreme pizza');t=t.replace(/\b(6|six)[- ]?inch\b( sub(way)?| roll)?/g,'sub').replace(/\b(12|twelve)[- ]?inch (sub(way)?|roll)\b/g,'footlong').replace(/\b(footlong|sub)( from subway)? (chicken teriyaki|teriyaki chicken|meatball|italian bmt|pizza melt|turkey|chicken strips?|chicken schnitzel|roast beef|veggie delite|chicken|ham|tuna)\b(?! (and|with))/g,'$1');t=t.replace(/\btar ?tar[ei]?\b|\btartar[ei]?\b/g,'tartare').replace(/\bcream of tartare\b/g,'cream-of-tartar');
+function clean(t){t=norm(t);for(const[a,b]of ASIDE)t=t.replace(a,b);/* "some eggs, like three of them" */t=t.replace(/\b(?:some|a few) ((?:[a-z]+ ){0,2}[a-z]+s)((?: for (?:breakfast|lunch|dinner|a snack|brunch))?),? (?:(?:like|about|maybe|around|probably) )*(\d+|two|three|four|five|six|seven|eight|nine|ten) of (?:them|those)\b/g,'$3 $1$2')
+ /* "500 g of mince made into four burgers, I ate two": only the share they ate */.replace(/\b(\d+) ?(?:g|grams?) (?:of )?((?:[a-z]+ ){0,2}mince) (?:made|turned|split|divided|shaped) (?:up )?into (\d+|two|three|four|five|six|eight|ten) (?:burgers?|patties|rissoles|meatballs|serves?|portions?|meals)[, ]*(?:(?:and|but) )?(?:i )?(?:ate|had|eaten) (\d+|one|two|three|four|five|six)\b(?: of (?:them|those))?/g,(m,g,n,a,b)=>{const N={one:1,two:2,three:3,four:4,five:5,six:6,eight:8,ten:10},A=N[a]||+a,B=N[b]||+b;return A>0&&B<=A?Math.round(g*B/A)+' g '+n:m});
+ /* one food, not two */t=t.replace(/\bleft overs?\b/g,'leftover').replace(/\b(?:beef|lamb|pork|chicken|turkey) (rissoles?)\b/g,'$1').replace(/\bwrap from (?:guzman(?: y gomez)?|gyg|zambrero)\b/g,'burrito').replace(/\bchicken (?:and )?salad (wrap|roll|sandwich|sanga)(s?)\b/g,'chicken $1$2').replace(/\b(pasta|spaghetti|penne|gnocchi|ravioli|fett?uc?cine|tortellini) (with|and|in) (?:a |some )?tomato sauce\b/g,'$1 $2 pasta sauce').replace(/\b(?:subway )?foot ?long(?: [a-z]+){0,3}? (?:subway|sub)\b/g,'footlong').replace(/\b(foot ?long) (?:teriyaki |roast |bbq )?(?:chicken|meatball|turkey|ham|beef|tuna|steak|veggie|italian|pizza melt)(?: teriyaki| bmt| melt)?\b/g,'$1').replace(/\b(pad thai|pad see ew|laksa|ramen|pho|fried rice|nasi goreng|risotto|burrito(?: bowl)?|quesadilla|kebab|hsp|snack pack) with (?:some )?(?:chicken|beef|lamb|prawns?|pork|tofu|mixed meat)\b(?! (?:wings?|nuggets?|strips?))/g,'$1');t=t.replace(/\b(\d+|an?|one|two|three|four|five|six) ((?:(?:raw|cooked|fresh|crispy|spicy|teriyaki|salmon|tuna|prawn|chicken|avocado|avo|cucumber|and) )+)(?:sushi|hand) rolls?\b/g,'$1 sushi roll').replace(/\bsushi,? (\d+|an?|one|two|three|four|five|six) (?:hand )?rolls?\b(?: of)?(?:,? (?:raw|cooked|salmon|tuna|prawn|teriyaki|chicken|avocado|avo|cucumber)\b)*/g,'$1 sushi roll');t=t.replace(/\bquarter pounder/g,'quarterpounder');t=t.replace(/\b(pizza hut|dominos|domino's|crust|pizza capers) (?=\w)/g,'').replace(/\bmeat ?lovers?('s)?( pizza)?\b/g,'meat lovers pizza').replace(/\bsupreme\b(?! pizza)/g,'supreme pizza');t=t.replace(/\b(6|six)[- ]?inch\b( sub(way)?| roll)?/g,'sub').replace(/\b(12|twelve)[- ]?inch (sub(way)?|roll)\b/g,'footlong').replace(/\b(footlong|sub)( from subway)? (chicken teriyaki|teriyaki chicken|meatball|italian bmt|pizza melt|turkey|chicken strips?|chicken schnitzel|roast beef|veggie delite|chicken|ham|tuna)\b(?! (and|with))/g,'$1');t=t.replace(/\btar ?tar[ei]?\b|\btartar[ei]?\b/g,'tartare').replace(/\bcream of tartare\b/g,'cream-of-tartar');
  t=t.replace(new RegExp(`\\b${CUT}[\\s,]+(?:as |for |in |into |a |made into )*(?:steak |beef )?tartare\\b(?! sauce)`,'g'),'eye fillet tartare').replace(/\b(steak|beef|salmon|tuna)[\s,]+(?:as |for |made into |a )*tartare\b(?! sauce)/g,'$1 tartare');
  t=t.replace(/(^|[^a-z ] *|\b(?!fillet|steak|beef|salmon|tuna)[a-z]+ )tartare\b(?! sauce)/g,(m,a,i,all)=>a+(/fish|calamari|squid|prawn|chips|flathead|snapper|barra/.test(all)?'tartare sauce':'steak tartare')).replace(/cream-of-tartar/g,'');
- for(const[a,b]of SAME)t=t.replace(a,b);return t.replace(/[a-z]{5,}/g,heard)}
+ for(const[a,b]of SAME)t=t.replace(a,b);return dishes(t).replace(/[a-z]{5,}/g,heard)}
+/* "beef sausages", "lamb stew", "apple pie": the first word says what kind, so it's one food. Counted apart they'd be there twice. A kind the list knows by its
+   full name ("chicken curry", "fish pie") stays as it is; so do pasta, rice, noodles, toast and salads, which are weighed without the meat */
+const DUPK=[[/\b(beef|lamb|pork|chicken|turkey|kangaroo|roo|venison|duck|veal|fish|salmon|tuna|prawns?|vegetable|veggie|veg|vegan|cheese|mushroom|pumpkin|lentil|bean|egg|steak|bacon|ham|pepperoni|margherita|hawaiian|meat|spinach|seafood|beef and bean|chicken and mushroom|steak and kidney|steak and cheese|ham and cheese|spinach and ricotta|pork and fennel) (sausages?|snags?|snaggers?|meatballs?|dumplings?|gyozas?|potstickers?|curry|curries|stews?|casseroles?|soups?|stir ?fry|stir ?fries|kebabs?|souvlakis?|tacos?|burgers?|pies?|pizzas?|ravioli|tortellini|risotto|koftas?|nachos|burritos?|quesadillas?|lasagn[ea]|quiche)\b/g],
+ [/\b(chocolate|choc|apple|banana|blueberry|raspberry|strawberry|pumpkin|carrot|almond|peanut|lemon|orange|vanilla|caramel|coconut|cherry|cinnamon|custard|mango|date|walnut|white chocolate) (cakes?|cupcakes?|muffins?|cookies?|biscuits?|ice ?creams?|gelatos?|pies?|tarts?|slices?|dough?nuts?|scones?|brownies?|cheesecakes?|pancakes?|crumbles?|smoothies?|milkshakes?|thickshakes?)\b/g],
+ [/\b(beef|lamb|chicken|calf|calfs|calves|ox|duck) (livers?)\b/g],[/\b(potato|sweet potato|pumpkin) (gnocchi)\b/g],[/\b(potato) (mash)\b/g]];
+function dishes(t){t=t.replace(/\bcheese ?burger/g,'cheeseburger').replace(/\bcheese cake/g,'cheesecake').replace(/\begg muffin(s?)\b/g,'egg english muffin$1').replace(/\b(?:(?:dark |white |milk )?choc(?:olate)?|vanilla|strawberry|salted caramel|caramel|cookies and cream) (?:flavou?red )?(?=(?:whey|protein|casein|mass gainer)\b)/g,'');
+ for(const[a]of DUPK)t=t.replace(a,(m,k,d,i,all)=>{if(byName(m)||!byName(d))return m;/* "a banana pancakes": two things said in one breath */if(/\b(?:an?|one) $/.test(all.slice(0,i))&&/s$/.test(d)&&!/s$/.test(k))return m;return d});return t}
 function nums(t){
  t=' '+norm(t).replace(/½/g,' 1/2 ').replace(/¼/g,' 1/4 ').replace(/¾/g,' 3/4 ').replace(/['’]/g,'').replace(/(\d),(\d{3})\b/g,'$1$2').replace(/(\d)([a-z])/g,'$1 $2').replace(/([a-z])(\d)/g,'$1 $2').replace(/(\d+)\s*\/\s*(\d+)/g,(m,a,b)=>String(+(a/b).toFixed(2))).replace(/-/g,' ').replace(/[;:!?]/g,' . ').replace(/,/g,' , ').replace(/\.(?!\d)/g,' . ')+' ';
  t=t.replace(/\b(a|one|1|two|2|three|3) (cups?|tablespoons?|scoops?|slices?|glass(?:es)?|cans?|kilos?|serves?) and a half\b/g,(m,n,u)=>(({a:1,one:1,two:2,three:3})[n]||+n)+.5+' '+u).replace(/((?:\w+ )?[a-z]+)(?: ,)? (one|two|three|four|five|six|\d+) of (?:them|those|em)\b/g,'$2 $1');
@@ -792,7 +810,7 @@ const MILKY=/^(full cream milk|light milk|skim milk|lactose free milk|raw milk|a
 const POUR=/^(oats|muesli|weetbix|corn flakes|nutrigrain|cereal|protein powder)$/;
 /* tidy a batch before it joins the list */
 function join(p){for(const n of p.no)S.no.add(n);let add=[];
- for(const x of p.items){if(x.multi){for(const n of x.multi){const y=blank();y.l=byName(n);y.ml=x.ml;y.day=x.day;if(x.multi[0]==='wrap')y.inb=n!=='wrap';weigh(y);if(n==='wrap'){y.q=1;weigh(y)}add.push(y)}continue}add.push(x)}
+ for(const x of p.items){if(x.multi){/* "big mac meal with a large coke": the drink they name is the meal's drink, and the same for the chips */const af=p.items.slice(p.items.indexOf(x)+1).filter(y=>y.l&&!y.multi&&y.ml===x.ml&&y.day===x.day),said=n=>n==='coke'?af.some(y=>y.l.f&&y.l.f.has('dr')||/^(water|milkshake|thickshake)$/.test(y.l.id))||p.no.has('water'):n==='hot chips'&&af.some(y=>/^hot chips?$/.test(y.l.id));for(const n of x.multi){if(said(n))continue;const y=blank();y.l=byName(n);y.ml=x.ml;y.day=x.day;if(x.multi[0]==='wrap')y.inb=n!=='wrap';weigh(y);if(n==='wrap'){y.q=1;weigh(y)}add.push(y)}continue}add.push(x)}
  for(let i=0;i<add.length;i++){const x=add[i],y=add[i-1];/* milk that belongs to the drink before it */
   if(y&&isId(x,MILKY)&&x.q==null&&mlOK(x,y)){if(isId(y,/^(coffee|flat white)$/)){if(y.l.id==='coffee')y.l=byName('flat white');if(x.l.id!=='milk')y.key=COFM[x.l.id]||'a:11202001';weigh(y);add.splice(i--,1);continue}
    if(isId(y,/^(tea|long black)$/)){x.g=30;x.pour=30;x.need=0;x.est=1}}
