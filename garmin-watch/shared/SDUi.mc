@@ -64,7 +64,7 @@ module UI {
     function text(dc as Graphics.Dc, cx as Numeric, y as Numeric, size as Number, bold as Boolean, s as String, color as Number, just as Number, max as Number) as Void {
         if (s.length() == 0) { return; }
         var d = digits(s), f = font(size, bold, d), to = max > 0 ? max : room(y, size), try1 = size;
-        while (dc.getTextWidthInPixels(s, f) > to && try1 > 13 && try1 > size * 0.62) {
+        while (dc.getTextWidthInPixels(s, f) > to && try1 > 13 && try1 > size * 0.5) {
             try1 = try1 > 24 ? try1 - 4 : try1 - 2;
             f = font(try1, bold, d);
         }
