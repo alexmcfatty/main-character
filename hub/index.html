@@ -3543,7 +3543,8 @@ function ownLog(T,did,note){return tbWrite(tb=>{if(T.fallback.clearSample){tb.lo
  const L={...JSON.parse(JSON.stringify(T.fallback.log)),id:Date.now(),date:today(),at:new Date().toISOString(),...(note?{notes:note}:{})},x=did.km?did.km+' km':did.min?did.min+' min':'';if(did.min)L.dur=did.min;
  if(x){delete L.planned;(L.ex||[]).forEach(e=>e.sets.forEach(z=>{if(/km|min|done/i.test(String(z[1]))||!+z[1])z[1]=x}))}
  tb.logs=[...(tb.logs||[]),L];tb.active=T.fallback.active;put('tb.today',afterOne(T));forgeAgain();return L})}
-async function pastLog(b,a,label){if(!QBUSY&&a.date===tday()){const op=ownPick();if(op&&op.yes){QBUSY=1;ownLog(op.T,a,[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · '));QW.km='';QW.kmo=0;QW.note='';QW.mi=null;afterLog(b,stName(op.T.name),{});return}}
+async function pastLog(b,a,label){if(!QBUSY&&QW.mi==null){const tw=ownTwin(a);if(tw){QBUSY=1;const P=QW.rep&&tw.pid==='other'&&a.date===tday()?stPlan():null;if(P)stReplaced(P,tw);ownJoin(tw,[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · '));QW.km='';QW.kmo=0;QW.day=0;QW.early=0;QW.note='';QW.rep=0;afterLog(b,stName(tw.name)+', same one as Strava',{extra:P?'':tw.xt||'',back:a.date<tday()});return}}
+ if(!QBUSY&&a.date===tday()){const op=ownPick();if(op&&op.yes){QBUSY=1;ownLog(op.T,a,[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · '));QW.km='';QW.kmo=0;QW.note='';QW.mi=null;afterLog(b,stName(op.T.name),{});return}}
  if(!QBUSY&&a.date===tday()){const mp=misPick();if(mp&&mp.yes){QBUSY=1;misLog(mp.m,a,[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · '));QW.km='';QW.kmo=0;QW.note='';QW.mi=null;afterLog(b,stName(mp.m.name),{});return}}const ow=owedQ(a.date===tday()?0:a.date===addD(tday(),-1)?1:2),rep=!!QW.rep;if(QBUSY)return;QBUSY=1;const note=[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · ');let r=null;
  if(on('forge')&&(a.date<tday()||ow)){try{const f=await mount('forge',$('v-forge'));const fn=f&&f.contentWindow&&f.contentWindow.forgeLogPast;if(fn)r=fn({date:a.date,note,...(ow?{replaces:rep}:{}),activity:{type:a.type==='walk'?'other':a.type,name:a.type==='walk'?'Walk':'',mins:a.min,km:a.km||0}})}catch(e){r=null}
   if(r&&r.ok===false&&r.reason==='too-old'){QBUSY=0;toast('<b>Too long ago</b>you can log up to 7 days back','forge');return}}
@@ -4142,7 +4143,7 @@ function stPlan(){let T=null;try{T=JSON.parse(localStorage.getItem('tb.today')||
 function tbWrite(fn){const tb=get('tb.v2');if(!tb)return null;const r=fn(tb);put('tb.v2',tb);if(Object.keys(FR).includes('forge')){FR.forge=null;READY.forge=null;const el=$('v-forge');if(el)el.innerHTML=''}return r}
 const stMeta=a=>{const m={src:'strava',sid:a.id,...(a.manual?{man:1}:{}),at:new Date().toISOString()},d=Math.round((+a.moving_time||0)/60);if(d)m.dur=d;if(a.average_heartrate)m.hr=Math.round(a.average_heartrate);return m};
 const stAmt=a=>{const km=(+a.distance||0)/1000,mins=Math.round((+a.moving_time||0)/60);return km>=.1?String(Math.round(km*100)/100)+' km':mins?mins+' min':'done'};
-function stLogExtra(a,extra){const k=stKind(a.sport_type||a.type),kind=['gym','run','ride','swim','sport'].includes(k)?k:'other',t={gym:'Gym session',run:'Run',ride:'Ride',swim:'Swim',sport:'Sport'}[kind]||'Session';
+function stLogExtra(a,extra){const k=stKind(a.sport_type||a.type),kind=['gym','run','ride','swim','sport'].includes(k)?k:'other',t={gym:'Gym session',run:'Run',ride:'Ride',swim:'Swim',sport:'Sport',walk:'Walk'}[k==='walk'?k:kind]||'Session';
  return tbWrite(tb=>{if((tb.logs||[]).some(l=>String(l.sid)===String(a.id)))return null;
   const L={id:Date.now(),date:today(),pid:'other',week:0,day:0,name:t,kind,notes:'Synced from Strava · '+(a.name?String(a.name).slice(0,60)+' · ':'')+stLabel(a),quick:1,...stMeta(a),ex:[{n:t,sets:[['',stAmt(a),1]]}],...(extra||{})};
   tb.logs=[...(tb.logs||[]),L];return L})}
@@ -4166,10 +4167,24 @@ function stLogPlan(a,T,ex){return tbWrite(tb=>{if((tb.logs||[]).some(l=>String(l
  tb.logs=[...(tb.logs||[]),L];tb.active=T.fallback.active;
  if(T.miss){const O=get('tb.today');put('tb.today',{...O,updated:L.id,mis:(O.mis||[]).filter(m=>m.week!==T.week||m.day!==T.day)})}else put('tb.today',afterOne(T));forgeAgain();return L})}
 function stReplaced(T,L){tbWrite(tb=>{const s=tb.active&&tb.active.sk;tb.active={...T.fallback.active,...(T.two&&T.day!=null?{sk:{d:today(),w:T.week,l:[...(s&&s.d===today()&&s.w===T.week?s.l:[]),T.day]}}:{})};const x=(tb.logs||[]).find(l=>L&&l.id===L.id);if(x){delete x.xt;if(T.pid&&T.day!=null)x.rd={p:T.pid,w:T.week,i:T.day};x.replaced=stName(T.name);x.notes=(x.notes||'')+' · replaced '+stName(T.name)}});put('tb.today',afterOne(T));forgeAgain()}
+// one run, told twice: it syncs from Strava and it's also typed or said. The two are one session when the kind matches and the distance
+// is close (or the time, when there's no distance). A planned session already ticked off by hand counts too, unless Strava's is well short of it
+const lgKind=l=>l.pid==='other'?l.kind==='other'||!l.kind?/walk|hike/i.test(l.name)||/walk/i.test(l.notes||'')?'walk':'other':l.kind:stPlanKind({items:(l.ex||[]).map(e=>({n:e.n,reps:(e.sets||[]).map(z=>z&&z[1]).join(' ')}))});
+const lgKm=l=>(l.ex||[]).reduce((n,e)=>n+(e.sets||[]).reduce((m,z)=>{const k=z&&z[2]&&String(z[1]).match(/^\s*(\d+(?:\.\d+)?)\s*km\b/i);return m+(k?+k[1]:0)},0),0);
+const near=(a,b,x)=>Math.abs(a-b)<=Math.max(a,b)*x,oneRun=(km,min,k2,m2)=>km&&k2?near(km,k2,.25):!min||!m2||near(min,m2,.5);
+// logged by hand today after this activity began, and not tied to a synced one yet
+function stTwin(a,k){if(!/^(run|ride|swim|walk)$/.test(k))return null;const t=today(),km=(+a.distance||0)/1000,min=(+a.moving_time||0)/60,b=t0ms(a.start_date_local);
+ return((get('tb.v2')||{}).logs||[]).filter(l=>l&&!l.sample&&l.date===t&&!l.sid&&!l.back&&lgKind(l)===k&&!(+l.id>1e12&&+l.id<b)&&(l.pid!=='other'?!lgKm(l)||!km||km>=lgKm(l)*.6:oneRun(km,min,lgKm(l),+l.dur||0))).sort((x,y)=>(x.pid==='other')-(y.pid==='other'))[0]||null}
+function stJoin(a,L0){tbWrite(tb=>{const L=tb.logs.find(l=>l.id===L0.id);if(!L)return;const amt=stAmt(a),c=(L.ex||[]).flatMap(e=>(e.sets||[]).filter(z=>/km|min|done/i.test(String(z[1]))));if(c.length===1&&(L.ex||[]).length===1)c[0][1]=amt;
+  L.sid=a.id;L.own=1;if(+a.moving_time)L.dur=Math.round(a.moving_time/60);if(a.average_heartrate)L.hr=Math.round(a.average_heartrate);L.notes=(L.notes?L.notes+' · ':'')+'Strava '+stLabel(a)});return{v:'attached',name:stName(L0.name)}}
+// the other way round: it's already in from Strava, and now it's typed in. What was said goes on that one
+function ownTwin(a){if(!/^(run|ride|swim|walk)$/.test(a.type))return null;return((get('tb.v2')||{}).logs||[]).filter(l=>l&&!l.sample&&l.date===a.date&&l.sid&&!l.own&&lgKind(l)===a.type&&oneRun(+a.km||0,+a.min||0,lgKm(l),+l.dur||0)).pop()||null}
+function ownJoin(L0,note){tbWrite(tb=>{const L=tb.logs.find(l=>l.id===L0.id);if(L){L.own=1;if(note)L.notes=note+(L.notes?' · '+L.notes:'')}})}
 // what an activity counts as. Logs it straight away where the answer is clear; asks only when it isn't
 function stDecide(a){const k=stKind(a.sport_type||a.type),tb=get('tb.v2')||{},t=today();if((tb.logs||[]).some(l=>String(l.sid)===String(a.id)))return null;
  const mine=(tb.logs||[]).filter(l=>!l.sample&&l.date===t&&!l.sid&&l.pid!=='other').pop();
  const T2=stPlan();if(k==='gym'&&mine&&!(T2&&T2.two&&stPlanKind(T2)==='gym')){tbWrite(tb=>{const L=tb.logs.find(l=>l.id===mine.id);if(L){L.sid=a.id;if(!L.dur)L.dur=Math.round((+a.moving_time||0)/60);if(a.average_heartrate)L.hr=Math.round(a.average_heartrate);L.notes=(L.notes?L.notes+' · ':'')+'Strava '+stLabel(a)}});return {v:'attached',name:stName(mine.name)}}
+ const tw=stTwin(a,k);if(tw)return stJoin(a,tw);
  const Tm=stMissed(a,k),T=Tm||stPlan(),miss=Tm&&Tm.miss;if(!T||T.rest&&T.date===t&&stPlanKind(T)!==k)return {v:'extra',L:stLogExtra(a),k,rest:!trainDay(S.R.wk,t)};
  const pk=stPlanKind(T),pn=stName(T.name);
  // sets already ticked in the Forge: they're mid-session there, so don't ask for the weights a second time. Looked at again on the next sync, once it's finished
