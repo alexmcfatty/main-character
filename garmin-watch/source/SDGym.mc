@@ -612,7 +612,7 @@ class SDGymView extends WatchUi.View {
         if (hold) {
             UI.stat(dc, 130, 114, 60, clockOf(gym.holdLeft()), gym.holding() ? "HOLD" : "READY", gym.holding() ? UI.GREEN : UI.WHITE, 180);
         } else if (k > 0) {
-            UI.stat(dc, 72, 114, 60, g[0] as String, (g[1] as String).length() > 0 ? g[1] as String : "REPS", UI.WHITE, 88);
+            UI.stat(dc, 72, 114, 60, g[0] as String, (g[1] as String).length() > 0 ? g[1] as String : "REPS", UI.WHITE, gym.nextWarm() != null ? 70 : 84);   // clear of the plus
             UI.text(dc, 122, 116, 24, false, "x", UI.DIM, UI.MID, 0);
             UI.stat(dc, 184, 114, 60, kgOf(k), (e[E_UNIT] as String).toUpper(), UI.WHITE, 96);
         } else {
@@ -658,7 +658,7 @@ class SDGymView extends WatchUi.View {
         // what the set just done will be logged as. START twice, or a tap here, changes it
         if (was != null && gym.canChange(was)) {
             var did = gym.didOf(was);
-            if (gym.isBest(was)) { UI.text(dc, 130, 209, 17, true, "New best  " + did, UI.GREEN, UI.MID, UI.px(140)); }
+            if (gym.isBest(was)) { UI.text(dc, 130, 209, 17, true, "New best  " + did, UI.GREEN, UI.MID, UI.px(158)); }
             else { UI.text(dc, 130, 209, 16, false, did.length() > 0 ? "Did " + did : "How many reps?", UI.GRAY, UI.MID, UI.px(140)); }
         }
         UI.button(dc, 330, UI.GREEN, :next, 13);
@@ -672,7 +672,7 @@ class SDGymView extends WatchUi.View {
         UI.text(dc, 130, 80, 66, true, clockOf(total()), UI.WHITE, UI.MID, 0);
         UI.stat(dc, 80, 142, 42, hr(), "HEART", UI.WHITE, 80);
         UI.stat(dc, 180, 142, 42, clockOf(rest ? gym.restLeft() : gym.holding() ? gym.holdLeft() : gym.setTime()), rest ? "REST" : gym.holding() ? "HOLD" : "THIS SET", rest ? UI.BLUE : UI.WHITE, 90);
-        UI.text(dc, 130, 198, 19, true, e[E_NAME] as String, UI.ORANGE, UI.MID, UI.px(150));
+        UI.text(dc, 130, 198, 19, true, e[E_NAME] as String, UI.ORANGE, UI.MID, UI.px(166));
         UI.text(dc, 130, 219, 16, false, c[0] + " of " + c[1] + " sets", UI.GRAY, UI.MID, 0);
         UI.button(dc, 330, UI.GREEN, rest ? :next : :check, 7);
     }
@@ -687,7 +687,7 @@ class SDGymView extends WatchUi.View {
     function summary(dc as Graphics.Dc, title as String, sec as Number, t as Array) as Void {
         var n = t[0] as Number, v = t[1] as Number, b = t[2] as Number;
         UI.text(dc, 130, 42, 23, true, title, UI.GREEN, UI.MID, 0);
-        UI.text(dc, 130, 86, 62, true, clockOf(sec), UI.WHITE, UI.MID, 0);
+        UI.text(dc, 130, 86, 62, true, clockOf(sec), UI.WHITE, UI.MID, UI.px(150));   // clear of the tick
         if (v > 0) {
             UI.stat(dc, 72, 140, 32, n.toString(), n == 1 ? "SET" : "SETS", UI.WHITE, 70);
             UI.stat(dc, 170, 140, 32, commas(v), ((gym.ex[0] as Array)[E_UNIT] as String).toUpper() + " LIFTED", UI.WHITE, 104);
