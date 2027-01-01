@@ -39,6 +39,9 @@
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   let mode = 'in';   // in | up | reset (the new password itself is chosen on reset.html): everyone lands on Sign in, with Create account one tap away
+  // someone new who tapped a friend's profile link: they have no account yet, so start on Create account and say who sent it
+  let from = '';
+  try { const v = JSON.parse(localStorage.getItem('mc.invite') || 'null'); if (v && v.u && Date.now() - v.at < 7 * 864e5 && !localStorage.getItem('mc.known')) { mode = 'up'; from = /^[0-9a-f-]{30,}$/i.test(v.u) ? 'Your mate' : String(v.u).slice(0, 20).replace(/[<>&"']/g, ''); } } catch (e) {}
   const loaded = () => { const l = document.getElementById('mcload'); if (l) l.remove(); };
   function gate(show, note) {
     loaded();
@@ -53,7 +56,7 @@
     }[mode];
     g.innerHTML = `<form class="card" novalidate>
       <div class="mark" aria-hidden="true"></div>
-      <h1>${T[0]}</h1><p>${T[1]}</p>
+      <h1>${T[0]}</h1><p>${mode === 'up' && from ? from + " is on here. Create a free account and you'll land on their profile." : T[1]}</p>
       <label for="mcem">Email</label><input id="mcem" type="email" autocomplete="email" inputmode="email" required>
       ${mode !== 'reset' ? `<label for="mcpw">Password</label><div class="pwbox"><input id="mcpw" type="password" minlength="8" autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}" autocapitalize="off" autocorrect="off" spellcheck="false" required><button class="eye" type="button" aria-controls="mcpw">Show</button></div>` : ''}
       <div class="row"><button class="btn" type="submit">${T[2]}</button></div>
