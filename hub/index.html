@@ -3449,7 +3449,7 @@ function dyRow(r){const L=dayL(dyDay()),q=t=>'“'+esc(t.length>90?t.slice(0,88)
  if(r.k==='hab'){const h=dyHabits().find(h=>h.key===r.id);return{z:'dojo',go:h&&!h.dn,b:esc(r.n),s:h&&h.dn?'Already ticked':'Tick it off'}}
  if(r.k==='spend'&&r.v>=15&&(L.sp||[]).some(x=>Math.abs(+x.a-r.v)<.01&&x.c===dyCat(r.t)))return{z:'vault',b:`Spent ${money(r.v)}`,s:'Already logged'};
  if(r.k==='spend')return on('vault')&&vMod(today()).spend?{z:'vault',go:1,b:`Spent ${money(r.v)}`,s:dyCat(r.t)}:{z:'vault',b:`Spent ${money(r.v)}`,s:'Spending is off in the Vault, so this is left out'};
- if(r.k==='act'){const l=dyDone(r);if(l)return{z:'forge',b:actName({type:r.ty,min:r.min||l.dur||0,km:r.km||0}),s:l.src==='strava'||l.sid?'Already in from Strava':'Already logged'}}
+ if(r.k==='act'){const l=dyDone(r);if(l)return{z:'forge',b:actName({type:r.ty,min:r.min||l.dur||0,km:r.km||0}),s:l.sid?'Already in from '+(SRCN[l.src]||'Strava'):'Already logged'}}
  if(r.k==='act')return{z:'forge',next:1,b:`${r.ty[0].toUpperCase()+r.ty.slice(1)}${r.km?' '+r.km+' km':''}${r.min?' · '+r.min+' min':''}`,s:(r.said?q(r.said)+'. ':'')+'You check it, then save'};
  if(r.k==='made')return{z:'forge',next:1,b:esc(r.n)+(r.min?` · ${r.min} min`:''),s:'Saved. Open it to add your sets'};
  if(r.k==='lift'&&!r.sp&&!owedQ(DYD)){const l=((get('tb.v2')||{}).logs||[]).filter(l=>l&&!l.sample&&!l.quick&&!l.unseen&&l.date===dyDay()&&lgKind(l)==='gym').pop();if(l)return{z:'forge',next:1,had:1,b:'Goes with '+esc(stName(l.name)),s:(r.t?q(r.t)+'. ':'')+'That session is already logged'}}
@@ -3557,7 +3557,7 @@ function ownLog(T,did,note){return tbWrite(tb=>{if(T.fallback.clearSample){tb.lo
  const L={...JSON.parse(JSON.stringify(T.fallback.log)),id:Date.now(),date:today(),at:new Date().toISOString(),...(note?{notes:note}:{})},x=did.km?did.km+' km':did.min?did.min+' min':'';if(did.min)L.dur=did.min;
  if(x){delete L.planned;(L.ex||[]).forEach(e=>e.sets.forEach(z=>{if(/km|min|done/i.test(String(z[1]))||!+z[1])z[1]=x}))}
  tb.logs=[...(tb.logs||[]),L];tb.active=T.fallback.active;put('tb.today',afterOne(T));forgeAgain();return L})}
-async function pastLog(b,a,label){if(!QBUSY&&QW.mi==null){const tw=ownTwin(a);if(tw){QBUSY=1;const P=QW.rep&&tw.pid==='other'&&a.date===tday()?stPlan():null;if(P)stReplaced(P,tw);ownJoin(tw,[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · '));QW.km='';QW.kmo=0;QW.day=0;QW.early=0;QW.note='';QW.rep=0;afterLog(b,stName(tw.name)+', same one as Strava',{extra:P?'':tw.xt||'',back:a.date<tday()});return}}
+async function pastLog(b,a,label){if(!QBUSY&&QW.mi==null){const tw=ownTwin(a);if(tw){QBUSY=1;const P=QW.rep&&tw.pid==='other'&&a.date===tday()?stPlan():null;if(P)stReplaced(P,tw);ownJoin(tw,[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · '));QW.km='';QW.kmo=0;QW.day=0;QW.early=0;QW.note='';QW.rep=0;afterLog(b,stName(tw.name)+', same one as '+(SRCN[tw.src]||'Strava'),{extra:P?'':tw.xt||'',back:a.date<tday()});return}}
  if(!QBUSY&&a.date===tday()){const op=ownPick();if(op&&op.yes){QBUSY=1;ownLog(op.T,a,[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · '));QW.km='';QW.kmo=0;QW.note='';QW.mi=null;afterLog(b,stName(op.T.name),{});return}}
  if(!QBUSY&&a.date===tday()){const mp=misPick();if(mp&&mp.yes){QBUSY=1;misLog(mp.m,a,[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · '));QW.km='';QW.kmo=0;QW.note='';QW.mi=null;afterLog(b,stName(mp.m.name),{});return}}const ow=owedQ(a.date===tday()?0:a.date===addD(tday(),-1)?1:2),rep=!!QW.rep;if(QBUSY)return;QBUSY=1;const note=[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · ');let r=null;
  if(on('forge')&&(a.date<tday()||ow)){try{const f=await mount('forge',$('v-forge'));const fn=f&&f.contentWindow&&f.contentWindow.forgeLogPast;if(fn)r=fn({date:a.date,note,...(ow?{replaces:rep}:{}),activity:{type:a.type==='walk'?'other':a.type,name:a.type==='walk'?'Walk':'',mins:a.min,km:a.km||0}})}catch(e){r=null}
@@ -3725,7 +3725,7 @@ function hcData(d){const o={};try{
  const linked=new Set(logs.map(l=>String(l.sid||'')));
  const tr=logs.map(l=>{const sets=(l.ex||[]).reduce((t,x)=>t+(x.sets||[]).filter(z=>z&&z[2]).length,0),vol=(l.ex||[]).reduce((t,x)=>t+(x.sets||[]).reduce((u,z)=>u+(z&&z[2]?(parseFloat(z[0])||0)*(parseFloat(z[1])||0):0),0),0);
   const cardio=(l.ex||[]).filter(x=>(x.sets||[]).some(z=>/km|min/i.test(String(z[1]||'')))).map(x=>x.n+' '+(x.sets[0]||[])[1]);
-  const nt=[...(l.ex||[]).filter(x=>x.note).map(x=>x.n+': '+x.note),...(/^(Done as planned|Different workout$|Logged afterwards$|Synced from Strava)/.test(String(l.notes||'').trim())||!l.notes?[]:[l.notes])];
+  const nt=[...(l.ex||[]).filter(x=>x.note).map(x=>x.n+': '+x.note),...(/^(Done as planned|Different workout$|Logged afterwards$|Synced from (Strava|Garmin|Apple Health))/.test(String(l.notes||'').trim())||!l.notes?[]:[l.notes])];
   return {nt,n:String(l.name||'Session').replace(/^\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*(am|pm)?\s*-\s*/i,''),sets,vol:Math.round(vol),dur:l.dur||0,src:l.src==='strava'?'Strava':'',rep:l.replaced||'',lifts:(l.ex||[]).filter(x=>(x.sets||[]).some(z=>z&&z[2]&&parseFloat(z[0])>0)).map(x=>{const b=(x.sets||[]).filter(z=>z&&z[2]).reduce((m,z)=>Math.max(m,parseFloat(z[0])||0),0);return x.n+(b?' '+b+' kg':'')}),cardio}});
  (st.acts||[]).filter(a=>String(a.start_date_local||'').slice(0,10)===d&&!linked.has(String(a.id))).forEach(a=>tr.push({n:stLabel(a),src:'Strava',sets:0,vol:0,dur:Math.round((+a.moving_time||0)/60)}));
  (gm.acts||[]).filter(a=>a.start.slice(0,10)===d).forEach(a=>{if(!tr.some(x=>x.src==='Strava'))tr.push({n:gmLabel(a),src:'Garmin',sets:0,vol:0,dur:Math.round((+a.dur||0)/60)})});
@@ -4198,6 +4198,8 @@ function ownJoin(L0,note){tbWrite(tb=>{const L=tb.logs.find(l=>l.id===L0.id);if(
 function stDecide(a){const k=stKind(a.sport_type||a.type),tb=get('tb.v2')||{},t=today();if((tb.logs||[]).some(l=>String(l.sid)===String(a.id)))return null;
  const mine=(tb.logs||[]).filter(l=>!l.sample&&l.date===t&&!l.sid&&l.pid!=='other').pop();
  const T2=stPlan();if(k==='gym'&&mine&&!(T2&&T2.two&&stPlanKind(T2)==='gym')){tbWrite(tb=>{const L=tb.logs.find(l=>l.id===mine.id);if(L){L.sid=a.id;if(!L.dur)L.dur=Math.round((+a.moving_time||0)/60);if(a.average_heartrate)L.hr=Math.round(a.average_heartrate);L.notes=(L.notes?L.notes+' · ':'')+'Strava '+stLabel(a)}});return {v:'attached',name:stName(mine.name)}}
+ // the watch's own copy of this run already ticked it off
+ if((tb.logs||[]).some(l=>l&&l.date===t&&l.src==='garmin'&&l.sid&&lgKind(l)===k&&oneRun((+a.distance||0)/1000,(+a.moving_time||0)/60,lgKm(l),+l.dur||0)))return null;
  const tw=stTwin(a,k);if(tw)return stJoin(a,tw);
  const Tm=stMissed(a,k),T=Tm||stPlan(),miss=Tm&&Tm.miss;if(!T||T.rest&&T.date===t&&stPlanKind(T)!==k)return {v:'extra',L:stLogExtra(a),k,rest:!trainDay(S.R.wk,t)};
  const pk=stPlanKind(T),pn=stName(T.name);
@@ -4232,17 +4234,18 @@ function stShow(a,res){const t=today(),need=gateOn(G,t)&&!hasPic(G,t,'train'),kn
  P.innerHTML=head+body+`<div style="margin-top:14px">${acts}</div>`;P._a=a;P._r=res;P._h=head;$('strc').hidden=false}
 // comes before the plain photo prompt (nextSnap waits for it), because it asks for the photo itself
 function strNext(){if(typeof modalUp==='function'&&modalUp())return;const x=STQ.shift();if(x)stShow(x.a,x.res)}
-// yesterday's run, ride or swim that only reached the app today (it wasn't opened last night): tick off yesterday's session on the plan
+// a run, ride or swim from the last six days that only reached the app today (it wasn't opened since): tick off that day's session on the plan
 // instead of asking "did you do it?". Gym sessions still ask, because Strava doesn't know the weights
-async function stYesterday(cur){const Y=addD(today(),-1),seen=get(STR_SEEN)||{},L=(cur.acts||[]).filter(a=>a.start_date_local.slice(0,10)===Y&&!a.manual&&(+a.moving_time||0)>=600&&!seen[a.id]&&/^(run|ride|swim)$/.test(stKind(a.sport_type||a.type)));if(!L.length||!on('forge')||DEMO)return;
- const f=await mount('forge',$('v-forge')),w=f&&f.contentWindow;if(!w||!w.forgeOpenOn||!w.forgeLogPast)return;const got=[],nw={};
+async function stYesterday(cur){const Y=addD(today(),-1),F=addD(today(),-6),dy=a=>a.start_date_local.slice(0,10),seen=get(STR_SEEN)||{},L=(cur.acts||[]).filter(a=>dy(a)<=Y&&dy(a)>=F&&!a.manual&&(+a.moving_time||0)>=600&&!seen[a.id]&&/^(run|ride|swim)$/.test(stKind(a.sport_type||a.type))).sort((a,b)=>a.start_date_local<b.start_date_local?-1:1);if(!L.length||!on('forge')||DEMO)return;
+ const f=await mount('forge',$('v-forge')),w=f&&f.contentWindow;if(!w||!w.forgeOpenOn||!w.forgeLogPast)return;const got=[],nw={};let old=false;
  for(const a of L){const tb=get('tb.v2')||{},k=stKind(a.sport_type||a.type);nw[a.id]=Date.now();if((tb.logs||[]).some(l=>String(l.sid)===String(a.id)))continue;
-  const x=w.forgeOpenOn(Y).find(o=>stPlanKind(o)===k);if(!x)continue;const r=w.forgeLogPast({date:Y,week:x.week,day:x.day,note:'Synced from Strava · '+stLabel(a),advance:true,sid:a.id,mins:Math.round((+a.moving_time||0)/60),hr:Math.round(+a.average_heartrate||0),did:stAmt(a)});if(r&&r.ok)got.push(x.name)}
- put(STR_SEEN,{...(get(STR_SEEN)||{}),...nw});if(got.length){SYNC.scan();render();toast('<b>Yesterday ticked off</b>'+esc(got.join(' and '))+' matched from Strava','forge')}}
+  const d=dy(a),km=(+a.distance||0)/1000;if((tb.logs||[]).some(l=>l&&!l.sample&&l.date===d&&!l.sid&&!l.own&&lgKind(l)===k))continue;
+  const x=w.forgeOpenOn(d).find(o=>stPlanKind(o)===k&&(d===Y||!stGoal(o).km||!km||km>=stGoal(o).km*.6));if(!x)continue;const r=w.forgeLogPast({date:d,week:x.week,day:x.day,note:'Synced from Strava · '+stLabel(a),advance:true,sid:a.id,mins:Math.round((+a.moving_time||0)/60),hr:Math.round(+a.average_heartrate||0),did:stAmt(a)});if(r&&r.ok)got.push(x.name),old=old||d!==Y}
+ put(STR_SEEN,{...(get(STR_SEEN)||{}),...nw});if(got.length){SYNC.scan();render();toast(`<b>${old?'Ticked off':'Yesterday ticked off'}</b>`+esc(got.join(' and '))+' matched from Strava','forge')}}
 // first open of the day: the plan on this phone can still be the last day you looked. Wait for the Forge to say what today is before matching a run to it
-function stAfterSync(cur){const go=c=>{try{stFresh(c)}finally{stYesterday(c).catch(()=>{})}},T=get('tb.today');
- if(DEMO||!on('forge')||!get('tb.v2')||!T||T.date===tday())return go(cur);
- forgeFresh();let done=0;const once=()=>{if(done)return;done=1;go(getSt());render()};Promise.resolve(FFP).then(once,once);setTimeout(once,8000)}
+const planOld=()=>{const T=get('tb.today');return!DEMO&&on('forge')&&!!get('tb.v2')&&!!T&&T.date!==tday()};
+function planReady(){if(!planOld())return Promise.resolve();forgeFresh();return Promise.race([Promise.resolve(FFP).catch(()=>{}),new Promise(ok=>setTimeout(ok,8000))])}
+function stAfterSync(cur){const go=c=>{try{stFresh(c)}finally{stYesterday(c).catch(()=>{})}};if(!planOld())return go(cur);planReady().then(()=>{go(getSt());render()})}
 function stFresh(cur){const t=today(),seen=get(STR_SEEN)||{},fresh=(cur.acts||[]).filter(a=>a.start_date_local.slice(0,10)===t&&!a.back&&!a.late&&!seen[a.id]);if(!fresh.length)return;
  STHOLD=1;try{fresh.forEach(a=>{const res=stDecide(a);if(res&&res.v==='wait')return;seen[a.id]=Date.now();if(res)STQ.push({a,res})});put(STR_SEEN,seen);SYNC.scan();strNext()}finally{STHOLD=0}render()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-stc]');if(!b)return;const P=$('strcp'),a=P._a,res=P._r,act=b.dataset.stc,t=today();
@@ -4627,7 +4630,7 @@ async function hkSync(force){const N=NAT();if(!N||GMBUSY||DEMO||!hkOn()||!SYNC.a
   // two apps can both save one workout to Apple Health: keep the watch's own copy, once
   const at=a=>({t0:a.start,min:(+a.dur||0)/60}),own=a=>/garmin|watch|whoop|oura|coros|polar|suunto/i.test(a.app||'')?0:1,L=[];
   (r.activities||[]).slice().sort((a,b)=>own(a)-own(b)||String(a.id).localeCompare(String(b.id))).forEach(a=>{if(!L.some(x=>sameW(at(x),at(a)))&&!cur.acts.some(x=>String(x.id)!==String(a.id)&&sameW(at(x),at(a))))L.push(a)});
-  const n=gmAdd(cur,L);gmDays(cur,r.days);cur.last=Date.now();cur.wait=0;if(!cur.sf)cur.sf=today();put(GK,cur);gmNights(cur);SYNC.scan();GMBUSY=0;
+  const n=gmAdd(cur,L);gmDays(cur,r.days);cur.last=Date.now();cur.wait=0;if(!cur.sf)cur.sf=today();put(GK,cur);gmNights(cur);SYNC.scan();GMBUSY=0;gmRun();
   if(n.now&&!first)toast(`<b>From your watch</b>${n.now} new session${n.now===1?'':'s'} today`,'forge');render()}
  catch(e){GMBUSY=0;GMERR=e.message||'Sync failed';renderGarmin()}}
 async function hkSet(v){if(v){if(!await NAT().healthAsk()){toast('<b>Apple Health</b>isn\'t available on this device','engine');return}localStorage.setItem('mc.health','1');renderGarmin();await hkSync(true)}else{localStorage.removeItem('mc.health');renderGarmin();render()}}
@@ -4640,6 +4643,16 @@ function gmNights(cur){const v=getV();let ch=0;Object.entries(cur.days).forEach(
 // a planned gym session recorded in Garmin's own strength screen on an earlier day: the Forge ticks it off (recIn)
 async function gmForge(){if(!on('forge')||DEMO)return;const y=addD(today(),-6);if(!getGm().acts.some(a=>a.start.slice(0,10)>=y&&gmKind(a.type)==='gym'))return;
  try{const f=await mount('forge',$('v-forge')),w=f&&f.contentWindow;if(w&&w.forgeRecorded&&w.forgeRecorded()){SYNC.scan();render()}}catch(e){}}
+// today's planned run, ride or swim recorded by the watch and read straight from Garmin or Apple Health: tick it off, the same as one from Strava.
+// Strava goes first when it's connected, because it has the recap. An activity too short for the plan, or not the planned kind, stays as it was
+let GMRT=0;async function gmRun(){if(!on('forge')||DEMO)return;const t=today(),seen=()=>get(STR_SEEN)||{},L=getGm().acts.filter(a=>a&&a.start.slice(0,10)===t&&!a.manual&&!a.back&&!a.late&&!a.xt&&(+a.dur||0)>=600&&/^(run|ride|swim)$/.test(gmKind(a.type))&&!seen()['g'+a.id]);if(!L.length)return;
+ const st=getSt();if(stravaOn()&&st.athlete&&(STBUSY||Date.now()-(+st.last||0)>10*6e4)&&GMRT<4){GMRT++;setTimeout(gmRun,5000);return}GMRT=0;
+ await planReady();const got=[];
+ for(const g of L){const k=gmKind(g.type),a={id:String(g.id),start_date_local:g.start.replace(' ','T'),sport_type:{run:'Run',ride:'Ride',swim:'Swim'}[k],distance:+g.dist||0,moving_time:+g.dur||0,average_heartrate:+g.hr||0,name:g.name||''},km=a.distance/1000,done=()=>put(STR_SEEN,{...seen(),['g'+g.id]:Date.now()}),tl=((get('tb.v2')||{}).logs||[]).filter(l=>l&&!l.sample&&l.date===t&&lgKind(l)===k);
+  if(tl.some(l=>String(l.sid)===a.id||oneRun(km,a.moving_time/60,lgKm(l),+l.dur||0)||l.pid!=='other'&&!lgKm(l))){done();continue}
+  const Tm=stMissed(a,k),T=Tm||stPlan();if(!T||T.date!==t||T.rest&&!Tm||stPlanKind(T)!==k){done();continue}const go=stGoal(T);if(go.km&&km&&km<go.km*.6||!go.km&&go.min&&a.moving_time/60<go.min*.6){done();continue}
+  const n=SRCN.garmin,X=stLogPlan(a,T);if(X)tbWrite(tb=>{const l=tb.logs.find(l=>l.id===X.id);if(l){l.src='garmin';l.notes='Synced from '+n+' · '+stLabel(a)}});done();if(X)got.push(stName(T.name))}
+ if(got.length){SYNC.scan();render();toast(`<b>${esc(got.join(' and '))} ticked off</b>from ${SRCN.garmin}`,'forge')}}
 async function gmSync(force){if(hkOn())return hkSync(force);if(GMBUSY||DEMO||!gmIsOwner()||!window.MC_SB||!SYNC.adapter)return;const g=getGm();if(!force&&(Date.now()-g.last<GM_EVERY||Date.now()<g.wait))return;
  GMBUSY=1;GMERR='';renderGarmin();
  try{const since=GMBACK?addD(today(),-89):g.last&&g.acts.length?addD(ymd(new Date(g.last)),-1):addD(today(),-14),r=await gmCall('sync',{since});
@@ -4647,7 +4660,7 @@ async function gmSync(force){if(hkOn())return hkSync(force);if(GMBUSY||DEMO||!gm
   if(!r.ok){const e=new Error(r.j.error||'Garmin sync failed ('+r.status+')');e.code=r.j.code;e.wait=+r.j.retryAfter||0;throw e}
   const cur=getGm(),n=gmAdd(cur,r.j.activities);gmDays(cur,r.j.days);cur.last=Date.now();if(!cur.sf)cur.sf=today();const more=r.j.schema===2&&cur.v!==2&&!r.j.rateLimited&&!GMBACK;if(GMBACK&&!r.j.rateLimited)cur.v=2;GMBACK=more?1:0;cur.wait=r.j.rateLimited?Date.now()+(+r.j.retryAfter||900)*1e3:0;
   const o=gmOwn();if(o&&o.st&&(r.j.keyDaysLeft!=null||r.j.keyExpires)){o.st.keyExpires=r.j.keyExpires||o.st.keyExpires;o.st.keyDaysLeft=r.j.keyDaysLeft==null?o.st.keyDaysLeft:+r.j.keyDaysLeft;o.st.reachable=true;o.st.code='';gmSaveOwn(o)}
-  put(GK,cur);gmNights(cur);SYNC.scan();GMBUSY=0;gmForge();if(r.j.rateLimited)GMERR='Garmin is busy, so part of this sync waits for later';
+  put(GK,cur);gmNights(cur);SYNC.scan();GMBUSY=0;gmForge();gmRun();if(r.j.rateLimited)GMERR='Garmin is busy, so part of this sync waits for later';
   if(n.now)toast(`<b>Garmin synced</b>${n.now} new session${n.now===1?'':'s'} today`,'forge');render();if(more)gmSync(true)}
  catch(e){GMBUSY=0;GMBACK=0;GMERR=e.message||'Sync failed';if(e.code==='rate_limited'){const cur=getGm();cur.wait=Date.now()+(e.wait||900)*1e3;put(GK,cur);GMERR='Garmin is busy. Trying again later.'}
   if(e.code==='key_invalid'){const o=gmOwn();if(o&&o.st){o.st.reachable=false;o.st.code='key_invalid';gmSaveOwn(o)}}renderGarmin()}}

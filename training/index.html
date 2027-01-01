@@ -511,7 +511,7 @@ const inRun=l=>!S.active.run||l.pid!==S.active.pid||(l.at||l.date)>S.active.run;
 const isRd=(l,p,w,i)=>!!l.rd&&l.rd.p===p.id&&l.rd.w===w&&l.rd.i===i&&(!S.active.run||p.id!==S.active.pid||(l.at||l.date)>S.active.run);
 const doneIn=(p,w,i)=>S.logs.some(l=>l.pid===p.id&&l.week===w&&l.day===i&&inRun(l)||isRd(l,p,w,i));
 // a person's own words only, not the notes the app writes itself
-const own=n=>{const s=String(n||'').trim();return /^(Done as planned|Different workout$|Logged afterwards$|Synced from Strava)/.test(s)?'':s};
+const own=n=>{const s=String(n||'').trim();return /^(Done as planned|Different workout$|Logged afterwards$|Synced from (Strava|Garmin|Apple Health))/.test(s)?'':s};
 function bests(logs=S.logs){const b={};logs.forEach(L=>!L.planned&&L.ex.forEach(x=>x.sets.forEach(s=>{const w=parseFloat(s[0]),r=parseInt(s[1]);if(s[2]&&w>0&&r>0&&r<=12){const v=e1(w,r);if(!b[x.n]||v>b[x.n].v)b[x.n]={v,w,r,date:L.date}}})));return b}
 const vol=L=>L.ex.reduce((t,x)=>t+x.sets.reduce((a,s)=>a+(s[2]?(parseFloat(s[0])||0)*(parseInt(s[1])||0):0),0),0);
 const setsDone=L=>L.ex.reduce((t,x)=>t+x.sets.filter(s=>s[2]).length,0);
