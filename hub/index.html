@@ -1144,8 +1144,10 @@ const byDay=(o,n,mix)=>{const x={...(o||{})};Object.entries(n||{}).forEach(([k,v
  idsMix=(a,b)=>Array.isArray(a)&&Array.isArray(b)?[...new Set([...a,...b])]:b||a,
  rowsMix=(o,n,key)=>{const N=Array.isArray(n)?n:[],h=new Set(N.map(key));return[...N,...(Array.isArray(o)?o:[]).filter(x=>x&&!x.sample&&!h.has(key(x)))]},
  onlyClash=(ok,mix)=>({c:1,ok,sig:canon,mix:(l,r,rNew)=>rNew?mix(l,r):mix(r,l)});
-MERGE['tb.v2']=onlyClash(v=>!!v&&Array.isArray(v.logs),(o,n)=>{const real=[...o.logs,...n.logs].some(l=>l&&!l.sample),nl=real?n.logs.filter(l=>l&&!l.sample):n.logs;
- return{...o,...n,logs:rowsMix(o.logs,nl,l=>String(l.id||l.date+l.name)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(+a.id||0)-(+b.id||0)),bw:rowsMix(o.bw,n.bw,b=>b.date).sort((a,b)=>a.date<b.date?-1:1),...(o.tests||n.tests?{tests:rowsMix(o.tests,n.tests,x=>String(x.id))}:{})}});
+MERGE['tb.v2']=onlyClash(v=>!!v&&Array.isArray(v.logs),(o,n)=>{let real=[...o.logs,...n.logs].some(l=>l&&!l.sample),nl=real?n.logs.filter(l=>l&&!l.sample):n.logs;
+ // both devices can pull the same Strava activity in before they see each other: it's one session, and the copy with weights in it wins
+ const lf=l=>(l.ex||[]).reduce((m,e)=>m+(e.sets||[]).filter(z=>z&&z[2]&&+z[0]>0).length,0),sd=new Map(nl.filter(l=>l&&l.sid).map(l=>[String(l.sid),l])),ol=o.logs.filter(l=>{const t=l&&l.sid&&sd.get(String(l.sid));if(!t||t.id===l.id)return true;if(lf(l)<=lf(t))return false;nl=nl.filter(x=>x!==t);return true});
+ return{...o,...n,logs:rowsMix(ol,nl,l=>String(l.id||l.date+l.name)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(+a.id||0)-(+b.id||0)),bw:rowsMix(o.bw,n.bw,b=>b.date).sort((a,b)=>a.date<b.date?-1:1),...(o.tests||n.tests?{tests:rowsMix(o.tests,n.tests,x=>String(x.id))}:{})}});
 // posts and sleep/activities: one made on a phone with no signal must not vanish because another device saved in the meantime. Deleted posts are
 // remembered (PDK), so an older copy can't bring one back
 const PDK='hub.proofdel.v1';
