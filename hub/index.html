@@ -2095,7 +2095,7 @@ const UPMAX=1728e5,upWait=p=>!!p.up&&!p.img&&Date.now()-p.at<UPMAX;let UPB=0;
 const upSoon=(p,s)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('slow')),s*1000))]); // one bar of signal can hang for minutes
 
 async function upRetry(){if(UPB||DEMO||!AS||!ME||navigator.onLine===false)return;const Q=myProofs().filter(p=>p.up);if(!Q.length)return;UPB=1;let n=0;
- try{for(const q of Q){const v=q.img?null:await picGet('up-'+q.id);if(!v){if(q.img||!upWait(q)){upSet(q.id);n=n||-1}continue}
+ try{for(const q of Q){const v=q.img?null:await picGet('up-'+q.id);/* the picture may be on their other device, still without signal: leave it a week before giving up */if(!v){if(q.img||Date.now()-q.at>6048e5){upSet(q.id);n=n||-1}continue}
   let id='';try{id=(await upSoon(DB.upload(dataToBlob(v),upVis(q.vis)),90)).id}catch(e){break}
   if(!id)break;if(upSet(q.id,id))n=Math.max(n,0)+1;picDel('up-'+q.id)}}finally{UPB=0}
  if(n){pushFeed();render(true);renderWire();if(n>0)toast(`<b>${n===1?'Your photo is':n+' photos are'} up</b>${n===1?'It was':'They were'} waiting for signal`,'hq')}}
