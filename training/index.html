@@ -1650,6 +1650,8 @@ function recIn(){if(QUIET||!S||!S.active||LIV||S.logs.some(l=>l.sample))return 0
   if(c.back)L.back=1;if(c.late)L.late=1;S.logs.push(L);S.logs.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.id-y.id);S.rec=[...(S.rec||[]),String(g.id)].slice(-40);delete S.drafts[dkey()];
   if(d===addDay(T,-1))S.catchDone=d;if(was.week===o.week&&was.day===o.day)advance();else{a.week=was.week;a.day=was.day}n++})}catch(e){console.error('rec',e)}if(n){OPEN={};save()}return n}
 window.forgeDoDay=(w,i)=>{const a=S.active,p=prog();if(!p||a.complete||a.week!==w||!daysFor(p,w)[i])return;TDV=null;a.day=i;a.go=logDay();OPEN={};save();show('today');scrollTo(0,0)};
+// said "tomorrow's run", done today: bring tomorrow's session forward, when nothing of today's is still to do. ty: run, ride, swim or nothing
+window.forgeAhead=ty=>{const p=prog(),a=S.active,T=logDay(),wd=(pd(T).getDay()+6)%7;if(!p||a.complete||wd===6||!byDay(p)(a.week)||catchUp()||owed())return false;const rx={run:/\brun|\bkm\b|tempo|interval|strides|hills/i,ride:/\bride|cycl|bike/i,swim:/swim/i}[ty],ds=daysFor(p,a.week),i=ds.findIndex((d,i)=>WDI(d[0])===wd+1&&!doneIn(p,a.week,i)&&(!rx||rx.test(d[0])&&!spGym(exsFor(p,a.week,i))));if(i<0)return false;forgeDoDay(a.week,i);publishToday();return true};
 window.forgeRecorded=()=>{const n=recIn();if(n&&!$('dlg').open)try{show(VIEW)}catch(e){}return n};
 const recCard=()=>S.logs.map((l,k)=>l.rec&&l.planned&&l.date>=addDay(logDay(),-2)?`<button class="nx rcd" data-act="edit" data-k="${k}"><span><small>✓ Done ${esc(WDN[(pd(l.date).getDay()+6)%7])} · Garmin, ${+l.dur} min</small>${esc(sName(l.name))}</span><b>Add weights</b></button>`:'').join('');
 // ---------- log a past or other session ----------
@@ -1772,6 +1774,8 @@ window.forgeSaid=o=>{o=o||{};const T=logDay(),date=/^\d{4}-\d\d-\d\d$/.test(o.da
   if(D){let add=0;X.ex.forEach(x=>{const e=D.ex.find(e=>e.n===x.n);if(!e){D.ex.push(x);add++}else if(!e.sets.some(z=>+z[0]>0)&&x.sets.some(z=>+z[0]>0)){e.sets=x.sets;add++}});if(note&&!String(D.notes||'').includes(note)){D.notes=[own(D.notes).trim(),note].filter(Boolean).join('\n');add++}
    if(add){save();if(!QUIET){try{show(VIEW)}catch(e){}}}return{ok:true,id:D.id,name:sName(D.name),min:D.dur||0,from:'had',old:true,had:1,add}}}
  if(!L){let pl=null;const w=owed(date);if(w){const p=byId(w.p),E=exsFor(p,w.w,w.i),hit=X.ex.filter(x=>E.some(e=>e.n===x.n)).length;if(o.any&&!key||(key?spFits(key,sName(w.n),E):spGym(E)&&(!X.ex.length||hit>=Math.min(E.length,X.ex.length)*.6)))pl=w}
+  // "my run this morning and my gym tonight": the run is first on the plan, but the gym they mean is the other one today
+  if(!pl&&!key&&!o.any&&w&&date===T){const p=byId(w.p),t=todayPlan(),G=t.list.filter(i=>i!==w.i&&!doneIn(p,w.w,i)).filter(i=>{const E=exsFor(p,w.w,i);return spGym(E)&&(!X.ex.length||X.ex.filter(x=>E.some(e=>e.n===x.n)).length>=Math.min(E.length,X.ex.length)*.6)});if(G.length===1)pl={p:p.id,w:w.w,i:G[0]}}
   if(!pl&&key&&!S.active.complete){const p=prog(),a=S.active,ds=daysFor(p,a.week),i=ds.findIndex((d,i)=>spKey(sName(d[0]))===key&&!doneIn(p,a.week,i));if(i>=0&&S.logs.some(l=>!l.sample))pl={p:p.id,w:a.week,i}}
   let r;if(pl){const E=exsFor(byId(pl.p),pl.w,pl.i),Z=E.map(e=>({n:e.n,sets:spSets(e)}));r=logPast({date,pid:pl.p,week:pl.w,day:pl.i,advance:true,note:' '});if(!r.ok)return r;L=S.logs.find(l=>l.id===r.id);L.ex=Z;from='plan'}
   else{const pv=key?S.logs.filter(l=>!l.sample&&!l.quick&&(l.ex||[]).length&&(spKey(l.name)===key||l.sk===key)&&l.date<=date).pop():null;
@@ -2751,8 +2755,8 @@ function publishDay(cu){const p=prog();if(!p)return;const a=S.active,T=logDay(),
  const E=exsNow();let dry=null;const keep=S,keepOpen=OPEN;
  try{QUIET=true;S=JSON.parse(JSON.stringify(S));dry=logPlanned()}catch(e){dry=null}finally{S=keep;OPEN=keepOpen;QUIET=false}
  // nothing on the plan today: the hub shows a rest day, not the next or a missed session as if it were due
- let rest=0;if(!any&&!keep.logs.some(l=>l.sample)){try{QUIET=true;S=JSON.parse(JSON.stringify(S));const t=todayPlan();rest=t.mode==='rest'||t.mode==='off'?1:0}catch(e){}finally{S=keep;QUIET=false}}
- const mis=missedOf(),tom=tomorrowOf(),snap={...base,...(tom?{tom}:{}),...(rest?{rest:1}:{}),...(mis.length?{mis}:{}),week:dry&&dry.ok?dry.log.week:a.week,state:'planned',name:dayName(p,a.week,a.day),mins:estMins(E),sample:S.logs.some(l=>l.sample),
+ let rest=0,ahead=0;if(!any&&!keep.logs.some(l=>l.sample)){try{QUIET=true;S=JSON.parse(JSON.stringify(S));const t=todayPlan();rest=t.mode==='rest'||t.mode==='off'?1:0;/* today's own sessions, all done on an earlier day (not skipped) */ahead=t.mode==='off'&&t.list.every(i=>doneIn(p,S.active.week,i))?1:0}catch(e){}finally{S=keep;QUIET=false}}
+ const mis=missedOf(),tom=tomorrowOf(),snap={...base,...(tom?{tom}:{}),...(rest?{rest:1}:{}),...(ahead?{ahead:1}:{}),...(mis.length?{mis}:{}),week:dry&&dry.ok?dry.log.week:a.week,state:'planned',name:dayName(p,a.week,a.day),mins:estMins(E),sample:S.logs.some(l=>l.sample),
   items:E.map(e=>({n:e.n,sets:e.sets,reps:e.reps,note:e.note})),summary:E.map(e=>e.n+' '+e.sets+'×'+e.reps).join(' · '),
   // Fallback when the Forge isn't loaded: push log into tb.v2.logs (new id and date), set tb.v2.active to active, and if clearSample drop sample logs and bw.
   fallback:dry&&dry.ok?{log:dry.log,active:dry.active,clearSample:dry.clearSample}:null};
