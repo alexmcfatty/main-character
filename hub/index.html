@@ -3445,13 +3445,14 @@ function dyRow(r){const L=dayL(dyDay()),q=t=>'“'+esc(t.length>90?t.slice(0,88)
  if(r.k==='act'){const l=dyDone(r);if(l)return{z:'forge',b:actName({type:r.ty,min:r.min||l.dur||0,km:r.km||0}),s:l.src==='strava'||l.sid?'Already in from Strava':'Already logged'}}
  if(r.k==='act')return{z:'forge',next:1,b:`${r.ty[0].toUpperCase()+r.ty.slice(1)}${r.km?' '+r.km+' km':''}${r.min?' · '+r.min+' min':''}`,s:(r.said?q(r.said)+'. ':'')+'You check it, then save'};
  if(r.k==='made')return{z:'forge',next:1,b:esc(r.n)+(r.min?` · ${r.min} min`:''),s:'Saved. Open it to add your sets'};
+ if(r.k==='lift'&&!r.sp&&!owedQ(DYD)){const l=((get('tb.v2')||{}).logs||[]).filter(l=>l&&!l.sample&&!l.quick&&!l.unseen&&l.date===dyDay()&&lgKind(l)==='gym').pop();if(l)return{z:'forge',next:1,had:1,b:'Goes with '+esc(stName(l.name)),s:(r.t?q(r.t)+'. ':'')+'That session is already logged'}}
  if(r.k==='lift')return{z:'forge',next:1,b:esc(r.sp?r.sp[0].toUpperCase()+r.sp.slice(1):r.any?'Your session':'Gym session')+(r.min?` · ${r.min} min`:''),s:r.t?q(r.t):'Makes the workout for you to check'};
  if(r.k==='plan')return{z:'forge',next:1,b:'Your session',s:'Opens it so you can mark it done'};
  if(r.k==='food')return on('lab')?{z:'lab',next:1,b:'Food',s:q(r.t)}:{z:'lab',b:'Food',s:'The Lab is off, so this is left out'};
  return{z:'hq',bad:1,b:'Not sure about this',s:q(r.said)}}
 function dyList(){DYR=dySay(QALL,dyHabits());const V=DYR.map(dyRow),n=V.filter(v=>v.go||v.next).length,b=$('qallb');const el=$('qallp');if(!el)return;
  el.innerHTML=V.map((v,i)=>`<div class="dyr${v.go||v.next?'':' no'}" style="--c:var(--${v.z})"><i aria-hidden="true">${v.go?'✓':v.next?'›':v.bad?'?':'–'}</i><span><b>${v.b}</b>${v.s?`<small>${v.s}</small>`:''}</span>${v.bad&&on('lab')?`<button type="button" class="btn g s" data-dyf="${i}">It's food</button>`:''}</div>`).join('');
- if(b){b.disabled=!n;b.textContent=!n?'Log it':V.some(v=>v.next)?V.some(v=>v.go)?'Log it, then check the rest':n===1&&DYR.some(r=>r.k==='lift')?'Make the workout':'Next':'Log '+(n===1?'it':n===2?'both':'all '+n)}}
+ if(b){b.disabled=!n;b.textContent=!n?'Log it':V.some(v=>v.next)?V.some(v=>v.go)?'Log it, then check the rest':n===1&&DYR.some(r=>r.k==='lift')?V.some(v=>v.had)?'Done':'Make the workout':'Next':'Log '+(n===1?'it':n===2?'both':'all '+n)}}
 function dySheet(){return qH('Log your day','hq')+`<p class="small muted" style="margin:0 0 10px">Everything in one go. Type it, or tap the mic on your keyboard and say it.</p><div class="qc" id="qalld" role="group" aria-label="Which day" style="margin-bottom:10px">${[0,1].map(i=>`<button type="button" data-dyd="${i}" aria-pressed="${DYD===i}" style="min-height:44px">${i?'Yesterday':'Today'}</button>`).join('')}</div><textarea id="qall" rows="3" maxlength="1200" aria-label="What did you do?" placeholder="${DYEX}">${esc(QALL)}</textarea><div id="qallp" aria-live="polite"></div><button class="btn wide" id="qallb" data-qallgo="1" disabled>Log it</button>`}
 document.addEventListener('input',e=>{if(e.target.id!=='qmn')return;const v=Math.round(num(e.target.value,1,1440));if(!v)return;const was=QW.min;QW.min=v;const b=document.querySelector('[data-qsave=work] .wl');if(b&&b.firstChild)b.firstChild.nodeValue=b.firstChild.nodeValue.replace(was+' min',v+' min')});
 const dyPick=i=>{DYD=i;document.querySelectorAll('[data-dyd]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.dyd===i))};
@@ -3479,7 +3480,7 @@ function dyLog(){const R=DYR.map(r=>({r,v:dyRow(r)})),done=[],t=today(),dt=dyDay
 const dyDrop=(x,add)=>{const L=allPend(),j=L.findIndex(y=>JSON.stringify(y)===JSON.stringify(x));if(j>=0)L.splice(j,1,...(add?[add]:[]));else if(add)L.push(add);put(ALLK,{d:today(),L});render()};
 // make the workout in the Forge from what was said. It waits on Today until it's been opened and saved. open: say so on the what's-next sheet now
 function dyMake(x,open){const td=tday(),dt=x.dt&&x.dt<td?x.dt:td;
- return mount('forge',$('v-forge')).then(f=>{const w=f&&f.contentWindow;if(!w||!w.forgeSaid)return;const r=w.forgeSaid({date:dt,sp:x.sp,min:x.min,any:x.any,t:x.t,note:x.nt});if(!r||!r.ok)return;dyDrop(x);SYNC.scan();render();if(open)flowOpen({made:r.id})}).catch(()=>{})}
+ return mount('forge',$('v-forge')).then(f=>{const w=f&&f.contentWindow;if(!w||!w.forgeSaid)return;const r=w.forgeSaid({date:dt,sp:x.sp,min:x.min,any:x.any,t:x.t,note:x.nt});if(!r||!r.ok)return;dyDrop(x);SYNC.scan();render();if(r.had){toast(r.add?`<b>Added to ${esc(r.name)}</b>that session was already logged`:`<b>${esc(r.name)} is already logged</b>nothing was added twice`,'forge');return}if(open)flowOpen({made:r.id})}).catch(()=>{})}
 // open the next part that needs a look: food goes to the Lab, training to the Forge or the workout sheet
 // what was opened from "Still to log" goes back there if it's closed without saving
 let DYH=null;const dyFn=d=>{const x=((get('hub.foodlog.v1')||{}).days||{})[d||today()];return x&&Array.isArray(x.entries)?x.entries.length:0};
