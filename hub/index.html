@@ -1751,7 +1751,8 @@ const TYPES=['run','ride','swim','walk','gym','sport','other'];
 function renderBody(){
  const v=DEMO?{a:DEMO.R.act,s:DEMO.R.slp}:{...getV(),a:vActs()},days=[...Array(7)].map((_,i)=>addD(today(),i-6));
  const sl=d=>(v.s.find(x=>x.date===d)||{}).h,mx=10;
- const wk=v.a.filter(a=>a.date>=days[0]);const km=wk.reduce((t,a)=>t+(+a.km||0),0),mins=wk.reduce((t,a)=>t+(+a.min||0),0);
+ const wk=v.a.filter(a=>a.date>=days[0]);// sessions logged in the Forge with no watch recording that day count here too
+ const fl=DEMO?[]:((get('tb.v2')||{}).logs||[]).filter(l=>l&&!l.sample&&!l.unseen&&l.date>=days[0]&&l.date<=today()&&!l.sid&&!l.rec&&!v.a.some(a=>a.date===l.date&&a.type===lgKind(l))),km=wk.reduce((t,a)=>t+(+a.km||0),0)+fl.reduce((t,l)=>t+lgKm(l),0),mins=wk.reduce((t,a)=>t+(+a.min||0),0)+fl.reduce((t,l)=>t+(+l.dur||0),0);
  $('body').innerHTML=`<div class="sh"><h2>Body data</h2><span class="small muted">From your watch, a file, or by hand</span></div>${(()=>{const rh=!hxOn()&&labOn('ready')?inl('ready'):'';return rh?`<div style="border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px">${rh}</div>`:''})()}
  <div style="display:flex;gap:24px;flex-wrap:wrap"><div><b class="hud" style="font-size:25px">${km.toFixed(1)}</b> <span class="muted small">km in 7 days</span></div><div><b class="hud" style="font-size:25px">${Math.round(mins)}</b> <span class="muted small">active minutes</span></div></div>
  ${hxOn()||on('engine')||!days.some(d=>+sl(d)>0)?'':`<div class="small muted" style="margin-top:10px">Sleep, last 7 nights (7 h or more earns XP)</div>
