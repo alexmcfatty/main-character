@@ -2668,19 +2668,19 @@ function publishWatch(){let on=0;try{on=localStorage.getItem('mc.watch.on')==='1
  try{QUIET=true;S=JSON.parse(JSON.stringify(S));const p=prog();if(p&&!S.active.complete){const Y=addDay(logDay(),-1);S.catchDone=Y; /* yesterday has its own screen on the watch, so today doesn't wait for its question */const t=todayPlan(),a=S.active,sk=a.sk&&a.sk.d===t.T?a.sk.l:[],end=addDay(t.T,6),mon=addDay(t.T,-t.wd);
   const GO={run:'START to run it',ride:'START to ride it',swim:'START to swim it',gym:'START to begin'};let size=2;
   const add=(d,w,i)=>{const day=!(d>end)&&daysFor(p,w)[i];if(!day)return;const E=exsFor(p,w,i),P=WK.plan(E);
-   P.forEach(x=>{const n=(P.length===1?sName(day[0]):x.n!=='Gym'?x.n:/[+&\/,]|\b(run|ride|bike|swim|brick)\b/i.test(sName(day[0]))?'Strength':sName(day[0])).replace(/[–—]/g,'-').slice(0,28).trim(),h=WK.head(x.L,x),V=WK.files(x,E,(n+' '+h).slice(0,39),d||t.T),r={id:(d||'next')+'-'+w+'-'+i+(x.k==='run'?'':'-'+x.k),d,k:x.k,n,h,p:GO[x.k],f:V[0][1]};
+   P.forEach(x=>{const n=(P.length===1?sName(day[0]):x.n!=='Gym'?x.n:/[+&\/,]|\b(run|ride|bike|swim|brick)\b/i.test(sName(day[0]))?'Strength':sName(day[0])).replace(/[–—]/g,'-').slice(0,28).trim(),h=WK.head(x.L,x),V=WK.files(x,E,(n.includes(h)?n:n+' '+h).slice(0,39),d||t.T),r={id:(d||'next')+'-'+w+'-'+i+(x.k==='run'?'':'-'+x.k),d,k:x.k,n,h,p:GO[x.k],f:V[0][1]};
     if(x.q)r.q=x.q;if(V.length>1)r.v=V.map((q,j)=>j?{n:q[0],f:q[1]}:{n:q[0]});const z=JSON.stringify(r).length+2;if(list.length>=20||size+z>54000)return;size+=z;list.push(r)})};
   const note=(d,h,n,id)=>list.push({id:d+'-'+id,d,k:'rest',h,n,z:1}),was=(d,w,i)=>{const x=S.logs.find(l=>isRd(l,p,w,i));note(d,x?'Swapped':'Done',sName(daysFor(p,w)[i][0]).slice(0,28),w+'-'+i)};
   const todo=t.list.filter(i=>!sk.includes(i)&&!doneIn(p,a.week,i));if(t.mode!=='done'||byDay(p)(a.week))todo.forEach(i=>add(t.T,a.week,i));
+  // yesterday's sessions: still there to start if they weren't done, say after an early rest day. A plan with nothing logged yet counts once it was on yesterday, or its own dates say so
+  {const real=S.logs.filter(l=>l.pid===p.id&&!l.sample&&inRun(l)),yw=t.wd?(t.early?a.week-1:a.week):wkMon(real,a.week)<mon?a.week:a.week-1,yd=(t.wd+6)%7;
+   if(byDay(p)(a.week)&&(real.length||a.since)&&(!(a.since>Y)||ownDates(p,a))&&yw>0&&byDay(p)(yw))daysFor(p,yw).forEach((x,i)=>{if(WDI(x[0])!==yd||(yw===a.week&&t.mode==='go'&&t.list.includes(i)))return;doneIn(p,yw,i)?was(Y,yw,i):add(Y,yw,i)})}
   if(byDay(p)(a.week)){const wk=(w,from,after)=>daysFor(p,w).map((x,i)=>[WDI(x[0]),i]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).forEach(([k,i])=>{if(k>after&&!todo.includes(i)&&!doneIn(p,w,i))add(addDay(from,k),w,i)});
    if(t.early)wk(a.week,addDay(mon,7),-1);else{wk(a.week,mon,t.wd);if(a.week<p.weeks){todo.length=0;wk(a.week+1,addDay(mon,7),-1)}}}
   else if(!todo.length)add('',a.week,a.day);
   if(byDay(p)(a.week)){t.list.filter(i=>doneIn(p,a.week,i)).forEach(i=>was(t.T,a.week,i));
    const nw=t.early?a.week:a.week+1,sun=addDay(mon,6);
-   for(let k=0;k<7;k++){const d=addDay(t.T,k);if(!list.some(x=>x.d===d)&&(d<=sun||(nw<=p.weeks&&byDay(p)(nw))))note(d,'Rest day','','rest')}
-   // yesterday's sessions: still there to start if they weren't done, say after an early rest day
-   const real=S.logs.filter(l=>l.pid===p.id&&!l.sample&&inRun(l)),yw=t.wd?(t.early?a.week-1:a.week):wkMon(real,a.week)<mon?a.week:a.week-1,yd=(t.wd+6)%7;
-   if(real.length&&!(a.since&&a.since>Y)&&yw>0&&byDay(p)(yw))daysFor(p,yw).forEach((x,i)=>{if(WDI(x[0])!==yd||(yw===a.week&&t.mode==='go'&&t.list.includes(i)))return;doneIn(p,yw,i)?was(Y,yw,i):add(Y,yw,i)})}
+   for(let k=0;k<7;k++){const d=addDay(t.T,k);if(!list.some(x=>x.d===d)&&(d<=sun||(nw<=p.weeks&&byDay(p)(nw))))note(d,'Rest day','','rest')}}
   list.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0)}}catch(e){}finally{S=keep;QUIET=q}
  try{const j=JSON.stringify(list);if(localStorage.getItem('mc.watch.v1')!==j)localStorage.setItem('mc.watch.v1',j)}catch(e){}}
 // tomorrow's sessions on a plan with named days, for the hub's evening card. null = can't say (a plan that runs in order)
