@@ -2777,7 +2777,7 @@ function watchIn(w){const at=(+w.e||0)*1000,m=String(w.id||'').match(/^(?:\d{4}-
  const had=S.logs.find(l=>l.pid===p.id&&l.week===wk&&l.day===di&&inRun(l));if(had&&!had.planned)return 'had';
  const fill=(e,sets,x)=>{x[2].forEach((s,j)=>{const o=sets[j]||(sets[j]=['','',0]);if(o[2]||!s[2])return;o[0]=noW(e.n)?'':num(s[0])||o[0];o[1]=+s[1]>0?String(+s[1]):o[1]!==''?o[1]:autoReps(e,j,o[0]);o[2]=1})};
  // logged with one tap as "done as planned": the watch knows what was really lifted
- if(had){X.forEach((x,k)=>{const e=E0[to[k]],q=e&&had.ex.find(z=>z.n===e.n);if(!q)return;const sets=x[2].map(()=>['','',0]);fill(e,sets,x);q.sets=sets;Object.assign(q,wu(x))});delete had.planned;had.wat=at;had.dur=mins;if(/^Done as planned/.test(had.notes||''))had.notes='';save();return 'log'}
+ if(had){X.forEach((x,k)=>{const e=E0[to[k]],q=e&&had.ex.find(z=>z.n===e.n);if(!q)return;const sets=x[2].map(()=>['','',0]);fill(e,sets,x);q.sets=sets;Object.assign(q,wu(x))});delete had.planned;delete had.unseen;had.wat=at;had.dur=mins;if(/^Done as planned/.test(had.notes||''))had.notes='';save();return 'log'}
  const was={week:a.week,day:a.day};a.week=wk;a.day=di;const D=draft(),E=exsNow(),seen=new Set();
  X.forEach((x,k)=>{const i=to[k];if(i>=0&&E[i]&&D.ex[i]){seen.add(i);fill(E[i],D.ex[i].sets,x);Object.assign(D.ex[i],wu(x))}});if(!D.t0)D.t0=at-mins*6e4;
  if(D.ex.some((x,i)=>!seen.has(i)&&x.sets.some(s=>!s[2]))){D.wd=1;a.week=was.week;a.day=was.day;save();return 'open'} // wd: the watch's part is done, so the watch doesn't ask for it again
