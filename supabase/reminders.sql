@@ -12,7 +12,7 @@ create table if not exists public.push_plan (
   days       jsonb not null default '{}'::jsonb,   -- {"2026-12-23": {"tr": "Run · 5 km easy", "at": "06:00", "done": false}}
   food       jsonb not null default '{}'::jsonb,   -- {"2026-12-23": [1,0,0,0]}  foods logged at breakfast, lunch, snack, dinner
   lab        boolean not null default true,        -- the Lab is switched on
-  t          jsonb not null default '{}'::jsonb,   -- today's state: {d, q:{std,sn,track}, streak, left, z:{zone:on}, ck:{k,n,m}}
+  t          jsonb not null default '{}'::jsonb,   -- today's state: {d, q:{std,sn,track}, streak, left, z:{zone:on}, ck:{k,n,m}, pw:{z,n,at} (photo waiting), chk (workout to check), hb:[done,due], pl (protein left, g)}
   opened_at  timestamptz,
   sent       jsonb not null default '{}'::jsonb,   -- written by the job: {"d": "2026-12-23", "k": ["food"]}
   updated_at timestamptz default now()
