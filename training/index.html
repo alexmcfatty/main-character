@@ -624,8 +624,9 @@ function dateRoll(p,mon){const a=S.active;if(!a.since||a.complete)return 0;if(p.
 function todayPlan(){const p=prog(),a=S.active,T=logDay(),wd=(pd(T).getDay()+6)%7,mon=addDay(T,-wd),real=S.logs.filter(l=>l.pid===p.id&&!l.sample&&inRun(l)),lab=byDay(p)(a.week);
  if(planOver(p,mon)&&a.go!==T)return{T,wd,ds:daysFor(p,a.week),mode:'rest',list:[],did:real.filter(l=>l.date===T),over:1};
  // a new calendar week: a named-day plan moves on to its next week, once yesterday's question is settled
- if(lab&&a.go!==T&&a.week<p.weeks&&!catchUp()&&mon>wkMon(real,a.week)&&!real.some(l=>l.week===a.week&&l.date>=mon)){a.week++;a.day=0;save()}
- if(lab&&a.go!==T&&!catchUp()){const w=dateRoll(p,mon);if(w){a.week=w;a.day=0;save()}}
+ const roll=lab&&a.go!==T&&!catchUp();
+ if(roll&&a.week<p.weeks&&mon>wkMon(real,a.week)&&!real.some(l=>l.week===a.week&&l.date>=mon)){a.week++;a.day=0;save()}
+ if(roll){const w=dateRoll(p,mon);if(w){a.week=w;a.day=0;save()}}
  const ds=daysFor(p,a.week);if(a.day>=ds.length)a.day=0;
  const sk=a.sk&&a.sk.d===T?a.sk.l:[],did=real.filter(l=>l.date===T);
  if(a.go===T)return{T,wd,ds,mode:'go',list:[a.day],did};
@@ -674,7 +675,7 @@ function dayView(){const p=prog(),X=fpWeeks(p),d=TDV,past=d<X.T,can=d>=addDay(X.
  <button class="btn ghost wide" data-act="tdv" data-n="0">Back to today</button></div></div>`}
 function today(){exList();if(TDV&&TDV!==logDay()){dayView();return}TDV=null;
  if(S.active.complete&&nextOf(prog())){doneCard();return}
- const cu=catchUp();if(cu&&S.active.go!==logDay()){catchScreen(cu);return}
+ const cu=cuNow();if(cu&&S.active.go!==logDay()){catchScreen(cu);return}
  const t=todayPlan();if(t.mode!=='train'&&t.mode!=='go'){restScreen(t);return}
  const p=prog(),a=S.active,ds=daysFor(p,a.week);
  const ph=phaseOf(p,a.week),D=draft(),E=exsNow(),[d,n]=counts();
@@ -1628,6 +1629,8 @@ function whenBox(){const d=whenDate(WHEN),c=WHEN==='today'?{}:creditFor(d,Date.n
 function catchUp(){const p=prog(),a=S.active;if(!p||a.complete||S.logs.some(l=>l.sample)||!S.logs.length)return null; /* no logs yet = brand new: nothing to catch up on */const T=logDay(),Y=addDay(T,-1);if(S.catchDone===Y||a.since&&a.since>Y||planOver(p)&&!(p.raceDate===Y||pd(T).getDay()===1))return null;
  const d=(daysFor(p,a.week)||[])[a.day];if(!d)return null;const yw=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][pd(Y).getDay()];if(!new RegExp('^'+yw+'\\b').test(d[0]))return null;
  if(S.logs.some(l=>!l.sample&&l.date===Y&&!l.xt)||doneIn(p,a.week,a.day))return null;return {date:Y,name:d[0]}}
+// moving on to a new week can turn up a question of its own: on Tuesday, Monday's session, when the app stayed shut all Monday
+const cuNow=()=>catchUp()||(todayPlan(),catchUp());
 let CUNO=false;
 function catchCard(c){const p=prog(),a=S.active,E=exsFor(p,a.week,a.day),B=(act,t,x)=>`<button class="btn wide${x?'':' ghost'}" data-act="${act}">${t}</button>`;
  return `<section class="box hero cuq"><div class="kick">Yesterday · ${esc(short(c.date))}</div><h2>${esc(sName(c.name))}</h2><div class="stats"><span><b>${E.length}</b>exercise${E.length===1?'':'s'}</span><span><b>~${estMins(E)}</b>min</span></div>
@@ -2732,7 +2735,7 @@ function tomorrowOf(){const keep=S;try{QUIET=true;S=JSON.parse(JSON.stringify(S)
   return daysFor(p,w).map((x,i)=>[x,i]).filter(([x,i])=>WDI(x[0])===k&&!doneIn(p,w,i)).slice(0,3).map(([x,i])=>{const E=exsFor(p,w,i),one=E.length===1?E[0]:null;return {n:sName(x[0]).slice(0,60),at:sPart(x[0]),mins:estMins(E),s:one?String(one.note||'').slice(0,90):E.slice(0,3).map(e=>e.n).join(', ').slice(0,90)}})}catch(e){return null}finally{S=keep;QUIET=false}}
 // while "did you do yesterday's?" is still open, the hub gets today's own session (or rest day) next to the question, not yesterday's again
 const settled=cu=>{S=JSON.parse(JSON.stringify(S));S.catchDone=cu.date;const q=QUIET;QUIET=true;try{todayPlan()}finally{QUIET=q}};
-function publishToday(){if(QUIET||!S||!S.active)return;publishWeek();publishWatch();const was=S,cu=catchUp();try{if(cu)settled(cu);publishDay(cu)}finally{S=was}}
+function publishToday(){if(QUIET||!S||!S.active)return;publishWeek();publishWatch();const was=S,cu=cuNow();try{if(cu)settled(cu);publishDay(cu)}finally{S=was}}
 function publishDay(cu){const p=prog();if(!p)return;const a=S.active,T=logDay(),any=S.logs.some(l=>!l.sample&&l.date===T&&!l.xt),tl=a.complete?{n:0,left:[]}:todayLeft(),more=any&&tl.n>1?tl.left:[];
  const base={v:1,updated:Date.now(),date:T,pid:p.id,program:p.name,week:a.week,weeks:p.weeks,day:a.day,doneToday:any&&!more.length,two:tl.n>1?tl:null,catchUp:cu,backdate:{yesterday:addDay(T,-1),creditLeft:Math.max(0,BACKCAP-S.logs.filter(l=>!l.sample&&l.back&&!l.late&&l.at&&logDay(Date.parse(l.at))>=addDay(T,-6)).length)},raceDate:a.raceDate||'',bp:bpList().filter(b=>!bpOver(b)).map(b=>({id:b.id,n:BPX[b.id].name,day:BPX[b.id].day,ok:bpHab(b.id)}))};
  if(a.complete){const nx=nextOf(p);try{localStorage.setItem('tb.today',JSON.stringify({...base,state:'block-complete',next:nx?{id:nx.id,name:nx.name,block:nx.block}:null}))}catch(e){}return}
