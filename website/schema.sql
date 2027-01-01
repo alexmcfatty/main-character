@@ -12,7 +12,7 @@
 --    Keys match localStorage exactly: tb.v2, ds.v1, sn.v1, ml.*, hub.*, wfplan.v1
 create table if not exists public.saves (
   user_id    uuid not null references auth.users on delete cascade,
-  key        text not null check (key ~ '^(tb\.|ds\.|sn\.|ml\.|hub\.|wfplan|sg\.)'),
+  key        text not null check (key ~ '^(tb\.|ds\.|sn\.|ml\.|hub\.|wfplan|sg\.|lg\.)'),  -- keep the same as SYNC_RX in hub/index.html: one refused row stops the whole backup
   value      text,                      -- the exact localStorage string; null = deleted
   at         bigint not null,           -- ms timestamp of the change on the device
   updated_at timestamptz not null default now(),
