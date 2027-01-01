@@ -2299,6 +2299,7 @@ $('live').addEventListener('focusin',e=>{if(e.target.dataset.lk!=null)setTimeout
 $('live').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.lk!=null)e.target.blur()});
 $('live').addEventListener('click',e=>{const t=e.target.closest('[data-lv]');if(!t||!LIV)return;const a=t.dataset.lv,D=draft(),E=exsNow(),i=+t.dataset.i,j=+t.dataset.j;
  if(a==='close'){liveClose();return}
+ /* the day or its exercises changed underneath: show what's there now rather than act on a set that's gone */if(LIV.k!==dkey()||t.dataset.i!=null&&(!D.ex[i]||!E[i]||t.dataset.j!=null&&!D.ex[i].sets[j])){liveDraw();return}
  if(a==='-'||a==='+'){const k=+t.dataset.k,s=D.ex[i].sets[j],n=E[i].n;let v=parseFloat(k?repsOf(E[i],s,j):s[0]);const d=k?1:step(n);if(!(v>=0))v=k?(a==='+'?0:1):isBW(n)?0:(BB(n)?unit()==='lb'?45:20:d*2)-(a==='+'?d:-d);v=Math.max(k?1:0,Math.round((v+(a==='+'?d:-d))*100)/100);liveSet(i,j,k,!k&&!v&&isBW(n)?'':k?String(v):v);try{navigator.vibrate?.(8)}catch(x){}
   const I=t.parentNode.querySelector('input');I.value=draft().ex[i].sets[j][k];I.classList.toggle('lng',I.value.length>3);I.classList.remove('dimv');if(!k&&$('lv-pl'))$('lv-pl').innerHTML=sideTxt(v);return}
  if(a==='r-'||a==='r+'){if(RT){RT.end=Math.max(Date.now()+1000,RT.end+(a==='r+'?15000:-15000));RT.len=Math.max(RT.len,RT.end-Date.now());tick();liveMem()}return}
