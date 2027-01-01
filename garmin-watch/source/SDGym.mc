@@ -670,11 +670,11 @@ class SDGymView extends WatchUi.View {
         UI.ring(dc, (c[0] as Number).toFloat() / ((c[1] as Number) > 0 ? c[1] as Number : 1), 4, UI.ORANGE);
         UI.text(dc, 130, 32, 19, false, h + ":" + t.min.format("%02d"), UI.GRAY, UI.MID, 0);
         UI.text(dc, 130, 80, 66, true, clockOf(total()), UI.WHITE, UI.MID, 0);
-        UI.stat(dc, 80, 142, 42, hr(), "HEART", UI.WHITE, 80);
-        UI.stat(dc, 180, 142, 42, clockOf(rest ? gym.restLeft() : gym.holding() ? gym.holdLeft() : gym.setTime()), rest ? "REST" : gym.holding() ? "HOLD" : "THIS SET", rest ? UI.BLUE : UI.WHITE, 90);
+        UI.stat(dc, 78, 138, 42, hr(), "HEART", UI.WHITE, 80);
+        UI.stat(dc, 174, 138, 42, clockOf(rest ? gym.restLeft() : gym.holding() ? gym.holdLeft() : gym.setTime()), rest ? "REST" : gym.holding() ? "HOLD" : "THIS SET", rest ? UI.BLUE : UI.WHITE, 90);
         UI.text(dc, 130, 198, 19, true, e[E_NAME] as String, UI.ORANGE, UI.MID, UI.px(166));
         UI.text(dc, 130, 219, 16, false, c[0] + " of " + c[1] + " sets", UI.GRAY, UI.MID, 0);
-        UI.button(dc, 330, UI.GREEN, rest ? :next : :check, 7);
+        UI.button(dc, 326, UI.GREEN, rest ? :next : :check, 7);
     }
 
     private function drawEnd(dc as Graphics.Dc) as Void {

@@ -158,11 +158,8 @@ class SDView extends WatchUi.View {
     function onHide() as Void { stopPolling(); }
 
     // ---------- drawing ----------
-    // each sport's colour comes from the server. Plain red is hard on the eyes as a block, so runs are a warmer one
-    private function tint(r as Dictionary) as Number {
-        var c = r["o"];
-        return !(c instanceof Number) ? UI.ORANGE : c == UI.RED ? 0xFF0055 : c as Number;
-    }
+    // each sport's colour comes from the server
+    private function tint(r as Dictionary) as Number { return r["o"] instanceof Number ? r["o"] as Number : UI.ORANGE; }
     // one of the day's sessions. The picked one is a solid block in its sport's colour, so what START does is never in doubt
     private function card(dc as Graphics.Dc, y as Number, h as Number, r as Dictionary, on as Boolean) as Void {
         var c = tint(r), off = r["z"] != null, ink = "run".equals(r["k"]) ? UI.WHITE : 0, n = r["n"] as String, head = r["h"] as String;
@@ -377,7 +374,7 @@ class SDView extends WatchUi.View {
             return;
         }
         var d = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT);
-        get({ "a" => "list", "r" => "0.8.0", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
+        get({ "a" => "list", "r" => "0.8.1", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
             Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON, method(:onList));
     }
 
