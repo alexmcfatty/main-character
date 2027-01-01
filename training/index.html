@@ -241,7 +241,7 @@ dialog.full.kb{padding-bottom:60vh}
 .fwas{margin-top:14px}.fwas .seg{display:grid;grid-template-columns:1fr 1fr;margin:0}.fwas p{margin-top:8px}
 .fwx{border-top:1px solid var(--line);padding:14px 0 4px;margin-top:16px}.fwx+.fwx{margin-top:6px}.fwn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}.fwn input{font-weight:600}
 .fwl{font-size:14px;color:var(--soft);margin-top:8px}
-.fwset{display:grid;grid-template-columns:20px minmax(0,1fr) 12px minmax(0,1fr) 44px;gap:6px;align-items:center;margin-top:6px}.fwset.c{grid-template-columns:20px minmax(0,1fr) 44px}.fwset>span,.fwset>i{font-style:normal;text-align:center;color:var(--soft);font-size:14px}.fwset.nd input,.fwset.nd>span{opacity:.45}
+.lvcam{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 0;padding:10px 14px;border-radius:16px;border:1.5px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--ink);text-align:left}.lvcam svg{width:30px;height:30px;flex:none;color:var(--gold)}.lvcam b{display:block;font-size:17px}.lvcam small{display:block;font-size:14px;color:var(--soft)}.fwset{display:grid;grid-template-columns:20px minmax(0,1fr) 12px minmax(0,1fr) 44px;gap:6px;align-items:center;margin-top:6px}.fwset.c{grid-template-columns:20px minmax(0,1fr) 44px}.fwset>span,.fwset>i{font-style:normal;text-align:center;color:var(--soft);font-size:14px}.fwset.nd input,.fwset.nd>span{opacity:.45}
 .fwd{background:none;border:0;color:var(--soft);font-size:22px;line-height:1;min-width:44px;min-height:44px;padding:0;border-radius:10px}.fwd.s{font-size:14px;font-weight:600;color:var(--red);padding:0 6px}
 .exf{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:4px}.exn{min-height:56px}
 .lnote{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--gold);background:var(--goldbg);border-radius:0 10px 10px 0;padding:8px 12px;margin-top:10px;min-height:44px}.lnote small{display:block;font-size:13px;color:var(--soft)}.lnote span{display:block;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
@@ -249,7 +249,7 @@ dialog.full.kb{padding-bottom:60vh}
 .nl{display:grid}.nl button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;min-height:48px}.nl button:first-child{border-top:0}.nl small{display:block;font-size:13px;color:var(--soft)}.nl b{display:block}.nl span{display:block;font-size:15px;line-height:1.45;color:var(--soft);overflow-wrap:anywhere}#nq{width:100%;min-height:46px;padding:8px 12px;margin:10px 0 2px}
 dialog textarea.mono{height:40vh;font:13px/1.45 ui-monospace,Menlo,monospace}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.sum .kpi b{font-size:clamp(26px,8.4vw,40px);white-space:nowrap}.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
 
 .err{background:var(--redbg);color:var(--ink);border:1px solid var(--red);border-radius:12px;padding:12px 16px;margin-top:14px}.err b{color:var(--red)}.err ul{margin:6px 0;padding-left:20px}
 .steps{margin:10px 0 14px;padding-left:22px;color:var(--soft)}.steps li+li{margin-top:4px}
@@ -645,7 +645,7 @@ function upNext(t){const p=prog(),a=S.active,ds=t.ds,open=ds.map((d,i)=>i).filte
  if(later.length){const w=WDI(ds[later[0]][0]);return{next:later[0],when:w===t.wd+1?'Tomorrow':WDN[w],missed}}
  const nd=a.week<p.weeks?daysFor(p,a.week+1):null;return{next:-1,name:nd?nd[0][0]:'',when:nd?(WDI(nd[0][0])===0&&t.wd===6?'Tomorrow':'Next '+WDN[WDI(nd[0][0])]):'',missed}}
 // everything logged today, extras included: tap one to see or change it
-function didToday(T){const L=S.logs.map((l,k)=>[l,k]).filter(([l])=>!l.sample&&l.date===T);return L.length?`<div class="did">${L.map(([l,k])=>{const n=setsDone(l),e=(l.ex||[]).length;return `<button data-act="edit" data-k="${k}"><span><small>${l.xt?'Extra session logged':l.replaced?'Logged · replaced '+esc(sName(l.replaced)):'Logged today'}</small><b>${esc(sName(l.name))}</b><em>${[e>1||n>1?n?e+' exercise'+(e===1?'':'s')+', '+n+' set'+(n===1?'':'s'):'No sets ticked yet':'',l.dur?l.dur+' min':''].filter(Boolean).join(' · ')}</em></span><i>${l.said&&!n?'Add sets':'Edit'}</i></button>`}).join('')}</div>`:''}
+function didToday(T){const L=S.logs.map((l,k)=>[l,k]).filter(([l])=>!l.sample&&l.date===T);return L.length?`<div class="did">${L.map(([l,k])=>{const n=setsDone(l),e=(l.ex||[]).length;return `<button data-act="edit" data-k="${k}"><span><small>${l.xt?'Extra session logged':l.replaced?'Logged · replaced '+esc(sName(l.replaced)):'Logged today'}</small><b>${esc(sName(l.name))}</b><em>${[e>1||n>1?n?e+' exercise'+(e===1?'':'s')+', '+n+' set'+(n===1?'':'s'):'No sets ticked yet':'',l.dur?l.dur+' min':''].filter(Boolean).join(' · ')}</em></span><i>${l.unseen?'Check it':l.said&&!n?'Add sets':'Edit'}</i></button>`}).join('')}</div>`:''}
 function moreRow(){return `<div class="more"><button class="btn ghost" data-act="fw">${S.fw?'Carry on with your extra workout':'Log a different workout'}</button><button class="btn ghost" data-act="lp">Log another day</button><button class="btn ghost" data-act="pickday">Do another session</button></div>`}
 function pickDay(){const p=prog(),a=S.active,ds=daysFor(p,a.week);dlg(`<div class="dh"><h3>Pick a session</h3><button class="x" data-act="close" aria-label="Close">×</button></div><p class="small muted">Week ${a.week} of ${p.weeks}. It opens as today's session.</p><div class="plist">${ds.map((d,i)=>`<button data-act="day" data-day="${i}"><span>${WDI(d[0])>=0?`<small>${WDN[WDI(d[0])]}${sPart(d[0])?' '+sPart(d[0]).toLowerCase():''}</small>`:''}${esc(sName(d[0]))}</span>${doneIn(p,a.week,i)?'<span class="ok">✓ Done</span>':''}</button>`).join('')}</div>`)}
 function overScreen(t){const p=prog();$('v-today').innerHTML=`${dayNav()}<section class="restd"><div class="rmid"><div class="kick">${p.event&&p.raceDate?'Race day was '+esc(nice(p.raceDate)):'Week '+p.weeks+' of '+p.weeks+' is behind you'}</div><h2>That plan is done</h2><p>${esc(p.name.split(/:\s/)[0])} has run its course. Take an easy week, then pick what you're training for next.</p>${didToday(t.T)}<button class="btn" data-act="toprogs" style="margin-top:14px">Pick what's next</button></div><div class="rbot">${moreRow()}</div></section>`}
@@ -764,7 +764,7 @@ function fwRender(top){const L=FW.id?S.logs.find(l=>l.id===FW.id):null,o=FW.as?(
  <div class="fwt"><div><label for="fw-name">Name</label><input id="fw-name" data-f="name" maxlength="60" placeholder="Gym session" value="${esc(FW.name)}"></div><div><label for="fw-min">Minutes</label><input id="fw-min" data-f="dur" inputmode="numeric" placeholder="60" value="${esc(FW.dur)}"></div></div>
  ${FW.id?`<label for="ed-date" style="margin-top:12px">Date</label><input id="ed-date" data-f="date" type="date" max="${logDay()}" value="${esc(FW.date)}">`:''}
  ${o?`<div class="fwas"><div class="seg" role="group" aria-label="Does this replace the planned session?"><button data-act="fw-as" data-v="x" aria-pressed="${FW.as==='x'}">Extra session</button><button data-act="fw-as" data-v="r" aria-pressed="${FW.as==='r'}">Replaces the plan</button></div><p class="small muted">${FW.as==='r'?`Counts as your training instead of <b>${esc(sName(o))}</b>. Your plan moves on.`:`<b>${esc(sName(o))}</b> stays on your plan. The Forge isn't done until you do it.`}</p></div>`:''}
- ${FW.said&&none?`<p class="small muted" style="margin-top:12px">Saved. ${{plan:'These are the exercises from your plan',last:'These are the exercises from last time',usual:'These are common exercises for this session'}[FW.said]||'Add your exercises'}${nd?', not ticked yet. Change, remove or tick what you did.':', or leave it as it is.'}</p>${nd?'<button class="btn ghost wide" style="margin-top:10px" data-act="fw-all">I did all of this</button>':''}`:nd?'<p class="small muted" style="margin-top:12px">Faded sets weren\'t ticked. Type in one to count it.</p>':''}
+ ${FW.said&&none?`<p class="small muted" style="margin-top:12px">${{plan:'These are the exercises from your plan',last:'These are the exercises from last time',usual:'These are common exercises for this session'}[FW.said]||'Add your exercises'}${nd?', not ticked yet. Change, remove or tick what you did.':', or save it as it is.'}</p>${nd?'<button class="btn ghost wide" style="margin-top:10px" data-act="fw-all">I did all of this</button>':''}`:nd?'<p class="small muted" style="margin-top:12px">Faded sets weren\'t ticked. Type in one to count it.</p>':''}
  ${FW.ex.map(fwEcard).join('')}
  <button class="btn ghost wide" data-act="fw-add">+ Add an exercise</button>
  <label for="ed-notes" style="margin-top:18px">Session note</label><textarea id="ed-notes" data-f="notes" maxlength="1000" placeholder="How it went, anything to remember">${esc(FW.notes)}</textarea>
@@ -784,7 +784,7 @@ function fwSave(){const cl=s=>String(s||'').replace(/[<>"]/g,'').trim().slice(0,
  if(old){L=old;const d=FW.date;if(/^\d{4}-\d\d-\d\d$/.test(d)&&d!==L.date){if(d>T){toast('Sessions cannot be dated in the future');return}
    const at=L.at?Date.parse(L.at):pd(L.date).getTime()+12*36e5,c=creditFor(d,at,L.id);if(L.rd)unsettle(L);L.date=d;L.at=L.at||new Date(at).toISOString();delete L.late;delete L.back;if(c.back)L.back=1;if(c.late)L.late=1;FW.as=''}
   if(JSON.stringify(L.ex.map(x=>[x.n,x.sets.map(s=>[String(s[0]??''),String(s[1]??''),s[2]?1:0])]))!==JSON.stringify(E.map(x=>[x.n,x.sets])))delete L.planned;
-  if(L.said){if(E.length)delete L.quick;else{L.quick=1;E.push({n:'Gym session',sets:[['',dur?dur+' min':'done',1]]})}}
+  delete L.unseen;if(L.said){if(E.length)delete L.quick;else{L.quick=1;E.push({n:'Gym session',sets:[['',dur?dur+' min':'done',1]]})}}
   L.ex=E;L.dur=dur;const nm=cl(FW.name);if(nm&&nm!==sName(L.name))L.name=nm;if(notes||own(L.notes))L.notes=notes}
  else{if(S.logs.some(l=>l.sample)){S.logs=S.logs.filter(l=>!l.sample);S.bw=S.bw.filter(b=>!b.sample)}
   L={id:Date.now(),date:T,pid:'other',week:0,day:0,kind:'gym',name:cl(FW.name)||'Gym session',notes,dur,ex:E};stamp(L);S.logs.push(L);delete S.fw}
@@ -1751,7 +1751,7 @@ window.forgeSaid=o=>{o=o||{};const T=logDay(),date=/^\d{4}-\d\d-\d\d$/.test(o.da
  else if(min)L.dur=min;
  if(X.ex.length){if(L.quick){L.ex=[];delete L.quick}X.ex.forEach(x=>{const e=L.ex.find(e=>e.n===x.n);if(e)e.sets=x.sets;else L.ex.push(x)})}
  if(old&&L.quick&&nm){L.name=nm;const E=spEx(key);if(E.length){L.ex=E.map(e=>({n:e.n,sets:spSets(e)}));delete L.quick;from='usual'}}
- L.said=from||L.said||'you';if(key)L.sk=key;if(note)L.notes=[own(L.notes).trim(),note].filter(Boolean).join('\n');save();if(!QUIET){try{show(VIEW)}catch(e){}}
+ L.said=from||L.said||'you';L.unseen=1;if(key)L.sk=key;if(note)L.notes=[own(L.notes).trim(),note].filter(Boolean).join('\n');save();if(!QUIET){try{show(VIEW)}catch(e){}}
  return{ok:true,id:L.id,name:sName(L.name),min:L.dur||0,from:L.said,old}};
 window.forgeEdit=id=>{const k=S.logs.findIndex(l=>l.id===id);if(k<0)return false;fwOpen(k);return true};
 window.forgeLogPast=o=>{const r=logPast(o);if(r.ok&&!QUIET){try{show(VIEW)}catch(e){}}return r};
@@ -2218,6 +2218,8 @@ function setDone1(i,j){const D=draft(),E=exsNow(),e=E[i],x=D.ex[i],s=x.sets[j],s
  if(j===0)x.sets.forEach((z,k)=>{if(k&&!z[2]&&z[0]===''&&s[0]!=='')z[0]=s[0]});save();const [d,n]=counts();
  const go=st&&st.b.fast&&!st.last&&liveNext(E,D);if(d<n&&e.rest&&!go)rest(e.rest);
  const w=parseFloat(s[0]),r=parseInt(s[1]);if(!(w>0&&r>0&&r<=12))return false;const b=bests()[e.n],v=e1(w,r),t=Math.max(0,...x.sets.filter((z,k)=>z[2]&&k!==j).map(z=>{const a=parseFloat(z[0]),c=parseInt(z[1]);return a>0&&c>0&&c<=12?e1(a,c):0}));return !!b&&v>b.v+.01&&v>t+.01}
+// halfway through: the photo is easiest to take while the bar's still loaded
+const picAsk=big=>{let w=0;try{w=window.parent!==window&&window.parent.snapWant?window.parent.snapWant(draft().t0||LIV.t0):0}catch(e){}if(!w)return '';const [d,n]=counts();if(w===2)return big?'<p class="lvpb">✓ Photo ready to post</p>':'';if(!big&&d<n*.4)return '';return `<button class="lvcam" data-lv="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><span><b>${big?'Take it before you leave':'Take your photo while you rest'}</b><small>Mid-session photos earn double</small></span></button>`};
 const liveMem=()=>{try{LIV?localStorage.setItem(LVK,JSON.stringify({k:dkey(),at:Date.now(),t0:LIV.t0,end:RT?RT.end:0,len:RT?RT.len:0,last:LIV.last})):localStorage.removeItem(LVK)}catch(e){}};
 const liveWake=()=>{if(LIV&&!document.hidden)try{navigator.wakeLock?.request('screen').then(w=>{if(LIV){try{LIV.wl?.release()}catch(e){}LIV.wl=w}else w.release()},()=>{})}catch(e){}};
 document.addEventListener('visibilitychange',liveWake);
@@ -2234,12 +2236,12 @@ function liveDraw(){if(!LIV)return;if(LIV.k!==dkey()){liveClose();return}const D
  const nx=liveNext(E,D),resting=RT&&nx&&!LIV.ed,c=LIV.ed?liveSteps(E,D).find(t=>t.i===LIV.ed[0]&&t.j===LIV.ed[1]):nx,ord=[...new Set(liveSteps(E,D).map(t=>t.i))],cur=c?c.i:-1;
  let mid='',foot='';
  const plan=t=>{const e=E[t.i],s=D.ex[t.i].sets[t.j];return `Set ${t.j+1} of ${D.ex[t.i].sets.length} · ${esc(setTxt(e,s,t.j))}`};
- if(!c){const pb=LIV.pbs||[];mid=`<h2>All sets done</h2><p class="lvc">${counts()[0]} sets · ${Math.round(D.ex.reduce((t,x)=>t+vol({ex:[x]}),0)).toLocaleString()} ${unit()} lifted</p>${[...new Set(pb)].map(n=>`<p class="lvpb">New best: ${esc(n)}</p>`).join('')}<label for="lv-note" style="display:block;margin-top:22px">Anything to remember next time?</label><textarea id="lv-note" rows="3" placeholder="Sleep, energy, how it felt">${esc(D.notes||'')}</textarea>`;
+ if(!c){const pb=LIV.pbs||[];mid=`<h2>All sets done</h2><p class="lvc">${counts()[0]} sets · ${Math.round(D.ex.reduce((t,x)=>t+vol({ex:[x]}),0)).toLocaleString()} ${unit()} lifted</p>${[...new Set(pb)].map(n=>`<p class="lvpb">New best: ${esc(n)}</p>`).join('')}${picAsk(1)}<label for="lv-note" style="display:block;margin-top:22px">Anything to remember next time?</label><textarea id="lv-note" rows="3" placeholder="Sleep, energy, how it felt">${esc(D.notes||'')}</textarea>`;
   foot=`<button class="btn wide" data-act="finish">Finish session</button><div class="lvn"><span></span><button class="link" data-lv="close">Back to the list</button></div>`}
  else if(resting){const l=LIV.last,le=l&&E[l[0]],ls=le&&D.ex[l[0]].sets[l[1]],e=E[c.i],w=parseFloat(D.ex[c.i].sets[c.j][0]),C=2*Math.PI*46;
   mid=`<div class="lvr"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="var(--s3)" stroke-width="4"/><circle id="lv-ring" cx="50" cy="50" r="46" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}"/></svg><div><span>Rest</span><b id="lv-t" role="timer"></b></div></div><div class="lvb"><button data-lv="r-" >−15 s</button><button data-lv="r+">+15 s</button></div>
   ${LIV.pb?`<p class="lvpb" style="text-align:center">New best: ${esc(LIV.pb)}</p>`:''}${ls&&ls[2]&&range(le.reps)?stepBox(le,l[0],l[1],1,le.n+' set '+(l[1]+1)):''}
-  <div class="lvnx"><small>${c.b.t?c.b.t+' · next':'Next'}</small><h3>${esc(e.n)}</h3><p>${plan(c)}${BB(e.n)&&w>0&&side(w)?' · '+side(w):''}</p></div>`;
+  ${picAsk()}<div class="lvnx"><small>${c.b.t?c.b.t+' · next':'Next'}</small><h3>${esc(e.n)}</h3><p>${plan(c)}${BB(e.n)&&w>0&&side(w)?' · '+side(w):''}</p></div>`;
   foot=`<button class="btn wide" data-lv="skip">Start set now</button><div class="lvn"><span></span>${new Set(liveSteps(E,D).filter(t=>!D.ex[t.i].sets[t.j][2]).map(t=>t.b)).size>1?'<button class="link" data-lv="later">Machine taken? Do it later</button>':''}</div>`}
  else{const e=E[c.i],x=D.ex[c.i],s=x.sets[c.j],q=itemView([e.n,e.sets,e.reps,e.rest,e.note]),rr=range(e.reps),h=hint(e),ho=!LIV.ed&&holdOf(e),long=/^\d+\s*min/i.test(e.reps),nw=noW(e.n)||long&&s[0]==='',bb=BB(e.n),w=parseFloat(s[0]),T=liveSteps(E,D).filter(t=>!D.ex[t.i].sets[t.j][2]),k=T.findIndex(t=>t.i===c.i&&t.j===c.j),af=LIV.ed?null:T[k+1],
    wu=bb&&!c.j&&w>=(unit()==='lb'?90:40)&&!D.ex.some((y,z)=>z!==c.i&&BB(y.n)&&y.sets.some(a=>a[2]&&parseFloat(a[0])>=w*.8)),others=c.b.t?c.b.s.flat().filter(i=>i!==c.i).map(i=>E[i].n):[];
@@ -2272,6 +2274,7 @@ $('live').addEventListener('click',e=>{const t=e.target.closest('[data-lv]');if(
  if(a==='-'||a==='+'){const k=+t.dataset.k,s=D.ex[i].sets[j],n=E[i].n;let v=parseFloat(k?repsOf(E[i],s,j):s[0]);const d=k?1:step(n);if(!(v>=0))v=k?(a==='+'?0:1):isBW(n)?0:(BB(n)?unit()==='lb'?45:20:d*2)-(a==='+'?d:-d);v=Math.max(k?1:0,Math.round((v+(a==='+'?d:-d))*100)/100);liveSet(i,j,k,!k&&!v&&isBW(n)?'':k?String(v):v);try{navigator.vibrate?.(8)}catch(x){}
   const I=t.parentNode.querySelector('input');I.value=draft().ex[i].sets[j][k];I.classList.toggle('lng',I.value.length>3);I.classList.remove('dimv');if(!k&&$('lv-pl'))$('lv-pl').innerHTML=sideTxt(v);return}
  if(a==='r-'||a==='r+'){if(RT){RT.end=Math.max(Date.now()+1000,RT.end+(a==='r+'?15000:-15000));RT.len=Math.max(RT.len,RT.end-Date.now());tick();liveMem()}return}
+ if(a==='pic'){try{const r=window.parent.snapLater(1);r&&r.then&&r.then(()=>{if(LIV)liveDraw()})}catch(x){}return}
  if(a==='skip'){restOff()}
  if(a==='done'){const c=liveNext(E,D);if(!c)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume?.()}catch(x){}const pb=setDone1(c.i,c.j);LIV.last=[c.i,c.j];LIV.pb='';if(pb){LIV.pb=E[c.i].n;(LIV.pbs=LIV.pbs||[]).push(E[c.i].n);if(!RT)toast('New best: '+E[c.i].n)}try{navigator.vibrate?.(pb?[60,60,120]:30)}catch(x){}}
  if(a==='ed'){LIV.ed=D.ex[i].sets[j][2]?[i,j]:null}
@@ -2815,7 +2818,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case 'day':TDV=null;S.active.day=+t.dataset.day;S.active.go=logDay();OPEN={};try{dclose()}catch(e){}save();show('today');scrollTo(0,0);break;
  case 'dayin':S.active.day=+t.dataset.day;OPEN={};save();today();break;
  case 'pickday':pickDay();break;
- case 'snaplater':try{window.parent.snapLater()}catch(x){}break;
+ case 'snaplater':try{window.parent.snapLater(draft().t0&&counts()[0]?1:0)}catch(x){}break;
  case 'showrest':try{window.parent.postMessage({mc:'rest'},location.origin)}catch(x){}break;
  case 'backtoday':delete S.active.go;OPEN={};save();today();scrollTo(0,0);break;
  case 'cu-later':S.catchDone=(catchUp()||{}).date;CUNO=false;save();today();break;
@@ -2893,7 +2896,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.bm g[data-act]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 $('rest').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a||!RT)return;if(a==='skip')RT.end=Date.now();else RT.end=Math.max(Date.now()+1000,RT.end+(+a)*1000);tick()});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg')&&!$('dlg').classList.contains('full'))dclose()});
-$('dlg').addEventListener('close',()=>{const d=$('dlg');if(!d.open&&d.classList.contains('full')){d.classList.remove('full','kb');sheetMsg(false);if(FW&&!FW.id&&VIEW==='today')today();FW=null}});
+$('dlg').addEventListener('close',()=>{const d=$('dlg');if(!d.open&&d.classList.contains('full')){d.classList.remove('full','kb');sheetMsg(false);if(FW&&!FW.id&&VIEW==='today')today();if(FW&&FW.id&&(S.logs.find(l=>l.id===FW.id)||{}).unseen)toast('Not saved yet. It counts once you save it');FW=null}});
 // Race plans are saved when started. Rebuild ones made before hills were taken out (21 Dec 2026), keeping length, race date and kit.
 try{let ch=0;(S.custom||[]).forEach((p,i)=>{if(!p.event||!/Hill repeats|Hill intervals|Climbing repeats|Power hike|Uphill walk/.test(JSON.stringify(p.phases)))return;const ev=evById(p.event),br=ev&&ev.brackets.find(b=>b.id===p.bracket);if(!br)return;
  const np=buildEvent(ev,br,p.version||p.weeks,p.raceDate);fitEvent(np,ev,kitSet(K_()));S.custom[i]=np;ch++});if(ch){syncCustom();save()}}catch(e){}
