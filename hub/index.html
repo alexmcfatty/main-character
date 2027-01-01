@@ -4198,6 +4198,9 @@ function ownJoin(L0,note){tbWrite(tb=>{const L=tb.logs.find(l=>l.id===L0.id);if(
 function stDecide(a){const k=stKind(a.sport_type||a.type),tb=get('tb.v2')||{},t=today();if((tb.logs||[]).some(l=>String(l.sid)===String(a.id)))return null;
  const mine=(tb.logs||[]).filter(l=>!l.sample&&l.date===t&&!l.sid&&l.pid!=='other').pop();
  const T2=stPlan();if(k==='gym'&&mine&&!(T2&&T2.two&&stPlanKind(T2)==='gym')){tbWrite(tb=>{const L=tb.logs.find(l=>l.id===mine.id);if(L){L.sid=a.id;if(!L.dur)L.dur=Math.round((+a.moving_time||0)/60);if(a.average_heartrate)L.hr=Math.round(a.average_heartrate);L.notes=(L.notes?L.notes+' · ':'')+'Strava '+stLabel(a)}});return {v:'attached',name:stName(mine.name)}}
+ // "trained upper for an hour" was said, then the watch's recording of it arrives: same workout
+ const sg=k==='gym'&&(tb.logs||[]).filter(l=>l&&!l.sample&&l.date===t&&!l.sid&&l.pid==='other'&&l.kind==='gym'&&+l.id>t0ms(a.start_date_local)).pop();
+ if(sg){tbWrite(tb=>{const L=tb.logs.find(l=>l.id===sg.id);if(L){L.sid=a.id;if(!L.dur)L.dur=Math.round((+a.moving_time||0)/60);if(a.average_heartrate)L.hr=Math.round(a.average_heartrate);L.notes=(L.notes?L.notes+' · ':'')+'Strava '+stLabel(a)}});return{v:'attached',name:stName(sg.name)}}
  // the watch's own copy of this run already ticked it off
  if((tb.logs||[]).some(l=>l&&l.date===t&&l.src==='garmin'&&l.sid&&lgKind(l)===k&&oneRun((+a.distance||0)/1000,(+a.moving_time||0)/60,lgKm(l),+l.dur||0)))return null;
  const tw=stTwin(a,k);if(tw)return stJoin(a,tw);
