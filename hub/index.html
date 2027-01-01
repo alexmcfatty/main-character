@@ -2448,9 +2448,13 @@ const SOC=()=>WF==='people'?'people':WF==='groups'?'groups':WF==='rivals'?'rival
 function renderSoc(){const t=SOC();let un=0,gu=0,pu=0;try{gu=gUnread();pu=unreadN()-gu}catch(e){}
  $('soctabs').innerHTML=[['feed','Feed'],['people','People',pu],['groups','Groups',gu],['rivals','Rivals']].map(([k,n,c])=>`<button data-soc="${k}" role="tab" aria-pressed="${t===k}">${n}${c?'<span class="dot">'+c+'</span>':''}</button>`).join('');
  $('socrivals').hidden=t!=='rivals';$('soccrew').hidden=t!=='groups'||!!CHAT;$('wire').hidden=t==='rivals'}
+// the message box has the keyboard: new messages go into the thread and the box is left alone, so nothing typed is lost and the keyboard stays up
+function chatPaint(el){const th=el.querySelector('.thread');if(!CHAT||!th)return false;const t=document.createElement('template');t.innerHTML=peopleHTML(!!DB&&!!ME,WF);const n=t.content.querySelector('.thread');if(!n)return false;
+ const low=th.scrollHeight-th.scrollTop-th.clientHeight<60,more=n.children.length>th.children.length;th.innerHTML=n.innerHTML;if(low||more)th.scrollTop=th.scrollHeight;
+ const i=el.querySelector('.ice');if(i&&!t.content.querySelector('.ice')){const q=i.previousElementSibling;if(q&&q.tagName==='P')q.remove();i.remove()}return true}
 function renderWire(){
  renderSoc();if(SOC()==='rivals'){rivals();return}
- const el=$('wire');if(!el)return;const ae=document.activeElement;if(ae&&el.contains(ae)&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA')&&ae.value){WIREPEND=1;return}WIREPEND=0;const live=!!DB&&!!ME;
+ const el=$('wire');if(!el)return;const ae=document.activeElement;if(ae&&ae.id==='msgin'&&el.contains(ae)&&chatPaint(el)){WIREPEND=1;return}if(ae&&el.contains(ae)&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA')&&ae.value){WIREPEND=1;return}WIREPEND=0;const live=!!DB&&!!ME;
  if(WF==='people'||WF==='groups'){if(WF==='groups')crewIn();el.innerHTML=(DEMO?'<div class="demo" style="margin-top:12px"><span class="small">Preview with sample people.</span><button class="btn g" id="demooff2">Back to my save</button></div>':'')+peopleHTML(live,WF);const th=el.querySelector('.thread');if(th)th.scrollTop=th.scrollHeight;return}
  const Q=S?quests(S.R,today(),S.Gq,S.cfg).filter(q=>q.ok||q.gate||q.logged):[],v=getV().a.filter(a=>a.date===today());
  const opts=postOpts();
@@ -2785,8 +2789,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(b.dataset.accept){if(b.dataset.gjoin2)joinGroup(b.dataset.gjoin2);MYQ={...MYQ,[b.dataset.accept]:{at:Date.now()}};renderWire();await putMsgs();renderWire();return}
  if(b.dataset.ignore){G.ignored=[...new Set([...(G.ignored||[]),b.dataset.ignore])];saveG();CHAT='';renderWire();return}
  if(b.dataset.h2h){G.rival=b.dataset.rival;saveG();rivals();renderWire();toast('<b>Head to head on</b>see it on Today','hq');return}
- if(b.dataset.gsend){const k=b.dataset.gsend,i=$('msgin'),t=(i.value||'').trim();if(!t||!myGroups().some(g=>g.k===k))return;if(/https?:\/\/|www\.|\d[\d\s-]{7,}\d/i.test(t)){toast('<b>No links or phone numbers</b>keep it in the app for now','hq');return}i.value='';i.blur();WIREPEND=0;const gw=G.gw&&!G.gw.k?G.gw:{};G.gw={...gw,[k]:[...(gw[k]||[]),{t:t.slice(0,300),at:Date.now()}].slice(-20)};G.gwRead={...(typeof G.gwRead==='object'&&G.gwRead||{}),[k]:Date.now()};saveG();myoDirty=1;renderWire();await putMsgs();myoDirty=0;return}
- if(b.dataset.msend){const i=$('msgin'),t=(i.value||'').trim();if(!t)return;if(/https?:\/\/|www\.|\d[\d\s-]{7,}\d/i.test(t)){toast('<b>No links or phone numbers</b>keep it in the app for now','hq');return}i.value='';i.blur();WIREPEND=0;await sendMsg(b.dataset.msend,t);return}
+ if(b.dataset.gsend){const k=b.dataset.gsend,i=$('msgin'),t=(i.value||'').trim();if(!t||!myGroups().some(g=>g.k===k))return;if(/https?:\/\/|www\.|\d[\d\s-]{7,}\d/i.test(t)){toast('<b>No links or phone numbers</b>keep it in the app for now','hq');return}i.value='';i.focus({preventScroll:true});const gw=G.gw&&!G.gw.k?G.gw:{};G.gw={...gw,[k]:[...(gw[k]||[]),{t:t.slice(0,300),at:Date.now()}].slice(-20)};G.gwRead={...(typeof G.gwRead==='object'&&G.gwRead||{}),[k]:Date.now()};saveG();myoDirty=1;renderWire();await putMsgs();myoDirty=0;return}
+ if(b.dataset.msend){const i=$('msgin'),t=(i.value||'').trim();if(!t)return;if(/https?:\/\/|www\.|\d[\d\s-]{7,}\d/i.test(t)){toast('<b>No links or phone numbers</b>keep it in the app for now','hq');return}i.value='';i.focus({preventScroll:true});await sendMsg(b.dataset.msend,t);return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='msgin'){const b=document.querySelector('[data-msend],[data-gsend]');if(b)b.click()}});
 document.addEventListener('change',e=>{if(e.target.id==='ng-b')$('ng-bn').hidden=e.target.value!=='+';if(e.target.id==='gb-sel')$('gb-new').hidden=e.target.value!=='+'});
