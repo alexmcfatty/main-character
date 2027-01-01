@@ -1627,7 +1627,7 @@ function whenBox(){const d=whenDate(WHEN),c=WHEN==='today'?{}:creditFor(d,Date.n
 // yesterday's planned session, if nothing was logged: asked once when the app opens
 function catchUp(){const p=prog(),a=S.active;if(!p||a.complete||S.logs.some(l=>l.sample)||!S.logs.length)return null; /* no logs yet = brand new: nothing to catch up on */const T=logDay(),Y=addDay(T,-1);if(S.catchDone===Y||a.since&&a.since>Y||planOver(p)&&!(p.raceDate===Y||pd(T).getDay()===1))return null;
  const d=(daysFor(p,a.week)||[])[a.day];if(!d)return null;const yw=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][pd(Y).getDay()];if(!new RegExp('^'+yw+'\\b').test(d[0]))return null;
- if(S.logs.some(l=>!l.sample&&l.date===Y&&!l.xt))return null;return {date:Y,name:d[0]}}
+ if(S.logs.some(l=>!l.sample&&l.date===Y&&!l.xt)||doneIn(p,a.week,a.day))return null;return {date:Y,name:d[0]}}
 let CUNO=false;
 function catchCard(c){const p=prog(),a=S.active,E=exsFor(p,a.week,a.day),B=(act,t,x)=>`<button class="btn wide${x?'':' ghost'}" data-act="${act}">${t}</button>`;
  return `<section class="box hero cuq"><div class="kick">Yesterday · ${esc(short(c.date))}</div><h2>${esc(sName(c.name))}</h2><div class="stats"><span><b>${E.length}</b>exercise${E.length===1?'':'s'}</span><span><b>~${estMins(E)}</b>min</span></div>
@@ -1646,6 +1646,7 @@ function recIn(){if(QUIET||!S||!S.active||LIV||S.logs.some(l=>l.sample))return 0
   const L={id:at,date:d,pid:p.id,week:o.week,day:o.day,name:dayName(p,o.week,o.day),notes:own(D.notes)||'Done as planned',dur:Math.round(g.dur/60),quick:1,planned:1,rec:String(g.id),at:new Date(at).toISOString(),ex:D.ex.map(x=>({n:x.n,sets:x.sets.map(s=>[...s]),...(String(x.note||'').trim()?{note:x.note.trim()}:{})}))};
   if(c.back)L.back=1;if(c.late)L.late=1;S.logs.push(L);S.logs.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.id-y.id);S.rec=[...(S.rec||[]),String(g.id)].slice(-40);delete S.drafts[dkey()];
   if(d===addDay(T,-1))S.catchDone=d;if(was.week===o.week&&was.day===o.day)advance();else{a.week=was.week;a.day=was.day}n++})}catch(e){console.error('rec',e)}if(n){OPEN={};save()}return n}
+window.forgeDoDay=(w,i)=>{const a=S.active,p=prog();if(!p||a.complete||a.week!==w||!daysFor(p,w)[i])return;TDV=null;a.day=i;a.go=logDay();OPEN={};save();show('today');scrollTo(0,0)};
 window.forgeRecorded=()=>{const n=recIn();if(n&&!$('dlg').open)try{show(VIEW)}catch(e){}return n};
 const recCard=()=>S.logs.map((l,k)=>l.rec&&l.planned&&l.date>=addDay(logDay(),-2)?`<button class="nx rcd" data-act="edit" data-k="${k}"><span><small>✓ Done ${esc(WDN[(pd(l.date).getDay()+6)%7])} · Garmin, ${+l.dur} min</small>${esc(sName(l.name))}</span><b>Add weights</b></button>`:'').join('');
 // ---------- log a past or other session ----------
@@ -2718,6 +2719,9 @@ function publishWatch(){let on=0;try{on=localStorage.getItem('mc.watch.on')==='1
   list.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0)}}catch(e){}finally{S=keep;QUIET=q}
  try{const j=JSON.stringify(list);if(localStorage.getItem('mc.watch.v1')!==j)localStorage.setItem('mc.watch.v1',j)}catch(e){}}
 // tomorrow's sessions on a plan with named days, for the hub's evening card. null = can't say (a plan that runs in order)
+// this week's missed sessions, each ready to log: the hub matches a run or a gym session that syncs to one of these (people do them on rest days)
+function missedOf(){const keep=S,ko=OPEN,out=[];try{QUIET=true;S=JSON.parse(JSON.stringify(S));const p=prog();if(!p||S.active.complete||S.logs.some(l=>l.sample)||!byDay(p)(S.active.week))return[];delete S.active.go;const t=todayPlan();if(t.over)return[];const base=JSON.stringify(S),w=S.active.week;
+  upNext(t).missed.slice(0,5).forEach(i=>{S=JSON.parse(base);S.active.day=i;const E=exsNow(),d=logPlanned();if(d&&d.ok)out.push({week:w,day:i,name:dayName(p,w,i),on:WDN[WDI(t.ds[i][0])],items:E.map(e=>({n:e.n,sets:e.sets,reps:e.reps,note:e.note})),fallback:{log:d.log,active:d.active}})})}catch(e){console.error('missed',e)}finally{S=keep;OPEN=ko;QUIET=false}return out}
 function tomorrowOf(){const keep=S;try{QUIET=true;S=JSON.parse(JSON.stringify(S));const p=prog(),a=S.active;if(!p||a.complete||S.logs.some(l=>l.sample)||catchUp())return null;const t=todayPlan();if(t.over)return null;const w=t.wd===6&&!t.early?a.week+1:a.week,k=(t.wd+1)%7;if(w>p.weeks||!byDay(p)(w))return null;if(t.early&&t.wd!==6)return [];
   return daysFor(p,w).map((x,i)=>[x,i]).filter(([x,i])=>WDI(x[0])===k&&!doneIn(p,w,i)).slice(0,3).map(([x,i])=>{const E=exsFor(p,w,i),one=E.length===1?E[0]:null;return {n:sName(x[0]).slice(0,60),at:sPart(x[0]),mins:estMins(E),s:one?String(one.note||'').slice(0,90):E.slice(0,3).map(e=>e.n).join(', ').slice(0,90)}})}catch(e){return null}finally{S=keep;QUIET=false}}
 // while "did you do yesterday's?" is still open, the hub gets today's own session (or rest day) next to the question, not yesterday's again
@@ -2730,7 +2734,7 @@ function publishDay(cu){const p=prog();if(!p)return;const a=S.active,T=logDay(),
  try{QUIET=true;S=JSON.parse(JSON.stringify(S));dry=logPlanned()}catch(e){dry=null}finally{S=keep;OPEN=keepOpen;QUIET=false}
  // nothing on the plan today: the hub shows a rest day, not the next or a missed session as if it were due
  let rest=0;if(!any&&!keep.logs.some(l=>l.sample)){try{QUIET=true;S=JSON.parse(JSON.stringify(S));const t=todayPlan();rest=t.mode==='rest'||t.mode==='off'?1:0}catch(e){}finally{S=keep;QUIET=false}}
- const tom=tomorrowOf(),snap={...base,...(tom?{tom}:{}),...(rest?{rest:1}:{}),week:dry&&dry.ok?dry.log.week:a.week,state:'planned',name:dayName(p,a.week,a.day),mins:estMins(E),sample:S.logs.some(l=>l.sample),
+ const mis=missedOf(),tom=tomorrowOf(),snap={...base,...(tom?{tom}:{}),...(rest?{rest:1}:{}),...(mis.length?{mis}:{}),week:dry&&dry.ok?dry.log.week:a.week,state:'planned',name:dayName(p,a.week,a.day),mins:estMins(E),sample:S.logs.some(l=>l.sample),
   items:E.map(e=>({n:e.n,sets:e.sets,reps:e.reps,note:e.note})),summary:E.map(e=>e.n+' '+e.sets+'×'+e.reps).join(' · '),
   // Fallback when the Forge isn't loaded: push log into tb.v2.logs (new id and date), set tb.v2.active to active, and if clearSample drop sample logs and bw.
   fallback:dry&&dry.ok?{log:dry.log,active:dry.active,clearSample:dry.clearSample}:null};
