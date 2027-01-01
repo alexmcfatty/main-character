@@ -3468,15 +3468,18 @@ const dyDrop=(x,add)=>{const L=allPend(),j=L.findIndex(y=>JSON.stringify(y)===JS
 function dyMake(x,open){const td=tday(),dt=x.dt&&x.dt<td?x.dt:td;
  return mount('forge',$('v-forge')).then(f=>{const w=f&&f.contentWindow;if(!w||!w.forgeSaid)return;const r=w.forgeSaid({date:dt,sp:x.sp,min:x.min,any:x.any,t:x.t,note:x.nt});if(!r||!r.ok)return;dyDrop(x);SYNC.scan();render();if(open)flowOpen({made:r.id})}).catch(()=>{})}
 // open the next part that needs a look: food goes to the Lab, training to the Forge or the workout sheet
+// what was opened from "Still to log" goes back there if it's closed without saving
+let DYH=null;const dyFn=d=>{const x=((get('hub.foodlog.v1')||{}).days||{})[d||today()];return x&&Array.isArray(x.entries)?x.entries.length:0};
+function dyBack(k){const h=DYH;if(!h||h.k!==k)return;DYH=null;if(h.day!==today()||k==='food'&&dyFn(h.x.dt)!==h.n)return;put(ALLK,{d:today(),L:[...allPend(),h.x]});render()}
 function dyOpen(i){const L=allPend(),x=L[i];if(!x)return;if(x.k==='lift'&&on('forge')){dyMake(x,1);return}
  if(x.k==='made'){dyDrop(x);viewWorkout(x.id);return}
  put(ALLK,{d:today(),L:L.filter((_,j)=>j!==i)});render();const td=tday(),dt=x.dt&&x.dt<td?x.dt:td,back=dt<td?1:0;
- if(x.k==='food'){openLab(false,true,x.t,x.dt);return}
+ if(x.k==='food'){DYH={k:'food',x,day:today(),n:dyFn(x.dt)};openLab(false,true,x.t,x.dt);return}
  if(x.k==='act'||x.k==='lift'){const ty=x.k==='lift'?'gym':x.ty,pace={run:5.75,ride:2.4,swim:22,walk:11}[ty]||0;QW.type=ty;QW.min=x.min||(x.km&&pace?Math.max(5,Math.round(x.km*pace)):30);QW.km=x.km?String(x.km):'';QW.kmo=x.km?1:0}
- openQ('work');if(back){QW.day=1;if(x.k!=='act')drawQ()}if(x.k==='act'){QW.km=x.km?String(x.km):'';QW.kmo=x.km?1:0;drawQ();setTimeout(qElse,30)}}
+ openQ('work');DYH={k:'work',x,day:today()};if(back){QW.day=1;if(x.k!=='act')drawQ()}if(x.k==='act'){QW.km=x.km?String(x.km):'';QW.kmo=x.km?1:0;drawQ();setTimeout(qElse,30)}}
 function renderAll(){const el=$('allq');if(!el)return;const L=DEMO?[]:allPend(),U=unseenL();same(el,U.map(l=>`<div class="pdue"><p class="k">Check your workout</p><div class="pdr">${head('forge',34)}<span><b>${esc(stName(l.name))}${flMin(l)?' · '+flMin(l):''}</b><small>${l.date<today()?'Yesterday. ':''}It counts once you've opened it and saved</small></span></div><button class="btn wide" style="margin-top:10px" data-fl="view" data-id="${l.id}">View my workout</button></div>`).join('')+(L.length?`<div class="pdue"><div class="pdh"><p class="k">${L.every(x=>x.k==='made')?'Finish your workout':'Still to log'}</p><button class="pdx" type="button" data-allx="1" aria-label="Clear this"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>${L.map((x,i)=>{const v=dyRow(x);return `<div class="pdr">${head(v.z,34)}<span><b>${v.b}</b><small>${x.dt&&x.dt<today()?'Yesterday. ':''}${x.k==='act'?'From what you said':v.s}</small></span><button class="btn s" data-alln="${i}">${x.k==='made'?'Open':'Log it'}</button></div>`}).join('')}</div>`:''))}
 function openQ(k){DPF=null;if(k==='all'&&!QALL){DYT=0;DYD=new Date().getHours()<4?1:0}if(DEMO){toast('<b>Preview</b>go back to your save to log','hq');return}QK=k;QA='';if(k==='work'){QE='';QW.mi=null;QW.mino=0;QW.rep=0;QW.day=0;QW.early=0;const T=get('tb.today');if(on('forge')&&!FR.forge&&(!T||!T.backdate||T.date!==tday()||T.state!=='planned'&&T.state!=='block-complete'))mount('forge',$('v-forge')).then(()=>{if(QK==='work')drawQ()})}drawQ();const was=$('qs').hidden;$('qs').hidden=false;if(was){const p=$('qsp');p.classList.remove('out');p.classList.add('fresh');setTimeout(()=>p.classList.remove('fresh'),700);p.focus({preventScroll:true})}if(k==='spend'||k==='all'){const i=$(k==='all'?'qall':'qv');if(i)i.focus({preventScroll:true})}}
-function closeQ(anim){QK='';QBUSY=0;const p=$('qsp');if(anim&&!$('qs').hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){p.classList.add('out');setTimeout(()=>{p.classList.remove('out');if(!QK)$('qs').hidden=true},260)}else $('qs').hidden=true}
+function closeQ(anim){dyBack('work');QK='';QBUSY=0;const p=$('qsp');if(anim&&!$('qs').hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){p.classList.add('out');setTimeout(()=>{p.classList.remove('out');if(!QK)$('qs').hidden=true},260)}else $('qs').hidden=true}
 // ---------- Workout sheet ----------
 // Today's planned session from the Forge (tb.today) up top with one-tap "Done as planned"; anything else below.
 // Training XP still needs the live photo when the photo rule is on, so the button says so and the camera opens after.
@@ -3523,7 +3526,15 @@ function backNote(o){if(o===1){const l=backLeft();return l?`Counts for yesterday
 // Without the Forge (or if it won't load) it lands in the hub's activities, flagged by backFlags.
 const owedQ=o=>{if(DEMO||!on('forge'))return '';const T=get('tb.today'),tb=get('tb.v2');if(!T||T.date!==tday())return '';if(o===1)return T.catchUp&&!(tb&&tb.catchDone===T.catchUp.date)?stName(T.catchUp.name||''):'';if(o)return '';
  const q=trainQ(today());return T.state==='planned'&&!T.doneToday&&q&&q.id==='train'?stName((T.two&&T.two.left[0])||T.name||''):''};
-async function pastLog(b,a,label){if(!QBUSY&&a.date===tday()){const mp=misPick();if(mp&&mp.yes){QBUSY=1;misLog(mp.m,a,[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · '));QW.km='';QW.kmo=0;QW.note='';QW.mi=null;afterLog(b,stName(mp.m.name),{});return}}const ow=owedQ(a.date===tday()?0:a.date===addD(tday(),-1)?1:2),rep=!!QW.rep;if(QBUSY)return;QBUSY=1;const note=[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · ');let r=null;
+// a run typed in on a run day is today's planned run, the same as one that comes in from Strava, unless it's well short or they say it's an extra
+function ownPick(){if(QW.day||QW.type==='gym'||!owedQ(0))return null;const T=stPlan();if(!T||T.rest||T.date!==today()||stPlanKind(T)!==QW.type)return null;
+ const km=QW.kmo?num(($('qkm')||{}).value||QW.km,0,1000):+QW.km||0,g=stGoal(T).km;return{T,yes:QW.mi==null?!(g&&km)||km>=g*.6:!!QW.mi}}
+function ownLog(T,did,note){return tbWrite(tb=>{if(T.fallback.clearSample){tb.logs=(tb.logs||[]).filter(l=>!l.sample);if(tb.bw)tb.bw=tb.bw.filter(b=>!b.sample)}
+ const L={...JSON.parse(JSON.stringify(T.fallback.log)),id:Date.now(),date:today(),at:new Date().toISOString(),...(note?{notes:note}:{})},x=did.km?did.km+' km':did.min?did.min+' min':'';if(did.min)L.dur=did.min;
+ if(x){delete L.planned;(L.ex||[]).forEach(e=>e.sets.forEach(z=>{if(/km|min|done/i.test(String(z[1]))||!+z[1])z[1]=x}))}
+ tb.logs=[...(tb.logs||[]),L];tb.active=T.fallback.active;put('tb.today',afterOne(T));forgeAgain();return L})}
+async function pastLog(b,a,label){if(!QBUSY&&a.date===tday()){const op=ownPick();if(op&&op.yes){QBUSY=1;ownLog(op.T,a,[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · '));QW.km='';QW.kmo=0;QW.note='';QW.mi=null;afterLog(b,stName(op.T.name),{});return}}
+ if(!QBUSY&&a.date===tday()){const mp=misPick();if(mp&&mp.yes){QBUSY=1;misLog(mp.m,a,[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · '));QW.km='';QW.kmo=0;QW.note='';QW.mi=null;afterLog(b,stName(mp.m.name),{});return}}const ow=owedQ(a.date===tday()?0:a.date===addD(tday(),-1)?1:2),rep=!!QW.rep;if(QBUSY)return;QBUSY=1;const note=[a.note,a.eff?'effort: '+a.eff:''].filter(Boolean).join(' · ');let r=null;
  if(on('forge')&&(a.date<tday()||ow)){try{const f=await mount('forge',$('v-forge'));const fn=f&&f.contentWindow&&f.contentWindow.forgeLogPast;if(fn)r=fn({date:a.date,note,...(ow?{replaces:rep}:{}),activity:{type:a.type==='walk'?'other':a.type,name:a.type==='walk'?'Walk':'',mins:a.min,km:a.km||0}})}catch(e){r=null}
   if(r&&r.ok===false&&r.reason==='too-old'){QBUSY=0;toast('<b>Too long ago</b>you can log up to 7 days back','forge');return}}
  if(r&&r.ok){QW.km='';QW.kmo=0;QW.day=0;QW.early=0;QW.note='';QW.rep=0;afterLog(b,label,{back:!!r.back||a.date<tday(),late:!!r.late,extra:r.extra||''});return}
@@ -3558,11 +3569,11 @@ function workSheet(t){const q=trainQ(t),T=get('tb.today'),td=tday(),tb=get('tb.v
  const D0=QW.day||0;h+=`<div class="qlab" id="qwhen">When</div><div class="qc">${[0,1].map(o=>`<button data-qday="${o}" aria-pressed="${D0===o}">${dayLbl(o)}</button>`).join('')}<button data-qday="e" aria-pressed="${D0>1}" aria-expanded="${!!(QW.early||D0>1)}">${D0>1?dayLbl(D0):'Earlier'}</button></div>`;
  if(QW.early||D0>1)h+=`<div class="qc" style="margin-top:8px">${[2,3,4,5,6,7].map(o=>`<button data-qday="${o}" aria-pressed="${D0===o}" style="flex-basis:28%;font-size:15px">${dayLbl(o)}</button>`).join('')}</div>`;
  if(D0)h+=`<p class="small muted" style="margin:6px 0 0">${backNote(D0)}</p>`;
- const ow=owedQ(D0);if(ow)h+=`<div class="qlab">Does it replace ${esc(ow)}?</div><div class="qc"><button data-qrepl="0" aria-pressed="${!QW.rep}">No, it's an extra</button><button data-qrepl="1" aria-pressed="${!!QW.rep}">Yes, it replaces it</button></div>${QW.rep?'':`<p class="small muted" style="margin:6px 0 0">The Forge isn't done until ${esc(ow)} is.</p>`}`;
+ const ow=owedQ(D0),op=ownPick();if(op)h+=`<div class="qlab">Is this today's ${esc(ow)}?</div><div class="qc"><button data-qmis="1" aria-pressed="${op.yes}">Yes, tick it off</button><button data-qmis="0" aria-pressed="${!op.yes}">No, it's an extra</button></div>`;else if(ow)h+=`<div class="qlab">Does it replace ${esc(ow)}?</div><div class="qc"><button data-qrepl="0" aria-pressed="${!QW.rep}">No, it's an extra</button><button data-qrepl="1" aria-pressed="${!!QW.rep}">Yes, it replaces it</button></div>${QW.rep?'':`<p class="small muted" style="margin:6px 0 0">The Forge isn't done until ${esc(ow)} is.</p>`}`;
  const mp=misPick();if(mp)h+=`<div class="qlab">Is this ${esc(mp.m.on)}'s ${esc(stName(mp.m.name))}?</div><div class="qc"><button data-qmis="1" aria-pressed="${mp.yes}">Yes, tick it off</button><button data-qmis="0" aria-pressed="${!mp.yes}">No, it's an extra</button></div>`;
  h+=`<input id="qnote" maxlength="140" placeholder="Notes (optional)" value="${esc(QW.note||'')}" aria-label="Notes" autocomplete="off" style="margin-top:12px">`;
  const lbl=QW.type[0].toUpperCase()+QW.type.slice(1)+' '+QW.min+' min'+(D0?' · '+(D0===1?'yesterday':dayLbl(D0)):'');
- h+=`<button class="btn ${!D0&&T&&T.state==='planned'&&!T.doneToday&&!(q&&q.logged)?'g ':''}wgo" data-qsave="work"><span class="wl">Save · ${esc(lbl)}${rw&&!D0&&(!ow||QW.rep)?`<small>${rw}</small>`:''}</span>${CK}</button>`;
+ h+=`<button class="btn ${!D0&&T&&T.state==='planned'&&!T.doneToday&&!(q&&q.logged)?'g ':''}wgo" data-qsave="work"><span class="wl">Save · ${esc(lbl)}${rw&&!D0&&(!ow||QW.rep||op&&op.yes)?`<small>${rw}</small>`:''}</span>${CK}</button>`;
  return h}
 // Logs today's planned session: through the Forge if it's open (same code as Finish session), else the Forge's own recipe.
 function quickDone(note){const T=get('tb.today'),t=tday();if(!T||T.date!==t||T.state!=='planned')return {ok:false,reason:'open the Forge to load today\'s session'};
@@ -3576,7 +3587,7 @@ function quickDone(note){const T=get('tb.today'),t=tday();if(!T||T.date!==t||T.s
  const vol=(log.ex||[]).reduce((a,x)=>a+(x.sets||[]).reduce((b,z)=>b+((+z[0]||0)*(parseFloat(z[1])||0)),0),0);
  return {ok:true,name:log.name||T.name,sets:(log.ex||[]).reduce((a,x)=>a+(x.sets||[]).length,0),volume:Math.round(vol),unit:'kg',prs:[]}}
 // After a save: the button turns into a tick, XP and streak animate via render(), then the camera (photo rule) or close.
-function afterLog(btn,label,r){const t=today();btn&&btn.classList.add('ok');haptic(15);CELAT=btn||null;SYNC.scan();render();
+function afterLog(btn,label,r){if(DYH&&DYH.k==='work')DYH=null;const t=today();btn&&btn.classList.add('ok');haptic(15);CELAT=btn||null;SYNC.scan();render();
  if(r&&r.prs&&r.prs.length){const x=r.prs[0];setTimeout(()=>{prToast(`New best: ${x.n}`,`${x.w?x.w+' '+(r.unit||'kg')+' × ':''}${x.r}`);haptic([20,40,20])},350)}
  else if(r&&r.volume===0&&r.lifts)setTimeout(()=>toast('<b>Add weights in the Forge</b>so your lifts count toward PRs','forge'),400);
  if(r&&r.extra)setTimeout(()=>toast('<b>Extra session logged</b>'+esc(r.extra)+' is still to go','forge'),300);
@@ -3816,6 +3827,7 @@ function show(v,half){
  if(v==='dojo'||v==='sanctum')half=1;
  if(v!=='hq'&&v!=='wire'&&v!=='me'&&v!=='zones'&&v!=='siege'&&v!=='lang'&&!(ZK.includes(v)&&(on(v)||half&&von(zu(v)))))v='hq';
  if(v==='forge'&&document.documentElement.dataset.zone!=='forge'&&FR.forge)try{FR.forge.contentWindow.forgeHome()}catch(e){}
+ if(v==='hq'&&DYH&&DYH.k==='food')setTimeout(()=>dyBack('food'),500);
  if(ZK.includes(v)&&G.lastZone!==v){G.lastZone=v;saveG()}
  document.documentElement.dataset.zone=v;if(SHEETZ!==v&&TABH.has('sheet')){SHEETZ='';tabsHide('sheet',false)}if(TABH.has('kb')&&!focusedInput())tabsHide('kb',false);
  $('hq').hidden=v!=='hq';$('v-wire').hidden=v!=='wire';$('v-me').hidden=v!=='me';$('v-zones').hidden=v!=='zones';const wasSiege=!$('v-siege').hidden;$('v-siege').hidden=v!=='siege';if(v==='siege')mountSiege();else if(wasSiege)uprightCheck(true);$('v-lang').hidden=v!=='lang';if(v==='lang')mountLang();ZK.forEach(z=>{const el=$('v-'+z),was=el.hidden;el.hidden=z!==v;if(z===v){el.classList.remove('pre');warmCheck(z);if(was&&FR[z])relay(z)}if(z===v&&!FR[z]&&z!=='engine')mount(z,el)});if(v==='sanctum'&&FR.sanctum)try{FR.sanctum.contentWindow.setPage(DPG)}catch(e){}
