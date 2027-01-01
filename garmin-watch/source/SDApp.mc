@@ -51,7 +51,7 @@ class SDGlance extends WatchUi.GlanceView {
                 var x = l[i] as Array;
                 if (!d.equals(x[0])) { continue; }
                 n++;
-                if (x[3] == 1) { if (left == 0) { b = (x[1] as String).length() > 0 ? "Done: " + x[1] : x[2] as String; } continue; }
+                if (x[3] == 1) { if (left == 0) { if ((x[1] as String).length() > 0) { a = "Good work"; b = "Done: " + x[1]; } else { b = x[2] as String; } } continue; }
                 left++;
                 if (left == 1) { a = x[1] as String; b = x[2] as String; if (x[4] instanceof Number) { color = x[4] as Number; } } else if (left == 2) { b += ", then " + x[1]; }
             }
@@ -141,6 +141,13 @@ class SDView extends WatchUi.View {
         for (var j = d[1] as Number; j < (d[2] as Number); j++) { if ((_runs[j] as Dictionary)["z"] == null) { return j; } }
         return null;
     }
+    // today, with everything on it finished. A rest day has no name, so it isn't one of these
+    private function complete(i as Number) as Boolean {
+        var d = _days[i] as Array;
+        if (d[3] == null || (d[3] as Number) != 0 || todo(d) != null) { return false; }
+        for (var j = d[1] as Number; j < (d[2] as Number); j++) { if (((_runs[j] as Dictionary)["n"] as String).length() > 0) { return true; } }
+        return false;
+    }
     private function day() as Number {
         for (var i = 0; i < _days.size(); i++) { if (_at < ((_days[i] as Array)[2] as Number)) { return i; } }
         return 0;
@@ -203,11 +210,32 @@ class SDView extends WatchUi.View {
             for (var j = d[1] as Number; j < (d[2] as Number); j++) {
                 var r = _runs[j] as Dictionary;
                 if (r["z"] == null) { all = false; }
-                if (!"rest".equals(r["k"])) { rest = false; }
+                if ((r["n"] as String).length() > 0) { rest = false; }
             }
             if (i == at) { dc.setColor(UI.WHITE, Graphics.COLOR_TRANSPARENT); dc.fillCircle(UI.x(cx), UI.px(218), UI.px(11)); }
             UI.text(dc, cx, 218, 16, i == at, s, i == at ? 0 : rest ? UI.DIM : all ? UI.GREEN : UI.GRAY, UI.MID, UI.px(30));
         }
+    }
+
+    // all done for today: say so, and what tomorrow holds
+    private function well(dc as Graphics.Dc, at as Number) as Void {
+        UI.ring(dc, 1.0, 4, UI.GREEN);
+        UI.icon(dc, 130, 34, 11, :check, UI.GREEN);
+        UI.text(dc, 130, 56, 17, false, "Today's done", UI.GRAY, UI.MID, 0);
+        UI.text(dc, 130, 88, 38, true, "Good work", UI.WHITE, UI.MID, 0);
+        if (at + 1 >= _days.size()) { return; }
+        var t = _days[at + 1] as Array, l = [];
+        if (t[3] == null || (t[3] as Number) != 1) { return; }
+        for (var j = t[1] as Number; j < (t[2] as Number); j++) { if ((_runs[j] as Dictionary)["z"] == null) { l.add(_runs[j]); } }
+        if (l.size() == 0) { UI.text(dc, 130, 150, 22, true, "Rest day tomorrow", UI.WHITE, UI.MID, 0); return; }
+        var r = l[0] as Dictionary, n = r["n"] as String, big = l.size() > 1, words = ["long", "interval", "tempo", "threshold", "test", "race"];
+        for (var i = 0; i < words.size(); i++) { if (n.toLower().find(words[i] as String) != null) { big = true; } }
+        UI.text(dc, 130, 124, 17, false, big ? "Rest up, big one tomorrow:" : "Rest up. Tomorrow:", UI.GRAY, UI.MID, 0);
+        var two = l.size() > 1 ? [n, ""] : UI.wrap(dc, n, 23, true, UI.px(204)), one = l.size() == 1 && (two[1] as String).length() == 0;
+        UI.text(dc, 130, one ? 158 : 150, one ? 25 : 23, true, two[0] as String, tint(r), UI.MID, UI.px(214));
+        if (l.size() > 2) { UI.text(dc, 130, 177, 18, true, "+ " + (l.size() - 1) + " more", UI.GRAY, UI.MID, 0); }
+        else if (l.size() == 2) { UI.text(dc, 130, 177, 23, true, (l[1] as Dictionary)["n"] as String, tint(l[1] as Dictionary), UI.MID, UI.px(200)); }
+        else { UI.text(dc, 130, 177, 23, true, two[1] as String, tint(r), UI.MID, UI.px(200)); }
     }
 
     function onUpdate(dc as Graphics.Dc) as Void {
@@ -227,12 +255,14 @@ class SDView extends WatchUi.View {
             return;
         }
         var at = day(), D = _days[at] as Array, first = D[1] as Number, many = (D[2] as Number) - first, r = _runs[_at] as Dictionary, off = r["z"] != null;
-        UI.text(dc, 130, 34, 25, true, D[0] as String, UI.WHITE, UI.MID, 0);
-        if (D[3] != null) {
+        var won = complete(at);
+        if (!won) { UI.text(dc, 130, 34, 25, true, D[0] as String, UI.WHITE, UI.MID, 0); }
+        if (!won && D[3] != null) {
             var t = Time.Gregorian.info(new Time.Moment(Time.now().value() + (D[3] as Number) * 86400), Time.FORMAT_MEDIUM);
             UI.text(dc, 130, 56, 16, false, t.day + " " + t.month, UI.GRAY, UI.MID, 0);
         }
-        if ("rest".equals(r["k"]) && many == 1 && (r["n"] as String).length() == 0) {
+        if (won) { well(dc, at); }
+        else if ("rest".equals(r["k"]) && many == 1 && (r["n"] as String).length() == 0) {
             UI.text(dc, 130, 118, 38, true, r["h"] as String, UI.WHITE, UI.MID, 0);
             for (var i = _at + 1; i < _runs.size(); i++) {
                 var x = _runs[i] as Dictionary;
@@ -250,7 +280,7 @@ class SDView extends WatchUi.View {
             }
         }
         // nothing to start here. If yesterday's was missed, point to it
-        var b = _days[0] as Array, hint = off && D[3] != null && D[3] == 0 && at > 0 && b[3] == -1 && todo(D) == null && todo(b) != null ? "UP for yesterday" : _msg;
+        var b = _days[0] as Array, hint = !won && off && D[3] != null && D[3] == 0 && at > 0 && b[3] == -1 && todo(D) == null && todo(b) != null ? "UP for yesterday" : _msg;
         if (_msg.length() > 0) { hint = _msg; }
         if (hint.length() > 0) { UI.text(dc, 130, 218, 18, true, hint, UI.WHITE, UI.MID, 0); } else { week(dc, at); }
         if (!off) { UI.button(dc, 30, tint(r), :none, 2); }
@@ -374,7 +404,7 @@ class SDView extends WatchUi.View {
             return;
         }
         var d = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT);
-        get({ "a" => "list", "r" => "0.8.1", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
+        get({ "a" => "list", "r" => "0.8.2", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
             Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON, method(:onList));
     }
 
@@ -460,7 +490,10 @@ class SDView extends WatchUi.View {
     // ---------- buttons ----------
     function move(by as Number) as Void {
         if (_gymGo || _runs.size() < 2 || _loading && !_quiet || _after != null) { return; }
+        var was = day();
         _at = (_at + by + _runs.size()) % _runs.size();
+        // a finished day is one screen, however many sessions it had
+        while (_days.size() > 1 && day() == was && complete(was)) { _at = (_at + by + _runs.size()) % _runs.size(); }
         _moved = true;
         say("");
     }
