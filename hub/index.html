@@ -1121,13 +1121,16 @@ function mergeFood(a,b){const nw=(+a.updated||0)>=(+b.updated||0)?a:b,od=nw===a?
  [...new Set([...Object.keys(N),...Object.keys(O)])].forEach(k=>{let e=N[k]||O[k];if(N[k]&&O[k]&&(+O[k].r||0)>(+N[k].r||0))e=O[k];if(del[k]&&del[k]>=(+e.r||0))return;const d=k.slice(0,10);(out.days[d]=out.days[d]||{entries:[]}).entries.push(e)});
  Object.values(out.days).forEach(D=>{D.entries.sort((x,y)=>x.t-y.t);labTot(D)});return out}
 const emptyDay=x=>!x||!Object.keys(x).length;
-function mergeLog(a,b){/* b is the newer copy */const d={...(a.d||{})};Object.entries(b.d||{}).forEach(([k,x])=>{if(!emptyDay(x)||emptyDay(d[k]))d[k]=x});return{...a,...b,d}}
+// two lists without ids: everything in either, and something in both once
+const bagMix=(o,n)=>{const N=Array.isArray(n)?n:[],c=new Map();N.forEach(x=>{const k=canon(x);c.set(k,(c.get(k)||0)+1)});return[...(Array.isArray(o)?o:[]).filter(x=>{const k=canon(x),q=c.get(k)||0;if(q){c.set(k,q-1);return false}return true}),...N]};
+// both: each device changed this log without seeing the other, so a day they both touched keeps the spends, money moves and water of both
+function mergeLog(a,b,both){/* b is the newer copy */const d={...(a.d||{})};Object.entries(b.d||{}).forEach(([k,x])=>{const o=d[k];if(both&&!emptyDay(x)&&!emptyDay(o)){const m={...o,...x};['p','sp','mv'].forEach(f=>{if(o[f]||x[f])m[f]=bagMix(o[f],x[f])});if(+o.w||+x.w)m.w=Math.max(+o.w||0,+x.w||0);d[k]=m}else if(!emptyDay(x)||emptyDay(o))d[k]=x});return{...a,...b,d}}
 function mergeL(a,b){/* two copies of one language's progress: keep the best of both */const nw=(+a.at||0)>=(+b.at||0)?a:b,od=nw===a?b:a,o={...od,...nw,c:{...(od.c||{})},u:{...(od.u||{})},d:{...(od.d||{})},s:{...(od.s||{})},a:{...(od.a||{})},at:Math.max(+a.at||0,+b.at||0)};
  ['c','a'].forEach(m=>Object.entries(nw[m]||{}).forEach(([k,x])=>{const y=o[m][k];if(!y||x[3]>y[3]||x[3]===y[3]&&x[4]>=y[4])o[m][k]=x}));
  Object.entries(nw.u||{}).forEach(([k,x])=>{const y=o.u[k];o.u[k]=y?{...y,...x,s:y.s|x.s,...(y.t||x.t?{t:Math.max(y.t||0,x.t||0),b:Math.max(y.b||0,x.b||0)}:{}),...(y.d||x.d?{d:Math.min(y.d||1e9,x.d||1e9)}:{})}:x});
  Object.entries(nw.d||{}).forEach(([k,x])=>{const y=o.d[k];o.d[k]=y?x.map((v,i)=>Math.max(v,y[i]||0)):x});Object.entries(nw.s||{}).forEach(([k,x])=>{o.s[k]=Math.max(x,o.s[k]||0)});
  ['rv','qc'].forEach(k=>{const v=[a[k],b[k]].filter(Boolean).sort().pop();if(v)o[k]=v});if(a.on||b.on)o.on=a.on||b.on;return o}
-const MERGE={'hub.foodlog.v1':{ok:v=>!!v&&!!v.days&&typeof v.days==='object',sig:foodSig,mix:(l,r)=>mergeFood(l,r)},'hub.log.v1':{ok:v=>!!v&&!!v.d&&typeof v.d==='object',sig:canon,mix:(l,r,rNew)=>rNew?mergeLog(l,r):mergeLog(r,l)}};
+const MERGE={'hub.foodlog.v1':{ok:v=>!!v&&!!v.days&&typeof v.days==='object',sig:foodSig,mix:(l,r)=>mergeFood(l,r)},'hub.log.v1':{ok:v=>!!v&&!!v.d&&typeof v.d==='object',sig:canon,mix:(l,r,rNew,b)=>rNew?mergeLog(l,r,b):mergeLog(r,l,b)}};
 ['fr','ja','zh','sv','es','de','it'].forEach(c=>{MERGE['lg.'+c]={ok:v=>!!v&&!!v.c&&typeof v.c==='object'&&!Array.isArray(v.c),sig:canon,mix:mergeL}});
 // two phones: ribbons join up, and nothing won or built is lost
 const showMix=(n,o)=>{const A=v=>Array.isArray(v)?v:[];if(!n||!o)return n||o||undefined;const W=new Map();[...A(o.wall),...A(n.wall)].forEach(r=>{if(!Array.isArray(r))return;const k=r[0]+'|'+r[2],x=W.get(k);if(!x||r[3]<x[3]||r[3]===x[3]&&(r[4]>x[4]||r[4]===x[4]&&r[5]>x[5]))W.set(k,r)});
@@ -1143,21 +1146,34 @@ MERGE['hub.haven.v1']={ok:v=>!!v&&!!v.lv&&typeof v.lv==='object',sig:canon,mix:(
 const byDay=(o,n,mix)=>{const x={...(o||{})};Object.entries(n||{}).forEach(([k,v])=>{x[k]=mix&&k in x?mix(x[k],v):v});return x},
  idsMix=(a,b)=>Array.isArray(a)&&Array.isArray(b)?[...new Set([...a,...b])]:b||a,
  rowsMix=(o,n,key)=>{const N=Array.isArray(n)?n:[],h=new Set(N.map(key));return[...N,...(Array.isArray(o)?o:[]).filter(x=>x&&!x.sample&&!h.has(key(x)))]},
- onlyClash=(ok,mix)=>({c:1,ok,sig:canon,mix:(l,r,rNew)=>rNew?mix(l,r):mix(r,l)});
+ onlyClash=(ok,mix)=>({c:1,ok,sig:canon,mix:(l,r,rNew,b)=>rNew?mix(l,r,b):mix(r,l,b)}),
+ // habits and practices that only the older copy has: new ones stay, ones this device had agreed on before (i) were removed on purpose.
+ // With no list from before (b: when they agreed), go by when it was made, which is in its id
+ madeMix=(o,n,was)=>{const N=Array.isArray(n)?n:[],h=new Set(N.map(x=>x&&x.id)),I=was&&was.i&&new Set(was.i),at=x=>{const t=parseInt(String(x.id).slice(1,9),36);return t>16e11&&t<4e12?t:0};return[...N,...(Array.isArray(o)?o:[]).filter(x=>x&&x.id&&!h.has(x.id)&&was&&(I?!I.has(x.id):at(x)>was.b))]};
 MERGE['tb.v2']=onlyClash(v=>!!v&&Array.isArray(v.logs),(o,n)=>{let real=[...o.logs,...n.logs].some(l=>l&&!l.sample),nl=real?n.logs.filter(l=>l&&!l.sample):n.logs;
  // both devices can pull the same Strava activity in before they see each other: it's one session, and the copy with weights in it wins
  const lf=l=>(l.ex||[]).reduce((m,e)=>m+(e.sets||[]).filter(z=>z&&z[2]&&+z[0]>0).length,0),sd=new Map(nl.filter(l=>l&&l.sid).map(l=>[String(l.sid),l])),ol=o.logs.filter(l=>{const t=l&&l.sid&&sd.get(String(l.sid));if(!t||t.id===l.id)return true;if(lf(l)<=lf(t))return false;nl=nl.filter(x=>x!==t);return true});
- return{...o,...n,logs:rowsMix(ol,nl,l=>String(l.id||l.date+l.name)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(+a.id||0)-(+b.id||0)),bw:rowsMix(o.bw,n.bw,b=>b.date).sort((a,b)=>a.date<b.date?-1:1),...(o.tests||n.tests?{tests:rowsMix(o.tests,n.tests,x=>String(x.id))}:{})}});
+  const logs=rowsMix(ol,nl,l=>String(l.id||l.date+l.name)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(+a.id||0)-(+b.id||0)),sets=D=>(D&&D.ex||[]).reduce((t,x)=>t+(x&&x.sets||[]).filter(z=>z&&z[2]).length,0),
+  // the next session: not one that's already logged, when the other device had moved on. A half-done workout stays unless it has been finished since
+  did=(p,w,i,run)=>logs.some(l=>l.pid===p&&+l.week===+w&&+l.day===+i&&(!run||(l.at||l.date)>run)),past=a=>did(a.pid,a.week,a.day,a.run),act=o.active&&n.active&&o.active.pid===n.active.pid&&(o.active.run||'')===(n.active.run||'')&&past(n.active)&&!past(o.active)?o.active:n.active||o.active,drafts={...(n.drafts||{})};
+ Object.entries(o.drafts||{}).forEach(([k,D])=>{const[pp,w,i]=k.split('|'),y=n.drafts&&n.drafts[k];if(sets(D)>sets(y)&&!did(pp,w,i,act&&act.pid===pp?act.run:''))drafts[k]=D});
+ return{...o,...n,logs,drafts,...(act?{active:act}:{}),...(o.custom||n.custom?{custom:rowsMix(o.custom,n.custom,x=>String(x.id))}:{}),bw:rowsMix(o.bw,n.bw,b=>b.date).sort((a,b)=>a.date<b.date?-1:1),...(o.tests||n.tests?{tests:rowsMix(o.tests,n.tests,x=>String(x.id))}:{})}});
 // posts and sleep/activities: one made on a phone with no signal must not vanish because another device saved in the meantime. Deleted posts are
 // remembered (PDK), so an older copy can't bring one back
 const PDK='hub.proofdel.v1';
 MERGE['hub.proof.v1']=onlyClash(v=>Array.isArray(v),(o,n)=>{const N=new Map(n.filter(p=>p&&p.id).map(p=>[p.id,p]));o.forEach(p=>{if(!p||!p.id)return;const y=N.get(p.id);if(!y)N.set(p.id,p);else if(p.img&&!y.img){const{th,up,...z}=y;N.set(p.id,{...z,img:p.img})}});return[...N.values()].sort((a,b)=>(+a.at||0)-(+b.at||0))});
 MERGE[PDK]={ok:v=>!!v&&!Array.isArray(v),sig:canon,mix:(l,r)=>({...l,...r})};
 MERGE['hub.vitals.v1']=onlyClash(v=>!!v&&(Array.isArray(v.a)||Array.isArray(v.s)),(o,n)=>({...o,...n,a:rowsMix(o.a,n.a,a=>String(a.id)),s:rowsMix(o.s,n.s,a=>a.date).sort((a,b)=>a.date<b.date?-1:1)}));
-MERGE['ds.v1']=onlyClash(v=>!!v&&!v.sample&&Array.isArray(v.h),(o,n)=>({...o,...n,done:byDay(o.done,n.done,idsMix),...(o.px||n.px?{px:byDay(o.px,n.px,idsMix)}:{})}));
-MERGE['sn.v1']=onlyClash(v=>!!v&&!v.sample&&Array.isArray(v.p),(o,n)=>{const x={...o,...n,done:byDay(o.done,n.done,idsMix)},txt=(a,b)=>String(Array.isArray(b)?b.join(''):b||'').trim()?b:a;
+MERGE['ds.v1']=onlyClash(v=>!!v&&!v.sample&&Array.isArray(v.h),(o,n,b)=>({...o,...n,h:madeMix(o.h,n.h,b),done:byDay(o.done,n.done,idsMix),...(o.px||n.px?{px:byDay(o.px,n.px,idsMix)}:{})}));
+MERGE['sn.v1']=onlyClash(v=>!!v&&!v.sample&&Array.isArray(v.p),(o,n,b)=>{const x={...o,...n,p:madeMix(o.p,n.p,b),done:byDay(o.done,n.done,idsMix)},txt=(a,b)=>String(Array.isArray(b)?b.join(''):b||'').trim()?b:a;
  if(o.j||n.j)x.j=byDay(o.j,n.j,txt);if(o.g||n.g)x.g=byDay(o.g,n.g,txt);if(o.nt||n.nt)x.nt=byDay(o.nt,n.nt,(a,b)=>({...a,...b}));
  if(o.rd&&n.rd)x.rd={...o.rd,...n.rd,log:byDay(o.rd.log,n.rd.log)};if(o.mind&&n.mind)x.mind={...o.mind,...n.mind,d:byDay(o.mind.d,n.mind.d)};return x});
+// Today's own record: what was ticked, which photo proved what, day saves and wins paid. Two devices used on the same days keep both; settings come from the newer one
+MERGE['hub.game.v1']=onlyClash(v=>!!v&&!Array.isArray(v),(o,n)=>{const x={...o,...n},ob=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},two=(a,b)=>({...ob(a),...ob(b)}),gone=ob(get(PDK));
+ if(o.q||n.q)x.q=byDay(ob(o.q),ob(n.q),idsMix);['pl','mp'].forEach(k=>{if(!o[k]&&!n[k])return;const m=byDay(ob(o[k]),ob(n[k]),two);Object.keys(m).forEach(d=>{m[d]=Object.fromEntries(Object.entries(ob(m[d])).filter(([,id])=>!gone[id]))});x[k]=m});
+ ['ph','fz'].forEach(k=>{if(o[k]||n[k])x[k]=byDay(ob(o[k]),ob(n[k]),two)});['wk','wx','tr','floor','gWins'].forEach(k=>{if(o[k]||n[k])x[k]=two(o[k],n[k])});
+ ['su','ach'].forEach(k=>{if(!o[k]&&!n[k])return;const a=ob(o[k]),m={...a,...ob(n[k])};Object.keys(m).forEach(i=>{const y=a[i];if(y&&(y==='pre'||m[i]!=='pre'&&y<m[i]))m[i]=y});x[k]=m});
+ ['nodLog','giftLog'].forEach(k=>{if(Array.isArray(o[k])||Array.isArray(n[k]))x[k]=bagMix(o[k],n[k]).sort((a,b)=>(a&&a.d||'')<(b&&b.d||'')?-1:1)});return x});
 // the Vault's lists (work blocks, scores, subscriptions, goal, what shows): item by item, whichever device changed it last. Removed ones stay marked (x),
 // so an old copy can't bring them back
 const itemMix=(l,r)=>{const o={...l,...r};new Set([...Object.keys(l),...Object.keys(r)]).forEach(k=>{if(!Array.isArray(l[k])&&!Array.isArray(r[k]))return;const m={};[...(l[k]||[]),...(r[k]||[])].forEach(x=>{if(!x||!x.id)return;const y=m[x.id],d=y?(+x.u||0)-(+y.u||0):1;if(d>0||!d&&canon(x)>canon(y))m[x.id]=x});o[k]=Object.values(m).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)});return o};
@@ -1184,19 +1200,22 @@ const SYNC={adapter:null,pulled:0,meta:get('hub.sync.v1')||{},pushing:false,
  hash(v){let h=2166136261;for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+':'+v.length},
  keys(){const a=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(SYNC_RX.test(k)&&!SYNC_SKIP.has(k))a.push(k)}}catch(e){}return a},
  // b: the account copy this device last agreed on. p: the last version it tried to upload (it may have landed even if the reply didn't)
- base(m){if(!m)return{};const b=m.dirty?m.b:m.at,x={};if(b)x.b=b;if(m.p)x.p=m.p;return x},
+ // i: the habits or practices in that agreed copy, so one missing later is known to be removed, not just unseen
+ ids(k,v){const f={'ds.v1':'h','sn.v1':'p'}[k],o=f&&jp(v),L=o&&o[f];return Array.isArray(L)?{i:L.map(x=>x&&x.id)}:{}},
+ base(m){if(!m)return{};const b=m.dirty?m.b:m.at,x={};if(b)x.b=b;if(m.p)x.p=m.p;if(m.i)x.i=m.i;return x},
  scan(){let ch=0;const seen=new Set();const disk=jp(localStorage.getItem('hub.sync.v1'))||{};this.keys().forEach(k=>{seen.add(k);let v=null;try{v=localStorage.getItem(k)}catch(e){}const hc=HASHD.get(k),h=hc&&hc[0]===v?hc[1]:this.hash(v||''),m=this.meta[k];if(!hc||hc[0]!==v)HASHD.set(k,[v,h]);if(!m||m.h!==h){const o=disk[k];if(o&&o.h===h){this.meta[k]=o;return}/* another tab already recorded this change */this.meta[k]={h,at:Date.now(),dirty:1,...this.base(m)};ch++}});
   Object.keys(this.meta).forEach(k=>{if(!seen.has(k)&&!this.meta[k].del){this.meta[k]={h:null,at:Date.now(),dirty:1,del:1};ch++}});
   if(ch){put('hub.sync.v1',this.meta);this.push()}return ch},
  async push(){if(!this.adapter||this.pushing)return;
   // read the account first if that was a while ago, so a device that was asleep never uploads an old copy over newer work
   if(Date.now()-this.pulled>60000&&!(await this.pull()))return;if(this.pushing)return;const d=Object.entries(this.meta).filter(([,m])=>m.dirty);if(!d.length)return;let ok=0;this.pushing=true;d.forEach(([,m])=>{m.p=m.at});put('hub.sync.v1',this.meta);
-  try{await this.adapter.push(d.map(([k,m])=>({key:k,value:m.del?null:localStorage.getItem(k),at:m.at,del:!!m.del})));d.forEach(([k,m])=>{const c=this.meta[k];if(c===m){delete m.dirty;delete m.b;delete m.p}else if(c&&c.dirty)c.b=m.at});put('hub.sync.v1',this.meta);ok=1}catch(e){}this.pushing=false;if(ok&&Object.values(this.meta).some(m=>m.dirty))this.push()},
- apply(rows){let n=0,mine=0;(rows||[]).forEach(r=>{if(!r||!SYNC_RX.test(r.key)||SYNC_SKIP.has(r.key))return;const m=this.meta[r.key],M=MERGE[r.key];
-  if(M&&r.value!=null&&(!M.c||m&&m.dirty&&m.b&&+r.at!==+m.b&&+r.at!==+m.p)){let cur=null;try{cur=localStorage.getItem(r.key)}catch(e){}const L=jp(cur),R=jp(r.value);
-   if(M.ok(L)&&M.ok(R)){const x=M.mix(L,R,!(m&&m.at>=r.at)),s=M.sig(x),toR=s===M.sig(R),toL=s===M.sig(L),out=toR?r.value:toL?cur:JSON.stringify(x);
-    try{if(out!==cur)localStorage.setItem(r.key,out)}catch(e){return}this.meta[r.key]=toR?{h:this.hash(out),at:r.at}:{h:this.hash(out),at:Math.max(Date.now(),+r.at+1),dirty:1,b:+r.at};if(!toR)mine=1;if(!toL)n++;else put('hub.sync.v1',this.meta);return}}
-  if(m&&m.at>=r.at)return;try{if(r.value==null)localStorage.removeItem(r.key);else localStorage.setItem(r.key,r.value)}catch(e){return}this.meta[r.key]=r.value==null?{h:null,at:r.at,del:1}:{h:this.hash(r.value),at:r.at};n++});
+  const sent={};d.forEach(([k])=>sent[k]=this.ids(k,localStorage.getItem(k)));
+  try{await this.adapter.push(d.map(([k,m])=>({key:k,value:m.del?null:localStorage.getItem(k),at:m.at,del:!!m.del})));d.forEach(([k,m])=>{const c=this.meta[k];if(c===m){delete m.dirty;delete m.b;delete m.p;delete m.i;Object.assign(m,sent[k])}else if(c&&c.dirty){c.b=m.at;delete c.i;Object.assign(c,sent[k])}});put('hub.sync.v1',this.meta);ok=1}catch(e){}this.pushing=false;if(ok&&Object.values(this.meta).some(m=>m.dirty))this.push()},
+ apply(rows){let n=0,mine=0;(rows||[]).slice().sort((a,b)=>(b&&b.key===PDK)-(a&&a.key===PDK)).forEach(r=>{if(!r||!SYNC_RX.test(r.key)||SYNC_SKIP.has(r.key))return;const m=this.meta[r.key],M=MERGE[r.key],both=!!(m&&m.dirty&&+r.at!==+m.b&&+r.at!==+m.p);
+  if(M&&r.value!=null&&(!M.c||both)){let cur=null;try{cur=localStorage.getItem(r.key)}catch(e){}const L=jp(cur),R=jp(r.value);
+   if(M.ok(L)&&M.ok(R)){const x=M.mix(L,R,!(m&&m.at>=r.at),both?{b:+m.b||0,i:m.i||(m.b?null:[])}:0),s=M.sig(x),toR=s===M.sig(R),toL=s===M.sig(L),out=toR?r.value:toL?cur:JSON.stringify(x);
+    try{if(out!==cur)localStorage.setItem(r.key,out)}catch(e){return}this.meta[r.key]=toR?{h:this.hash(out),at:r.at,...this.ids(r.key,out)}:{h:this.hash(out),at:Math.max(Date.now(),+r.at+1),dirty:1,b:+r.at,...this.ids(r.key,r.value)};if(!toR)mine=1;if(!toL)n++;else put('hub.sync.v1',this.meta);return}}
+  if(m&&m.at>=r.at)return;try{if(r.value==null)localStorage.removeItem(r.key);else localStorage.setItem(r.key,r.value)}catch(e){return}this.meta[r.key]=r.value==null?{h:null,at:r.at,del:1}:{h:this.hash(r.value),at:r.at,...this.ids(r.key,r.value)};n++});
   if(n){put('hub.sync.v1',this.meta);Object.keys(FR).forEach(z=>{FR[z]=null;READY[z]=null;const el=$('v-'+z);if(el)el.innerHTML=''});mergeG(get('hub.game.v1')||{});verCheck();show(here())}if(mine)this.push();return n},
  // download first, always: nothing is uploaded until the account's own copy has been read and merged
  async pull(){if(!this.adapter)return 0;if(this.pulling)return this.pulling;return this.pulling=(async()=>{try{const R=await this.adapter.pull();this.pulled=Date.now();this.apply(R);return 1}catch(e){return 0}finally{this.pulling=null}})()},
