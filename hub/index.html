@@ -1174,6 +1174,12 @@ MERGE['hub.game.v1']=onlyClash(v=>!!v&&!Array.isArray(v),(o,n)=>{const x={...o,.
  ['ph','fz'].forEach(k=>{if(o[k]||n[k])x[k]=byDay(ob(o[k]),ob(n[k]),two)});['wk','wx','tr','floor','gWins','ah'].forEach(k=>{if(o[k]||n[k])x[k]=two(o[k],n[k])});
  ['su','ach'].forEach(k=>{if(!o[k]&&!n[k])return;const a=ob(o[k]),m={...a,...ob(n[k])};Object.keys(m).forEach(i=>{const y=a[i];if(y&&(y==='pre'||m[i]!=='pre'&&y<m[i]))m[i]=y});x[k]=m});
  ['nodLog','giftLog'].forEach(k=>{if(Array.isArray(o[k])||Array.isArray(n[k]))x[k]=bagMix(o[k],n[k]).sort((a,b)=>(a&&a.d||'')<(b&&b.d||'')?-1:1)});return x});
+// your own foods, favourites and recipes, what's in the cupboard (new since the two last agreed), weekly money goals and month checks
+const obX=v=>!!v&&typeof v==='object'&&!Array.isArray(v),twoX=(a,b)=>({...(obX(a)?a:{}),...(obX(b)?b:{})});
+MERGE['hub.foodtrack.v1']=onlyClash(obX,(o,n)=>({...o,...n,cust:twoX(o.cust,n.cust),fav:twoX(o.fav,n.fav),recipes:rowsMix(o.recipes,n.recipes,r=>String(r&&r.id)),rec:rowsMix(o.rec,n.rec,r=>String(r&&r.food&&r.food.key)).slice(0,60)}));
+MERGE['hub.pantry.v1']=onlyClash(v=>obX(v)&&Array.isArray(v.items),(o,n,was)=>({...o,...n,items:rowsMix((Array.isArray(o.items)?o.items:[]).filter(i=>i&&was&&+i.at>was.b),n.items,i=>String(i.id))}));
+MERGE['ml.wk']=onlyClash(v=>obX(v)&&obX(v.w),(o,n)=>({...o,...n,w:byDay(o.w,n.w,twoX)}));
+MERGE['ml.chk']=onlyClash(v=>obX(v)&&!v.sample&&Array.isArray(v.e),(o,n)=>({...o,...n,e:rowsMix(o.e,n.e,x=>x.m).sort((a,b)=>a.m<b.m?-1:1)}));
 // the Vault's lists (work blocks, scores, subscriptions, goal, what shows): item by item, whichever device changed it last. Removed ones stay marked (x),
 // so an old copy can't bring them back
 const itemMix=(l,r)=>{const o={...l,...r};new Set([...Object.keys(l),...Object.keys(r)]).forEach(k=>{if(!Array.isArray(l[k])&&!Array.isArray(r[k]))return;const m={};[...(l[k]||[]),...(r[k]||[])].forEach(x=>{if(!x||!x.id)return;const y=m[x.id],d=y?(+x.u||0)-(+y.u||0):1;if(d>0||!d&&canon(x)>canon(y))m[x.id]=x});o[k]=Object.values(m).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)});return o};
