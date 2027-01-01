@@ -172,26 +172,27 @@ class SDView extends WatchUi.View {
         var c = tint(r), off = r["z"] != null, ink = "run".equals(r["k"]) ? UI.WHITE : 0, n = r["n"] as String, head = r["h"] as String;
         // "Easy run 5 km" already says 5 km
         if (!off && n.find(head) != null) { head = r["p"] instanceof String && (r["p"] as String).length() > 0 ? r["p"] as String : "START to begin"; }
-        dc.setColor(on && !off ? c : UI.DIM, Graphics.COLOR_TRANSPARENT);
-        if (on && !off) { dc.fillRoundedRectangle(UI.x(26), UI.px(y), UI.px(208), UI.px(h), UI.px(18)); }
-        else if (on) { dc.setPenWidth(UI.px(2)); dc.drawRoundedRectangle(UI.x(26), UI.px(y), UI.px(208), UI.px(h), UI.px(18)); dc.setPenWidth(1); }
-        else { ink = UI.WHITE; dc.setColor(off ? UI.DIM : c, Graphics.COLOR_TRANSPARENT); dc.fillRoundedRectangle(UI.x(38), UI.px(y + 8), UI.px(4), UI.px(h - 16), UI.px(2)); }
-        if (off) { ink = UI.GRAY; }
+        dc.setColor(off ? 0x005500 : c, Graphics.COLOR_TRANSPARENT);
+        if (on) { dc.fillRoundedRectangle(UI.x(26), UI.px(y), UI.px(208), UI.px(h), UI.px(18)); }
+        else { ink = UI.WHITE; dc.setColor(off ? UI.GREEN : c, Graphics.COLOR_TRANSPARENT); dc.fillRoundedRectangle(UI.x(38), UI.px(y + 8), UI.px(4), UI.px(h - 16), UI.px(2)); }
+        if (off) { ink = UI.WHITE; }
         var m = y + h / 2.0, left = on ? 84 : 52, max = UI.px(on ? 142 : 160);
         if (on) {
-            if (off) { UI.icon(dc, 55, m, 12, :check, UI.GREEN); }
+            if (off) { dc.setColor(UI.GREEN, Graphics.COLOR_TRANSPARENT); dc.fillCircle(UI.x(55), UI.px(m), UI.px(15)); UI.icon(dc, 55, m, 9, :check, 0); }
             else { sport(dc, 55, m, r["k"], ink); }
         }
         if (n.length() == 0) { UI.text(dc, left, m, 24, true, head, ink, UI.LEFT, max); return; }
+        // three in a day: only the picked one has room for two lines
+        if (!on && h < 40) { UI.text(dc, left, m, 18, true, n, ink, UI.LEFT, UI.px(off ? 132 : 160)); if (off) { UI.icon(dc, 196, m, 8, :check, UI.GREEN); } return; }
         var two = on && h > 80 ? UI.wrap(dc, n, 24, true, max) : [n, ""], big = h > 80 ? 24 : on ? 21 : 18;
         if ((two[1] as String).length() > 0) {
             UI.text(dc, left, m - 27, 23, true, two[0] as String, ink, UI.LEFT, max);
             UI.text(dc, left, m - 3, 23, true, two[1] as String, ink, UI.LEFT, max);
-            UI.text(dc, left, m + 25, 17, false, head, ink, UI.LEFT, max);
+            UI.text(dc, left, m + 25, 17, off, head, off ? UI.GREEN : ink, UI.LEFT, max);
             return;
         }
         UI.text(dc, left, m - h * 0.17, big, true, n, ink, UI.LEFT, max);
-        UI.text(dc, left, m + h * 0.21, on ? 17 : 15, false, head, on ? ink : UI.GRAY, UI.LEFT, max);
+        UI.text(dc, left, m + h * 0.21, on ? 17 : 15, off, head, off ? UI.GREEN : on ? ink : UI.GRAY, UI.LEFT, max);
     }
     private function sport(dc as Graphics.Dc, cx as Numeric, cy as Numeric, k as Object or Null, color as Number) as Void {
         _ox = UI.x(cx);
@@ -200,20 +201,25 @@ class SDView extends WatchUi.View {
         icon(dc, k, color);
         dc.setPenWidth(1);
     }
-    // the week along the bottom: a letter a day, green once it's done
+    // the week along the bottom, always Monday to Sunday, with the day you're on marked. A dot is a day with something on: green once it's done
     private function week(dc as Graphics.Dc, at as Number) as Void {
-        var n = _days.size(), gap = n > 8 ? 160 / n : 21, now = Time.now().value();
-        if (n < 2) { return; }
-        for (var i = 0; i < n; i++) {
-            var d = _days[i] as Array, cx = 130 + (i - (n - 1) / 2.0) * gap, off = d[3], s = "-", all = true, rest = true;
-            if (off != null) { s = (["S", "M", "T", "W", "T", "F", "S"] as Array)[(Time.Gregorian.info(new Time.Moment(now + (off as Number) * 86400), Time.FORMAT_SHORT).day_of_week as Number) - 1] as String; }
-            for (var j = d[1] as Number; j < (d[2] as Number); j++) {
-                var r = _runs[j] as Dictionary;
-                if (r["z"] == null) { all = false; }
-                if ((r["n"] as String).length() > 0) { rest = false; }
+        var sel = (_days[at] as Array)[3];
+        if (sel == null || _days.size() < 2) { return; }
+        var on = ((Time.Gregorian.info(new Time.Moment(Time.now().value() + (sel as Number) * 86400), Time.FORMAT_SHORT).day_of_week as Number) + 5) % 7, names = ["M", "T", "W", "T", "F", "S", "S"];
+        for (var i = 0; i < 7; i++) {
+            var cx = 130 + (i - 3) * 23, off = (sel as Number) + i - on, all = true, rest = true;
+            for (var q = 0; q < _days.size(); q++) {
+                var d = _days[q] as Array;
+                if (d[3] == null || (d[3] as Number) != off) { continue; }
+                for (var j = d[1] as Number; j < (d[2] as Number); j++) {
+                    var r = _runs[j] as Dictionary;
+                    if (r["z"] == null) { all = false; }
+                    if ((r["n"] as String).length() > 0) { rest = false; }
+                }
             }
-            if (i == at) { dc.setColor(UI.WHITE, Graphics.COLOR_TRANSPARENT); dc.fillCircle(UI.x(cx), UI.px(218), UI.px(11)); }
-            UI.text(dc, cx, 218, 16, i == at, s, i == at ? 0 : rest ? UI.DIM : all ? UI.GREEN : UI.GRAY, UI.MID, UI.px(30));
+            if (i == on) { dc.setColor(UI.WHITE, Graphics.COLOR_TRANSPARENT); dc.fillCircle(UI.x(cx), UI.px(211), UI.px(10)); }
+            UI.text(dc, cx, 211, 17, true, names[i] as String, i == on ? 0 : off == 0 ? UI.WHITE : UI.GRAY, UI.MID, UI.px(30));
+            if (!rest) { dc.setColor(all ? UI.GREEN : UI.ORANGE, Graphics.COLOR_TRANSPARENT); dc.fillCircle(UI.x(cx), UI.px(227), UI.px(3)); }
         }
     }
 
@@ -271,7 +277,7 @@ class SDView extends WatchUi.View {
         } else if (many == 1) { card(dc, 78, 106, r, true); }
         else {
             // up to three at a time, with the picked one bigger
-            var show = many > 3 ? 3 : many, from = _at - first - 1, big = show == 2 ? 70 : 56, small = show == 2 ? 46 : 36, y = show == 2 ? 74 : 69;
+            var show = many > 3 ? 3 : many, from = _at - first - 1, big = show == 2 ? 68 : 52, small = show == 2 ? 44 : 33, y = show == 2 ? 72 : 68;
             if (from > many - show) { from = many - show; }
             if (from < 0) { from = 0; }
             for (var i = first + from; i < first + from + show; i++) {
@@ -404,7 +410,7 @@ class SDView extends WatchUi.View {
             return;
         }
         var d = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT);
-        get({ "a" => "list", "r" => "0.8.2", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
+        get({ "a" => "list", "r" => "0.8.3", "d" => d.year.format("%04d") + "-" + (d.month as Number).format("%02d") + "-" + d.day.format("%02d") },
             Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON, method(:onList));
     }
 

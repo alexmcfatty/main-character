@@ -2669,21 +2669,21 @@ function didPart(l,E,k){if(l.planned||l.quick)return true;const N=E.filter(e=>FM
 // sessions recorded on a day that no planned session has claimed: logged as a different workout, or recorded in Garmin's or Strava's own activity. Each one covers one planned session of its kind
 function strayOn(){const jp=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')||{}}catch(e){return{}}},pid=S.active.pid,C={},used={},kd=t=>/run|jog/i.test(t)?'run':/ride|bik|cycl/i.test(t)?'ride':/swim/i.test(t)?'swim':/strength|weight|crossfit|hiit|workout|gym|fitness/i.test(t)?'gym':'',
   mine=new Set(S.logs.filter(l=>l.pid===pid||l.xt||l.rd).map(l=>String(l.sid||''))),A=[];
- (jp('hub.strava.v1').acts||[]).forEach(a=>{if(a&&!mine.has(String(a.id)))A.push([String(a.start_date_local||''),kd(a.sport_type||a.type||''),(+a.moving_time||0)/60,(+a.distance||0)/1000])});
- (jp('hub.garmin.v1').acts||[]).forEach(a=>{if(a&&!mine.has(String(a.id)))A.push([String(a.start||''),kd(a.type||''),(+a.dur||0)/60,(+a.dist||0)/1000])});
+ (jp('hub.strava.v1').acts||[]).forEach(a=>{if(a&&!mine.has(String(a.id)))A.push([String(a.start_date_local||''),kd(a.sport_type||a.type||''),(+a.moving_time||0)/60,(+a.distance||0)/1000,String(a.name||'')])});
+ (jp('hub.garmin.v1').acts||[]).forEach(a=>{if(a&&!mine.has(String(a.id)))A.push([String(a.start||''),kd(a.type||''),(+a.dur||0)/60,(+a.dist||0)/1000,String(a.name||'')])});
  const ms=x=>Date.parse(x.replace(' ','T').slice(0,19)),on=d=>C[d]||(C[d]=(()=>{const o=A.filter((a,i)=>a[0].slice(0,10)===d&&!A.slice(0,i).some(b=>b[1]===a[1]&&Math.abs(ms(a[0])-ms(b[0]))<18e4));
   // one on the plan already is the same session as its log, so it can't cover a second one
   S.logs.filter(l=>l.date===d&&l.pid===pid&&!l.sid).forEach(l=>{const k=l.wat||l.kind==='gym'?'gym':'',i=k?o.findIndex(a=>a[1]===k):-1;if(i>=0)o.splice(i,1)});
   S.logs.filter(l=>l.date===d&&l.pid!==pid&&!l.sample&&!l.xt&&!l.rd&&(l.ex||[]).some(x=>x.sets.some(s=>s[2]))).forEach(l=>{const k=l.kind==='gym'?'gym':l.kind==='sport'?'':kd(l.name)||'gym';if(k&&!o.some(a=>a[1]===k))o.push([d,k,l.dur||60,0])});return o})());
- // long enough to be it: 25 minutes of weights, or at least 60% of the distance
- return(d,k,h)=>{const km=/^([\d.]+) km$/.exec(h||''),L=on(d),i=L.findIndex(a=>a[1]===k&&(k==='gym'?a[2]>=25:km&&a[3]?a[3]>=km[1]*.6:a[2]>=15));if(i<0)return false;L.splice(i,1);return true}}
+ // long enough to be it: 25 minutes of weights (10 when it was started from this session, so it carries its name), or at least 60% of the distance
+ return(d,k,h,n)=>{const km=/^([\d.]+) km$/.exec(h||''),L=on(d),i=L.findIndex(a=>a[1]===k&&(k==='gym'?a[2]>=(n&&String(a[4]||'').toLowerCase().includes(n.toLowerCase().slice(0,20))?10:25):km&&a[3]?a[3]>=km[1]*.6:a[2]>=15));if(i<0)return false;return Math.round(L.splice(i,1)[0][2])||1}}
 function publishWatch(){let on=0;try{on=localStorage.getItem('mc.watch.on')==='1'||localStorage.getItem('mc.widget.on')==='1'}catch(e){}if(!on)return;const keep=S,q=QUIET,list=[];
  try{QUIET=true;S=JSON.parse(JSON.stringify(S));const p=prog();if(p&&!S.active.complete){const Y=addDay(logDay(),-1);S.catchDone=Y; /* yesterday has its own screen on the watch, so today doesn't wait for its question */const t=todayPlan(),a=S.active,sk=a.sk&&a.sk.d===t.T?a.sk.l:[],end=addDay(t.T,6),mon=addDay(t.T,-t.wd);
   const GO={run:'START to run it',ride:'START to ride it',swim:'START to swim it',gym:'START to begin'},other=strayOn();let size=2;
   // all: that day of the plan is logged. Otherwise a session still counts as done when the watch finished its part, or when one like it was recorded that day some other way
   const add=(d,w,i,all)=>{const day=!(d>end)&&daysFor(p,w)[i];if(!day)return;const E=exsFor(p,w,i),P=WK.plan(E),D=S.drafts&&S.drafts[p.id+'|'+w+'|'+i],L=all&&S.logs.find(l=>l.pid===p.id&&l.week===w&&l.day===i&&inRun(l));
-   P.forEach(x=>{const n=(P.length===1?sName(day[0]):x.n!=='Gym'?x.n:/[+&\/,]|\b(run|ride|bike|swim|brick)\b/i.test(sName(day[0]))?'Strength':sName(day[0])).replace(/[–—]/g,'-').slice(0,28).trim(),h=WK.head(x.L,x),id=(d||'next')+'-'+w+'-'+i+(x.k==='run'?'':'-'+x.k),fin=all?!L||x.k==='gym'||didPart(L,E,x.k):x.k==='gym'&&D&&D.wd||d&&d<=t.T&&other(d,x.k,h);
-    if(fin){list.push({id,d,k:x.k,n,h:all&&!L?'Swapped':'Done',z:1});return}
+   P.forEach(x=>{const n=(P.length===1?sName(day[0]):x.n!=='Gym'?x.n:/[+&\/,]|\b(run|ride|bike|swim|brick)\b/i.test(sName(day[0]))?'Strength':sName(day[0])).replace(/[–—]/g,'-').slice(0,28).trim(),h=WK.head(x.L,x),id=(d||'next')+'-'+w+'-'+i+(x.k==='run'?'':'-'+x.k),fin=all?!L||x.k==='gym'||didPart(L,E,x.k):x.k==='gym'&&D&&D.wd?true:d&&d<=t.T&&other(d,x.k,h,n);
+    if(fin){list.push({id,d,k:x.k,n,h:all&&!L?'Swapped':'Done'+(M=>M>1?', '+M+' min':'')(all?P.length===1&&L&&!L.planned?Math.round(+L.dur||0):0:typeof fin==='number'?fin:0),z:1});return}
     const V=WK.files(x,E,(n.includes(h)?n:n+' '+h).slice(0,39),d||t.T),r={id,d,k:x.k,n,h:d===Y?x.q?'Not done yet':'Not done, tap to start':h,p:GO[x.k],f:V[0][1]};
     if(x.q)r.q=x.q;if(V.length>1)r.v=V.map((q,j)=>j?{n:q[0],f:q[1]}:{n:q[0]});const z=JSON.stringify(r).length+2;if(list.length>=20||size+z>54000)return;size+=z;list.push(r)})};
   const note=(d,h,n,id)=>list.push({id:d+'-'+id,d,k:'rest',h,n,z:1}),was=(d,w,i)=>add(d,w,i,1);
