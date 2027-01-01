@@ -1209,8 +1209,10 @@ const SYNC={adapter:null,pulled:0,meta:get('hub.sync.v1')||{},pushing:false,
  // i: the habits or practices in that agreed copy, so one missing later is known to be removed, not just unseen
  ids(k,v){const f={'ds.v1':'h','sn.v1':'p'}[k],o=f&&jp(v),L=o&&o[f];return Array.isArray(L)?{i:L.map(x=>x&&x.id)}:{}},
  base(m){if(!m)return{};const b=m.dirty?m.b:m.at,x={};if(b)x.b=b;if(m.p)x.p=m.p;if(m.i)x.i=m.i;return x},
- scan(){let ch=0;const seen=new Set();const disk=jp(localStorage.getItem('hub.sync.v1'))||{};this.keys().forEach(k=>{seen.add(k);let v=null;try{v=localStorage.getItem(k)}catch(e){}const hc=HASHD.get(k),h=hc&&hc[0]===v?hc[1]:this.hash(v||''),m=this.meta[k];if(!hc||hc[0]!==v)HASHD.set(k,[v,h]);if(!m||m.h!==h){const o=disk[k];if(o&&o.h===h){this.meta[k]=o;return}/* another tab already recorded this change */this.meta[k]={h,at:Date.now(),dirty:1,...this.base(m)};ch++}});
-  Object.keys(this.meta).forEach(k=>{if(!seen.has(k)&&!this.meta[k].del){this.meta[k]={h:null,at:Date.now(),dirty:1,del:1};ch++}});
+ // always later than the copy it changes, even if this device's clock runs behind the other one's. Otherwise the other device would take it for old
+ next(m){return Math.max(Date.now(),(m&&+m.at||0)+1)},
+ scan(){let ch=0;const seen=new Set();const disk=jp(localStorage.getItem('hub.sync.v1'))||{};this.keys().forEach(k=>{seen.add(k);let v=null;try{v=localStorage.getItem(k)}catch(e){}const hc=HASHD.get(k),h=hc&&hc[0]===v?hc[1]:this.hash(v||''),m=this.meta[k];if(!hc||hc[0]!==v)HASHD.set(k,[v,h]);if(!m||m.h!==h){const o=disk[k];if(o&&o.h===h){this.meta[k]=o;return}/* another tab already recorded this change */this.meta[k]={h,at:this.next(m),dirty:1,...this.base(m)};ch++}});
+  Object.keys(this.meta).forEach(k=>{if(!seen.has(k)&&!this.meta[k].del){this.meta[k]={h:null,at:this.next(this.meta[k]),dirty:1,del:1};ch++}});
   if(ch){put('hub.sync.v1',this.meta);this.push()}return ch},
  async push(){if(!this.adapter||this.pushing)return;
   // read the account first if that was a while ago, so a device that was asleep never uploads an old copy over newer work
